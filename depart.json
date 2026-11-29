@@ -1,0 +1,1524 @@
+{
+ "_lisez-moi": "Titres cotés d'office au lancement (pré-remplissage). Les joueurs peuvent coter n'importe quel autre nom de l'actualité depuis le jeu.",
+ "titres": [
+  {
+   "titre": "$MACRON",
+   "expressions": [
+    "macron"
+   ],
+   "cat": "politique"
+  },
+  {
+   "titre": "$LECORNU",
+   "expressions": [
+    "lecornu"
+   ],
+   "cat": "politique"
+  },
+  {
+   "titre": "$BARDELLA",
+   "expressions": [
+    "bardella"
+   ],
+   "cat": "politique"
+  },
+  {
+   "titre": "$LE PEN",
+   "expressions": [
+    "marine le pen"
+   ],
+   "cat": "politique"
+  },
+  {
+   "titre": "$MÉLENCHON",
+   "expressions": [
+    "melenchon"
+   ],
+   "cat": "politique"
+  },
+  {
+   "titre": "$RETAILLEAU",
+   "expressions": [
+    "retailleau"
+   ],
+   "cat": "politique"
+  },
+  {
+   "titre": "$ATTAL",
+   "expressions": [
+    "gabriel attal"
+   ],
+   "cat": "politique"
+  },
+  {
+   "titre": "$PHILIPPE",
+   "expressions": [
+    "edouard philippe"
+   ],
+   "cat": "politique"
+  },
+  {
+   "titre": "$GLUCKSMANN",
+   "expressions": [
+    "glucksmann"
+   ],
+   "cat": "politique"
+  },
+  {
+   "titre": "$DARMANIN",
+   "expressions": [
+    "darmanin"
+   ],
+   "cat": "politique"
+  },
+  {
+   "titre": "$LISNARD",
+   "expressions": [
+    "lisnard"
+   ],
+   "cat": "politique"
+  },
+  {
+   "titre": "$ZEMMOUR",
+   "expressions": [
+    "zemmour"
+   ],
+   "cat": "politique"
+  },
+  {
+   "titre": "$SARKOZY",
+   "expressions": [
+    "sarkozy"
+   ],
+   "cat": "politique"
+  },
+  {
+   "titre": "$VILLEPIN",
+   "expressions": [
+    "villepin"
+   ],
+   "cat": "politique"
+  },
+  {
+   "titre": "$TONDELIER",
+   "expressions": [
+    "tondelier"
+   ],
+   "cat": "politique"
+  },
+  {
+   "titre": "$NUÑEZ",
+   "expressions": [
+    "laurent nunez"
+   ],
+   "cat": "politique"
+  },
+  {
+   "titre": "$HOLLANDE",
+   "expressions": [
+    "francois hollande"
+   ],
+   "cat": "politique"
+  },
+  {
+   "titre": "$RN",
+   "expressions": [
+    "rassemblement national",
+    "rn"
+   ],
+   "cat": "politique"
+  },
+  {
+   "titre": "$LFI",
+   "expressions": [
+    "lfi",
+    "france insoumise"
+   ],
+   "cat": "politique"
+  },
+  {
+   "titre": "$PS",
+   "expressions": [
+    "parti socialiste"
+   ],
+   "cat": "politique"
+  },
+  {
+   "titre": "$LR",
+   "expressions": [
+    "les republicains"
+   ],
+   "cat": "politique"
+  },
+  {
+   "titre": "$ASSEMBLÉE",
+   "expressions": [
+    "assemblee nationale"
+   ],
+   "cat": "politique"
+  },
+  {
+   "titre": "$SÉNAT",
+   "expressions": [
+    "senat"
+   ],
+   "cat": "politique"
+  },
+  {
+   "titre": "$ÉLYSÉE",
+   "expressions": [
+    "elysee"
+   ],
+   "cat": "politique"
+  },
+  {
+   "titre": "$MATIGNON",
+   "expressions": [
+    "matignon"
+   ],
+   "cat": "politique"
+  },
+  {
+   "titre": "$PRÉSIDENTIELLE",
+   "expressions": [
+    "presidentielle"
+   ],
+   "cat": "politique"
+  },
+  {
+   "titre": "$MUNICIPALES",
+   "expressions": [
+    "municipales"
+   ],
+   "cat": "politique"
+  },
+  {
+   "titre": "$CONSEIL CONSTITUTIONNEL",
+   "expressions": [
+    "conseil constitutionnel"
+   ],
+   "cat": "politique"
+  },
+  {
+   "titre": "$TRUMP",
+   "expressions": [
+    "trump"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$POUTINE",
+   "expressions": [
+    "poutine",
+    "putin"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$ZELENSKY",
+   "expressions": [
+    "zelensky",
+    "zelenski"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$UKRAINE",
+   "expressions": [
+    "ukraine"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$RUSSIE",
+   "expressions": [
+    "russie"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$CHINE",
+   "expressions": [
+    "chine"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$XI JINPING",
+   "expressions": [
+    "xi jinping"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$ÉTATS-UNIS",
+   "expressions": [
+    "etats unis"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$ISRAËL",
+   "expressions": [
+    "israel"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$NETANYAHOU",
+   "expressions": [
+    "netanyahou",
+    "netanyahu"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$GAZA",
+   "expressions": [
+    "gaza"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$IRAN",
+   "expressions": [
+    "iran"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$LIBAN",
+   "expressions": [
+    "liban"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$SYRIE",
+   "expressions": [
+    "syrie"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$ALGÉRIE",
+   "expressions": [
+    "algerie"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$MAROC",
+   "expressions": [
+    "maroc"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$TUNISIE",
+   "expressions": [
+    "tunisie"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$SÉNÉGAL",
+   "expressions": [
+    "senegal"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$SONKO",
+   "expressions": [
+    "sonko"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$MALI",
+   "expressions": [
+    "mali"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$BURKINA FASO",
+   "expressions": [
+    "burkina faso"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$NIGER",
+   "expressions": [
+    "niger"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$CÔTE D'IVOIRE",
+   "expressions": [
+    "cote d ivoire"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$CAMEROUN",
+   "expressions": [
+    "cameroun"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$RDC",
+   "expressions": [
+    "rdc",
+    "republique democratique du congo"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$CANADA",
+   "expressions": [
+    "canada"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$CARNEY",
+   "expressions": [
+    "carney"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$QUÉBEC",
+   "expressions": [
+    "quebec"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$MEXIQUE",
+   "expressions": [
+    "mexique"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$BRÉSIL",
+   "expressions": [
+    "bresil"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$LULA",
+   "expressions": [
+    "lula"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$ARGENTINE",
+   "expressions": [
+    "argentine"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$ALLEMAGNE",
+   "expressions": [
+    "allemagne"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$ROYAUME-UNI",
+   "expressions": [
+    "royaume uni"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$ESPAGNE",
+   "expressions": [
+    "espagne"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$ITALIE",
+   "expressions": [
+    "italie"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$BELGIQUE",
+   "expressions": [
+    "belgique"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$SUISSE",
+   "expressions": [
+    "suisse"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$POLOGNE",
+   "expressions": [
+    "pologne"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$TURQUIE",
+   "expressions": [
+    "turquie"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$INDE",
+   "expressions": [
+    "inde"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$JAPON",
+   "expressions": [
+    "japon"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$CORÉE DU NORD",
+   "expressions": [
+    "coree du nord"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$ARMÉNIE",
+   "expressions": [
+    "armenie"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$HAÏTI",
+   "expressions": [
+    "haiti"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$ONU",
+   "expressions": [
+    "onu"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$OTAN",
+   "expressions": [
+    "otan"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$UNION EUROPÉENNE",
+   "expressions": [
+    "union europeenne"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$BCE",
+   "expressions": [
+    "bce"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$LAGARDE",
+   "expressions": [
+    "lagarde"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$FMI",
+   "expressions": [
+    "fmi"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$PAPE",
+   "expressions": [
+    "pape",
+    "leon xiv"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$COP31",
+   "expressions": [
+    "cop31",
+    "cop 31"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$CHARLES III",
+   "expressions": [
+    "charles iii"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$KATE MIDDLETON",
+   "expressions": [
+    "kate middleton"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$MEGHAN MARKLE",
+   "expressions": [
+    "meghan markle"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$MIDTERMS",
+   "expressions": [
+    "midterms"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$PENTAGONE",
+   "expressions": [
+    "pentagone"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$KREMLIN",
+   "expressions": [
+    "kremlin"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$MAISON BLANCHE",
+   "expressions": [
+    "maison blanche"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$ORMUZ",
+   "expressions": [
+    "ormuz"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$SAHEL",
+   "expressions": [
+    "sahel"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$FRANCOPHONIE",
+   "expressions": [
+    "francophonie"
+   ],
+   "cat": "monde"
+  },
+  {
+   "titre": "$BLACK FRIDAY",
+   "expressions": [
+    "black friday"
+   ],
+   "cat": "société"
+  },
+  {
+   "titre": "$NOËL",
+   "expressions": [
+    "noel"
+   ],
+   "cat": "société"
+  },
+  {
+   "titre": "$RETRAITES",
+   "expressions": [
+    "retraites",
+    "retraite"
+   ],
+   "cat": "société"
+  },
+  {
+   "titre": "$BUDGET",
+   "expressions": [
+    "budget"
+   ],
+   "cat": "société"
+  },
+  {
+   "titre": "$IMPÔTS",
+   "expressions": [
+    "impots",
+    "impot"
+   ],
+   "cat": "société"
+  },
+  {
+   "titre": "$GRÈVE",
+   "expressions": [
+    "greve"
+   ],
+   "cat": "société"
+  },
+  {
+   "titre": "$SMIC",
+   "expressions": [
+    "smic"
+   ],
+   "cat": "société"
+  },
+  {
+   "titre": "$CGT",
+   "expressions": [
+    "cgt"
+   ],
+   "cat": "société"
+  },
+  {
+   "titre": "$INFLATION",
+   "expressions": [
+    "inflation"
+   ],
+   "cat": "société"
+  },
+  {
+   "titre": "$CHÔMAGE",
+   "expressions": [
+    "chomage"
+   ],
+   "cat": "société"
+  },
+  {
+   "titre": "$IMMIGRATION",
+   "expressions": [
+    "immigration"
+   ],
+   "cat": "société"
+  },
+  {
+   "titre": "$POLICE",
+   "expressions": [
+    "police"
+   ],
+   "cat": "société"
+  },
+  {
+   "titre": "$JUSTICE",
+   "expressions": [
+    "justice"
+   ],
+   "cat": "société"
+  },
+  {
+   "titre": "$ÉCOLE",
+   "expressions": [
+    "ecole"
+   ],
+   "cat": "société"
+  },
+  {
+   "titre": "$PARCOURSUP",
+   "expressions": [
+    "parcoursup"
+   ],
+   "cat": "société"
+  },
+  {
+   "titre": "$HÔPITAL",
+   "expressions": [
+    "hopital"
+   ],
+   "cat": "société"
+  },
+  {
+   "titre": "$EHPAD",
+   "expressions": [
+    "ehpad"
+   ],
+   "cat": "société"
+  },
+  {
+   "titre": "$LOGEMENT",
+   "expressions": [
+    "logement"
+   ],
+   "cat": "société"
+  },
+  {
+   "titre": "$CARBURANT",
+   "expressions": [
+    "carburant",
+    "prix de l essence"
+   ],
+   "cat": "société"
+  },
+  {
+   "titre": "$TÉLÉTHON",
+   "expressions": [
+    "telethon"
+   ],
+   "cat": "société"
+  },
+  {
+   "titre": "$RESTOS DU CŒUR",
+   "expressions": [
+    "restos du coeur"
+   ],
+   "cat": "société"
+  },
+  {
+   "titre": "$MÉTÉO",
+   "expressions": [
+    "meteo"
+   ],
+   "cat": "société"
+  },
+  {
+   "titre": "$NEIGE",
+   "expressions": [
+    "neige"
+   ],
+   "cat": "société"
+  },
+  {
+   "titre": "$TEMPÊTE",
+   "expressions": [
+    "tempete"
+   ],
+   "cat": "société"
+  },
+  {
+   "titre": "$CLIMAT",
+   "expressions": [
+    "climat"
+   ],
+   "cat": "société"
+  },
+  {
+   "titre": "$AGRICULTEURS",
+   "expressions": [
+    "agriculteurs",
+    "agriculteur"
+   ],
+   "cat": "société"
+  },
+  {
+   "titre": "$COVID",
+   "expressions": [
+    "covid"
+   ],
+   "cat": "société"
+  },
+  {
+   "titre": "$EBOLA",
+   "expressions": [
+    "ebola"
+   ],
+   "cat": "société"
+  },
+  {
+   "titre": "$VACCIN",
+   "expressions": [
+    "vaccin"
+   ],
+   "cat": "société"
+  },
+  {
+   "titre": "$SÉCURITÉ SOCIALE",
+   "expressions": [
+    "securite sociale"
+   ],
+   "cat": "société"
+  },
+  {
+   "titre": "$SNCF",
+   "expressions": [
+    "sncf"
+   ],
+   "cat": "entreprises"
+  },
+  {
+   "titre": "$TGV",
+   "expressions": [
+    "tgv"
+   ],
+   "cat": "entreprises"
+  },
+  {
+   "titre": "$AIRBUS",
+   "expressions": [
+    "airbus"
+   ],
+   "cat": "entreprises"
+  },
+  {
+   "titre": "$RENAULT",
+   "expressions": [
+    "renault"
+   ],
+   "cat": "entreprises"
+  },
+  {
+   "titre": "$STELLANTIS",
+   "expressions": [
+    "stellantis"
+   ],
+   "cat": "entreprises"
+  },
+  {
+   "titre": "$TOTALENERGIES",
+   "expressions": [
+    "totalenergies"
+   ],
+   "cat": "entreprises"
+  },
+  {
+   "titre": "$LVMH",
+   "expressions": [
+    "lvmh"
+   ],
+   "cat": "entreprises"
+  },
+  {
+   "titre": "$CARREFOUR",
+   "expressions": [
+    "carrefour"
+   ],
+   "cat": "entreprises"
+  },
+  {
+   "titre": "$LECLERC",
+   "expressions": [
+    "leclerc"
+   ],
+   "cat": "entreprises"
+  },
+  {
+   "titre": "$LIDL",
+   "expressions": [
+    "lidl"
+   ],
+   "cat": "entreprises"
+  },
+  {
+   "titre": "$INTERMARCHÉ",
+   "expressions": [
+    "intermarche"
+   ],
+   "cat": "entreprises"
+  },
+  {
+   "titre": "$AUCHAN",
+   "expressions": [
+    "auchan"
+   ],
+   "cat": "entreprises"
+  },
+  {
+   "titre": "$ORANGE",
+   "expressions": [
+    "orange"
+   ],
+   "cat": "entreprises"
+  },
+  {
+   "titre": "$FREE",
+   "expressions": [
+    "free",
+    "freebox"
+   ],
+   "cat": "entreprises"
+  },
+  {
+   "titre": "$LA POSTE",
+   "expressions": [
+    "la poste"
+   ],
+   "cat": "entreprises"
+  },
+  {
+   "titre": "$CAC 40",
+   "expressions": [
+    "cac 40"
+   ],
+   "cat": "entreprises"
+  },
+  {
+   "titre": "$WALL STREET",
+   "expressions": [
+    "wall street"
+   ],
+   "cat": "entreprises"
+  },
+  {
+   "titre": "$BOURSE DE PARIS",
+   "expressions": [
+    "bourse de paris"
+   ],
+   "cat": "entreprises"
+  },
+  {
+   "titre": "$IA",
+   "expressions": [
+    "intelligence artificielle",
+    "ia"
+   ],
+   "cat": "tech"
+  },
+  {
+   "titre": "$CHATGPT",
+   "expressions": [
+    "chatgpt"
+   ],
+   "cat": "tech"
+  },
+  {
+   "titre": "$OPENAI",
+   "expressions": [
+    "openai"
+   ],
+   "cat": "tech"
+  },
+  {
+   "titre": "$ANTHROPIC",
+   "expressions": [
+    "anthropic"
+   ],
+   "cat": "tech"
+  },
+  {
+   "titre": "$GEMINI",
+   "expressions": [
+    "gemini"
+   ],
+   "cat": "tech"
+  },
+  {
+   "titre": "$NVIDIA",
+   "expressions": [
+    "nvidia"
+   ],
+   "cat": "tech"
+  },
+  {
+   "titre": "$JENSEN HUANG",
+   "expressions": [
+    "jensen huang"
+   ],
+   "cat": "tech"
+  },
+  {
+   "titre": "$APPLE",
+   "expressions": [
+    "apple"
+   ],
+   "cat": "tech"
+  },
+  {
+   "titre": "$IPHONE",
+   "expressions": [
+    "iphone"
+   ],
+   "cat": "tech"
+  },
+  {
+   "titre": "$GOOGLE",
+   "expressions": [
+    "google"
+   ],
+   "cat": "tech"
+  },
+  {
+   "titre": "$MICROSOFT",
+   "expressions": [
+    "microsoft"
+   ],
+   "cat": "tech"
+  },
+  {
+   "titre": "$WINDOWS",
+   "expressions": [
+    "windows"
+   ],
+   "cat": "tech"
+  },
+  {
+   "titre": "$AMAZON",
+   "expressions": [
+    "amazon"
+   ],
+   "cat": "tech"
+  },
+  {
+   "titre": "$META",
+   "expressions": [
+    "meta",
+    "facebook",
+    "instagram"
+   ],
+   "cat": "tech"
+  },
+  {
+   "titre": "$TIKTOK",
+   "expressions": [
+    "tiktok"
+   ],
+   "cat": "tech"
+  },
+  {
+   "titre": "$TESLA",
+   "expressions": [
+    "tesla"
+   ],
+   "cat": "tech"
+  },
+  {
+   "titre": "$ELON MUSK",
+   "expressions": [
+    "elon musk",
+    "musk"
+   ],
+   "cat": "tech"
+  },
+  {
+   "titre": "$SPACEX",
+   "expressions": [
+    "spacex"
+   ],
+   "cat": "tech"
+  },
+  {
+   "titre": "$SAMSUNG",
+   "expressions": [
+    "samsung"
+   ],
+   "cat": "tech"
+  },
+  {
+   "titre": "$XIAOMI",
+   "expressions": [
+    "xiaomi"
+   ],
+   "cat": "tech"
+  },
+  {
+   "titre": "$BYD",
+   "expressions": [
+    "byd"
+   ],
+   "cat": "tech"
+  },
+  {
+   "titre": "$BITCOIN",
+   "expressions": [
+    "bitcoin"
+   ],
+   "cat": "tech"
+  },
+  {
+   "titre": "$CRYPTO",
+   "expressions": [
+    "crypto",
+    "cryptomonnaie"
+   ],
+   "cat": "tech"
+  },
+  {
+   "titre": "$BINANCE",
+   "expressions": [
+    "binance"
+   ],
+   "cat": "tech"
+  },
+  {
+   "titre": "$GTA VI",
+   "expressions": [
+    "gta vi",
+    "gta 6"
+   ],
+   "cat": "tech"
+  },
+  {
+   "titre": "$PS5",
+   "expressions": [
+    "ps5",
+    "playstation"
+   ],
+   "cat": "tech"
+  },
+  {
+   "titre": "$NINTENDO",
+   "expressions": [
+    "nintendo"
+   ],
+   "cat": "tech"
+  },
+  {
+   "titre": "$NETFLIX",
+   "expressions": [
+    "netflix"
+   ],
+   "cat": "culture"
+  },
+  {
+   "titre": "$DISNEY",
+   "expressions": [
+    "disney"
+   ],
+   "cat": "culture"
+  },
+  {
+   "titre": "$STAR ACADEMY",
+   "expressions": [
+    "star academy"
+   ],
+   "cat": "culture"
+  },
+  {
+   "titre": "$MISS FRANCE",
+   "expressions": [
+    "miss france"
+   ],
+   "cat": "culture"
+  },
+  {
+   "titre": "$JAMES BOND",
+   "expressions": [
+    "james bond"
+   ],
+   "cat": "culture"
+  },
+  {
+   "titre": "$HUNGER GAMES",
+   "expressions": [
+    "hunger games"
+   ],
+   "cat": "culture"
+  },
+  {
+   "titre": "$TF1",
+   "expressions": [
+    "tf1"
+   ],
+   "cat": "culture"
+  },
+  {
+   "titre": "$CNEWS",
+   "expressions": [
+    "cnews"
+   ],
+   "cat": "culture"
+  },
+  {
+   "titre": "$BFMTV",
+   "expressions": [
+    "bfmtv",
+    "bfm"
+   ],
+   "cat": "culture"
+  },
+  {
+   "titre": "$HANOUNA",
+   "expressions": [
+    "hanouna"
+   ],
+   "cat": "culture"
+  },
+  {
+   "titre": "$DEPARDIEU",
+   "expressions": [
+    "depardieu"
+   ],
+   "cat": "culture"
+  },
+  {
+   "titre": "$CÉLINE DION",
+   "expressions": [
+    "celine dion"
+   ],
+   "cat": "culture"
+  },
+  {
+   "titre": "$PATRICK BRUEL",
+   "expressions": [
+    "patrick bruel"
+   ],
+   "cat": "culture"
+  },
+  {
+   "titre": "$SOPHIE MARCEAU",
+   "expressions": [
+    "sophie marceau"
+   ],
+   "cat": "culture"
+  },
+  {
+   "titre": "$BRIGITTE BARDOT",
+   "expressions": [
+    "brigitte bardot"
+   ],
+   "cat": "culture"
+  },
+  {
+   "titre": "$ROBERT PATTINSON",
+   "expressions": [
+    "robert pattinson"
+   ],
+   "cat": "culture"
+  },
+  {
+   "titre": "$GONCOURT",
+   "expressions": [
+    "goncourt"
+   ],
+   "cat": "culture"
+  },
+  {
+   "titre": "$LOUVRE",
+   "expressions": [
+    "louvre"
+   ],
+   "cat": "culture"
+  },
+  {
+   "titre": "$CANNES",
+   "expressions": [
+    "festival de cannes"
+   ],
+   "cat": "culture"
+  },
+  {
+   "titre": "$HALLOWEEN",
+   "expressions": [
+    "halloween"
+   ],
+   "cat": "culture"
+  },
+  {
+   "titre": "$ASTÉRIX",
+   "expressions": [
+    "asterix"
+   ],
+   "cat": "culture"
+  },
+  {
+   "titre": "$MBAPPÉ",
+   "expressions": [
+    "mbappe"
+   ],
+   "cat": "sport"
+  },
+  {
+   "titre": "$PSG",
+   "expressions": [
+    "psg",
+    "paris saint germain",
+    "paris sg"
+   ],
+   "cat": "sport"
+  },
+  {
+   "titre": "$OM",
+   "expressions": [
+    "olympique de marseille",
+    "om"
+   ],
+   "cat": "sport"
+  },
+  {
+   "titre": "$OL",
+   "expressions": [
+    "olympique lyonnais",
+    "ol"
+   ],
+   "cat": "sport"
+  },
+  {
+   "titre": "$LOSC",
+   "expressions": [
+    "losc"
+   ],
+   "cat": "sport"
+  },
+  {
+   "titre": "$RC LENS",
+   "expressions": [
+    "rc lens"
+   ],
+   "cat": "sport"
+  },
+  {
+   "titre": "$AS MONACO",
+   "expressions": [
+    "as monaco"
+   ],
+   "cat": "sport"
+  },
+  {
+   "titre": "$BLEUS",
+   "expressions": [
+    "equipe de france",
+    "les bleus"
+   ],
+   "cat": "sport"
+  },
+  {
+   "titre": "$DESCHAMPS",
+   "expressions": [
+    "deschamps"
+   ],
+   "cat": "sport"
+  },
+  {
+   "titre": "$ZIDANE",
+   "expressions": [
+    "zidane"
+   ],
+   "cat": "sport"
+  },
+  {
+   "titre": "$REAL MADRID",
+   "expressions": [
+    "real madrid"
+   ],
+   "cat": "sport"
+  },
+  {
+   "titre": "$BARÇA",
+   "expressions": [
+    "barca",
+    "fc barcelone"
+   ],
+   "cat": "sport"
+  },
+  {
+   "titre": "$MANCHESTER UNITED",
+   "expressions": [
+    "manchester united"
+   ],
+   "cat": "sport"
+  },
+  {
+   "titre": "$LIGUE 1",
+   "expressions": [
+    "ligue 1"
+   ],
+   "cat": "sport"
+  },
+  {
+   "titre": "$LIGUE DES CHAMPIONS",
+   "expressions": [
+    "ligue des champions"
+   ],
+   "cat": "sport"
+  },
+  {
+   "titre": "$COUPE DE FRANCE",
+   "expressions": [
+    "coupe de france"
+   ],
+   "cat": "sport"
+  },
+  {
+   "titre": "$BALLON D'OR",
+   "expressions": [
+    "ballon d or"
+   ],
+   "cat": "sport"
+  },
+  {
+   "titre": "$XV DE FRANCE",
+   "expressions": [
+    "xv de france"
+   ],
+   "cat": "sport"
+  },
+  {
+   "titre": "$DUPONT",
+   "expressions": [
+    "antoine dupont"
+   ],
+   "cat": "sport"
+  },
+  {
+   "titre": "$TEDDY RINER",
+   "expressions": [
+    "riner"
+   ],
+   "cat": "sport"
+  },
+  {
+   "titre": "$WEMBANYAMA",
+   "expressions": [
+    "wembanyama"
+   ],
+   "cat": "sport"
+  },
+  {
+   "titre": "$ROUTE DU RHUM",
+   "expressions": [
+    "route du rhum"
+   ],
+   "cat": "sport"
+  },
+  {
+   "titre": "$TOUR DE FRANCE",
+   "expressions": [
+    "tour de france"
+   ],
+   "cat": "sport"
+  },
+  {
+   "titre": "$JO 2030",
+   "expressions": [
+    "jo 2030",
+    "jeux olympiques d hiver"
+   ],
+   "cat": "sport"
+  },
+  {
+   "titre": "$CAN",
+   "expressions": [
+    "coupe d afrique des nations"
+   ],
+   "cat": "sport"
+  },
+  {
+   "titre": "$COUPE DU MONDE",
+   "expressions": [
+    "coupe du monde"
+   ],
+   "cat": "sport"
+  }
+ ]
+}

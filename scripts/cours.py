@@ -127,7 +127,6 @@ def main():
         json.dump({"maj": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
                    "dernier_lot": ts[-1], "debut": premiere.strftime("%Y-%m-%dT%H:00Z"),
                    "pas": "1h", "titres": sortie}, f, ensure_ascii=False, separators=(",", ":"))
-    pousser_supabase(sortie)
     top = sorted(sortie.items(), key=lambda x: -(x[1]["var24h"] or 0))[:5]
     print(f"{len(sortie)} titres cotés sur {len(ts)} lots. Plus fortes hausses 24 h :")
     for t, s in top:

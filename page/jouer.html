@@ -11,6 +11,7 @@
 :root{--bg:#FAF8F3;--card:#FFFFFF;--ink:#191523;--muted:#6A6477;--line:#E2DED2;--soft:#F1EEE6;--violet:#6D4AFF;--lime:#D9F24B;--up:#0C8F57;--down:#CE2F4C;--mono:'IBM Plex Mono',monospace;color-scheme:light}
 @media (prefers-color-scheme:dark){:root{--bg:#15121D;--card:#1F1A2B;--ink:#F1EEF8;--muted:#A49DB5;--line:#2E2840;--soft:#2A2440;--violet:#9D82FF;--up:#3FD68F;--down:#FF6D85;color-scheme:dark}}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Instrument Sans',system-ui,sans-serif;padding:0 max(16px,env(safe-area-inset-left)) 40px}
 .wrap{max-width:640px;margin:0 auto}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0 10px}
@@ -52,6 +53,7 @@ input:focus{outline:2px solid var(--violet);outline-offset:1px}
 .detail .prix{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:28px}
 .detail svg{display:block;width:100%;height:auto;margin:8px 0}
 .choix{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.choix button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .choix button{min-height:38px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-family:var(--mono);font-size:13px;font-weight:600}
 .actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .actions .btn{flex:1 1 140px}
@@ -108,9 +110,14 @@ input:focus{outline:2px solid var(--violet);outline-offset:1px}
     </div>
 
     <div id="r-cote">
+      <label for="cherche" style="margin-top:0">Chercher un titre, ou coter n'importe quel nom de l'actu</label>
+      <input id="cherche" type="search" autocomplete="off" placeholder="ex. Mbappé, Bitcoin, Lecornu…" maxlength="40">
+      <div id="coter-zone" style="margin:8px 0 4px" hidden><button type="button" class="btn violet large" id="b-coter" style="margin-top:0"></button></div>
+      <div class="choix" id="cats" role="group" aria-label="Catégories" style="margin:10px 0 12px"></div>
       <div class="carte detail" id="detail" hidden>
         <div class="tete"><h2 id="d-nom"></h2><div><span class="prix" id="d-prix"></span> <span id="d-var" style="font-family:var(--mono);font-weight:600"></span></div></div>
         <svg id="d-svg" viewBox="0 0 600 150" role="img" aria-label="Cours presse sur 7 jours"></svg>
+        <div class="cat" id="d-meta" style="font-family:var(--mono);font-size:11px;color:var(--muted)"></div>
         <div id="d-tenue"></div>
         <label for="montant">Montant à investir (points)</label>
         <input id="montant" type="number" inputmode="numeric" min="10" step="10" placeholder="ex. 1000">
@@ -151,7 +158,8 @@ const fmt = v => v == null ? '—' : Math.round(v).toLocaleString('fr-FR');
 const pct = v => v == null ? '—' : (v >= 0 ? '▲ +' : '▼ −') + Math.abs(v * 100).toLocaleString('fr-FR', {maximumFractionDigits: 1}) + ' %';
 const cls = v => v == null ? '' : v >= 0 ? 'up' : 'down';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-let sb, moi = null, cotes = [], porte = [], series = {}, sel = null, vue = 'cote', inscription = false, minuteur;
+let sb, moi = null, cotes = [], porte = [], series = {}, sel = null, vue = 'cote', inscription = false, minuteur, cat = 'tout';
+const norm = s => ' ' + s.toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
 
 function dire(t) { const m = $('message'); m.textContent = t; m.hidden = false; clearTimeout(dire.t); dire.t = setTimeout(() => m.hidden = true, 4200); }
 function montrer(v) { for (const id of ['v-connexion', 'v-jeu', 'v-config']) $(id).hidden = id !== v; $('deco').hidden = v !== 'v-jeu'; }
@@ -195,6 +203,7 @@ async function charger() {
     sb.from('joueurs').select('pseudo, solde').eq('id', moi.id).maybeSingle()
   ]);
   if (c.error || p.error) return dire('Connexion au jeu impossible pour le moment.');
+  series = {};
   cotes = c.data.sort((a, b) => (b.var24h ?? -9) - (a.var24h ?? -9));
   porte = p.data;
   moi.pseudo = j.data?.pseudo; moi.solde = j.data?.solde ?? 0;
@@ -203,8 +212,11 @@ async function charger() {
   if (!sel && cotes.length) sel = cotes[0].titre;
   afficher();
 }
-async function chargerSeries() {
-  try { const d = await (await fetch('cours.json', {cache: 'no-store'})).json(); for (const [t, x] of Object.entries(d.titres)) series[t] = x.serie; } catch (e) {}
+async function chargerSerie(t) {
+  if (series[t]) return;
+  const depuis = new Date(Date.now() - 8 * 86400e3).toISOString();
+  const r = await sb.from('historique').select('prix').eq('titre', t).gte('heure', depuis).order('heure');
+  if (!r.error) { series[t] = r.data.map(x => Number(x.prix)); if (t === sel) $('d-svg').innerHTML = courbe(series[t]); }
 }
 
 // ───── Affichage ─────
@@ -219,11 +231,30 @@ document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { vue = b.d
 
 function liste() {
   const detenus = new Set(porte.map(x => x.titre));
-  $('l-cote').innerHTML = cotes.map(c => `<button type="button" class="ligne" data-t="${esc(c.titre)}" aria-current="${c.titre === sel}">
+  const q = $('cherche').value.trim(), nq = norm(q);
+  const cats = ['tout', ...new Set(cotes.map(c => c.cat))];
+  $('cats').innerHTML = cats.map(c => `<button type="button" data-c="${esc(c)}" aria-pressed="${c === cat}">${c === 'tout' ? 'Tout' : esc(c[0].toUpperCase() + c.slice(1))}</button>`).join('');
+  document.querySelectorAll('#cats button').forEach(b => b.onclick = () => { cat = b.dataset.c; liste(); });
+  const vus = cotes.filter(c => (cat === 'tout' || c.cat === cat) && (!q || norm(c.titre.slice(1)).includes(nq.trim() ? nq.slice(0, -1) : nq)));
+  const exact = q && cotes.some(c => norm(c.titre.slice(1)) === nq);
+  $('coter-zone').hidden = !(q.length >= 2 && !exact);
+  $('b-coter').textContent = `Coter « ${q} » maintenant`;
+  $('l-cote').innerHTML = (vus.length ? '' : (q ? '<div class="vide">Aucun titre coté ne correspond. Touche le bouton violet pour le coter à partir de la presse des 30 derniers jours.</div>' : '')) + vus.map(c => `<button type="button" class="ligne" data-t="${esc(c.titre)}" aria-current="${c.titre === sel}">
     <span class="g"><span class="nom">${esc(c.titre)}${detenus.has(c.titre) ? '<span class="puce">détenu</span>' : ''}</span><span class="cat">${esc(c.cat)} · ${c.mentions24h ?? 0} articles/24 h</span></span>
     <span class="v">${fmt(c.prix)}<small class="${cls(c.var24h)}">${pct(c.var24h)}</small></span></button>`).join('');
   document.querySelectorAll('#l-cote .ligne').forEach(b => b.onclick = () => { sel = b.dataset.t; liste(); detail(); $('detail').scrollIntoView({behavior: 'smooth', block: 'nearest'}); });
 }
+$('cherche').oninput = () => liste();
+$('b-coter').onclick = async () => {
+  const q = $('cherche').value.trim(); if (q.length < 2) return;
+  $('b-coter').disabled = true; $('b-coter').textContent = 'Recherche dans la presse…';
+  const r = await sb.rpc('coter', {x: q});
+  $('b-coter').disabled = false;
+  if (r.error) { dire(r.error.message); liste(); return; }
+  dire(r.data.nouveau ? `${r.data.titre} est coté : ${r.data.articles} articles en 30 jours.` : `${r.data.titre} est déjà coté.`);
+  sel = r.data.titre; $('cherche').value = ''; cat = 'tout';
+  await charger(); $('detail').scrollIntoView({behavior: 'smooth', block: 'nearest'});
+};
 
 function courbe(s) {
   if (!s || s.length < 2) return '';
@@ -239,7 +270,8 @@ function detail() {
   const p = porte.find(x => x.titre === sel);
   $('d-nom').textContent = c.titre; $('d-prix').textContent = fmt(c.prix);
   $('d-var').textContent = pct(c.var24h); $('d-var').className = cls(c.var24h);
-  $('d-svg').innerHTML = courbe(series[c.titre]);
+  $('d-svg').innerHTML = courbe(series[c.titre]); chargerSerie(c.titre);
+  $('d-meta').textContent = `${c.cat} · ${c.mentions24h ?? 0} articles en 24 h · courbe sur 7 jours`;
   if (p) {
     const pv = p.valeur - p.investi;
     $('d-tenue').innerHTML = `<div class="tenue"><div>Investi<b>${fmt(p.investi)}</b></div><div>Valeur<b>${fmt(p.valeur)}</b></div><div>Résultat<b class="${cls(pv)}">${pv >= 0 ? '+' : '−'}${fmt(Math.abs(pv))}</b></div></div>`;
@@ -290,7 +322,7 @@ else {
       if (moi?.id === session.user.id) return;          // simple rafraîchissement de session
       clearInterval(minuteur);
       moi = {id: session.user.id}; montrer('v-jeu');
-      chargerSeries().then(() => detail()); charger();
+      charger();
       minuteur = setInterval(charger, 60000);
     } else { clearInterval(minuteur); moi = null; montrer('v-connexion'); modeAuth(false); }
   });

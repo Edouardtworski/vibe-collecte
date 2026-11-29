@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""Envoie les titres de presse au jeu (Supabase) et fait recalculer les cours.
+
+À chaque passage :
+  1. demande à Supabase le dernier lot (quart d'heure) qu'il a déjà ;
+  2. envoie tous les lots plus récents présents dans donnees/ (au premier passage : les 30 jours) ;
+  3. appelle maj_titres() : chaque titre coté avance d'autant de lots (formule F6), et la presse
+     de plus de 30 jours est effacée.
+
+Le texte envoyé est le titre de l'article « normalisé » (minuscules, sans accents, mots séparés
+par une espace, une espace au début et à la fin), pour chercher un nom en mots entiers.
+Secrets requis : SUPABASE_URL, SUPABASE_SERVICE_KEY. Sans eux, le script ne fait rien.
+"""
+import csv
+import glob
+import gzip
+import json
+import os
+import re
+import sys
+import time
+import unicodedata
+import urllib.error
+import urllib.parse
+import urllib.request
+from collections import defaultdict
+from datetime import datetime, timezone
+
+DATA = "donnees"
+LOT_PAR_ENVOI = 2000
+LIGATURES = str.maketrans({"œ": "oe", "æ": "ae", "ß": "ss", "’": " ", "'": " "})
+
+
+def norm(s):
+    s = unicodedata.normalize("NFD", s.lower().translate(LIGATURES))
+    s = "".join(c for c in s if unicodedata.category(c) != "Mn")
+    return " " + re.sub(r"[^a-z0-9]+", " ", s).strip() + " "
+
+
+def iso(lot):
+    return datetime.strptime(lot, "%Y%m%d%H%M%S").replace(tzinfo=timezone.utc).isoformat()
+
+
+class Supabase:
+    def __init__(self, url, cle):
+        self.url, self.cle = url.rstrip("/"), cle
+
+    def appel(self, methode, chemin, corps=None, prefer=None, essais=3):
+        entetes = {"apikey": self.cle, "Content-Type": "application/json"}
+        if self.cle.startswith("eyJ"):
+            entetes["Authorization"] = "Bearer " + self.cle
+        if prefer:
+            entetes["Prefer"] = prefer
+        data = None if corps is None else json.dumps(corps).encode()
+        for i in range(essais):
+            req = urllib.request.Request(self.url + chemin, data=data, headers=entetes, method=methode)
+            try:
+                with urllib.request.urlopen(req, timeout=120) as r:
+                    txt = r.read().decode()
+                    return json.loads(txt) if txt.strip() else None
+            except urllib.error.HTTPError as e:
+                msg = e.read()[:400]
+                if e.code < 500 or i == essais - 1:
+                    raise RuntimeError(f"Supabase {methode} {chemin} : HTTP {e.code} {msg!r}")
+            except urllib.error.URLError as e:
+                if i == essais - 1:
+                    raise
+            time.sleep(3 * (i + 1))
+
+
+def main():
+    url, cle = os.environ.get("SUPABASE_URL", ""), os.environ.get("SUPABASE_SERVICE_KEY", "")
+    if not url or not cle:
+        print("Supabase non configuré : titres de presse non envoyés au jeu.")
+        return
+    sb = Supabase(url, cle)
+
+    dernier = sb.appel("GET", "/rest/v1/presse_lots?select=lot&order=lot.desc&limit=1")
+    depuis = dernier[0]["lot"] if dernier else None
+    depuis_cle = datetime.fromisoformat(depuis).strftime("%Y%m%d%H%M%S") if depuis else "0"
+    print(f"Supabase a la presse jusqu'au lot {depuis or '(aucun)'}")
+
+    lots_connus = set()
+    with open(os.path.join(DATA, "lots.csv"), encoding="utf-8") as f:
+        for row in csv.reader(f):
+            if row and row[0].isdigit():
+                lots_connus.add(row[0])
+
+    textes = defaultdict(list)
+    for chemin in sorted(glob.glob(os.path.join(DATA, "titres-*.tsv.gz"))):
+        jour = os.path.basename(chemin)[7:17].replace("-", "")
+        if jour + "235959" <= depuis_cle:
+            continue
+        with gzip.open(chemin, "rt", encoding="utf-8") as f:
+            for ligne in f:
+                p = ligne.rstrip("\n").split("\t")
+                if len(p) >= 4 and p[0] in lots_connus and p[0] > depuis_cle:
+                    textes[p[0]].append(norm(p[3]))
+
+    nouveaux = sorted(textes)
+    if not nouveaux:
+        print("Aucun nouveau lot à envoyer.")
+    else:
+        # efface d'éventuels restes d'un passage interrompu (titres envoyés, lot pas encore déclaré)
+        sb.appel("DELETE", "/rest/v1/presse?lot=gt." + (urllib.parse.quote(depuis) if depuis else "1970-01-01T00:00:00Z"),
+                 prefer="return=minimal")
+    lignes, n_lignes = [], 0
+    for i, lot in enumerate(nouveaux):
+        lignes += [{"lot": iso(lot), "texte": t} for t in textes[lot]]
+        if len(lignes) >= LOT_PAR_ENVOI or i == len(nouveaux) - 1:
+            sb.appel("POST", "/rest/v1/presse", lignes, prefer="return=minimal")
+            n_lignes += len(lignes)
+            lignes = []
+    # les lots ne sont déclarés qu'une fois tous leurs titres envoyés
+    for i in range(0, len(nouveaux), 500):
+        tranche = nouveaux[i:i + 500]
+        sb.appel("POST", "/rest/v1/presse_lots?on_conflict=lot",
+                 [{"lot": iso(l), "volume": len(textes[l])} for l in tranche],
+                 prefer="resolution=merge-duplicates,return=minimal")
+    if nouveaux:
+        print(f"Envoyé au jeu : {len(nouveaux)} lots, {n_lignes} titres de presse.")
+
+    # recalcul des cours : un titre à la fois pour rester sous les délais de Supabase
+    titres = sb.appel("GET", "/rest/v1/titres?select=titre&order=titre")
+    t0 = time.time()
+    try:
+        sb.appel("POST", "/rest/v1/rpc/avancer_tous", {}, essais=1)
+    except Exception as e:                  # délai dépassé : on repasse titre par titre
+        print(f"avancer_tous : {e} ; reprise titre par titre")
+        for t in titres:
+            sb.appel("POST", "/rest/v1/rpc/avancer_titre", {"t": t["titre"]})
+    sb.appel("POST", "/rest/v1/rpc/nettoyer_presse", {})
+    print(f"{len(titres)} titres recalculés en {time.time() - t0:.0f} s.")
+
+    # pré-remplissage : titres de depart.json pas encore cotés
+    if os.path.exists("depart.json"):
+        connus = {t["titre"] for t in titres}
+        depart = json.load(open("depart.json", encoding="utf-8"))["titres"]
+        a_creer = [d for d in depart if d["titre"] not in connus]
+        for d in a_creer[:400]:
+            try:
+                sb.appel("POST", "/rest/v1/rpc/creer_titre", d)
+            except RuntimeError as e:
+                print(f"  {d['titre']} : {e}")
+        if a_creer:
+            print(f"Pré-remplissage : {min(len(a_creer), 400)} titres créés.")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as e:                 # le jeu ne doit jamais bloquer la collecte
+        print(f"Envoi au jeu en échec : {e}", file=sys.stderr)
