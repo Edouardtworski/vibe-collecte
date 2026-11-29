@@ -6,7 +6,9 @@ on:
   workflow_dispatch:            # bouton « Run workflow » pour lancer à la main
 
 permissions:
-  contents: write               # nécessaire pour mettre à jour la release « donnees »
+  contents: write               # mettre à jour la release « donnees »
+  pages: write                  # publier la page de cote
+  id-token: write
 
 concurrency:
   group: collecte               # jamais deux passages en même temps
@@ -15,7 +17,10 @@ concurrency:
 jobs:
   collecte:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
+    environment:
+      name: github-pages
+      url: ${{ steps.publication.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - name: Récupérer l'amorce (historique du PC, utilisée une seule fois)
@@ -30,3 +35,18 @@ jobs:
           STRILLO_MAX_LOTS: "60"
           STRILLO_FENETRE_JOURS: "30"
         run: python3 scripts/collecte.py
+      - name: Calculer les cours (formule F6)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/cours.py
+          cp page/index.html site/index.html
+      - name: Préparer la page de cote
+        uses: actions/upload-pages-artifact@v3
+        continue-on-error: true
+        with:
+          path: site
+      - name: Publier la page de cote
+        id: publication
+        uses: actions/deploy-pages@v4
+        continue-on-error: true       # tant que GitHub Pages n'est pas activé, la collecte continue
