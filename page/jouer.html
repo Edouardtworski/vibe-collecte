@@ -447,7 +447,7 @@ body.sombre .majb b{color:var(--lime)}
       <span style="flex:1 1 auto;font-size:13px;color:var(--gris)">Faire venir la famille</span>
       <span style="font-weight:700;font-size:13px;color:var(--violet)">Copier le lien</span>
     </button>
-    <p style="font-size:12px;color:var(--gris);padding:14px 4px 0;line-height:1.5">Classement sur la valeur totale : points disponibles + ce que tu détiens, au prix auquel tu pourrais le revendre.</p>
+    <p style="font-size:12px;color:var(--gris);padding:14px 4px 0;line-height:1.5">Classement sur la valeur totale : points disponibles + ce que tu détiens, au prix auquel tu pourrais le revendre. Touche un joueur pour voir son portefeuille.</p>
   </section>
 
   <!-- 11 · Mon compte -->
@@ -471,6 +471,10 @@ body.sombre .majb b{color:var(--lime)}
     <div class="bloc">
       <h3>MES STATS</h3>
       <div class="stats" id="k-stats"></div>
+    </div>
+    <div class="bloc">
+      <h3 style="display:flex;align-items:center;gap:8px">PORTEFEUILLE MASQUÉ <span class="puce" style="font-size:9.5px;padding:2px 8px">PREMIUM · OFFERT PENDANT LA BÊTA</span></h3>
+      <label style="display:flex;align-items:center;gap:12px;cursor:pointer"><input type="checkbox" id="k-masque" style="width:22px;height:22px;accent-color:var(--violet)"><span style="font-size:14px;line-height:1.45">Les autres joueurs ne voient ni mes positions ni mes coups, seulement mon pseudo, mon rang et ma valeur totale.</span></label>
     </div>
     <div class="bloc">
       <h3>MON PSEUDO</h3>
@@ -507,6 +511,23 @@ body.sombre .majb b{color:var(--lime)}
       <button type="button" class="lien" id="k-suppr" style="color:var(--down);font-size:13px">Supprimer mon compte</button>
       <div id="k-suppr-conf" hidden style="text-align:center;font-size:13px;color:var(--down);padding:4px 8px 10px">Ton compte, tes positions et tes ordres seront effacés définitivement.<br><button type="button" class="btn petit" id="k-suppr-ok" style="background:var(--down);color:#fff;margin:10px auto 0">Oui, supprimer définitivement</button></div>
     </div>
+  </section>
+
+  <!-- Fiche d'un joueur -->
+  <section class="ecran pad" id="e-joueur" hidden>
+    <div class="tete" style="justify-content:flex-start">
+      <button type="button" class="retour" data-retour aria-label="Retour au classement"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><polyline points="14,5 7,12 14,19"/></svg></button>
+      <div style="font-family:var(--titre);font-weight:800;font-size:22px">Joueur</div>
+    </div>
+    <div class="carte-noire" style="display:flex;align-items:center;gap:16px">
+      <div class="moi-av" id="jo-av" style="width:64px;height:64px;font-size:20px;border-color:#191523;box-shadow:none"></div>
+      <div style="min-width:0">
+        <div class="nom" id="jo-pseudo" style="font-family:var(--titre);font-weight:800;font-size:22px;color:#F1EEF8"></div>
+        <div id="jo-info" style="font-family:var(--mono);font-size:11px;color:var(--gris2);margin-top:4px"></div>
+      </div>
+      <div style="margin-left:auto;text-align:right"><div class="gros" id="jo-total" style="font-size:24px"></div><div id="jo-perf" style="font-family:var(--mono);font-size:12px;font-weight:600"></div></div>
+    </div>
+    <div id="jo-corps"></div>
   </section>
 
   <!-- Comment sont calculés les cours -->
@@ -568,7 +589,7 @@ const nom = t => String(t).replace(/^\$/, '');          // le $ reste dans la ba
 const norm = s => ' ' + s.toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
 const DEPART = 10000;
 const ECRANS_SOMBRES = ['connexion', 'ordre', 'confirm', 'config'];
-const ECRANS_NAV = ['marche', 'recherche', 'titre', 'portefeuille', 'ligue', 'compte', 'calcul'];
+const ECRANS_NAV = ['marche', 'recherche', 'titre', 'portefeuille', 'ligue', 'compte', 'calcul', 'joueur'];
 
 let sb, moi = null, cotes = [], porte = [], ordres = [], classement = [], sel = null, sens = 'achat', plage = 'h24', histo = {}, mini = {}, ouverte = null, derniere = null, inscription = false, minuteur, montant = 1000;
 try { sel = sessionStorage.getItem('strillo-sel'); } catch (e) {}
@@ -592,13 +613,13 @@ function afficher() {
   document.body.classList.toggle('sombre', ECRANS_SOMBRES.includes(e));
   const nav = !!moi && ECRANS_NAV.includes(e);
   $('nav').hidden = !nav; document.body.classList.toggle('sans-nav', !nav);
-  const onglet = e === 'recherche' || e === 'titre' ? 'marche' : e;
+  const onglet = e === 'recherche' || e === 'titre' ? 'marche' : e === 'joueur' ? 'ligue' : e;
   document.querySelectorAll('nav.onglets a').forEach(a => a.setAttribute('aria-current', a.dataset.o === onglet ? 'page' : 'false'));
   $('bande').hidden = !moi; $('majb').hidden = !moi; if (moi) requestAnimationFrame(ajusterBande);
   document.querySelector('meta[name=theme-color]').content = ECRANS_SOMBRES.includes(e) ? '#191523' : '#FAF8F3';
   if (afficher.dernier !== e) window.scrollTo(0, 0);
   afficher.dernier = e;
-  ({marche: vMarche, recherche: vRecherche, titre: vTitre, ordre: vOrdre, confirm: vConfirm, portefeuille: vPorte, ligue: vLigue, compte: vCompte}[e] || (() => {}))();
+  ({marche: vMarche, recherche: vRecherche, titre: vTitre, ordre: vOrdre, confirm: vConfirm, portefeuille: vPorte, ligue: vLigue, compte: vCompte, joueur: vJoueur}[e] || (() => {}))();
 }
 
 // ───── Connexion ─────
@@ -635,13 +656,13 @@ async function charger() {
   const [c, p, j, o, l] = await Promise.all([
     sb.from('cotes').select('*'),
     sb.rpc('mon_portefeuille'),
-    sb.from('joueurs').select('pseudo, solde, avatar, cree_le').eq('id', moi.id).maybeSingle(),
+    sb.from('joueurs').select('pseudo, solde, avatar, cree_le, masque').eq('id', moi.id).maybeSingle(),
     sb.from('ordres').select('titre, sens, montant, prix, cree_le').order('cree_le'),
-    sb.from('classement').select('pseudo, total, avatar').order('total', {ascending: false})
+    sb.from('classement').select('pseudo, total, avatar, jid').order('total', {ascending: false})
   ]);
   if (c.error || p.error) return dire('Connexion au jeu impossible pour le moment.');
   cotes = c.data; porte = p.data; ordres = o.data || []; classement = l.data || [];
-  moi.pseudo = j.data?.pseudo; moi.solde = Number(j.data?.solde ?? 0); moi.avatar = j.data?.avatar; moi.cree_le = j.data?.cree_le;
+  moi.pseudo = j.data?.pseudo; moi.solde = Number(j.data?.solde ?? 0); moi.avatar = j.data?.avatar; moi.cree_le = j.data?.cree_le; moi.masque = !!j.data?.masque;
   $('m-av').innerHTML = avatar(moi.avatar, moi.pseudo);
   moi.valeur = porte.reduce((s, x) => s + Number(x.valeur), 0); moi.total = moi.solde + moi.valeur;
   histo = {}; mini = {};
@@ -977,13 +998,37 @@ function vLigue() {
   $('l-liste').innerHTML = classement.map((x, i) => {
     const m = x.pseudo === moi.pseudo, v = x.total / DEPART - 1;
     const sous = m ? (i === 0 ? 'en tête du classement' : `à ${fmt(premier - x.total)} pts de la 1re place`) : (v === 0 ? 'pas encore de mouvement' : '');
-    return `<div class="joueur${m ? ' moi' : ''}${i === 0 ? ' tete1' : ''}"><div class="rg">${i + 1}</div><div class="av">${avatar(x.avatar, x.pseudo)}</div><div style="flex:1 1 auto;min-width:0"><div class="nom" style="font-size:14.5px">${esc(x.pseudo)}${m ? ' — toi' : ''}</div><div class="sous">${sous}</div></div><div style="text-align:right"><div style="font-family:var(--mono);font-weight:600;font-size:14px">${fmt(x.total)}</div><div class="${v === 0 ? '' : cls(v)}" style="font-family:var(--mono);font-size:10px">${v === 0 ? '— stable' : pct(v)}</div></div></div>`;
+    return `<button type="button" data-j="${esc(x.jid)}" style="width:100%;text-align:left;font:inherit" class="joueur${m ? ' moi' : ''}${i === 0 ? ' tete1' : ''}"><div class="rg">${i + 1}</div><div class="av">${avatar(x.avatar, x.pseudo)}</div><div style="flex:1 1 auto;min-width:0"><div class="nom" style="font-size:14.5px">${esc(x.pseudo)}${m ? ' — toi' : ''}</div><div class="sous">${sous}</div></div><div style="text-align:right"><div style="font-family:var(--mono);font-weight:600;font-size:14px">${fmt(x.total)}</div><div class="${v === 0 ? '' : cls(v)}" style="font-family:var(--mono);font-size:10px">${v === 0 ? '— stable' : pct(v)}</div></div></button>`;
   }).join('');
 }
+document.addEventListener('click', e => { const b = e.target.closest('[data-j]'); if (b) { joueurVu = b.dataset.j; aller('joueur'); } });
+let joueurVu = null;
 $('l-inviter').onclick = async () => {
   const lien = location.origin + location.pathname;
   try { await navigator.clipboard.writeText(`Viens jouer avec moi sur STRILLO, la bourse de l'actualité : ${lien}`); dire('Lien copié : colle-le dans le groupe WhatsApp de la famille.'); } catch (e) { dire(lien); }
 };
+
+// ───── Fiche d'un joueur ─────
+async function vJoueur() {
+  if (!joueurVu) return aller('ligue');
+  $('jo-corps').innerHTML = '<div class="vide" style="margin-top:12px">Chargement…</div>';
+  const r = await sb.rpc('fiche_joueur', {j: joueurVu});
+  if (r.error) { $('jo-corps').innerHTML = `<div class="vide" style="margin-top:12px">${esc(r.error.message)}</div>`; return; }
+  const f = r.data, v = f.total / DEPART - 1, rang = classement.findIndex(x => x.jid === joueurVu) + 1;
+  $('jo-av').innerHTML = avatar(f.avatar, f.pseudo); $('jo-pseudo').textContent = f.pseudo;
+  $('jo-info').textContent = `${rang ? rang + (rang === 1 ? 'er' : 'e') + ' au classement · ' : ''}${f.ordres} ordre${f.ordres > 1 ? 's' : ''} · depuis le ${new Date(f.cree_le).toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'})}`;
+  $('jo-total').textContent = fmt(f.total); $('jo-perf').textContent = pct(v); $('jo-perf').style.color = v >= 0 ? 'var(--lime)' : 'var(--down2)';
+  if (f.masque && joueurVu !== moi.id) {
+    $('jo-corps').innerHTML = `<div class="bloc" style="margin-top:12px;text-align:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#6D4AFF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div style="font-weight:700;margin-top:6px">Portefeuille masqué</div><p style="margin:6px 0 0;font-size:13.5px;color:var(--gris)">${esc(f.pseudo)} garde ses positions et ses coups secrets.</p></div>`;
+    return;
+  }
+  const pos = (f.positions || []).map(x => `<button type="button" class="ligne" data-t="${esc(x.titre)}"><span class="g"><span class="nom">${esc(nom(x.titre))}</span><span class="sous" style="margin-top:6px;height:6px;border-radius:999px;background:var(--soft);display:block;overflow:hidden"><span style="display:block;height:100%;width:${Number(x.part)}%;background:var(--violet)"></span></span></span><span class="perf" style="color:var(--encre)">${x.part} %</span></button>`).join('');
+  const coups = (f.coups || []).map(x => `<button type="button" class="ligne" data-t="${esc(x.titre)}"><span class="g"><span class="nom">${esc(nom(x.titre))}</span><span class="sous">acheté à ${fmt(x.achat)} → revendu à ${fmt(x.vente)}</span></span><span class="perf ${cls(Number(x.perf))}">${pct(Number(x.perf))}</span></button>`).join('');
+  $('jo-corps').innerHTML = `<div class="rub">SES PLUS GROSSES POSITIONS · IL Y A 24 H</div><div class="liste">${pos || '<div class="vide">Aucune position il y a 24 h.</div>'}</div>
+    <div class="rub">SES MEILLEURS COUPS</div><div class="liste">${coups || '<div class="vide">Pas encore de vente.</div>'}</div>
+    <p style="font-size:12px;color:var(--gris);padding:12px 4px 0;line-height:1.5">Les positions s'affichent avec 24 h de décalage et en part du portefeuille, jamais en montant : on peut s'en inspirer, pas copier en direct.</p>`;
+  brancher($('jo-corps'));
+}
 
 // ───── Photo de profil ─────
 function avatar(url, pseudo) { return url ? `<img src="${esc(url)}" alt="">` : esc(String(pseudo || '?').slice(0, 2).toUpperCase()); }
@@ -1013,6 +1058,7 @@ $('k-sans-photo').onclick = async () => { const r = await sb.rpc('maj_profil', {
 
 // ───── 11 · Mon compte ─────
 async function vCompte() {
+  $('k-masque').checked = !!moi.masque;
   $('k-av').innerHTML = avatar(moi.avatar, moi.pseudo); $('k-sans-photo').hidden = !moi.avatar;
   $('k-pseudo').textContent = moi.pseudo || ''; $('k-nouveau').value = moi.pseudo || '';
   $('k-depuis').textContent = moi.cree_le ? 'joue depuis le ' + new Date(moi.cree_le).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'}) : '';
@@ -1029,6 +1075,7 @@ async function vCompte() {
     [meilleur ? pct(meilleur.valeur / meilleur.investi - 1) : '—', 'sur cette position']
   ].map(([v, l]) => `<div><b>${esc(v)}</b><span>${l}</span></div>`).join('');
 }
+$('k-masque').onchange = async () => { const r = await sb.rpc('maj_masque', {m: $('k-masque').checked}); if (r.error) { $('k-masque').checked = !$('k-masque').checked; return dire(r.error.message); } moi.masque = $('k-masque').checked; dire(moi.masque ? 'Portefeuille masqué.' : 'Portefeuille visible des autres joueurs.'); };
 $('k-b-pseudo').onclick = async () => { const r = await sb.rpc('maj_profil', {p_pseudo: $('k-nouveau').value}); if (r.error) return dire(r.error.message); dire('Pseudo enregistré.'); await charger(); };
 $('k-b-mdp').onclick = async () => {
   const m = $('k-mdp').value; if (m.length < 6) return dire('6 caractères minimum.');
