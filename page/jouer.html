@@ -686,15 +686,15 @@ async function charger() {
 async function chargerMini(titres) {
   const manque = titres.filter(t => !mini[t]); if (!manque.length) return;
   const depuis = new Date(Date.now() - 49 * 3600e3).toISOString();
-  const r = await sb.from('historique').select('titre, prix').in('titre', manque).gte('heure', depuis).order('heure');
+  const r = await sb.rpc('courbes_mini', {ts: manque, depuis});
   if (r.error) return;
   manque.forEach(t => mini[t] = []);
   r.data.forEach(x => (mini[x.titre] ||= []).push(Number(x.prix)));
 }
 async function chargerHisto(t) {
   if (histo[t]) return histo[t];
-  const depuis = new Date(Date.now() - 31 * 86400e3).toISOString();
-  const r = await sb.from('historique').select('heure, prix').eq('titre', t).gte('heure', depuis).order('heure');
+  const depuis = new Date(Date.now() - 366 * 86400e3).toISOString();
+  const r = await sb.rpc('courbe', {t, depuis});
   histo[t] = r.error ? [] : r.data.map(x => ({h: new Date(x.heure), p: Number(x.prix)})).filter(x => !isNaN(x.h) && x.p > 0);
   return histo[t];
 }
@@ -830,7 +830,9 @@ async function pourquoi(c) {
   $('t-pourquoi').innerHTML = `<div class="rub${(c.var24h ?? 0) < -0.02 ? ' rouge' : ''}">${titre}</div><div class="liste" style="gap:6px">` + r.data.map(a => `<a class="article" href="${esc(a.url)}" target="_blank" rel="noopener"><b>${esc(media(a.source))}</b> · ${esc(a.titre)} ↗<span>${new Date(a.lot).toLocaleString('fr-FR', {weekday: 'short', hour: '2-digit', minute: '2-digit'})}</span></a>`).join('') + '</div>';
 }
 
-const PLAGES = [['h24', '24 h', 24], ['h48', '48 h', 48], ['s1', '1 S', 168], ['m1', '1 M', 720]];
+const PLAGES = [['h24', '24 h', 24], ['h48', '48 h', 48], ['s1', '1 S', 168], ['m1', '1 M', 720], ['m3', '3 M', 2190], ['a1', '1 AN', 8760]];
+// points d'une courbe sur les n dernières heures (les courbes passent à un point par jour après un mois)
+const depuisN = (h, n) => { if (!h.length) return h; const lim = h[h.length - 1].h - n * 3600e3; const i = h.findIndex(x => x.h >= lim); return h.slice(Math.max(0, i - 1)); };
 async function vTitre() {
   const c = cotes.find(x => x.titre === sel); if (!c) return;
   const p = porte.find(x => x.titre === sel);
@@ -903,7 +905,8 @@ function graphe(svg, s, {H = 150, marqueurs = [], court = true} = {}) {
 function courbe() {
   const h = histo[sel] || [];
   const [, lab, n] = PLAGES.find(x => x[0] === plage);
-  const s = h.slice(-n - 1);
+  let s = depuisN(h, n);
+  if (n > 720) s = s.filter((x, i) => i === s.length - 1 || x.h.toDateString() !== s[i + 1].h.toDateString());   // un point par jour
   if (s.length < 2) { $('t-svg').innerHTML = '<text x="171" y="80" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#6A6477">historique en cours de constitution</text>'; return; }
   const v = graphe($('t-svg'), s, {H: 160});
   $('t-perf').textContent = `${pct(v)} / ${lab}`; $('t-perf').className = 'pc ' + cls(v);
@@ -1009,7 +1012,7 @@ function vPorte() {
 
 async function courbePosition(t) {
   const h = await chargerHisto(t); if (ouverte !== t || !$('p-courbe')) return;
-  const s = h.slice(-169);
+  const s = depuisN(h, 168);
   if (s.length < 2) { $('p-courbe').innerHTML = '<text x="171" y="58" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#6A6477">historique en cours de constitution</text>'; return; }
   const marqueurs = ordres.filter(o => o.titre === t && o.sens === 'investir').map(o => ({t: new Date(o.cree_le), p: Number(o.prix)}));
   graphe($('p-courbe'), s, {H: 120, marqueurs});

@@ -42,12 +42,17 @@ create table if not exists public.titres (
   dernier_lot      timestamptz,
   prix             double precision
 );
-create table if not exists public.historique (
+-- Courbes en format compact : une ligne par titre et par mois, les prix rangés à la suite.
+--   v[i] = prix × 10 (entier) au point « début du mois (UTC) + (i-1) × pas heures » ; null = pas de point.
+--   pas = 1 (un point par heure : les ~2 derniers mois), 24 (un par jour), 168 (un par semaine : mots endormis).
+create table if not exists public.courbes (
   titre  text not null references public.titres(titre) on delete cascade,
-  heure  timestamptz not null,
-  prix   numeric not null,
-  primary key (titre, heure)
-);
+  mois   date not null,
+  pas    smallint not null default 1,
+  v      integer[] not null,
+  primary key (titre, mois)
+) with (toast_tuple_target = 128);           -- compresse dès qu'une ligne dépasse 128 octets
+alter table public.courbes alter column v set storage main;   -- compressé, mais gardé dans la ligne
 create table if not exists public.liste_noire (
   expression  text primary key,             -- normalisée, mots entiers
   motif       text
@@ -56,15 +61,92 @@ create table if not exists public.liste_noire (
 alter table public.presse      enable row level security;
 alter table public.presse_lots enable row level security;
 alter table public.titres      enable row level security;
-alter table public.historique  enable row level security;
+alter table public.courbes     enable row level security;
 alter table public.liste_noire enable row level security;
 drop policy if exists "titres lisibles" on public.titres;
 create policy "titres lisibles" on public.titres for select using (true);
-drop policy if exists "historique lisible" on public.historique;
-create policy "historique lisible" on public.historique for select using (true);
+drop policy if exists "courbes lisibles" on public.courbes;
+create policy "courbes lisibles" on public.courbes for select using (true);
 grant select (titre, cat, cree_le) on public.titres to anon, authenticated;
-grant select on public.historique to anon, authenticated;
+grant select on public.courbes to anon, authenticated;
 revoke all on public.presse, public.presse_lots, public.liste_noire from anon, authenticated;
+
+-- ───────────── Courbes : outils ─────────────
+create or replace function public.debut_mois(m date) returns timestamptz
+language sql immutable as $$ select m::timestamp at time zone 'UTC' $$;
+
+-- fusionne deux séries : les points de b remplacent ceux de a
+create or replace function public.fusion(a integer[], b integer[]) returns integer[]
+language sql immutable as $$
+  select coalesce(array_agg(coalesce(b[i], a[i]) order by i), '{}')
+  from generate_series(1, greatest(coalesce(array_length(a, 1), 0), coalesce(array_length(b, 1), 0))) i
+$$;
+
+-- prix du dernier point enregistré à l'heure h ou avant (cherche dans le mois de h et le précédent)
+create or replace function public.prix_a(t text, h timestamptz) returns numeric
+language plpgsql stable set search_path = public as $$
+declare r record; i int;
+begin
+  for r in select c.mois, c.pas, c.v from courbes c
+           where c.titre = t and c.mois <= (h at time zone 'UTC')::date order by c.mois desc limit 2 loop
+    i := least(coalesce(array_length(r.v, 1), 0),
+               floor(extract(epoch from h - debut_mois(r.mois)) / 3600 / r.pas)::int + 1);
+    while i >= 1 loop
+      if r.v[i] is not null then return r.v[i] / 10.0; end if;
+      i := i - 1;
+    end loop;
+  end loop;
+  return null;
+end $$;
+
+-- lecture d'une courbe (fiche titre, portefeuille) et des mini-courbes (listes)
+create or replace function public.courbe(t text, depuis timestamptz default now() - interval '31 days')
+returns table (heure timestamptz, prix numeric)
+language sql stable security definer set search_path = public as $$
+  select x.h, x.p / 10.0 from (
+    select debut_mois(c.mois) + ((u.i - 1) * c.pas) * interval '1 hour' as h, u.p
+    from courbes c, unnest(c.v) with ordinality u(p, i)
+    where c.titre = t and c.mois >= (date_trunc('month', depuis at time zone 'UTC'))::date and u.p is not null
+  ) x where x.h >= depuis order by x.h
+$$;
+create or replace function public.courbes_mini(ts text[], depuis timestamptz)
+returns table (titre text, heure timestamptz, prix numeric)
+language sql stable security definer set search_path = public as $$
+  select x.titre, x.h, x.p / 10.0 from (
+    select c.titre, debut_mois(c.mois) + ((u.i - 1) * c.pas) * interval '1 hour' as h, u.p
+    from courbes c, unnest(c.v) with ordinality u(p, i)
+    where c.titre = any (ts) and c.mois >= (date_trunc('month', depuis at time zone 'UTC'))::date and u.p is not null
+  ) x where x.h >= depuis order by x.titre, x.h
+$$;
+grant execute on function public.courbe(text, timestamptz), public.courbes_mini(text[], timestamptz) to anon, authenticated;
+
+-- Ménage des courbes :
+--   · les mois entièrement plus vieux que 31 jours passent à un point par jour (le dernier prix de la journée) ;
+--   · ceux d'un mot endormi (aucune mention depuis 90 jours, personne ne le détient) à un point par semaine ;
+--   · au-delà d'un an, effacés.
+create or replace function public.compacter_courbes() returns integer
+language plpgsql security definer set search_path = public as $$
+declare
+  limite date := (date_trunc('month', (now() - interval '31 days') at time zone 'UTC'))::date;
+  r record; nv integer[]; n int := 0;
+begin
+  delete from courbes where mois < (date_trunc('month', (now() - interval '1 year') at time zone 'UTC'))::date;
+  for r in
+    select c.titre, c.mois, c.pas, c.v, x.cible from courbes c join titres t on t.titre = c.titre
+    cross join lateral (select case when coalesce(t.dernier_mention, t.cree_le) < now() - interval '90 days'
+                                     and not exists (select 1 from positions p where p.titre = c.titre and p.quantite > 0)
+                                    then 168 else 24 end as cible) x
+    where c.mois < limite and c.pas < x.cible
+  loop
+    select coalesce(array_agg(g.p order by g.k), '{}') into nv from (
+      select ((u.i - 1) * r.pas) / r.cible as k, (array_agg(u.p order by u.i desc) filter (where u.p is not null))[1] as p
+      from unnest(r.v) with ordinality u(p, i) group by 1
+    ) g;
+    update courbes set pas = r.cible, v = nv where titre = r.titre and mois = r.mois;
+    n := n + 1;
+  end loop;
+  return n;
+end $$;
 
 -- ───────────── Normalisation (identique à scripts/presse.py) ─────────────
 create or replace function public.normaliser(x text) returns text
@@ -87,6 +169,7 @@ declare
   px double precision;
   h timestamptz; h_cour timestamptz := null; px_cour double precision;
   depart timestamptz;
+  buf integer[]; buf_mois date := null; m_h date;          -- points horaires en attente d'écriture
 begin
   select * into st from titres where titre = t for update;
   if not found then raise exception 'Titre inconnu : %', t; end if;
@@ -113,15 +196,31 @@ begin
     px := greatest(st.plancher, case when st.v > 0 then 1000000 * st.m / st.v else 0 end);
     h := date_trunc('hour', r.lot);
     if h_cour is not null and h <> h_cour then
-      insert into historique values (t, h_cour, round(px_cour::numeric, 1))
-        on conflict (titre, heure) do update set prix = excluded.prix;
+      m_h := (h_cour at time zone 'UTC')::date - (extract(day from h_cour at time zone 'UTC')::int - 1);
+      if buf_mois is distinct from m_h then
+        if buf_mois is not null then
+          insert into courbes (titre, mois, pas, v) values (t, buf_mois, 1, buf)
+            on conflict (titre, mois) do update set v = fusion(courbes.v, excluded.v);
+        end if;
+        buf_mois := m_h; buf := array[null]::integer[];
+      end if;
+      buf[(extract(epoch from h_cour - debut_mois(m_h)) / 3600)::int + 1] := round(px_cour * 10)::int;
     end if;
     h_cour := h; px_cour := px;
     st.dernier_lot := r.lot;
   end loop;
   if h_cour is not null then
-    insert into historique values (t, h_cour, round(px_cour::numeric, 1))
-      on conflict (titre, heure) do update set prix = excluded.prix;
+    m_h := (h_cour at time zone 'UTC')::date - (extract(day from h_cour at time zone 'UTC')::int - 1);
+    if buf_mois is distinct from m_h then
+      if buf_mois is not null then
+        insert into courbes (titre, mois, pas, v) values (t, buf_mois, 1, buf)
+          on conflict (titre, mois) do update set v = fusion(courbes.v, excluded.v);
+      end if;
+      buf_mois := m_h; buf := array[null]::integer[];
+    end if;
+    buf[(extract(epoch from h_cour - debut_mois(m_h)) / 3600)::int + 1] := round(px_cour * 10)::int;
+    insert into courbes (titre, mois, pas, v) values (t, buf_mois, 1, buf)
+      on conflict (titre, mois) do update set v = fusion(courbes.v, excluded.v);
   end if;
 
   update titres set m = st.m, v = st.v, plancher = st.plancher, dernier_mention = st.dernier_mention,
@@ -131,14 +230,10 @@ begin
   if px is not null then
     insert into cours (titre, cat, base, var24h, mentions24h, maj, var1h)
     select t, st.cat, round(px::numeric, 1),
-           (select round((px / nullif(hh.prix, 0) - 1)::numeric, 4) from historique hh
-             where hh.titre = t and hh.heure <= date_trunc('hour', st.dernier_lot) - interval '24 hours'
-             order by hh.heure desc limit 1),
+           round((px / nullif(prix_a(t, date_trunc('hour', st.dernier_lot) - interval '24 hours'), 0) - 1)::numeric, 4),
            (select count(*) from presse p where p.lot > st.dernier_lot - interval '24 hours' and p.texte like any (pats)),
            st.dernier_lot,
-           (select round((px / nullif(hh.prix, 0) - 1)::numeric, 4) from historique hh
-             where hh.titre = t and hh.heure <= date_trunc('hour', st.dernier_lot) - interval '1 hour'
-             order by hh.heure desc limit 1)
+           round((px / nullif(prix_a(t, date_trunc('hour', st.dernier_lot) - interval '1 hour'), 0) - 1)::numeric, 4)
     on conflict (titre) do update
       set cat = excluded.cat, base = excluded.base, var24h = excluded.var24h,
           mentions24h = excluded.mentions24h, maj = excluded.maj, var1h = excluded.var1h;
@@ -165,7 +260,7 @@ begin
   insert into titres (titre, expressions, cat) values (creer_titre.titre, ex, coalesce(creer_titre.cat, 'actu'))
     on conflict (titre) do update set expressions = excluded.expressions, cat = excluded.cat,
       m = 0, v = 0, plancher = 100, dernier_mention = null, dernier_lot = null, prix = null;
-  delete from historique h where h.titre = creer_titre.titre;
+  delete from courbes h where h.titre = creer_titre.titre;
   return avancer_titre(creer_titre.titre);
 end $$;
 
@@ -211,17 +306,17 @@ create or replace function public.nettoyer_presse() returns void
 language sql security definer set search_path = public as $$
   delete from presse where lot < now() - interval '31 days';
   delete from presse_lots where lot < now() - interval '31 days';
-  delete from historique where heure < now() - interval '31 days';
+  select compacter_courbes();
 $$;
 
 -- ───────────── Droits ─────────────
 revoke all on function public.avancer_titre(text), public.avancer_plusieurs(text[]), public.avancer_tous(), public.creer_titre(text, text[], text),
-  public.nettoyer_presse() from public, anon, authenticated;
+  public.nettoyer_presse(), public.compacter_courbes(), public.prix_a(text, timestamptz) from public, anon, authenticated;
 do $$ begin
   if exists (select 1 from pg_roles where rolname = 'service_role') then
     grant execute on function public.avancer_titre(text), public.avancer_plusieurs(text[]), public.avancer_tous(), public.creer_titre(text, text[], text),
-      public.nettoyer_presse() to service_role;
-    grant all on public.presse, public.presse_lots, public.titres, public.historique, public.liste_noire to service_role;
+      public.nettoyer_presse(), public.compacter_courbes() to service_role;
+    grant all on public.presse, public.presse_lots, public.titres, public.courbes, public.liste_noire to service_role;
   end if;
 end $$;
 revoke all on function public.coter(text) from public, anon;
@@ -269,7 +364,7 @@ create or replace function public.nettoyer_presse() returns void
 language sql security definer set search_path = public as $$
   delete from presse where lot < now() - interval '31 days';
   delete from presse_lots where lot < now() - interval '31 days';
-  delete from historique where heure < now() - interval '31 days';
+  select compacter_courbes();
   update presse set titre = null, source = null, url = null where lot < now() - interval '7 days' and titre is not null;
 $$;
 
