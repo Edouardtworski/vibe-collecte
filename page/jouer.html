@@ -594,7 +594,7 @@ function afficher() {
   $('nav').hidden = !nav; document.body.classList.toggle('sans-nav', !nav);
   const onglet = e === 'recherche' || e === 'titre' ? 'marche' : e;
   document.querySelectorAll('nav.onglets a').forEach(a => a.setAttribute('aria-current', a.dataset.o === onglet ? 'page' : 'false'));
-  $('bande').hidden = !moi; $('majb').hidden = !moi;
+  $('bande').hidden = !moi; $('majb').hidden = !moi; if (moi) requestAnimationFrame(ajusterBande);
   document.querySelector('meta[name=theme-color]').content = ECRANS_SOMBRES.includes(e) ? '#191523' : '#FAF8F3';
   if (afficher.dernier !== e) window.scrollTo(0, 0);
   afficher.dernier = e;
@@ -662,6 +662,11 @@ async function chargerHisto(t) {
   histo[t] = r.error ? [] : r.data.map(x => ({h: new Date(x.heure), p: Number(x.prix)})).filter(x => !isNaN(x.h) && x.p > 0);
   return histo[t];
 }
+// vitesse constante (~80 pixels par seconde), mesurée seulement quand le bandeau est visible
+function ajusterBande() {
+  const piste = $('bande-piste'), w = piste.firstElementChild?.getBoundingClientRect().width || 0;
+  if (w > 0) piste.style.animationDuration = Math.max(30, w / 80) + 's';
+}
 async function bande() {
   // les titres qui bougent le plus, chacun avec le dernier article qui en parle ; à défaut, les dernières unes
   let lot = '';
@@ -676,8 +681,7 @@ async function bande() {
     } catch (e) {}
   }
   if (lot) $('bande-piste').innerHTML = `<div style="display:inline-flex">${lot}</div><div style="display:inline-flex" aria-hidden="true">${lot.replace(/<a /g, '<a tabindex="-1" ')}</div>`;
-  // vitesse constante, quelle que soit la longueur du bandeau : environ 80 pixels par seconde (contre ~100 avant)
-  const piste = $('bande-piste'); if (lot) requestAnimationFrame(() => { piste.style.animationDuration = Math.max(30, piste.scrollWidth / 2 / 80) + 's'; });
+  ajusterBande();
 }
 
 // ───── Morceaux communs ─────
