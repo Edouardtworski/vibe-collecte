@@ -19,6 +19,8 @@ import os
 import re
 import subprocess
 import unicodedata
+import urllib.error
+import urllib.request
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 
@@ -39,6 +41,29 @@ def recuperer():
     os.makedirs(DATA, exist_ok=True)
     subprocess.run(["gh", "release", "download", RELEASE, "-D", DATA, "--clobber",
                     "-p", "lots.csv", "-p", "titres-*.tsv.gz"], check=True)
+
+
+def pousser_supabase(sortie):
+    """Envoie le cours presse de chaque titre au jeu (table « cours » de Supabase).
+    Ne fait rien tant que les secrets SUPABASE_URL / SUPABASE_SERVICE_KEY ne sont pas posés."""
+    url, cle = os.environ.get("SUPABASE_URL", "").rstrip("/"), os.environ.get("SUPABASE_SERVICE_KEY", "")
+    if not url or not cle:
+        print("Supabase non configuré : cours non envoyés au jeu.")
+        return
+    lignes = [{"titre": t, "cat": s["cat"], "base": s["cours"], "var24h": s["var24h"],
+               "mentions24h": s["mentions24h"], "maj": datetime.now(timezone.utc).isoformat()}
+              for t, s in sortie.items()]
+    entetes = {"apikey": cle, "Content-Type": "application/json",
+               "Prefer": "resolution=merge-duplicates,return=minimal"}
+    if cle.startswith("eyJ"):                       # ancienne clé « service_role » (JWT)
+        entetes["Authorization"] = "Bearer " + cle
+    req = urllib.request.Request(url + "/rest/v1/cours?on_conflict=titre",
+                                 data=json.dumps(lignes).encode(), headers=entetes, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            print(f"Supabase : {len(lignes)} cours envoyés au jeu (HTTP {r.status}).")
+    except urllib.error.HTTPError as e:
+        print(f"Supabase : échec HTTP {e.code} : {e.read()[:300]!r}")
 
 
 def main():
@@ -102,6 +127,7 @@ def main():
         json.dump({"maj": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
                    "dernier_lot": ts[-1], "debut": premiere.strftime("%Y-%m-%dT%H:00Z"),
                    "pas": "1h", "titres": sortie}, f, ensure_ascii=False, separators=(",", ":"))
+    pousser_supabase(sortie)
     top = sorted(sortie.items(), key=lambda x: -(x[1]["var24h"] or 0))[:5]
     print(f"{len(sortie)} titres cotés sur {len(ts)} lots. Plus fortes hausses 24 h :")
     for t, s in top:

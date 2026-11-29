@@ -38,9 +38,11 @@ jobs:
       - name: Calculer les cours (formule F6)
         env:
           GH_TOKEN: ${{ github.token }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: |
           python3 scripts/cours.py
-          cp page/index.html site/index.html
+          cp page/* site/
       - name: Préparer la page de cote
         uses: actions/upload-pages-artifact@v3
         continue-on-error: true

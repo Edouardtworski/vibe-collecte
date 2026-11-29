@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>STRILLO · Jouer</title>
+<meta name="description" content="STRILLO, bêta familiale : investissez sur les titres de l'actualité.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{--bg:#FAF8F3;--card:#FFFFFF;--ink:#191523;--muted:#6A6477;--line:#E2DED2;--soft:#F1EEE6;--violet:#6D4AFF;--lime:#D9F24B;--up:#0C8F57;--down:#CE2F4C;--mono:'IBM Plex Mono',monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#15121D;--card:#1F1A2B;--ink:#F1EEF8;--muted:#A49DB5;--line:#2E2840;--soft:#2A2440;--violet:#9D82FF;--up:#3FD68F;--down:#FF6D85;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Instrument Sans',system-ui,sans-serif;padding:0 max(16px,env(safe-area-inset-left)) 40px}
+.wrap{max-width:640px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0 10px}
+.logo{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:26px;letter-spacing:-.02em;display:flex;align-items:center;gap:3px;color:inherit;text-decoration:none}
+.logo svg{margin-top:-12px}
+button{font:inherit;cursor:pointer}
+.lien{background:none;border:0;color:var(--muted);font-size:13px;text-decoration:underline;padding:8px}
+.carte{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:30px;line-height:1.05;margin:14px 0 8px;text-wrap:balance}
+h1 span{background:var(--lime);color:#191523;padding:0 6px;border-radius:6px}
+h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:22px;margin:0}
+.sub{color:var(--muted);font-size:14.5px;line-height:1.5;margin:0 0 16px}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 5px}
+input{width:100%;font:500 16px 'Instrument Sans',sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+input:focus{outline:2px solid var(--violet);outline-offset:1px}
+.btn{display:inline-flex;justify-content:center;align-items:center;min-height:46px;padding:0 18px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px}
+.btn.large{width:100%;margin-top:16px}
+.btn.violet{background:var(--violet);color:#fff}
+.btn.contour{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+.onglets{display:flex;gap:6px;margin:4px 0 12px}
+.onglets button{flex:1;min-height:42px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-weight:600;font-size:14px}
+.onglets button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.solde{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.solde div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-width:0}
+.solde small{display:block;font-size:11.5px;color:var(--muted)}
+.solde b{font-family:var(--mono);font-size:16px;font-weight:600;white-space:nowrap}
+.ligne{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin-bottom:6px;color:inherit}
+.ligne[aria-current=true]{border-color:var(--violet)}
+.ligne .g{flex:1 1 auto;min-width:0}
+.ligne .nom{display:block;font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ligne .cat{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.ligne .v{font-family:var(--mono);font-weight:600;font-size:13.5px;text-align:right;white-space:nowrap}
+.ligne .v small{display:block;font-weight:500;font-size:11.5px}
+.up{color:var(--up)}.down{color:var(--down)}.muted{color:var(--muted)}
+.puce{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:600;background:var(--lime);color:#191523;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.detail{margin-bottom:12px}
+.detail .tete{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.detail .prix{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:28px}
+.detail svg{display:block;width:100%;height:auto;margin:8px 0}
+.choix{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.choix button{min-height:38px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-family:var(--mono);font-size:13px;font-weight:600}
+.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.actions .btn{flex:1 1 140px}
+.info{font-size:13px;color:var(--muted);line-height:1.5;margin:10px 0 0}
+.tenue{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px;padding:10px 12px;background:var(--soft);border-radius:12px;font-size:12px}
+.tenue b{display:block;font-family:var(--mono);font-size:14px}
+#message{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,calc(100% - 32px));background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 16px;font-size:14px;font-weight:600;z-index:5}
+.rang{font-family:var(--mono);font-weight:600;width:26px;color:var(--muted)}
+.vide{text-align:center;color:var(--muted);font-size:14px;padding:22px 10px}
+.histo{font-size:13px;margin-top:14px}
+.histo div{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
+.histo span:last-child{font-family:var(--mono);white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="./">STRILLO<svg width="14" height="18" viewBox="0 0 54 70" aria-hidden="true"><path d="M6 40 L30 22 M10 58 L46 50 M4 22 L20 4" fill="none" stroke="#6D4AFF" stroke-width="10" stroke-linecap="round"/></svg></a>
+    <button type="button" class="lien" id="deco" hidden>Se déconnecter</button>
+  </header>
+
+  <!-- Connexion -->
+  <section id="v-connexion" hidden>
+    <h1>Ne suivez plus l'actualité. <span>Jouez-la.</span></h1>
+    <p class="sub">Bêta familiale. Chaque joueur reçoit 10 000 points à investir sur les titres de l'actualité. Un titre monte quand la presse en parle, et quand des joueurs le détiennent.</p>
+    <div class="onglets" role="group" aria-label="Connexion ou inscription">
+      <button type="button" id="o-connexion" aria-pressed="true">Se connecter</button>
+      <button type="button" id="o-inscription" aria-pressed="false">Créer mon compte</button>
+    </div>
+    <form class="carte" id="f-auth" novalidate>
+      <div id="bloc-pseudo" hidden>
+        <label for="pseudo">Pseudo (visible dans la ligue)</label>
+        <input id="pseudo" autocomplete="nickname" maxlength="24">
+      </div>
+      <label for="email">E-mail</label>
+      <input id="email" type="email" autocomplete="email" required>
+      <label for="mdp">Mot de passe (6 caractères minimum)</label>
+      <input id="mdp" type="password" autocomplete="current-password" minlength="6" required>
+      <button class="btn large" id="b-auth" type="submit">Se connecter</button>
+    </form>
+  </section>
+
+  <!-- Jeu -->
+  <section id="v-jeu" hidden>
+    <div class="solde">
+      <div><small>Disponible</small><b id="s-dispo">—</b></div>
+      <div><small>Investi (valeur)</small><b id="s-valeur">—</b></div>
+      <div><small>Total</small><b id="s-total">—</b></div>
+    </div>
+    <div class="onglets" role="group" aria-label="Rubriques">
+      <button type="button" data-v="cote" aria-pressed="true">Cote</button>
+      <button type="button" data-v="porte" aria-pressed="false">Portefeuille</button>
+      <button type="button" data-v="ligue" aria-pressed="false">Ligue</button>
+    </div>
+
+    <div id="r-cote">
+      <div class="carte detail" id="detail" hidden>
+        <div class="tete"><h2 id="d-nom"></h2><div><span class="prix" id="d-prix"></span> <span id="d-var" style="font-family:var(--mono);font-weight:600"></span></div></div>
+        <svg id="d-svg" viewBox="0 0 600 150" role="img" aria-label="Cours presse sur 7 jours"></svg>
+        <div id="d-tenue"></div>
+        <label for="montant">Montant à investir (points)</label>
+        <input id="montant" type="number" inputmode="numeric" min="10" step="10" placeholder="ex. 1000">
+        <div class="choix" id="choix"></div>
+        <div class="actions">
+          <button type="button" class="btn violet" id="b-investir">Investir</button>
+          <button type="button" class="btn contour" id="b-retirer" hidden>Retirer ce montant</button>
+          <button type="button" class="btn contour" id="b-tout" hidden>Tout retirer</button>
+        </div>
+        <p class="info" id="d-info"></p>
+      </div>
+      <div id="l-cote"></div>
+    </div>
+
+    <div id="r-porte" hidden>
+      <div id="l-porte"></div>
+      <div class="histo" id="l-histo"></div>
+    </div>
+
+    <div id="r-ligue" hidden>
+      <div id="l-ligue"></div>
+      <p class="info">Le classement compte vos points disponibles plus la valeur de ce que vous détenez, au prix auquel vous pourriez le retirer.</p>
+    </div>
+  </section>
+
+  <section id="v-config" hidden class="carte">
+    <h2>Le jeu n'est pas encore branché</h2>
+    <p class="info">La base de données du jeu n'est pas encore configurée. En attendant, la <a href="./">cote en direct</a> est déjà consultable.</p>
+  </section>
+</div>
+<div id="message" role="status" aria-live="polite" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const fmt = v => v == null ? '—' : Math.round(v).toLocaleString('fr-FR');
+const pct = v => v == null ? '—' : (v >= 0 ? '▲ +' : '▼ −') + Math.abs(v * 100).toLocaleString('fr-FR', {maximumFractionDigits: 1}) + ' %';
+const cls = v => v == null ? '' : v >= 0 ? 'up' : 'down';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+let sb, moi = null, cotes = [], porte = [], series = {}, sel = null, vue = 'cote', inscription = false, minuteur;
+
+function dire(t) { const m = $('message'); m.textContent = t; m.hidden = false; clearTimeout(dire.t); dire.t = setTimeout(() => m.hidden = true, 4200); }
+function montrer(v) { for (const id of ['v-connexion', 'v-jeu', 'v-config']) $(id).hidden = id !== v; $('deco').hidden = v !== 'v-jeu'; }
+
+// ───── Connexion / inscription ─────
+function modeAuth(insc) {
+  inscription = insc;
+  $('o-connexion').setAttribute('aria-pressed', !insc); $('o-inscription').setAttribute('aria-pressed', insc);
+  $('bloc-pseudo').hidden = !insc; $('b-auth').textContent = insc ? 'Créer mon compte' : 'Se connecter';
+  $('mdp').autocomplete = insc ? 'new-password' : 'current-password';
+}
+$('o-connexion').onclick = () => modeAuth(false);
+$('o-inscription').onclick = () => modeAuth(true);
+$('f-auth').onsubmit = async e => {
+  e.preventDefault();
+  const email = $('email').value.trim(), password = $('mdp').value, pseudo = $('pseudo').value.trim();
+  if (!email || password.length < 6) return dire('E-mail et mot de passe (6 caractères minimum) requis.');
+  if (inscription && pseudo.length < 2) return dire('Choisis un pseudo (2 caractères minimum).');
+  $('b-auth').disabled = true;
+  const r = inscription
+    ? await sb.auth.signUp({email, password, options: {data: {pseudo}}})
+    : await sb.auth.signInWithPassword({email, password});
+  $('b-auth').disabled = false;
+  if (r.error) return dire(traduire(r.error.message));
+  if (inscription && !r.data.session) dire('Compte créé : ouvre le lien reçu par e-mail pour l\'activer.');
+};
+function traduire(m) {
+  if (/Invalid login/i.test(m)) return 'E-mail ou mot de passe incorrect.';
+  if (/already registered/i.test(m)) return 'Cet e-mail a déjà un compte : connecte-toi.';
+  if (/Email not confirmed/i.test(m)) return 'Active ton compte avec le lien reçu par e-mail.';
+  if (/rate limit/i.test(m)) return 'Trop d\'essais d\'un coup, réessaie dans quelques minutes.';
+  return m;
+}
+$('deco').onclick = () => sb.auth.signOut();
+
+// ───── Chargement des données ─────
+async function charger() {
+  const [c, p, j] = await Promise.all([
+    sb.from('cotes').select('*'),
+    sb.rpc('mon_portefeuille'),
+    sb.from('joueurs').select('pseudo, solde').eq('id', moi.id).maybeSingle()
+  ]);
+  if (c.error || p.error) return dire('Connexion au jeu impossible pour le moment.');
+  cotes = c.data.sort((a, b) => (b.var24h ?? -9) - (a.var24h ?? -9));
+  porte = p.data;
+  moi.pseudo = j.data?.pseudo; moi.solde = j.data?.solde ?? 0;
+  const valeur = porte.reduce((s, x) => s + Number(x.valeur), 0);
+  $('s-dispo').textContent = fmt(moi.solde); $('s-valeur').textContent = fmt(valeur); $('s-total').textContent = fmt(moi.solde + valeur);
+  if (!sel && cotes.length) sel = cotes[0].titre;
+  afficher();
+}
+async function chargerSeries() {
+  try { const d = await (await fetch('cours.json', {cache: 'no-store'})).json(); for (const [t, x] of Object.entries(d.titres)) series[t] = x.serie; } catch (e) {}
+}
+
+// ───── Affichage ─────
+function afficher() {
+  document.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === vue));
+  $('r-cote').hidden = vue !== 'cote'; $('r-porte').hidden = vue !== 'porte'; $('r-ligue').hidden = vue !== 'ligue';
+  if (vue === 'cote') { liste(); detail(); }
+  if (vue === 'porte') portefeuille();
+  if (vue === 'ligue') ligue();
+}
+document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { vue = b.dataset.v; afficher(); });
+
+function liste() {
+  const detenus = new Set(porte.map(x => x.titre));
+  $('l-cote').innerHTML = cotes.map(c => `<button type="button" class="ligne" data-t="${esc(c.titre)}" aria-current="${c.titre === sel}">
+    <span class="g"><span class="nom">${esc(c.titre)}${detenus.has(c.titre) ? '<span class="puce">détenu</span>' : ''}</span><span class="cat">${esc(c.cat)} · ${c.mentions24h ?? 0} articles/24 h</span></span>
+    <span class="v">${fmt(c.prix)}<small class="${cls(c.var24h)}">${pct(c.var24h)}</small></span></button>`).join('');
+  document.querySelectorAll('#l-cote .ligne').forEach(b => b.onclick = () => { sel = b.dataset.t; liste(); detail(); $('detail').scrollIntoView({behavior: 'smooth', block: 'nearest'}); });
+}
+
+function courbe(s) {
+  if (!s || s.length < 2) return '';
+  s = s.slice(-168);
+  const W = 600, H = 150, mn = Math.min(...s) * .95, mx = Math.max(...s) * 1.05;
+  const X = i => i / (s.length - 1) * W, Y = v => 6 + (H - 12) * (1 - (v - mn) / (mx - mn || 1));
+  const c = s[s.length - 1] >= s[0] ? 'var(--up)' : 'var(--down)', d = 'M' + s.map((v, i) => X(i).toFixed(1) + ',' + Y(v).toFixed(1)).join(' L');
+  return `<path d="${d} L${W},${H} L0,${H} Z" fill="${c}" opacity=".08"/><path d="${d}" fill="none" stroke="${c}" stroke-width="2.4" stroke-linejoin="round"/>`;
+}
+
+function detail() {
+  const c = cotes.find(x => x.titre === sel); $('detail').hidden = !c; if (!c) return;
+  const p = porte.find(x => x.titre === sel);
+  $('d-nom').textContent = c.titre; $('d-prix').textContent = fmt(c.prix);
+  $('d-var').textContent = pct(c.var24h); $('d-var').className = cls(c.var24h);
+  $('d-svg').innerHTML = courbe(series[c.titre]);
+  if (p) {
+    const pv = p.valeur - p.investi;
+    $('d-tenue').innerHTML = `<div class="tenue"><div>Investi<b>${fmt(p.investi)}</b></div><div>Valeur<b>${fmt(p.valeur)}</b></div><div>Résultat<b class="${cls(pv)}">${pv >= 0 ? '+' : '−'}${fmt(Math.abs(pv))}</b></div></div>`;
+  } else $('d-tenue').innerHTML = '';
+  $('b-retirer').hidden = $('b-tout').hidden = !p;
+  const d = Math.floor(moi.solde);
+  $('choix').innerHTML = [500, 1000, 2500].filter(v => v <= d).map(v => `<button type="button" data-m="${v}">${fmt(v)}</button>`).join('') + (d >= 10 ? `<button type="button" data-m="${d}">Tout (${fmt(d)})</button>` : '');
+  document.querySelectorAll('#choix button').forEach(b => b.onclick = () => $('montant').value = b.dataset.m);
+  const bonus = c.base > 0 ? c.prix / c.base - 1 : 0;
+  $('d-info').textContent = `Cours presse ${fmt(c.base)}` + (bonus > 0.0005 ? ` + bonus joueurs ${pct(bonus).replace('▲ ', '')}` : ', bonus joueurs à 0') + ` · mis à jour à ${new Date(c.maj).toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'})}.`;
+}
+
+async function ordre(fn, args, verbe) {
+  for (const id of ['b-investir', 'b-retirer', 'b-tout']) $(id).disabled = true;
+  const r = await sb.rpc(fn, args);
+  for (const id of ['b-investir', 'b-retirer', 'b-tout']) $(id).disabled = false;
+  if (r.error) return dire(r.error.message);
+  dire(`${verbe} ${fmt(r.data.montant)} points sur ${args.t}, au prix de ${fmt(r.data.prix)}.`);
+  $('montant').value = ''; await charger();
+}
+$('b-investir').onclick = () => { const m = Number($('montant').value); if (!m) return dire('Indique un montant.'); ordre('investir', {t: sel, montant: m}, 'Investi :'); };
+$('b-retirer').onclick = () => { const m = Number($('montant').value); if (!m) return dire('Indique le montant à retirer, ou touche « Tout retirer ».'); ordre('retirer', {t: sel, montant: m}, 'Retiré :'); };
+$('b-tout').onclick = () => ordre('retirer', {t: sel, montant: null}, 'Retiré :');
+
+async function portefeuille() {
+  $('l-porte').innerHTML = porte.length ? porte.map(p => { const pv = p.valeur - p.investi; return `<button type="button" class="ligne" data-t="${esc(p.titre)}">
+    <span class="g"><span class="nom">${esc(p.titre)}</span><span class="cat">investi ${fmt(p.investi)}</span></span>
+    <span class="v">${fmt(p.valeur)}<small class="${cls(pv)}">${pv >= 0 ? '+' : '−'}${fmt(Math.abs(pv))}</small></span></button>`; }).join('')
+    : '<div class="vide">Tu ne détiens encore aucun titre. Va dans « Cote » pour investir.</div>';
+  document.querySelectorAll('#l-porte .ligne').forEach(b => b.onclick = () => { sel = b.dataset.t; vue = 'cote'; afficher(); });
+  const h = await sb.from('ordres').select('titre, sens, montant, cree_le').order('cree_le', {ascending: false}).limit(10);
+  $('l-histo').innerHTML = h.data?.length ? '<h2 style="font-size:17px;margin:6px 0">Derniers ordres</h2>' + h.data.map(o => `<div><span>${new Date(o.cree_le).toLocaleString('fr-FR', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'})} · ${o.sens === 'investir' ? 'Investi sur' : 'Retiré de'} ${esc(o.titre)}</span><span>${fmt(o.montant)}</span></div>`).join('') : '';
+}
+
+async function ligue() {
+  const r = await sb.from('classement').select('pseudo, total').order('total', {ascending: false});
+  if (r.error) return dire('Classement indisponible pour le moment.');
+  $('l-ligue').innerHTML = r.data.map((x, i) => `<div class="ligne"${x.pseudo === moi.pseudo ? ' aria-current="true"' : ''}><span class="rang">${i + 1}</span><span class="g"><span class="nom">${esc(x.pseudo)}</span></span><span class="v">${fmt(x.total)}<small class="${cls(x.total - 10000)}">${x.total >= 10000 ? '+' : '−'}${fmt(Math.abs(x.total - 10000))}</small></span></div>`).join('');
+}
+
+// ───── Démarrage ─────
+const C = window.STRILLO_CONFIG || {};
+if (!C.url || !C.cle || !window.supabase) montrer('v-config');
+else {
+  sb = window.supabase.createClient(C.url, C.cle);
+  sb.auth.onAuthStateChange((_, session) => {
+    if (session) {
+      if (moi?.id === session.user.id) return;          // simple rafraîchissement de session
+      clearInterval(minuteur);
+      moi = {id: session.user.id}; montrer('v-jeu');
+      chargerSeries().then(() => detail()); charger();
+      minuteur = setInterval(charger, 60000);
+    } else { clearInterval(minuteur); moi = null; montrer('v-connexion'); modeAuth(false); }
+  });
+}
+</script>
+</body>
+</html>
