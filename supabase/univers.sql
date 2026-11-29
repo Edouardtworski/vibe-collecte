@@ -153,7 +153,7 @@ end $$;
 --   · la rubrique dans l'adresse de l'article (…/sport/…, lequipe.fr…)  : 2 points
 --   · chaque mot déjà classé cité dans le même titre                     : 1 point par catégorie
 --   · les mots typiques du titre (match, film, ministre…)                : 1 point par catégorie
--- Le mot est lui-même une rubrique (rugby, cinéma…) : 50 points.
+-- Le mot contient une rubrique (rugby, rugby france, cinéma…) : 50 points.
 -- Gagnant si au moins 3 points et 35 % du total, sinon « actu » (affiché « Autres »).
 create table if not exists public.rubriques (mot text primary key, cat text not null);
 create table if not exists public.lexique   (mot text primary key, cat text not null);
@@ -447,7 +447,8 @@ begin
   select expressions into ex from titres where titre = t;
   if ex is null then return 'actu'; end if;
   pats := array(select '%' || e || '%' from unnest(ex) e);
-  select r.cat into bonus from rubriques r where r.mot = any (array(select trim(e) from unnest(ex) e)) limit 1;
+  select r.cat into bonus from rubriques r
+    where r.mot = any (array(select w from unnest(ex) e, regexp_split_to_table(trim(e), ' ') w)) limit 1;
   with art as (
     select row_number() over () as id, p.texte, p.url from (
       select texte, url from presse where texte like any (pats) order by lot desc limit 500) p
