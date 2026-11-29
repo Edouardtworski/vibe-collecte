@@ -119,6 +119,19 @@ language sql stable security definer set search_path = public as $$
   ) x where x.h >= depuis order by x.titre, x.h
 $$;
 grant execute on function public.courbe(text, timestamptz), public.courbes_mini(text[], timestamptz) to anon, authenticated;
+-- mêmes lectures en un seul bloc JSON : l'API de Supabase coupe les réponses à 1 000 lignes
+create or replace function public.courbe_json(t text, depuis timestamptz default now() - interval '31 days') returns json
+language sql stable security definer set search_path = public as $$
+  select coalesce(json_agg(json_build_array(extract(epoch from c.heure)::bigint, c.prix) order by c.heure), '[]'::json)
+  from courbe(t, depuis) c
+$$;
+create or replace function public.courbes_mini_json(ts text[], depuis timestamptz) returns json
+language sql stable security definer set search_path = public as $$
+  select coalesce(json_object_agg(x.titre, x.p), '{}'::json) from (
+    select c.titre, json_agg(c.prix order by c.heure) as p from courbes_mini(ts, depuis) c group by c.titre
+  ) x
+$$;
+grant execute on function public.courbe_json(text, timestamptz), public.courbes_mini_json(text[], timestamptz) to anon, authenticated;
 
 -- Ménage des courbes :
 --   · les mois entièrement plus vieux que 31 jours passent à un point par jour (le dernier prix de la journée) ;
