@@ -781,7 +781,7 @@ function ligneTitre(c) {
 }
 function tuile(c) {
   const detenu = porte.some(p => p.titre === c.titre);
-  return `<button type="button" class="tuile${detenu ? ' det' : ''}" data-t="${esc(c.titre)}" title="${esc(nom(c.titre))}"><span class="n">${esc(nom(c.titre))}</span><span class="p ${cls(vari(c))}">${pct(vari(c))}</span><span class="c">${fmt(c.prix)}</span></button>`;
+  return `<button type="button" class="tuile${detenu ? ' det' : ''}" data-t="${esc(c.titre)}" title="${esc(nom(c.titre))}"><span class="n">${esc(nom(c.titre))}</span><span class="p ${cls(vari(c))}">${pct(vari(c))}</span><span class="c">${fmt(c.prix)}${vari(c) < 0 && !c.mentions24h ? ' · silence 24 h' : ''}</span></button>`;
 }
 function brancher(conteneur) { conteneur.querySelectorAll('.tuile[data-t]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.t)); conteneur.querySelectorAll('.ligne[data-t]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.t)); }
 function ouvrirTitre(t) { sel = t; plage = 'h24'; try { sessionStorage.setItem('strillo-sel', t); } catch (e) {} aller('titre'); }
@@ -789,8 +789,12 @@ const vari = c => periode === '1h' ? c.var1h : c.var24h;
 function tops() {
   const actifs = cotes.filter(c => vari(c) != null && (categorie === 'tout' || c.cat === categorie));
   return {
-    top: actifs.filter(c => (c.mentions24h ?? 0) >= 3 && vari(c) > 0).sort((a, b) => vari(b) - vari(a)),
-    flop: actifs.filter(c => c.base > 120 && vari(c) < 0).sort((a, b) => vari(a) - vari(b))
+    // à variation égale (au point près), les mots les plus cotés passent devant :
+    // sans ça, tous les mots dont personne n'a parlé depuis 24 h finissent ex æquo
+    top: actifs.filter(c => (c.mentions24h ?? 0) >= 3 && vari(c) > 0)
+      .sort((a, b) => Math.round(vari(b) * 100) - Math.round(vari(a) * 100) || b.base - a.base),
+    flop: actifs.filter(c => c.base > 120 && vari(c) < 0)
+      .sort((a, b) => Math.round(vari(a) * 100) - Math.round(vari(b) * 100) || b.base - a.base)
   };
 }
 document.addEventListener('click', e => {
