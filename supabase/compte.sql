@@ -64,3 +64,14 @@ create policy "avatar suppr" on storage.objects for delete to authenticated
   using (bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text);
 
 select 'ok' as compte;
+
+-- fil « en direct » : les derniers ordres de tous les joueurs
+create or replace function public.fil_ordres(n integer default 20)
+returns table (pseudo text, avatar text, sens text, titre text, montant numeric, prix numeric, cree_le timestamptz)
+language sql stable security definer set search_path = public as $$
+  select j.pseudo, j.avatar, o.sens, o.titre, round(o.montant), o.prix, o.cree_le
+  from ordres o join joueurs j on j.id = o.joueur
+  order by o.cree_le desc limit least(coalesce(n, 20), 50)
+$$;
+revoke all on function public.fil_ordres(integer) from public, anon;
+grant execute on function public.fil_ordres(integer) to authenticated;

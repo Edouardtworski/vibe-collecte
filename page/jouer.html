@@ -142,6 +142,26 @@ figure svg{display:block;width:100%;height:auto}
 .joueur.moi .up{color:var(--up2)} .joueur.moi .down{color:var(--down2)}
 .joueur.tete1:not(.moi) .av{background:var(--lime);color:#191523}
 
+/* Tuiles top / flop */
+.tuiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tuile{display:flex;flex-direction:column;gap:2px;text-align:left;background:var(--blanc);border:1px solid var(--trait);border-radius:12px;padding:8px 9px;min-width:0}
+.tuile:hover,.tuile:focus-visible{border-color:var(--violet)}
+.tuile .n{font-weight:700;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tuile .p{font-family:var(--mono);font-weight:600;font-size:12px}
+.tuile .c{font-family:var(--mono);font-size:10px;color:var(--gris)}
+.tuile.det{border-color:var(--lime);box-shadow:inset 0 0 0 1px var(--lime)}
+/* Fil en direct */
+.fil{display:flex;flex-direction:column;gap:6px}
+.evt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--blanc);border:1px solid var(--trait);border-radius:14px;padding:9px 12px;font-size:13px;line-height:1.35}
+.evt .av{width:30px;height:30px;font-size:11px}
+.evt .q{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--gris);white-space:nowrap}
+.evt.neuf{animation:neuf 2.4s ease-out}
+@keyframes neuf{0%{background:#F4FCCB;transform:translateY(-4px)}100%{background:var(--blanc);transform:none}}
+@media (prefers-reduced-motion:reduce){.evt.neuf{animation:none}}
+.direct{display:inline-flex;align-items:center;gap:6px}
+.direct i{width:7px;height:7px;border-radius:999px;background:var(--down);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+
 /* Avatar */
 .av img,.moi-av img{width:100%;height:100%;object-fit:cover;border-radius:999px;display:block}
 .moi-av{width:38px;height:38px;border-radius:999px;background:var(--violet);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;overflow:hidden;flex:0 0 auto;border:2px solid var(--blanc);box-shadow:0 0 0 1px var(--trait)}
@@ -222,10 +242,12 @@ body.sombre .majb b{color:var(--lime)}
       <div style="display:flex;align-items:baseline;gap:10px;margin-top:4px;flex-wrap:wrap"><div class="gros" id="m-total">—</div><div id="m-perf" style="font-family:var(--mono);font-size:13px;font-weight:600;color:var(--lime)"></div></div>
       <div id="m-rang" style="font-family:var(--mono);font-size:11px;color:var(--gris2);margin-top:6px"></div>
     </a>
-    <div class="rub">ÇA MONTE</div>
-    <div class="liste" id="m-monte"></div>
-    <div class="rub rouge">ÇA RETOMBE</div>
-    <div class="liste" id="m-retombe"></div>
+    <div class="rub">ÇA MONTE · 24 H</div>
+    <div class="tuiles" id="m-monte"></div>
+    <div class="rub rouge">ÇA RETOMBE · 24 H</div>
+    <div class="tuiles" id="m-retombe"></div>
+    <div class="rub"><span class="direct"><i aria-hidden="true"></i>EN DIRECT · LES DERNIERS ORDRES</span></div>
+    <div class="fil" id="m-fil" aria-live="polite"></div>
     <p style="font-size:12px;color:var(--gris);padding:14px 4px 0;line-height:1.5">Cours recalculés toutes les 15 minutes à partir des titres de la presse francophone.</p>
   </section>
 
@@ -244,10 +266,10 @@ body.sombre .majb b{color:var(--lime)}
     <p class="msg" id="r-msg" hidden></p>
     <div class="liste" id="r-sugg" style="margin-top:10px"></div>
     <div id="r-tendances">
-      <div class="rub">TOP 10 · ÇA MONTE</div>
-      <div class="liste" id="r-top"></div>
-      <div class="rub rouge">FLOP 10 · ÇA RETOMBE</div>
-      <div class="liste" id="r-flop"></div>
+      <div class="rub">TOP 15 · ÇA MONTE</div>
+      <div class="tuiles" id="r-top"></div>
+      <div class="rub rouge">FLOP 15 · ÇA RETOMBE</div>
+      <div class="tuiles" id="r-flop"></div>
       <p style="font-size:12px;color:var(--gris);padding:14px 4px 0;line-height:1.5">N'importe quel mot peut être joué : s'il n'est pas encore coté, il l'est dès que tu le cherches, avec ses 30 derniers jours de presse.</p>
     </div>
   </section>
@@ -561,7 +583,11 @@ function ligneTitre(c) {
   const detenu = porte.some(p => p.titre === c.titre);
   return `<button type="button" class="ligne" data-t="${esc(c.titre)}"><span class="g"><span class="nom">${esc(nom(c.titre))}${detenu ? ' <span style="font-family:var(--mono);font-size:10px;background:var(--lime);color:#191523;border-radius:6px;padding:1px 6px;vertical-align:2px">détenu</span>' : ''}</span><span class="sous">${esc(c.cat)} · ${fmt(c.prix)}</span></span>${spark(mini[c.titre], c.var24h)}<span class="perf ${cls(c.var24h)}">${pct(c.var24h)}</span></button>`;
 }
-function brancher(conteneur) { conteneur.querySelectorAll('.ligne[data-t]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.t)); }
+function tuile(c) {
+  const detenu = porte.some(p => p.titre === c.titre);
+  return `<button type="button" class="tuile${detenu ? ' det' : ''}" data-t="${esc(c.titre)}" title="${esc(nom(c.titre))}"><span class="n">${esc(nom(c.titre))}</span><span class="p ${cls(c.var24h)}">${pct(c.var24h)}</span><span class="c">${fmt(c.prix)}</span></button>`;
+}
+function brancher(conteneur) { conteneur.querySelectorAll('.tuile[data-t]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.t)); conteneur.querySelectorAll('.ligne[data-t]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.t)); }
 function ouvrirTitre(t) { sel = t; plage = 'h24'; try { sessionStorage.setItem('strillo-sel', t); } catch (e) {} aller('titre'); }
 function tops() {
   const actifs = cotes.filter(c => c.var24h != null);
@@ -577,17 +603,39 @@ async function vMarche() {
   const g = moi.total / DEPART - 1; $('m-perf').textContent = pct(g); $('m-perf').style.color = g >= 0 ? 'var(--lime)' : 'var(--down2)';
   const rang = classement.findIndex(x => x.pseudo === moi.pseudo) + 1;
   $('m-rang').textContent = rang ? `Classement : ${rang}${rang === 1 ? 'er' : 'e'} sur ${classement.length}` : '';
-  const {top, flop} = tops(); const t3 = top.slice(0, 3), f3 = flop.slice(0, 3);
-  const rendre = () => { $('m-monte').innerHTML = t3.map(ligneTitre).join('') || '<div class="vide">Pas encore assez de recul.</div>'; $('m-retombe').innerHTML = f3.map(ligneTitre).join('') || '<div class="vide">Pas encore assez de recul.</div>'; brancher($('e-marche')); };
-  rendre(); await chargerMini([...t3, ...f3].map(c => c.titre)); if (ecranCourant() === 'marche') rendre();
+  const {top, flop} = tops();
+  $('m-monte').innerHTML = top.slice(0, 9).map(tuile).join('') || '<div class="vide" style="grid-column:1/-1">Pas encore assez de recul.</div>';
+  $('m-retombe').innerHTML = flop.slice(0, 9).map(tuile).join('') || '<div class="vide" style="grid-column:1/-1">Pas encore assez de recul.</div>';
+  brancher($('m-monte')); brancher($('m-retombe'));
+  fil();
 }
+
+// ───── Fil en direct des derniers ordres ─────
+let filVus = null;
+function ilya(d) {
+  const s = (Date.now() - new Date(d)) / 1000;
+  if (s < 60) return "à l'instant"; if (s < 3600) return `il y a ${Math.floor(s / 60)} min`;
+  if (s < 86400) return `il y a ${Math.floor(s / 3600)} h`; return new Date(d).toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'});
+}
+async function fil(anime) {
+  const r = await sb.rpc('fil_ordres', {n: 15});
+  if (r.error || ecranCourant() !== 'marche') return;
+  if (!r.data.length) { $('m-fil').innerHTML = '<div class="vide">Aucun ordre pour l\'instant. Sois le premier à investir !</div>'; filVus = new Set(); return; }
+  const cle = o => o.cree_le + o.pseudo + o.titre;
+  $('m-fil').innerHTML = r.data.map(o => {
+    const neuf = anime && filVus && !filVus.has(cle(o)), moiMeme = o.pseudo === moi.pseudo;
+    return `<button type="button" class="evt${neuf ? ' neuf' : ''}" data-t="${esc(o.titre)}"><span class="av">${avatar(o.avatar, o.pseudo)}</span><span style="min-width:0"><b>${esc(moiMeme ? 'Toi' : o.pseudo)}</b> ${o.sens === 'investir' ? `${moiMeme ? 'as investi' : 'a investi'} <b>${fmt(o.montant)}</b> sur` : `${moiMeme ? 'as revendu' : 'a revendu'} <b>${fmt(o.montant)}</b> de`} <b>${esc(nom(o.titre))}</b></span><span class="q">${ilya(o.cree_le)}</span></button>`;
+  }).join('');
+  filVus = new Set(r.data.map(cle));
+  $('m-fil').querySelectorAll('.evt').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.t));
+}
+setInterval(() => { if (moi && ecranCourant() === 'marche' && !document.hidden) fil(true); }, 15000);
 
 // ───── 07 · Recherche ─────
 async function vRecherche() {
-  const {top, flop} = tops(); const t10 = top.slice(0, 10), f10 = flop.slice(0, 10);
-  const rendre = () => { $('r-top').innerHTML = t10.map(ligneTitre).join(''); $('r-flop').innerHTML = f10.map(ligneTitre).join(''); brancher($('r-tendances')); suggestions(); };
-  rendre(); setTimeout(() => $('cherche').focus(), 50);
-  await chargerMini([...t10, ...f10].map(c => c.titre)); if (ecranCourant() === 'recherche') rendre();
+  const {top, flop} = tops();
+  $('r-top').innerHTML = top.slice(0, 15).map(tuile).join(''); $('r-flop').innerHTML = flop.slice(0, 15).map(tuile).join('');
+  brancher($('r-tendances')); suggestions(); setTimeout(() => $('cherche').focus(), 50);
 }
 function suggestions() {
   const q = $('cherche').value.trim(), nq = norm(q).slice(0, -1);
