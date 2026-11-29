@@ -153,6 +153,10 @@ figure svg{display:block;width:100%;height:auto}
 .joueur.tete1:not(.moi) .av{background:var(--lime);color:#191523}
 
 /* Choix 1 h / 24 h */
+.cats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:10px 0 2px;padding-bottom:2px}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:0 0 auto;border:1px solid var(--trait);background:transparent;font-family:inherit;font-size:12.5px;font-weight:600;color:var(--gris);border-radius:999px;padding:5px 11px;white-space:nowrap}
+.cats button[aria-pressed=true]{background:#6D4AFF;border-color:#6D4AFF;color:#fff}
 .periode{display:inline-flex;background:var(--blanc);border:1px solid var(--trait);border-radius:999px;padding:3px;gap:2px}
 .periode button{border:0;background:transparent;font:600 12px var(--mono);color:var(--gris);border-radius:999px;padding:6px 14px}
 .periode button[aria-pressed=true]{background:#191523;color:#fff}
@@ -311,6 +315,7 @@ body.sombre .majb b{color:var(--lime)}
     </a>
     <div class="z-tops">
     <div class="periode" role="group" aria-label="Période des variations"><button type="button" data-per="1h" aria-pressed="false">1 h</button><button type="button" data-per="24h" aria-pressed="true">24 h</button></div>
+    <div class="cats" role="group" aria-label="Catégorie"></div>
     <div class="rub">ÇA MONTE · <span class="lper">24 H</span></div>
     <div class="tuiles" id="m-monte"></div>
     <div class="rub rouge">ÇA RETOMBE · <span class="lper">24 H</span></div>
@@ -340,6 +345,7 @@ body.sombre .majb b{color:var(--lime)}
     <div class="liste" id="r-sugg" style="margin-top:10px"></div>
     <div id="r-tendances">
       <div class="periode" role="group" aria-label="Période des variations" style="margin-top:12px"><button type="button" data-per="1h" aria-pressed="false">1 h</button><button type="button" data-per="24h" aria-pressed="true">24 h</button></div>
+    <div class="cats" role="group" aria-label="Catégorie"></div>
       <div class="rub">TOP 15 · ÇA MONTE · <span class="lper">24 H</span></div>
       <div class="tuiles" id="r-top"></div>
       <div class="rub rouge">FLOP 15 · ÇA RETOMBE · <span class="lper">24 H</span></div>
@@ -604,7 +610,9 @@ const DEPART = 10000;
 const ECRANS_SOMBRES = ['connexion', 'ordre', 'confirm', 'config'];
 const ECRANS_NAV = ['marche', 'recherche', 'titre', 'portefeuille', 'ligue', 'compte', 'calcul', 'joueur'];
 
-let periode = '24h';
+let periode = '24h', categorie = 'tout';
+try { categorie = localStorage.getItem('strillo-cat') || 'tout'; } catch (e) {}
+const CATS = [['tout', 'Tout'], ['politique', 'Politique'], ['monde', 'Monde'], ['société', 'Société'], ['entreprises', 'Économie'], ['tech', 'Tech'], ['sport', 'Sport'], ['culture', 'Culture'], ['actu', 'Autres']];
 try { periode = localStorage.getItem('strillo-periode') || '24h'; } catch (e) {}
 let sb, moi = null, cotes = [], porte = [], ordres = [], classement = [], sel = null, sens = 'achat', plage = 'h24', histo = {}, mini = {}, ouverte = null, derniere = null, inscription = false, minuteur, montant = 1000;
 try { sel = sessionStorage.getItem('strillo-sel'); } catch (e) {}
@@ -739,18 +747,29 @@ function brancher(conteneur) { conteneur.querySelectorAll('.tuile[data-t]').forE
 function ouvrirTitre(t) { sel = t; plage = 'h24'; try { sessionStorage.setItem('strillo-sel', t); } catch (e) {} aller('titre'); }
 const vari = c => periode === '1h' ? c.var1h : c.var24h;
 function tops() {
-  const actifs = cotes.filter(c => vari(c) != null);
+  const actifs = cotes.filter(c => vari(c) != null && (categorie === 'tout' || c.cat === categorie));
   return {
-    top: actifs.filter(c => (c.mentions24h ?? 0) >= 3).sort((a, b) => vari(b) - vari(a)),
-    flop: actifs.filter(c => c.base > 120).sort((a, b) => vari(a) - vari(b))
+    top: actifs.filter(c => (c.mentions24h ?? 0) >= 3 && vari(c) > 0).sort((a, b) => vari(b) - vari(a)),
+    flop: actifs.filter(c => c.base > 120 && vari(c) < 0).sort((a, b) => vari(a) - vari(b))
   };
 }
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-cat]'); if (!c) return;
+  categorie = c.dataset.cat; try { localStorage.setItem('strillo-cat', categorie); } catch (er) {}
+  afficher();
+});
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-per]'); if (!b) return;
   periode = b.dataset.per; try { localStorage.setItem('strillo-periode', periode); } catch (er) {}
   afficher();
 });
+const vide = () => `<div class="vide" style="grid-column:1/-1">${categorie === 'tout' ? 'Pas encore assez de recul.' : 'Rien ne bouge assez dans cette catégorie pour l’instant.'}</div>`;
 function majPeriode() {
+  const presentes = new Set(cotes.map(c => c.cat));
+  if (categorie !== 'tout' && !presentes.has(categorie)) categorie = 'tout';
+  const html = CATS.filter(([k]) => k === 'tout' || presentes.has(k))
+    .map(([k, l]) => `<button type="button" data-cat="${k}" aria-pressed="${k === categorie}">${l}</button>`).join('');
+  document.querySelectorAll('.cats').forEach(x => { if (x.innerHTML !== html) x.innerHTML = html; });
   document.querySelectorAll('[data-per]').forEach(b => b.setAttribute('aria-pressed', b.dataset.per === periode));
   document.querySelectorAll('.lper').forEach(x => x.textContent = periode === '1h' ? '1 H' : '24 H');
 }
@@ -763,8 +782,8 @@ async function vMarche() {
   $('m-rang').textContent = rang ? `Classement : ${rang}${rang === 1 ? 'er' : 'e'} sur ${classement.length}` : '';
   majPeriode();
   const {top, flop} = tops();
-  $('m-monte').innerHTML = top.slice(0, 12).map(tuile).join('') || '<div class="vide" style="grid-column:1/-1">Pas encore assez de recul.</div>';
-  $('m-retombe').innerHTML = flop.slice(0, 12).map(tuile).join('') || '<div class="vide" style="grid-column:1/-1">Pas encore assez de recul.</div>';
+  $('m-monte').innerHTML = top.slice(0, 12).map(tuile).join('') || vide();
+  $('m-retombe').innerHTML = flop.slice(0, 12).map(tuile).join('') || vide();
   brancher($('m-monte')); brancher($('m-retombe'));
   fil();
 }
@@ -794,7 +813,7 @@ setInterval(() => { if (moi && ecranCourant() === 'marche' && !document.hidden) 
 async function vRecherche() {
   majPeriode();
   const {top, flop} = tops();
-  $('r-top').innerHTML = top.slice(0, 15).map(tuile).join(''); $('r-flop').innerHTML = flop.slice(0, 15).map(tuile).join('');
+  $('r-top').innerHTML = top.slice(0, 15).map(tuile).join('') || vide(); $('r-flop').innerHTML = flop.slice(0, 15).map(tuile).join('') || vide();
   brancher($('r-tendances')); suggestions(); setTimeout(() => $('cherche').focus(), 50);
 }
 function suggestions() {
