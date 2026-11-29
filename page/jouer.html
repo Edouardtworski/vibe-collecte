@@ -174,6 +174,7 @@ const pct = v => v == null ? '—' : (v >= 0 ? '▲ +' : '▼ −') + Math.abs(v
 const cls = v => v == null ? '' : v >= 0 ? 'up' : 'down';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 let sb, moi = null, cotes = [], porte = [], series = {}, sel = null, vue = 'cote', inscription = false, minuteur, cat = 'tout';
+const nom = t => String(t).replace(/^\$/, '');   // le $ reste dans la base, jamais à l'écran
 const norm = s => ' ' + s.toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
 
 function dire(t) { const m = $('message'); m.textContent = t; m.hidden = false; clearTimeout(dire.t); dire.t = setTimeout(() => m.hidden = true, 4200); }
@@ -245,7 +246,7 @@ document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { vue = b.d
 
 function ligneTitre(c, detenus) {
   return `<button type="button" class="ligne" data-t="${esc(c.titre)}" aria-current="${c.titre === sel}">
-    <span class="g"><span class="nom">${esc(c.titre)}${detenus.has(c.titre) ? '<span class="puce">détenu</span>' : ''}</span><span class="cat">${esc(c.cat)} · ${c.mentions24h ?? 0} articles/24 h</span></span>
+    <span class="g"><span class="nom">${esc(nom(c.titre))}${detenus.has(c.titre) ? '<span class="puce">détenu</span>' : ''}</span><span class="cat">${esc(c.cat)} · ${c.mentions24h ?? 0} articles/24 h</span></span>
     <span class="v">${fmt(c.prix)}<small class="${cls(c.var24h)}">${pct(c.var24h)}</small></span></button>`;
 }
 function choisir(t) { sel = t; $('r-msg').hidden = true; liste(); detail(); $('detail').scrollIntoView({behavior: 'smooth', block: 'start'}); }
@@ -288,7 +289,7 @@ function courbe(s) {
 function detail() {
   const c = cotes.find(x => x.titre === sel); $('detail').hidden = !c; if (!c) return;
   const p = porte.find(x => x.titre === sel);
-  $('d-nom').textContent = c.titre; $('d-prix').textContent = fmt(c.prix);
+  $('d-nom').textContent = nom(c.titre); $('d-prix').textContent = fmt(c.prix);
   $('d-var').textContent = pct(c.var24h); $('d-var').className = cls(c.var24h);
   $('d-svg').innerHTML = courbe(series[c.titre]); chargerSerie(c.titre);
   $('d-meta').textContent = `${c.cat} · ${c.mentions24h ?? 0} articles en 24 h · courbe sur 7 jours`;
@@ -309,7 +310,7 @@ async function ordre(fn, args, verbe) {
   const r = await sb.rpc(fn, args);
   for (const id of ['b-investir', 'b-retirer', 'b-tout']) $(id).disabled = false;
   if (r.error) return dire(r.error.message);
-  dire(`${verbe} ${fmt(r.data.montant)} points sur ${args.t}, au prix de ${fmt(r.data.prix)}.`);
+  dire(`${verbe} ${fmt(r.data.montant)} points sur ${nom(args.t)}, au prix de ${fmt(r.data.prix)}.`);
   $('montant').value = ''; await charger();
 }
 $('b-investir').onclick = () => { const m = Number($('montant').value); if (!m) return dire('Indique un montant.'); ordre('investir', {t: sel, montant: m}, 'Investi :'); };
@@ -318,12 +319,12 @@ $('b-tout').onclick = () => ordre('retirer', {t: sel, montant: null}, 'Retiré :
 
 async function portefeuille() {
   $('l-porte').innerHTML = porte.length ? porte.map(p => { const pv = p.valeur - p.investi; return `<button type="button" class="ligne" data-t="${esc(p.titre)}">
-    <span class="g"><span class="nom">${esc(p.titre)}</span><span class="cat">investi ${fmt(p.investi)}</span></span>
+    <span class="g"><span class="nom">${esc(nom(p.titre))}</span><span class="cat">investi ${fmt(p.investi)}</span></span>
     <span class="v">${fmt(p.valeur)}<small class="${cls(pv)}">${pv >= 0 ? '+' : '−'}${fmt(Math.abs(pv))}</small></span></button>`; }).join('')
     : '<div class="vide">Tu ne détiens encore aucun titre. Va dans « Cote » pour investir.</div>';
   document.querySelectorAll('#l-porte .ligne').forEach(b => b.onclick = () => { sel = b.dataset.t; vue = 'cote'; afficher(); });
   const h = await sb.from('ordres').select('titre, sens, montant, cree_le').order('cree_le', {ascending: false}).limit(10);
-  $('l-histo').innerHTML = h.data?.length ? '<h2 style="font-size:17px;margin:6px 0">Derniers ordres</h2>' + h.data.map(o => `<div><span>${new Date(o.cree_le).toLocaleString('fr-FR', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'})} · ${o.sens === 'investir' ? 'Investi sur' : 'Retiré de'} ${esc(o.titre)}</span><span>${fmt(o.montant)}</span></div>`).join('') : '';
+  $('l-histo').innerHTML = h.data?.length ? '<h2 style="font-size:17px;margin:6px 0">Derniers ordres</h2>' + h.data.map(o => `<div><span>${new Date(o.cree_le).toLocaleString('fr-FR', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'})} · ${o.sens === 'investir' ? 'Investi sur' : 'Retiré de'} ${esc(nom(o.titre))}</span><span>${fmt(o.montant)}</span></div>`).join('') : '';
 }
 
 async function ligue() {

@@ -85,14 +85,14 @@ function liste() {
   const rows = Object.entries(D.titres).filter(([, t]) => cat === 'tout' || t.cat === cat)
     .sort((a, b) => (b[1].var24h ?? -9) - (a[1].var24h ?? -9));
   document.getElementById('grille').innerHTML = rows.map(([n, t]) =>
-    `<button type="button" class="titre" data-n="${n}" aria-current="${n === sel}"><span class="g"><span class="nom" style="display:block">${n}</span><span class="cat">${t.cat} · ${t.mentions24h} articles/24 h</span></span>${spark(t.serie, t.var24h)}<span class="v ${cls(t.var24h)}">${pct(t.var24h)}<small>${fmt(t.cours)}</small></span></button>`).join('');
+    `<button type="button" class="titre" data-n="${n}" aria-current="${n === sel}"><span class="g"><span class="nom" style="display:block">${n.replace(/^\$/, '')}</span><span class="cat">${t.cat} · ${t.mentions24h} articles/24 h</span></span>${spark(t.serie, t.var24h)}<span class="v ${cls(t.var24h)}">${pct(t.var24h)}<small>${fmt(t.cours)}</small></span></button>`).join('');
   document.querySelectorAll('.titre').forEach(b => b.onclick = () => { sel = b.dataset.n; detail(); liste(); document.getElementById('detail').scrollIntoView({behavior: 'smooth', block: 'nearest'}); });
 }
 
 function detail() {
   const t = D.titres[sel]; if (!t) return;
   document.getElementById('detail').hidden = false;
-  document.getElementById('d-nom').textContent = sel;
+  document.getElementById('d-nom').textContent = sel.replace(/^\$/, '');
   document.getElementById('d-prix').textContent = fmt(t.cours);
   const s = t.serie.slice(-per), v = s[s.length - 1] / s[0] - 1;
   const dv = document.getElementById('d-var'); dv.textContent = pct(v); dv.className = cls(v);
