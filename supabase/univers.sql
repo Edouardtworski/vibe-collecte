@@ -129,16 +129,19 @@ begin
     where titre = t;
 
   if px is not null then
-    insert into cours (titre, cat, base, var24h, mentions24h, maj)
+    insert into cours (titre, cat, base, var24h, mentions24h, maj, var1h)
     select t, st.cat, round(px::numeric, 1),
            (select round((px / nullif(hh.prix, 0) - 1)::numeric, 4) from historique hh
              where hh.titre = t and hh.heure <= date_trunc('hour', st.dernier_lot) - interval '24 hours'
              order by hh.heure desc limit 1),
            (select count(*) from presse p where p.lot > st.dernier_lot - interval '24 hours' and p.texte like any (pats)),
-           st.dernier_lot
+           st.dernier_lot,
+           (select round((px / nullif(hh.prix, 0) - 1)::numeric, 4) from historique hh
+             where hh.titre = t and hh.heure <= date_trunc('hour', st.dernier_lot) - interval '1 hour'
+             order by hh.heure desc limit 1)
     on conflict (titre) do update
       set cat = excluded.cat, base = excluded.base, var24h = excluded.var24h,
-          mentions24h = excluded.mentions24h, maj = excluded.maj;
+          mentions24h = excluded.mentions24h, maj = excluded.maj, var1h = excluded.var1h;
   end if;
   return round(px::numeric, 1);
 end $$;
@@ -288,3 +291,10 @@ language sql stable security definer set search_path = public as $$
   order by abs(m.var24h) desc
 $$;
 grant execute on function public.bandeau() to anon, authenticated;
+
+
+-- ───────────── Variation sur 1 heure (onglet « 1 h » du Marché) ─────────────
+alter table public.cours add column if not exists var1h numeric;
+create or replace view public.cotes as
+  select titre, cat, base, prix(titre) as prix, var24h, mentions24h, maj, var1h from public.cours;
+grant select on public.cotes to anon, authenticated;

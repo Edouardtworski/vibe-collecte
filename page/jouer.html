@@ -152,6 +152,11 @@ figure svg{display:block;width:100%;height:auto}
 .joueur.moi .up{color:var(--up2)} .joueur.moi .down{color:var(--down2)}
 .joueur.tete1:not(.moi) .av{background:var(--lime);color:#191523}
 
+/* Choix 1 h / 24 h */
+.periode{display:inline-flex;background:var(--blanc);border:1px solid var(--trait);border-radius:999px;padding:3px;gap:2px}
+.periode button{border:0;background:transparent;font:600 12px var(--mono);color:var(--gris);border-radius:999px;padding:6px 14px}
+.periode button[aria-pressed=true]{background:#191523;color:#fff}
+
 /* Tuiles top / flop */
 .tuiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .tuile{display:flex;flex-direction:column;gap:2px;text-align:left;background:var(--blanc);border:1px solid var(--trait);border-radius:12px;padding:8px 9px;min-width:0}
@@ -305,9 +310,10 @@ body.sombre .majb b{color:var(--lime)}
       <div id="m-rang" style="font-family:var(--mono);font-size:11px;color:var(--gris2);margin-top:6px"></div>
     </a>
     <div class="z-tops">
-    <div class="rub">ÇA MONTE · 24 H</div>
+    <div class="periode" role="group" aria-label="Période des variations"><button type="button" data-per="1h" aria-pressed="false">1 h</button><button type="button" data-per="24h" aria-pressed="true">24 h</button></div>
+    <div class="rub">ÇA MONTE · <span class="lper">24 H</span></div>
     <div class="tuiles" id="m-monte"></div>
-    <div class="rub rouge">ÇA RETOMBE · 24 H</div>
+    <div class="rub rouge">ÇA RETOMBE · <span class="lper">24 H</span></div>
     <div class="tuiles" id="m-retombe"></div>
     </div>
     <div class="z-fil">
@@ -333,9 +339,10 @@ body.sombre .majb b{color:var(--lime)}
     <p class="msg" id="r-msg" hidden></p>
     <div class="liste" id="r-sugg" style="margin-top:10px"></div>
     <div id="r-tendances">
-      <div class="rub">TOP 15 · ÇA MONTE</div>
+      <div class="periode" role="group" aria-label="Période des variations" style="margin-top:12px"><button type="button" data-per="1h" aria-pressed="false">1 h</button><button type="button" data-per="24h" aria-pressed="true">24 h</button></div>
+      <div class="rub">TOP 15 · ÇA MONTE · <span class="lper">24 H</span></div>
       <div class="tuiles" id="r-top"></div>
-      <div class="rub rouge">FLOP 15 · ÇA RETOMBE</div>
+      <div class="rub rouge">FLOP 15 · ÇA RETOMBE · <span class="lper">24 H</span></div>
       <div class="tuiles" id="r-flop"></div>
       <p style="font-size:12px;color:var(--gris);padding:14px 4px 0;line-height:1.5">N'importe quel mot peut être joué : s'il n'est pas encore coté, il l'est dès que tu le cherches, avec ses 30 derniers jours de presse.</p>
     </div>
@@ -597,6 +604,8 @@ const DEPART = 10000;
 const ECRANS_SOMBRES = ['connexion', 'ordre', 'confirm', 'config'];
 const ECRANS_NAV = ['marche', 'recherche', 'titre', 'portefeuille', 'ligue', 'compte', 'calcul', 'joueur'];
 
+let periode = '24h';
+try { periode = localStorage.getItem('strillo-periode') || '24h'; } catch (e) {}
 let sb, moi = null, cotes = [], porte = [], ordres = [], classement = [], sel = null, sens = 'achat', plage = 'h24', histo = {}, mini = {}, ouverte = null, derniere = null, inscription = false, minuteur, montant = 1000;
 try { sel = sessionStorage.getItem('strillo-sel'); } catch (e) {}
 
@@ -724,18 +733,27 @@ function ligneTitre(c) {
 }
 function tuile(c) {
   const detenu = porte.some(p => p.titre === c.titre);
-  return `<button type="button" class="tuile${detenu ? ' det' : ''}" data-t="${esc(c.titre)}" title="${esc(nom(c.titre))}"><span class="n">${esc(nom(c.titre))}</span><span class="p ${cls(c.var24h)}">${pct(c.var24h)}</span><span class="c">${fmt(c.prix)}</span></button>`;
+  return `<button type="button" class="tuile${detenu ? ' det' : ''}" data-t="${esc(c.titre)}" title="${esc(nom(c.titre))}"><span class="n">${esc(nom(c.titre))}</span><span class="p ${cls(vari(c))}">${pct(vari(c))}</span><span class="c">${fmt(c.prix)}</span></button>`;
 }
 function brancher(conteneur) { conteneur.querySelectorAll('.tuile[data-t]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.t)); conteneur.querySelectorAll('.ligne[data-t]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.t)); }
 function ouvrirTitre(t) { sel = t; plage = 'h24'; try { sessionStorage.setItem('strillo-sel', t); } catch (e) {} aller('titre'); }
+const vari = c => periode === '1h' ? c.var1h : c.var24h;
 function tops() {
-  const actifs = cotes.filter(c => c.var24h != null);
+  const actifs = cotes.filter(c => vari(c) != null);
   return {
-    top: actifs.filter(c => (c.mentions24h ?? 0) >= 3).sort((a, b) => b.var24h - a.var24h),
-    flop: actifs.filter(c => c.base > 120).sort((a, b) => a.var24h - b.var24h)
+    top: actifs.filter(c => (c.mentions24h ?? 0) >= 3).sort((a, b) => vari(b) - vari(a)),
+    flop: actifs.filter(c => c.base > 120).sort((a, b) => vari(a) - vari(b))
   };
 }
-
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-per]'); if (!b) return;
+  periode = b.dataset.per; try { localStorage.setItem('strillo-periode', periode); } catch (er) {}
+  afficher();
+});
+function majPeriode() {
+  document.querySelectorAll('[data-per]').forEach(b => b.setAttribute('aria-pressed', b.dataset.per === periode));
+  document.querySelectorAll('.lper').forEach(x => x.textContent = periode === '1h' ? '1 H' : '24 H');
+}
 // ───── 01 · Marché ─────
 async function vMarche() {
   $('m-total').textContent = fmt(moi.total) + ' pts';
@@ -743,6 +761,7 @@ async function vMarche() {
   const g = moi.total / DEPART - 1; $('m-perf').textContent = pct(g) + ' saison'; $('m-perf').style.color = g >= 0 ? 'var(--lime)' : 'var(--down2)';
   const rang = classement.findIndex(x => x.pseudo === moi.pseudo) + 1;
   $('m-rang').textContent = rang ? `Classement : ${rang}${rang === 1 ? 'er' : 'e'} sur ${classement.length}` : '';
+  majPeriode();
   const {top, flop} = tops();
   $('m-monte').innerHTML = top.slice(0, 12).map(tuile).join('') || '<div class="vide" style="grid-column:1/-1">Pas encore assez de recul.</div>';
   $('m-retombe').innerHTML = flop.slice(0, 12).map(tuile).join('') || '<div class="vide" style="grid-column:1/-1">Pas encore assez de recul.</div>';
@@ -773,6 +792,7 @@ setInterval(() => { if (moi && ecranCourant() === 'marche' && !document.hidden) 
 
 // ───── 07 · Recherche ─────
 async function vRecherche() {
+  majPeriode();
   const {top, flop} = tops();
   $('r-top').innerHTML = top.slice(0, 15).map(tuile).join(''); $('r-flop').innerHTML = flop.slice(0, 15).map(tuile).join('');
   brancher($('r-tendances')); suggestions(); setTimeout(() => $('cherche').focus(), 50);
