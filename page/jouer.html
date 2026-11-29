@@ -676,8 +676,8 @@ async function bande() {
     } catch (e) {}
   }
   if (lot) $('bande-piste').innerHTML = `<div style="display:inline-flex">${lot}</div><div style="display:inline-flex" aria-hidden="true">${lot.replace(/<a /g, '<a tabindex="-1" ')}</div>`;
-  // vitesse constante, quelle que soit la longueur du bandeau : environ 42 pixels par seconde
-  const piste = $('bande-piste'); if (lot) requestAnimationFrame(() => { piste.style.animationDuration = Math.max(30, piste.scrollWidth / 2 / 42) + 's'; });
+  // vitesse constante, quelle que soit la longueur du bandeau : environ 80 pixels par seconde (contre ~100 avant)
+  const piste = $('bande-piste'); if (lot) requestAnimationFrame(() => { piste.style.animationDuration = Math.max(30, piste.scrollWidth / 2 / 80) + 's'; });
 }
 
 // ───── Morceaux communs ─────
