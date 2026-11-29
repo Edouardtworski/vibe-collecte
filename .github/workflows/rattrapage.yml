@@ -1,0 +1,94 @@
+name: STRILLO · Rattrapage d'un an de presse
+
+on:
+  workflow_dispatch:
+    inputs:
+      debut:
+        description: "Premier jour à collecter (AAAA-MM-JJ)"
+        default: "2025-11-30"
+      fin:
+        description: "Dernier jour à collecter (AAAA-MM-JJ)"
+        default: "2026-10-26"
+      morceaux:
+        description: "Nombre de machines en parallèle"
+        default: "20"
+      courbes:
+        description: "Recalculer les courbes à la fin (oui / non)"
+        default: "oui"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rattrapage
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      morceaux: ${{ steps.p.outputs.m }}
+    steps:
+      - id: p
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json
+          from datetime import date, timedelta
+          d0, d1, n = date.fromisoformat("${{ inputs.debut }}"), date.fromisoformat("${{ inputs.fin }}"), int("${{ inputs.morceaux }}")
+          jours = (d1 - d0).days + 1
+          taille = -(-jours // n)
+          m = []
+          for i in range(0, jours, taille):
+              a = d0 + timedelta(days=i); b = min(d1, a + timedelta(days=taille - 1))
+              m.append([a.isoformat(), b.isoformat()])
+          print("m=" + json.dumps(m))
+          EOF
+
+  collecter:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        m: ${{ fromJson(needs.plan.outputs.morceaux) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collecter ${{ matrix.m[0] }} → ${{ matrix.m[1] }}
+        run: python3 scripts/rattrapage.py collecter ${{ matrix.m[0] }} ${{ matrix.m[1] }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: archive-${{ matrix.m[0] }}
+          path: archive/
+          retention-days: 7
+
+  assembler:
+    needs: collecter
+    if: always() && needs.collecter.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: archive-*
+          path: archive
+          merge-multiple: true
+      - name: Déposer l'archive (release « archive »)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls archive | wc -l
+          python3 scripts/rattrapage.py archiver
+      - name: Recalculer les courbes d'un an
+        if: inputs.courbes == 'oui'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          pip install -q pyahocorasick
+          python3 scripts/rattrapage.py courbes --tous
+          date -u +%FT%TZ > complet.txt
+          gh release upload archive complet.txt --clobber

@@ -148,6 +148,29 @@ begin
   return n;
 end $$;
 
+-- ───────────── Rattrapage d'un an (scripts/rattrapage.py) ─────────────
+-- Les points rejoués depuis l'archive complètent les courbes ; les points déjà là gardent la priorité.
+alter table public.titres add column if not exists rattrape boolean not null default false;
+create or replace function public.completer_courbes(t text, lignes jsonb) returns integer
+language plpgsql security definer set search_path = public as $$
+declare l jsonb; n int := 0; vals integer[];
+begin
+  for l in select * from jsonb_array_elements(lignes) loop
+    vals := array(select x::int from jsonb_array_elements_text(l->'v') with ordinality e(x, i) order by i);
+    insert into courbes (titre, mois, pas, v) values (t, (l->>'mois')::date, 1, vals)
+      on conflict (titre, mois) do update set v = fusion(excluded.v, courbes.v) where courbes.pas = 1;
+    n := n + 1;
+  end loop;
+  update titres set rattrape = true where titre = t;
+  return n;
+end $$;
+revoke all on function public.completer_courbes(text, jsonb) from public, anon, authenticated;
+do $$ begin
+  if exists (select 1 from pg_roles where rolname = 'service_role') then
+    grant execute on function public.completer_courbes(text, jsonb), public.compacter_courbes() to service_role;
+  end if;
+end $$;
+
 -- ───────────── Catégorie automatique des mots cherchés par les joueurs ─────────────
 -- Trois indices, sur les articles qui citent le mot (30 derniers jours, 500 au plus) :
 --   · la rubrique dans l'adresse de l'article (…/sport/…, lequipe.fr…)  : 2 points

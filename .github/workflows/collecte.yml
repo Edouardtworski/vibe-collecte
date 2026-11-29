@@ -46,6 +46,17 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: python3 scripts/presse.py
+      - name: Courbes d'un an des nouveaux titres (archive)
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          pip install -q pyahocorasick
+          if [ "$(date -u +%H)" = "02" ]; then python3 scripts/rattrapage.py archiver; fi
+          python3 scripts/rattrapage.py courbes --nouveaux
       - name: Préparer la page de cote
         uses: actions/upload-pages-artifact@v3
         continue-on-error: true
