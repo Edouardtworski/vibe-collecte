@@ -1,6 +1,6 @@
 -- STRILLO · univers réel : toute l'actualité est cotable.
 -- Les titres de presse des 30 derniers jours sont dans Supabase ; un joueur tape un nom,
--- et s'il est dans la presse (3 articles minimum en 30 jours) et hors liste noire,
+-- et s'il est hors liste noire, il est coté (au plancher de 100 s'il n'est pas encore dans la presse),
 -- il est coté sur-le-champ, avec son historique (formule F6).
 -- À coller une fois dans SQL Editor › Run (après schema.sql).
 
@@ -106,7 +106,8 @@ begin
     st.v := st.v * d + r.volume;
     if r.n > 0 then
       st.dernier_mention := r.lot; st.plancher := 100;
-    elsif st.dernier_mention is null or r.lot - st.dernier_mention > interval '72 hours' then
+    elsif coalesce(r.lot - st.dernier_mention, r.lot - st.cree_le) > interval '72 hours' then
+      -- 72 h sans mention (ou, pour un mot jamais cité, 72 h après sa création) : le plancher s'use
       st.plancher := greatest(50, st.plancher * u);
     end if;
     px := greatest(st.plancher, case when st.v > 0 then 1000000 * st.m / st.v else 0 end);
@@ -186,10 +187,8 @@ begin
     raise exception 'Ce sujet ne peut pas être coté (règles STRILLO : pas de victimes, de drames ni de personnes privées).';
   end if;
 
+  -- pas de minimum : un mot absent de la presse part au plancher (100) et montera s'il sort dans l'actu
   select count(*) into n from presse where texte like '%' || e || '%';
-  if n < 3 then
-    raise exception 'Pas assez présent dans la presse : % article(s) en 30 jours, 3 minimum.', n;
-  end if;
 
   if (select count(*) from titres where cree_par = uid and cree_le > now() - interval '1 day') >= 20 then
     raise exception 'Maximum 20 nouveaux titres par jour et par joueur.';
