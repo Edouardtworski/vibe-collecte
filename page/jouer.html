@@ -38,6 +38,7 @@ body.sombre .bande{background:#0F0C17;border-bottom:1px solid var(--trait2)}
 .bande-piste{display:inline-flex;animation:defile 70s linear infinite}
 .bande a{display:inline-block;padding:9px 14px;font-family:var(--mono);font-size:10.5px;font-weight:600;color:#F1EEF8}
 .bande a b{color:var(--lime);font-weight:600}
+.bande a b.bu{color:#5BE39B}.bande a b.bd{color:#FF8A9C}
 @keyframes defile{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.bande-piste{animation:none}}
 
@@ -652,12 +653,19 @@ async function chargerHisto(t) {
   return histo[t];
 }
 async function bande() {
+  // les titres qui bougent le plus, chacun avec le dernier article qui en parle ; à défaut, les dernières unes
+  let lot = '';
   try {
-    const u = await (await fetch('unes.json', {cache: 'no-store'})).json();
-    if (!u.length) return;
-    const lot = u.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener"><b>${esc(x.source)}</b> — ${esc(x.titre)} ↗</a>`).join('');
-    $('bande-piste').innerHTML = `<div style="display:inline-flex">${lot}</div><div style="display:inline-flex" aria-hidden="true">${lot.replace(/<a /g, '<a tabindex="-1" ')}</div>`;
+    const r = await sb.rpc('bandeau');
+    if (!r.error && r.data.length) lot = r.data.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener"><b class="${(x.var24h ?? 0) >= 0 ? 'bu' : 'bd'}">${esc(nom(x.titre))} ${pct(Number(x.var24h))}</b> ${esc(media(x.source))} · ${esc(x.article)} ↗</a>`).join('');
   } catch (e) {}
+  if (!lot) {
+    try {
+      const u = await (await fetch('unes.json', {cache: 'no-store'})).json();
+      lot = u.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener"><b>${esc(x.source)}</b> — ${esc(x.titre)} ↗</a>`).join('');
+    } catch (e) {}
+  }
+  if (lot) $('bande-piste').innerHTML = `<div style="display:inline-flex">${lot}</div><div style="display:inline-flex" aria-hidden="true">${lot.replace(/<a /g, '<a tabindex="-1" ')}</div>`;
 }
 
 // ───── Morceaux communs ─────
@@ -1008,7 +1016,7 @@ let cible = prochaineMaj();
 setInterval(() => {
   if (!moi) return;
   let r = cible - Date.now();
-  if (r <= 0) { cible = prochaineMaj(); r = cible - Date.now(); if (ecranCourant() !== 'ordre') setTimeout(charger, 20e3); }
+  if (r <= 0) { cible = prochaineMaj(); r = cible - Date.now(); if (ecranCourant() !== 'ordre') setTimeout(charger, 20e3); setTimeout(bande, 25e3); }
   const s = Math.max(0, Math.round(r / 1000));
   $('majb-t').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
 }, 1000);

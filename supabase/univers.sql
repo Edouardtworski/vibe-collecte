@@ -269,3 +269,22 @@ language sql security definer set search_path = public as $$
   delete from historique where heure < now() - interval '31 days';
   update presse set titre = null, source = null, url = null where lot < now() - interval '7 days' and titre is not null;
 $$;
+
+-- ───────────── Bandeau défilant : les titres qui bougent le plus, avec l'article qui les fait bouger ─────────────
+create or replace function public.bandeau() returns table (titre text, var24h numeric, article text, source text, url text)
+language sql stable security definer set search_path = public as $$
+  with m as (
+    select c.titre, c.var24h from cours c join titres t on t.titre = c.titre
+    where c.var24h is not null and coalesce(c.mentions24h, 0) >= 3
+    order by abs(c.var24h) desc limit 12
+  )
+  select m.titre, m.var24h, a.titre, a.source, a.url
+  from m cross join lateral (
+    select p.titre, p.source, p.url from presse p, titres ti
+    where ti.titre = m.titre and p.titre is not null and p.lot > now() - interval '2 days'
+      and p.texte like any (array(select '%' || e || '%' from unnest(ti.expressions) e))
+    order by p.lot desc limit 1
+  ) a
+  order by abs(m.var24h) desc
+$$;
+grant execute on function public.bandeau() to anon, authenticated;
