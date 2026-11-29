@@ -1,0 +1,26 @@
+name: Collecte presse FR
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"     # toutes les 15 minutes (GitHub peut décaler de quelques minutes)
+  workflow_dispatch:            # bouton « Run workflow » pour lancer à la main
+
+permissions:
+  contents: write               # nécessaire pour mettre à jour la release « donnees »
+
+concurrency:
+  group: collecte               # jamais deux passages en même temps
+  cancel-in-progress: false
+
+jobs:
+  collecte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collecter les lots manquants
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VIBE_MAX_LOTS: "60"
+          VIBE_FENETRE_JOURS: "30"
+        run: python3 scripts/collecte.py
