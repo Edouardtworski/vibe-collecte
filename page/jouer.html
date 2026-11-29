@@ -96,7 +96,12 @@ nav.onglets a[aria-current=page]{color:var(--violet);font-weight:700}
 .cours .pc{font-family:var(--mono);font-size:15px;font-weight:600}
 figure{margin:10px 0 0;background:var(--blanc);border:1px solid var(--trait);border-radius:18px;padding:14px 10px 10px}
 figure svg{display:block;width:100%;height:auto}
-.axes{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--gris);padding:4px 6px 8px}
+.axes{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--gris);padding:4px 2px 8px 12.3%}
+.bulle{position:absolute;z-index:3;pointer-events:none;background:#191523;color:#F1EEF8;border-radius:10px;padding:7px 10px;font-size:11px;line-height:1.35;white-space:nowrap;box-shadow:0 6px 18px -6px rgba(25,21,35,.5)}
+.bulle span{display:block;font-family:var(--mono);font-size:10px;color:var(--gris2)}
+.bulle b{display:block;font-family:var(--titre);font-weight:800;font-size:17px}
+.bulle em{font-style:normal;font-family:var(--mono);font-size:10.5px;font-weight:600}
+.bulle .up{color:#5BE39B}.bulle .down{color:#FF8A9C}
 .plages{display:flex;gap:6px}
 .plages button{flex:1;font-family:var(--mono);font-size:11.5px;font-weight:600;background:transparent;color:var(--gris);border:1px solid var(--trait);border-radius:999px;padding:7px 0}
 .plages button[aria-pressed=true]{background:#191523;color:#fff;border-color:#191523}
@@ -336,7 +341,7 @@ body.sombre .majb b{color:var(--lime)}
       </div>
       <div class="cours"><div class="val" id="t-prix"></div><div class="pc" id="t-perf"></div></div>
       <figure>
-        <svg id="t-svg" viewBox="0 0 342 150" role="img" aria-label="Courbe du cours"></svg>
+        <svg id="t-svg" viewBox="0 0 342 160" style="touch-action:pan-y" role="img" aria-label="Courbe du cours"></svg>
         <div class="axes" id="t-axes"></div>
         <div class="plages" id="t-plages" role="group" aria-label="Période"></div>
       </figure>
@@ -796,18 +801,53 @@ async function vTitre() {
   $('t-svg').innerHTML = ''; $('t-axes').innerHTML = ''; $('t-perf').textContent = pct(c.var24h) + ' / 24 h'; $('t-perf').className = 'pc ' + cls(c.var24h);
   await chargerHisto(c.titre); if (sel === c.titre && ecranCourant() === 'titre') courbe();
 }
+// Courbe générique : axe vertical gradué + survol (souris ou doigt) avec le détail du moment
+function graphe(svg, s, {H = 150, marqueurs = [], court = true} = {}) {
+  const W = 342, L = 42, R = 6, T = 8, B = 8;
+  const ys = s.map(x => x.p), mn0 = Math.min(...ys), mx0 = Math.max(...ys), marge = (mx0 - mn0 || mx0 * .1 || 1) * .12;
+  const mn = Math.max(0, mn0 - marge), mx = mx0 + marge;
+  const X = i => L + i / (s.length - 1) * (W - L - R), Y = y => T + (H - T - B) * (1 - (y - mn) / (mx - mn || 1));
+  const v = ys[ys.length - 1] / ys[0] - 1, col = v >= 0 ? '#0C8F57' : '#CE2F4C';
+  const d = 'M' + s.map((x, i) => X(i).toFixed(1) + ',' + Y(x.p).toFixed(1)).join(' L');
+  const graduations = [0, 1 / 3, 2 / 3, 1].map(f => mn + (mx - mn) * (0.08 + f * 0.84));
+  const t0 = s[0].h.getTime(), t1 = s[s.length - 1].h.getTime();
+  const pts = marqueurs.map(m => { const tt = m.t.getTime(); if (tt < t0) return ''; const x = L + Math.min(1, (tt - t0) / ((t1 - t0) || 1)) * (W - L - R);
+    return `<circle cx="${x.toFixed(1)}" cy="${Y(m.p).toFixed(1)}" r="4.5" fill="#6D4AFF" stroke="#fff" stroke-width="2"/>`; }).join('');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML = graduations.map(g => `<line x1="${L}" y1="${Y(g).toFixed(1)}" x2="${W - R}" y2="${Y(g).toFixed(1)}" stroke="#E2DED2"/><text x="${L - 5}" y="${(Y(g) + 3.5).toFixed(1)}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#6A6477">${fmt(g)}</text>`).join('') +
+    `<path d="${d} L${W - R},${H - B} L${L},${H - B} Z" fill="${col}" opacity=".1"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>${pts}` +
+    `<g class="survol" visibility="hidden"><line y1="${T}" y2="${H - B}" stroke="#191523" stroke-width="1" stroke-dasharray="3 3"/><circle r="5" fill="${col}" stroke="#fff" stroke-width="2"/></g>` +
+    `<rect x="${L}" y="0" width="${W - L - R}" height="${H}" fill="transparent" style="cursor:crosshair"/>`;
+  // bulle d'information, posée dans le cadre parent
+  const cadre = svg.parentElement; cadre.style.position = 'relative';
+  let bulle = cadre.querySelector('.bulle');
+  if (!bulle) { bulle = document.createElement('div'); bulle.className = 'bulle'; bulle.hidden = true; cadre.appendChild(bulle); }
+  bulle.hidden = true;
+  const g = svg.querySelector('.survol'), ligne = g.querySelector('line'), rond = g.querySelector('circle');
+  const montrer = ev => {
+    const r = svg.getBoundingClientRect(), xs = (ev.clientX - r.left) / r.width * W;
+    const i = Math.max(0, Math.min(s.length - 1, Math.round((xs - L) / (W - L - R) * (s.length - 1))));
+    const x = X(i), y = Y(s[i].p), dv = s[i].p / s[0].p - 1;
+    ligne.setAttribute('x1', x); ligne.setAttribute('x2', x); rond.setAttribute('cx', x); rond.setAttribute('cy', y); g.setAttribute('visibility', 'visible');
+    bulle.innerHTML = `<span>${s[i].h.toLocaleString('fr-FR', {weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'})}</span><b>${fmt(s[i].p)}</b><em class="${cls(dv)}">${pct(dv)} depuis le début</em>`;
+    bulle.hidden = false;
+    const px = x / W * r.width + (r.left - cadre.getBoundingClientRect().left), py = y / H * r.height + (r.top - cadre.getBoundingClientRect().top);
+    const bw = bulle.offsetWidth, cw = cadre.clientWidth;
+    bulle.style.left = Math.max(4, Math.min(cw - bw - 4, px - bw / 2)) + 'px';
+    bulle.style.top = Math.max(4, py - bulle.offsetHeight - 14) + 'px';
+  };
+  const cacher = () => { g.setAttribute('visibility', 'hidden'); bulle.hidden = true; };
+  const zone = svg.querySelector('rect');
+  zone.addEventListener('pointermove', montrer); zone.addEventListener('pointerdown', montrer); zone.addEventListener('pointerleave', cacher);
+  return v;
+}
 function courbe() {
   const h = histo[sel] || [];
   const [, lab, n] = PLAGES.find(x => x[0] === plage);
   const s = h.slice(-n - 1);
   if (s.length < 2) { $('t-svg').innerHTML = '<text x="171" y="80" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#6A6477">historique en cours de constitution</text>'; return; }
-  const v = s[s.length - 1].p / s[0].p - 1;
+  const v = graphe($('t-svg'), s, {H: 160});
   $('t-perf').textContent = `${pct(v)} / ${lab}`; $('t-perf').className = 'pc ' + cls(v);
-  const ys = s.map(x => x.p), mn = Math.min(...ys) * .97, mx = Math.max(...ys) * 1.03;
-  const X = i => 8 + i / (s.length - 1) * 326, Y = y => 10 + 130 * (1 - (y - mn) / (mx - mn || 1));
-  const col = v >= 0 ? '#0C8F57' : '#CE2F4C', d = 'M' + s.map((x, i) => X(i).toFixed(1) + ',' + Y(x.p).toFixed(1)).join(' L');
-  $('t-svg').innerHTML = [30, 70, 110].map(y => `<line x1="8" y1="${y}" x2="334" y2="${y}" stroke="#E2DED2"/>`).join('') +
-    `<path d="${d} L334,142 L8,142 Z" fill="${col}" opacity=".1"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`;
   const etiq = [0, .25, .5, .75, 1].map(f => s[Math.round(f * (s.length - 1))].h);
   $('t-axes').innerHTML = etiq.map((d, i) => `<span>${i === 4 ? 'maint.' : n <= 48 ? d.getHours() + ' h' : d.toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'})}</span>`).join('');
 }
@@ -899,7 +939,7 @@ function vPorte() {
     const pv = p.valeur / p.investi - 1, o = ouverte === p.titre, achats = ordres.filter(x => x.titre === p.titre && x.sens === 'investir');
     const lots = achats.slice(-6).map(a => { const val = Number(a.montant) * Number(p.prix) / Number(a.prix), r = val / Number(a.montant) - 1;
       return `<div class="lot"><span style="color:var(--gris);min-width:0"><span class="q">${new Date(a.cree_le).toLocaleString('fr-FR', {weekday: 'short', hour: '2-digit', minute: '2-digit'})}</span>investi ${fmt(a.montant)} au cours de ${fmt(a.prix)}</span><span class="${cls(r)}">${fmt(val)} · ${pct(r)}</span></div>`; }).join('');
-    return `<div class="pos${o ? ' ouverte' : ''}"><button type="button" data-p="${esc(p.titre)}" aria-expanded="${o}"><span style="flex:1 1 auto;min-width:0"><span class="nom">${esc(nom(p.titre))}</span><span class="sous">investi ${fmt(p.investi)} pts · ${achats.length} achat${achats.length > 1 ? 's' : ''}</span></span><span style="text-align:right"><span style="display:block;font-family:var(--mono);font-weight:600;font-size:14px">${fmt(p.valeur)} pts</span><span class="${cls(pv)}" style="display:block;font-family:var(--mono);font-size:11px;font-weight:600">${pct(pv)}</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${o ? '#6D4AFF' : '#6A6477'}" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex:0 0 auto;transform:rotate(${o ? 180 : 0}deg)"><polyline points="6,10 12,16 18,10"/></svg></button>${o ? `<div class="lots"><svg id="p-courbe" viewBox="0 0 342 110" role="img" aria-label="Cours sur 7 jours, avec tes achats" style="display:block;width:100%;height:auto;margin-bottom:2px"></svg><div class="axes" id="p-axes" style="padding:0 2px 6px"></div>${lots}<button type="button" class="btn contour" style="min-height:38px;font-size:13px;margin-top:4px" data-f="${esc(p.titre)}">Voir la fiche du titre</button><div style="display:flex;gap:8px"><button type="button" class="btn violet" style="min-height:38px;font-size:13px" data-a="${esc(p.titre)}">Renforcer</button><button type="button" class="btn contour" style="min-height:38px;font-size:13px" data-v="${esc(p.titre)}">Vendre</button></div></div>` : ''}</div>`;
+    return `<div class="pos${o ? ' ouverte' : ''}"><button type="button" data-p="${esc(p.titre)}" aria-expanded="${o}"><span style="flex:1 1 auto;min-width:0"><span class="nom">${esc(nom(p.titre))}</span><span class="sous">investi ${fmt(p.investi)} pts · ${achats.length} achat${achats.length > 1 ? 's' : ''}</span></span><span style="text-align:right"><span style="display:block;font-family:var(--mono);font-weight:600;font-size:14px">${fmt(p.valeur)} pts</span><span class="${cls(pv)}" style="display:block;font-family:var(--mono);font-size:11px;font-weight:600">${pct(pv)}</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${o ? '#6D4AFF' : '#6A6477'}" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex:0 0 auto;transform:rotate(${o ? 180 : 0}deg)"><polyline points="6,10 12,16 18,10"/></svg></button>${o ? `<div class="lots"><svg id="p-courbe" viewBox="0 0 342 120" style="touch-action:pan-y" role="img" aria-label="Cours sur 7 jours, avec tes achats" style="display:block;width:100%;height:auto;margin-bottom:2px"></svg><div class="axes" id="p-axes" style="padding:0 2px 6px"></div>${lots}<button type="button" class="btn contour" style="min-height:38px;font-size:13px;margin-top:4px" data-f="${esc(p.titre)}">Voir la fiche du titre</button><div style="display:flex;gap:8px"><button type="button" class="btn violet" style="min-height:38px;font-size:13px" data-a="${esc(p.titre)}">Renforcer</button><button type="button" class="btn contour" style="min-height:38px;font-size:13px" data-v="${esc(p.titre)}">Vendre</button></div></div>` : ''}</div>`;
   }).join('');
   $('p-liste').querySelectorAll('[data-p]').forEach(b => b.onclick = () => { ouverte = ouverte === b.dataset.p ? null : b.dataset.p; vPorte(); });
   $('p-liste').querySelectorAll('[data-f]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.f));
@@ -912,16 +952,8 @@ async function courbePosition(t) {
   const h = await chargerHisto(t); if (ouverte !== t || !$('p-courbe')) return;
   const s = h.slice(-169);
   if (s.length < 2) { $('p-courbe').innerHTML = '<text x="171" y="58" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#6A6477">historique en cours de constitution</text>'; return; }
-  const ys = s.map(x => x.p), mn = Math.min(...ys) * .97, mx = Math.max(...ys) * 1.03, t0 = s[0].h.getTime(), t1 = s[s.length - 1].h.getTime();
-  const X = i => 6 + i / (s.length - 1) * 330, Y = y => 8 + 92 * (1 - (y - mn) / (mx - mn || 1));
-  const v = ys[ys.length - 1] / ys[0] - 1, col = v >= 0 ? '#0C8F57' : '#CE2F4C', d = 'M' + s.map((x, i) => X(i).toFixed(1) + ',' + Y(x.p).toFixed(1)).join(' L');
-  // tes achats, posés sur la courbe
-  const pts = ordres.filter(o => o.titre === t && o.sens === 'investir').map(o => {
-    const tt = new Date(o.cree_le).getTime(); if (tt < t0) return '';
-    const x = 6 + Math.min(1, (tt - t0) / ((t1 - t0) || 1)) * 330;
-    return `<circle cx="${x.toFixed(1)}" cy="${Y(Number(o.prix)).toFixed(1)}" r="4.5" fill="#6D4AFF" stroke="#fff" stroke-width="2"/>`;
-  }).join('');
-  $('p-courbe').innerHTML = `<path d="${d} L336,104 L6,104 Z" fill="${col}" opacity=".1"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>${pts}`;
+  const marqueurs = ordres.filter(o => o.titre === t && o.sens === 'investir').map(o => ({t: new Date(o.cree_le), p: Number(o.prix)}));
+  graphe($('p-courbe'), s, {H: 120, marqueurs});
   const et = [0, .5, 1].map(f => s[Math.round(f * (s.length - 1))].h);
   $('p-axes').innerHTML = et.map((d, i) => `<span>${i === 2 ? 'maint.' : d.toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'})}</span>`).join('') + '<span style="color:#6D4AFF">● tes achats</span>';
 }
