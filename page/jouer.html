@@ -169,6 +169,29 @@ figure svg{display:block;width:100%;height:auto}
 .tuile .p{font-family:var(--mono);font-weight:600;font-size:12px}
 .tuile .c{font-family:var(--mono);font-size:10px;color:var(--gris)}
 .tuile.det{border-color:var(--lime);box-shadow:inset 0 0 0 1px var(--lime)}
+/* Onglets Ordres / Chat */
+.ftabs{display:flex;gap:18px;padding:14px 4px 6px;border-bottom:1px solid var(--trait);margin-bottom:2px}
+.ftabs button{border:0;background:none;padding:4px 0 8px;margin-bottom:-7px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--gris);border-bottom:2px solid transparent;display:inline-flex;align-items:center;gap:6px}
+.ftabs button[aria-selected=true]{color:var(--violet);border-bottom-color:var(--violet)}
+.pastille{background:#CE2F4C;color:#fff;border-radius:999px;font-size:10px;letter-spacing:0;padding:1px 6px}
+/* Chat */
+.cmsgs{max-height:440px;overflow-y:auto;display:flex;flex-direction:column;padding:4px 0}
+.cmsg{display:flex;gap:9px;padding:8px 2px;border-bottom:1px solid var(--trait);font-size:13.5px;line-height:1.4}
+.cmsg:last-child{border-bottom:0}
+.cmsg .av{width:22px;height:22px;font-size:9px;flex:0 0 auto;margin-top:1px}
+.cmsg .cm-corps{min-width:0;flex:1 1 auto}
+.cmsg .cm-tete{display:flex;align-items:baseline;gap:8px;font-size:12px}
+.cmsg .cm-tete b{font-weight:600}
+.cmsg .cm-tete .q{font-family:var(--mono);font-size:10px;color:var(--gris)}
+.cmsg .cm-tete .cm-act{margin-left:auto;border:0;background:none;padding:0;font-size:11px;color:var(--gris);text-decoration:underline;opacity:.55}
+.cmsg:hover .cm-act,.cmsg .cm-act:focus{opacity:1}
+.cmsg .cm-txt{white-space:pre-wrap;overflow-wrap:anywhere}
+.cmsg.moi .cm-tete b{color:var(--violet)}
+.chat-form{display:flex;gap:8px;align-items:flex-end;margin-top:8px;background:var(--blanc);border:1px solid var(--trait);border-radius:14px;padding:6px 6px 6px 12px}
+.chat-form textarea{flex:1 1 auto;min-width:0;border:0;background:transparent;resize:none;font:inherit;font-size:14px;line-height:1.4;padding:6px 0;max-height:120px;color:inherit;outline:none}
+.chat-form button{flex:0 0 auto;width:36px;height:36px;border:0;border-radius:10px;background:#6D4AFF;color:#fff;display:grid;place-items:center}
+.chat-info{display:flex;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:10px;color:var(--gris);padding:4px 4px 0}
+#chat-err{color:#CE2F4C}
 /* Fil en direct */
 .fil{display:flex;flex-direction:column}
 .evt{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--trait);padding:8px 2px;font-size:13px;line-height:1.3;color:inherit}
@@ -327,8 +350,19 @@ body.sombre .majb b{color:var(--lime)}
     <div class="tuiles" id="m-retombe"></div>
     </div>
     <div class="z-fil">
-    <div class="rub"><span class="direct"><i aria-hidden="true"></i>EN DIRECT · LES DERNIERS ORDRES</span></div>
+    <div class="ftabs" role="tablist" aria-label="En direct">
+      <button type="button" role="tab" data-ft="ordres" aria-selected="true"><span class="direct"><i aria-hidden="true"></i>EN DIRECT · ORDRES</span></button>
+      <button type="button" role="tab" data-ft="chat" aria-selected="false">CHAT <span class="pastille" id="chat-nb" hidden></span></button>
+    </div>
     <div class="fil" id="m-fil" aria-live="polite"></div>
+    <div id="m-chat" hidden>
+      <div class="msgs" id="chat-msgs" aria-live="polite"></div>
+      <form id="chat-form" class="chat-form">
+        <textarea id="chat-txt" maxlength="500" rows="1" placeholder="Écris aux autres joueurs…" aria-label="Ton message"></textarea>
+        <button type="submit" aria-label="Envoyer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5z"/></svg></button>
+      </form>
+      <div class="chat-info"><span id="chat-err"></span><span id="chat-cpt">500</span></div>
+    </div>
     <a href="#calcul" style="display:flex;align-items:center;gap:8px;margin-top:16px;padding:12px 14px;background:var(--blanc);border:1px solid var(--trait);border-radius:14px;font-weight:700;font-size:14px"><i class="i" aria-hidden="true">?</i>Comment sont calculés les cours ?<span style="margin-left:auto;color:var(--violet)">→</span></a>
     </div>
     </div>
@@ -684,14 +718,15 @@ async function charger() {
   const [c, p, j, o, l] = await Promise.all([
     sb.from('cotes').select('*'),
     sb.rpc('mon_portefeuille'),
-    sb.from('joueurs').select('pseudo, solde, avatar, cree_le, masque').eq('id', moi.id).maybeSingle(),
+    sb.from('joueurs').select('pseudo, solde, avatar, cree_le, masque, admin').eq('id', moi.id).maybeSingle(),
     sb.from('ordres').select('titre, sens, montant, prix, cree_le').order('cree_le'),
     sb.from('classement').select('pseudo, total, avatar, jid').order('total', {ascending: false})
   ]);
   if (c.error || p.error) return dire('Connexion au jeu impossible pour le moment.');
   cotes = c.data; porte = p.data; ordres = o.data || []; classement = l.data || [];
-  moi.pseudo = j.data?.pseudo; moi.solde = Number(j.data?.solde ?? 0); moi.avatar = j.data?.avatar; moi.cree_le = j.data?.cree_le; moi.masque = !!j.data?.masque;
+  moi.pseudo = j.data?.pseudo; moi.solde = Number(j.data?.solde ?? 0); moi.avatar = j.data?.avatar; moi.cree_le = j.data?.cree_le; moi.masque = !!j.data?.masque; moi.admin = !!j.data?.admin;
   $('n-av').innerHTML = avatar(moi.avatar, moi.pseudo);
+  brancherChat(); majOngletFil();
   moi.valeur = porte.reduce((s, x) => s + Number(x.valeur), 0); moi.total = moi.solde + moi.valeur;
   histo = {}; mini = {};
   if (ecranCourant() !== 'ordre' || !afficher.dernier) afficher();       // ne pas effacer un montant en cours de saisie
@@ -814,6 +849,65 @@ async function fil(anime) {
   $('m-fil').querySelectorAll('.evt').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.t));
 }
 setInterval(() => { if (moi && ecranCourant() === 'marche' && !document.hidden) fil(true); }, 15000);
+
+// ───── Chat général ─────
+let ongletFil = 'ordres', chatMsgs = [], chatVu = 0, chatCanal = null;
+try { ongletFil = localStorage.getItem('strillo-fil') || 'ordres'; chatVu = Number(localStorage.getItem('strillo-chat-vu') || 0); } catch (e) {}
+function majOngletFil() {
+  document.querySelectorAll('[data-ft]').forEach(b => b.setAttribute('aria-selected', b.dataset.ft === ongletFil));
+  $('m-fil').hidden = ongletFil !== 'ordres'; $('m-chat').hidden = ongletFil !== 'chat';
+  if (ongletFil === 'chat') { vuChat(); const z = $('chat-msgs'); z.scrollTop = z.scrollHeight; }
+}
+document.querySelectorAll('[data-ft]').forEach(b => b.onclick = () => {
+  ongletFil = b.dataset.ft; try { localStorage.setItem('strillo-fil', ongletFil); } catch (e) {}
+  majOngletFil(); if (ongletFil === 'chat') chargerChat();
+});
+function vuChat() {
+  const m = chatMsgs.reduce((x, c) => Math.max(x, c.id), 0);
+  if (m > chatVu) { chatVu = m; try { localStorage.setItem('strillo-chat-vu', chatVu); } catch (e) {} }
+  majPastille();
+}
+function majPastille() {
+  const n = chatMsgs.filter(c => c.id > chatVu && c.jid !== moi?.id).length;
+  $('chat-nb').hidden = !n; $('chat-nb').textContent = n > 9 ? '9+' : n;
+}
+async function chargerChat() {
+  if (!moi) return;
+  const r = await sb.rpc('chat', {n: 80}); if (r.error) return;
+  chatMsgs = r.data;
+  const z = $('chat-msgs'), enBas = z.scrollHeight - z.scrollTop - z.clientHeight < 40;
+  z.innerHTML = chatMsgs.map(c => {
+    const mien = c.jid === moi.id;
+    const act = mien || moi.admin ? `<button type="button" class="cm-act" data-sup="${c.id}">supprimer</button>`
+              : c.signale ? '<span class="cm-act" style="text-decoration:none">signalé</span>' : `<button type="button" class="cm-act" data-sig="${c.id}">signaler</button>`;
+    return `<div class="cmsg${mien ? ' moi' : ''}"><span class="av">${avatar(c.avatar, c.pseudo)}</span><div class="cm-corps"><div class="cm-tete"><b>${esc(mien ? 'Toi' : c.pseudo)}</b><span class="q">${ilya(c.cree_le).replace('il y a ', '')}</span>${act}</div><div class="cm-txt">${esc(c.texte)}</div></div></div>`;
+  }).join('') || '<div class="vide">Personne n’a encore écrit. Lance la discussion !</div>';
+  if (enBas || ongletFil === 'chat') z.scrollTop = z.scrollHeight;
+  if (ongletFil === 'chat' && ecranCourant() === 'marche' && !document.hidden) vuChat(); else majPastille();
+}
+$('chat-msgs').addEventListener('click', async e => {
+  const s = e.target.closest('[data-sup]'), g = e.target.closest('[data-sig]');
+  if (s) { if (s.dataset.ok !== '1') { s.dataset.ok = '1'; s.textContent = 'confirmer ?'; return; }
+           const r = await sb.rpc('supprimer_message', {m: Number(s.dataset.sup)}); if (r.error) dire(r.error.message); chargerChat(); }
+  if (g) { const r = await sb.rpc('signaler_message', {m: Number(g.dataset.sig)}); dire(r.error ? r.error.message : 'Message signalé. Merci !'); chargerChat(); }
+});
+const txt = $('chat-txt');
+txt.addEventListener('input', () => { txt.style.height = 'auto'; txt.style.height = Math.min(txt.scrollHeight, 120) + 'px'; $('chat-cpt').textContent = 500 - txt.value.length; $('chat-err').textContent = ''; });
+txt.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('chat-form').requestSubmit(); } });
+$('chat-form').addEventListener('submit', async e => {
+  e.preventDefault(); const t = txt.value.trim(); if (!t) return;
+  const r = await sb.rpc('envoyer_message', {t});
+  if (r.error) { $('chat-err').textContent = r.error.message; return; }
+  txt.value = ''; txt.dispatchEvent(new Event('input')); chargerChat();
+});
+function brancherChat() {
+  chargerChat();
+  if (chatCanal || !sb.channel) return;
+  chatCanal = sb.channel('chat-general')
+    .on('postgres_changes', {event: 'INSERT', schema: 'public', table: 'messages'}, () => chargerChat())
+    .subscribe();
+}
+setInterval(() => { if (moi && !document.hidden) chargerChat(); }, 30000);   // filet de sécurité + messages supprimés
 
 // ───── 07 · Recherche ─────
 async function vRecherche() {
