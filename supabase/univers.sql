@@ -245,3 +245,27 @@ language sql stable security definer set search_path = public as $$
   )
 $$;
 grant execute on function public.infos_titre(text) to anon, authenticated;
+
+-- ───────────── « Pourquoi ça bouge » : les articles d'origine, cliquables ─────────────
+-- On garde le titre, le média et le lien 7 jours (au-delà, seul le texte normalisé reste, pour les cours).
+alter table public.presse add column if not exists titre text, add column if not exists source text, add column if not exists url text;
+
+create or replace function public.pourquoi(t text) returns table (titre text, source text, url text, lot timestamptz)
+language sql stable security definer set search_path = public as $$
+  select d.titre, d.source, d.url, d.lot from (
+    select distinct on (p.titre) p.titre, p.source, p.url, p.lot
+    from presse p, titres ti
+    where ti.titre = t and p.titre is not null and p.lot > now() - interval '3 days'
+      and p.texte like any (array(select '%' || e || '%' from unnest(ti.expressions) e))
+    order by p.titre, p.lot desc
+  ) d order by d.lot desc limit 5
+$$;
+grant execute on function public.pourquoi(text) to anon, authenticated;
+
+create or replace function public.nettoyer_presse() returns void
+language sql security definer set search_path = public as $$
+  delete from presse where lot < now() - interval '31 days';
+  delete from presse_lots where lot < now() - interval '31 days';
+  delete from historique where heure < now() - interval '31 days';
+  update presse set titre = null, source = null, url = null where lot < now() - interval '7 days' and titre is not null;
+$$;

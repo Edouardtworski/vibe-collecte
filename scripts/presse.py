@@ -95,7 +95,7 @@ def main():
             for ligne in f:
                 p = ligne.rstrip("\n").split("\t")
                 if len(p) >= 4 and p[0] in lots_connus and p[0] > depuis_cle:
-                    textes[p[0]].append(norm(p[3]))
+                    textes[p[0]].append((norm(p[3]), p[3].strip()[:300], p[1][:80], p[2][:500]))
 
     nouveaux = sorted(textes)
     if not nouveaux:
@@ -106,7 +106,7 @@ def main():
                  prefer="return=minimal")
     lignes, n_lignes = [], 0
     for i, lot in enumerate(nouveaux):
-        lignes += [{"lot": iso(lot), "texte": t} for t in textes[lot]]
+        lignes += [{"lot": iso(lot), "texte": t, "titre": ti, "source": so, "url": u} for t, ti, so, u in textes[lot]]
         if len(lignes) >= LOT_PAR_ENVOI or i == len(nouveaux) - 1:
             sb.appel("POST", "/rest/v1/presse", lignes, prefer="return=minimal")
             n_lignes += len(lignes)

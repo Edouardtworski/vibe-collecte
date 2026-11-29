@@ -100,6 +100,10 @@ figure svg{display:block;width:100%;height:auto}
 .jauges .k{font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--gris)}
 .jauges .v{font-weight:700;font-size:15px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .jauges .v small{font-weight:500;font-size:11px;color:var(--gris)}
+.article{display:block;background:var(--blanc);border:1px solid var(--trait);border-radius:14px;padding:10px 14px;font-size:13px;line-height:1.4}
+.article:hover{border-color:var(--violet)}
+.article b{font-weight:700}
+.article span{display:block;font-family:var(--mono);font-size:10px;color:var(--gris);margin-top:3px}
 .pied{display:flex;gap:10px;padding:14px 16px;margin-top:auto;background:var(--blanc);border-top:1px solid var(--trait)}
 
 /* Ordre (écran sombre) */
@@ -242,6 +246,7 @@ figure svg{display:block;width:100%;height:auto}
         <div><div class="k">DÉTENTEURS</div><div class="v" id="j-det"></div></div>
       </div>
       <div id="t-pos"></div>
+      <div id="t-pourquoi"></div>
       <p id="t-info" style="font-size:12px;color:var(--gris);padding:12px 4px 16px;line-height:1.5;margin:0"></p>
     </div>
     <div class="pied">
@@ -523,6 +528,16 @@ $('f-cherche').onsubmit = async e => {
 };
 
 // ───── 02 · Fiche titre ─────
+const MEDIAS = {'lemonde.fr': 'Le Monde', 'lefigaro.fr': 'Le Figaro', 'franceinfo.fr': 'franceinfo', 'francetvinfo.fr': 'franceinfo', 'liberation.fr': 'Libération', 'leparisien.fr': 'Le Parisien', 'lequipe.fr': "L'Équipe", 'lesechos.fr': 'Les Échos', '20minutes.fr': '20 Minutes', 'ouest-france.fr': 'Ouest-France', 'bfmtv.com': 'BFMTV', 'rmc.bfmtv.com': 'RMC', 'lexpress.fr': "L'Express", 'lepoint.fr': 'Le Point', 'rtl.fr': 'RTL', 'europe1.fr': 'Europe 1', 'tf1info.fr': 'TF1 Info', 'lci.fr': 'LCI', 'nouvelobs.com': "L'Obs", 'courrierinternational.com': 'Courrier international', 'boursorama.com': 'Boursorama', 'ladepeche.fr': 'La Dépêche', 'laprovence.com': 'La Provence', 'rtbf.be': 'RTBF', 'lalibre.be': 'La Libre', 'lesoir.be': 'Le Soir', 'rts.ch': 'RTS', 'radio-canada.ca': 'Radio-Canada', 'ledevoir.com': 'Le Devoir'};
+const media = d => MEDIAS[String(d).replace(/^www\./, '')] || String(d).replace(/^www\./, '');
+async function pourquoi(c) {
+  $('t-pourquoi').innerHTML = '';
+  const r = await sb.rpc('pourquoi', {t: c.titre});
+  if (r.error || sel !== c.titre || !r.data.length) return;
+  const titre = (c.var24h ?? 0) > 0.02 ? 'POURQUOI ÇA MONTE' : (c.var24h ?? 0) < -0.02 ? 'POURQUOI ÇA RETOMBE' : 'DANS LA PRESSE';
+  $('t-pourquoi').innerHTML = `<div class="rub${(c.var24h ?? 0) < -0.02 ? ' rouge' : ''}">${titre}</div><div class="liste" style="gap:6px">` + r.data.map(a => `<a class="article" href="${esc(a.url)}" target="_blank" rel="noopener"><b>${esc(media(a.source))}</b> · ${esc(a.titre)} ↗<span>${new Date(a.lot).toLocaleString('fr-FR', {weekday: 'short', hour: '2-digit', minute: '2-digit'})}</span></a>`).join('') + '</div>';
+}
+
 const PLAGES = [['h24', '24 h', 24], ['h48', '48 h', 48], ['s1', '1 S', 168], ['m1', '1 M', 720]];
 async function vTitre() {
   const c = cotes.find(x => x.titre === sel); if (!c) return;
@@ -541,6 +556,7 @@ async function vTitre() {
     $('t-pos').innerHTML = `<div class="ligne" style="margin-top:12px;background:var(--soft);border-color:var(--soft)"><span class="g"><span class="sous">TA POSITION</span><span style="font-weight:700">investi ${fmt(p.investi)} → vaut ${fmt(p.valeur)} pts</span></span><span class="perf ${cls(pv)}">${pv >= 0 ? '+' : '−'}${fmt(Math.abs(pv))}</span></div>`;
   } else $('t-pos').innerHTML = '';
   $('t-vendre').disabled = !p;
+  pourquoi(c);
   $('t-plages').innerHTML = PLAGES.map(([k, l]) => `<button type="button" data-k="${k}" aria-pressed="${k === plage}">${l}</button>`).join('');
   $('t-plages').querySelectorAll('button').forEach(b => b.onclick = () => { plage = b.dataset.k; courbe(); $('t-plages').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.k === plage)); });
   $('t-svg').innerHTML = ''; $('t-axes').innerHTML = ''; $('t-perf').textContent = pct(c.var24h) + ' / 24 h'; $('t-perf').className = 'pc ' + cls(c.var24h);
