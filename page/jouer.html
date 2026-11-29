@@ -142,6 +142,30 @@ figure svg{display:block;width:100%;height:auto}
 .joueur.moi .up{color:var(--up2)} .joueur.moi .down{color:var(--down2)}
 .joueur.tete1:not(.moi) .av{background:var(--lime);color:#191523}
 
+/* Avatar */
+.av img,.moi-av img{width:100%;height:100%;object-fit:cover;border-radius:999px;display:block}
+.moi-av{width:38px;height:38px;border-radius:999px;background:var(--violet);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;overflow:hidden;flex:0 0 auto;border:2px solid var(--blanc);box-shadow:0 0 0 1px var(--trait)}
+/* Décompte avant la prochaine mise à jour */
+.majb{display:flex;justify-content:center;align-items:center;gap:6px;font-family:var(--mono);font-size:10.5px;color:var(--gris);background:var(--soft);padding:6px 12px}
+body.sombre .majb{background:#1F1A2B;color:var(--gris2)}
+.majb b{font-weight:600;color:var(--encre);font-variant-numeric:tabular-nums}
+body.sombre .majb b{color:var(--lime)}
+.majb i{width:6px;height:6px;border-radius:999px;background:var(--up);display:inline-block}
+/* Mon compte */
+.bloc{background:var(--blanc);border:1px solid var(--trait);border-radius:18px;padding:16px 18px}
+.bloc+.bloc{margin-top:10px}
+.bloc h3{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.1em;color:var(--violet);margin:0 0 10px}
+.bloc input,.bloc textarea{width:100%;border:1px solid var(--trait);border-radius:12px;background:var(--papier);padding:11px 13px;font:500 16px var(--texte);color:var(--encre);outline:0}
+.bloc input:focus,.bloc textarea:focus{border-color:var(--violet)}
+.bloc .rang2{display:flex;gap:8px;margin-top:8px}
+.petit{min-height:42px;font-size:14px;width:auto;padding:0 16px;flex:0 0 auto}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stats div{background:var(--soft);border-radius:12px;padding:10px 12px;min-width:0}
+.stats b{display:block;font-family:var(--mono);font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stats span{font-size:11.5px;color:var(--gris)}
+.regles li{margin:0 0 7px;font-size:13.5px;line-height:1.5;color:var(--gris)}
+.regles b{color:var(--encre)}
+
 /* Connexion (onboarding) */
 .onb{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;text-align:center;padding-top:30px;padding-bottom:20px}
 .onb h1{font-family:var(--titre);font-weight:800;font-size:32px;line-height:1.1;margin:22px 0 0;text-wrap:balance}
@@ -158,6 +182,7 @@ figure svg{display:block;width:100%;height:auto}
 <div class="app">
 
   <div class="bande" id="bande" aria-label="À la une de la presse" hidden><div class="bande-piste" id="bande-piste"></div></div>
+  <div class="majb" id="majb" hidden role="timer" aria-live="off"><i aria-hidden="true"></i>Prochaine mise à jour des cours dans <b id="majb-t">--:--</b></div>
 
   <!-- 08 · Connexion façon onboarding -->
   <section class="ecran pad" id="e-connexion" hidden>
@@ -177,6 +202,7 @@ figure svg{display:block;width:100%;height:auto}
         <button class="btn violet" id="b-auth" type="submit" style="margin-top:8px">Se connecter</button>
         <p class="msg" id="m-auth" hidden style="text-align:center;color:var(--down2)"></p>
         <button type="button" class="lien" id="b-bascule-auth">Pas encore de compte ? Créer le mien</button>
+        <button type="button" class="lien" id="b-oubli" style="font-size:13px;padding-top:0">Mot de passe oublié ?</button>
       </form>
     </div>
   </section>
@@ -185,7 +211,7 @@ figure svg{display:block;width:100%;height:auto}
   <section class="ecran pad" id="e-marche" hidden>
     <div class="tete">
       <a class="logo" href="#marche" aria-label="STRILLO, marché"><svg class="logo-page" viewBox="0 0 120 120" aria-hidden="true"><path d="M22 0 H80 L120 40 V98 a22 22 0 0 1 -22 22 H22 a22 22 0 0 1 -22 -22 V22 a22 22 0 0 1 22 -22 Z" fill="#191523"/><path d="M80 0 L120 40 H88 a8 8 0 0 1 -8 -8 Z" fill="#D9F24B"/><path d="M73 40 C66 31 44 30 39 42 C33 56 75 56 75 75 C75 93 45 97 35 85" fill="none" stroke="#FAF8F3" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></svg><span>STRILLO</span><svg class="logo-cri" viewBox="0 0 54 70" aria-hidden="true"><path d="M6 40 L30 22 M10 58 L46 50 M4 22 L20 4" fill="none" stroke="#6D4AFF" stroke-width="10" stroke-linecap="round"/></svg></a>
-      <span class="puce">BÊTA</span>
+      <div style="display:flex;align-items:center;gap:8px"><span class="puce">BÊTA</span><a href="#compte" class="moi-av" id="m-av" aria-label="Mon compte"></a></div>
     </div>
     <a href="#recherche" class="champ" style="padding:11px 16px;margin-bottom:12px" aria-label="Ouvrir la recherche de titres">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6A6477" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>
@@ -322,7 +348,6 @@ figure svg{display:block;width:100%;height:auto}
     </div>
     <div class="rub">MES POSITIONS</div>
     <div class="liste" id="p-liste"></div>
-    <div style="text-align:center;padding-top:18px"><button type="button" class="lien" id="b-deco" style="color:var(--gris)">Se déconnecter</button></div>
   </section>
 
   <!-- 04 · Ligue -->
@@ -338,6 +363,64 @@ figure svg{display:block;width:100%;height:auto}
       <span style="font-weight:700;font-size:13px;color:var(--violet)">Copier le lien</span>
     </button>
     <p style="font-size:12px;color:var(--gris);padding:14px 4px 0;line-height:1.5">Classement sur la valeur totale : points disponibles + ce que tu détiens, au prix auquel tu pourrais le revendre.</p>
+  </section>
+
+  <!-- 11 · Mon compte -->
+  <section class="ecran pad" id="e-compte" hidden>
+    <div class="tete" style="justify-content:flex-start">
+      <a href="#marche" class="retour" aria-label="Retour au marché"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><polyline points="14,5 7,12 14,19"/></svg></a>
+      <div style="font-family:var(--titre);font-weight:800;font-size:22px">Mon compte</div>
+    </div>
+    <div class="bloc" style="display:flex;align-items:center;gap:16px">
+      <div class="moi-av" id="k-av" style="width:76px;height:76px;font-size:24px;border-width:3px"></div>
+      <div style="flex:1 1 auto;min-width:0">
+        <div class="nom" id="k-pseudo" style="font-family:var(--titre);font-weight:800;font-size:22px"></div>
+        <div class="sous" id="k-depuis"></div>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+          <label class="btn violet petit" for="k-photo" style="cursor:pointer">Changer la photo</label>
+          <input id="k-photo" type="file" accept="image/*" hidden>
+          <button type="button" class="btn contour petit" id="k-sans-photo">Retirer</button>
+        </div>
+      </div>
+    </div>
+    <div class="bloc">
+      <h3>MES STATS</h3>
+      <div class="stats" id="k-stats"></div>
+    </div>
+    <div class="bloc">
+      <h3>MON PSEUDO</h3>
+      <label for="k-nouveau" style="position:absolute;left:-9999px">Nouveau pseudo</label>
+      <div class="rang2"><input id="k-nouveau" maxlength="24" autocomplete="nickname"><button type="button" class="btn violet petit" id="k-b-pseudo">Enregistrer</button></div>
+    </div>
+    <div class="bloc">
+      <h3>CONNEXION</h3>
+      <div class="sous" style="font-size:12px">E-mail</div>
+      <div id="k-email" style="font-weight:600;margin:2px 0 12px;word-break:break-all"></div>
+      <label for="k-mdp" class="sous" style="font-size:12px">Nouveau mot de passe (6 caractères minimum)</label>
+      <div class="rang2"><input id="k-mdp" type="password" autocomplete="new-password" minlength="6"><button type="button" class="btn violet petit" id="k-b-mdp">Changer</button></div>
+    </div>
+    <div class="bloc">
+      <h3>LES RÈGLES EN BREF</h3>
+      <ul class="regles" style="padding-left:18px;margin:0">
+        <li><b>10 000 points</b> au départ, pour tout le monde. Ils ne s'achètent pas.</li>
+        <li>Le cours d'un mot suit <b>sa place dans les titres de la presse</b> francophone, recalculée toutes les 15 minutes.</li>
+        <li>Plus de joueurs le détiennent, plus il vaut : <b>bonus joueurs plafonné à +30 %</b>.</li>
+        <li>Un mot oublié par la presse s'use doucement, sans jamais tomber sous 50.</li>
+        <li><b>N'importe quel mot</b> se joue, sauf les drames, les victimes et les personnes privées.</li>
+        <li>Pas de frais, pas de limite : on achète et on revend quand on veut. Le classement se fait sur la valeur totale.</li>
+      </ul>
+    </div>
+    <div class="bloc">
+      <h3>UNE REMARQUE ? UN BUG ?</h3>
+      <label for="k-remarque" style="position:absolute;left:-9999px">Ta remarque</label>
+      <textarea id="k-remarque" rows="3" maxlength="2000" placeholder="Dis-nous ce qui te plaît, ce qui coince…"></textarea>
+      <button type="button" class="btn violet petit" id="k-b-remarque" style="margin-top:8px">Envoyer</button>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:2px;padding:16px 0 10px">
+      <button type="button" class="lien" id="b-deco" style="color:var(--encre);font-weight:600">Se déconnecter</button>
+      <button type="button" class="lien" id="k-suppr" style="color:var(--down);font-size:13px">Supprimer mon compte</button>
+      <div id="k-suppr-conf" hidden style="text-align:center;font-size:13px;color:var(--down);padding:4px 8px 10px">Ton compte, tes positions et tes ordres seront effacés définitivement.<br><button type="button" class="btn petit" id="k-suppr-ok" style="background:var(--down);color:#fff;margin:10px auto 0">Oui, supprimer définitivement</button></div>
+    </div>
   </section>
 
   <section class="ecran pad" id="e-config" hidden>
@@ -364,7 +447,7 @@ const nom = t => String(t).replace(/^\$/, '');          // le $ reste dans la ba
 const norm = s => ' ' + s.toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
 const DEPART = 10000;
 const ECRANS_SOMBRES = ['connexion', 'ordre', 'confirm', 'config'];
-const ECRANS_NAV = ['marche', 'recherche', 'titre', 'portefeuille', 'ligue'];
+const ECRANS_NAV = ['marche', 'recherche', 'titre', 'portefeuille', 'ligue', 'compte'];
 
 let sb, moi = null, cotes = [], porte = [], ordres = [], classement = [], sel = null, sens = 'achat', plage = 'h24', histo = {}, mini = {}, ouverte = null, derniere = null, inscription = false, minuteur, montant = 1000;
 try { sel = sessionStorage.getItem('strillo-sel'); } catch (e) {}
@@ -390,11 +473,11 @@ function afficher() {
   $('nav').hidden = !nav; document.body.classList.toggle('sans-nav', !nav);
   const onglet = e === 'recherche' || e === 'titre' ? 'marche' : e;
   document.querySelectorAll('nav.onglets a').forEach(a => a.setAttribute('aria-current', a.dataset.o === onglet ? 'page' : 'false'));
-  $('bande').hidden = !moi;
+  $('bande').hidden = !moi; $('majb').hidden = !moi;
   document.querySelector('meta[name=theme-color]').content = ECRANS_SOMBRES.includes(e) ? '#191523' : '#FAF8F3';
   if (afficher.dernier !== e) window.scrollTo(0, 0);
   afficher.dernier = e;
-  ({marche: vMarche, recherche: vRecherche, titre: vTitre, ordre: vOrdre, confirm: vConfirm, portefeuille: vPorte, ligue: vLigue}[e] || (() => {}))();
+  ({marche: vMarche, recherche: vRecherche, titre: vTitre, ordre: vOrdre, confirm: vConfirm, portefeuille: vPorte, ligue: vLigue, compte: vCompte}[e] || (() => {}))();
 }
 
 // ───── Connexion ─────
@@ -431,13 +514,14 @@ async function charger() {
   const [c, p, j, o, l] = await Promise.all([
     sb.from('cotes').select('*'),
     sb.rpc('mon_portefeuille'),
-    sb.from('joueurs').select('pseudo, solde').eq('id', moi.id).maybeSingle(),
+    sb.from('joueurs').select('pseudo, solde, avatar, cree_le').eq('id', moi.id).maybeSingle(),
     sb.from('ordres').select('titre, sens, montant, prix, cree_le').order('cree_le'),
-    sb.from('classement').select('pseudo, total').order('total', {ascending: false})
+    sb.from('classement').select('pseudo, total, avatar').order('total', {ascending: false})
   ]);
   if (c.error || p.error) return dire('Connexion au jeu impossible pour le moment.');
   cotes = c.data; porte = p.data; ordres = o.data || []; classement = l.data || [];
-  moi.pseudo = j.data?.pseudo; moi.solde = Number(j.data?.solde ?? 0);
+  moi.pseudo = j.data?.pseudo; moi.solde = Number(j.data?.solde ?? 0); moi.avatar = j.data?.avatar; moi.cree_le = j.data?.cree_le;
+  $('m-av').innerHTML = avatar(moi.avatar, moi.pseudo);
   moi.valeur = porte.reduce((s, x) => s + Number(x.valeur), 0); moi.total = moi.solde + moi.valeur;
   histo = {}; mini = {};
   if (ecranCourant() !== 'ordre' || !afficher.dernier) afficher();       // ne pas effacer un montant en cours de saisie
@@ -679,13 +763,93 @@ function vLigue() {
   $('l-liste').innerHTML = classement.map((x, i) => {
     const m = x.pseudo === moi.pseudo, v = x.total / DEPART - 1;
     const sous = m ? (i === 0 ? 'en tête du classement' : `à ${fmt(premier - x.total)} pts de la 1re place`) : (v === 0 ? 'pas encore de mouvement' : '');
-    return `<div class="joueur${m ? ' moi' : ''}${i === 0 ? ' tete1' : ''}"><div class="rg">${i + 1}</div><div class="av">${esc(x.pseudo.slice(0, 2).toUpperCase())}</div><div style="flex:1 1 auto;min-width:0"><div class="nom" style="font-size:14.5px">${esc(x.pseudo)}${m ? ' — toi' : ''}</div><div class="sous">${sous}</div></div><div style="text-align:right"><div style="font-family:var(--mono);font-weight:600;font-size:14px">${fmt(x.total)}</div><div class="${v === 0 ? '' : cls(v)}" style="font-family:var(--mono);font-size:10px">${v === 0 ? '— stable' : pct(v)}</div></div></div>`;
+    return `<div class="joueur${m ? ' moi' : ''}${i === 0 ? ' tete1' : ''}"><div class="rg">${i + 1}</div><div class="av">${avatar(x.avatar, x.pseudo)}</div><div style="flex:1 1 auto;min-width:0"><div class="nom" style="font-size:14.5px">${esc(x.pseudo)}${m ? ' — toi' : ''}</div><div class="sous">${sous}</div></div><div style="text-align:right"><div style="font-family:var(--mono);font-weight:600;font-size:14px">${fmt(x.total)}</div><div class="${v === 0 ? '' : cls(v)}" style="font-family:var(--mono);font-size:10px">${v === 0 ? '— stable' : pct(v)}</div></div></div>`;
   }).join('');
 }
 $('l-inviter').onclick = async () => {
   const lien = location.origin + location.pathname;
   try { await navigator.clipboard.writeText(`Viens jouer avec moi sur STRILLO, la bourse de l'actualité : ${lien}`); dire('Lien copié : colle-le dans le groupe WhatsApp de la famille.'); } catch (e) { dire(lien); }
 };
+
+// ───── Photo de profil ─────
+function avatar(url, pseudo) { return url ? `<img src="${esc(url)}" alt="">` : esc(String(pseudo || '?').slice(0, 2).toUpperCase()); }
+function reduire(fichier) {                       // recadre en carré 320 px, JPEG léger
+  return new Promise((ok, ko) => {
+    const img = new Image(); img.onload = () => {
+      const c = document.createElement('canvas'), t = 320, m = Math.min(img.width, img.height);
+      c.width = c.height = t; c.getContext('2d').drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, t, t);
+      c.toBlob(b => b ? ok(b) : ko(new Error('image illisible')), 'image/jpeg', 0.85);
+    }; img.onerror = () => ko(new Error('image illisible')); img.src = URL.createObjectURL(fichier);
+  });
+}
+$('k-photo').onchange = async () => {
+  const f = $('k-photo').files[0]; if (!f) return;
+  try {
+    dire('Envoi de la photo…');
+    const blob = await reduire(f), chemin = `${moi.id}/photo-${Date.now()}.jpg`;
+    const u = await sb.storage.from('avatars').upload(chemin, blob, {contentType: 'image/jpeg', upsert: true});
+    if (u.error) throw u.error;
+    const url = sb.storage.from('avatars').getPublicUrl(chemin).data.publicUrl;
+    const r = await sb.rpc('maj_profil', {p_avatar: url}); if (r.error) throw r.error;
+    dire('Photo mise à jour.'); await charger();
+  } catch (e) { dire('Photo non enregistrée : ' + (e.message || e)); }
+  $('k-photo').value = '';
+};
+$('k-sans-photo').onclick = async () => { const r = await sb.rpc('maj_profil', {p_avatar: ''}); if (r.error) return dire(r.error.message); await charger(); };
+
+// ───── 11 · Mon compte ─────
+async function vCompte() {
+  $('k-av').innerHTML = avatar(moi.avatar, moi.pseudo); $('k-sans-photo').hidden = !moi.avatar;
+  $('k-pseudo').textContent = moi.pseudo || ''; $('k-nouveau').value = moi.pseudo || '';
+  $('k-depuis').textContent = moi.cree_le ? 'joue depuis le ' + new Date(moi.cree_le).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'}) : '';
+  const u = (await sb.auth.getUser()).data.user; $('k-email').textContent = u?.email || '';
+  const rang = classement.findIndex(x => x.pseudo === moi.pseudo) + 1;
+  const meilleur = [...porte].sort((a, b) => b.valeur / b.investi - a.valeur / a.investi)[0];
+  const ventes = ordres.filter(o => o.sens === 'retirer').length, achats = ordres.filter(o => o.sens === 'investir').length;
+  $('k-stats').innerHTML = [
+    [fmt(moi.total) + ' pts', 'valeur totale'],
+    [pct(moi.total / DEPART - 1), 'depuis le départ'],
+    [rang ? rang + (rang === 1 ? 'er' : 'e') + ' / ' + classement.length : '—', 'classement'],
+    [achats + ' / ' + ventes, 'achats / ventes'],
+    [meilleur ? nom(meilleur.titre) : '—', 'meilleure position'],
+    [meilleur ? pct(meilleur.valeur / meilleur.investi - 1) : '—', 'sur cette position']
+  ].map(([v, l]) => `<div><b>${esc(v)}</b><span>${l}</span></div>`).join('');
+}
+$('k-b-pseudo').onclick = async () => { const r = await sb.rpc('maj_profil', {p_pseudo: $('k-nouveau').value}); if (r.error) return dire(r.error.message); dire('Pseudo enregistré.'); await charger(); };
+$('k-b-mdp').onclick = async () => {
+  const m = $('k-mdp').value; if (m.length < 6) return dire('6 caractères minimum.');
+  const r = await sb.auth.updateUser({password: m}); if (r.error) return dire(traduire(r.error.message));
+  $('k-mdp').value = ''; dire('Mot de passe changé.');
+};
+$('k-b-remarque').onclick = async () => {
+  const t = $('k-remarque').value.trim(); if (t.length < 2) return;
+  const r = await sb.rpc('envoyer_remarque', {t}); if (r.error) return dire(r.error.message);
+  $('k-remarque').value = ''; dire('Merci, remarque envoyée !');
+};
+$('k-suppr').onclick = () => $('k-suppr-conf').hidden = !$('k-suppr-conf').hidden;
+$('k-suppr-ok').onclick = async () => {
+  const r = await sb.rpc('supprimer_compte'); if (r.error) return dire(r.error.message);
+  await sb.auth.signOut(); location.hash = ''; dire('Compte supprimé.');
+};
+$('b-oubli').onclick = async () => {
+  const email = $('email').value.trim(); const err = t => { $('m-auth').textContent = t; $('m-auth').hidden = false; };
+  if (!email) return err("Tape d'abord ton e-mail, puis touche « Mot de passe oublié ? ».");
+  const r = await sb.auth.resetPasswordForEmail(email, {redirectTo: location.origin + location.pathname + '#compte'});
+  err(r.error ? traduire(r.error.message) : 'E-mail envoyé : ouvre le lien, puis choisis un nouveau mot de passe dans « Mon compte ».');
+};
+
+// ───── Décompte jusqu'à la prochaine mise à jour des cours ─────
+// La collecte part à :00, :15, :30, :45 et les cours sont recalculés environ 6 minutes plus tard.
+const DELAI_CALCUL = 6 * 60e3;
+function prochaineMaj(t = Date.now()) { const q = 15 * 60e3; let n = Math.floor((t - DELAI_CALCUL) / q) * q + q + DELAI_CALCUL; return n; }
+let cible = prochaineMaj();
+setInterval(() => {
+  if (!moi) return;
+  let r = cible - Date.now();
+  if (r <= 0) { cible = prochaineMaj(); r = cible - Date.now(); if (ecranCourant() !== 'ordre') setTimeout(charger, 20e3); }
+  const s = Math.max(0, Math.round(r / 1000));
+  $('majb-t').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+}, 1000);
 
 // ───── Démarrage ─────
 const C = window.STRILLO_CONFIG || {};
@@ -694,7 +858,8 @@ if (!window.__config) afficher();
 else {
   sb = window.supabase.createClient(C.url, C.cle);
   bande();
-  sb.auth.onAuthStateChange((_, session) => {
+  sb.auth.onAuthStateChange((evt, session) => {
+    if (evt === 'PASSWORD_RECOVERY') { location.hash = 'compte'; setTimeout(() => { dire('Choisis ton nouveau mot de passe.'); $('k-mdp').focus(); }, 800); }
     if (session) {
       if (moi?.id === session.user.id) return;
       clearInterval(minuteur); moi = {id: session.user.id};
