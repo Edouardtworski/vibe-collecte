@@ -148,6 +148,350 @@ begin
   return n;
 end $$;
 
+-- ───────────── Catégorie automatique des mots cherchés par les joueurs ─────────────
+-- Trois indices, sur les articles qui citent le mot (30 derniers jours, 500 au plus) :
+--   · la rubrique dans l'adresse de l'article (…/sport/…, lequipe.fr…)  : 2 points
+--   · chaque mot déjà classé cité dans le même titre                     : 1 point par catégorie
+--   · les mots typiques du titre (match, film, ministre…)                : 1 point par catégorie
+-- Le mot est lui-même une rubrique (rugby, cinéma…) : 50 points.
+-- Gagnant si au moins 3 points et 35 % du total, sinon « actu » (affiché « Autres »).
+create table if not exists public.rubriques (mot text primary key, cat text not null);
+create table if not exists public.lexique   (mot text primary key, cat text not null);
+alter table public.rubriques enable row level security;
+alter table public.lexique   enable row level security;
+insert into public.rubriques (mot, cat) values
+  ('01net', 'tech'),
+  ('afrique', 'monde'),
+  ('agriculture', 'entreprises'),
+  ('allocine', 'culture'),
+  ('amerique', 'monde'),
+  ('ameriques', 'monde'),
+  ('argent', 'entreprises'),
+  ('arts', 'culture'),
+  ('arts-stars', 'culture'),
+  ('asie', 'monde'),
+  ('assemblee', 'politique'),
+  ('athletisme', 'sport'),
+  ('auto', 'entreprises'),
+  ('automobile', 'entreprises'),
+  ('basket', 'sport'),
+  ('basketball', 'sport'),
+  ('bourse', 'entreprises'),
+  ('boursorama', 'entreprises'),
+  ('boxe', 'sport'),
+  ('business', 'entreprises'),
+  ('celebrites', 'culture'),
+  ('cinema', 'culture'),
+  ('climat', 'société'),
+  ('closermag', 'culture'),
+  ('conso', 'entreprises'),
+  ('consommation', 'entreprises'),
+  ('culture', 'culture'),
+  ('cyclisme', 'sport'),
+  ('digital', 'tech'),
+  ('eco', 'entreprises'),
+  ('economie', 'entreprises'),
+  ('economy', 'entreprises'),
+  ('education', 'société'),
+  ('election', 'politique'),
+  ('elections', 'politique'),
+  ('emploi', 'entreprises'),
+  ('energie', 'entreprises'),
+  ('entreprise', 'entreprises'),
+  ('entreprises', 'entreprises'),
+  ('environnement', 'société'),
+  ('espace', 'tech'),
+  ('etats-unis', 'monde'),
+  ('europe', 'monde'),
+  ('eurosport', 'sport'),
+  ('expositions', 'culture'),
+  ('f1', 'sport'),
+  ('fait-divers', 'société'),
+  ('faits-divers', 'société'),
+  ('faits_divers', 'société'),
+  ('famille', 'société'),
+  ('finance', 'entreprises'),
+  ('finances', 'entreprises'),
+  ('foot', 'sport'),
+  ('football', 'sport'),
+  ('footmercato', 'sport'),
+  ('formule-1', 'sport'),
+  ('france-societe', 'société'),
+  ('frandroid', 'tech'),
+  ('gala', 'culture'),
+  ('geopolitique', 'monde'),
+  ('golf', 'sport'),
+  ('gouvernement', 'politique'),
+  ('handball', 'sport'),
+  ('high-tech', 'tech'),
+  ('immobilier', 'entreprises'),
+  ('industrie', 'entreprises'),
+  ('informatique', 'tech'),
+  ('innovation', 'tech'),
+  ('international', 'monde'),
+  ('jeux-video', 'tech'),
+  ('jo', 'sport'),
+  ('justice', 'société'),
+  ('latribune', 'entreprises'),
+  ('legislatives', 'politique'),
+  ('lequipe', 'sport'),
+  ('lesechos', 'entreprises'),
+  ('lesnumeriques', 'tech'),
+  ('ligue-1', 'sport'),
+  ('litterature', 'culture'),
+  ('livres', 'culture'),
+  ('loisirs', 'culture'),
+  ('marches', 'entreprises'),
+  ('maxifoot', 'sport'),
+  ('medias', 'culture'),
+  ('meteo', 'société'),
+  ('mma', 'sport'),
+  ('monde', 'monde'),
+  ('moyen-orient', 'monde'),
+  ('municipales', 'politique'),
+  ('musique', 'culture'),
+  ('natation', 'sport'),
+  ('numerama', 'tech'),
+  ('numerique', 'tech'),
+  ('omnisport', 'sport'),
+  ('parlement', 'politique'),
+  ('patrimoine', 'culture'),
+  ('people', 'culture'),
+  ('pixels', 'tech'),
+  ('planete', 'monde'),
+  ('police', 'société'),
+  ('politics', 'politique'),
+  ('politique', 'politique'),
+  ('politiques', 'politique'),
+  ('premiere', 'culture'),
+  ('presidentielle', 'politique'),
+  ('presidentielle-2027', 'politique'),
+  ('proche-orient', 'monde'),
+  ('religion', 'société'),
+  ('rmcsport', 'sport'),
+  ('rugby', 'sport'),
+  ('russie', 'monde'),
+  ('sante', 'société'),
+  ('science', 'tech'),
+  ('sciences', 'tech'),
+  ('senat', 'politique'),
+  ('series', 'culture'),
+  ('ski', 'sport'),
+  ('social', 'société'),
+  ('societe', 'société'),
+  ('sofoot', 'sport'),
+  ('spectacles', 'culture'),
+  ('sport', 'sport'),
+  ('sports', 'sport'),
+  ('stars', 'culture'),
+  ('tech', 'tech'),
+  ('technologie', 'tech'),
+  ('technologies', 'tech'),
+  ('technos', 'tech'),
+  ('telerama', 'culture'),
+  ('television', 'culture'),
+  ('tennis', 'sport'),
+  ('theatre', 'culture'),
+  ('tradingsat', 'entreprises'),
+  ('tv', 'culture'),
+  ('ukraine', 'monde'),
+  ('usa', 'monde'),
+  ('vie-quotidienne', 'société'),
+  ('voici', 'culture'),
+  ('world', 'monde'),
+  ('zdnet', 'tech')
+on conflict (mot) do update set cat = excluded.cat;
+insert into public.lexique (mot, cat) values
+  (' 14 ', 'sport'),
+  (' accident ', 'société'),
+  (' acteur ', 'culture'),
+  (' action ', 'entreprises'),
+  (' actions ', 'entreprises'),
+  (' actrice ', 'culture'),
+  (' album ', 'culture'),
+  (' ambassade ', 'monde'),
+  (' android ', 'tech'),
+  (' application ', 'tech'),
+  (' armee ', 'monde'),
+  (' artiste ', 'culture'),
+  (' assemblee ', 'politique'),
+  (' auteur ', 'culture'),
+  (' bourse ', 'entreprises'),
+  (' budget ', 'politique'),
+  (' but ', 'sport'),
+  (' buts ', 'sport'),
+  (' campagne ', 'politique'),
+  (' candidat ', 'politique'),
+  (' censure ', 'politique'),
+  (' cesar ', 'culture'),
+  (' championnat ', 'sport'),
+  (' chanson ', 'culture'),
+  (' chanteur ', 'culture'),
+  (' chanteuse ', 'culture'),
+  (' cinema ', 'culture'),
+  (' concert ', 'culture'),
+  (' conflit ', 'monde'),
+  (' coupe ', 'sport'),
+  (' course ', 'sport'),
+  (' croissance ', 'entreprises'),
+  (' cyberattaque ', 'tech'),
+  (' defaite ', 'sport'),
+  (' demi-finale ', 'sport'),
+  (' depute ', 'politique'),
+  (' deputes ', 'politique'),
+  (' diplomatie ', 'monde'),
+  (' ecole ', 'société'),
+  (' ecrivain ', 'culture'),
+  (' election ', 'politique'),
+  (' elections ', 'politique'),
+  (' elysee ', 'politique'),
+  (' emplois ', 'entreprises'),
+  (' enfants ', 'société'),
+  (' enseignants ', 'société'),
+  (' entraineur ', 'sport'),
+  (' entreprise ', 'entreprises'),
+  (' equipe ', 'sport'),
+  (' etape ', 'sport'),
+  (' exposition ', 'culture'),
+  (' famille ', 'société'),
+  (' festival ', 'culture'),
+  (' film ', 'culture'),
+  (' films ', 'culture'),
+  (' finale ', 'sport'),
+  (' frappes ', 'monde'),
+  (' frontiere ', 'monde'),
+  (' fusee ', 'tech'),
+  (' gendarmerie ', 'société'),
+  (' goncourt ', 'culture'),
+  (' gouvernement ', 'politique'),
+  (' greve ', 'société'),
+  (' guerre ', 'monde'),
+  (' hopital ', 'société'),
+  (' ia ', 'tech'),
+  (' inflation ', 'entreprises'),
+  (' international ', 'monde'),
+  (' investissement ', 'entreprises'),
+  (' iphone ', 'tech'),
+  (' jo ', 'sport'),
+  (' joueur ', 'sport'),
+  (' joueuse ', 'sport'),
+  (' justice ', 'société'),
+  (' ligue ', 'sport'),
+  (' livre ', 'culture'),
+  (' logement ', 'société'),
+  (' logiciel ', 'tech'),
+  (' maillot ', 'sport'),
+  (' manifestation ', 'société'),
+  (' match ', 'sport'),
+  (' matchs ', 'sport'),
+  (' medaille ', 'sport'),
+  (' mercato ', 'sport'),
+  (' milliards ', 'entreprises'),
+  (' ministre ', 'politique'),
+  (' motion ', 'politique'),
+  (' municipales ', 'politique'),
+  (' musee ', 'culture'),
+  (' negociations ', 'monde'),
+  (' nul ', 'sport'),
+  (' numerique ', 'tech'),
+  (' oeuvre ', 'culture'),
+  (' olympique ', 'sport'),
+  (' onu ', 'monde'),
+  (' oscar ', 'culture'),
+  (' otan ', 'monde'),
+  (' parti ', 'politique'),
+  (' peintre ', 'culture'),
+  (' pilote ', 'sport'),
+  (' podium ', 'sport'),
+  (' poesie ', 'culture'),
+  (' poete ', 'culture'),
+  (' police ', 'société'),
+  (' proces ', 'société'),
+  (' puce ', 'tech'),
+  (' quinze ', 'sport'),
+  (' rachat ', 'entreprises'),
+  (' realisateur ', 'culture'),
+  (' resultats ', 'entreprises'),
+  (' robot ', 'tech'),
+  (' roman ', 'culture'),
+  (' salaries ', 'entreprises'),
+  (' sante ', 'société'),
+  (' satellite ', 'tech'),
+  (' score ', 'sport'),
+  (' selection ', 'sport'),
+  (' senat ', 'politique'),
+  (' senateur ', 'politique'),
+  (' serie ', 'culture'),
+  (' smartphone ', 'tech'),
+  (' sommet ', 'monde'),
+  (' spatial ', 'tech'),
+  (' spectacle ', 'culture'),
+  (' stade ', 'sport'),
+  (' startup ', 'tech'),
+  (' theatre ', 'culture'),
+  (' top ', 'sport'),
+  (' tournoi ', 'sport'),
+  (' transfert ', 'sport'),
+  (' tribunal ', 'société'),
+  (' usine ', 'entreprises'),
+  (' victoire ', 'sport'),
+  (' vote ', 'politique'),
+  (' xv ', 'sport')
+on conflict (mot) do update set cat = excluded.cat;
+
+create or replace function public.deviner_cat(t text) returns text
+language plpgsql stable security definer set search_path = public as $$
+declare
+  ex text[]; pats text[]; gagnant text; pts int; total int; bonus text;
+begin
+  select expressions into ex from titres where titre = t;
+  if ex is null then return 'actu'; end if;
+  pats := array(select '%' || e || '%' from unnest(ex) e);
+  select r.cat into bonus from rubriques r where r.mot = any (array(select trim(e) from unnest(ex) e)) limit 1;
+  with art as (
+    select row_number() over () as id, p.texte, p.url from (
+      select texte, url from presse where texte like any (pats) order by lot desc limit 500) p
+  ), votes as (
+    select r.cat, 2 as pts from art a cross join lateral (
+      select rb.cat from regexp_split_to_table(
+               lower(regexp_replace(coalesce(a.url, ''), '^https?://([^/?#]+)([^?#]*).*$', '\1/\2')), '[/.]')
+             with ordinality s(tok, i)
+      join rubriques rb on rb.mot = s.tok order by s.i limit 1) r
+    union all
+    select x.cat, 1 from (
+      select distinct a.id, d.cat from art a join titres d
+        on d.titre <> t and d.cat <> 'actu'
+       and exists (select 1 from unnest(d.expressions) e where a.texte like '%' || e || '%')
+      union
+      select distinct a.id, l.cat from art a join lexique l on a.texte like '%' || l.mot || '%'
+    ) x
+    union all
+    select bonus, 50 where bonus is not null
+  )
+  select v.cat, sum(v.pts), sum(sum(v.pts)) over () into gagnant, pts, total
+  from votes v group by v.cat order by 2 desc limit 1;
+  if gagnant is null or pts < 3 or pts < 0.35 * total then return 'actu'; end if;
+  return gagnant;
+end $$;
+
+-- nouvelle tentative pour les mots restés « Autres » (créés depuis moins de 14 jours, 20 par passage)
+create or replace function public.classer_autres() returns integer
+language plpgsql security definer set search_path = public as $$
+declare r record; c text; n int := 0;
+begin
+  for r in select titre from titres where cat = 'actu' and cree_le > now() - interval '14 days'
+           order by cree_le desc limit 20 loop
+    c := deviner_cat(r.titre);
+    if c <> 'actu' then
+      update titres set cat = c where titre = r.titre;
+      update cours  set cat = c where titre = r.titre;
+      n := n + 1;
+    end if;
+  end loop;
+  return n;
+end $$;
+revoke all on function public.deviner_cat(text), public.classer_autres() from public, anon, authenticated;
+
 -- ───────────── Normalisation (identique à scripts/presse.py) ─────────────
 create or replace function public.normaliser(x text) returns text
 language sql stable set search_path = public, extensions as $$
@@ -297,6 +641,7 @@ begin
     raise exception 'Un titre % existe déjà sous une autre forme.', nom;
   end if;
   insert into titres (titre, expressions, cree_par) values (nom, array[e], uid);
+  update titres set cat = deviner_cat(nom) where titre = nom;
   perform avancer_titre(nom);
   return json_build_object('titre', nom, 'nouveau', true, 'articles', n);
 end $$;
@@ -365,6 +710,7 @@ language sql security definer set search_path = public as $$
   delete from presse where lot < now() - interval '31 days';
   delete from presse_lots where lot < now() - interval '31 days';
   select compacter_courbes();
+  select classer_autres();
   update presse set titre = null, source = null, url = null where lot < now() - interval '7 days' and titre is not null;
 $$;
 
