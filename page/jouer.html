@@ -290,8 +290,13 @@ body.sombre .majb b{color:var(--lime)}
       <span style="font-size:14.5px;color:var(--gris)">Un nom, un événement, un mot…</span>
     </a></div>
     <a href="#portefeuille" class="carte-noire z-carte" style="display:block">
-      <div class="etiq">MON PORTEFEUILLE</div>
+      <div class="etiq">MON PORTEFEUILLE · VALEUR TOTALE</div>
       <div style="display:flex;align-items:baseline;gap:10px;margin-top:4px;flex-wrap:wrap"><div class="gros" id="m-total">—</div><div id="m-perf" style="font-family:var(--mono);font-size:13px;font-weight:600;color:var(--lime)"></div></div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-family:var(--mono);font-size:11px;color:var(--gris2)">
+        <span>En jeu : <span id="m-jeu" style="color:#F1EEF8"></span></span>
+        <span>Disponible : <span id="m-dispo" style="color:#F1EEF8"></span></span>
+        <span>Positions : <span id="m-nb" style="color:#F1EEF8"></span></span>
+      </div>
       <div id="m-rang" style="font-family:var(--mono);font-size:11px;color:var(--gris2);margin-top:6px"></div>
     </a>
     <div class="z-tops">
@@ -701,7 +706,8 @@ function tops() {
 // ───── 01 · Marché ─────
 async function vMarche() {
   $('m-total').textContent = fmt(moi.total) + ' pts';
-  const g = moi.total / DEPART - 1; $('m-perf').textContent = pct(g); $('m-perf').style.color = g >= 0 ? 'var(--lime)' : 'var(--down2)';
+  $('m-jeu').textContent = fmt(moi.valeur); $('m-dispo').textContent = fmt(moi.solde); $('m-nb').textContent = porte.length;
+  const g = moi.total / DEPART - 1; $('m-perf').textContent = pct(g) + ' saison'; $('m-perf').style.color = g >= 0 ? 'var(--lime)' : 'var(--down2)';
   const rang = classement.findIndex(x => x.pseudo === moi.pseudo) + 1;
   $('m-rang').textContent = rang ? `Classement : ${rang}${rang === 1 ? 'er' : 'e'} sur ${classement.length}` : '';
   const {top, flop} = tops();
