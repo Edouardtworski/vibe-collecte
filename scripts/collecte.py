@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Collecteur VIBE : titres de presse francophone depuis GDELT, toutes les 15 minutes.
+"""Collecteur STRILLO : titres de presse francophone depuis GDELT, toutes les 15 minutes.
 
 Traduction serveur du script collecte.ps1 (PC d'Eddy), avec la même logique de rattrapage :
 on regarde quels quarts d'heure manquent sur la fenêtre glissante, du plus ancien au plus
@@ -28,12 +28,12 @@ import zipfile
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 
-RELEASE = os.environ.get("VIBE_RELEASE", "donnees")
-FENETRE_J = int(os.environ.get("VIBE_FENETRE_JOURS", "30"))
-MAX_LOTS = int(os.environ.get("VIBE_MAX_LOTS", "60"))
+RELEASE = os.environ.get("STRILLO_RELEASE", "donnees")
+FENETRE_J = int(os.environ.get("STRILLO_FENETRE_JOURS", "30"))
+MAX_LOTS = int(os.environ.get("STRILLO_MAX_LOTS", "60"))
 URL = "https://data.gdeltproject.org/gdeltv2/{ts}.translation.gkg.csv.zip"
 TITRE_RE = re.compile(r"<PAGE_TITLE>(.*?)</PAGE_TITLE>")
-TRAVAIL = tempfile.mkdtemp(prefix="vibe_")
+TRAVAIL = tempfile.mkdtemp(prefix="strillo_")
 
 
 # ---------------------------------------------------------------- release GitHub
@@ -114,7 +114,7 @@ def analyser(ts, texte):
 # ---------------------------------------------------------------- passage
 def amorcer():
     """Premier passage : dépose l'historique déjà collecté sur le PC (branche « amorce »)."""
-    dossier = os.environ.get("VIBE_AMORCE", "amorce")
+    dossier = os.environ.get("STRILLO_AMORCE", "amorce")
     if not os.path.isdir(dossier):
         return
     fichiers = sorted(f for f in os.listdir(dossier) if f.endswith((".csv", ".tsv.gz")))

@@ -1,4 +1,4 @@
-name: Collecte presse FR
+name: STRILLO · Collecte presse FR
 
 on:
   schedule:
@@ -27,6 +27,6 @@ jobs:
       - name: Collecter les lots manquants
         env:
           GH_TOKEN: ${{ github.token }}
-          VIBE_MAX_LOTS: "60"
-          VIBE_FENETRE_JOURS: "30"
+          STRILLO_MAX_LOTS: "60"
+          STRILLO_FENETRE_JOURS: "30"
         run: python3 scripts/collecte.py

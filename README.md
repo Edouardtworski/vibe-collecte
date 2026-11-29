@@ -1,4 +1,4 @@
-# Collecte presse FR
+# STRILLO · Collecte presse FR
 
 Collecteur automatique des titres de la presse francophone, à partir des fichiers publics
 [GDELT](https://www.gdeltproject.org/) publiés toutes les 15 minutes.
@@ -10,4 +10,4 @@ Collecteur automatique des titres de la presse francophone, à partir des fichie
 - **Rattrapage** : à chaque passage, le script comble les quarts d'heure manquants sur les
   30 derniers jours, du plus ancien au plus récent (60 lots maximum par passage).
 
-Lancer un passage à la main : onglet **Actions** → *Collecte presse FR* → **Run workflow**.
+Lancer un passage à la main : onglet **Actions** → *STRILLO · Collecte presse FR* → **Run workflow**.
