@@ -112,10 +112,24 @@ def analyser(ts, texte):
 
 
 # ---------------------------------------------------------------- passage
+def amorcer():
+    """Premier passage : dépose l'historique déjà collecté sur le PC (branche « amorce »)."""
+    dossier = os.environ.get("VIBE_AMORCE", "amorce")
+    if not os.path.isdir(dossier):
+        return
+    fichiers = sorted(f for f in os.listdir(dossier) if f.endswith((".csv", ".tsv.gz")))
+    print(f"Amorce : dépôt de {len(fichiers)} fichiers d'historique")
+    for f in fichiers:
+        deposer(os.path.join(dossier, f))
+
+
 def main():
     assurer_release()
     fait = {}
     chemin_lots = telecharger("lots.csv")
+    if not chemin_lots:
+        amorcer()
+        chemin_lots = telecharger("lots.csv")
     if chemin_lots:
         with open(chemin_lots, encoding="utf-8") as f:
             for row in csv.reader(f):

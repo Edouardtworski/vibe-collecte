@@ -18,6 +18,12 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: Récupérer l'amorce (historique du PC, utilisée une seule fois)
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          ref: amorce
+          path: amorce
       - name: Collecter les lots manquants
         env:
           GH_TOKEN: ${{ github.token }}
