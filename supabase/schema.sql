@@ -162,3 +162,7 @@ grant execute on function public.investir(text, numeric), public.retirer(text, n
 grant select on public.cotes to anon, authenticated;
 revoke all on public.classement from anon;
 grant select on public.classement to authenticated;
+-- Lecture des tables (filtrée par les règles de sécurité ci-dessus), même si l'accès automatique est désactivé
+grant usage on schema public to anon, authenticated;
+grant select on public.cours to anon, authenticated;
+grant select on public.joueurs, public.positions, public.ordres to authenticated;
