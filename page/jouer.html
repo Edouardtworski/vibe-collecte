@@ -64,6 +64,7 @@ input:focus{outline:2px solid var(--violet);outline-offset:1px}
 .rang{font-family:var(--mono);font-weight:600;width:26px;color:var(--muted)}
 .vide{text-align:center;color:var(--muted);font-size:14px;padding:22px 10px}
 .histo{font-size:13px;margin-top:14px}
+.rub{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:17px;margin:20px 0 8px}
 .histo div{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
 .histo span:last-child{font-family:var(--mono);white-space:nowrap}
 </style>
@@ -104,17 +105,20 @@ input:focus{outline:2px solid var(--violet);outline-offset:1px}
       <div><small>Total</small><b id="s-total">—</b></div>
     </div>
     <div class="onglets" role="group" aria-label="Rubriques">
-      <button type="button" data-v="cote" aria-pressed="true">Cote</button>
+      <button type="button" data-v="cote" aria-pressed="true">Marché</button>
       <button type="button" data-v="porte" aria-pressed="false">Portefeuille</button>
       <button type="button" data-v="ligue" aria-pressed="false">Ligue</button>
     </div>
 
     <div id="r-cote">
-      <label for="cherche" style="margin-top:0">Chercher un titre, ou coter n'importe quel nom de l'actu</label>
-      <input id="cherche" type="search" autocomplete="off" placeholder="ex. Mbappé, Bitcoin, Lecornu…" maxlength="40">
-      <div id="coter-zone" style="margin:8px 0 4px" hidden><button type="button" class="btn violet large" id="b-coter" style="margin-top:0"></button></div>
-      <div class="choix" id="cats" role="group" aria-label="Catégories" style="margin:10px 0 12px"></div>
-      <div class="carte detail" id="detail" hidden>
+      <form id="f-cherche" role="search" style="display:flex;gap:8px" novalidate>
+        <label for="cherche" class="sr" style="position:absolute;left:-9999px">Chercher un nom de l'actualité</label>
+        <input id="cherche" type="search" autocomplete="off" placeholder="Un nom, un mot…" maxlength="40" style="flex:1 1 auto;min-width:0">
+        <button class="btn violet" id="b-cherche" type="submit">Chercher</button>
+      </form>
+      <div id="suggestions" style="margin-top:6px"></div>
+      <p class="info" id="r-msg" hidden style="margin:8px 2px 0"></p>
+      <div class="carte detail" id="detail" hidden style="margin-top:12px">
         <div class="tete"><h2 id="d-nom"></h2><div><span class="prix" id="d-prix"></span> <span id="d-var" style="font-family:var(--mono);font-weight:600"></span></div></div>
         <svg id="d-svg" viewBox="0 0 600 150" role="img" aria-label="Cours presse sur 7 jours"></svg>
         <div class="cat" id="d-meta" style="font-family:var(--mono);font-size:11px;color:var(--muted)"></div>
@@ -128,8 +132,13 @@ input:focus{outline:2px solid var(--violet);outline-offset:1px}
           <button type="button" class="btn contour" id="b-tout" hidden>Tout retirer</button>
         </div>
         <p class="info" id="d-info"></p>
+        <button type="button" class="lien" id="b-fermer" style="padding:8px 0 0">Fermer</button>
       </div>
-      <div id="l-cote"></div>
+      <h3 class="rub">Top 10 · ça monte</h3>
+      <div id="l-top"></div>
+      <h3 class="rub">Flop 10 · ça retombe</h3>
+      <div id="l-flop"></div>
+      <p class="info">Variations sur 24 heures, recalculées toutes les 15 minutes à partir de la presse.</p>
     </div>
 
     <div id="r-porte" hidden>
@@ -209,7 +218,6 @@ async function charger() {
   moi.pseudo = j.data?.pseudo; moi.solde = j.data?.solde ?? 0;
   const valeur = porte.reduce((s, x) => s + Number(x.valeur), 0);
   $('s-dispo').textContent = fmt(moi.solde); $('s-valeur').textContent = fmt(valeur); $('s-total').textContent = fmt(moi.solde + valeur);
-  if (!sel && cotes.length) sel = cotes[0].titre;
   afficher();
 }
 async function chargerSerie(t) {
@@ -229,31 +237,37 @@ function afficher() {
 }
 document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { vue = b.dataset.v; afficher(); });
 
+function ligneTitre(c, detenus) {
+  return `<button type="button" class="ligne" data-t="${esc(c.titre)}" aria-current="${c.titre === sel}">
+    <span class="g"><span class="nom">${esc(c.titre)}${detenus.has(c.titre) ? '<span class="puce">détenu</span>' : ''}</span><span class="cat">${esc(c.cat)} · ${c.mentions24h ?? 0} articles/24 h</span></span>
+    <span class="v">${fmt(c.prix)}<small class="${cls(c.var24h)}">${pct(c.var24h)}</small></span></button>`;
+}
+function choisir(t) { sel = t; $('r-msg').hidden = true; liste(); detail(); $('detail').scrollIntoView({behavior: 'smooth', block: 'start'}); }
 function liste() {
   const detenus = new Set(porte.map(x => x.titre));
-  const q = $('cherche').value.trim(), nq = norm(q);
-  const cats = ['tout', ...new Set(cotes.map(c => c.cat))];
-  $('cats').innerHTML = cats.map(c => `<button type="button" data-c="${esc(c)}" aria-pressed="${c === cat}">${c === 'tout' ? 'Tout' : esc(c[0].toUpperCase() + c.slice(1))}</button>`).join('');
-  document.querySelectorAll('#cats button').forEach(b => b.onclick = () => { cat = b.dataset.c; liste(); });
-  const vus = cotes.filter(c => (cat === 'tout' || c.cat === cat) && (!q || norm(c.titre.slice(1)).includes(nq.trim() ? nq.slice(0, -1) : nq)));
-  const exact = q && cotes.some(c => norm(c.titre.slice(1)) === nq);
-  $('coter-zone').hidden = !(q.length >= 2 && !exact);
-  $('b-coter').textContent = `Coter « ${q} » maintenant`;
-  $('l-cote').innerHTML = (vus.length ? '' : (q ? '<div class="vide">Aucun titre coté ne correspond. Touche le bouton violet pour le coter à partir de la presse des 30 derniers jours.</div>' : '')) + vus.map(c => `<button type="button" class="ligne" data-t="${esc(c.titre)}" aria-current="${c.titre === sel}">
-    <span class="g"><span class="nom">${esc(c.titre)}${detenus.has(c.titre) ? '<span class="puce">détenu</span>' : ''}</span><span class="cat">${esc(c.cat)} · ${c.mentions24h ?? 0} articles/24 h</span></span>
-    <span class="v">${fmt(c.prix)}<small class="${cls(c.var24h)}">${pct(c.var24h)}</small></span></button>`).join('');
-  document.querySelectorAll('#l-cote .ligne').forEach(b => b.onclick = () => { sel = b.dataset.t; liste(); detail(); $('detail').scrollIntoView({behavior: 'smooth', block: 'nearest'}); });
+  const actifs = cotes.filter(c => c.var24h != null);
+  const top = actifs.filter(c => (c.mentions24h ?? 0) >= 3).sort((a, b) => b.var24h - a.var24h).slice(0, 10);
+  const flop = actifs.filter(c => c.base > 120).sort((a, b) => a.var24h - b.var24h).slice(0, 10);
+  $('l-top').innerHTML = top.map(c => ligneTitre(c, detenus)).join('') || '<div class="vide">Pas encore assez de recul.</div>';
+  $('l-flop').innerHTML = flop.map(c => ligneTitre(c, detenus)).join('') || '<div class="vide">Pas encore assez de recul.</div>';
+  const q = $('cherche').value.trim(), nq = norm(q).slice(0, -1);
+  const sugg = q.length >= 2 ? cotes.filter(c => norm(c.titre.slice(1)).includes(nq)).slice(0, 6) : [];
+  $('suggestions').innerHTML = sugg.map(c => ligneTitre(c, detenus)).join('');
+  document.querySelectorAll('#r-cote .ligne').forEach(b => b.onclick = () => { $('cherche').value = ''; choisir(b.dataset.t); });
 }
-$('cherche').oninput = () => liste();
-$('b-coter').onclick = async () => {
+$('cherche').oninput = () => { $('r-msg').hidden = true; liste(); };
+$('b-fermer').onclick = () => { sel = null; detail(); liste(); };
+$('f-cherche').onsubmit = async e => {
+  e.preventDefault();
   const q = $('cherche').value.trim(); if (q.length < 2) return;
-  $('b-coter').disabled = true; $('b-coter').textContent = 'Recherche dans la presse…';
+  const exact = cotes.find(c => norm(c.titre.slice(1)) === norm(q));
+  if (exact) { $('cherche').value = ''; return choisir(exact.titre); }
+  $('b-cherche').disabled = true; $('b-cherche').textContent = '…';
   const r = await sb.rpc('coter', {x: q});
-  $('b-coter').disabled = false;
-  if (r.error) { dire(r.error.message); liste(); return; }
-  dire(r.data.nouveau ? `${r.data.titre} est coté : ${r.data.articles} articles en 30 jours.` : `${r.data.titre} est déjà coté.`);
-  sel = r.data.titre; $('cherche').value = ''; cat = 'tout';
-  await charger(); $('detail').scrollIntoView({behavior: 'smooth', block: 'nearest'});
+  $('b-cherche').disabled = false; $('b-cherche').textContent = 'Chercher';
+  if (r.error) { $('r-msg').textContent = r.error.message; $('r-msg').hidden = false; return; }
+  $('cherche').value = ''; sel = r.data.titre;
+  await charger(); choisir(r.data.titre);
 };
 
 function courbe(s) {
