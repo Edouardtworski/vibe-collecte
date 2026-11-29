@@ -66,6 +66,41 @@ def pousser_supabase(sortie):
         print(f"Supabase : échec HTTP {e.code} : {e.read()[:300]!r}")
 
 
+SOURCES_UNES = {"lemonde.fr": "LE MONDE", "lefigaro.fr": "LE FIGARO", "franceinfo.fr": "FRANCEINFO",
+                "francetvinfo.fr": "FRANCEINFO", "liberation.fr": "LIBÉRATION", "leparisien.fr": "LE PARISIEN",
+                "lequipe.fr": "L'ÉQUIPE", "lesechos.fr": "LES ÉCHOS", "20minutes.fr": "20 MINUTES",
+                "ouest-france.fr": "OUEST-FRANCE", "bfmtv.com": "BFMTV", "lexpress.fr": "L'EXPRESS",
+                "lepoint.fr": "LE POINT", "rtl.fr": "RTL", "europe1.fr": "EUROPE 1", "tf1info.fr": "TF1 INFO",
+                "huffingtonpost.fr": "HUFFPOST", "courrierinternational.com": "COURRIER INTERNATIONAL",
+                "lci.fr": "LCI", "nouvelobs.com": "L'OBS", "latribune.fr": "LA TRIBUNE", "ladepeche.fr": "LA DÉPÊCHE",
+                "laprovence.com": "LA PROVENCE", "boursorama.com": "BOURSORAMA"}
+
+
+def unes():
+    """Les derniers gros titres des grands médias, pour le bandeau défilant du jeu."""
+    fichiers = sorted(glob.glob(os.path.join(DATA, "titres-*.tsv.gz")))[-2:]
+    vus, sortie = set(), []
+    lignes = []
+    for chemin in fichiers:
+        with gzip.open(chemin, "rt", encoding="utf-8") as f:
+            for ligne in f:
+                p = ligne.rstrip("\n").split("\t")
+                if len(p) >= 4:
+                    dom = p[1].lower().removeprefix("www.")
+                    if dom in SOURCES_UNES and p[2].startswith("https://"):
+                        lignes.append((p[0], SOURCES_UNES[dom], p[3].strip(), p[2]))
+    for lot, src, titre, url in sorted(lignes, reverse=True):
+        if src in vus or len(titre) < 25:
+            continue
+        vus.add(src)
+        sortie.append({"source": src, "titre": titre[:110], "url": url})
+        if len(sortie) == 10:
+            break
+    with open("site/unes.json", "w", encoding="utf-8") as f:
+        json.dump(sortie, f, ensure_ascii=False)
+    print(f"Bandeau : {len(sortie)} unes.")
+
+
 def main():
     if os.environ.get("STRILLO_SANS_TELECHARGEMENT") != "1":
         recuperer()
@@ -127,6 +162,7 @@ def main():
         json.dump({"maj": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
                    "dernier_lot": ts[-1], "debut": premiere.strftime("%Y-%m-%dT%H:00Z"),
                    "pas": "1h", "titres": sortie}, f, ensure_ascii=False, separators=(",", ":"))
+    unes()
     top = sorted(sortie.items(), key=lambda x: -(x[1]["var24h"] or 0))[:5]
     print(f"{len(sortie)} titres cotés sur {len(ts)} lots. Plus fortes hausses 24 h :")
     for t, s in top:

@@ -10,197 +10,407 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#191523">
 <meta name="apple-mobile-web-app-title" content="STRILLO">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800;12..96,900&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
-:root{--bg:#FAF8F3;--card:#FFFFFF;--ink:#191523;--muted:#6A6477;--line:#E2DED2;--soft:#F1EEE6;--violet:#6D4AFF;--lime:#D9F24B;--up:#0C8F57;--down:#CE2F4C;--mono:'IBM Plex Mono',monospace;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#15121D;--card:#1F1A2B;--ink:#F1EEF8;--muted:#A49DB5;--line:#2E2840;--soft:#2A2440;--violet:#9D82FF;--up:#3FD68F;--down:#FF6D85;color-scheme:dark}}
+:root{--papier:#FAF8F3;--encre:#191523;--encre2:#241E33;--trait:#E2DED2;--trait2:#37304A;--gris:#6A6477;--gris2:#A49DB5;--violet:#6D4AFF;--lime:#D9F24B;--up:#0C8F57;--up2:#3FD68F;--down:#CE2F4C;--down2:#FF6D85;--blanc:#FFFFFF;--soft:#F1EEE6;
+--titre:'Bricolage Grotesque',system-ui,sans-serif;--texte:'Instrument Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;color-scheme:light}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Instrument Sans',system-ui,sans-serif;padding:0 max(16px,env(safe-area-inset-left)) 40px}
-.wrap{max-width:640px;margin:0 auto}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0 10px}
-.logo{display:inline-flex;align-items:center;gap:8px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:26px;letter-spacing:-.03em;color:var(--ink);text-decoration:none;line-height:1}
-.logo-page{width:30px;height:30px;flex:0 0 auto}
-.logo-cri{width:13px;height:17px;margin:-16px 0 0 -6px;flex:0 0 auto}
-button{font:inherit;cursor:pointer}
-.lien{background:none;border:0;color:var(--muted);font-size:13px;text-decoration:underline;padding:8px}
-.carte{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
-h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:30px;line-height:1.05;margin:14px 0 8px;text-wrap:balance}
-h1 span{background:var(--lime);color:#191523;padding:0 6px;border-radius:6px}
-h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:22px;margin:0}
-.sub{color:var(--muted);font-size:14.5px;line-height:1.5;margin:0 0 16px}
-label{display:block;font-size:13px;font-weight:600;margin:12px 0 5px}
-input{width:100%;font:500 16px 'Instrument Sans',sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
-input:focus{outline:2px solid var(--violet);outline-offset:1px}
-.btn{display:inline-flex;justify-content:center;align-items:center;min-height:46px;padding:0 18px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px}
-.btn.large{width:100%;margin-top:16px}
-.btn.violet{background:var(--violet);color:#fff}
-.btn.contour{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
-.btn:disabled{opacity:.5;cursor:default}
-.onglets{display:flex;gap:6px;margin:4px 0 12px}
-.onglets button{flex:1;min-height:42px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-weight:600;font-size:14px}
-.onglets button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.solde{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}
-.solde div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-width:0}
-.solde small{display:block;font-size:11.5px;color:var(--muted)}
-.solde b{font-family:var(--mono);font-size:16px;font-weight:600;white-space:nowrap}
-.ligne{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin-bottom:6px;color:inherit}
-.ligne[aria-current=true]{border-color:var(--violet)}
+html,body{margin:0;background:var(--fond,var(--papier))}
+body{font-family:var(--texte);color:var(--ink,var(--encre));-webkit-tap-highlight-color:transparent}
+body.sombre{--fond:var(--encre);--ink:#F1EEF8;color-scheme:dark}
+button{font:inherit;cursor:pointer;color:inherit}
+a{color:inherit;text-decoration:none}
+.app{max-width:480px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+body.sans-nav .app{padding-bottom:env(safe-area-inset-bottom,0px)}
+.ecran{display:flex;flex-direction:column;flex:1 1 auto}
+.pad{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* Bandeau des unes */
+.bande{background:#191523;overflow:hidden;white-space:nowrap;padding-top:env(safe-area-inset-top,0px)}
+body.sombre .bande{background:#0F0C17;border-bottom:1px solid var(--trait2)}
+.bande-piste{display:inline-flex;animation:defile 70s linear infinite}
+.bande a{display:inline-block;padding:9px 14px;font-family:var(--mono);font-size:10.5px;font-weight:600;color:#F1EEF8}
+.bande a b{color:var(--lime);font-weight:600}
+@keyframes defile{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.bande-piste{animation:none}}
+
+/* Logo A+B */
+.logo{display:inline-flex;align-items:center;gap:8px;font-family:var(--titre);font-weight:800;font-size:24px;letter-spacing:-.03em;line-height:1}
+.logo-page{width:28px;height:28px;flex:0 0 auto}
+.logo-cri{width:12px;height:16px;margin:-15px 0 0 -6px;flex:0 0 auto}
+
+/* Éléments communs */
+.tete{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:22px;padding-bottom:14px}
+.puce{font-family:var(--mono);font-size:11px;font-weight:600;background:var(--lime);color:#191523;border-radius:999px;padding:5px 12px;white-space:nowrap}
+.puce.noire{background:#191523;color:var(--lime)}
+.rub{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--violet);padding:20px 4px 8px}
+.rub.rouge{color:var(--down)}
+.liste{display:flex;flex-direction:column;gap:8px}
+.ligne{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--blanc);border:1px solid var(--trait);border-radius:16px;padding:12px 14px}
+.ligne:hover,.ligne:focus-visible{border-color:var(--violet)}
 .ligne .g{flex:1 1 auto;min-width:0}
-.ligne .nom{display:block;font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ligne .cat{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
-.ligne .v{font-family:var(--mono);font-weight:600;font-size:13.5px;text-align:right;white-space:nowrap}
-.ligne .v small{display:block;font-weight:500;font-size:11.5px}
-.up{color:var(--up)}.down{color:var(--down)}.muted{color:var(--muted)}
-.puce{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:600;background:var(--lime);color:#191523;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
-.detail{margin-bottom:12px}
-.detail .tete{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
-.detail .prix{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:28px}
-.detail svg{display:block;width:100%;height:auto;margin:8px 0}
-.choix{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.choix button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.choix button{min-height:38px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-family:var(--mono);font-size:13px;font-weight:600}
-.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.actions .btn{flex:1 1 140px}
-.info{font-size:13px;color:var(--muted);line-height:1.5;margin:10px 0 0}
-.tenue{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px;padding:10px 12px;background:var(--soft);border-radius:12px;font-size:12px}
-.tenue b{display:block;font-family:var(--mono);font-size:14px}
-#message{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,calc(100% - 32px));background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 16px;font-size:14px;font-weight:600;z-index:5}
-.rang{font-family:var(--mono);font-weight:600;width:26px;color:var(--muted)}
-.vide{text-align:center;color:var(--muted);font-size:14px;padding:22px 10px}
-.histo{font-size:13px;margin-top:14px}
-.rub{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:17px;margin:20px 0 8px}
-.histo div{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
-.histo span:last-child{font-family:var(--mono);white-space:nowrap}
+.nom{display:block;font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sous{display:block;font-family:var(--mono);font-size:10.5px;color:var(--gris)}
+.perf{font-family:var(--mono);font-weight:600;font-size:13px;text-align:right;white-space:nowrap;min-width:72px}
+.up{color:var(--up)}.down{color:var(--down)}
+body.sombre .up{color:var(--up2)} body.sombre .down{color:var(--down2)}
+.spark{flex:0 0 64px}
+.vide{text-align:center;color:var(--gris);font-size:14px;padding:18px 10px;background:var(--blanc);border:1px dashed var(--trait);border-radius:16px}
+.retour{display:flex;align-items:center;justify-content:center;width:38px;height:38px;flex:0 0 auto;border-radius:999px;background:var(--blanc);border:1px solid var(--trait)}
+body.sombre .retour{background:var(--encre2);border-color:var(--trait2)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:999px;border:0;font-weight:700;font-size:16px;padding:0 20px;width:100%}
+.btn.violet{background:var(--violet);color:#fff}
+.btn.lime{background:var(--lime);color:#191523}
+.btn.contour{background:transparent;border:2px solid var(--encre);color:var(--encre)}
+body.sombre .btn.contour{border-color:var(--trait2);color:#F1EEF8}
+.btn:disabled{opacity:.45;cursor:default}
+.carte-noire{background:#191523;border-radius:22px;padding:18px 20px;color:#F1EEF8}
+.etiq{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--gris2)}
+.gros{font-family:var(--titre);font-weight:800;font-size:32px;line-height:1.1}
+.msg{font-size:13.5px;color:var(--down);padding:8px 4px 0}
+#toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(440px,calc(100% - 32px));background:#191523;color:#F1EEF8;border:1px solid var(--trait2);border-radius:14px;padding:12px 16px;font-size:14px;font-weight:600;z-index:20}
+
+/* Barre d'onglets */
+nav.onglets{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--blanc);border-top:1px solid var(--trait);padding:8px 8px calc(10px + env(safe-area-inset-bottom,0px))}
+nav.onglets .in{max-width:480px;margin:0 auto;display:flex}
+nav.onglets a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--gris);font-size:10.5px;font-weight:500;padding:4px 0}
+nav.onglets a[aria-current=page]{color:var(--violet);font-weight:700}
+
+/* Recherche */
+.champ{display:flex;align-items:center;gap:10px;background:var(--blanc);border:1px solid var(--trait);border-radius:999px;padding:4px 6px 4px 16px}
+.champ:focus-within{border-color:var(--violet)}
+.champ input{flex:1 1 auto;min-width:0;border:0;outline:0;background:transparent;font:500 16px var(--texte);color:var(--encre);padding:9px 0}
+.champ button{border:0;background:var(--violet);color:#fff;font-weight:700;font-size:14px;border-radius:999px;padding:9px 16px}
+
+/* Fiche titre */
+.cours{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.cours .val{font-family:var(--titre);font-weight:800;font-size:44px;line-height:1}
+.cours .pc{font-family:var(--mono);font-size:15px;font-weight:600}
+figure{margin:10px 0 0;background:var(--blanc);border:1px solid var(--trait);border-radius:18px;padding:14px 10px 10px}
+figure svg{display:block;width:100%;height:auto}
+.axes{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--gris);padding:4px 6px 8px}
+.plages{display:flex;gap:6px}
+.plages button{flex:1;font-family:var(--mono);font-size:11.5px;font-weight:600;background:transparent;color:var(--gris);border:1px solid var(--trait);border-radius:999px;padding:7px 0}
+.plages button[aria-pressed=true]{background:#191523;color:#fff;border-color:#191523}
+.jauges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.jauges>div{background:var(--blanc);border:1px solid var(--trait);border-radius:14px;padding:10px 12px;min-width:0}
+.jauges .k{font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--gris)}
+.jauges .v{font-weight:700;font-size:15px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jauges .v small{font-weight:500;font-size:11px;color:var(--gris)}
+.pied{display:flex;gap:10px;padding:14px 16px;margin-top:auto;background:var(--blanc);border-top:1px solid var(--trait)}
+
+/* Ordre (écran sombre) */
+.bascule{display:flex;background:var(--encre2);border:1px solid var(--trait2);border-radius:999px;padding:4px}
+.bascule button{flex:1;font-weight:700;font-size:15px;background:transparent;color:var(--gris2);border:0;border-radius:999px;padding:10px 0}
+.bascule button[aria-pressed=true].a{background:var(--violet);color:#fff}
+.bascule button[aria-pressed=true].v{background:var(--lime);color:#191523}
+.boite{background:var(--encre2);border:1px solid var(--trait2);border-radius:22px;padding:20px}
+.boite label{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--gris2)}
+.boite input{flex:1 1 auto;min-width:0;background:transparent;border:0;outline:0;font-family:var(--titre);font-weight:800;font-size:42px;color:#F1EEF8;padding:0}
+.raccourcis{display:flex;gap:8px;margin-top:14px}
+.raccourcis button{flex:1;font-family:var(--mono);font-size:13px;font-weight:600;background:transparent;color:var(--gris2);border:1px solid var(--trait2);border-radius:999px;padding:9px 0}
+.raccourcis button[aria-pressed=true]{background:var(--lime);color:#191523;border-color:var(--lime)}
+.recap{display:flex;flex-direction:column;gap:9px;font-size:14px}
+.recap div{display:flex;justify-content:space-between;gap:10px}
+.recap span:first-child{color:var(--gris2)}
+.recap span:last-child{font-family:var(--mono);font-weight:600;text-align:right}
+
+/* Portefeuille */
+.pos{background:var(--blanc);border:1px solid var(--trait);border-radius:16px;padding:12px 14px}
+.pos.ouverte{border:1.5px solid var(--violet)}
+.pos>button{display:flex;width:100%;align-items:center;gap:12px;background:transparent;border:0;padding:0;text-align:left}
+.lots{margin-top:10px;border-top:1px dashed var(--trait);padding-top:10px;display:flex;flex-direction:column;gap:7px}
+.lot{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px}
+.lot .q{font-family:var(--mono);font-size:10px;background:var(--soft);border-radius:6px;padding:2px 6px;margin-right:6px}
+.lot>span:last-child{font-family:var(--mono);font-weight:600;white-space:nowrap}
+
+/* Ligue */
+.joueur{display:flex;align-items:center;gap:12px;background:var(--blanc);border:1px solid var(--trait);border-radius:16px;padding:11px 14px}
+.joueur.moi{background:#191523;color:#F1EEF8;border-color:#191523;box-shadow:0 6px 18px -8px rgba(25,21,35,.5)}
+.joueur .rg{font-family:var(--titre);font-weight:800;font-size:15px;width:24px;color:var(--gris)}
+.joueur.moi .rg{color:var(--lime)}
+.av{width:36px;height:36px;border-radius:999px;background:#ECE8F8;color:var(--violet);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:0 0 auto}
+.joueur.moi .av{background:var(--violet);color:#fff}
+.joueur.moi .sous{color:var(--gris2)}
+.joueur.moi .up{color:var(--up2)} .joueur.moi .down{color:var(--down2)}
+.joueur.tete1:not(.moi) .av{background:var(--lime);color:#191523}
+
+/* Connexion (onboarding) */
+.onb{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;text-align:center;padding-top:30px;padding-bottom:20px}
+.onb h1{font-family:var(--titre);font-weight:800;font-size:32px;line-height:1.1;margin:22px 0 0;text-wrap:balance}
+.onb h1 span{display:inline-block;background:var(--lime);color:#191523;padding:0 8px;border-radius:6px}
+.onb p{margin:16px auto 0;max-width:320px;color:var(--gris2);font-size:15px;line-height:1.6}
+.formu{display:flex;flex-direction:column;gap:10px;text-align:left;margin-top:26px}
+.formu label{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--gris2)}
+.formu input{width:100%;background:var(--encre2);border:1.5px solid var(--trait2);border-radius:16px;padding:14px 16px;font:600 16px var(--texte);color:#F1EEF8;outline:0}
+.formu input:focus{border-color:var(--violet)}
+.lien{background:none;border:0;color:var(--gris2);font-size:14px;text-decoration:underline;padding:10px}
 </style>
 </head>
-<body>
-<div class="wrap">
-  <header>
-    <a class="logo" href="./" aria-label="STRILLO, accueil"><svg class="logo-page" viewBox="0 0 120 120" aria-hidden="true"><path d="M22 0 H80 L120 40 V98 a22 22 0 0 1 -22 22 H22 a22 22 0 0 1 -22 -22 V22 a22 22 0 0 1 22 -22 Z" fill="var(--ink)"/><path d="M80 0 L120 40 H88 a8 8 0 0 1 -8 -8 Z" fill="#D9F24B"/><path d="M73 40 C66 31 44 30 39 42 C33 56 75 56 75 75 C75 93 45 97 35 85" fill="none" stroke="var(--bg)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></svg><span>STRILLO</span><svg class="logo-cri" viewBox="0 0 54 70" aria-hidden="true"><path d="M6 40 L30 22 M10 58 L46 50 M4 22 L20 4" fill="none" stroke="var(--violet)" stroke-width="10" stroke-linecap="round"/></svg></a>
-    <button type="button" class="lien" id="deco" hidden>Se déconnecter</button>
-  </header>
+<body class="sans-nav">
+<div class="app">
 
-  <!-- Connexion -->
-  <section id="v-connexion" hidden>
-    <h1>Ne suivez plus l'actualité. <span>Jouez-la.</span></h1>
-    <p class="sub">Bêta familiale. Chaque joueur reçoit 10 000 points à investir sur les titres de l'actualité. Un titre monte quand la presse en parle, et quand des joueurs le détiennent.</p>
-    <div class="onglets" role="group" aria-label="Connexion ou inscription">
-      <button type="button" id="o-connexion" aria-pressed="true">Se connecter</button>
-      <button type="button" id="o-inscription" aria-pressed="false">Créer mon compte</button>
-    </div>
-    <form class="carte" id="f-auth" novalidate>
-      <div id="bloc-pseudo" hidden>
-        <label for="pseudo">Pseudo (visible dans la ligue)</label>
-        <input id="pseudo" autocomplete="nickname" maxlength="24">
-      </div>
-      <label for="email">E-mail</label>
-      <input id="email" type="email" autocomplete="email" required>
-      <label for="mdp">Mot de passe (6 caractères minimum)</label>
-      <input id="mdp" type="password" autocomplete="current-password" minlength="6" required>
-      <button class="btn large" id="b-auth" type="submit">Se connecter</button>
-    </form>
-  </section>
+  <div class="bande" id="bande" aria-label="À la une de la presse" hidden><div class="bande-piste" id="bande-piste"></div></div>
 
-  <!-- Jeu -->
-  <section id="v-jeu" hidden>
-    <div class="solde">
-      <div><small>Disponible</small><b id="s-dispo">—</b></div>
-      <div><small>Investi (valeur)</small><b id="s-valeur">—</b></div>
-      <div><small>Total</small><b id="s-total">—</b></div>
-    </div>
-    <div class="onglets" role="group" aria-label="Rubriques">
-      <button type="button" data-v="cote" aria-pressed="true">Marché</button>
-      <button type="button" data-v="porte" aria-pressed="false">Portefeuille</button>
-      <button type="button" data-v="ligue" aria-pressed="false">Ligue</button>
-    </div>
-
-    <div id="r-cote">
-      <form id="f-cherche" role="search" style="display:flex;gap:8px" novalidate>
-        <label for="cherche" class="sr" style="position:absolute;left:-9999px">Chercher un nom de l'actualité</label>
-        <input id="cherche" type="search" autocomplete="off" placeholder="Un nom, un mot…" maxlength="40" style="flex:1 1 auto;min-width:0">
-        <button class="btn violet" id="b-cherche" type="submit">Chercher</button>
-      </form>
-      <div id="suggestions" style="margin-top:6px"></div>
-      <p class="info" id="r-msg" hidden style="margin:8px 2px 0"></p>
-      <div class="carte detail" id="detail" hidden style="margin-top:12px">
-        <div class="tete"><h2 id="d-nom"></h2><div><span class="prix" id="d-prix"></span> <span id="d-var" style="font-family:var(--mono);font-weight:600"></span></div></div>
-        <svg id="d-svg" viewBox="0 0 600 150" role="img" aria-label="Cours presse sur 7 jours"></svg>
-        <div class="cat" id="d-meta" style="font-family:var(--mono);font-size:11px;color:var(--muted)"></div>
-        <div id="d-tenue"></div>
-        <label for="montant">Montant à investir (points)</label>
-        <input id="montant" type="number" inputmode="numeric" min="10" step="10" placeholder="ex. 1000">
-        <div class="choix" id="choix"></div>
-        <div class="actions">
-          <button type="button" class="btn violet" id="b-investir">Investir</button>
-          <button type="button" class="btn contour" id="b-retirer" hidden>Retirer ce montant</button>
-          <button type="button" class="btn contour" id="b-tout" hidden>Tout retirer</button>
+  <!-- 08 · Connexion façon onboarding -->
+  <section class="ecran pad" id="e-connexion" hidden>
+    <div class="onb">
+      <div><span class="logo" style="font-size:40px;font-weight:900"><svg class="logo-page" style="width:46px;height:46px" viewBox="0 0 120 120" aria-hidden="true"><path d="M22 0 H80 L120 40 V98 a22 22 0 0 1 -22 22 H22 a22 22 0 0 1 -22 -22 V22 a22 22 0 0 1 22 -22 Z" fill="#FAF8F3"/><path d="M80 0 L120 40 H88 a8 8 0 0 1 -8 -8 Z" fill="#D9F24B"/><path d="M73 40 C66 31 44 30 39 42 C33 56 75 56 75 75 C75 93 45 97 35 85" fill="none" stroke="#191523" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></svg><span>STRILLO</span><svg class="logo-cri" style="width:18px;height:24px;margin:-24px 0 0 -8px" viewBox="0 0 54 70" aria-hidden="true"><path d="M6 40 L30 22 M10 58 L46 50 M4 22 L20 4" fill="none" stroke="#D9F24B" stroke-width="10" stroke-linecap="round"/></svg></span></div>
+      <h1>Ne suivez plus l'actualité. <span>Jouez-la.</span></h1>
+      <p>Investis une monnaie virtuelle sur les mots dont la presse va parler. Achète avant le buzz, revends au sommet, bats ta famille.</p>
+      <form class="formu" id="f-auth" novalidate>
+        <div id="bloc-pseudo" hidden style="display:flex;flex-direction:column;gap:10px">
+          <label for="pseudo">TON NOM DE TRADER (VISIBLE DANS LA LIGUE)</label>
+          <input id="pseudo" autocomplete="nickname" maxlength="24" placeholder="eddy">
         </div>
-        <p class="info" id="d-info"></p>
-        <button type="button" class="lien" id="b-fermer" style="padding:8px 0 0">Fermer</button>
-      </div>
-      <h3 class="rub">Top 10 · ça monte</h3>
-      <div id="l-top"></div>
-      <h3 class="rub">Flop 10 · ça retombe</h3>
-      <div id="l-flop"></div>
-      <p class="info">Variations sur 24 heures, recalculées toutes les 15 minutes à partir de la presse.</p>
-    </div>
-
-    <div id="r-porte" hidden>
-      <div id="l-porte"></div>
-      <div class="histo" id="l-histo"></div>
-    </div>
-
-    <div id="r-ligue" hidden>
-      <div id="l-ligue"></div>
-      <p class="info">Le classement compte vos points disponibles plus la valeur de ce que vous détenez, au prix auquel vous pourriez le retirer.</p>
+        <label for="email">E-MAIL</label>
+        <input id="email" type="email" autocomplete="email" required>
+        <label for="mdp">MOT DE PASSE (6 CARACTÈRES MINIMUM)</label>
+        <input id="mdp" type="password" autocomplete="current-password" minlength="6" required>
+        <button class="btn violet" id="b-auth" type="submit" style="margin-top:8px">Se connecter</button>
+        <p class="msg" id="m-auth" hidden style="text-align:center;color:var(--down2)"></p>
+        <button type="button" class="lien" id="b-bascule-auth">Pas encore de compte ? Créer le mien</button>
+      </form>
     </div>
   </section>
 
-  <section id="v-config" hidden class="carte">
-    <h2>Le jeu n'est pas encore branché</h2>
-    <p class="info">La base de données du jeu n'est pas encore configurée. En attendant, la <a href="./">cote en direct</a> est déjà consultable.</p>
+  <!-- 01 · Marché -->
+  <section class="ecran pad" id="e-marche" hidden>
+    <div class="tete">
+      <a class="logo" href="#marche" aria-label="STRILLO, marché"><svg class="logo-page" viewBox="0 0 120 120" aria-hidden="true"><path d="M22 0 H80 L120 40 V98 a22 22 0 0 1 -22 22 H22 a22 22 0 0 1 -22 -22 V22 a22 22 0 0 1 22 -22 Z" fill="#191523"/><path d="M80 0 L120 40 H88 a8 8 0 0 1 -8 -8 Z" fill="#D9F24B"/><path d="M73 40 C66 31 44 30 39 42 C33 56 75 56 75 75 C75 93 45 97 35 85" fill="none" stroke="#FAF8F3" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></svg><span>STRILLO</span><svg class="logo-cri" viewBox="0 0 54 70" aria-hidden="true"><path d="M6 40 L30 22 M10 58 L46 50 M4 22 L20 4" fill="none" stroke="#6D4AFF" stroke-width="10" stroke-linecap="round"/></svg></a>
+      <span class="puce">BÊTA FAMILLE</span>
+    </div>
+    <a href="#recherche" class="champ" style="padding:11px 16px;margin-bottom:12px" aria-label="Ouvrir la recherche de titres">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6A6477" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>
+      <span style="font-size:14.5px;color:var(--gris)">Un nom, un événement, un mot…</span>
+    </a>
+    <a href="#portefeuille" class="carte-noire" style="display:block">
+      <div class="etiq">MON PORTEFEUILLE</div>
+      <div style="display:flex;align-items:baseline;gap:10px;margin-top:4px;flex-wrap:wrap"><div class="gros" id="m-total">—</div><div id="m-perf" style="font-family:var(--mono);font-size:13px;font-weight:600;color:var(--lime)"></div></div>
+      <div id="m-rang" style="font-family:var(--mono);font-size:11px;color:var(--gris2);margin-top:6px"></div>
+    </a>
+    <div class="rub">ÇA MONTE</div>
+    <div class="liste" id="m-monte"></div>
+    <div class="rub rouge">ÇA RETOMBE</div>
+    <div class="liste" id="m-retombe"></div>
+    <p style="font-size:12px;color:var(--gris);padding:14px 4px 0;line-height:1.5">Cours recalculés toutes les 15 minutes à partir des titres de la presse francophone.</p>
+  </section>
+
+  <!-- 07 · Recherche -->
+  <section class="ecran pad" id="e-recherche" hidden>
+    <div class="tete" style="justify-content:flex-start">
+      <a href="#marche" class="retour" aria-label="Retour au marché"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><polyline points="14,5 7,12 14,19"/></svg></a>
+      <div style="font-family:var(--titre);font-weight:800;font-size:22px">Recherche</div>
+    </div>
+    <form class="champ" id="f-cherche" role="search" novalidate>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6A6477" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>
+      <label for="cherche" style="position:absolute;left:-9999px">Chercher un nom de l'actualité</label>
+      <input id="cherche" type="search" autocomplete="off" placeholder="Un nom, un mot…" maxlength="40" enterkeyhint="search">
+      <button type="submit" id="b-cherche">Chercher</button>
+    </form>
+    <p class="msg" id="r-msg" hidden></p>
+    <div class="liste" id="r-sugg" style="margin-top:10px"></div>
+    <div id="r-tendances">
+      <div class="rub">TOP 10 · ÇA MONTE</div>
+      <div class="liste" id="r-top"></div>
+      <div class="rub rouge">FLOP 10 · ÇA RETOMBE</div>
+      <div class="liste" id="r-flop"></div>
+      <p style="font-size:12px;color:var(--gris);padding:14px 4px 0;line-height:1.5">N'importe quel mot peut être joué : s'il n'est pas encore coté, il l'est dès que tu le cherches, avec ses 30 derniers jours de presse.</p>
+    </div>
+  </section>
+
+  <!-- 02 · Fiche titre -->
+  <section class="ecran" id="e-titre" hidden>
+    <div class="pad">
+      <div class="tete" style="justify-content:flex-start">
+        <button type="button" class="retour" data-retour aria-label="Retour"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><polyline points="14,5 7,12 14,19"/></svg></button>
+        <div style="flex:1 1 auto;min-width:0"><div class="nom" id="t-nom" style="font-family:var(--titre);font-weight:800;font-size:22px"></div><div class="sous" id="t-cat"></div></div>
+        <span class="puce" id="t-badge" hidden></span>
+      </div>
+      <div class="cours"><div class="val" id="t-prix"></div><div class="pc" id="t-perf"></div></div>
+      <figure>
+        <svg id="t-svg" viewBox="0 0 342 150" role="img" aria-label="Courbe du cours"></svg>
+        <div class="axes" id="t-axes"></div>
+        <div class="plages" id="t-plages" role="group" aria-label="Période"></div>
+      </figure>
+      <div class="jauges">
+        <div><div class="k">PRESSE</div><div class="v" id="j-presse"></div></div>
+        <div><div class="k">JOUEURS</div><div class="v" id="j-joueurs"></div></div>
+        <div><div class="k">DÉTENTEURS</div><div class="v" id="j-det"></div></div>
+      </div>
+      <div id="t-pos"></div>
+      <p id="t-info" style="font-size:12px;color:var(--gris);padding:12px 4px 16px;line-height:1.5;margin:0"></p>
+    </div>
+    <div class="pied">
+      <button type="button" class="btn violet" id="t-acheter">Acheter</button>
+      <button type="button" class="btn contour" id="t-vendre">Vendre</button>
+    </div>
+  </section>
+
+  <!-- 03 · Ordre -->
+  <section class="ecran pad" id="e-ordre" hidden>
+    <div class="tete" style="justify-content:flex-start">
+      <button type="button" class="retour" data-retour aria-label="Retour à la fiche titre"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><polyline points="14,5 7,12 14,19"/></svg></button>
+      <div class="nom" id="o-nom" style="font-family:var(--titre);font-weight:800;font-size:22px;flex:0 1 auto;min-width:0"></div>
+      <div style="flex:1 1 auto"></div>
+      <div style="font-family:var(--mono);font-size:13px;white-space:nowrap"><span style="color:var(--gris2)">Cours </span><b id="o-cours" style="font-weight:600"></b></div>
+    </div>
+    <div class="bascule" role="group" aria-label="Sens de l'ordre">
+      <button type="button" class="a" id="o-a" aria-pressed="true">Acheter</button>
+      <button type="button" class="v" id="o-v" aria-pressed="false">Vendre</button>
+    </div>
+    <div class="boite" style="margin-top:14px">
+      <label for="o-montant" id="o-lib">MONTANT À INVESTIR</label>
+      <div style="display:flex;align-items:baseline;gap:8px;margin-top:8px"><input id="o-montant" type="number" inputmode="numeric" min="0"><div style="font-size:16px;color:var(--gris2)">pts</div></div>
+      <div class="raccourcis" id="o-racc"></div>
+      <div id="o-sous" style="font-family:var(--mono);font-size:11px;color:var(--gris2);margin-top:10px"></div>
+    </div>
+    <div class="boite recap" style="margin-top:14px;padding:16px 20px" id="o-recap"></div>
+    <div style="margin:14px 4px 0;display:flex;gap:10px;align-items:flex-start">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D9F24B" stroke-width="2" stroke-linecap="round" style="flex:0 0 auto;margin-top:1px" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><circle cx="12" cy="16.5" r="0.6" fill="#D9F24B"/></svg>
+      <p id="o-pedago" style="margin:0;font-size:12.5px;line-height:1.5;color:var(--gris2)"></p>
+    </div>
+    <p class="msg" id="o-msg" hidden style="color:var(--down2)"></p>
+    <div style="flex:1 1 auto;min-height:20px"></div>
+    <div style="padding:14px 0 26px"><button type="button" class="btn" id="o-cta"></button></div>
+  </section>
+
+  <!-- 06 · Confirmation -->
+  <section class="ecran pad" id="e-confirm" hidden>
+    <div style="display:flex;flex-direction:column;align-items:center;text-align:center;padding:40px 8px 0">
+      <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="30" stroke="#D9F24B" stroke-width="3"/><polyline points="20,33 29,42 45,24" stroke="#D9F24B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      <h1 id="c-titre" style="font-family:var(--titre);font-weight:800;font-size:30px;margin:18px 0 0"></h1>
+      <p id="c-phrase" style="margin:10px 0 0;color:var(--gris2);font-size:15px"></p>
+      <div id="c-gain" style="font-family:var(--mono);font-weight:600;font-size:34px;margin-top:12px"></div>
+    </div>
+    <div id="c-carte" style="margin:28px 8px 0;background:#FAF8F3;color:#191523;border-radius:24px;padding:22px 22px 18px;box-shadow:0 18px 50px -18px rgba(217,242,75,.45)">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="logo" style="font-size:17px;gap:6px"><svg class="logo-page" style="width:20px;height:20px" viewBox="0 0 120 120" aria-hidden="true"><path d="M22 0 H80 L120 40 V98 a22 22 0 0 1 -22 22 H22 a22 22 0 0 1 -22 -22 V22 a22 22 0 0 1 22 -22 Z" fill="#191523"/><path d="M80 0 L120 40 H88 a8 8 0 0 1 -8 -8 Z" fill="#D9F24B"/><path d="M73 40 C66 31 44 30 39 42 C33 56 75 56 75 75 C75 93 45 97 35 85" fill="none" stroke="#FAF8F3" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></svg><span>STRILLO</span></span>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--gris)">BÊTA FAMILLE</div>
+      </div>
+      <div id="c-nom" style="font-family:var(--titre);font-weight:800;font-size:26px;margin-top:14px"></div>
+      <div id="c-detail" style="font-family:var(--mono);font-size:13px;color:var(--gris);margin-top:4px"></div>
+      <div id="c-perf" style="font-family:var(--mono);font-weight:600;font-size:20px;margin-top:10px"></div>
+      <div id="c-sign" style="font-family:var(--mono);font-size:10.5px;color:var(--gris);margin-top:14px;border-top:1px dashed var(--trait);padding-top:10px"></div>
+    </div>
+    <div style="flex:1 1 auto;min-height:20px"></div>
+    <div style="display:flex;flex-direction:column;gap:10px;padding:14px 0 26px">
+      <button type="button" class="btn lime" id="c-partager"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6"/></svg>Partager mon coup</button>
+      <a href="#marche" class="btn contour">Retour au marché</a>
+    </div>
+  </section>
+
+  <!-- 05 · Portefeuille -->
+  <section class="ecran pad" id="e-portefeuille" hidden>
+    <div class="tete"><div style="font-family:var(--titre);font-weight:800;font-size:24px">Portefeuille</div><span class="puce">BÊTA FAMILLE</span></div>
+    <div class="carte-noire">
+      <div class="etiq">VALEUR TOTALE</div>
+      <div style="display:flex;align-items:baseline;gap:10px;margin-top:4px;flex-wrap:wrap"><div class="gros" id="p-total">—</div><div id="p-perf" style="font-family:var(--mono);font-size:13px;font-weight:600;color:var(--lime)"></div></div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-family:var(--mono);font-size:11px;color:var(--gris2)">
+        <span>En jeu : <span id="p-jeu" style="color:#F1EEF8"></span></span>
+        <span>Disponible : <span id="p-dispo" style="color:#F1EEF8"></span></span>
+        <span>Positions : <span id="p-nb" style="color:#F1EEF8"></span></span>
+      </div>
+    </div>
+    <div class="rub">MES POSITIONS</div>
+    <div class="liste" id="p-liste"></div>
+    <div style="text-align:center;padding-top:18px"><button type="button" class="lien" id="b-deco" style="color:var(--gris)">Se déconnecter</button></div>
+  </section>
+
+  <!-- 04 · Ligue -->
+  <section class="ecran pad" id="e-ligue" hidden>
+    <div class="tete">
+      <div><div style="font-family:var(--titre);font-weight:800;font-size:24px">Ligue famille</div><div class="sous" id="l-info"></div></div>
+      <span class="puce noire">PRIVÉE</span>
+    </div>
+    <div class="liste" id="l-liste" style="gap:7px"></div>
+    <button type="button" id="l-inviter" style="margin-top:14px;width:100%;border:1.5px dashed var(--violet);background:transparent;border-radius:16px;padding:12px 16px;display:flex;align-items:center;gap:12px;text-align:left">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6D4AFF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="8" r="3.4"/><path d="M4 19.5c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M18.5 7.5v6"/><path d="M15.5 10.5h6"/></svg>
+      <span style="flex:1 1 auto;font-size:13px;color:var(--gris)">Faire venir la famille</span>
+      <span style="font-weight:700;font-size:13px;color:var(--violet)">Copier le lien</span>
+    </button>
+    <p style="font-size:12px;color:var(--gris);padding:14px 4px 0;line-height:1.5">Classement sur la valeur totale : points disponibles + ce que tu détiens, au prix auquel tu pourrais le revendre.</p>
+  </section>
+
+  <section class="ecran pad" id="e-config" hidden>
+    <div class="onb"><h1>Le jeu n'est pas encore branché.</h1><p>La <a href="./" style="text-decoration:underline">cote en direct</a> est déjà consultable.</p></div>
   </section>
 </div>
-<div id="message" role="status" aria-live="polite" hidden></div>
+
+<nav class="onglets" id="nav" hidden aria-label="Rubriques"><div class="in">
+  <a href="#marche" data-o="marche"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><polyline points="3,17 9,11 13,14 21,6"/><polyline points="15,6 21,6 21,12"/></svg>Marché</a>
+  <a href="#ligue" data-o="ligue"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.6 0 4.5 1.8 4.5 4.3"/></svg>Ligues</a>
+  <a href="#portefeuille" data-o="portefeuille"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M16 13h3"/><path d="M7 7V5.5A1.5 1.5 0 0 1 8.5 4h7A1.5 1.5 0 0 1 17 5.5V7"/></svg>Portefeuille</a>
+</div></nav>
+<div id="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script>
 const $ = id => document.getElementById(id);
-const fmt = v => v == null ? '—' : Math.round(v).toLocaleString('fr-FR');
-const pct = v => v == null ? '—' : (v >= 0 ? '▲ +' : '▼ −') + Math.abs(v * 100).toLocaleString('fr-FR', {maximumFractionDigits: 1}) + ' %';
+const fmt = v => v == null || isNaN(v) ? '—' : Math.round(v).toLocaleString('fr-FR');
+const pct = v => v == null || !isFinite(v) ? '—' : (v >= 0 ? '▲ +' : '▼ −') + Math.abs(v * 100).toLocaleString('fr-FR', {maximumFractionDigits: Math.abs(v) < 0.1 ? 1 : 0}) + ' %';
 const cls = v => v == null ? '' : v >= 0 ? 'up' : 'down';
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-let sb, moi = null, cotes = [], porte = [], series = {}, sel = null, vue = 'cote', inscription = false, minuteur, cat = 'tout';
-const nom = t => String(t).replace(/^\$/, '');   // le $ reste dans la base, jamais à l'écran
-const norm = s => ' ' + s.toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const nom = t => String(t).replace(/^\$/, '');          // le $ reste dans la base, jamais à l'écran
+const norm = s => ' ' + s.toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
+const DEPART = 10000;
+const ECRANS_SOMBRES = ['connexion', 'ordre', 'confirm', 'config'];
+const ECRANS_NAV = ['marche', 'recherche', 'titre', 'portefeuille', 'ligue'];
 
-function dire(t) { const m = $('message'); m.textContent = t; m.hidden = false; clearTimeout(dire.t); dire.t = setTimeout(() => m.hidden = true, 4200); }
-function montrer(v) { for (const id of ['v-connexion', 'v-jeu', 'v-config']) $(id).hidden = id !== v; $('deco').hidden = v !== 'v-jeu'; }
+let sb, moi = null, cotes = [], porte = [], ordres = [], classement = [], sel = null, sens = 'achat', plage = 'h24', histo = {}, mini = {}, ouverte = null, derniere = null, inscription = false, minuteur, montant = 1000;
+try { sel = sessionStorage.getItem('strillo-sel'); } catch (e) {}
 
-// ───── Connexion / inscription ─────
+function dire(t) { const m = $('toast'); m.textContent = t; m.hidden = false; clearTimeout(dire.t); dire.t = setTimeout(() => m.hidden = true, 4000); }
+
+// ───── Navigation (une page, plusieurs écrans) ─────
+function ecranCourant() { return location.hash.slice(1) || 'marche'; }
+function aller(e) { if (location.hash.slice(1) === e) afficher(); else location.hash = e; }
+window.addEventListener('hashchange', () => afficher());
+document.querySelectorAll('[data-retour]').forEach(b => b.onclick = () => history.length > 1 ? history.back() : aller('marche'));
+
+function afficher() {
+  let e = moi ? ecranCourant() : (window.__config ? 'connexion' : 'config');
+  if (moi && !document.getElementById('e-' + e)) e = 'marche';
+  if (moi && !cotes.length) return;                                   // données pas encore chargées
+  if (moi && (e === 'titre' || e === 'ordre') && !cotes.find(c => c.titre === sel)) e = 'marche';
+  if (moi && e === 'confirm' && !derniere) e = 'marche';
+  if (moi && e === 'connexion') e = 'marche';
+  document.querySelectorAll('.ecran').forEach(s => s.hidden = s.id !== 'e-' + e);
+  document.body.classList.toggle('sombre', ECRANS_SOMBRES.includes(e));
+  const nav = !!moi && ECRANS_NAV.includes(e);
+  $('nav').hidden = !nav; document.body.classList.toggle('sans-nav', !nav);
+  const onglet = e === 'recherche' || e === 'titre' ? 'marche' : e;
+  document.querySelectorAll('nav.onglets a').forEach(a => a.setAttribute('aria-current', a.dataset.o === onglet ? 'page' : 'false'));
+  $('bande').hidden = !moi;
+  document.querySelector('meta[name=theme-color]').content = ECRANS_SOMBRES.includes(e) ? '#191523' : '#FAF8F3';
+  if (afficher.dernier !== e) window.scrollTo(0, 0);
+  afficher.dernier = e;
+  ({marche: vMarche, recherche: vRecherche, titre: vTitre, ordre: vOrdre, confirm: vConfirm, portefeuille: vPorte, ligue: vLigue}[e] || (() => {}))();
+}
+
+// ───── Connexion ─────
 function modeAuth(insc) {
-  inscription = insc;
-  $('o-connexion').setAttribute('aria-pressed', !insc); $('o-inscription').setAttribute('aria-pressed', insc);
-  $('bloc-pseudo').hidden = !insc; $('b-auth').textContent = insc ? 'Créer mon compte' : 'Se connecter';
+  inscription = insc; $('bloc-pseudo').hidden = !insc; $('m-auth').hidden = true;
+  $('b-auth').textContent = insc ? 'Créer mon compte · 10 000 pts' : 'Se connecter';
+  $('b-bascule-auth').textContent = insc ? "J'ai déjà un compte : me connecter" : 'Pas encore de compte ? Créer le mien';
   $('mdp').autocomplete = insc ? 'new-password' : 'current-password';
 }
-$('o-connexion').onclick = () => modeAuth(false);
-$('o-inscription').onclick = () => modeAuth(true);
+$('b-bascule-auth').onclick = () => modeAuth(!inscription);
 $('f-auth').onsubmit = async e => {
   e.preventDefault();
-  const email = $('email').value.trim(), password = $('mdp').value, pseudo = $('pseudo').value.trim();
-  if (!email || password.length < 6) return dire('E-mail et mot de passe (6 caractères minimum) requis.');
-  if (inscription && pseudo.length < 2) return dire('Choisis un pseudo (2 caractères minimum).');
+  const email = $('email').value.trim(), password = $('mdp').value, pseudo = $('pseudo').value.trim().replace(/^@/, '');
+  const err = t => { $('m-auth').textContent = t; $('m-auth').hidden = false; };
+  if (!email || password.length < 6) return err('E-mail et mot de passe (6 caractères minimum) requis.');
+  if (inscription && pseudo.length < 2) return err('Choisis un nom de trader (2 caractères minimum).');
   $('b-auth').disabled = true;
-  const r = inscription
-    ? await sb.auth.signUp({email, password, options: {data: {pseudo}}})
-    : await sb.auth.signInWithPassword({email, password});
+  const r = inscription ? await sb.auth.signUp({email, password, options: {data: {pseudo}}}) : await sb.auth.signInWithPassword({email, password});
   $('b-auth').disabled = false;
-  if (r.error) return dire(traduire(r.error.message));
-  if (inscription && !r.data.session) dire('Compte créé : ouvre le lien reçu par e-mail pour l\'activer.');
+  if (r.error) return err(traduire(r.error.message));
+  if (inscription && !r.data.session) err('Compte créé : ouvre le lien reçu par e-mail pour l\'activer, puis connecte-toi.');
 };
 function traduire(m) {
   if (/Invalid login/i.test(m)) return 'E-mail ou mot de passe incorrect.';
@@ -209,143 +419,271 @@ function traduire(m) {
   if (/rate limit/i.test(m)) return 'Trop d\'essais d\'un coup, réessaie dans quelques minutes.';
   return m;
 }
-$('deco').onclick = () => sb.auth.signOut();
+$('b-deco').onclick = () => sb.auth.signOut();
 
-// ───── Chargement des données ─────
+// ───── Données ─────
 async function charger() {
-  const [c, p, j] = await Promise.all([
+  const [c, p, j, o, l] = await Promise.all([
     sb.from('cotes').select('*'),
     sb.rpc('mon_portefeuille'),
-    sb.from('joueurs').select('pseudo, solde').eq('id', moi.id).maybeSingle()
+    sb.from('joueurs').select('pseudo, solde').eq('id', moi.id).maybeSingle(),
+    sb.from('ordres').select('titre, sens, montant, prix, cree_le').order('cree_le'),
+    sb.from('classement').select('pseudo, total').order('total', {ascending: false})
   ]);
   if (c.error || p.error) return dire('Connexion au jeu impossible pour le moment.');
-  series = {};
-  cotes = c.data.sort((a, b) => (b.var24h ?? -9) - (a.var24h ?? -9));
-  porte = p.data;
-  moi.pseudo = j.data?.pseudo; moi.solde = j.data?.solde ?? 0;
-  const valeur = porte.reduce((s, x) => s + Number(x.valeur), 0);
-  $('s-dispo').textContent = fmt(moi.solde); $('s-valeur').textContent = fmt(valeur); $('s-total').textContent = fmt(moi.solde + valeur);
-  afficher();
+  cotes = c.data; porte = p.data; ordres = o.data || []; classement = l.data || [];
+  moi.pseudo = j.data?.pseudo; moi.solde = Number(j.data?.solde ?? 0);
+  moi.valeur = porte.reduce((s, x) => s + Number(x.valeur), 0); moi.total = moi.solde + moi.valeur;
+  histo = {}; mini = {};
+  if (ecranCourant() !== 'ordre' || !afficher.dernier) afficher();       // ne pas effacer un montant en cours de saisie
 }
-async function chargerSerie(t) {
-  if (series[t]) return;
-  const depuis = new Date(Date.now() - 8 * 86400e3).toISOString();
-  const r = await sb.from('historique').select('prix').eq('titre', t).gte('heure', depuis).order('heure');
-  if (!r.error) { series[t] = r.data.map(x => Number(x.prix)); if (t === sel) $('d-svg').innerHTML = courbe(series[t]); }
+async function chargerMini(titres) {
+  const manque = titres.filter(t => !mini[t]); if (!manque.length) return;
+  const depuis = new Date(Date.now() - 49 * 3600e3).toISOString();
+  const r = await sb.from('historique').select('titre, prix').in('titre', manque).gte('heure', depuis).order('heure');
+  if (r.error) return;
+  manque.forEach(t => mini[t] = []);
+  r.data.forEach(x => (mini[x.titre] ||= []).push(Number(x.prix)));
+}
+async function chargerHisto(t) {
+  if (histo[t]) return histo[t];
+  const depuis = new Date(Date.now() - 31 * 86400e3).toISOString();
+  const r = await sb.from('historique').select('heure, prix').eq('titre', t).gte('heure', depuis).order('heure');
+  histo[t] = r.error ? [] : r.data.map(x => ({h: new Date(x.heure), p: Number(x.prix)})).filter(x => !isNaN(x.h) && x.p > 0);
+  return histo[t];
+}
+async function bande() {
+  try {
+    const u = await (await fetch('unes.json', {cache: 'no-store'})).json();
+    if (!u.length) return;
+    const lot = u.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener"><b>${esc(x.source)}</b> — ${esc(x.titre)} ↗</a>`).join('');
+    $('bande-piste').innerHTML = `<div style="display:inline-flex">${lot}</div><div style="display:inline-flex" aria-hidden="true">${lot.replace(/<a /g, '<a tabindex="-1" ')}</div>`;
+  } catch (e) {}
 }
 
-// ───── Affichage ─────
-function afficher() {
-  document.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === vue));
-  $('r-cote').hidden = vue !== 'cote'; $('r-porte').hidden = vue !== 'porte'; $('r-ligue').hidden = vue !== 'ligue';
-  if (vue === 'cote') { liste(); detail(); }
-  if (vue === 'porte') portefeuille();
-  if (vue === 'ligue') ligue();
+// ───── Morceaux communs ─────
+function spark(s, v) {
+  if (!s || s.length < 2) return '<svg class="spark" width="64" height="24" aria-hidden="true"></svg>';
+  const mn = Math.min(...s), mx = Math.max(...s), r = mx - mn || 1;
+  const pts = s.map((y, i) => (2 + i / (s.length - 1) * 60).toFixed(1) + ',' + (21 - (y - mn) / r * 18).toFixed(1)).join(' ');
+  return `<svg class="spark" width="64" height="24" viewBox="0 0 64 24" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${(v ?? 0) >= 0 ? '#0C8F57' : '#CE2F4C'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 }
-document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { vue = b.dataset.v; afficher(); });
-
-function ligneTitre(c, detenus) {
-  return `<button type="button" class="ligne" data-t="${esc(c.titre)}" aria-current="${c.titre === sel}">
-    <span class="g"><span class="nom">${esc(nom(c.titre))}${detenus.has(c.titre) ? '<span class="puce">détenu</span>' : ''}</span><span class="cat">${esc(c.cat)} · ${c.mentions24h ?? 0} articles/24 h</span></span>
-    <span class="v">${fmt(c.prix)}<small class="${cls(c.var24h)}">${pct(c.var24h)}</small></span></button>`;
+function ligneTitre(c) {
+  const detenu = porte.some(p => p.titre === c.titre);
+  return `<button type="button" class="ligne" data-t="${esc(c.titre)}"><span class="g"><span class="nom">${esc(nom(c.titre))}${detenu ? ' <span style="font-family:var(--mono);font-size:10px;background:var(--lime);color:#191523;border-radius:6px;padding:1px 6px;vertical-align:2px">détenu</span>' : ''}</span><span class="sous">${esc(c.cat)} · ${fmt(c.prix)}</span></span>${spark(mini[c.titre], c.var24h)}<span class="perf ${cls(c.var24h)}">${pct(c.var24h)}</span></button>`;
 }
-function choisir(t) { sel = t; $('r-msg').hidden = true; liste(); detail(); $('detail').scrollIntoView({behavior: 'smooth', block: 'start'}); }
-function liste() {
-  const detenus = new Set(porte.map(x => x.titre));
+function brancher(conteneur) { conteneur.querySelectorAll('.ligne[data-t]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.t)); }
+function ouvrirTitre(t) { sel = t; plage = 'h24'; try { sessionStorage.setItem('strillo-sel', t); } catch (e) {} aller('titre'); }
+function tops() {
   const actifs = cotes.filter(c => c.var24h != null);
-  const top = actifs.filter(c => (c.mentions24h ?? 0) >= 3).sort((a, b) => b.var24h - a.var24h).slice(0, 10);
-  const flop = actifs.filter(c => c.base > 120).sort((a, b) => a.var24h - b.var24h).slice(0, 10);
-  $('l-top').innerHTML = top.map(c => ligneTitre(c, detenus)).join('') || '<div class="vide">Pas encore assez de recul.</div>';
-  $('l-flop').innerHTML = flop.map(c => ligneTitre(c, detenus)).join('') || '<div class="vide">Pas encore assez de recul.</div>';
-  const q = $('cherche').value.trim(), nq = norm(q).slice(0, -1);
-  const sugg = q.length >= 2 ? cotes.filter(c => norm(c.titre.slice(1)).includes(nq)).slice(0, 6) : [];
-  $('suggestions').innerHTML = sugg.map(c => ligneTitre(c, detenus)).join('');
-  document.querySelectorAll('#r-cote .ligne').forEach(b => b.onclick = () => { $('cherche').value = ''; choisir(b.dataset.t); });
+  return {
+    top: actifs.filter(c => (c.mentions24h ?? 0) >= 3).sort((a, b) => b.var24h - a.var24h),
+    flop: actifs.filter(c => c.base > 120).sort((a, b) => a.var24h - b.var24h)
+  };
 }
-$('cherche').oninput = () => { $('r-msg').hidden = true; liste(); };
-$('b-fermer').onclick = () => { sel = null; detail(); liste(); };
+
+// ───── 01 · Marché ─────
+async function vMarche() {
+  $('m-total').textContent = fmt(moi.total) + ' pts';
+  const g = moi.total / DEPART - 1; $('m-perf').textContent = pct(g); $('m-perf').style.color = g >= 0 ? 'var(--lime)' : 'var(--down2)';
+  const rang = classement.findIndex(x => x.pseudo === moi.pseudo) + 1;
+  $('m-rang').textContent = rang ? `Ligue famille : ${rang}${rang === 1 ? 'er' : 'e'} sur ${classement.length}` : 'Ligue famille';
+  const {top, flop} = tops(); const t3 = top.slice(0, 3), f3 = flop.slice(0, 3);
+  const rendre = () => { $('m-monte').innerHTML = t3.map(ligneTitre).join('') || '<div class="vide">Pas encore assez de recul.</div>'; $('m-retombe').innerHTML = f3.map(ligneTitre).join('') || '<div class="vide">Pas encore assez de recul.</div>'; brancher($('e-marche')); };
+  rendre(); await chargerMini([...t3, ...f3].map(c => c.titre)); if (ecranCourant() === 'marche') rendre();
+}
+
+// ───── 07 · Recherche ─────
+async function vRecherche() {
+  const {top, flop} = tops(); const t10 = top.slice(0, 10), f10 = flop.slice(0, 10);
+  const rendre = () => { $('r-top').innerHTML = t10.map(ligneTitre).join(''); $('r-flop').innerHTML = f10.map(ligneTitre).join(''); brancher($('r-tendances')); suggestions(); };
+  rendre(); setTimeout(() => $('cherche').focus(), 50);
+  await chargerMini([...t10, ...f10].map(c => c.titre)); if (ecranCourant() === 'recherche') rendre();
+}
+function suggestions() {
+  const q = $('cherche').value.trim(), nq = norm(q).slice(0, -1);
+  const s = q.length >= 2 ? cotes.filter(c => norm(nom(c.titre)).includes(nq)).slice(0, 6) : [];
+  $('r-sugg').innerHTML = s.map(ligneTitre).join(''); brancher($('r-sugg'));
+  $('r-tendances').hidden = q.length >= 2;
+}
+$('cherche').oninput = () => { $('r-msg').hidden = true; suggestions(); };
 $('f-cherche').onsubmit = async e => {
   e.preventDefault();
   const q = $('cherche').value.trim(); if (q.length < 2) return;
-  const exact = cotes.find(c => norm(c.titre.slice(1)) === norm(q));
-  if (exact) { $('cherche').value = ''; return choisir(exact.titre); }
+  const exact = cotes.find(c => norm(nom(c.titre)) === norm(q));
+  if (exact) { $('cherche').value = ''; return ouvrirTitre(exact.titre); }
   $('b-cherche').disabled = true; $('b-cherche').textContent = '…';
   const r = await sb.rpc('coter', {x: q});
   $('b-cherche').disabled = false; $('b-cherche').textContent = 'Chercher';
   if (r.error) { $('r-msg').textContent = r.error.message; $('r-msg').hidden = false; return; }
-  $('cherche').value = ''; sel = r.data.titre;
-  await charger(); choisir(r.data.titre);
+  $('cherche').value = '';
+  if (r.data.nouveau) dire(`Tu es le premier : ${nom(r.data.titre)} entre en bourse avec ${r.data.articles} article${r.data.articles > 1 ? 's' : ''} sur 30 jours.`);
+  sel = r.data.titre; try { sessionStorage.setItem('strillo-sel', sel); } catch (e) {}
+  location.hash = 'titre'; await charger();
 };
 
-function courbe(s) {
-  if (!s || s.length < 2) return '';
-  s = s.slice(-168);
-  const W = 600, H = 150, mn = Math.min(...s) * .95, mx = Math.max(...s) * 1.05;
-  const X = i => i / (s.length - 1) * W, Y = v => 6 + (H - 12) * (1 - (v - mn) / (mx - mn || 1));
-  const c = s[s.length - 1] >= s[0] ? 'var(--up)' : 'var(--down)', d = 'M' + s.map((v, i) => X(i).toFixed(1) + ',' + Y(v).toFixed(1)).join(' L');
-  return `<path d="${d} L${W},${H} L0,${H} Z" fill="${c}" opacity=".08"/><path d="${d}" fill="none" stroke="${c}" stroke-width="2.4" stroke-linejoin="round"/>`;
-}
-
-function detail() {
-  const c = cotes.find(x => x.titre === sel); $('detail').hidden = !c; if (!c) return;
+// ───── 02 · Fiche titre ─────
+const PLAGES = [['h24', '24 h', 24], ['h48', '48 h', 48], ['s1', '1 S', 168], ['m1', '1 M', 720]];
+async function vTitre() {
+  const c = cotes.find(x => x.titre === sel); if (!c) return;
   const p = porte.find(x => x.titre === sel);
-  $('d-nom').textContent = nom(c.titre); $('d-prix').textContent = fmt(c.prix);
-  $('d-var').textContent = pct(c.var24h); $('d-var').className = cls(c.var24h);
-  $('d-svg').innerHTML = courbe(series[c.titre]); chargerSerie(c.titre);
-  $('d-meta').textContent = `${c.cat} · ${c.mentions24h ?? 0} articles en 24 h · courbe sur 7 jours`;
+  $('t-nom').textContent = nom(c.titre); $('t-cat').textContent = `${c.cat} · ${c.mentions24h ?? 0} articles en 24 h`;
+  $('t-badge').hidden = tops().top[0]?.titre !== c.titre; $('t-badge').textContent = 'N°1 DU JOUR';
+  $('t-prix').textContent = fmt(c.prix);
+  const bonus = c.base > 0 ? c.prix / c.base - 1 : 0;
+  $('j-presse').innerHTML = `${c.mentions24h ?? 0} <small>art./24 h</small>`;
+  $('j-joueurs').innerHTML = `+${Math.round(bonus * 100)} % <small>max 30</small>`;
+  $('j-det').innerHTML = '… <small>joueurs</small>';
+  $('t-info').textContent = `Cours presse ${fmt(c.base)}${bonus > 0.0005 ? ', plus le bonus joueurs' : ''} · mis à jour à ${new Date(c.maj).toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'})}.`;
+  sb.rpc('infos_titre', {t: c.titre}).then(r => { if (!r.error && sel === c.titre) { $('j-det').innerHTML = `${r.data.detenteurs} <small>sur ${r.data.joueurs}</small>`; if (r.data.premier) $('t-info').textContent += ` Coté pour la première fois par ${r.data.premier}.`; } });
   if (p) {
     const pv = p.valeur - p.investi;
-    $('d-tenue').innerHTML = `<div class="tenue"><div>Investi<b>${fmt(p.investi)}</b></div><div>Valeur<b>${fmt(p.valeur)}</b></div><div>Résultat<b class="${cls(pv)}">${pv >= 0 ? '+' : '−'}${fmt(Math.abs(pv))}</b></div></div>`;
-  } else $('d-tenue').innerHTML = '';
-  $('b-retirer').hidden = $('b-tout').hidden = !p;
-  const d = Math.floor(moi.solde);
-  $('choix').innerHTML = [500, 1000, 2500].filter(v => v <= d).map(v => `<button type="button" data-m="${v}">${fmt(v)}</button>`).join('') + (d >= 10 ? `<button type="button" data-m="${d}">Tout (${fmt(d)})</button>` : '');
-  document.querySelectorAll('#choix button').forEach(b => b.onclick = () => $('montant').value = b.dataset.m);
-  const bonus = c.base > 0 ? c.prix / c.base - 1 : 0;
-  $('d-info').textContent = `Cours presse ${fmt(c.base)}` + (bonus > 0.0005 ? ` + bonus joueurs ${pct(bonus).replace('▲ ', '')}` : ', bonus joueurs à 0') + ` · mis à jour à ${new Date(c.maj).toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'})}.`;
+    $('t-pos').innerHTML = `<div class="ligne" style="margin-top:12px;background:var(--soft);border-color:var(--soft)"><span class="g"><span class="sous">TA POSITION</span><span style="font-weight:700">investi ${fmt(p.investi)} → vaut ${fmt(p.valeur)} pts</span></span><span class="perf ${cls(pv)}">${pv >= 0 ? '+' : '−'}${fmt(Math.abs(pv))}</span></div>`;
+  } else $('t-pos').innerHTML = '';
+  $('t-vendre').disabled = !p;
+  $('t-plages').innerHTML = PLAGES.map(([k, l]) => `<button type="button" data-k="${k}" aria-pressed="${k === plage}">${l}</button>`).join('');
+  $('t-plages').querySelectorAll('button').forEach(b => b.onclick = () => { plage = b.dataset.k; courbe(); $('t-plages').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.k === plage)); });
+  $('t-svg').innerHTML = ''; $('t-axes').innerHTML = ''; $('t-perf').textContent = pct(c.var24h) + ' / 24 h'; $('t-perf').className = 'pc ' + cls(c.var24h);
+  await chargerHisto(c.titre); if (sel === c.titre && ecranCourant() === 'titre') courbe();
+}
+function courbe() {
+  const h = histo[sel] || [];
+  const [, lab, n] = PLAGES.find(x => x[0] === plage);
+  const s = h.slice(-n - 1);
+  if (s.length < 2) { $('t-svg').innerHTML = '<text x="171" y="80" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#6A6477">historique en cours de constitution</text>'; return; }
+  const v = s[s.length - 1].p / s[0].p - 1;
+  $('t-perf').textContent = `${pct(v)} / ${lab}`; $('t-perf').className = 'pc ' + cls(v);
+  const ys = s.map(x => x.p), mn = Math.min(...ys) * .97, mx = Math.max(...ys) * 1.03;
+  const X = i => 8 + i / (s.length - 1) * 326, Y = y => 10 + 130 * (1 - (y - mn) / (mx - mn || 1));
+  const col = v >= 0 ? '#0C8F57' : '#CE2F4C', d = 'M' + s.map((x, i) => X(i).toFixed(1) + ',' + Y(x.p).toFixed(1)).join(' L');
+  $('t-svg').innerHTML = [30, 70, 110].map(y => `<line x1="8" y1="${y}" x2="334" y2="${y}" stroke="#E2DED2"/>`).join('') +
+    `<path d="${d} L334,142 L8,142 Z" fill="${col}" opacity=".1"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const etiq = [0, .25, .5, .75, 1].map(f => s[Math.round(f * (s.length - 1))].h);
+  $('t-axes').innerHTML = etiq.map((d, i) => `<span>${i === 4 ? 'maint.' : n <= 48 ? d.getHours() + ' h' : d.toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'})}</span>`).join('');
+}
+$('t-acheter').onclick = () => { sens = 'achat'; montant = null; aller('ordre'); };
+$('t-vendre').onclick = () => { sens = 'vente'; montant = null; aller('ordre'); };
+
+// ───── 03 · Ordre ─────
+function vOrdre() {
+  const c = cotes.find(x => x.titre === sel), p = porte.find(x => x.titre === sel);
+  if (sens === 'vente' && !p) sens = 'achat';
+  $('o-nom').textContent = nom(c.titre);
+  $('o-cours').innerHTML = `${fmt(c.prix)} <span class="${cls(c.var24h)}" style="font-weight:600">${pct(c.var24h)}</span>`;
+  $('o-a').setAttribute('aria-pressed', sens === 'achat'); $('o-v').setAttribute('aria-pressed', sens === 'vente'); $('o-v').disabled = !p;
+  if (montant == null) montant = sens === 'achat' ? Math.min(1000, Math.floor(moi.solde)) : Math.round(p.valeur / 2);
+  $('o-montant').value = montant; $('o-msg').hidden = true;
+  majOrdre();
+}
+function majOrdre() {
+  const p = porte.find(x => x.titre === sel), achat = sens === 'achat';
+  const plafond = achat ? Math.floor(moi.solde) : Math.round(p?.valeur ?? 0);
+  montant = Math.max(0, Math.min(Math.round(Number($('o-montant').value) || 0), plafond));
+  const ch = achat ? [['250', 250], ['1 000', 1000], ['2 500', 2500], ['MAX', plafond]] : [['25 %', p.valeur * .25], ['50 %', p.valeur * .5], ['75 %', p.valeur * .75], ['TOUT', p.valeur]];
+  $('o-racc').innerHTML = ch.map(([l, v]) => { const x = Math.round(Math.min(v, plafond)); return `<button type="button" data-v="${x}" aria-pressed="${x === montant}">${l}</button>`; }).join('');
+  $('o-racc').querySelectorAll('button').forEach(b => b.onclick = () => { $('o-montant').value = b.dataset.v; majOrdre(); });
+  $('o-lib').textContent = achat ? 'MONTANT À INVESTIR' : 'MONTANT À REVENDRE';
+  $('o-sous').textContent = achat ? `Disponible : ${fmt(moi.solde)} pts` : `Ta position vaut ${fmt(p.valeur)} pts (investi ${fmt(p.investi)})`;
+  const part = !achat && p.valeur > 0 ? montant / p.valeur : 0, gain = !achat ? montant - p.investi * part : 0;
+  $('o-recap').innerHTML = achat
+    ? `<div><span>Ta position après achat</span><span>investi ${fmt((p ? Number(p.investi) : 0) + montant)} au total</span></div><div><span>Solde après achat</span><span>${fmt(moi.solde - montant)} pts</span></div>`
+    : `<div><span>Dont gain réalisé</span><span class="${cls(gain)}">${gain >= 0 ? '+ ' : '− '}${fmt(Math.abs(gain))} pts</span></div><div><span>Reste en position</span><span>${fmt(p.valeur - montant)} pts</span></div>`;
+  $('o-pedago').textContent = achat ? "Le cours suit la place du titre dans la presse. Un buzz retombe toujours : revendre au bon moment fait partie du jeu." : "Vendre encaisse ta plus-value au cours actuel. Tu peux vendre en plusieurs fois pour sécuriser sans tout lâcher.";
+  const cta = $('o-cta'); cta.className = 'btn ' + (achat ? 'violet' : 'lime');
+  cta.textContent = (achat ? "Confirmer l'achat · " : 'Confirmer la vente · ') + fmt(montant) + ' pts';
+  cta.disabled = montant < 10;
+}
+$('o-montant').oninput = () => majOrdre();
+$('o-a').onclick = () => { sens = 'achat'; montant = null; vOrdre(); };
+$('o-v').onclick = () => { sens = 'vente'; montant = null; vOrdre(); };
+$('o-cta').onclick = async () => {
+  const p = porte.find(x => x.titre === sel), achat = sens === 'achat';
+  const tout = !achat && montant >= Math.round(p.valeur) - 1;
+  $('o-cta').disabled = true;
+  const r = achat ? await sb.rpc('investir', {t: sel, montant}) : await sb.rpc('retirer', {t: sel, montant: tout ? null : montant});
+  $('o-cta').disabled = false;
+  if (r.error) { $('o-msg').textContent = r.error.message; $('o-msg').hidden = false; return; }
+  derniere = {achat, titre: sel, montant: r.data.montant, prix: r.data.prix, investi: achat ? null : p.investi * (tout ? 1 : montant / p.valeur), prixAchat: achat ? null : prixMoyen(sel)};
+  montant = null; location.hash = 'confirm'; await charger();
+};
+function prixMoyen(t) {
+  const a = ordres.filter(o => o.titre === t && o.sens === 'investir');
+  const m = a.reduce((s, o) => s + Number(o.montant), 0), q = a.reduce((s, o) => s + Number(o.montant) / Number(o.prix), 0);
+  return q ? m / q : null;
 }
 
-async function ordre(fn, args, verbe) {
-  for (const id of ['b-investir', 'b-retirer', 'b-tout']) $(id).disabled = true;
-  const r = await sb.rpc(fn, args);
-  for (const id of ['b-investir', 'b-retirer', 'b-tout']) $(id).disabled = false;
-  if (r.error) return dire(r.error.message);
-  dire(`${verbe} ${fmt(r.data.montant)} points sur ${nom(args.t)}, au prix de ${fmt(r.data.prix)}.`);
-  $('montant').value = ''; await charger();
+// ───── 06 · Confirmation ─────
+function vConfirm() {
+  const d = derniere; if (!d) return;
+  const n = nom(d.titre);
+  if (d.achat) {
+    $('c-titre').textContent = "C'est investi.";
+    $('c-phrase').innerHTML = `Tu as investi sur <b style="color:#F1EEF8">${esc(n)}</b> au cours de ${fmt(d.prix)}.`;
+    $('c-gain').textContent = fmt(d.montant) + ' pts'; $('c-gain').style.color = 'var(--lime)';
+    $('c-detail').textContent = `investi ${fmt(d.montant)} pts au cours de ${fmt(d.prix)}`;
+    $('c-perf').textContent = 'Rendez-vous au sommet.'; $('c-perf').style.color = '#6D4AFF';
+  } else {
+    const gain = d.montant - d.investi, v = d.investi ? d.montant / d.investi - 1 : 0;
+    $('c-titre').textContent = gain >= 0 ? 'Belle vente.' : 'Vente enregistrée.';
+    $('c-phrase').innerHTML = `Tu as revendu <b style="color:#F1EEF8">${esc(n)}</b> à ${fmt(d.prix)}${d.prixAchat ? ` — acheté à ${fmt(d.prixAchat)}` : ''}.`;
+    $('c-gain').textContent = (gain >= 0 ? '+ ' : '− ') + fmt(Math.abs(gain)) + ' pts'; $('c-gain').style.color = gain >= 0 ? 'var(--up2)' : 'var(--down2)';
+    $('c-detail').textContent = d.prixAchat ? `acheté à ${fmt(d.prixAchat)} → revendu à ${fmt(d.prix)}` : `revendu à ${fmt(d.prix)}`;
+    $('c-perf').textContent = pct(v); $('c-perf').style.color = v >= 0 ? '#0C8F57' : '#CE2F4C';
+  }
+  $('c-nom').textContent = n; $('c-sign').textContent = `@${moi.pseudo} · ligue famille · ${d.achat ? 'je le sens venir' : "je l'avais vu venir"}`;
 }
-$('b-investir').onclick = () => { const m = Number($('montant').value); if (!m) return dire('Indique un montant.'); ordre('investir', {t: sel, montant: m}, 'Investi :'); };
-$('b-retirer').onclick = () => { const m = Number($('montant').value); if (!m) return dire('Indique le montant à retirer, ou touche « Tout retirer ».'); ordre('retirer', {t: sel, montant: m}, 'Retiré :'); };
-$('b-tout').onclick = () => ordre('retirer', {t: sel, montant: null}, 'Retiré :');
+$('c-partager').onclick = async () => {
+  const d = derniere, lien = location.origin + location.pathname;
+  const t = d.achat ? `J'investis sur ${nom(d.titre)} sur STRILLO 📈 ${lien}` : `${nom(d.titre)} : ${$('c-detail').textContent} (${$('c-perf').textContent}) sur STRILLO 📈 ${lien}`;
+  if (navigator.share) { try { await navigator.share({text: t}); } catch (e) {} return; }
+  try { await navigator.clipboard.writeText(t); dire('Texte copié : colle-le dans WhatsApp.'); } catch (e) { dire(t); }
+};
 
-async function portefeuille() {
-  $('l-porte').innerHTML = porte.length ? porte.map(p => { const pv = p.valeur - p.investi; return `<button type="button" class="ligne" data-t="${esc(p.titre)}">
-    <span class="g"><span class="nom">${esc(nom(p.titre))}</span><span class="cat">investi ${fmt(p.investi)}</span></span>
-    <span class="v">${fmt(p.valeur)}<small class="${cls(pv)}">${pv >= 0 ? '+' : '−'}${fmt(Math.abs(pv))}</small></span></button>`; }).join('')
-    : '<div class="vide">Tu ne détiens encore aucun titre. Va dans « Cote » pour investir.</div>';
-  document.querySelectorAll('#l-porte .ligne').forEach(b => b.onclick = () => { sel = b.dataset.t; vue = 'cote'; afficher(); });
-  const h = await sb.from('ordres').select('titre, sens, montant, cree_le').order('cree_le', {ascending: false}).limit(10);
-  $('l-histo').innerHTML = h.data?.length ? '<h2 style="font-size:17px;margin:6px 0">Derniers ordres</h2>' + h.data.map(o => `<div><span>${new Date(o.cree_le).toLocaleString('fr-FR', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'})} · ${o.sens === 'investir' ? 'Investi sur' : 'Retiré de'} ${esc(nom(o.titre))}</span><span>${fmt(o.montant)}</span></div>`).join('') : '';
+// ───── 05 · Portefeuille ─────
+function vPorte() {
+  $('p-total').textContent = fmt(moi.total) + ' pts';
+  const g = moi.total / DEPART - 1; $('p-perf').textContent = pct(g) + ' saison'; $('p-perf').style.color = g >= 0 ? 'var(--lime)' : 'var(--down2)';
+  $('p-jeu').textContent = fmt(moi.valeur); $('p-dispo').textContent = fmt(moi.solde); $('p-nb').textContent = porte.length;
+  if (!porte.length) { $('p-liste').innerHTML = '<div class="vide">Aucune position pour l\'instant. Cherche un nom dans le Marché et investis.</div>'; return; }
+  $('p-liste').innerHTML = porte.map(p => {
+    const pv = p.valeur / p.investi - 1, o = ouverte === p.titre, achats = ordres.filter(x => x.titre === p.titre && x.sens === 'investir');
+    const lots = achats.slice(-6).map(a => { const val = Number(a.montant) * Number(p.prix) / Number(a.prix), r = val / Number(a.montant) - 1;
+      return `<div class="lot"><span style="color:var(--gris);min-width:0"><span class="q">${new Date(a.cree_le).toLocaleString('fr-FR', {weekday: 'short', hour: '2-digit', minute: '2-digit'})}</span>investi ${fmt(a.montant)} au cours de ${fmt(a.prix)}</span><span class="${cls(r)}">${fmt(val)} · ${pct(r)}</span></div>`; }).join('');
+    return `<div class="pos${o ? ' ouverte' : ''}"><button type="button" data-p="${esc(p.titre)}" aria-expanded="${o}"><span style="flex:1 1 auto;min-width:0"><span class="nom">${esc(nom(p.titre))}</span><span class="sous">investi ${fmt(p.investi)} pts · ${achats.length} achat${achats.length > 1 ? 's' : ''}</span></span><span style="text-align:right"><span style="display:block;font-family:var(--mono);font-weight:600;font-size:14px">${fmt(p.valeur)} pts</span><span class="${cls(pv)}" style="display:block;font-family:var(--mono);font-size:11px;font-weight:600">${pct(pv)}</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${o ? '#6D4AFF' : '#6A6477'}" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex:0 0 auto;transform:rotate(${o ? 180 : 0}deg)"><polyline points="6,10 12,16 18,10"/></svg></button>${o ? `<div class="lots">${lots}<div style="display:flex;gap:8px;margin-top:4px"><button type="button" class="btn violet" style="min-height:38px;font-size:13px" data-a="${esc(p.titre)}">Renforcer</button><button type="button" class="btn contour" style="min-height:38px;font-size:13px" data-v="${esc(p.titre)}">Vendre</button></div></div>` : ''}</div>`;
+  }).join('');
+  $('p-liste').querySelectorAll('[data-p]').forEach(b => b.onclick = () => { ouverte = ouverte === b.dataset.p ? null : b.dataset.p; vPorte(); });
+  $('p-liste').querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sel = b.dataset.a; sens = 'achat'; montant = null; aller('ordre'); });
+  $('p-liste').querySelectorAll('[data-v]').forEach(b => b.onclick = () => { sel = b.dataset.v; sens = 'vente'; montant = null; aller('ordre'); });
 }
 
-async function ligue() {
-  const r = await sb.from('classement').select('pseudo, total').order('total', {ascending: false});
-  if (r.error) return dire('Classement indisponible pour le moment.');
-  $('l-ligue').innerHTML = r.data.map((x, i) => `<div class="ligne"${x.pseudo === moi.pseudo ? ' aria-current="true"' : ''}><span class="rang">${i + 1}</span><span class="g"><span class="nom">${esc(x.pseudo)}</span></span><span class="v">${fmt(x.total)}<small class="${cls(x.total - 10000)}">${x.total >= 10000 ? '+' : '−'}${fmt(Math.abs(x.total - 10000))}</small></span></div>`).join('');
+// ───── 04 · Ligue ─────
+function vLigue() {
+  $('l-info').textContent = `${classement.length} joueur${classement.length > 1 ? 's' : ''} · bêta`;
+  const premier = classement[0]?.total ?? 0;
+  $('l-liste').innerHTML = classement.map((x, i) => {
+    const m = x.pseudo === moi.pseudo, v = x.total / DEPART - 1;
+    const sous = m ? (i === 0 ? 'en tête de la ligue' : `à ${fmt(premier - x.total)} pts de la 1re place`) : (v === 0 ? 'pas encore de mouvement' : '');
+    return `<div class="joueur${m ? ' moi' : ''}${i === 0 ? ' tete1' : ''}"><div class="rg">${i + 1}</div><div class="av">${esc(x.pseudo.slice(0, 2).toUpperCase())}</div><div style="flex:1 1 auto;min-width:0"><div class="nom" style="font-size:14.5px">${esc(x.pseudo)}${m ? ' — toi' : ''}</div><div class="sous">${sous}</div></div><div style="text-align:right"><div style="font-family:var(--mono);font-weight:600;font-size:14px">${fmt(x.total)}</div><div class="${v === 0 ? '' : cls(v)}" style="font-family:var(--mono);font-size:10px">${v === 0 ? '— stable' : pct(v)}</div></div></div>`;
+  }).join('');
 }
+$('l-inviter').onclick = async () => {
+  const lien = location.origin + location.pathname;
+  try { await navigator.clipboard.writeText(`Viens jouer avec moi sur STRILLO, la bourse de l'actualité : ${lien}`); dire('Lien copié : colle-le dans le groupe WhatsApp de la famille.'); } catch (e) { dire(lien); }
+};
 
 // ───── Démarrage ─────
 const C = window.STRILLO_CONFIG || {};
-if (!C.url || !C.cle || !window.supabase) montrer('v-config');
+window.__config = !!(C.url && C.cle && window.supabase);
+if (!window.__config) afficher();
 else {
   sb = window.supabase.createClient(C.url, C.cle);
+  bande();
   sb.auth.onAuthStateChange((_, session) => {
     if (session) {
-      if (moi?.id === session.user.id) return;          // simple rafraîchissement de session
-      clearInterval(minuteur);
-      moi = {id: session.user.id}; montrer('v-jeu');
-      charger();
-      minuteur = setInterval(charger, 60000);
-    } else { clearInterval(minuteur); moi = null; montrer('v-connexion'); modeAuth(false); }
+      if (moi?.id === session.user.id) return;
+      clearInterval(minuteur); moi = {id: session.user.id};
+      charger(); minuteur = setInterval(charger, 60000);
+    } else { clearInterval(minuteur); moi = null; cotes = []; modeAuth(false); afficher(); }
   });
 }
 </script>

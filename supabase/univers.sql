@@ -234,3 +234,14 @@ insert into liste_noire (expression, motif) values
   (' victimes ', 'drame'), (' mort ', 'drame'), (' morts ', 'drame'), (' deces ', 'drame'),
   (' enfant tue ', 'drame'), (' agression ', 'drame'), (' terroriste ', 'drame')
 on conflict do nothing;
+
+-- ───────────── Fiche titre : jauges détenteurs / joueurs ─────────────
+create or replace function public.infos_titre(t text) returns json
+language sql stable security definer set search_path = public as $$
+  select json_build_object(
+    'detenteurs', (select count(*) from positions where titre = t and quantite > 0),
+    'joueurs', (select count(*) from joueurs),
+    'premier', (select j.pseudo from titres ti join joueurs j on j.id = ti.cree_par where ti.titre = t)
+  )
+$$;
+grant execute on function public.infos_titre(text) to anon, authenticated;
