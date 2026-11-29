@@ -162,6 +162,18 @@ figure svg{display:block;width:100%;height:auto}
 .direct i{width:7px;height:7px;border-radius:999px;background:var(--down);animation:pulse 1.6s infinite}
 @keyframes pulse{50%{opacity:.25}}
 
+/* Explication du cours */
+.calcul{margin-top:12px;background:var(--blanc);border:1px solid var(--trait);border-radius:16px}
+.calcul summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:12px 14px;font-weight:700;font-size:14px}
+.calcul summary::-webkit-details-marker{display:none}
+.calcul summary::after{content:"+";margin-left:auto;font-family:var(--mono);color:var(--violet);font-size:18px}
+.calcul[open] summary::after{content:"−"}
+.calcul .corps{padding:0 14px 14px;font-size:13.5px;line-height:1.55;color:var(--gris)}
+.eq{display:grid;grid-template-columns:1fr auto;gap:4px 12px;background:var(--soft);border-radius:12px;padding:12px 14px;margin:4px 0 10px;font-family:var(--mono);font-size:12.5px;color:var(--encre)}
+.eq .tot{border-top:1px solid var(--trait);padding-top:6px;font-weight:600}
+.eq span:nth-child(even){text-align:right;font-weight:600}
+.i{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:999px;background:var(--violet);color:#fff;font:700 11px var(--texte);font-style:normal;flex:0 0 auto}
+
 /* Avatar */
 .av img,.moi-av img{width:100%;height:100%;object-fit:cover;border-radius:999px;display:block}
 .moi-av{width:38px;height:38px;border-radius:999px;background:var(--violet);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;overflow:hidden;flex:0 0 auto;border:2px solid var(--blanc);box-shadow:0 0 0 1px var(--trait)}
@@ -248,7 +260,7 @@ body.sombre .majb b{color:var(--lime)}
     <div class="tuiles" id="m-retombe"></div>
     <div class="rub"><span class="direct"><i aria-hidden="true"></i>EN DIRECT · LES DERNIERS ORDRES</span></div>
     <div class="fil" id="m-fil" aria-live="polite"></div>
-    <p style="font-size:12px;color:var(--gris);padding:14px 4px 0;line-height:1.5">Cours recalculés toutes les 15 minutes à partir des titres de la presse francophone.</p>
+    <a href="#calcul" style="display:flex;align-items:center;gap:8px;margin-top:16px;padding:12px 14px;background:var(--blanc);border:1px solid var(--trait);border-radius:14px;font-weight:700;font-size:14px"><i class="i" aria-hidden="true">?</i>Comment sont calculés les cours ?<span style="margin-left:auto;color:var(--violet)">→</span></a>
   </section>
 
   <!-- 07 · Recherche -->
@@ -293,6 +305,7 @@ body.sombre .majb b{color:var(--lime)}
         <div><div class="k">JOUEURS</div><div class="v" id="j-joueurs"></div></div>
         <div><div class="k">DÉTENTEURS</div><div class="v" id="j-det"></div></div>
       </div>
+      <details class="calcul" id="t-calcul"><summary><i class="i" aria-hidden="true">?</i>Comment est calculé ce cours ?</summary><div class="corps" id="t-calcul-corps"></div></details>
       <div id="t-pos"></div>
       <div id="t-pourquoi"></div>
       <p id="t-info" style="font-size:12px;color:var(--gris);padding:12px 4px 16px;line-height:1.5;margin:0"></p>
@@ -421,6 +434,7 @@ body.sombre .majb b{color:var(--lime)}
       <label for="k-mdp" class="sous" style="font-size:12px">Nouveau mot de passe (6 caractères minimum)</label>
       <div class="rang2"><input id="k-mdp" type="password" autocomplete="new-password" minlength="6"><button type="button" class="btn violet petit" id="k-b-mdp">Changer</button></div>
     </div>
+    <a href="#calcul" class="bloc" style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px"><i class="i" aria-hidden="true">?</i>Comment sont calculés les cours ?<span style="margin-left:auto;color:var(--violet)">→</span></a>
     <div class="bloc">
       <h3>LES RÈGLES EN BREF</h3>
       <ul class="regles" style="padding-left:18px;margin:0">
@@ -442,6 +456,41 @@ body.sombre .majb b{color:var(--lime)}
       <button type="button" class="lien" id="b-deco" style="color:var(--encre);font-weight:600">Se déconnecter</button>
       <button type="button" class="lien" id="k-suppr" style="color:var(--down);font-size:13px">Supprimer mon compte</button>
       <div id="k-suppr-conf" hidden style="text-align:center;font-size:13px;color:var(--down);padding:4px 8px 10px">Ton compte, tes positions et tes ordres seront effacés définitivement.<br><button type="button" class="btn petit" id="k-suppr-ok" style="background:var(--down);color:#fff;margin:10px auto 0">Oui, supprimer définitivement</button></div>
+    </div>
+  </section>
+
+  <!-- Comment sont calculés les cours -->
+  <section class="ecran pad" id="e-calcul" hidden>
+    <div class="tete" style="justify-content:flex-start">
+      <button type="button" class="retour" data-retour aria-label="Retour"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><polyline points="14,5 7,12 14,19"/></svg></button>
+      <div style="font-family:var(--titre);font-weight:800;font-size:22px">Comment sont calculés les cours</div>
+    </div>
+    <div class="carte-noire" style="text-align:center;padding:20px">
+      <div class="etiq">LA FORMULE</div>
+      <div style="font-family:var(--titre);font-weight:800;font-size:22px;line-height:1.25;margin-top:8px">Cours = <span style="color:var(--lime)">part dans la presse</span> × <span style="color:#B9A6FF">bonus joueurs</span></div>
+    </div>
+    <div class="bloc" style="margin-top:10px">
+      <h3>1 · LA PART DANS LA PRESSE (L'ESSENTIEL DU COURS)</h3>
+      <p style="margin:0;font-size:14px;line-height:1.6">Toutes les 15 minutes, on lit <b>les titres de tous les articles</b> de la presse francophone. On compte combien parlent du mot, rapporté au total.</p>
+      <div class="eq" style="margin-top:10px"><span>1 titre sur 1 000 parle du mot</span><span>cours 1 000</span><span>5 titres sur 1 000</span><span>cours 5 000</span><span>1 titre sur 100</span><span>cours 10 000</span></div>
+      <p style="margin:0;font-size:14px;line-height:1.6"><b>La presse a de la mémoire :</b> un article compte à 100 % quand il sort, à 50 % au bout de 2 jours et demi, à 25 % au bout de 5 jours… Un buzz monte vite et retombe en pente douce, sans faux pics la nuit ni le week-end.</p>
+    </div>
+    <div class="bloc">
+      <h3>2 · LE BONUS JOUEURS (JUSQU'À +30 %)</h3>
+      <p style="margin:0;font-size:14px;line-height:1.6">Comme en Bourse, <b>plus un mot est détenu, plus il vaut</b>. Si 20 % des joueurs actifs le détiennent, son cours prend +20 %. Le bonus est <b>plafonné à +30 %</b>, pour que la presse reste le moteur.</p>
+      <p style="margin:8px 0 0;font-size:13px;line-height:1.55;color:var(--gris)">Ne comptent que les joueurs inscrits depuis plus de 7 jours et actifs dans la semaine. Quand tu revends, c'est au cours <b>sans ton propre bonus</b> : impossible de gonfler un mot pour le revendre aussitôt.</p>
+    </div>
+    <div class="bloc">
+      <h3>3 · LE PLANCHER</h3>
+      <p style="margin:0;font-size:14px;line-height:1.6">Un mot ne vaut <b>jamais moins de 100</b> tant qu'il est dans l'actu. S'il disparaît de la presse plus de 3 jours, le plancher s'use de 1 % par jour, sans jamais descendre sous 50.</p>
+    </div>
+    <div class="bloc">
+      <h3>EN PRATIQUE</h3>
+      <ul class="regles" style="padding-left:18px;margin:0">
+        <li><b>Achète avant que la presse s'emballe</b> : c'est là que le cours décolle.</li>
+        <li><b>Revends quand le soufflé retombe</b> : la mémoire efface la moitié du buzz tous les 2 jours et demi.</li>
+        <li>Les variations affichées (▲ ▼) comparent au cours d'il y a 24 h.</li>
+      </ul>
     </div>
   </section>
 
@@ -469,7 +518,7 @@ const nom = t => String(t).replace(/^\$/, '');          // le $ reste dans la ba
 const norm = s => ' ' + s.toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
 const DEPART = 10000;
 const ECRANS_SOMBRES = ['connexion', 'ordre', 'confirm', 'config'];
-const ECRANS_NAV = ['marche', 'recherche', 'titre', 'portefeuille', 'ligue', 'compte'];
+const ECRANS_NAV = ['marche', 'recherche', 'titre', 'portefeuille', 'ligue', 'compte', 'calcul'];
 
 let sb, moi = null, cotes = [], porte = [], ordres = [], classement = [], sel = null, sens = 'achat', plage = 'h24', histo = {}, mini = {}, ouverte = null, derniere = null, inscription = false, minuteur, montant = 1000;
 try { sel = sessionStorage.getItem('strillo-sel'); } catch (e) {}
@@ -688,6 +737,12 @@ async function vTitre() {
     $('t-pos').innerHTML = `<div class="ligne" style="margin-top:12px;background:var(--soft);border-color:var(--soft)"><span class="g"><span class="sous">TA POSITION</span><span style="font-weight:700">investi ${fmt(p.investi)} → vaut ${fmt(p.valeur)} pts</span></span><span class="perf ${cls(pv)}">${pv >= 0 ? '+' : '−'}${fmt(Math.abs(pv))}</span></div>`;
   } else $('t-pos').innerHTML = '';
   $('t-vendre').disabled = !p;
+  const sur1000 = c.base / 1000;
+  $('t-calcul-corps').innerHTML = `<div class="eq"><span>Part dans la presse</span><span>${fmt(c.base)}</span><span>Bonus joueurs</span><span>+${Math.round(bonus * 100)} %</span><span class="tot">Cours</span><span class="tot">${fmt(c.prix)}</span></div>
+    En ce moment, environ <b style="color:var(--encre)">${sur1000 >= 10 ? fmt(sur1000 / 10) + ' titre' + (sur1000 >= 20 ? 's' : '') + ' de presse sur 100' : sur1000.toLocaleString('fr-FR', {maximumFractionDigits: 1}) + ' titre' + (sur1000 >= 2 ? 's' : '') + ' de presse sur 1 000'}</b> parle${sur1000 >= 2 ? 'nt' : ''} de ${esc(nom(c.titre))}, en comptant les articles récents plus fort que les anciens (${c.mentions24h ?? 0} articles ces dernières 24 h).
+    ${c.base <= 100.5 ? ' Il est au <b style="color:var(--encre)">plancher</b> : la presse en parle trop peu pour le pousser plus haut.' : ''}
+    ${bonus > 0.0005 ? '' : ' Le bonus joueurs est à 0 : il ne compte qu\'après 7 jours de jeu des détenteurs.'}
+    <div style="margin-top:8px"><a href="#calcul" style="color:var(--violet);font-weight:700">Tout comprendre en 1 minute →</a></div>`;
   pourquoi(c);
   $('t-plages').innerHTML = PLAGES.map(([k, l]) => `<button type="button" data-k="${k}" aria-pressed="${k === plage}">${l}</button>`).join('');
   $('t-plages').querySelectorAll('button').forEach(b => b.onclick = () => { plage = b.dataset.k; courbe(); $('t-plages').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.k === plage)); });
