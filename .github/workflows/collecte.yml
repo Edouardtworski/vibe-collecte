@@ -55,3 +55,12 @@ jobs:
         id: publication
         uses: actions/deploy-pages@v4
         continue-on-error: true       # tant que GitHub Pages n'est pas activé, la collecte continue
+      # GitHub ne voit parfois pas tout de suite la page qu'on vient d'envoyer : on réessaie après une pause
+      - name: Pause avant nouvel essai
+        if: steps.publication.outcome == 'failure'
+        run: sleep 25
+      - name: Publier la page de cote (2e essai)
+        id: publication2
+        if: steps.publication.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
