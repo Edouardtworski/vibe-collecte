@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>STRILLO · la cote en direct</title>
 <meta name="description" content="Les cours STRILLO, recalculés toutes les 15 minutes à partir des titres de la presse francophone.">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#191523">
+<meta name="apple-mobile-web-app-title" content="STRILLO">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
@@ -14,8 +19,9 @@
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Instrument Sans',system-ui,sans-serif;padding:0 max(16px,env(safe-area-inset-left)) 40px}
 .wrap{max-width:980px;margin:0 auto}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px 0 6px}
-.logo{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:26px;letter-spacing:-.01em}
-.logo i{font-style:normal;color:var(--violet)}
+.logo{display:inline-flex;align-items:center;gap:8px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:26px;letter-spacing:-.03em;color:var(--ink);text-decoration:none;line-height:1}
+.logo-page{width:30px;height:30px;flex:0 0 auto}
+.logo-cri{width:13px;height:17px;margin:-16px 0 0 -6px;flex:0 0 auto}
 .maj{font-family:var(--mono);font-size:11.5px;color:var(--muted);text-align:right}
 .maj b{color:var(--up)}
 h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(26px,5vw,40px);line-height:1.05;margin:18px 0 6px;text-wrap:balance}
@@ -46,7 +52,7 @@ svg{width:100%;height:auto;display:block}
 </head>
 <body>
 <div class="wrap">
-  <header><div class="logo">STRILLO<i>↑</i></div><div style="display:flex;align-items:center;gap:12px"><div class="maj" id="maj">chargement…</div><a href="jouer.html" style="font-weight:700;font-size:14px;background:var(--ink);color:var(--bg);border-radius:999px;padding:9px 16px;text-decoration:none;white-space:nowrap">Jouer</a></div></header>
+  <header><a class="logo" href="./" aria-label="STRILLO, accueil"><svg class="logo-page" viewBox="0 0 120 120" aria-hidden="true"><path d="M22 0 H80 L120 40 V98 a22 22 0 0 1 -22 22 H22 a22 22 0 0 1 -22 -22 V22 a22 22 0 0 1 22 -22 Z" fill="var(--ink)"/><path d="M80 0 L120 40 H88 a8 8 0 0 1 -8 -8 Z" fill="#D9F24B"/><path d="M73 40 C66 31 44 30 39 42 C33 56 75 56 75 75 C75 93 45 97 35 85" fill="none" stroke="var(--bg)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></svg><span>STRILLO</span><svg class="logo-cri" viewBox="0 0 54 70" aria-hidden="true"><path d="M6 40 L30 22 M10 58 L46 50 M4 22 L20 4" fill="none" stroke="var(--violet)" stroke-width="10" stroke-linecap="round"/></svg></a><div style="display:flex;align-items:center;gap:12px"><div class="maj" id="maj">chargement…</div><a href="jouer.html" style="font-weight:700;font-size:14px;background:var(--ink);color:var(--bg);border-radius:999px;padding:9px 16px;text-decoration:none;white-space:nowrap">Jouer</a></div></header>
   <h1>Ne suivez plus l'actualité. <span>Jouez-la.</span></h1>
   <p class="sub">La cote en direct, recalculée toutes les 15 minutes à partir des titres de la presse francophone. Un titre monte quand son nom gagne de la place dans les gros titres, et redescend doucement quand l'actu passe à autre chose.</p>
   <div class="filtres" id="filtres" role="group" aria-label="Catégories"></div>

@@ -1,0 +1,16 @@
+{
+  "name": "STRILLO",
+  "short_name": "STRILLO",
+  "description": "Ne suivez plus l'actualité. Jouez-la.",
+  "start_url": "jouer.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAF8F3",
+  "theme_color": "#191523",
+  "lang": "fr",
+  "icons": [
+    {"src": "icone-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icone-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icone.svg", "sizes": "any", "type": "image/svg+xml"}
+  ]
+}
