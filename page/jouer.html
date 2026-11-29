@@ -797,11 +797,31 @@ function vPorte() {
     const pv = p.valeur / p.investi - 1, o = ouverte === p.titre, achats = ordres.filter(x => x.titre === p.titre && x.sens === 'investir');
     const lots = achats.slice(-6).map(a => { const val = Number(a.montant) * Number(p.prix) / Number(a.prix), r = val / Number(a.montant) - 1;
       return `<div class="lot"><span style="color:var(--gris);min-width:0"><span class="q">${new Date(a.cree_le).toLocaleString('fr-FR', {weekday: 'short', hour: '2-digit', minute: '2-digit'})}</span>investi ${fmt(a.montant)} au cours de ${fmt(a.prix)}</span><span class="${cls(r)}">${fmt(val)} · ${pct(r)}</span></div>`; }).join('');
-    return `<div class="pos${o ? ' ouverte' : ''}"><button type="button" data-p="${esc(p.titre)}" aria-expanded="${o}"><span style="flex:1 1 auto;min-width:0"><span class="nom">${esc(nom(p.titre))}</span><span class="sous">investi ${fmt(p.investi)} pts · ${achats.length} achat${achats.length > 1 ? 's' : ''}</span></span><span style="text-align:right"><span style="display:block;font-family:var(--mono);font-weight:600;font-size:14px">${fmt(p.valeur)} pts</span><span class="${cls(pv)}" style="display:block;font-family:var(--mono);font-size:11px;font-weight:600">${pct(pv)}</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${o ? '#6D4AFF' : '#6A6477'}" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex:0 0 auto;transform:rotate(${o ? 180 : 0}deg)"><polyline points="6,10 12,16 18,10"/></svg></button>${o ? `<div class="lots">${lots}<div style="display:flex;gap:8px;margin-top:4px"><button type="button" class="btn violet" style="min-height:38px;font-size:13px" data-a="${esc(p.titre)}">Renforcer</button><button type="button" class="btn contour" style="min-height:38px;font-size:13px" data-v="${esc(p.titre)}">Vendre</button></div></div>` : ''}</div>`;
+    return `<div class="pos${o ? ' ouverte' : ''}"><button type="button" data-p="${esc(p.titre)}" aria-expanded="${o}"><span style="flex:1 1 auto;min-width:0"><span class="nom">${esc(nom(p.titre))}</span><span class="sous">investi ${fmt(p.investi)} pts · ${achats.length} achat${achats.length > 1 ? 's' : ''}</span></span><span style="text-align:right"><span style="display:block;font-family:var(--mono);font-weight:600;font-size:14px">${fmt(p.valeur)} pts</span><span class="${cls(pv)}" style="display:block;font-family:var(--mono);font-size:11px;font-weight:600">${pct(pv)}</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${o ? '#6D4AFF' : '#6A6477'}" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex:0 0 auto;transform:rotate(${o ? 180 : 0}deg)"><polyline points="6,10 12,16 18,10"/></svg></button>${o ? `<div class="lots"><svg id="p-courbe" viewBox="0 0 342 110" role="img" aria-label="Cours sur 7 jours, avec tes achats" style="display:block;width:100%;height:auto;margin-bottom:2px"></svg><div class="axes" id="p-axes" style="padding:0 2px 6px"></div>${lots}<button type="button" class="btn contour" style="min-height:38px;font-size:13px;margin-top:4px" data-f="${esc(p.titre)}">Voir la fiche du titre</button><div style="display:flex;gap:8px"><button type="button" class="btn violet" style="min-height:38px;font-size:13px" data-a="${esc(p.titre)}">Renforcer</button><button type="button" class="btn contour" style="min-height:38px;font-size:13px" data-v="${esc(p.titre)}">Vendre</button></div></div>` : ''}</div>`;
   }).join('');
   $('p-liste').querySelectorAll('[data-p]').forEach(b => b.onclick = () => { ouverte = ouverte === b.dataset.p ? null : b.dataset.p; vPorte(); });
+  $('p-liste').querySelectorAll('[data-f]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.f));
+  if (ouverte && porte.some(p => p.titre === ouverte)) courbePosition(ouverte);
   $('p-liste').querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sel = b.dataset.a; sens = 'achat'; montant = null; aller('ordre'); });
   $('p-liste').querySelectorAll('[data-v]').forEach(b => b.onclick = () => { sel = b.dataset.v; sens = 'vente'; montant = null; aller('ordre'); });
+}
+
+async function courbePosition(t) {
+  const h = await chargerHisto(t); if (ouverte !== t || !$('p-courbe')) return;
+  const s = h.slice(-169);
+  if (s.length < 2) { $('p-courbe').innerHTML = '<text x="171" y="58" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#6A6477">historique en cours de constitution</text>'; return; }
+  const ys = s.map(x => x.p), mn = Math.min(...ys) * .97, mx = Math.max(...ys) * 1.03, t0 = s[0].h.getTime(), t1 = s[s.length - 1].h.getTime();
+  const X = i => 6 + i / (s.length - 1) * 330, Y = y => 8 + 92 * (1 - (y - mn) / (mx - mn || 1));
+  const v = ys[ys.length - 1] / ys[0] - 1, col = v >= 0 ? '#0C8F57' : '#CE2F4C', d = 'M' + s.map((x, i) => X(i).toFixed(1) + ',' + Y(x.p).toFixed(1)).join(' L');
+  // tes achats, posés sur la courbe
+  const pts = ordres.filter(o => o.titre === t && o.sens === 'investir').map(o => {
+    const tt = new Date(o.cree_le).getTime(); if (tt < t0) return '';
+    const x = 6 + Math.min(1, (tt - t0) / ((t1 - t0) || 1)) * 330;
+    return `<circle cx="${x.toFixed(1)}" cy="${Y(Number(o.prix)).toFixed(1)}" r="4.5" fill="#6D4AFF" stroke="#fff" stroke-width="2"/>`;
+  }).join('');
+  $('p-courbe').innerHTML = `<path d="${d} L336,104 L6,104 Z" fill="${col}" opacity=".1"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>${pts}`;
+  const et = [0, .5, 1].map(f => s[Math.round(f * (s.length - 1))].h);
+  $('p-axes').innerHTML = et.map((d, i) => `<span>${i === 2 ? 'maint.' : d.toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'})}</span>`).join('') + '<span style="color:#6D4AFF">● tes achats</span>';
 }
 
 // ───── 04 · Ligue ─────
