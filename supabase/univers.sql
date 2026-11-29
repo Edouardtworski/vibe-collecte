@@ -142,6 +142,11 @@ begin
   return round(px::numeric, 1);
 end $$;
 
+create or replace function public.avancer_plusieurs(ts text[]) returns integer
+language sql security definer set search_path = public as $$
+  select count(avancer_titre(t))::integer from unnest(ts) t
+$$;
+
 create or replace function public.avancer_tous() returns integer
 language sql security definer set search_path = public as $$
   select count(avancer_titre(titre))::integer from titres
@@ -208,11 +213,11 @@ language sql security definer set search_path = public as $$
 $$;
 
 -- ───────────── Droits ─────────────
-revoke all on function public.avancer_titre(text), public.avancer_tous(), public.creer_titre(text, text[], text),
+revoke all on function public.avancer_titre(text), public.avancer_plusieurs(text[]), public.avancer_tous(), public.creer_titre(text, text[], text),
   public.nettoyer_presse() from public, anon, authenticated;
 do $$ begin
   if exists (select 1 from pg_roles where rolname = 'service_role') then
-    grant execute on function public.avancer_titre(text), public.avancer_tous(), public.creer_titre(text, text[], text),
+    grant execute on function public.avancer_titre(text), public.avancer_plusieurs(text[]), public.avancer_tous(), public.creer_titre(text, text[], text),
       public.nettoyer_presse() to service_role;
     grant all on public.presse, public.presse_lots, public.titres, public.historique, public.liste_noire to service_role;
   end if;

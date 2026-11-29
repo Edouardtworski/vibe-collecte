@@ -123,12 +123,15 @@ def main():
     # recalcul des cours : un titre à la fois pour rester sous les délais de Supabase
     titres = sb.appel("GET", "/rest/v1/titres?select=titre&order=titre")
     t0 = time.time()
-    try:
-        sb.appel("POST", "/rest/v1/rpc/avancer_tous", {}, essais=1)
-    except Exception as e:                  # délai dépassé : on repasse titre par titre
-        print(f"avancer_tous : {e} ; reprise titre par titre")
-        for t in titres:
-            sb.appel("POST", "/rest/v1/rpc/avancer_titre", {"t": t["titre"]})
+    noms = [t["titre"] for t in titres]
+    for i in range(0, len(noms), 20):            # par paquets de 20, sous le délai de Supabase
+        paquet = noms[i:i + 20]
+        try:
+            sb.appel("POST", "/rest/v1/rpc/avancer_plusieurs", {"ts": paquet}, essais=1)
+        except Exception as e:
+            print(f"paquet {i // 20} : {e} ; reprise titre par titre")
+            for t in paquet:
+                sb.appel("POST", "/rest/v1/rpc/avancer_titre", {"t": t})
     sb.appel("POST", "/rest/v1/rpc/nettoyer_presse", {})
     print(f"{len(titres)} titres recalculés en {time.time() - t0:.0f} s.")
 
