@@ -184,6 +184,11 @@ figure svg{display:block;width:100%;height:auto}
 .eq span:nth-child(even){text-align:right;font-weight:600}
 .i{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:999px;background:var(--violet);color:#fff;font:700 11px var(--texte);font-style:normal;flex:0 0 auto}
 
+/* Avatar dans la barre de navigation */
+.nav-av{width:24px;height:24px;border-radius:999px;background:#ECE8F8;color:var(--violet);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:9.5px;overflow:hidden}
+.nav-av img{width:100%;height:100%;object-fit:cover;display:block}
+nav.onglets a[aria-current=page] .nav-av{background:var(--violet);color:#fff;box-shadow:0 0 0 2px #EFEAFF,0 0 0 3.5px var(--violet)}
+
 /* Avatar */
 .av img,.moi-av img{width:100%;height:100%;object-fit:cover;border-radius:999px;display:block}
 .moi-av{width:38px;height:38px;border-radius:999px;background:var(--violet);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;overflow:hidden;flex:0 0 auto;border:2px solid var(--blanc);box-shadow:0 0 0 1px var(--trait)}
@@ -282,7 +287,7 @@ body.sombre .majb b{color:var(--lime)}
   <section class="ecran pad" id="e-marche" hidden>
     <div class="tete">
       <a class="logo" href="#marche" aria-label="STRILLO, marché"><svg class="logo-page" viewBox="0 0 120 120" aria-hidden="true"><path d="M22 0 H80 L120 40 V98 a22 22 0 0 1 -22 22 H22 a22 22 0 0 1 -22 -22 V22 a22 22 0 0 1 22 -22 Z" fill="#191523"/><path d="M80 0 L120 40 H88 a8 8 0 0 1 -8 -8 Z" fill="#D9F24B"/><path d="M73 40 C66 31 44 30 39 42 C33 56 75 56 75 75 C75 93 45 97 35 85" fill="none" stroke="#FAF8F3" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></svg><span>STRILLO</span><svg class="logo-cri" viewBox="0 0 54 70" aria-hidden="true"><path d="M6 40 L30 22 M10 58 L46 50 M4 22 L20 4" fill="none" stroke="#6D4AFF" stroke-width="10" stroke-linecap="round"/></svg></a>
-      <div style="display:flex;align-items:center;gap:8px"><span class="puce">BÊTA</span><a href="#compte" class="moi-av" id="m-av" aria-label="Mon compte"></a></div>
+      <span class="puce">BÊTA</span>
     </div>
     <div class="m-grille">
     <div class="z-cherche"><a href="#recherche" class="champ" style="padding:11px 16px" aria-label="Ouvrir la recherche de titres">
@@ -574,6 +579,7 @@ body.sombre .majb b{color:var(--lime)}
   <a href="#marche" data-o="marche"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><polyline points="3,17 9,11 13,14 21,6"/><polyline points="15,6 21,6 21,12"/></svg>Marché</a>
   <a href="#ligue" data-o="ligue"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.6 0 4.5 1.8 4.5 4.3"/></svg>Classement</a>
   <a href="#portefeuille" data-o="portefeuille"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M16 13h3"/><path d="M7 7V5.5A1.5 1.5 0 0 1 8.5 4h7A1.5 1.5 0 0 1 17 5.5V7"/></svg>Portefeuille</a>
+  <a href="#compte" data-o="compte"><span class="nav-av" id="n-av" aria-hidden="true"></span>Mon compte</a>
 </div></nav>
 <div id="toast" role="status" aria-live="polite" hidden></div>
 
@@ -613,7 +619,7 @@ function afficher() {
   document.body.classList.toggle('sombre', ECRANS_SOMBRES.includes(e));
   const nav = !!moi && ECRANS_NAV.includes(e);
   $('nav').hidden = !nav; document.body.classList.toggle('sans-nav', !nav);
-  const onglet = e === 'recherche' || e === 'titre' ? 'marche' : e === 'joueur' ? 'ligue' : e;
+  const onglet = e === 'recherche' || e === 'titre' ? 'marche' : e === 'joueur' ? 'ligue' : e === 'calcul' ? 'compte' : e;
   document.querySelectorAll('nav.onglets a').forEach(a => a.setAttribute('aria-current', a.dataset.o === onglet ? 'page' : 'false'));
   $('bande').hidden = !moi; $('majb').hidden = !moi; if (moi) requestAnimationFrame(ajusterBande);
   document.querySelector('meta[name=theme-color]').content = ECRANS_SOMBRES.includes(e) ? '#191523' : '#FAF8F3';
@@ -663,7 +669,7 @@ async function charger() {
   if (c.error || p.error) return dire('Connexion au jeu impossible pour le moment.');
   cotes = c.data; porte = p.data; ordres = o.data || []; classement = l.data || [];
   moi.pseudo = j.data?.pseudo; moi.solde = Number(j.data?.solde ?? 0); moi.avatar = j.data?.avatar; moi.cree_le = j.data?.cree_le; moi.masque = !!j.data?.masque;
-  $('m-av').innerHTML = avatar(moi.avatar, moi.pseudo);
+  $('n-av').innerHTML = avatar(moi.avatar, moi.pseudo);
   moi.valeur = porte.reduce((s, x) => s + Number(x.valeur), 0); moi.total = moi.solde + moi.valeur;
   histo = {}; mini = {};
   if (ecranCourant() !== 'ordre' || !afficher.dernier) afficher();       // ne pas effacer un montant en cours de saisie
