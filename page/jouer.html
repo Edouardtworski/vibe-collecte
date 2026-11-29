@@ -170,10 +170,15 @@ figure svg{display:block;width:100%;height:auto}
 .tuile .c{font-family:var(--mono);font-size:10px;color:var(--gris)}
 .tuile.det{border-color:var(--lime);box-shadow:inset 0 0 0 1px var(--lime)}
 /* Fil en direct */
-.fil{display:flex;flex-direction:column;gap:6px}
-.evt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--blanc);border:1px solid var(--trait);border-radius:14px;padding:9px 12px;font-size:13px;line-height:1.35}
-.evt .av{width:30px;height:30px;font-size:11px}
-.evt .q{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--gris);white-space:nowrap}
+.fil{display:flex;flex-direction:column}
+.evt{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--trait);padding:8px 2px;font-size:13px;line-height:1.3;color:inherit}
+.evt:last-child{border-bottom:0}
+.evt:hover{background:rgba(109,74,255,.05)}
+.evt .av{width:22px;height:22px;font-size:9px;flex:0 0 auto}
+.evt .tx{min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--gris)}
+.evt .tx b{color:var(--encre, #191523);font-weight:600}
+.evt .mt{font-family:var(--mono);font-size:12px;font-weight:600}
+.evt .q{font-family:var(--mono);font-size:10px;color:var(--gris);white-space:nowrap}
 .evt.neuf{animation:neuf 2.4s ease-out}
 @keyframes neuf{0%{background:#F4FCCB;transform:translateY(-4px)}100%{background:var(--blanc);transform:none}}
 @media (prefers-reduced-motion:reduce){.evt.neuf{animation:none}}
@@ -802,7 +807,8 @@ async function fil(anime) {
   const cle = o => o.cree_le + o.pseudo + o.titre;
   $('m-fil').innerHTML = r.data.map(o => {
     const neuf = anime && filVus && !filVus.has(cle(o)), moiMeme = o.pseudo === moi.pseudo;
-    return `<button type="button" class="evt${neuf ? ' neuf' : ''}" data-t="${esc(o.titre)}"><span class="av">${avatar(o.avatar, o.pseudo)}</span><span style="min-width:0"><b>${esc(moiMeme ? 'Toi' : o.pseudo)}</b> ${o.sens === 'investir' ? `${moiMeme ? 'as investi' : 'a investi'} <b>${fmt(o.montant)}</b> sur` : `${moiMeme ? 'as revendu' : 'a revendu'} <b>${fmt(o.montant)}</b> de`} <b>${esc(nom(o.titre))}</b></span><span class="q">${ilya(o.cree_le)}</span></button>`;
+    const inv = o.sens === 'investir';
+    return `<button type="button" class="evt${neuf ? ' neuf' : ''}" data-t="${esc(o.titre)}" aria-label="${esc(moiMeme ? 'Toi' : o.pseudo)} ${inv ? 'a investi' : 'a revendu'} ${fmt(o.montant)} sur ${esc(nom(o.titre))}"><span class="av">${avatar(o.avatar, o.pseudo)}</span><span class="tx"><b>${esc(moiMeme ? 'Toi' : o.pseudo)}</b> ${inv ? 'investit' : 'revend'} <span class="mt ${inv ? 'up' : 'down'}">${inv ? '+' : '−'}${fmt(o.montant)}</span> <b>${esc(nom(o.titre))}</b></span><span class="q">${ilya(o.cree_le).replace('il y a ', '')}</span></button>`;
   }).join('');
   filVus = new Set(r.data.map(cle));
   $('m-fil').querySelectorAll('.evt').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.t));
