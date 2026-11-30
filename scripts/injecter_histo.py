@@ -17,7 +17,7 @@ from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(__file__))
-from presse import Supabase, norm, domaine, iso      # noqa: E402
+from presse import Supabase, norm, domaine, iso, moment_rss, lot_de      # noqa: E402
 
 
 def cle_url(u):
@@ -60,6 +60,32 @@ def main():
         k += 1000
     print(f"{len(lots)} quarts d'heure dans le jeu")
 
+    # 1. articles RSS déjà en base mais rangés à l'heure de relevé d'un « déversement » : on les retire
+    #    (ils seront remis ci-dessous à leur heure de publication)
+    a_retirer = defaultdict(list)
+    for c in sorted(glob.glob("rss_dl/rss-*.tsv.gz")):
+        with gzip.open(c, "rt", encoding="utf-8") as f:
+            for l in f:
+                p = l.rstrip("\n").split("\t")
+                if len(p) < 5 or not p[0].isdigit():
+                    continue
+                vrai, releve = lot_de(moment_rss(p[0], p[1])), lot_de(datetime.strptime(p[0], "%Y%m%d%H%M%S"))
+                if vrai != releve and releve in lots:
+                    a_retirer[releve].append(p[3])
+    retires = 0
+    for lot, urls in a_retirer.items():
+        for u in urls:
+            r = sb.appel("DELETE", "/rest/v1/presse?lot=eq." + urllib.parse.quote(iso(lot)) + "&url=eq." + urllib.parse.quote(u, safe=""),
+                         prefer="return=representation") or []
+            retires += len(r)
+            lots[lot] = max(0, lots[lot] - len(r))
+            if r:
+                connues.discard(cle_url(u))
+    if retires:
+        sb.appel("POST", "/rest/v1/presse_lots?on_conflict=lot", [{"lot": iso(l), "volume": lots[l]} for l in a_retirer],
+                 prefer="resolution=merge-duplicates,return=minimal")
+    print(f"Articles déversés replacés : {retires} retirés de leur quart d'heure de relevé")
+
     a_ajouter, deja_vu, hors_lot = defaultdict(list), set(), 0
     for c in sorted(glob.glob("histo/rss-histo-*.tsv.gz")) + sorted(glob.glob("rss_dl/rss-*.tsv.gz")):
         with gzip.open(c, "rt", encoding="utf-8") as f:
@@ -70,8 +96,7 @@ def main():
                 cu = cle_url(p[3])
                 if not cu or cu in connues or cu in deja_vu:
                     continue
-                t = datetime.strptime(p[0], "%Y%m%d%H%M%S")
-                lot = t.replace(minute=t.minute - t.minute % 15, second=0).strftime("%Y%m%d%H%M%S")
+                lot = lot_de(moment_rss(p[0], p[1]) if "rss-histo-" not in c else datetime.strptime(p[0], "%Y%m%d%H%M%S"))
                 if lot not in lots:
                     hors_lot += 1
                     continue
@@ -81,6 +106,8 @@ def main():
     n = sum(len(v) for v in a_ajouter.values())
     print(f"À ajouter : {n} articles dans {len(a_ajouter)} quarts d'heure ({hors_lot} hors des quarts d'heure du jeu)")
     if not n:
+        if retires:
+            sb.appel("PATCH", "/rest/v1/titres?titre=not.is.null", {"a_recalculer": True}, prefer="return=minimal")
         return
 
     lignes = [x for l in sorted(a_ajouter) for x in a_ajouter[l]]

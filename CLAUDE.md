@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 30/11/2026 (historique RSS : extraction + injection, workflow histo.yml).
+Dernière mise à jour : 30/11/2026 (RSS : heure de publication pour les articles déversés, rattrapage nocturne).
 
 ---
 
@@ -295,6 +295,11 @@ portefeuille, classement (`#e-ligue`), mon compte, fiche joueur, admin, calcul (
   Site = domaine de l'adresse (comme GDELT). **Doublons** : un même couple (titre normalisé, site) n'est compté
   qu'une fois sur 48 h, quelle que soit la source (requête sur `presse` des 48 h). Les reprises d'une dépêche
   par des sites différents comptent toujours (décision « dépêches reprises : inchangées »).
+- **Heure retenue d'un article RSS** (`moment_rss`) : heure de relevé, sauf s'il a été relevé plus de 30 min après sa
+  publication (nouveau média, redémarrage de la veille, flux qui rattrape) → heure de publication. Évite les faux
+  pics du « déversement » (incident du 30/11 : 1 500 articles d'un coup à l'ajout de 31 médias). Ces articles d'un
+  quart d'heure déjà passé sont injectés **chaque nuit vers 02 h UTC** par `injecter_histo.py` (étape de
+  `collecte.yml`), qui replace aussi ceux déjà rangés au mauvais quart d'heure, puis fait tout recalculer.
 
 - `rss.yml` tourne ~340 min puis se relance lui-même ; `collecte.yml` le relance s'il est arrêté.
 - `scripts/rss.py` relève les flux toutes les 5 min (plusieurs adresses par média, la première qui

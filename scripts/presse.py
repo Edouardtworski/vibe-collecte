@@ -53,8 +53,29 @@ def domaine(url, media=""):
     return h[4:] if h.startswith("www.") else h
 
 
+def moment_rss(vu, pub):
+    """Heure retenue pour un article RSS : son heure de publication s'il a été relevé plus de 30 min après
+    (rattrapage d'un flux, nouveau média, redémarrage de la veille), sinon l'heure de relevé.
+    Évite qu'un flux qui « déverse » ses 100 derniers articles d'un coup crée un faux pic."""
+    v = datetime.strptime(vu, "%Y%m%d%H%M%S").replace(tzinfo=timezone.utc)
+    try:
+        p = datetime.fromisoformat(pub.replace("Z", "+00:00")) if pub else None
+        if p is not None and p.tzinfo is None:
+            p = p.replace(tzinfo=timezone.utc)
+    except ValueError:
+        p = None
+    if p is not None and v - timedelta(days=31) < p < v - timedelta(minutes=30):
+        return p.astimezone(timezone.utc)
+    return v
+
+
+def lot_de(t):
+    return t.replace(minute=t.minute - t.minute % 15, second=0, microsecond=0).strftime("%Y%m%d%H%M%S")
+
+
 def charger_rss(jours):
-    """Articles de la veille RSS des jours donnés : {lot: [(texte, titre, site, url)]}."""
+    """Articles de la veille RSS des jours donnés : {lot: [(texte, titre, site, url)]}, rangés à leur heure
+    retenue (moment_rss). Ceux d'un quart d'heure déjà passé sont ajoutés chaque nuit par injecter_histo.py."""
     os.makedirs(RSS_DOSSIER, exist_ok=True)
     par_lot = defaultdict(list)
     for j in jours:
@@ -69,8 +90,7 @@ def charger_rss(jours):
                 p = ligne.rstrip("\n").split("\t")
                 if len(p) < 5 or not p[0].isdigit() or not p[4].strip():
                     continue
-                t = datetime.strptime(p[0], "%Y%m%d%H%M%S")
-                lot = t.replace(minute=t.minute - t.minute % 15, second=0).strftime("%Y%m%d%H%M%S")
+                lot = lot_de(moment_rss(p[0], p[1]))
                 site = domaine(p[3], p[2]) or p[2]
                 par_lot[lot].append((norm(p[4]), p[4].strip()[:300], site[:80], p[3][:500]))
     return par_lot
