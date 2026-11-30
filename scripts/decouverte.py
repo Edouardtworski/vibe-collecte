@@ -146,10 +146,10 @@ def sites_avant(sb, nc, debut, fin):
     return sum(len(s) for s in jours.values()) / max(1, (fin - debut).days)
 
 
-def coter(sb, nom, forcer=False, sensible=False):
+def coter(sb, nom, forcer=False, sensible=False, attente=None):
     corps = {"x": nom}
-    if forcer or sensible:
-        corps.update(forcer=forcer, sensible=sensible)
+    if forcer or sensible or attente:
+        corps.update(forcer=forcer, sensible=sensible, motif_auto=attente)
     r = sb.appel("POST", "/rest/v1/rpc/coter_auto", corps) or {}
     return r.get("etat"), r.get("titre")
 
@@ -192,7 +192,7 @@ def liste(sb, chemin):
     for m in mots:
         nom = m["nom"]
         try:
-            etat, t = coter(sb, nom, m.get("forcer", False), m.get("drame", 0) >= 0.25 and m.get("forcer", False))
+            etat, t = coter(sb, nom, m.get("forcer", False), m.get("drame", 0) >= 0.25 and m.get("forcer", False), m.get("attente"))
         except Exception as e:                        # un mot qui échoue n'arrête pas les autres
             etat, t = "erreur", str(e)[:120]
         bilan[etat] += 1

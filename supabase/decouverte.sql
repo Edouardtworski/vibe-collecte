@@ -33,6 +33,9 @@ begin
     update titres set statut = 'actif', motif = null where titre = nom; st := 'actif';
   end if;
   if sensible then update titres set sensible = true where titre = nom; end if;
+  if motif_auto is not null and st = 'actif' then            -- cas douteux : à valider par l'administrateur
+    update titres set statut = 'attente', motif = motif_auto where titre = nom; st := 'attente';
+  end if;
   return json_build_object('etat', st, 'titre', nom);
 end $$;
 revoke all on function public.coter_auto(text, text, boolean, boolean) from public, anon, authenticated;

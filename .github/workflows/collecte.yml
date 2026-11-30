@@ -97,7 +97,7 @@ jobs:
         run: |
           pip install -q pyahocorasick
           if [ "$(date -u +%H)" = "02" ]; then python3 scripts/rattrapage.py archiver; fi
-          python3 scripts/rattrapage.py courbes --nouveaux
+          RATTRAPAGE_MAX=40 python3 scripts/rattrapage.py courbes --nouveaux
       - name: Veille RSS toujours en marche
         continue-on-error: true
         env:

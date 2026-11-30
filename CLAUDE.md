@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 30/11/2026 (coter_auto : options forcer / sensible pour les mots anciens triés sur un an).
+Dernière mise à jour : 30/11/2026 (top 300 de chaque mois sur 12 mois : mots_annee.json ; courbes 40 mots/passage dans la collecte).
 
 ---
 
@@ -231,6 +231,11 @@ Par quart d'heure (lot) : `d = 0,5^(1/240)` (le poids d'un article est divisé p
   pas de relecture préalable, les douteux partent en attente).
   `coter_auto(x, motif, forcer, sensible)` : `forcer` = mot ancien trié à l'avance sur un an de titres (drame < 35 %,
   ≥ 8 sites) coté même sans article depuis 30 jours ; `sensible` = drame ≥ 25 % sur l'année (champs `forcer`, `drame` du JSON).
+  `motif_auto` non vide → le mot part **en attente** avec ce motif (champ `attente` du JSON). Le 30/11 (décision d'Eddy,
+  « tri automatique ») : `mots_annee.json` = top 300 de chaque mois sur 12 mois (archive GDELT), 1 557 mots nouveaux ;
+  ceux cités ≥ 30 % du temps avec des mots de justice ou de drame (84) partent en attente, les autres sont cotés.
+  `mots.yml` a son propre groupe de concurrence (`mots`) et rattrape les courbes d'un an à la fin ; dans la collecte,
+  `rattrapage.py courbes --nouveaux` est plafonné à 40 mots par passage (`RATTRAPAGE_MAX`).
 - Mots **sensibles** exclus du FLASH, du top/flop, du gong, du bandeau et des notifications.
 
 ### 4.5 Série de jours et badges

@@ -193,6 +193,9 @@ def courbes(mode):
     if mode != "--tous" and "complet.txt" not in noms_release(RELEASE_ARCHIVE):
         print("Archive d'un an pas encore complète : rien à faire."); return
     titres = sb.appel("GET", "/rest/v1/titres?select=titre,expressions" + filtre + "&order=titre")
+    plafond = int(os.environ.get("RATTRAPAGE_MAX", "0") or 0)      # collecte : quelques mots par passage seulement
+    if titres and plafond:
+        titres = titres[:plafond]
     if not titres:
         print("Aucun titre à rattraper."); return
     print(f"{len(titres)} titres à rattraper")

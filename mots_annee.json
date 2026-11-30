@@ -1,0 +1,12458 @@
+[
+{
+"nom": "Groenland",
+"articles": 1727,
+"sites": 207,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Mercosur",
+"articles": 959,
+"sites": 153,
+"drame": 0.01,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Maduro",
+"articles": 938,
+"sites": 225,
+"drame": 0.11,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Ramadan",
+"articles": 772,
+"sites": 177,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Lune",
+"articles": 751,
+"sites": 185,
+"drame": 0.01,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Ceuta",
+"articles": 722,
+"sites": 144,
+"drame": 0.12,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Dubaï",
+"articles": 708,
+"sites": 165,
+"drame": 0.02,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Pâques",
+"articles": 708,
+"sites": 203,
+"drame": 0.03,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Octobre Rose",
+"articles": 691,
+"sites": 140,
+"drame": 0.0,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Davos",
+"articles": 586,
+"sites": 190,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Nobel",
+"articles": 552,
+"sites": 153,
+"drame": 0.02,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Jack Lang",
+"articles": 551,
+"sites": 118,
+"drame": 0.01,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Nouvel An",
+"articles": 550,
+"sites": 186,
+"drame": 0.02,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Saint-Valentin",
+"articles": 542,
+"sites": 171,
+"drame": 0.01,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Artémis II",
+"articles": 531,
+"sites": 139,
+"drame": 0.02,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Arabie Saoudite",
+"articles": 520,
+"sites": 139,
+"drame": 0.13,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Orbán",
+"articles": 489,
+"sites": 128,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Jubillar",
+"articles": 480,
+"sites": 78,
+"drame": 0.24,
+"mois": "2026-07",
+"attente": "Souvent cité avec des mots de justice ou de drame (39 % des titres sur l'année)"
+},
+{
+"nom": "Népal",
+"articles": 466,
+"sites": 113,
+"drame": 0.25,
+"mois": "2026-09",
+"attente": "Souvent cité avec des mots de justice ou de drame (33 % des titres sur l'année)"
+},
+{
+"nom": "Pakistan",
+"articles": 444,
+"sites": 119,
+"drame": 0.03,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Cortina",
+"articles": 443,
+"sites": 100,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Eurovision",
+"articles": 435,
+"sites": 113,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Salon de l'Agriculture",
+"articles": 429,
+"sites": 105,
+"drame": 0.01,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Grok",
+"articles": 420,
+"sites": 131,
+"drame": 0.02,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Houthis",
+"articles": 419,
+"sites": 96,
+"drame": 0.12,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "CAF",
+"articles": 405,
+"sites": 118,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Seine",
+"articles": 401,
+"sites": 65,
+"drame": 0.19,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Roland Garros",
+"articles": 399,
+"sites": 94,
+"drame": 0.01,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Beyrouth",
+"articles": 380,
+"sites": 100,
+"drame": 0.21,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Cour Suprême",
+"articles": 379,
+"sites": 160,
+"drame": 0.01,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Fifa",
+"articles": 374,
+"sites": 132,
+"drame": 0.03,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Pogacar",
+"articles": 369,
+"sites": 56,
+"drame": 0.01,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Aïd",
+"articles": 362,
+"sites": 105,
+"drame": 0.01,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "MV Hondius",
+"articles": 361,
+"sites": 122,
+"drame": 0.04,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Fontainebleau",
+"articles": 357,
+"sites": 106,
+"drame": 0.01,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Warner-Bros",
+"articles": 355,
+"sites": 125,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Arsenal",
+"articles": 351,
+"sites": 118,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Oscars",
+"articles": 345,
+"sites": 122,
+"drame": 0.01,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Shein",
+"articles": 334,
+"sites": 106,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Hezbollah",
+"articles": 334,
+"sites": 110,
+"drame": 0.08,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Bolloré",
+"articles": 327,
+"sites": 98,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Conseil de Paix",
+"articles": 316,
+"sites": 128,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "AFD",
+"articles": 314,
+"sites": 99,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Lourdes",
+"articles": 313,
+"sites": 105,
+"drame": 0.13,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "JO-2026",
+"articles": 306,
+"sites": 61,
+"drame": 0.02,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Mission Artemis",
+"articles": 301,
+"sites": 97,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Emmanuel Grégoire",
+"articles": 294,
+"sites": 86,
+"drame": 0.01,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Fréchette",
+"articles": 294,
+"sites": 48,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Péchier",
+"articles": 291,
+"sites": 70,
+"drame": 0.07,
+"mois": "2025-12",
+"attente": "Souvent cité avec des mots de justice ou de drame (78 % des titres sur l'année)"
+},
+{
+"nom": "Venise",
+"articles": 291,
+"sites": 109,
+"drame": 0.03,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Lyhanna",
+"articles": 290,
+"sites": 77,
+"drame": 0.29,
+"mois": "2026-07",
+"attente": "Souvent cité avec des mots de justice ou de drame (53 % des titres sur l'année)"
+},
+{
+"nom": "Tabaski",
+"articles": 286,
+"sites": 46,
+"drame": 0.02,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Soudan",
+"articles": 285,
+"sites": 106,
+"drame": 0.21,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Rachida Dati",
+"articles": 284,
+"sites": 74,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Thélyson Orélien",
+"articles": 282,
+"sites": 100,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Khamenei",
+"articles": 279,
+"sites": 90,
+"drame": 0.18,
+"mois": "2026-07",
+"attente": "Souvent cité avec des mots de justice ou de drame (33 % des titres sur l'année)"
+},
+{
+"nom": "Évian",
+"articles": 278,
+"sites": 101,
+"drame": 0.04,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Garonne",
+"articles": 275,
+"sites": 60,
+"drame": 0.05,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Tchernobyl",
+"articles": 274,
+"sites": 105,
+"drame": 0.04,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Fête des Mères",
+"articles": 274,
+"sites": 108,
+"drame": 0.01,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Alberta",
+"articles": 273,
+"sites": 54,
+"drame": 0.15,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Nestlé",
+"articles": 270,
+"sites": 88,
+"drame": 0.1,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Pentecôte",
+"articles": 270,
+"sites": 89,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Hamas",
+"articles": 269,
+"sites": 92,
+"drame": 0.15,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Starmer",
+"articles": 269,
+"sites": 89,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Atlantique",
+"articles": 267,
+"sites": 87,
+"drame": 0.32,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Seixas",
+"articles": 264,
+"sites": 43,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Christa Pike",
+"articles": 262,
+"sites": 70,
+"drame": 0.32,
+"mois": "2026-10",
+"attente": "Souvent cité avec des mots de justice ou de drame (47 % des titres sur l'année)"
+},
+{
+"nom": "Dijon",
+"articles": 258,
+"sites": 68,
+"drame": 0.05,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Brandt",
+"articles": 257,
+"sites": 78,
+"drame": 0.02,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Sophie Adenot",
+"articles": 252,
+"sites": 88,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Ryad",
+"articles": 251,
+"sites": 65,
+"drame": 0.18,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Minnesota",
+"articles": 250,
+"sites": 86,
+"drame": 0.15,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Sapeurs-pompiers",
+"articles": 250,
+"sites": 74,
+"drame": 0.11,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Goretti",
+"articles": 246,
+"sites": 97,
+"drame": 0.01,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Spider-Man",
+"articles": 243,
+"sites": 78,
+"drame": 0.02,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Tumbler Ridge",
+"articles": 236,
+"sites": 47,
+"drame": 0.23,
+"mois": "2026-02",
+"attente": "Souvent cité avec des mots de justice ou de drame (58 % des titres sur l'année)"
+},
+{
+"nom": "Ontario",
+"articles": 235,
+"sites": 94,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Andy Burnham",
+"articles": 235,
+"sites": 97,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Cour des Comptes",
+"articles": 233,
+"sites": 95,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Conseil des Ministres",
+"articles": 232,
+"sites": 104,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Caracas",
+"articles": 229,
+"sites": 113,
+"drame": 0.14,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Grasset",
+"articles": 229,
+"sites": 81,
+"drame": 0.01,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Gims",
+"articles": 228,
+"sites": 103,
+"drame": 0.0,
+"mois": "2026-03",
+"attente": "Souvent cité avec des mots de justice ou de drame (32 % des titres sur l'année)"
+},
+{
+"nom": "Christophe Gleizes",
+"articles": 227,
+"sites": 74,
+"drame": 0.01,
+"mois": "2025-12",
+"attente": "Souvent cité avec des mots de justice ou de drame (32 % des titres sur l'année)"
+},
+{
+"nom": "Vance",
+"articles": 227,
+"sites": 87,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Carcassonne",
+"articles": 226,
+"sites": 58,
+"drame": 0.1,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Clinton",
+"articles": 225,
+"sites": 89,
+"drame": 0.01,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Super Bowl",
+"articles": 225,
+"sites": 101,
+"drame": 0.02,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Jeux Paralympiques",
+"articles": 225,
+"sites": 57,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Avatar",
+"articles": 224,
+"sites": 96,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "César",
+"articles": 222,
+"sites": 98,
+"drame": 0.02,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Paramount",
+"articles": 218,
+"sites": 93,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Julio Iglesias",
+"articles": 218,
+"sites": 86,
+"drame": 0.03,
+"mois": "2026-01",
+"attente": "Souvent cité avec des mots de justice ou de drame (47 % des titres sur l'année)"
+},
+{
+"nom": "ISS",
+"articles": 217,
+"sites": 79,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Sonia Mabrouk",
+"articles": 215,
+"sites": 67,
+"drame": 0.02,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Machado",
+"articles": 213,
+"sites": 92,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Michelin",
+"articles": 210,
+"sites": 89,
+"drame": 0.01,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Yadan",
+"articles": 206,
+"sites": 72,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Minneapolis",
+"articles": 204,
+"sites": 79,
+"drame": 0.09,
+"mois": "2026-02",
+"attente": "Souvent cité avec des mots de justice ou de drame (45 % des titres sur l'année)"
+},
+{
+"nom": "Morandini",
+"articles": 204,
+"sites": 76,
+"drame": 0.02,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "M23",
+"articles": 202,
+"sites": 57,
+"drame": 0.03,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "The Voice",
+"articles": 202,
+"sites": 54,
+"drame": 0.01,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Ford",
+"articles": 201,
+"sites": 63,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Tours",
+"articles": 198,
+"sites": 65,
+"drame": 0.02,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Bissau",
+"articles": 197,
+"sites": 56,
+"drame": 0.01,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Nairobi",
+"articles": 197,
+"sites": 101,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Grenoble",
+"articles": 194,
+"sites": 58,
+"drame": 0.07,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Mandelson",
+"articles": 194,
+"sites": 70,
+"drame": 0.01,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Saône",
+"articles": 194,
+"sites": 33,
+"drame": 0.1,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "A-50",
+"articles": 193,
+"sites": 101,
+"drame": 0.01,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Oman",
+"articles": 193,
+"sites": 91,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "PISA",
+"articles": 193,
+"sites": 113,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "DZ Mafia",
+"articles": 191,
+"sites": 62,
+"drame": 0.11,
+"mois": "2026-03",
+"attente": "Souvent cité avec des mots de justice ou de drame (50 % des titres sur l'année)"
+},
+{
+"nom": "Gabon",
+"articles": 191,
+"sites": 57,
+"drame": 0.03,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Palme d'Or",
+"articles": 191,
+"sites": 89,
+"drame": 0.01,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Grand Froid",
+"articles": 190,
+"sites": 80,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Mondial-2026",
+"articles": 187,
+"sites": 67,
+"drame": 0.01,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Calais",
+"articles": 186,
+"sites": 47,
+"drame": 0.06,
+"mois": "2026-11",
+"attente": "Souvent cité avec des mots de justice ou de drame (35 % des titres sur l'année)"
+},
+{
+"nom": "Aulas",
+"articles": 186,
+"sites": 59,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Écosse",
+"articles": 185,
+"sites": 86,
+"drame": 0.01,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Péter Magyar",
+"articles": 185,
+"sites": 83,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Canadair",
+"articles": 185,
+"sites": 70,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Stranger Things",
+"articles": 183,
+"sites": 69,
+"drame": 0.01,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Alloncle",
+"articles": 183,
+"sites": 74,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Prime Day",
+"articles": 182,
+"sites": 37,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Christopher Nolan",
+"articles": 182,
+"sites": 69,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "A-40",
+"articles": 182,
+"sites": 85,
+"drame": 0.04,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Ed Sheeran",
+"articles": 182,
+"sites": 66,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "CAQ",
+"articles": 181,
+"sites": 32,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Dry January",
+"articles": 181,
+"sites": 80,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Kanye West",
+"articles": 181,
+"sites": 71,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Mondial de l'Auto",
+"articles": 181,
+"sites": 85,
+"drame": 0.02,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Charles de Gaulle",
+"articles": 180,
+"sites": 90,
+"drame": 0.01,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Messi",
+"articles": 180,
+"sites": 62,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Porge",
+"articles": 180,
+"sites": 54,
+"drame": 0.03,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Bains",
+"articles": 178,
+"sites": 43,
+"drame": 0.03,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Merz",
+"articles": 177,
+"sites": 77,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Tour Eiffel",
+"articles": 177,
+"sites": 83,
+"drame": 0.01,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Pixel",
+"articles": 176,
+"sites": 44,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Togo",
+"articles": 176,
+"sites": 50,
+"drame": 0.05,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Africa Forward",
+"articles": 176,
+"sites": 79,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Cécile Kohler",
+"articles": 175,
+"sites": 71,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Sud-Est",
+"articles": 174,
+"sites": 76,
+"drame": 0.03,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Uvira",
+"articles": 173,
+"sites": 55,
+"drame": 0.01,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Pedro",
+"articles": 173,
+"sites": 90,
+"drame": 0.03,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Barbara Butch",
+"articles": 173,
+"sites": 67,
+"drame": 0.04,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Christian Estrosi",
+"articles": 172,
+"sites": 48,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Marc Bloch",
+"articles": 172,
+"sites": 81,
+"drame": 0.02,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Islande",
+"articles": 172,
+"sites": 90,
+"drame": 0.01,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Jacques Paris",
+"articles": 171,
+"sites": 70,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Bien-être",
+"articles": 170,
+"sites": 78,
+"drame": 0.02,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Kane",
+"articles": 170,
+"sites": 80,
+"drame": 0.31,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Saxe-Anhalt",
+"articles": 169,
+"sites": 85,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Awards",
+"articles": 168,
+"sites": 102,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Nations Unies",
+"articles": 166,
+"sites": 94,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Michael Jackson",
+"articles": 164,
+"sites": 81,
+"drame": 0.02,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Oasis",
+"articles": 164,
+"sites": 75,
+"drame": 0.02,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Panthéon",
+"articles": 163,
+"sites": 80,
+"drame": 0.04,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Genevard",
+"articles": 162,
+"sites": 55,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "C B",
+"articles": 162,
+"sites": 11,
+"drame": 0.09,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Saint-Laurent",
+"articles": 162,
+"sites": 63,
+"drame": 0.12,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Académie",
+"articles": 162,
+"sites": 92,
+"drame": 0.01,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Eric Ciotti",
+"articles": 162,
+"sites": 55,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Alès",
+"articles": 162,
+"sites": 47,
+"drame": 0.17,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Franco",
+"articles": 161,
+"sites": 85,
+"drame": 0.04,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Palestine",
+"articles": 160,
+"sites": 88,
+"drame": 0.03,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Alep",
+"articles": 159,
+"sites": 53,
+"drame": 0.08,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "OMC",
+"articles": 159,
+"sites": 70,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Macbook Neo",
+"articles": 159,
+"sites": 45,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "AIE",
+"articles": 159,
+"sites": 87,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Berlinale",
+"articles": 158,
+"sites": 68,
+"drame": 0.01,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Koweït",
+"articles": 157,
+"sites": 70,
+"drame": 0.16,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Directeur Général",
+"articles": 156,
+"sites": 80,
+"drame": 0.01,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Assad",
+"articles": 156,
+"sites": 83,
+"drame": 0.01,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "A69",
+"articles": 156,
+"sites": 61,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Leyen",
+"articles": 156,
+"sites": 85,
+"drame": 0.02,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Kabila",
+"articles": 156,
+"sites": 55,
+"drame": 0.01,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Pacifique",
+"articles": 156,
+"sites": 83,
+"drame": 0.05,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "BRICS",
+"articles": 155,
+"sites": 85,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Galaxy S26",
+"articles": 154,
+"sites": 35,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Championnats d'Europe",
+"articles": 154,
+"sites": 36,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Loi de Finances",
+"articles": 153,
+"sites": 77,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Mac",
+"articles": 153,
+"sites": 40,
+"drame": 0.01,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Autriche",
+"articles": 153,
+"sites": 77,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Légion",
+"articles": 153,
+"sites": 88,
+"drame": 0.02,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "BTS",
+"articles": 153,
+"sites": 72,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Somaliland",
+"articles": 152,
+"sites": 83,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Angèle",
+"articles": 151,
+"sites": 60,
+"drame": 0.02,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Guéant",
+"articles": 151,
+"sites": 66,
+"drame": 0.01,
+"mois": "2026-04",
+"attente": "Souvent cité avec des mots de justice ou de drame (80 % des titres sur l'année)"
+},
+{
+"nom": "Witkoff",
+"articles": 150,
+"sites": 67,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Alpes-Maritimes",
+"articles": 150,
+"sites": 22,
+"drame": 0.24,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "François Legault",
+"articles": 150,
+"sites": 48,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Albanie",
+"articles": 150,
+"sites": 63,
+"drame": 0.01,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Cap Ferret",
+"articles": 150,
+"sites": 65,
+"drame": 0.02,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "CPI",
+"articles": 149,
+"sites": 90,
+"drame": 0.13,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Golden Globes",
+"articles": 149,
+"sites": 87,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Beckham",
+"articles": 149,
+"sites": 59,
+"drame": 0.01,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Bally Bagayoko",
+"articles": 149,
+"sites": 68,
+"drame": 0.02,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "US Open",
+"articles": 149,
+"sites": 37,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Villeneuve",
+"articles": 148,
+"sites": 43,
+"drame": 0.03,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Honduras",
+"articles": 147,
+"sites": 62,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Union Africaine",
+"articles": 147,
+"sites": 69,
+"drame": 0.02,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Elite",
+"articles": 147,
+"sites": 62,
+"drame": 0.02,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Sommet du G7",
+"articles": 147,
+"sites": 79,
+"drame": 0.02,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Oscar",
+"articles": 146,
+"sites": 76,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Delcy Rodríguez",
+"articles": 145,
+"sites": 80,
+"drame": 0.07,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Amélie de Montchalin",
+"articles": 145,
+"sites": 59,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Toy Story",
+"articles": 145,
+"sites": 72,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Meloni",
+"articles": 144,
+"sites": 77,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Rafah",
+"articles": 144,
+"sites": 76,
+"drame": 0.07,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Croisette",
+"articles": 144,
+"sites": 69,
+"drame": 0.01,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Vingegaard",
+"articles": 144,
+"sites": 36,
+"drame": 0.02,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Chelsea",
+"articles": 143,
+"sites": 53,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Roche",
+"articles": 142,
+"sites": 44,
+"drame": 0.02,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Cdiscount",
+"articles": 142,
+"sites": 18,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Tim Cook",
+"articles": 142,
+"sites": 93,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Macklemore",
+"articles": 142,
+"sites": 56,
+"drame": 0.01,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "George Clooney",
+"articles": 141,
+"sites": 67,
+"drame": 0.06,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Diana",
+"articles": 141,
+"sites": 48,
+"drame": 0.22,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "G20",
+"articles": 141,
+"sites": 75,
+"drame": 0.01,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Prada",
+"articles": 140,
+"sites": 78,
+"drame": 0.01,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Chypre",
+"articles": 139,
+"sites": 63,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Roubaix",
+"articles": 139,
+"sites": 58,
+"drame": 0.18,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Bab",
+"articles": 139,
+"sites": 74,
+"drame": 0.02,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Toyota",
+"articles": 138,
+"sites": 62,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Sony",
+"articles": 138,
+"sites": 53,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Joël Guerriau",
+"articles": 138,
+"sites": 58,
+"drame": 0.04,
+"mois": "2026-01",
+"attente": "Souvent cité avec des mots de justice ou de drame (75 % des titres sur l'année)"
+},
+{
+"nom": "Taylor Swift",
+"articles": 138,
+"sites": 62,
+"drame": 0.02,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Monroe",
+"articles": 138,
+"sites": 59,
+"drame": 0.02,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Golfe",
+"articles": 138,
+"sites": 44,
+"drame": 0.02,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Tivaouane",
+"articles": 138,
+"sites": 11,
+"drame": 0.14,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Traoré",
+"articles": 137,
+"sites": 40,
+"drame": 0.07,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Kharg",
+"articles": 137,
+"sites": 76,
+"drame": 0.02,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Caraïbes",
+"articles": 136,
+"sites": 69,
+"drame": 0.07,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Timothée Chalamet",
+"articles": 136,
+"sites": 53,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Ambre",
+"articles": 136,
+"sites": 50,
+"drame": 0.01,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Villepinte",
+"articles": 136,
+"sites": 39,
+"drame": 0.0,
+"mois": "2026-03",
+"attente": "Souvent cité avec des mots de justice ou de drame (61 % des titres sur l'année)"
+},
+{
+"nom": "Islamabad",
+"articles": 136,
+"sites": 72,
+"drame": 0.01,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "ANTS",
+"articles": 136,
+"sites": 74,
+"drame": 0.14,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Jésus",
+"articles": 135,
+"sites": 79,
+"drame": 0.02,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "VivaTech",
+"articles": 135,
+"sites": 77,
+"drame": 0.01,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "MaPrimeRenov'",
+"articles": 134,
+"sites": 50,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Gamou",
+"articles": 134,
+"sites": 12,
+"drame": 0.07,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "A320",
+"articles": 133,
+"sites": 78,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Brest",
+"articles": 133,
+"sites": 44,
+"drame": 0.04,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Grégory Doucet",
+"articles": 133,
+"sites": 32,
+"drame": 0.01,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Jordanie",
+"articles": 133,
+"sites": 57,
+"drame": 0.21,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Altman",
+"articles": 133,
+"sites": 69,
+"drame": 0.03,
+"mois": "2026-04",
+"attente": "Souvent cité avec des mots de justice ou de drame (32 % des titres sur l'année)"
+},
+{
+"nom": "Saint-Pierre-et-Miquelon",
+"articles": 133,
+"sites": 66,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Tokyo",
+"articles": 132,
+"sites": 82,
+"drame": 0.2,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "IGPN",
+"articles": 132,
+"sites": 41,
+"drame": 0.21,
+"mois": "2026-10",
+"attente": "Souvent cité avec des mots de justice ou de drame (37 % des titres sur l'année)"
+},
+{
+"nom": "Takata",
+"articles": 131,
+"sites": 52,
+"drame": 0.17,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Cizeron",
+"articles": 131,
+"sites": 44,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Huawei",
+"articles": 131,
+"sites": 59,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Revolut",
+"articles": 131,
+"sites": 64,
+"drame": 0.09,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Greg Guillotin",
+"articles": 131,
+"sites": 50,
+"drame": 0.07,
+"mois": "2026-09",
+"attente": "Souvent cité avec des mots de justice ou de drame (42 % des titres sur l'année)"
+},
+{
+"nom": "Oslo",
+"articles": 130,
+"sites": 66,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Léa Salamé",
+"articles": 130,
+"sites": 62,
+"drame": 0.01,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Rihanna",
+"articles": 130,
+"sites": 67,
+"drame": 0.17,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "LaGuardia",
+"articles": 130,
+"sites": 81,
+"drame": 0.18,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Jean Imbert",
+"articles": 130,
+"sites": 56,
+"drame": 0.01,
+"mois": "2026-08",
+"attente": "Souvent cité avec des mots de justice ou de drame (54 % des titres sur l'année)"
+},
+{
+"nom": "Sainte-Barbe",
+"articles": 129,
+"sites": 32,
+"drame": 0.01,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Vuelta",
+"articles": 129,
+"sites": 33,
+"drame": 0.01,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Spotify",
+"articles": 128,
+"sites": 64,
+"drame": 0.01,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Tel-Aviv",
+"articles": 128,
+"sites": 66,
+"drame": 0.15,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Bourges",
+"articles": 128,
+"sites": 44,
+"drame": 0.02,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Philippe Brun",
+"articles": 128,
+"sites": 52,
+"drame": 0.01,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Sydney",
+"articles": 127,
+"sites": 62,
+"drame": 0.19,
+"mois": "2026-01",
+"attente": "Souvent cité avec des mots de justice ou de drame (59 % des titres sur l'année)"
+},
+{
+"nom": "Ségolène Royal",
+"articles": 127,
+"sites": 54,
+"drame": 0.01,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Jérusalem",
+"articles": 127,
+"sites": 71,
+"drame": 0.04,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Lufthansa",
+"articles": 127,
+"sites": 61,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Coachella",
+"articles": 127,
+"sites": 63,
+"drame": 0.05,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "NBA",
+"articles": 127,
+"sites": 55,
+"drame": 0.01,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "MMA",
+"articles": 127,
+"sites": 63,
+"drame": 0.05,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Couvre-feux",
+"articles": 127,
+"sites": 79,
+"drame": 0.01,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Pablo Rodriguez",
+"articles": 126,
+"sites": 27,
+"drame": 0.01,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Gezani",
+"articles": 126,
+"sites": 40,
+"drame": 0.25,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Lafarge",
+"articles": 125,
+"sites": 79,
+"drame": 0.0,
+"mois": "2026-04",
+"attente": "Souvent cité avec des mots de justice ou de drame (46 % des titres sur l'année)"
+},
+{
+"nom": "Duplomb",
+"articles": 125,
+"sites": 67,
+"drame": 0.01,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Fournier Beaudry",
+"articles": 125,
+"sites": 42,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Opep",
+"articles": 125,
+"sites": 87,
+"drame": 0.01,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Giro",
+"articles": 125,
+"sites": 16,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Swatch",
+"articles": 125,
+"sites": 69,
+"drame": 0.01,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Decathlon",
+"articles": 125,
+"sites": 47,
+"drame": 0.01,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Hitler",
+"articles": 125,
+"sites": 64,
+"drame": 0.0,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Télévisions",
+"articles": 124,
+"sites": 62,
+"drame": 0.01,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Auvergne-Rhône-Alpes",
+"articles": 124,
+"sites": 36,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Leonardo",
+"articles": 124,
+"sites": 72,
+"drame": 0.26,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Top Chef",
+"articles": 124,
+"sites": 45,
+"drame": 0.01,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "EasyJet",
+"articles": 124,
+"sites": 53,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Brexit",
+"articles": 124,
+"sites": 70,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Bavi",
+"articles": 124,
+"sites": 58,
+"drame": 0.14,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Sri Lanka",
+"articles": 123,
+"sites": 61,
+"drame": 0.29,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Capgemini",
+"articles": 123,
+"sites": 62,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Benoît Payan",
+"articles": 123,
+"sites": 45,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Takaichi",
+"articles": 123,
+"sites": 64,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Koh-Lanta",
+"articles": 123,
+"sites": 31,
+"drame": 0.01,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Bataille de Gaulle",
+"articles": 123,
+"sites": 52,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Mythos",
+"articles": 123,
+"sites": 57,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Spielberg",
+"articles": 123,
+"sites": 61,
+"drame": 0.01,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Cap-Vert",
+"articles": 122,
+"sites": 69,
+"drame": 0.04,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Grande Boucle",
+"articles": 122,
+"sites": 28,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Vatican",
+"articles": 121,
+"sites": 71,
+"drame": 0.03,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Barrot",
+"articles": 121,
+"sites": 62,
+"drame": 0.03,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Belfast",
+"articles": 121,
+"sites": 59,
+"drame": 0.14,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Charles Sapin",
+"articles": 121,
+"sites": 49,
+"drame": 0.01,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Sibérie",
+"articles": 121,
+"sites": 58,
+"drame": 0.3,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Santé Publique",
+"articles": 120,
+"sites": 75,
+"drame": 0.05,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Bétharram",
+"articles": 120,
+"sites": 59,
+"drame": 0.3,
+"mois": "2026-06",
+"attente": "Souvent cité avec des mots de justice ou de drame (38 % des titres sur l'année)"
+},
+{
+"nom": "Narges Mohammadi",
+"articles": 119,
+"sites": 63,
+"drame": 0.26,
+"mois": "2026-05",
+"attente": "Souvent cité avec des mots de justice ou de drame (43 % des titres sur l'année)"
+},
+{
+"nom": "Dembélé",
+"articles": 119,
+"sites": 50,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Brazzaville",
+"articles": 119,
+"sites": 37,
+"drame": 0.01,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Lucie Bernardoni",
+"articles": 119,
+"sites": 46,
+"drame": 0.01,
+"mois": "2026-04",
+"attente": "Souvent cité avec des mots de justice ou de drame (31 % des titres sur l'année)"
+},
+{
+"nom": "Mitterrand",
+"articles": 118,
+"sites": 58,
+"drame": 0.26,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Mette-Marit",
+"articles": 118,
+"sites": 48,
+"drame": 0.17,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "COP17",
+"articles": 118,
+"sites": 78,
+"drame": 0.02,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Fermetures",
+"articles": 117,
+"sites": 40,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Hinaupoko Devèze",
+"articles": 117,
+"sites": 62,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "EDF",
+"articles": 117,
+"sites": 60,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Sanary-sur-Mer",
+"articles": 117,
+"sites": 47,
+"drame": 0.32,
+"mois": "2026-02",
+"attente": "Souvent cité avec des mots de justice ou de drame (44 % des titres sur l'année)"
+},
+{
+"nom": "Wadagni",
+"articles": 117,
+"sites": 57,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Monique Barbut",
+"articles": 117,
+"sites": 56,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Pluie-inondation",
+"articles": 116,
+"sites": 35,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Drainville",
+"articles": 116,
+"sites": 27,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Guillaume Pley",
+"articles": 116,
+"sites": 49,
+"drame": 0.01,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Tahiti",
+"articles": 115,
+"sites": 72,
+"drame": 0.04,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Séoul",
+"articles": 115,
+"sites": 57,
+"drame": 0.01,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Épiphanie",
+"articles": 115,
+"sites": 59,
+"drame": 0.01,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Courchevel",
+"articles": 115,
+"sites": 61,
+"drame": 0.06,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Sandrine Josso",
+"articles": 115,
+"sites": 45,
+"drame": 0.03,
+"mois": "2026-01",
+"attente": "Souvent cité avec des mots de justice ou de drame (68 % des titres sur l'année)"
+},
+{
+"nom": "Loto",
+"articles": 115,
+"sites": 49,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Fagnes",
+"articles": 115,
+"sites": 27,
+"drame": 0.02,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Olivier Faure",
+"articles": 114,
+"sites": 56,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Charlevoix",
+"articles": 114,
+"sites": 24,
+"drame": 0.03,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Pokémon",
+"articles": 114,
+"sites": 61,
+"drame": 0.01,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Sebta",
+"articles": 114,
+"sites": 18,
+"drame": 0.04,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Leipzig",
+"articles": 114,
+"sites": 56,
+"drame": 0.02,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Emily",
+"articles": 113,
+"sites": 61,
+"drame": 0.01,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "OQTF",
+"articles": 113,
+"sites": 39,
+"drame": 0.14,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Balogun",
+"articles": 113,
+"sites": 56,
+"drame": 0.01,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Gordie-Howe",
+"articles": 113,
+"sites": 20,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "El Mansouri",
+"articles": 113,
+"sites": 33,
+"drame": 0.0,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Miss Provence",
+"articles": 112,
+"sites": 47,
+"drame": 0.02,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Siri",
+"articles": 112,
+"sites": 50,
+"drame": 0.01,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Mont-Blanc",
+"articles": 112,
+"sites": 55,
+"drame": 0.23,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Crédit Agricole",
+"articles": 111,
+"sites": 59,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Hidalgo",
+"articles": 111,
+"sites": 51,
+"drame": 0.03,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Lindsey Vonn",
+"articles": 111,
+"sites": 40,
+"drame": 0.06,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Fort Boyard",
+"articles": 111,
+"sites": 29,
+"drame": 0.01,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Virginie Efira",
+"articles": 111,
+"sites": 40,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Navi Pillay",
+"articles": 111,
+"sites": 85,
+"drame": 0.01,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Somalie",
+"articles": 110,
+"sites": 80,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Nouvelle-Calédonie",
+"articles": 110,
+"sites": 42,
+"drame": 0.21,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Nouvelle Vague",
+"articles": 110,
+"sites": 80,
+"drame": 0.03,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Ursula",
+"articles": 110,
+"sites": 69,
+"drame": 0.03,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Rafale",
+"articles": 110,
+"sites": 55,
+"drame": 0.01,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Ouattara",
+"articles": 109,
+"sites": 54,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Thierry Breton",
+"articles": 109,
+"sites": 78,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "A64",
+"articles": 109,
+"sites": 43,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Porsche",
+"articles": 109,
+"sites": 54,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "François Bayrou",
+"articles": 109,
+"sites": 43,
+"drame": 0.04,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Mamdani",
+"articles": 109,
+"sites": 75,
+"drame": 0.02,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Adriana Karembeu",
+"articles": 109,
+"sites": 38,
+"drame": 0.01,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Saint-Sylvestre",
+"articles": 108,
+"sites": 63,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Émirats Arabes Unis",
+"articles": 108,
+"sites": 71,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Atlas",
+"articles": 108,
+"sites": 61,
+"drame": 0.02,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Mulhouse",
+"articles": 108,
+"sites": 28,
+"drame": 0.04,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Addis-Abeba",
+"articles": 108,
+"sites": 49,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Puy",
+"articles": 108,
+"sites": 33,
+"drame": 0.06,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Azerbaïdjan",
+"articles": 107,
+"sites": 60,
+"drame": 0.01,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Panama",
+"articles": 107,
+"sites": 65,
+"drame": 0.02,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "House",
+"articles": 107,
+"sites": 58,
+"drame": 0.02,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Fribourg",
+"articles": 106,
+"sites": 16,
+"drame": 0.02,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Bernard Arnault",
+"articles": 106,
+"sites": 59,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "NAZA",
+"articles": 106,
+"sites": 54,
+"drame": 0.05,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Citroën",
+"articles": 106,
+"sites": 53,
+"drame": 0.01,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "UBS",
+"articles": 105,
+"sites": 21,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "MAE",
+"articles": 105,
+"sites": 39,
+"drame": 0.05,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Bercy",
+"articles": 105,
+"sites": 50,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Enfoirés",
+"articles": 105,
+"sites": 41,
+"drame": 0.01,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Narumi",
+"articles": 105,
+"sites": 23,
+"drame": 0.31,
+"mois": "2026-03",
+"attente": "Souvent cité avec des mots de justice ou de drame (96 % des titres sur l'année)"
+},
+{
+"nom": "Arles",
+"articles": 105,
+"sites": 33,
+"drame": 0.02,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Lightning",
+"articles": 105,
+"sites": 18,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Nagui",
+"articles": 105,
+"sites": 45,
+"drame": 0.09,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Tatiana Silva",
+"articles": 105,
+"sites": 39,
+"drame": 0.03,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Ankara",
+"articles": 105,
+"sites": 59,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Talon",
+"articles": 104,
+"sites": 67,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Menton",
+"articles": 104,
+"sites": 38,
+"drame": 0.08,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Singapour",
+"articles": 104,
+"sites": 61,
+"drame": 0.0,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Prince Harry",
+"articles": 104,
+"sites": 54,
+"drame": 0.02,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Bouygues Telecom",
+"articles": 104,
+"sites": 60,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Parkinson",
+"articles": 104,
+"sites": 56,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Andes",
+"articles": 104,
+"sites": 64,
+"drame": 0.06,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Marche des Fiertés",
+"articles": 104,
+"sites": 46,
+"drame": 0.02,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Fête des Pères",
+"articles": 104,
+"sites": 60,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Evenepoel",
+"articles": 104,
+"sites": 34,
+"drame": 0.01,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Grand Frais",
+"articles": 103,
+"sites": 50,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Sainte-Anne",
+"articles": 103,
+"sites": 39,
+"drame": 0.08,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Ary Abittan",
+"articles": 103,
+"sites": 48,
+"drame": 0.08,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Tanger",
+"articles": 103,
+"sites": 22,
+"drame": 0.03,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Shakira",
+"articles": 103,
+"sites": 67,
+"drame": 0.01,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Aston Villa",
+"articles": 103,
+"sites": 47,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Santa",
+"articles": 102,
+"sites": 58,
+"drame": 0.04,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Quai d'Orsay",
+"articles": 102,
+"sites": 55,
+"drame": 0.15,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Angola",
+"articles": 102,
+"sites": 53,
+"drame": 0.05,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Paul Biya",
+"articles": 102,
+"sites": 39,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Brent",
+"articles": 102,
+"sites": 43,
+"drame": 0.01,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Ituri",
+"articles": 102,
+"sites": 30,
+"drame": 0.09,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Croatie",
+"articles": 102,
+"sites": 60,
+"drame": 0.21,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "PAM",
+"articles": 102,
+"sites": 47,
+"drame": 0.01,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Ras-le-bol",
+"articles": 102,
+"sites": 58,
+"drame": 0.02,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Acte II",
+"articles": 102,
+"sites": 50,
+"drame": 0.01,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Wallonie",
+"articles": 101,
+"sites": 9,
+"drame": 0.02,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Milei",
+"articles": 101,
+"sites": 65,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "John Ternus",
+"articles": 101,
+"sites": 67,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Samuel Paty",
+"articles": 101,
+"sites": 49,
+"drame": 0.21,
+"mois": "2026-05",
+"attente": "Souvent cité avec des mots de justice ou de drame (60 % des titres sur l'année)"
+},
+{
+"nom": "Marion Cotillard",
+"articles": 101,
+"sites": 45,
+"drame": 0.03,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Fête des Lumières",
+"articles": 100,
+"sites": 45,
+"drame": 0.06,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Alstom",
+"articles": 100,
+"sites": 47,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Lactalis",
+"articles": 100,
+"sites": 67,
+"drame": 0.02,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "CIA",
+"articles": 100,
+"sites": 58,
+"drame": 0.04,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Banque Mondiale",
+"articles": 100,
+"sites": 56,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Obama",
+"articles": 100,
+"sites": 56,
+"drame": 0.02,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Coco",
+"articles": 100,
+"sites": 66,
+"drame": 0.01,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Emmanuel Moulin",
+"articles": 100,
+"sites": 55,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Grogu",
+"articles": 100,
+"sites": 56,
+"drame": 0.01,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Espriella",
+"articles": 100,
+"sites": 59,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Assomption",
+"articles": 100,
+"sites": 59,
+"drame": 0.01,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Calendrier de l'Avent",
+"articles": 100,
+"sites": 48,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Damas",
+"articles": 99,
+"sites": 44,
+"drame": 0.01,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Danone",
+"articles": 99,
+"sites": 58,
+"drame": 0.03,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Ingrid",
+"articles": 99,
+"sites": 51,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Sinners",
+"articles": 99,
+"sites": 60,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Tapisserie de Bayeux",
+"articles": 99,
+"sites": 53,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Alpes-de-Haute-Provence",
+"articles": 98,
+"sites": 14,
+"drame": 0.2,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Bangladesh",
+"articles": 98,
+"sites": 52,
+"drame": 0.03,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Cie",
+"articles": 98,
+"sites": 35,
+"drame": 0.13,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Stronach",
+"articles": 98,
+"sites": 12,
+"drame": 0.13,
+"mois": "2026-02",
+"attente": "Souvent cité avec des mots de justice ou de drame (72 % des titres sur l'année)"
+},
+{
+"nom": "Karine Le Marchand",
+"articles": 98,
+"sites": 21,
+"drame": 0.01,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Proche-Orient",
+"articles": 98,
+"sites": 28,
+"drame": 0.14,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Mask Singer",
+"articles": 98,
+"sites": 22,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Comores",
+"articles": 97,
+"sites": 57,
+"drame": 0.02,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Amsterdam",
+"articles": 97,
+"sites": 68,
+"drame": 0.08,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Narbonne",
+"articles": 97,
+"sites": 40,
+"drame": 0.29,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Marsupilami",
+"articles": 97,
+"sites": 53,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Arctique",
+"articles": 97,
+"sites": 62,
+"drame": 0.01,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Équateur",
+"articles": 97,
+"sites": 59,
+"drame": 0.05,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Bosnie",
+"articles": 97,
+"sites": 58,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Protection Civile",
+"articles": 97,
+"sites": 48,
+"drame": 0.06,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "PHP",
+"articles": 97,
+"sites": 60,
+"drame": 0.0,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Mozambique",
+"articles": 96,
+"sites": 54,
+"drame": 0.02,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Perrier",
+"articles": 96,
+"sites": 51,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Doums",
+"articles": 96,
+"sites": 43,
+"drame": 0.01,
+"mois": "2026-01",
+"attente": "Souvent cité avec des mots de justice ou de drame (68 % des titres sur l'année)"
+},
+{
+"nom": "GRC",
+"articles": 96,
+"sites": 19,
+"drame": 0.12,
+"mois": "2026-02",
+"attente": "Souvent cité avec des mots de justice ou de drame (35 % des titres sur l'année)"
+},
+{
+"nom": "PEQ",
+"articles": 96,
+"sites": 29,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Burger King",
+"articles": 96,
+"sites": 49,
+"drame": 0.05,
+"mois": "2026-02",
+"attente": "Souvent cité avec des mots de justice ou de drame (34 % des titres sur l'année)"
+},
+{
+"nom": "VTT",
+"articles": 96,
+"sites": 45,
+"drame": 0.08,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Everest",
+"articles": 96,
+"sites": 51,
+"drame": 0.1,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Santé Hantavirus",
+"articles": 96,
+"sites": 11,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Saint-Pétersbourg",
+"articles": 96,
+"sites": 60,
+"drame": 0.04,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Léon Marchand",
+"articles": 96,
+"sites": 39,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "LeBlanc",
+"articles": 96,
+"sites": 23,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Pascal Praud",
+"articles": 95,
+"sites": 39,
+"drame": 0.03,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Windsor",
+"articles": 95,
+"sites": 63,
+"drame": 0.02,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Kaolack",
+"articles": 95,
+"sites": 11,
+"drame": 0.12,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Backrooms",
+"articles": 95,
+"sites": 52,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Fibre Excellence",
+"articles": 95,
+"sites": 24,
+"drame": 0.02,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Travis Kelce",
+"articles": 95,
+"sites": 49,
+"drame": 0.01,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Allocation",
+"articles": 95,
+"sites": 63,
+"drame": 0.01,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Muse",
+"articles": 95,
+"sites": 47,
+"drame": 0.01,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Tennessee",
+"articles": 95,
+"sites": 56,
+"drame": 0.2,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Chido",
+"articles": 94,
+"sites": 46,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Nord-Est",
+"articles": 94,
+"sites": 60,
+"drame": 0.06,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "FNSEA",
+"articles": 94,
+"sites": 47,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "ZFE",
+"articles": 94,
+"sites": 57,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Dunkerque",
+"articles": 94,
+"sites": 50,
+"drame": 0.03,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Sébastien Delogu",
+"articles": 94,
+"sites": 44,
+"drame": 0.01,
+"mois": "2026-08",
+"attente": "Souvent cité avec des mots de justice ou de drame (36 % des titres sur l'année)"
+},
+{
+"nom": "Sabres",
+"articles": 94,
+"sites": 21,
+"drame": 0.01,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Raul Castro",
+"articles": 94,
+"sites": 61,
+"drame": 0.08,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Eurosatory",
+"articles": 94,
+"sites": 50,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "AliExpress",
+"articles": 94,
+"sites": 73,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Duhaime",
+"articles": 94,
+"sites": 23,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Bresse",
+"articles": 93,
+"sites": 21,
+"drame": 0.02,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Eurostar",
+"articles": 93,
+"sites": 58,
+"drame": 0.01,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "CSG",
+"articles": 93,
+"sites": 53,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "S P",
+"articles": 93,
+"sites": 56,
+"drame": 0.01,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Powell",
+"articles": 93,
+"sites": 51,
+"drame": 0.01,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "ArcelorMittal",
+"articles": 93,
+"sites": 42,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "GNL",
+"articles": 93,
+"sites": 44,
+"drame": 0.01,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Xavier Dupont de Ligonnès",
+"articles": 93,
+"sites": 53,
+"drame": 0.21,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Edgar Morin",
+"articles": 93,
+"sites": 71,
+"drame": 0.19,
+"mois": "2026-06",
+"attente": "Souvent cité avec des mots de justice ou de drame (43 % des titres sur l'année)"
+},
+{
+"nom": "Olise",
+"articles": 93,
+"sites": 29,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Secret Story",
+"articles": 93,
+"sites": 12,
+"drame": 0.02,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Colmar",
+"articles": 93,
+"sites": 20,
+"drame": 0.02,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Kiiraay",
+"articles": 93,
+"sites": 14,
+"drame": 0.01,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Léna Situations",
+"articles": 93,
+"sites": 49,
+"drame": 0.08,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Parti Québécois",
+"articles": 93,
+"sites": 24,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Fashion Week",
+"articles": 92,
+"sites": 38,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "ACEUM",
+"articles": 92,
+"sites": 23,
+"drame": 0.03,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Mecque",
+"articles": 92,
+"sites": 60,
+"drame": 0.04,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "APR",
+"articles": 92,
+"sites": 14,
+"drame": 0.01,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Renoir",
+"articles": 92,
+"sites": 41,
+"drame": 0.0,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "PLQ",
+"articles": 91,
+"sites": 24,
+"drame": 0.03,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Lorient",
+"articles": 91,
+"sites": 21,
+"drame": 0.04,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Pierre Niney",
+"articles": 91,
+"sites": 49,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Brahim Diaz",
+"articles": 91,
+"sites": 31,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Hautes-Alpes",
+"articles": 91,
+"sites": 23,
+"drame": 0.12,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "FSF",
+"articles": 91,
+"sites": 15,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Sherbrooke",
+"articles": 91,
+"sites": 20,
+"drame": 0.09,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Habib Beye",
+"articles": 91,
+"sites": 24,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Bournazel",
+"articles": 91,
+"sites": 42,
+"drame": 0.02,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Jeremy Hansen",
+"articles": 91,
+"sites": 26,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Athènes",
+"articles": 91,
+"sites": 48,
+"drame": 0.17,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Duralex",
+"articles": 91,
+"sites": 51,
+"drame": 0.0,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Xbox",
+"articles": 91,
+"sites": 28,
+"drame": 0.0,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Abelardo",
+"articles": 91,
+"sites": 58,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Pomas",
+"articles": 91,
+"sites": 53,
+"drame": 0.02,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Astra",
+"articles": 91,
+"sites": 47,
+"drame": 0.02,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Casamance",
+"articles": 90,
+"sites": 20,
+"drame": 0.03,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Zambie",
+"articles": 90,
+"sites": 48,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Doha",
+"articles": 90,
+"sites": 56,
+"drame": 0.04,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Piton",
+"articles": 90,
+"sites": 39,
+"drame": 0.05,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Medef",
+"articles": 90,
+"sites": 45,
+"drame": 0.01,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Nord-Ouest",
+"articles": 90,
+"sites": 59,
+"drame": 0.17,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Bell",
+"articles": 90,
+"sites": 34,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Beaujolais",
+"articles": 90,
+"sites": 35,
+"drame": 0.28,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "ZEvent",
+"articles": 90,
+"sites": 59,
+"drame": 0.01,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Katie Zacharia",
+"articles": 90,
+"sites": 48,
+"drame": 0.0,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Fabergé",
+"articles": 89,
+"sites": 53,
+"drame": 0.0,
+"mois": "2025-12",
+"attente": "Souvent cité avec des mots de justice ou de drame (31 % des titres sur l'année)"
+},
+{
+"nom": "Antibes",
+"articles": 89,
+"sites": 35,
+"drame": 0.06,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Arcachon",
+"articles": 89,
+"sites": 34,
+"drame": 0.04,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Kemi Seba",
+"articles": 89,
+"sites": 45,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Molières",
+"articles": 89,
+"sites": 56,
+"drame": 0.02,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Ushuaïa",
+"articles": 89,
+"sites": 46,
+"drame": 0.02,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Laëtitia R",
+"articles": 89,
+"sites": 33,
+"drame": 0.21,
+"mois": "2026-05",
+"attente": "Souvent cité avec des mots de justice ou de drame (72 % des titres sur l'année)"
+},
+{
+"nom": "Zverev",
+"articles": 89,
+"sites": 46,
+"drame": 0.01,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Hervé Renard",
+"articles": 89,
+"sites": 43,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Bison Futé",
+"articles": 89,
+"sites": 33,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Xenia Fedorova",
+"articles": 89,
+"sites": 49,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "GPT-6",
+"articles": 89,
+"sites": 46,
+"drame": 0.02,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "STM",
+"articles": 88,
+"sites": 19,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Sanofi",
+"articles": 88,
+"sites": 37,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Miss Aquitaine",
+"articles": 88,
+"sites": 41,
+"drame": 0.04,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "José Antonio Kast",
+"articles": 88,
+"sites": 68,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Charlie Hebdo",
+"articles": 88,
+"sites": 55,
+"drame": 0.27,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Sassou Nguesso",
+"articles": 88,
+"sites": 46,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Choose",
+"articles": 88,
+"sites": 77,
+"drame": 0.01,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Erdogan",
+"articles": 88,
+"sites": 55,
+"drame": 0.01,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "UEFA",
+"articles": 88,
+"sites": 49,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Matisse",
+"articles": 87,
+"sites": 55,
+"drame": 0.01,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Copenhague",
+"articles": 87,
+"sites": 67,
+"drame": 0.01,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Fête du Printemps",
+"articles": 87,
+"sites": 18,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Brad Pitt",
+"articles": 87,
+"sites": 48,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "SCAF",
+"articles": 87,
+"sites": 44,
+"drame": 0.14,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Stéphane Plaza",
+"articles": 87,
+"sites": 55,
+"drame": 0.0,
+"mois": "2026-09",
+"attente": "Souvent cité avec des mots de justice ou de drame (45 % des titres sur l'année)"
+},
+{
+"nom": "Martinez",
+"articles": 87,
+"sites": 42,
+"drame": 0.03,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "BBC",
+"articles": 86,
+"sites": 73,
+"drame": 0.01,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Chicago",
+"articles": 86,
+"sites": 50,
+"drame": 0.01,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Carla Bruni",
+"articles": 86,
+"sites": 51,
+"drame": 0.0,
+"mois": "2025-12",
+"attente": "Souvent cité avec des mots de justice ou de drame (32 % des titres sur l'année)"
+},
+{
+"nom": "Polynésie",
+"articles": 86,
+"sites": 35,
+"drame": 0.04,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Madeleine",
+"articles": 86,
+"sites": 41,
+"drame": 0.03,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Boualem Sansal",
+"articles": 86,
+"sites": 60,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Ubisoft",
+"articles": 86,
+"sites": 41,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Costa Rica",
+"articles": 86,
+"sites": 61,
+"drame": 0.04,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Bill Gates",
+"articles": 86,
+"sites": 49,
+"drame": 0.01,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "IMA",
+"articles": 86,
+"sites": 61,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Moulins",
+"articles": 86,
+"sites": 40,
+"drame": 0.31,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Dua Lipa",
+"articles": 86,
+"sites": 42,
+"drame": 0.03,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Disclosure Day",
+"articles": 86,
+"sites": 50,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Pro Max",
+"articles": 86,
+"sites": 29,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Stelco",
+"articles": 86,
+"sites": 16,
+"drame": 0.0,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "BNP Paribas",
+"articles": 85,
+"sites": 32,
+"drame": 0.01,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Paris FC",
+"articles": 85,
+"sites": 19,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Touadéra",
+"articles": 85,
+"sites": 55,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Fournaise",
+"articles": 85,
+"sites": 40,
+"drame": 0.01,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Best",
+"articles": 85,
+"sites": 48,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Sadio Mané",
+"articles": 85,
+"sites": 33,
+"drame": 0.02,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "WEF",
+"articles": 85,
+"sites": 20,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Antarctique",
+"articles": 85,
+"sites": 60,
+"drame": 0.19,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Saint-Patrick",
+"articles": 85,
+"sites": 51,
+"drame": 0.01,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Kidal",
+"articles": 85,
+"sites": 56,
+"drame": 0.09,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "French Days",
+"articles": 85,
+"sites": 23,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "The Mandalorian",
+"articles": 85,
+"sites": 46,
+"drame": 0.01,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Schengen",
+"articles": 85,
+"sites": 65,
+"drame": 0.1,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Ninja",
+"articles": 85,
+"sites": 21,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "APL",
+"articles": 85,
+"sites": 47,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Politico",
+"articles": 85,
+"sites": 43,
+"drame": 0.01,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "CCI",
+"articles": 85,
+"sites": 40,
+"drame": 0.01,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Vucic",
+"articles": 85,
+"sites": 54,
+"drame": 0.0,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Tanzanie",
+"articles": 84,
+"sites": 53,
+"drame": 0.05,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Vaud",
+"articles": 84,
+"sites": 12,
+"drame": 0.05,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Caire",
+"articles": 84,
+"sites": 53,
+"drame": 0.14,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Ajaccio",
+"articles": 84,
+"sites": 38,
+"drame": 0.34,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Hurlevent",
+"articles": 84,
+"sites": 44,
+"drame": 0.01,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Ryan Gosling",
+"articles": 84,
+"sites": 54,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Chikirou",
+"articles": 84,
+"sites": 35,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Picasso",
+"articles": 84,
+"sites": 46,
+"drame": 0.02,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Sophie la Girafe",
+"articles": 84,
+"sites": 45,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Wade",
+"articles": 84,
+"sites": 28,
+"drame": 0.01,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Audemars Piguet",
+"articles": 84,
+"sites": 58,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Yann Barthès",
+"articles": 84,
+"sites": 36,
+"drame": 0.01,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Dragon Ball",
+"articles": 84,
+"sites": 51,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Lincoln",
+"articles": 84,
+"sites": 52,
+"drame": 0.2,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Patrick Vieira",
+"articles": 84,
+"sites": 19,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Social Mobilisation",
+"articles": 84,
+"sites": 9,
+"drame": 0.01,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Hyères",
+"articles": 83,
+"sites": 36,
+"drame": 0.23,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Honda",
+"articles": 83,
+"sites": 45,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Ganito",
+"articles": 83,
+"sites": 36,
+"drame": 0.0,
+"mois": "2026-03",
+"attente": "Souvent cité avec des mots de justice ou de drame (61 % des titres sur l'année)"
+},
+{
+"nom": "Kolda",
+"articles": 83,
+"sites": 14,
+"drame": 0.01,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Saint-Tropez",
+"articles": 83,
+"sites": 36,
+"drame": 0.04,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Oligui Nguema",
+"articles": 83,
+"sites": 25,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Chambéry",
+"articles": 83,
+"sites": 34,
+"drame": 0.3,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Polo",
+"articles": 83,
+"sites": 53,
+"drame": 0.04,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Estrie",
+"articles": 82,
+"sites": 19,
+"drame": 0.14,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Epinal",
+"articles": 82,
+"sites": 30,
+"drame": 0.05,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Marty Supreme",
+"articles": 82,
+"sites": 44,
+"drame": 0.1,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Pierre Poilievre",
+"articles": 82,
+"sites": 16,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "SIAM",
+"articles": 82,
+"sites": 17,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Mimie Mathy",
+"articles": 82,
+"sites": 42,
+"drame": 0.07,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Fabien Roussel",
+"articles": 82,
+"sites": 49,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Guillaume Canet",
+"articles": 82,
+"sites": 37,
+"drame": 0.04,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "James Cameron",
+"articles": 81,
+"sites": 48,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Cyprien",
+"articles": 81,
+"sites": 43,
+"drame": 0.05,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Valais",
+"articles": 81,
+"sites": 20,
+"drame": 0.33,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Thales",
+"articles": 81,
+"sites": 44,
+"drame": 0.02,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Côte d'Azur",
+"articles": 81,
+"sites": 36,
+"drame": 0.02,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Anouk",
+"articles": 81,
+"sites": 20,
+"drame": 0.02,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Harvard",
+"articles": 81,
+"sites": 59,
+"drame": 0.01,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Conférence de Munich",
+"articles": 81,
+"sites": 60,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Bleues",
+"articles": 81,
+"sites": 37,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Madonna",
+"articles": 81,
+"sites": 56,
+"drame": 0.03,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Gilles Lellouche",
+"articles": 81,
+"sites": 50,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Cristian Mungiu",
+"articles": 81,
+"sites": 63,
+"drame": 0.01,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Bolivie",
+"articles": 81,
+"sites": 47,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Alpe d'Huez",
+"articles": 81,
+"sites": 36,
+"drame": 0.01,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Patriot",
+"articles": 81,
+"sites": 41,
+"drame": 0.01,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Guterres",
+"articles": 81,
+"sites": 52,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Miller",
+"articles": 80,
+"sites": 40,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Tebboune",
+"articles": 80,
+"sites": 33,
+"drame": 0.22,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Audi",
+"articles": 80,
+"sites": 52,
+"drame": 0.01,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Ksar El Kébir",
+"articles": 80,
+"sites": 13,
+"drame": 0.02,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "CDI",
+"articles": 80,
+"sites": 41,
+"drame": 0.01,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "LOL",
+"articles": 80,
+"sites": 52,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "NPD",
+"articles": 80,
+"sites": 19,
+"drame": 0.01,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Pâque",
+"articles": 80,
+"sites": 51,
+"drame": 0.04,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Houston",
+"articles": 80,
+"sites": 44,
+"drame": 0.01,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Modène",
+"articles": 80,
+"sites": 55,
+"drame": 0.2,
+"mois": "2026-05",
+"attente": "Souvent cité avec des mots de justice ou de drame (32 % des titres sur l'année)"
+},
+{
+"nom": "Grand Magal",
+"articles": 80,
+"sites": 13,
+"drame": 0.01,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Barcola",
+"articles": 80,
+"sites": 24,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Guatemala",
+"articles": 80,
+"sites": 53,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Nil",
+"articles": 80,
+"sites": 45,
+"drame": 0.08,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "É U",
+"articles": 80,
+"sites": 17,
+"drame": 0.18,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Switch",
+"articles": 79,
+"sites": 28,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "RD Congo",
+"articles": 79,
+"sites": 46,
+"drame": 0.02,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Blois",
+"articles": 79,
+"sites": 38,
+"drame": 0.03,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Lumumba",
+"articles": 79,
+"sites": 38,
+"drame": 0.16,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Société Générale",
+"articles": 79,
+"sites": 45,
+"drame": 0.01,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Redmi Note",
+"articles": 79,
+"sites": 25,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Tiani",
+"articles": 79,
+"sites": 31,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Châteauroux",
+"articles": 79,
+"sites": 32,
+"drame": 0.24,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Tom Félix",
+"articles": 79,
+"sites": 49,
+"drame": 0.25,
+"mois": "2026-02",
+"attente": "Souvent cité avec des mots de justice ou de drame (40 % des titres sur l'année)"
+},
+{
+"nom": "Assurance Maladie",
+"articles": 79,
+"sites": 56,
+"drame": 0.02,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Met Gala",
+"articles": 79,
+"sites": 46,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Shanghai",
+"articles": 79,
+"sites": 55,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Mag",
+"articles": 79,
+"sites": 32,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "abord",
+"articles": 79,
+"sites": 51,
+"drame": 0.01,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Bachar",
+"articles": 78,
+"sites": 49,
+"drame": 0.0,
+"mois": "2025-12",
+"attente": "Souvent cité avec des mots de justice ou de drame (36 % des titres sur l'année)"
+},
+{
+"nom": "Johnny Hallyday",
+"articles": 78,
+"sites": 44,
+"drame": 0.01,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Jimmy Lai",
+"articles": 78,
+"sites": 62,
+"drame": 0.06,
+"mois": "2026-02",
+"attente": "Souvent cité avec des mots de justice ou de drame (47 % des titres sur l'année)"
+},
+{
+"nom": "Reza Pahlavi",
+"articles": 78,
+"sites": 50,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Ghislaine Maxwell",
+"articles": 78,
+"sites": 52,
+"drame": 0.02,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Electro Dépôt",
+"articles": 78,
+"sites": 10,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "LGBT",
+"articles": 78,
+"sites": 52,
+"drame": 0.06,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Demi Moore",
+"articles": 78,
+"sites": 40,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Anéfis",
+"articles": 78,
+"sites": 34,
+"drame": 0.07,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Stéphane Bern",
+"articles": 77,
+"sites": 38,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Zuckerberg",
+"articles": 77,
+"sites": 57,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Seb",
+"articles": 77,
+"sites": 60,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "New START",
+"articles": 77,
+"sites": 54,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Bafta",
+"articles": 77,
+"sites": 55,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Telegram",
+"articles": 77,
+"sites": 61,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Élodie Gossuin",
+"articles": 77,
+"sites": 22,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Fès",
+"articles": 77,
+"sites": 16,
+"drame": 0.01,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Rodez",
+"articles": 77,
+"sites": 11,
+"drame": 0.01,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Augustin",
+"articles": 77,
+"sites": 52,
+"drame": 0.01,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Hurricanes",
+"articles": 77,
+"sites": 21,
+"drame": 0.01,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Sinner",
+"articles": 77,
+"sites": 38,
+"drame": 0.01,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Nigel Farage",
+"articles": 77,
+"sites": 50,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "U18",
+"articles": 77,
+"sites": 30,
+"drame": 0.01,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Etna",
+"articles": 77,
+"sites": 41,
+"drame": 0.08,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Miss Monde",
+"articles": 77,
+"sites": 47,
+"drame": 0.03,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Eden",
+"articles": 77,
+"sites": 39,
+"drame": 0.01,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Semaine Bleue",
+"articles": 77,
+"sites": 29,
+"drame": 0.0,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Misérables",
+"articles": 77,
+"sites": 42,
+"drame": 0.0,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Air Transat",
+"articles": 76,
+"sites": 28,
+"drame": 0.01,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Adèle Exarchopoulos",
+"articles": 76,
+"sites": 47,
+"drame": 0.03,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Nanterre",
+"articles": 76,
+"sites": 42,
+"drame": 0.18,
+"mois": "2026-01",
+"attente": "Souvent cité avec des mots de justice ou de drame (30 % des titres sur l'année)"
+},
+{
+"nom": "Fnac Darty",
+"articles": 76,
+"sites": 62,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Leboncoin",
+"articles": 76,
+"sites": 38,
+"drame": 0.03,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Mbour",
+"articles": 76,
+"sites": 15,
+"drame": 0.13,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Hellfest",
+"articles": 76,
+"sites": 37,
+"drame": 0.01,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "STEG",
+"articles": 76,
+"sites": 10,
+"drame": 0.01,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "IFA",
+"articles": 76,
+"sites": 34,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Sète",
+"articles": 75,
+"sites": 32,
+"drame": 0.03,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "San Francisco",
+"articles": 75,
+"sites": 58,
+"drame": 0.04,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Antilles",
+"articles": 75,
+"sites": 43,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Nike",
+"articles": 75,
+"sites": 28,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Bourgogne-Franche-Comté",
+"articles": 75,
+"sites": 12,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Agirc-Arrco",
+"articles": 75,
+"sites": 31,
+"drame": 0.0,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Museveni",
+"articles": 75,
+"sites": 35,
+"drame": 0.08,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Modi",
+"articles": 75,
+"sites": 47,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Smith",
+"articles": 75,
+"sites": 42,
+"drame": 0.01,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Sagrada Família",
+"articles": 75,
+"sites": 54,
+"drame": 0.02,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Villefranche",
+"articles": 75,
+"sites": 14,
+"drame": 0.02,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Danube",
+"articles": 75,
+"sites": 35,
+"drame": 0.02,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Temu",
+"articles": 74,
+"sites": 58,
+"drame": 0.01,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Kevin Warsh",
+"articles": 74,
+"sites": 42,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Ikea",
+"articles": 74,
+"sites": 42,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "MWC",
+"articles": 74,
+"sites": 40,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Kamel Daoud",
+"articles": 74,
+"sites": 52,
+"drame": 0.0,
+"mois": "2026-04",
+"attente": "Souvent cité avec des mots de justice ou de drame (49 % des titres sur l'année)"
+},
+{
+"nom": "FAMa",
+"articles": 74,
+"sites": 17,
+"drame": 0.03,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Montbéliard",
+"articles": 74,
+"sites": 22,
+"drame": 0.2,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Pachinian",
+"articles": 74,
+"sites": 42,
+"drame": 0.02,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "GPA",
+"articles": 74,
+"sites": 53,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "WestJet",
+"articles": 74,
+"sites": 20,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Fenerbahçe",
+"articles": 74,
+"sites": 27,
+"drame": 0.01,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Fuego",
+"articles": 74,
+"sites": 46,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Senelec",
+"articles": 74,
+"sites": 16,
+"drame": 0.01,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Bâle",
+"articles": 73,
+"sites": 20,
+"drame": 0.16,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Wi-Fi",
+"articles": 73,
+"sites": 36,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Hamnet",
+"articles": 73,
+"sites": 52,
+"drame": 0.18,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Eutelsat",
+"articles": 73,
+"sites": 38,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Bluetooth",
+"articles": 73,
+"sites": 31,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Safran",
+"articles": 73,
+"sites": 38,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Longueuil",
+"articles": 73,
+"sites": 20,
+"drame": 0.17,
+"mois": "2026-02",
+"attente": "Souvent cité avec des mots de justice ou de drame (36 % des titres sur l'année)"
+},
+{
+"nom": "Rosalía",
+"articles": 73,
+"sites": 42,
+"drame": 0.06,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Projet Dernière Chance",
+"articles": 73,
+"sites": 47,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Terrebonne",
+"articles": 73,
+"sites": 24,
+"drame": 0.06,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "MSF",
+"articles": 73,
+"sites": 38,
+"drame": 0.34,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Orion",
+"articles": 73,
+"sites": 41,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Maire de Saint-Denis",
+"articles": 73,
+"sites": 46,
+"drame": 0.03,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Saints de Glace",
+"articles": 73,
+"sites": 33,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Auxerre",
+"articles": 73,
+"sites": 26,
+"drame": 0.22,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Heures du Mans",
+"articles": 73,
+"sites": 36,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Télématin",
+"articles": 73,
+"sites": 26,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Pedersen",
+"articles": 73,
+"sites": 28,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "A400M",
+"articles": 73,
+"sites": 38,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Corbières",
+"articles": 73,
+"sites": 34,
+"drame": 0.02,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Cagnes-sur-Mer",
+"articles": 73,
+"sites": 45,
+"drame": 0.02,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "IVG",
+"articles": 73,
+"sites": 45,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Anneaux de Pouvoir",
+"articles": 73,
+"sites": 23,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Hermès",
+"articles": 72,
+"sites": 50,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Chrome",
+"articles": 72,
+"sites": 30,
+"drame": 0.01,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Zerbi",
+"articles": 72,
+"sites": 28,
+"drame": 0.03,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Theodora",
+"articles": 72,
+"sites": 48,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Saint-Paul",
+"articles": 72,
+"sites": 37,
+"drame": 0.09,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Kyiv",
+"articles": 72,
+"sites": 13,
+"drame": 0.22,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Mauricie",
+"articles": 72,
+"sites": 17,
+"drame": 0.05,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Bygmalion",
+"articles": 72,
+"sites": 51,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Poissy",
+"articles": 72,
+"sites": 54,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "DeepSeek",
+"articles": 72,
+"sites": 60,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Haaland",
+"articles": 72,
+"sites": 46,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Philippe Etchebest",
+"articles": 72,
+"sites": 22,
+"drame": 0.02,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "HLM",
+"articles": 72,
+"sites": 42,
+"drame": 0.02,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Felipe VI",
+"articles": 72,
+"sites": 44,
+"drame": 0.04,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Isaias",
+"articles": 72,
+"sites": 43,
+"drame": 0.32,
+"mois": "2026-10",
+"attente": "Souvent cité avec des mots de justice ou de drame (32 % des titres sur l'année)"
+},
+{
+"nom": "Millions de Consommateurs",
+"articles": 71,
+"sites": 41,
+"drame": 0.11,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Castres",
+"articles": 71,
+"sites": 31,
+"drame": 0.16,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Luis Enrique",
+"articles": 71,
+"sites": 18,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Bridgerton",
+"articles": 71,
+"sites": 35,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Hakimi",
+"articles": 71,
+"sites": 30,
+"drame": 0.07,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Carpentras",
+"articles": 71,
+"sites": 26,
+"drame": 0.01,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "One Piece",
+"articles": 71,
+"sites": 31,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Adèle Haenel",
+"articles": 71,
+"sites": 60,
+"drame": 0.06,
+"mois": "2026-04",
+"attente": "Souvent cité avec des mots de justice ou de drame (52 % des titres sur l'année)"
+},
+{
+"nom": "Radev",
+"articles": 71,
+"sites": 57,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Djokovic",
+"articles": 71,
+"sites": 35,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Galaxy Z Fold",
+"articles": 71,
+"sites": 17,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Ripost",
+"articles": 71,
+"sites": 40,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Mourinho",
+"articles": 71,
+"sites": 16,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "PEL",
+"articles": 70,
+"sites": 36,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "MMDH",
+"articles": 70,
+"sites": 12,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Farba Ngom",
+"articles": 70,
+"sites": 16,
+"drame": 0.02,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Engie",
+"articles": 70,
+"sites": 41,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Saint-Vincent",
+"articles": 70,
+"sites": 27,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Barbie",
+"articles": 70,
+"sites": 50,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Cherbourg",
+"articles": 70,
+"sites": 21,
+"drame": 0.14,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Eramet",
+"articles": 70,
+"sites": 23,
+"drame": 0.02,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Meryl Streep",
+"articles": 70,
+"sites": 43,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Olivier Nora",
+"articles": 70,
+"sites": 32,
+"drame": 0.01,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "F-35",
+"articles": 70,
+"sites": 36,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Véronique Sanson",
+"articles": 70,
+"sites": 43,
+"drame": 0.01,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "African Lion",
+"articles": 70,
+"sites": 21,
+"drame": 0.15,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "CBD",
+"articles": 70,
+"sites": 43,
+"drame": 0.01,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Diables Rouges",
+"articles": 70,
+"sites": 21,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Curaçao",
+"articles": 70,
+"sites": 45,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Pyongyang",
+"articles": 70,
+"sites": 32,
+"drame": 0.0,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Queen",
+"articles": 70,
+"sites": 40,
+"drame": 0.01,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Vaiana",
+"articles": 70,
+"sites": 41,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Tate",
+"articles": 70,
+"sites": 51,
+"drame": 0.04,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Schneider Electric",
+"articles": 70,
+"sites": 42,
+"drame": 0.0,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Beaune",
+"articles": 70,
+"sites": 21,
+"drame": 0.08,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "BHV",
+"articles": 69,
+"sites": 42,
+"drame": 0.01,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "ARP",
+"articles": 69,
+"sites": 19,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Erasmus",
+"articles": 69,
+"sites": 51,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Federica Mogherini",
+"articles": 69,
+"sites": 49,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Mariah Carey",
+"articles": 69,
+"sites": 53,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Laurent Vinatier",
+"articles": 69,
+"sites": 48,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Dax",
+"articles": 69,
+"sites": 13,
+"drame": 0.04,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Saint-Brieuc",
+"articles": 69,
+"sites": 8,
+"drame": 0.03,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "CNIL",
+"articles": 69,
+"sites": 44,
+"drame": 0.03,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Chicoutimi",
+"articles": 69,
+"sites": 24,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Rameaux",
+"articles": 69,
+"sites": 46,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Christ",
+"articles": 69,
+"sites": 50,
+"drame": 0.01,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "DSN",
+"articles": 69,
+"sites": 20,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Dongfeng",
+"articles": 69,
+"sites": 46,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Gravelines",
+"articles": 69,
+"sites": 43,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Cybercab",
+"articles": 69,
+"sites": 51,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Natacha Polony",
+"articles": 69,
+"sites": 50,
+"drame": 0.0,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "PLFSS",
+"articles": 68,
+"sites": 40,
+"drame": 0.01,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Kennedy Center",
+"articles": 68,
+"sites": 37,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Saint-Cyr",
+"articles": 68,
+"sites": 32,
+"drame": 0.03,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Damiba",
+"articles": 68,
+"sites": 36,
+"drame": 0.01,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Ozempic",
+"articles": 68,
+"sites": 46,
+"drame": 0.01,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Florent Pagny",
+"articles": 68,
+"sites": 28,
+"drame": 0.05,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Korité",
+"articles": 68,
+"sites": 15,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Andorre",
+"articles": 68,
+"sites": 40,
+"drame": 0.02,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Bélanger",
+"articles": 68,
+"sites": 24,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Journée de l'Afrique",
+"articles": 68,
+"sites": 42,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Mozart",
+"articles": 68,
+"sites": 52,
+"drame": 0.03,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Keiko Fujimori",
+"articles": 68,
+"sites": 41,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Mbacké",
+"articles": 68,
+"sites": 12,
+"drame": 0.1,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Deauville",
+"articles": 68,
+"sites": 38,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "LBD",
+"articles": 68,
+"sites": 27,
+"drame": 0.07,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Verstappen",
+"articles": 67,
+"sites": 28,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Occident",
+"articles": 67,
+"sites": 45,
+"drame": 0.06,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Akhannouch",
+"articles": 67,
+"sites": 20,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "N É",
+"articles": 67,
+"sites": 12,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Shahed",
+"articles": 67,
+"sites": 32,
+"drame": 0.06,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Tottenham",
+"articles": 67,
+"sites": 27,
+"drame": 0.01,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "USB",
+"articles": 67,
+"sites": 25,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Gitex Africa",
+"articles": 67,
+"sites": 22,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Rio",
+"articles": 67,
+"sites": 46,
+"drame": 0.01,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Vénissieux",
+"articles": 67,
+"sites": 25,
+"drame": 0.05,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Bonnie Tyler",
+"articles": 67,
+"sites": 45,
+"drame": 0.03,
+"mois": "2026-05",
+"attente": "Souvent cité avec des mots de justice ou de drame (38 % des titres sur l'année)"
+},
+{
+"nom": "Peter Jackson",
+"articles": 67,
+"sites": 47,
+"drame": 0.01,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Mexico",
+"articles": 67,
+"sites": 37,
+"drame": 0.01,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Carthage",
+"articles": 67,
+"sites": 13,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Michel Drucker",
+"articles": 67,
+"sites": 22,
+"drame": 0.13,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Comédie-Française",
+"articles": 67,
+"sites": 43,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Demi Vollering",
+"articles": 67,
+"sites": 27,
+"drame": 0.01,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Concorde",
+"articles": 67,
+"sites": 47,
+"drame": 0.01,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Olivier Bouygues",
+"articles": 67,
+"sites": 42,
+"drame": 0.05,
+"mois": "2026-09",
+"attente": "Souvent cité avec des mots de justice ou de drame (72 % des titres sur l'année)"
+},
+{
+"nom": "Bangkok",
+"articles": 67,
+"sites": 48,
+"drame": 0.05,
+"mois": "2026-10",
+"attente": "Souvent cité avec des mots de justice ou de drame (32 % des titres sur l'année)"
+},
+{
+"nom": "Guy Parmelin",
+"articles": 67,
+"sites": 11,
+"drame": 0.01,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Bastille",
+"articles": 67,
+"sites": 39,
+"drame": 0.03,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Gaël Perdriau",
+"articles": 66,
+"sites": 36,
+"drame": 0.0,
+"mois": "2025-12",
+"attente": "Souvent cité avec des mots de justice ou de drame (59 % des titres sur l'année)"
+},
+{
+"nom": "Olivier Minne",
+"articles": 66,
+"sites": 22,
+"drame": 0.01,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Jafar Panahi",
+"articles": 66,
+"sites": 48,
+"drame": 0.0,
+"mois": "2025-12",
+"attente": "Souvent cité avec des mots de justice ou de drame (55 % des titres sur l'année)"
+},
+{
+"nom": "OGM",
+"articles": 66,
+"sites": 53,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Meilleur Pâtissier",
+"articles": 66,
+"sites": 27,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "FDS",
+"articles": 66,
+"sites": 21,
+"drame": 0.03,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Vancouver",
+"articles": 66,
+"sites": 25,
+"drame": 0.02,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Scream",
+"articles": 66,
+"sites": 45,
+"drame": 0.01,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Pierre Palmade",
+"articles": 66,
+"sites": 35,
+"drame": 0.05,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Angine de Poitrine",
+"articles": 66,
+"sites": 22,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Almodóvar",
+"articles": 66,
+"sites": 43,
+"drame": 0.01,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "El Malick Ndiaye",
+"articles": 66,
+"sites": 19,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Agnès Jaoui",
+"articles": 66,
+"sites": 41,
+"drame": 0.07,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Neymar",
+"articles": 66,
+"sites": 30,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Libreville",
+"articles": 66,
+"sites": 16,
+"drame": 0.01,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Guingamp",
+"articles": 66,
+"sites": 10,
+"drame": 0.02,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Lamine Yamal",
+"articles": 66,
+"sites": 33,
+"drame": 0.06,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "SK Hynix",
+"articles": 66,
+"sites": 41,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Ventoux",
+"articles": 66,
+"sites": 37,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Aminata Touré",
+"articles": 66,
+"sites": 10,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Social Blocus",
+"articles": 66,
+"sites": 9,
+"drame": 0.02,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Omar Sy",
+"articles": 66,
+"sites": 46,
+"drame": 0.09,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Sosh",
+"articles": 66,
+"sites": 44,
+"drame": 0.0,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Mandela",
+"articles": 66,
+"sites": 35,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Abuja",
+"articles": 65,
+"sites": 40,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "RATP",
+"articles": 65,
+"sites": 33,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "AirPods",
+"articles": 65,
+"sites": 25,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Samu",
+"articles": 65,
+"sites": 32,
+"drame": 0.11,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Jimmy Kimmel",
+"articles": 65,
+"sites": 37,
+"drame": 0.05,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "David Bowie",
+"articles": 65,
+"sites": 42,
+"drame": 0.29,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Charles Milliard",
+"articles": 65,
+"sites": 23,
+"drame": 0.07,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Nuuk",
+"articles": 65,
+"sites": 47,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Trudeau",
+"articles": 65,
+"sites": 24,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "CPF",
+"articles": 65,
+"sites": 40,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "François Piquemal",
+"articles": 65,
+"sites": 26,
+"drame": 0.22,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Bali",
+"articles": 65,
+"sites": 38,
+"drame": 0.05,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "K-Pop",
+"articles": 65,
+"sites": 44,
+"drame": 0.01,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Catherine Trautmann",
+"articles": 65,
+"sites": 24,
+"drame": 0.01,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "App Store",
+"articles": 65,
+"sites": 19,
+"drame": 0.01,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Maria Carolina",
+"articles": 65,
+"sites": 30,
+"drame": 0.01,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Nasdaq",
+"articles": 65,
+"sites": 28,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Kigali",
+"articles": 65,
+"sites": 32,
+"drame": 0.01,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Labour",
+"articles": 65,
+"sites": 41,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Ouzbékistan",
+"articles": 65,
+"sites": 37,
+"drame": 0.03,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Hamilton",
+"articles": 65,
+"sites": 35,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Gibraltar",
+"articles": 65,
+"sites": 45,
+"drame": 0.01,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "UTMB",
+"articles": 65,
+"sites": 28,
+"drame": 0.01,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Mawlid",
+"articles": 65,
+"sites": 28,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "T N",
+"articles": 65,
+"sites": 15,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Land",
+"articles": 65,
+"sites": 45,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Anne-Élisabeth Blateau",
+"articles": 65,
+"sites": 37,
+"drame": 0.0,
+"mois": "2026-09",
+"attente": "Souvent cité avec des mots de justice ou de drame (47 % des titres sur l'année)"
+},
+{
+"nom": "Anne-Cécile Mailfert",
+"articles": 65,
+"sites": 35,
+"drame": 0.01,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Sud-Kivu",
+"articles": 64,
+"sites": 19,
+"drame": 0.07,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Unicef",
+"articles": 64,
+"sites": 45,
+"drame": 0.03,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Lenovo",
+"articles": 64,
+"sites": 23,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Mister",
+"articles": 64,
+"sites": 33,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Sommet de l'UA",
+"articles": 64,
+"sites": 42,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Mathis Desloges",
+"articles": 64,
+"sites": 17,
+"drame": 0.01,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Laurence des Cars",
+"articles": 64,
+"sites": 50,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Philips",
+"articles": 64,
+"sites": 25,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Copilot",
+"articles": 64,
+"sites": 29,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Christophe Ruggia",
+"articles": 64,
+"sites": 62,
+"drame": 0.06,
+"mois": "2026-04",
+"attente": "Souvent cité avec des mots de justice ou de drame (80 % des titres sur l'année)"
+},
+{
+"nom": "Downing Street",
+"articles": 64,
+"sites": 38,
+"drame": 0.03,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Francofolies",
+"articles": 64,
+"sites": 21,
+"drame": 0.03,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Montreux Jazz",
+"articles": 64,
+"sites": 11,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Biscarrosse",
+"articles": 64,
+"sites": 27,
+"drame": 0.01,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Locarno",
+"articles": 64,
+"sites": 24,
+"drame": 0.01,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Dangote",
+"articles": 64,
+"sites": 32,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Tom Cruise",
+"articles": 64,
+"sites": 48,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Erythrée",
+"articles": 64,
+"sites": 44,
+"drame": 0.25,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Zucman",
+"articles": 64,
+"sites": 34,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Dana White",
+"articles": 64,
+"sites": 43,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Maghreb",
+"articles": 63,
+"sites": 26,
+"drame": 0.01,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "David Hallyday",
+"articles": 63,
+"sites": 26,
+"drame": 0.08,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Kaïs Saïed",
+"articles": 63,
+"sites": 13,
+"drame": 0.02,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Isabelle Nanty",
+"articles": 63,
+"sites": 39,
+"drame": 0.19,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Sicile",
+"articles": 63,
+"sites": 47,
+"drame": 0.03,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Liam",
+"articles": 63,
+"sites": 48,
+"drame": 0.03,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Lévis",
+"articles": 63,
+"sites": 21,
+"drame": 0.08,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Anand",
+"articles": 63,
+"sites": 17,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "MAGA",
+"articles": 63,
+"sites": 40,
+"drame": 0.02,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Vélodrome",
+"articles": 63,
+"sites": 39,
+"drame": 0.01,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Fresnes",
+"articles": 63,
+"sites": 38,
+"drame": 0.0,
+"mois": "2026-03",
+"attente": "Souvent cité avec des mots de justice ou de drame (33 % des titres sur l'année)"
+},
+{
+"nom": "Suzuki",
+"articles": 63,
+"sites": 27,
+"drame": 0.01,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Nouakchott",
+"articles": 63,
+"sites": 18,
+"drame": 0.1,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Elizabeth II",
+"articles": 63,
+"sites": 29,
+"drame": 0.04,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Mâcon",
+"articles": 63,
+"sites": 27,
+"drame": 0.03,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Gros Bessillon",
+"articles": 63,
+"sites": 23,
+"drame": 0.02,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Balkans",
+"articles": 63,
+"sites": 31,
+"drame": 0.29,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Kouriles",
+"articles": 63,
+"sites": 49,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Williams",
+"articles": 63,
+"sites": 40,
+"drame": 0.15,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Al Aminou Lô",
+"articles": 63,
+"sites": 18,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Anne Carson",
+"articles": 63,
+"sites": 58,
+"drame": 0.0,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Johnny Depp",
+"articles": 63,
+"sites": 32,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Balkany",
+"articles": 63,
+"sites": 41,
+"drame": 0.01,
+"mois": "2026-11",
+"attente": "Souvent cité avec des mots de justice ou de drame (38 % des titres sur l'année)"
+},
+{
+"nom": "Faustine Bollaert",
+"articles": 62,
+"sites": 17,
+"drame": 0.03,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Biden",
+"articles": 62,
+"sites": 46,
+"drame": 0.03,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Catalogne",
+"articles": 62,
+"sites": 35,
+"drame": 0.22,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Endrick",
+"articles": 62,
+"sites": 17,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Raphaël Quenard",
+"articles": 62,
+"sites": 40,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "ADSL",
+"articles": 62,
+"sites": 34,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "UNRWA",
+"articles": 62,
+"sites": 37,
+"drame": 0.03,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Foodwatch",
+"articles": 62,
+"sites": 45,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Kédougou",
+"articles": 62,
+"sites": 11,
+"drame": 0.09,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Oréal",
+"articles": 62,
+"sites": 35,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Alinea",
+"articles": 62,
+"sites": 42,
+"drame": 0.01,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Girard",
+"articles": 62,
+"sites": 32,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Caufield",
+"articles": 62,
+"sites": 15,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Anvers",
+"articles": 62,
+"sites": 23,
+"drame": 0.1,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "One Health",
+"articles": 62,
+"sites": 44,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Spurs",
+"articles": 62,
+"sites": 22,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Eye Haïdara",
+"articles": 62,
+"sites": 37,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Boris Vallaud",
+"articles": 62,
+"sites": 40,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "CMA CGM",
+"articles": 62,
+"sites": 37,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Grand Chelem",
+"articles": 62,
+"sites": 32,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Petite Maison",
+"articles": 62,
+"sites": 39,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Brignoles",
+"articles": 62,
+"sites": 29,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "FFF",
+"articles": 62,
+"sites": 24,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Camping Paradis",
+"articles": 62,
+"sites": 18,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Dolphin",
+"articles": 62,
+"sites": 43,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Niewiadoma",
+"articles": 62,
+"sites": 29,
+"drame": 0.02,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Frontignan",
+"articles": 62,
+"sites": 26,
+"drame": 0.01,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Play",
+"articles": 62,
+"sites": 45,
+"drame": 0.08,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Rémy Daillet",
+"articles": 62,
+"sites": 31,
+"drame": 0.34,
+"mois": "2026-09",
+"attente": "Souvent cité avec des mots de justice ou de drame (90 % des titres sur l'année)"
+},
+{
+"nom": "Louga",
+"articles": 62,
+"sites": 12,
+"drame": 0.06,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "FRN",
+"articles": 62,
+"sites": 14,
+"drame": 0.03,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Javel",
+"articles": 62,
+"sites": 54,
+"drame": 0.01,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Quimper",
+"articles": 61,
+"sites": 15,
+"drame": 0.01,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Bob",
+"articles": 61,
+"sites": 41,
+"drame": 0.02,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Life",
+"articles": 61,
+"sites": 29,
+"drame": 0.02,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Thomas Legrand",
+"articles": 61,
+"sites": 41,
+"drame": 0.01,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Bilbao",
+"articles": 61,
+"sites": 31,
+"drame": 0.08,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Cyril Féraud",
+"articles": 61,
+"sites": 16,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Jimmy Mohamed",
+"articles": 61,
+"sites": 37,
+"drame": 0.01,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Goma",
+"articles": 61,
+"sites": 24,
+"drame": 0.09,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Andalousie",
+"articles": 61,
+"sites": 43,
+"drame": 0.33,
+"mois": "2026-01",
+"attente": "Souvent cité avec des mots de justice ou de drame (39 % des titres sur l'année)"
+},
+{
+"nom": "Orechnik",
+"articles": 61,
+"sites": 41,
+"drame": 0.01,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Enedis",
+"articles": 61,
+"sites": 32,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Julia Simon",
+"articles": 61,
+"sites": 23,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Éric Perrot",
+"articles": 61,
+"sites": 22,
+"drame": 0.01,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "KLM",
+"articles": 61,
+"sites": 29,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Thionville",
+"articles": 61,
+"sites": 11,
+"drame": 0.02,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Granby",
+"articles": 61,
+"sites": 17,
+"drame": 0.15,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Delphine Ernotte",
+"articles": 61,
+"sites": 38,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Britney Spears",
+"articles": 61,
+"sites": 38,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Beauce",
+"articles": 61,
+"sites": 19,
+"drame": 0.19,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Guardiola",
+"articles": 61,
+"sites": 30,
+"drame": 0.01,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Thomas Pesquet",
+"articles": 61,
+"sites": 52,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Boulogne",
+"articles": 61,
+"sites": 34,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Sarcelles",
+"articles": 61,
+"sites": 34,
+"drame": 0.06,
+"mois": "2026-07",
+"attente": "Souvent cité avec des mots de justice ou de drame (44 % des titres sur l'année)"
+},
+{
+"nom": "Tim Merlier",
+"articles": 61,
+"sites": 29,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Montauban",
+"articles": 61,
+"sites": 21,
+"drame": 0.06,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Perséides",
+"articles": 61,
+"sites": 46,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Halifax",
+"articles": 61,
+"sites": 18,
+"drame": 0.06,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Saint-Gilles",
+"articles": 61,
+"sites": 16,
+"drame": 0.05,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Summerland",
+"articles": 61,
+"sites": 16,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Back",
+"articles": 61,
+"sites": 40,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Grand Canyon",
+"articles": 61,
+"sites": 50,
+"drame": 0.3,
+"mois": "2026-08",
+"attente": "Souvent cité avec des mots de justice ou de drame (41 % des titres sur l'année)"
+},
+{
+"nom": "Hugging",
+"articles": 61,
+"sites": 50,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Monet",
+"articles": 61,
+"sites": 45,
+"drame": 0.0,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Khalil",
+"articles": 61,
+"sites": 29,
+"drame": 0.01,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Alice Huang",
+"articles": 61,
+"sites": 37,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Gainsbourg",
+"articles": 61,
+"sites": 31,
+"drame": 0.26,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Vannes",
+"articles": 60,
+"sites": 16,
+"drame": 0.05,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Angélique Angarni-Filopon",
+"articles": 60,
+"sites": 34,
+"drame": 0.01,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Cotonou",
+"articles": 60,
+"sites": 36,
+"drame": 0.01,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Softcare",
+"articles": 60,
+"sites": 17,
+"drame": 0.01,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Odessa",
+"articles": 60,
+"sites": 32,
+"drame": 0.1,
+"mois": "2025-12",
+"attente": "Souvent cité avec des mots de justice ou de drame (44 % des titres sur l'année)"
+},
+{
+"nom": "Amérique du Sud",
+"articles": 60,
+"sites": 45,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Bombardier",
+"articles": 60,
+"sites": 37,
+"drame": 0.04,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Arno Klarsfeld",
+"articles": 60,
+"sites": 41,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Monte-Carlo",
+"articles": 60,
+"sites": 21,
+"drame": 0.01,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Moltbook",
+"articles": 60,
+"sites": 48,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Saintes",
+"articles": 60,
+"sites": 19,
+"drame": 0.01,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Anses",
+"articles": 60,
+"sites": 48,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Sciences Po",
+"articles": 60,
+"sites": 37,
+"drame": 0.22,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Eugénie",
+"articles": 60,
+"sites": 45,
+"drame": 0.02,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Perrine Laffont",
+"articles": 60,
+"sites": 21,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Jim Carrey",
+"articles": 60,
+"sites": 45,
+"drame": 0.04,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Peaky Blinders",
+"articles": 60,
+"sites": 38,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "RSF",
+"articles": 60,
+"sites": 54,
+"drame": 0.03,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Bassin du Congo",
+"articles": 60,
+"sites": 18,
+"drame": 0.01,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Pont Neuf",
+"articles": 60,
+"sites": 43,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Saint-Lô",
+"articles": 60,
+"sites": 9,
+"drame": 0.05,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "RCA",
+"articles": 60,
+"sites": 24,
+"drame": 0.22,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Liga",
+"articles": 60,
+"sites": 23,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Jacques-Chirac",
+"articles": 60,
+"sites": 41,
+"drame": 0.27,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "ZeroBytes",
+"articles": 60,
+"sites": 44,
+"drame": 0.01,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Indira Ampiot",
+"articles": 60,
+"sites": 32,
+"drame": 0.01,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Oradour",
+"articles": 60,
+"sites": 36,
+"drame": 0.09,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Sochaux",
+"articles": 60,
+"sites": 29,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "CFDT",
+"articles": 60,
+"sites": 34,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Agadir",
+"articles": 59,
+"sites": 18,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "ARN",
+"articles": 59,
+"sites": 38,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Amicale",
+"articles": 59,
+"sites": 25,
+"drame": 0.01,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Asus",
+"articles": 59,
+"sites": 25,
+"drame": 0.01,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Keur Massar",
+"articles": 59,
+"sites": 14,
+"drame": 0.11,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Catherine Pégard",
+"articles": 59,
+"sites": 50,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Anne-Claire Legendre",
+"articles": 59,
+"sites": 55,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Novo Nordisk",
+"articles": 59,
+"sites": 35,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Ilyas Kherbouch",
+"articles": 59,
+"sites": 26,
+"drame": 0.0,
+"mois": "2026-03",
+"attente": "Souvent cité avec des mots de justice ou de drame (73 % des titres sur l'année)"
+},
+{
+"nom": "Budapest",
+"articles": 59,
+"sites": 39,
+"drame": 0.02,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Hanoï",
+"articles": 59,
+"sites": 14,
+"drame": 0.01,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Euphoria",
+"articles": 59,
+"sites": 31,
+"drame": 0.02,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "IPO",
+"articles": 59,
+"sites": 33,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Crous",
+"articles": 59,
+"sites": 32,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Fos-sur-Mer",
+"articles": 59,
+"sites": 36,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Carlos Ghosn",
+"articles": 59,
+"sites": 36,
+"drame": 0.0,
+"mois": "2026-09",
+"attente": "Souvent cité avec des mots de justice ou de drame (64 % des titres sur l'année)"
+},
+{
+"nom": "Premières Nations",
+"articles": 59,
+"sites": 17,
+"drame": 0.0,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Batman",
+"articles": 59,
+"sites": 28,
+"drame": 0.05,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Billie",
+"articles": 59,
+"sites": 38,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Seigneur des Anneaux",
+"articles": 59,
+"sites": 29,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Van Gogh",
+"articles": 59,
+"sites": 44,
+"drame": 0.01,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Zootopie",
+"articles": 58,
+"sites": 30,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "F CFA",
+"articles": 58,
+"sites": 17,
+"drame": 0.01,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Robert Badinter",
+"articles": 58,
+"sites": 36,
+"drame": 0.01,
+"mois": "2025-12",
+"attente": "Souvent cité avec des mots de justice ou de drame (62 % des titres sur l'année)"
+},
+{
+"nom": "Bethléem",
+"articles": 58,
+"sites": 44,
+"drame": 0.02,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "TCL",
+"articles": 58,
+"sites": 24,
+"drame": 0.04,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Gmail",
+"articles": 58,
+"sites": 30,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Affaire Bojarski",
+"articles": 58,
+"sites": 40,
+"drame": 0.03,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Philippe Lacheau",
+"articles": 58,
+"sites": 38,
+"drame": 0.02,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Zendaya",
+"articles": 58,
+"sites": 29,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Oli",
+"articles": 58,
+"sites": 35,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Kristi Noem",
+"articles": 58,
+"sites": 50,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Twitter",
+"articles": 58,
+"sites": 51,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Lavrov",
+"articles": 58,
+"sites": 41,
+"drame": 0.05,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Sousse",
+"articles": 58,
+"sites": 8,
+"drame": 0.13,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Cédric Prizzon",
+"articles": 58,
+"sites": 31,
+"drame": 0.34,
+"mois": "2026-04",
+"attente": "Souvent cité avec des mots de justice ou de drame (62 % des titres sur l'année)"
+},
+{
+"nom": "Ben Gvir",
+"articles": 58,
+"sites": 42,
+"drame": 0.02,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Tenerife",
+"articles": 58,
+"sites": 42,
+"drame": 0.01,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Luce",
+"articles": 58,
+"sites": 43,
+"drame": 0.03,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Hexagone",
+"articles": 58,
+"sites": 26,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Kindia",
+"articles": 58,
+"sites": 8,
+"drame": 0.34,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Carapaz",
+"articles": 58,
+"sites": 33,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Avengers Doomsday",
+"articles": 58,
+"sites": 16,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Suez",
+"articles": 58,
+"sites": 27,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "DGFiP",
+"articles": 58,
+"sites": 35,
+"drame": 0.05,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Saint-André",
+"articles": 58,
+"sites": 17,
+"drame": 0.03,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Géraldine Nakache",
+"articles": 58,
+"sites": 36,
+"drame": 0.17,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "RTX",
+"articles": 58,
+"sites": 18,
+"drame": 0.0,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Albertains",
+"articles": 58,
+"sites": 17,
+"drame": 0.0,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Grasse",
+"articles": 57,
+"sites": 30,
+"drame": 0.04,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "FDA",
+"articles": 57,
+"sites": 16,
+"drame": 0.06,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "AWS",
+"articles": 57,
+"sites": 22,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Saguenay",
+"articles": 57,
+"sites": 9,
+"drame": 0.03,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "David Rachline",
+"articles": 57,
+"sites": 36,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "HBO Max",
+"articles": 57,
+"sites": 41,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Botswana",
+"articles": 57,
+"sites": 34,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Muriel Robin",
+"articles": 57,
+"sites": 38,
+"drame": 0.05,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Rodrigues",
+"articles": 57,
+"sites": 15,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "OPA",
+"articles": 57,
+"sites": 40,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Dior",
+"articles": 57,
+"sites": 34,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "MoDem",
+"articles": 57,
+"sites": 40,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Polisario",
+"articles": 57,
+"sites": 16,
+"drame": 0.03,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Tour des Flandres",
+"articles": 57,
+"sites": 27,
+"drame": 0.09,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Lescure",
+"articles": 57,
+"sites": 30,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Armée de Terre",
+"articles": 57,
+"sites": 44,
+"drame": 0.05,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Beijing",
+"articles": 57,
+"sites": 16,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "John Travolta",
+"articles": 57,
+"sites": 43,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Amanda Sthers",
+"articles": 57,
+"sites": 13,
+"drame": 0.04,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Nicolas Demorand",
+"articles": 57,
+"sites": 33,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Varsovie",
+"articles": 57,
+"sites": 47,
+"drame": 0.02,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Beauval",
+"articles": 57,
+"sites": 42,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Masters",
+"articles": 57,
+"sites": 35,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Kushner",
+"articles": 57,
+"sites": 39,
+"drame": 0.01,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Stade Toulousain",
+"articles": 57,
+"sites": 10,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Zazie",
+"articles": 57,
+"sites": 26,
+"drame": 0.08,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Hugues Aufray",
+"articles": 57,
+"sites": 31,
+"drame": 0.15,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Mississippi",
+"articles": 57,
+"sites": 47,
+"drame": 0.01,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Wainwright",
+"articles": 57,
+"sites": 14,
+"drame": 0.21,
+"mois": "2026-11",
+"attente": "Souvent cité avec des mots de justice ou de drame (34 % des titres sur l'année)"
+},
+{
+"nom": "Katy Perry",
+"articles": 56,
+"sites": 42,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Kosovo",
+"articles": 56,
+"sites": 36,
+"drame": 0.02,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Hachette",
+"articles": 56,
+"sites": 40,
+"drame": 0.15,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Cassis",
+"articles": 56,
+"sites": 13,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Snapchat",
+"articles": 56,
+"sites": 42,
+"drame": 0.12,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Orly",
+"articles": 56,
+"sites": 44,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Alter Ego",
+"articles": 56,
+"sites": 37,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Don Cherry",
+"articles": 56,
+"sites": 23,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "FCC",
+"articles": 56,
+"sites": 12,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Fortuneo",
+"articles": 56,
+"sites": 9,
+"drame": 0.01,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Djibouti",
+"articles": 56,
+"sites": 33,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "To Lam",
+"articles": 56,
+"sites": 17,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Malcolm",
+"articles": 56,
+"sites": 32,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Chanel",
+"articles": 56,
+"sites": 25,
+"drame": 0.0,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Ligue Europa",
+"articles": 56,
+"sites": 26,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Master Poulet",
+"articles": 56,
+"sites": 32,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Outaouais",
+"articles": 56,
+"sites": 20,
+"drame": 0.25,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Laura Smet",
+"articles": 56,
+"sites": 29,
+"drame": 0.07,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Knicks",
+"articles": 56,
+"sites": 26,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Boston",
+"articles": 56,
+"sites": 42,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "CEMAC",
+"articles": 56,
+"sites": 16,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Audrey Fleurot",
+"articles": 56,
+"sites": 22,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Del Toro",
+"articles": 56,
+"sites": 35,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Saint-Malo",
+"articles": 56,
+"sites": 19,
+"drame": 0.0,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Birmingham",
+"articles": 56,
+"sites": 26,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Pauline Ferrand-Prévot",
+"articles": 56,
+"sites": 29,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Jamel Debbouze",
+"articles": 56,
+"sites": 33,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Bourita",
+"articles": 56,
+"sites": 17,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Rochefort",
+"articles": 56,
+"sites": 14,
+"drame": 0.06,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "C-39",
+"articles": 56,
+"sites": 17,
+"drame": 0.0,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "affaire Marie-Claire",
+"articles": 56,
+"sites": 36,
+"drame": 0.02,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Thomas Markle",
+"articles": 56,
+"sites": 20,
+"drame": 0.02,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Thau",
+"articles": 55,
+"sites": 24,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "MONUSCO",
+"articles": 55,
+"sites": 15,
+"drame": 0.01,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Interpol",
+"articles": 55,
+"sites": 42,
+"drame": 0.03,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Capitole",
+"articles": 55,
+"sites": 34,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Goldman Sachs",
+"articles": 55,
+"sites": 15,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Greenpeace",
+"articles": 55,
+"sites": 42,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Pierre Hurmic",
+"articles": 55,
+"sites": 26,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Jean-Jacques Goldman",
+"articles": 55,
+"sites": 32,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Vittel",
+"articles": 55,
+"sites": 29,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Yoda",
+"articles": 55,
+"sites": 43,
+"drame": 0.0,
+"mois": "2026-05",
+"attente": "Souvent cité avec des mots de justice ou de drame (50 % des titres sur l'année)"
+},
+{
+"nom": "Burn-out",
+"articles": 55,
+"sites": 42,
+"drame": 0.05,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Nissan",
+"articles": 55,
+"sites": 26,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Andreeva",
+"articles": 55,
+"sites": 35,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Terre-Neuve",
+"articles": 55,
+"sites": 24,
+"drame": 0.05,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Minions",
+"articles": 55,
+"sites": 36,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Bürgenstock",
+"articles": 55,
+"sites": 31,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Rudi Garcia",
+"articles": 55,
+"sites": 27,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Hammamet",
+"articles": 55,
+"sites": 8,
+"drame": 0.01,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Pascal Obispo",
+"articles": 55,
+"sites": 31,
+"drame": 0.02,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Malouines",
+"articles": 55,
+"sites": 43,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Matthieu Pigasse",
+"articles": 55,
+"sites": 31,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Belgrade",
+"articles": 55,
+"sites": 36,
+"drame": 0.17,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Lady Gaga",
+"articles": 55,
+"sites": 47,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Bergerac",
+"articles": 55,
+"sites": 16,
+"drame": 0.01,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Saint-Nazaire",
+"articles": 55,
+"sites": 25,
+"drame": 0.01,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Guédiawaye",
+"articles": 55,
+"sites": 10,
+"drame": 0.09,
+"mois": "2026-10",
+"attente": "Souvent cité avec des mots de justice ou de drame (32 % des titres sur l'année)"
+},
+{
+"nom": "Benghazi",
+"articles": 55,
+"sites": 42,
+"drame": 0.05,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Commonwealth",
+"articles": 55,
+"sites": 42,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Orano",
+"articles": 54,
+"sites": 33,
+"drame": 0.03,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Asfura",
+"articles": 54,
+"sites": 39,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Bosch",
+"articles": 54,
+"sites": 35,
+"drame": 0.02,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Bruges",
+"articles": 54,
+"sites": 17,
+"drame": 0.01,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Guigoz",
+"articles": 54,
+"sites": 33,
+"drame": 0.07,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Knight",
+"articles": 54,
+"sites": 26,
+"drame": 0.0,
+"mois": "2026-01",
+"forcer": true
+},
+{
+"nom": "Chandeleur",
+"articles": 54,
+"sites": 44,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Amine Kessaci",
+"articles": 54,
+"sites": 27,
+"drame": 0.21,
+"mois": "2026-02",
+"attente": "Souvent cité avec des mots de justice ou de drame (53 % des titres sur l'année)"
+},
+{
+"nom": "New Delhi",
+"articles": 54,
+"sites": 41,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Zimbabwe",
+"articles": 54,
+"sites": 31,
+"drame": 0.05,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Jérôme Guedj",
+"articles": 54,
+"sites": 42,
+"drame": 0.03,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Grande Mosquée",
+"articles": 54,
+"sites": 37,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Bagdad",
+"articles": 54,
+"sites": 33,
+"drame": 0.07,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Disneyland Paris",
+"articles": 54,
+"sites": 38,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Twingo",
+"articles": 54,
+"sites": 39,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Super Mario Galaxy",
+"articles": 54,
+"sites": 32,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Gold",
+"articles": 54,
+"sites": 33,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Ulysse",
+"articles": 54,
+"sites": 43,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Élisabeth Borne",
+"articles": 54,
+"sites": 38,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Jeep",
+"articles": 54,
+"sites": 34,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Moïse Kouame",
+"articles": 54,
+"sites": 31,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "MRE",
+"articles": 54,
+"sites": 11,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Hydro",
+"articles": 54,
+"sites": 28,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "ONF",
+"articles": 54,
+"sites": 26,
+"drame": 0.05,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Laurent Ruquier",
+"articles": 54,
+"sites": 21,
+"drame": 0.07,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Delphine Aussaguel",
+"articles": 54,
+"sites": 29,
+"drame": 0.34,
+"mois": "2026-07",
+"attente": "Souvent cité avec des mots de justice ou de drame (46 % des titres sur l'année)"
+},
+{
+"nom": "Legend",
+"articles": 54,
+"sites": 42,
+"drame": 0.03,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Prague",
+"articles": 54,
+"sites": 35,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Haakon VIII",
+"articles": 54,
+"sites": 42,
+"drame": 0.27,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Morgane",
+"articles": 54,
+"sites": 23,
+"drame": 0.02,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "The Social Reckoning",
+"articles": 54,
+"sites": 39,
+"drame": 0.0,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Yoff",
+"articles": 54,
+"sites": 10,
+"drame": 0.23,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "HomeView",
+"articles": 54,
+"sites": 18,
+"drame": 0.0,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Désiré Doué",
+"articles": 54,
+"sites": 29,
+"drame": 0.3,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Jadot",
+"articles": 54,
+"sites": 37,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Saab",
+"articles": 53,
+"sites": 25,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Accord de Paris",
+"articles": 53,
+"sites": 39,
+"drame": 0.03,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "EPR de Flamanville",
+"articles": 53,
+"sites": 34,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Stade Rennais",
+"articles": 53,
+"sites": 17,
+"drame": 0.02,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "OpenClaw",
+"articles": 53,
+"sites": 29,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Charlotte Cardin",
+"articles": 53,
+"sites": 44,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Mara",
+"articles": 53,
+"sites": 37,
+"drame": 0.05,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Slovénie",
+"articles": 53,
+"sites": 38,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Gap",
+"articles": 53,
+"sites": 16,
+"drame": 0.01,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Lucky Luke",
+"articles": 53,
+"sites": 41,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Alexandra Lamy",
+"articles": 53,
+"sites": 23,
+"drame": 0.04,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Nouveau-Brunswick",
+"articles": 53,
+"sites": 17,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Vinted",
+"articles": 53,
+"sites": 43,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Léa Seydoux",
+"articles": 53,
+"sites": 32,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Blue Origin",
+"articles": 53,
+"sites": 44,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Callum Turner",
+"articles": 53,
+"sites": 36,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "BEPC",
+"articles": 53,
+"sites": 28,
+"drame": 0.01,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Sion",
+"articles": 53,
+"sites": 12,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "UCAD",
+"articles": 53,
+"sites": 13,
+"drame": 0.16,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Muséum",
+"articles": 53,
+"sites": 35,
+"drame": 0.02,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Joséphine",
+"articles": 53,
+"sites": 31,
+"drame": 0.26,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Vesoul",
+"articles": 53,
+"sites": 26,
+"drame": 0.03,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Rodri",
+"articles": 53,
+"sites": 19,
+"drame": 0.01,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Matt Pokora",
+"articles": 53,
+"sites": 32,
+"drame": 0.11,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Bizerte",
+"articles": 53,
+"sites": 9,
+"drame": 0.03,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Edgar Grospiron",
+"articles": 53,
+"sites": 32,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Amadou Ba",
+"articles": 53,
+"sites": 11,
+"drame": 0.01,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Starshield",
+"articles": 53,
+"sites": 39,
+"drame": 0.0,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Lituanie",
+"articles": 52,
+"sites": 31,
+"drame": 0.12,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Bélarus",
+"articles": 52,
+"sites": 38,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Ciotat",
+"articles": 52,
+"sites": 22,
+"drame": 0.01,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "CFF",
+"articles": 52,
+"sites": 10,
+"drame": 0.0,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Laura Fernandez",
+"articles": 52,
+"sites": 44,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Vinci",
+"articles": 52,
+"sites": 25,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Dassault Systèmes",
+"articles": 52,
+"sites": 23,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Gallant",
+"articles": 52,
+"sites": 23,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Charcot",
+"articles": 52,
+"sites": 40,
+"drame": 0.02,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Coalition Diomaye",
+"articles": 52,
+"sites": 15,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Franck Allisio",
+"articles": 52,
+"sites": 28,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Emirates",
+"articles": 52,
+"sites": 32,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Ouellet",
+"articles": 52,
+"sites": 22,
+"drame": 0.24,
+"mois": "2026-03",
+"attente": "Souvent cité avec des mots de justice ou de drame (50 % des titres sur l'année)"
+},
+{
+"nom": "Génération Z",
+"articles": 52,
+"sites": 43,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Mette Frederiksen",
+"articles": 52,
+"sites": 41,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Athanor",
+"articles": 52,
+"sites": 40,
+"drame": 0.17,
+"mois": "2026-03",
+"attente": "Souvent cité avec des mots de justice ou de drame (87 % des titres sur l'année)"
+},
+{
+"nom": "KitKat",
+"articles": 52,
+"sites": 49,
+"drame": 0.02,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Fête du Travail",
+"articles": 52,
+"sites": 41,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Dany Leprince",
+"articles": 52,
+"sites": 43,
+"drame": 0.16,
+"mois": "2026-07",
+"attente": "Souvent cité avec des mots de justice ou de drame (53 % des titres sur l'année)"
+},
+{
+"nom": "ARS",
+"articles": 52,
+"sites": 27,
+"drame": 0.03,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Léopards",
+"articles": 52,
+"sites": 15,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Uruguay",
+"articles": 52,
+"sites": 28,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Edge",
+"articles": 52,
+"sites": 25,
+"drame": 0.02,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Aurore Bergé",
+"articles": 52,
+"sites": 34,
+"drame": 0.05,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Condé-sur-Sarthe",
+"articles": 52,
+"sites": 31,
+"drame": 0.04,
+"mois": "2026-07",
+"attente": "Souvent cité avec des mots de justice ou de drame (83 % des titres sur l'année)"
+},
+{
+"nom": "Roja",
+"articles": 52,
+"sites": 36,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Ferran Torres",
+"articles": 52,
+"sites": 15,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Ariana Grande",
+"articles": 52,
+"sites": 31,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Seveso",
+"articles": 52,
+"sites": 31,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Valérie Dittli",
+"articles": 52,
+"sites": 8,
+"drame": 0.01,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "FLNC",
+"articles": 52,
+"sites": 45,
+"drame": 0.01,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Robert Ménard",
+"articles": 52,
+"sites": 26,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Trois-Rivières",
+"articles": 52,
+"sites": 22,
+"drame": 0.16,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Trévise",
+"articles": 52,
+"sites": 25,
+"drame": 0.33,
+"mois": "2026-10",
+"attente": "Souvent cité avec des mots de justice ou de drame (68 % des titres sur l'année)"
+},
+{
+"nom": "A13",
+"articles": 52,
+"sites": 18,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Jean Dujardin",
+"articles": 52,
+"sites": 28,
+"drame": 0.07,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Xavier Niel",
+"articles": 52,
+"sites": 35,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "AMF",
+"articles": 52,
+"sites": 36,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Kébémer",
+"articles": 52,
+"sites": 15,
+"drame": 0.3,
+"mois": "2026-11",
+"attente": "Souvent cité avec des mots de justice ou de drame (41 % des titres sur l'année)"
+},
+{
+"nom": "Cybertruck",
+"articles": 52,
+"sites": 44,
+"drame": 0.02,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Pablo Hernandez de Cos",
+"articles": 52,
+"sites": 47,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Abu Dhabi",
+"articles": 51,
+"sites": 30,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Mektoub My Love",
+"articles": 51,
+"sites": 39,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Galeries Lafayette",
+"articles": 51,
+"sites": 36,
+"drame": 0.02,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Sécu l'Assemblée",
+"articles": 51,
+"sites": 25,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Mpox",
+"articles": 51,
+"sites": 30,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Laurentides",
+"articles": 51,
+"sites": 20,
+"drame": 0.21,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Toamasina",
+"articles": 51,
+"sites": 9,
+"drame": 0.06,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Park Chan-wook",
+"articles": 51,
+"sites": 43,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Johanna Rolland",
+"articles": 51,
+"sites": 21,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "IPTV",
+"articles": 51,
+"sites": 23,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Atos",
+"articles": 51,
+"sites": 13,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Fitch",
+"articles": 51,
+"sites": 35,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Jean-Luc Moudenc",
+"articles": 51,
+"sites": 19,
+"drame": 0.03,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Michael Rousseau",
+"articles": 51,
+"sites": 26,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Tiger Woods",
+"articles": 51,
+"sites": 27,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Kering",
+"articles": 51,
+"sites": 18,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Anne Hathaway",
+"articles": 51,
+"sites": 24,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Pernod Ricard",
+"articles": 51,
+"sites": 22,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Accor",
+"articles": 51,
+"sites": 24,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Kati",
+"articles": 51,
+"sites": 37,
+"drame": 0.34,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Monastir",
+"articles": 51,
+"sites": 10,
+"drame": 0.07,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Sylvie Vartan",
+"articles": 51,
+"sites": 18,
+"drame": 0.24,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Basic-Fit",
+"articles": 51,
+"sites": 43,
+"drame": 0.19,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Tefal",
+"articles": 51,
+"sites": 34,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Arnaud Prost",
+"articles": 51,
+"sites": 47,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Grand Prix de Monaco",
+"articles": 51,
+"sites": 26,
+"drame": 0.01,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Model",
+"articles": 51,
+"sites": 33,
+"drame": 0.06,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Grande-Bretagne",
+"articles": 51,
+"sites": 30,
+"drame": 0.07,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Sainte-Croix",
+"articles": 51,
+"sites": 24,
+"drame": 0.19,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Montérégie",
+"articles": 51,
+"sites": 27,
+"drame": 0.11,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Saint-Maurice",
+"articles": 51,
+"sites": 20,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Courbet",
+"articles": 51,
+"sites": 31,
+"drame": 0.04,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Fête de L'Humanité",
+"articles": 51,
+"sites": 31,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Aramco",
+"articles": 51,
+"sites": 33,
+"drame": 0.0,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Fonderie de Bretagne",
+"articles": 51,
+"sites": 27,
+"drame": 0.16,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Arizona",
+"articles": 51,
+"sites": 16,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Jupiter",
+"articles": 51,
+"sites": 37,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Michel Sardou",
+"articles": 51,
+"sites": 23,
+"drame": 0.02,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Évreux",
+"articles": 51,
+"sites": 32,
+"drame": 0.03,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Tom Laperche",
+"articles": 51,
+"sites": 31,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Kagame",
+"articles": 50,
+"sites": 25,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "DGSI",
+"articles": 50,
+"sites": 41,
+"drame": 0.34,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Biélorussie",
+"articles": 50,
+"sites": 34,
+"drame": 0.02,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Embalo",
+"articles": 50,
+"sites": 26,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Oracle",
+"articles": 50,
+"sites": 30,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Angelina Jolie",
+"articles": 50,
+"sites": 35,
+"drame": 0.02,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Roméo",
+"articles": 50,
+"sites": 42,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Klaebo",
+"articles": 50,
+"sites": 27,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "MacBook Air",
+"articles": 50,
+"sites": 19,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Rheinmetall",
+"articles": 50,
+"sites": 16,
+"drame": 0.0,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Thomas Cazenave",
+"articles": 50,
+"sites": 22,
+"drame": 0.01,
+"mois": "2026-03",
+"forcer": true
+},
+{
+"nom": "Flandre",
+"articles": 50,
+"sites": 11,
+"drame": 0.04,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Deliveroo",
+"articles": 50,
+"sites": 36,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Marathon de Paris",
+"articles": 50,
+"sites": 31,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Sarreguemines",
+"articles": 50,
+"sites": 13,
+"drame": 0.23,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Nathalie Baye",
+"articles": 50,
+"sites": 30,
+"drame": 0.21,
+"mois": "2026-05",
+"attente": "Souvent cité avec des mots de justice ou de drame (55 % des titres sur l'année)"
+},
+{
+"nom": "Catherine Deneuve",
+"articles": 50,
+"sites": 37,
+"drame": 0.07,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Bunia",
+"articles": 50,
+"sites": 10,
+"drame": 0.02,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Lio",
+"articles": 50,
+"sites": 35,
+"drame": 0.2,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Zoé",
+"articles": 50,
+"sites": 21,
+"drame": 0.02,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Mounjaro",
+"articles": 50,
+"sites": 40,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "WWDC",
+"articles": 50,
+"sites": 19,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "CM2",
+"articles": 50,
+"sites": 25,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Garorock",
+"articles": 50,
+"sites": 13,
+"drame": 0.01,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Albi",
+"articles": 50,
+"sites": 14,
+"drame": 0.06,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Draguignan",
+"articles": 50,
+"sites": 13,
+"drame": 0.01,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Marineland",
+"articles": 50,
+"sites": 32,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "ASEAN",
+"articles": 50,
+"sites": 17,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Wildberries",
+"articles": 50,
+"sites": 27,
+"drame": 0.11,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Anderlecht",
+"articles": 50,
+"sites": 16,
+"drame": 0.18,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Firefox",
+"articles": 50,
+"sites": 30,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Afpa",
+"articles": 50,
+"sites": 26,
+"drame": 0.09,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "HomePod",
+"articles": 50,
+"sites": 17,
+"drame": 0.02,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Call",
+"articles": 50,
+"sites": 30,
+"drame": 0.06,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Dieudonné",
+"articles": 50,
+"sites": 30,
+"drame": 0.02,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Mondial U17",
+"articles": 50,
+"sites": 21,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Guilbeault",
+"articles": 49,
+"sites": 17,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Niort",
+"articles": 49,
+"sites": 20,
+"drame": 0.22,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Mohammed V",
+"articles": 49,
+"sites": 15,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Beyoncé",
+"articles": 49,
+"sites": 40,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "CO2",
+"articles": 49,
+"sites": 42,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Booba",
+"articles": 49,
+"sites": 37,
+"drame": 0.0,
+"mois": "2026-02",
+"attente": "Souvent cité avec des mots de justice ou de drame (53 % des titres sur l'année)"
+},
+{
+"nom": "António José Seguro",
+"articles": 49,
+"sites": 43,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Silicon Valley",
+"articles": 49,
+"sites": 39,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Forum International",
+"articles": 49,
+"sites": 32,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "The Boys",
+"articles": 49,
+"sites": 16,
+"drame": 0.05,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Desjardins",
+"articles": 49,
+"sites": 20,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Naples",
+"articles": 49,
+"sites": 34,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Spirit Airlines",
+"articles": 49,
+"sites": 35,
+"drame": 0.03,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Primature",
+"articles": 49,
+"sites": 20,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Fessenheim",
+"articles": 49,
+"sites": 36,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Championnats d'Afrique",
+"articles": 49,
+"sites": 20,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Yuka",
+"articles": 49,
+"sites": 13,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Javier Bardem",
+"articles": 49,
+"sites": 34,
+"drame": 0.11,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Jeff Bezos",
+"articles": 49,
+"sites": 43,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "E-commerce",
+"articles": 49,
+"sites": 37,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Moyen Âge",
+"articles": 49,
+"sites": 27,
+"drame": 0.02,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Défense Arena",
+"articles": 49,
+"sites": 33,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "UAE",
+"articles": 49,
+"sites": 15,
+"drame": 0.03,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Poel",
+"articles": 49,
+"sites": 32,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Isabelle Adjani",
+"articles": 49,
+"sites": 39,
+"drame": 0.0,
+"mois": "2026-07",
+"attente": "Souvent cité avec des mots de justice ou de drame (35 % des titres sur l'année)"
+},
+{
+"nom": "Dreyfus",
+"articles": 49,
+"sites": 38,
+"drame": 0.03,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Émilie Tran Nguyen",
+"articles": 49,
+"sites": 28,
+"drame": 0.12,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Haute Cour",
+"articles": 49,
+"sites": 21,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Doctolib",
+"articles": 49,
+"sites": 41,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "BFEM",
+"articles": 49,
+"sites": 12,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Bloctel",
+"articles": 49,
+"sites": 39,
+"drame": 0.25,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Melilla",
+"articles": 49,
+"sites": 20,
+"drame": 0.02,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Brégançon",
+"articles": 49,
+"sites": 25,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Vanessa Paradis",
+"articles": 49,
+"sites": 32,
+"drame": 0.02,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Napoléon",
+"articles": 49,
+"sites": 27,
+"drame": 0.02,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Supercoupe d'Europe",
+"articles": 49,
+"sites": 37,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Salmane",
+"articles": 49,
+"sites": 33,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Chevaline",
+"articles": 49,
+"sites": 35,
+"drame": 0.13,
+"mois": "2026-09",
+"attente": "Souvent cité avec des mots de justice ou de drame (87 % des titres sur l'année)"
+},
+{
+"nom": "Thierno Alassane Sall",
+"articles": 49,
+"sites": 9,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "AIEA",
+"articles": 49,
+"sites": 33,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Aurélie Casse",
+"articles": 49,
+"sites": 22,
+"drame": 0.0,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Bull",
+"articles": 49,
+"sites": 31,
+"drame": 0.04,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Mathilde Panot",
+"articles": 49,
+"sites": 32,
+"drame": 0.0,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Minotaure",
+"articles": 49,
+"sites": 35,
+"drame": 0.02,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Enfants-Rouges",
+"articles": 49,
+"sites": 38,
+"drame": 0.02,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Acte IV",
+"articles": 49,
+"sites": 33,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Laos",
+"articles": 48,
+"sites": 12,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Saint-Fons",
+"articles": 48,
+"sites": 17,
+"drame": 0.23,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Daech",
+"articles": 48,
+"sites": 24,
+"drame": 0.25,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Stockholm",
+"articles": 48,
+"sites": 35,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Atlantic",
+"articles": 48,
+"sites": 41,
+"drame": 0.0,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Heated Rivalry",
+"articles": 48,
+"sites": 30,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Martine Vassal",
+"articles": 48,
+"sites": 22,
+"drame": 0.05,
+"mois": "2026-02",
+"forcer": true
+},
+{
+"nom": "Apollo",
+"articles": 48,
+"sites": 37,
+"drame": 0.05,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "The White Lotus",
+"articles": 48,
+"sites": 31,
+"drame": 0.08,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Hajj",
+"articles": 48,
+"sites": 26,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "LNH",
+"articles": 48,
+"sites": 14,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Traîtres",
+"articles": 48,
+"sites": 20,
+"drame": 0.0,
+"mois": "2026-04",
+"forcer": true
+},
+{
+"nom": "Antonelli",
+"articles": 48,
+"sites": 21,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Elio",
+"articles": 48,
+"sites": 36,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "OCDE",
+"articles": 48,
+"sites": 32,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "No G7",
+"articles": 48,
+"sites": 25,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "GMT",
+"articles": 48,
+"sites": 21,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "B-52",
+"articles": 48,
+"sites": 45,
+"drame": 0.31,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Pikine",
+"articles": 48,
+"sites": 12,
+"drame": 0.12,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Marc Lavoine",
+"articles": 48,
+"sites": 31,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Rakuten",
+"articles": 48,
+"sites": 31,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Dole",
+"articles": 48,
+"sites": 15,
+"drame": 0.04,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Vieux-Port",
+"articles": 48,
+"sites": 32,
+"drame": 0.05,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Delta Festival",
+"articles": 48,
+"sites": 33,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Cévennes",
+"articles": 48,
+"sites": 11,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Agde",
+"articles": 48,
+"sites": 19,
+"drame": 0.13,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Todd Blanche",
+"articles": 48,
+"sites": 34,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Nevada",
+"articles": 48,
+"sites": 42,
+"drame": 0.04,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "School",
+"articles": 48,
+"sites": 34,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Séville",
+"articles": 48,
+"sites": 26,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Primaire du PS",
+"articles": 48,
+"sites": 25,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Leroy Merlin",
+"articles": 48,
+"sites": 37,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Victor Hugo",
+"articles": 48,
+"sites": 32,
+"drame": 0.0,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Cyril Lignac",
+"articles": 48,
+"sites": 12,
+"drame": 0.0,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Digger",
+"articles": 48,
+"sites": 29,
+"drame": 0.0,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Clayface",
+"articles": 48,
+"sites": 26,
+"drame": 0.02,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Swiss",
+"articles": 48,
+"sites": 13,
+"drame": 0.05,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Porto-Vecchio",
+"articles": 48,
+"sites": 14,
+"drame": 0.13,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "EuroMillions",
+"articles": 48,
+"sites": 17,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Sainte-Catherine",
+"articles": 48,
+"sites": 24,
+"drame": 0.02,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Yalta",
+"articles": 48,
+"sites": 43,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Picard",
+"articles": 47,
+"sites": 33,
+"drame": 0.27,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Guy Marius Sagna",
+"articles": 47,
+"sites": 11,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Concours Lépine",
+"articles": 47,
+"sites": 29,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Molière",
+"articles": 47,
+"sites": 24,
+"drame": 0.02,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Pro D2",
+"articles": 47,
+"sites": 10,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Amazonie",
+"articles": 47,
+"sites": 37,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "Rolling Stones",
+"articles": 47,
+"sites": 31,
+"drame": 0.0,
+"mois": "2026-05",
+"forcer": true
+},
+{
+"nom": "TMC",
+"articles": 47,
+"sites": 14,
+"drame": 0.04,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Kev Adams",
+"articles": 47,
+"sites": 32,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Palantir",
+"articles": 47,
+"sites": 38,
+"drame": 0.02,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Chwalinska",
+"articles": 47,
+"sites": 28,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Pierron",
+"articles": 47,
+"sites": 32,
+"drame": 0.02,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Supergirl",
+"articles": 47,
+"sites": 31,
+"drame": 0.02,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "HCP",
+"articles": 47,
+"sites": 13,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Vichy",
+"articles": 47,
+"sites": 30,
+"drame": 0.02,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Lacanau",
+"articles": 47,
+"sites": 23,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Canet-en-Roussillon",
+"articles": 47,
+"sites": 25,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Diourbel",
+"articles": 47,
+"sites": 10,
+"drame": 0.04,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Environnement Incendies",
+"articles": 47,
+"sites": 9,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Voiron",
+"articles": 47,
+"sites": 18,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Justes",
+"articles": 47,
+"sites": 38,
+"drame": 0.04,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Apollon",
+"articles": 47,
+"sites": 40,
+"drame": 0.02,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Carla Moreau",
+"articles": 47,
+"sites": 29,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Bigard",
+"articles": 47,
+"sites": 34,
+"drame": 0.07,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Fedorov",
+"articles": 47,
+"sites": 33,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Louisiane",
+"articles": 47,
+"sites": 34,
+"drame": 0.0,
+"mois": "2026-08",
+"attente": "Souvent cité avec des mots de justice ou de drame (38 % des titres sur l'année)"
+},
+{
+"nom": "Ridley Scott",
+"articles": 47,
+"sites": 32,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Lettonie",
+"articles": 47,
+"sites": 41,
+"drame": 0.0,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Wave",
+"articles": 47,
+"sites": 23,
+"drame": 0.02,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Tambacounda",
+"articles": 47,
+"sites": 12,
+"drame": 0.29,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Laurent Delahousse",
+"articles": 47,
+"sites": 21,
+"drame": 0.0,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Movember",
+"articles": 47,
+"sites": 19,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "PAC",
+"articles": 47,
+"sites": 30,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Première Guerre",
+"articles": 47,
+"sites": 31,
+"drame": 0.19,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Camembert",
+"articles": 47,
+"sites": 37,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Carlito",
+"articles": 46,
+"sites": 25,
+"drame": 0.02,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "McFly",
+"articles": 46,
+"sites": 25,
+"drame": 0.02,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "CFEE",
+"articles": 46,
+"sites": 11,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Ciivise",
+"articles": 46,
+"sites": 33,
+"drame": 0.02,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Sabri Lamouchi",
+"articles": 46,
+"sites": 30,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Lionnes",
+"articles": 46,
+"sites": 18,
+"drame": 0.0,
+"mois": "2026-07",
+"forcer": true
+},
+{
+"nom": "Mongolie",
+"articles": 46,
+"sites": 32,
+"drame": 0.02,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Trophée des Champions",
+"articles": 46,
+"sites": 27,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Mehdi Laribi",
+"articles": 46,
+"sites": 40,
+"drame": 0.02,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Maouloud",
+"articles": 46,
+"sites": 20,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Angélique Kidjo",
+"articles": 46,
+"sites": 34,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Churchill Falls",
+"articles": 46,
+"sites": 21,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Succès Masra",
+"articles": 46,
+"sites": 30,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Jean-Luc Lemoine",
+"articles": 46,
+"sites": 21,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Joshua Kutryk",
+"articles": 46,
+"sites": 16,
+"drame": 0.0,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Bakou",
+"articles": 46,
+"sites": 17,
+"drame": 0.0,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Annemasse",
+"articles": 46,
+"sites": 9,
+"drame": 0.02,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Francis Halzen",
+"articles": 46,
+"sites": 42,
+"drame": 0.0,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "PCC",
+"articles": 46,
+"sites": 26,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "PMA",
+"articles": 46,
+"sites": 36,
+"drame": 0.02,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Teams",
+"articles": 46,
+"sites": 39,
+"drame": 0.02,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Mont-Saint-Michel",
+"articles": 45,
+"sites": 25,
+"drame": 0.04,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "PER",
+"articles": 45,
+"sites": 27,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Xavier Bertrand",
+"articles": 45,
+"sites": 31,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Mélissa Theuriau",
+"articles": 45,
+"sites": 28,
+"drame": 0.0,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "Diagonale des Fous",
+"articles": 45,
+"sites": 23,
+"drame": 0.0,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Gérard Larcher",
+"articles": 45,
+"sites": 27,
+"drame": 0.02,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Bernard d'Ormale",
+"articles": 45,
+"sites": 24,
+"drame": 0.28,
+"mois": "2026-11",
+"attente": "Souvent cité avec des mots de justice ou de drame (31 % des titres sur l'année)"
+},
+{
+"nom": "Malraux",
+"articles": 45,
+"sites": 26,
+"drame": 0.15,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Fun Radio",
+"articles": 45,
+"sites": 30,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Baltique",
+"articles": 45,
+"sites": 32,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Salon du Made",
+"articles": 45,
+"sites": 27,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Rockstar",
+"articles": 45,
+"sites": 25,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "BEI",
+"articles": 44,
+"sites": 36,
+"drame": 0.0,
+"mois": "2026-06",
+"forcer": true
+},
+{
+"nom": "Cayenne",
+"articles": 44,
+"sites": 13,
+"drame": 0.11,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Lupin",
+"articles": 44,
+"sites": 32,
+"drame": 0.0,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Afrique du Nord",
+"articles": 44,
+"sites": 13,
+"drame": 0.0,
+"mois": "2026-10",
+"forcer": true
+},
+{
+"nom": "Marc Marquez",
+"articles": 44,
+"sites": 17,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Pontarlier",
+"articles": 44,
+"sites": 15,
+"drame": 0.07,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Jenifer",
+"articles": 44,
+"sites": 17,
+"drame": 0.02,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Sainte-Cécile",
+"articles": 44,
+"sites": 18,
+"drame": 0.02,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "CIIE",
+"articles": 43,
+"sites": 14,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "El Hierro",
+"articles": 43,
+"sites": 16,
+"drame": 0.09,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Paper Tiger",
+"articles": 43,
+"sites": 32,
+"drame": 0.08,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Türkiye",
+"articles": 42,
+"sites": 23,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Sephora",
+"articles": 42,
+"sites": 16,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Bourget",
+"articles": 42,
+"sites": 34,
+"drame": 0.02,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Wild Horse Nine",
+"articles": 42,
+"sites": 34,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "CIJ",
+"articles": 42,
+"sites": 32,
+"drame": 0.07,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Mercure",
+"articles": 42,
+"sites": 34,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Oxygène",
+"articles": 42,
+"sites": 37,
+"drame": 0.11,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Giverny",
+"articles": 42,
+"sites": 30,
+"drame": 0.02,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Tediber",
+"articles": 41,
+"sites": 8,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Garance Authié",
+"articles": 41,
+"sites": 27,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Ryzen",
+"articles": 40,
+"sites": 9,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Alex Hugo",
+"articles": 40,
+"sites": 13,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Amélie Nothomb",
+"articles": 40,
+"sites": 25,
+"drame": 0.07,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Élise Lucet",
+"articles": 40,
+"sites": 35,
+"drame": 0.29,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Lalique",
+"articles": 40,
+"sites": 25,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Alain Delon",
+"articles": 40,
+"sites": 14,
+"drame": 0.04,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Cheikh Diba",
+"articles": 39,
+"sites": 11,
+"drame": 0.05,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Chaumont",
+"articles": 39,
+"sites": 13,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Euronext",
+"articles": 39,
+"sites": 8,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Fidji",
+"articles": 39,
+"sites": 20,
+"drame": 0.02,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Dabrusin",
+"articles": 39,
+"sites": 15,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Social Colère",
+"articles": 38,
+"sites": 9,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Sierra Leone",
+"articles": 38,
+"sites": 23,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Tarascon",
+"articles": 38,
+"sites": 15,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+},
+{
+"nom": "Dell",
+"articles": 37,
+"sites": 18,
+"drame": 0.0,
+"mois": "2026-11",
+"forcer": true
+}
+]

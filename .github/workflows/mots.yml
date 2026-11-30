@@ -5,13 +5,13 @@ on:
       fichier:
         description: "Liste JSON validée par l'administrateur"
         default: "mots_ajout.json"
-concurrency: collecte
+concurrency: mots
 permissions:
   contents: read
 jobs:
   ajout:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
       - name: Ajout des mots (mêmes règles qu'un mot tapé par un joueur)
@@ -19,3 +19,11 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: python3 scripts/decouverte.py liste "${{ inputs.fichier }}"
+      - name: Courbes d'un an des mots ajoutés (archive)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          pip install -q pyahocorasick
+          python3 scripts/rattrapage.py courbes --nouveaux
