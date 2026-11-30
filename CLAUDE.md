@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 30/11/2026 (ajout du contrôle automatique de la fiche).
+Dernière mise à jour : 30/11/2026 (reprise des ordres passés pendant le trou de presse).
 
 ---
 
@@ -153,6 +153,7 @@ absent chez GDELT depuis plus de 6 h) ; `0` ancien format, redemandé s'il a moi
 | 7 | `correctifs.sql` | décisions post-audits du 30/11 (série, bonus non encaissable, mots sensibles, mesures) |
 | 8 | `pression.sql` | effet joueurs : aller-retour neutre |
 | — | `reprise_trou.sql` | correction ponctuelle **faite** le 30/11 — ne jamais rejouer |
+| — | `reprise_ordres.sql` | ordres passés pendant le trou de presse recalculés au prix corrigé, **fait** le 30/11 — ne jamais rejouer |
 
 La dernière ligne de `correctifs.sql` (marquage `sensible` de tous les mots) est lourde : la passer par
 paquets de 30 mots si l'éditeur dépasse le délai.
@@ -295,7 +296,8 @@ portefeuille, classement (`#e-ligue`), mon compte, fiche joueur, admin, calcul (
   une fois par mot et par quart d'heure (prix, mentions, « pourquoi », rattrapage).
 - **Trou de presse du 29/11 15 h UTC au 30/11 11 h UTC** : GDELT publiait en retard, la collecte marquait
   les lots absents comme vides pour toujours → un lot absent de moins de 6 h est redemandé ; les lots
-  marqués vides depuis moins de 2 jours sont revérifiés. Trou récupéré et rejoué (`reprise_trou.sql`).
+  marqués vides depuis moins de 2 jours sont revérifiés. Trou récupéré et rejoué (`reprise_trou.sql`) ; les ordres passés pendant le trou ont été recalculés au
+  prix corrigé (`reprise_ordres.sql`, parts recalculées, points investis inchangés, reventes ajustées au solde).
 - **Aller-retour d'un joueur** qui faisait baisser le mot → `pression.sql`.
 
 ---
