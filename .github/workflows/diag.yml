@@ -7,4 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/test_flux.py flux_candidats.txt
+      - run: |
+          python3 scripts/test_flux.py flux_candidats.txt
+          echo "--- avec en-têtes de navigateur"
+          UA_NAVIGATEUR=1 python3 scripts/test_flux.py flux_candidats.txt

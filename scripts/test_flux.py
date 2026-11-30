@@ -5,7 +5,11 @@ import concurrent.futures as cf
 import sys
 import os
 sys.path.insert(0, os.path.dirname(__file__))
-from rss import lire                               # noqa: E402  (mêmes en-têtes et cookies que la veille)
+import urllib.request                              # noqa: E402
+from rss import lire, ENTETES                      # noqa: E402  (mêmes en-têtes et cookies que la veille)
+if os.environ.get("UA_NAVIGATEUR"):
+    ENTETES.update({"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+                    "Accept": "application/rss+xml, application/xml;q=0.9, */*;q=0.8", "Accept-Language": "fr-FR,fr;q=0.9"})
 from etude_rss import items                        # noqa: E402
 
 
