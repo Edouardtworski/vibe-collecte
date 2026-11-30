@@ -152,6 +152,13 @@ FLUX = {
     "Elle": ["gn:elle.fr"],
     "Marie Claire": ["gn:marieclaire.fr"],
     "Madame Figaro": ["gn:madame.lefigaro.fr"],
+    # 30/11, 23 h : magazines grand public du top d'audience ACPM (choix d'Eddy)
+    "Femme Actuelle": ["https://feed.prismamediadigital.com/v1/fac/rss"],
+    "Ça m'intéresse": ["https://feed.prismamediadigital.com/v1/cam/rss"],
+    "GEO": ["https://feed.prismamediadigital.com/v1/geo/rss"],
+    "Science & Vie": ["https://www.science-et-vie.com/feed"],
+    "L'Internaute": ["https://www.linternaute.com/actualite/rss/", "https://www.linternaute.com/rss/"],
+    "Journal des Femmes": ["https://www.journaldesfemmes.fr/rss/"],
 }
 # « gn:domaine » : média qui bloque les machines GitHub → ses titres via la recherche Google Actualités
 # (articles de ce site publiés dans les 2 dernières heures ; le « - Nom du média » final est retiré).

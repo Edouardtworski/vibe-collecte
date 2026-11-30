@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 30/11/2026 (test des flux des magazines grand public).
+Dernière mise à jour : 30/11/2026 (veille RSS : 124 médias, magazines grand public).
 
 ---
 
@@ -349,6 +349,10 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
   3e vague (30/11, 22 h 50) → **118 médias** : TF1 Info, L'Humanité, L'Opinion, France Culture, Le Monde diplomatique ;
   outre-mer (La 1ère, Clicanoo, France-Antilles, Outremers360) ; Jeuxvideo.com, Gamekult, Caradisiac, Auto Plus,
   60 Millions de consommateurs, Que Choisir ; Reporterre, Vert, Novethic ; Elle, Marie Claire, Madame Figaro.
+  4e ajout (30/11, 23 h, comparaison avec le classement d'audience ACPM de septembre 2026) → **124 médias** : magazines
+  grand public Femme Actuelle, Ça m'intéresse, GEO, Science & Vie, L'Internaute, Journal des Femmes. Proposés mais **non
+  retenus par Eddy** : CNews (seul site d'info générale du top non suivi), presse télé/people (Télé-Loisirs, Closer…),
+  L'argus, Autonews, L'Alsace, Vosges Matin. Écartés d'office : recettes, santé (Doctissimo), petites annonces.
   Pas de presse francophone hors France (choix d'Eddy du 30/11).
 - En-têtes de navigateur (certains médias refusent les robots déclarés). Les médias qui bloquent les machines
   GitHub (Les Échos, Le Point, RTL, La Voix du Nord, Le Télégramme, La Provence ; Sud Ouest en secours) passent par
