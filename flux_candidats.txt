@@ -1,0 +1,67 @@
+Les Échos | https://services.lesechos.fr/rss/les-echos-une.xml
+Les Échos | https://syndication.lesechos.fr/rss/rss_une_titres.xml
+Les Échos | https://www.lesechos.fr/rss/rss_une.xml
+Les Échos | https://services.lesechos.fr/rss/les-echos-economie.xml
+Les Échos | https://services.lesechos.fr/rss/les-echos-politique.xml
+Le Point | https://www.lepoint.fr/rss.xml
+Le Point | https://www.lepoint.fr/politique/rss.xml
+Le Point | https://www.lepoint.fr/monde/rss.xml
+Le Point | https://www.lepoint.fr/economie/rss.xml
+RTL | https://www.rtl.fr/actu/rss
+RTL | https://www.rtl.fr/sujet/actu/rss
+RTL | https://www.rtl.fr/rss/actu.xml
+RTL | https://www.rtl.fr/actu/politique/rss
+RTL | https://www.rtl.fr/flux-rss
+Sud Ouest | https://www.sudouest.fr/rss.xml
+Sud Ouest | https://www.sudouest.fr/actualite/rss.xml
+Sud Ouest | https://www.sudouest.fr/rss/actualite.xml
+Sud Ouest | https://www.sudouest.fr/essentiel/rss.xml
+Sud Ouest | https://www.sudouest.fr/france/rss.xml
+Le Progrès | https://www.leprogres.fr/rss
+Le Progrès | https://www.leprogres.fr/edition-lyon-villeurbanne/rss
+La Voix du Nord | https://www.lavoixdunord.fr/rss
+Nice-Matin | https://www.nicematin.com/rss
+Nice-Matin | https://www.nicematin.com/rss.xml
+L'Est Républicain | https://www.estrepublicain.fr/rss
+DNA | https://www.dna.fr/rss
+Le Républicain Lorrain | https://www.republicain-lorrain.fr/rss
+Le Bien Public | https://www.bienpublic.com/rss
+Le Télégramme | https://www.letelegramme.fr/rss.xml
+La Provence | https://www.laprovence.com/rss
+La Provence | https://www.laprovence.com/rss.xml
+Midi Libre | https://www.midilibre.fr/rss.xml
+L'Indépendant | https://www.lindependant.fr/rss.xml
+La Nouvelle République | https://www.lanouvellerepublique.fr/rss
+La Nouvelle République | https://www.lanouvellerepublique.fr/rss.xml
+La Montagne | https://www.lamontagne.fr/rss.xml
+La Montagne | https://www.lamontagne.fr/rss/
+Corse-Matin | https://www.corsematin.com/rss
+ici (France Bleu) | https://www.francebleu.fr/rss/infos.xml
+ici (France Bleu) | https://www.radiofrance.fr/franceinter/rss
+Lyon Capitale | https://www.lyoncapitale.fr/feed/
+actu.fr | https://actu.fr/rss.xml
+Paris-Normandie | https://www.paris-normandie.fr/rss
+Le Journal de Saône-et-Loire | https://www.lejsl.com/rss
+Le Dauphiné | https://www.ledauphine.com/rss
+Var-Matin | https://www.varmatin.com/rss
+L'Union | https://www.lunion.fr/rss
+La Charente Libre | https://www.charentelibre.fr/rss.xml
+01net | https://www.01net.com/feed/
+Futura | https://www.futura-sciences.com/rss/actualites.xml
+Sciences et Avenir | https://www.sciencesetavenir.fr/rss.xml
+Frandroid | https://www.frandroid.com/feed
+Les Numériques | https://www.lesnumeriques.com/rss.xml
+Clubic | https://www.clubic.com/feed/news.rss
+ZDNet | https://www.zdnet.fr/feeds/rss/actualites/
+Le Monde Informatique | https://www.lemondeinformatique.fr/flux-rss/thematique/toutes-les-actualites/rss.xml
+Siècle Digital | https://siecledigital.fr/feed/
+Journal du Geek | https://www.journaldugeek.com/feed/
+L'Usine Digitale | https://www.usine-digitale.fr/rss
+Pour la Science | https://www.pourlascience.fr/rss.xml
+Le Monde Sciences | https://www.lemonde.fr/sciences/rss_full.xml
+Le Monde Pixels | https://www.lemonde.fr/pixels/rss_full.xml
+CNRS Le journal | https://lejournal.cnrs.fr/rss
+Next | https://next.ink/feed/
+Journal du Net | https://www.journaldunet.com/rss/
+Numerama | https://www.numerama.com/feed/
+The Conversation FR | https://theconversation.com/fr/articles.atom

@@ -1,0 +1,10 @@
+name: STRILLO · Test de flux RSS (outil)
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/test_flux.py flux_candidats.txt

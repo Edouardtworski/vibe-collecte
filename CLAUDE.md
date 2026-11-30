@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 30/11/2026 (bascule : le RSS alimente les cours avec GDELT).
+Dernière mise à jour : 30/11/2026 (bascule RSS ; outil de test des flux).
 
 ---
 
@@ -301,6 +301,8 @@ portefeuille, classement (`#e-ligue`), mon compte, fiche joueur, admin, calcul (
   répond est gardée ; cookies acceptés), dédoublonne par adresse ou titre normalisé, dépose le fichier
   du jour toutes les 15 min dans la release `rss`.
 - Flux sans adresse qui marche à ce jour : Les Échos, Le Point, RTL, Sud Ouest (à trouver).
+- Outil de test des flux : `diag.yml` lance `scripts/test_flux.py flux_candidats.txt` (une ligne « Média | adresse »)
+  et affiche, depuis une machine GitHub, réponse, nombre d'articles et date du plus récent.
 - Étude ponctuelle : `etude-rss.yml` / `scripts/etude_rss.py` (rapport imprimé dans le journal entre
   `RAPPORT-DEBUT` et `RAPPORT-FIN`).
 - Recoupement mesuré le 30/11 : GDELT ne captait que ~16 % des titres des grands médias → bascule avancée.
