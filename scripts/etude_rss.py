@@ -206,7 +206,7 @@ def main():
     os.makedirs("etude", exist_ok=True)
     json.dump(rapport, open("etude/rapport.json", "w"), ensure_ascii=False, indent=1)
     json.dump(articles, open("etude/articles.json", "w"), ensure_ascii=False)
-    print(json.dumps({k: v for k, v in rapport.items() if k not in ("medias", "exemples_manques_par_gdelt")}, ensure_ascii=False, indent=1))
+    print("RAPPORT-DEBUT"); print(json.dumps(rapport, ensure_ascii=False)); print("RAPPORT-FIN")
 
 
 if __name__ == "__main__":
