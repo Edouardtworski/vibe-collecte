@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 30/11/2026 (veille RSS : 97 médias, dont régions, culture/people, éco, sport, tech, politique).
+Dernière mise à jour : 30/11/2026 (vérification Google Actualités des mots de joueurs en attente faute d'articles).
 
 ---
 
@@ -241,6 +241,12 @@ Par quart d'heure (lot) : `d = 0,5^(1/240)` (le poids d'un article est divisé p
   (peu cités ces 30 derniers jours) ont été remis en `actif` à la main ; 108 restent en attente (drame, justice) ;
   5 mots en délai dépassé relancés via `mots_reprise.json`. Le jeu compte ~2 090 mots. Piège : l'API renvoie
   1 000 lignes au plus, `courbes --nouveaux` traite donc 1 000 mots par exécution.
+- **Vérification Google Actualités** (décision d'Eddy du 30/11) : `decouverte.py verifier`, à chaque passage de collecte,
+  reprend les mots **de joueurs** (`cree_par` non vide, créés depuis moins de 7 jours) en attente pour « Aucun article en
+  30 jours » ou « Personne privée possible » : recherche Google Actualités 30 jours (titres qui contiennent le mot).
+  ≥ 5 titres, ≥ 3 sites, < 25 % de drame/justice → `actif` + `valide_le` (les joueurs qui l'avaient cherché sont
+  prévenus) ; sinon motif « Google Actualités : … » et nouvel essai 24 h plus tard (`titres.verif_google`).
+  Ne compte jamais dans le cours. Expliqué dans l'écran des règles.
 - Mots **sensibles** exclus du FLASH, du top/flop, du gong, du bandeau et des notifications.
 
 ### 4.5 Série de jours et badges

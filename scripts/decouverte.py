@@ -7,6 +7,12 @@
                               leur moyenne des 6 jours d'avant), et les cote via coter_auto (mêmes règles
                               d'admission qu'un mot tapé par un joueur).
   decouverte.py liste F.json  ajoute une liste validée par l'administrateur ([{"nom": ...}, ...]).
+  decouverte.py verifier      à chaque passage : un mot tapé par un joueur et mis en attente faute d'articles
+                              (« Aucun article en 30 jours », « Personne privée possible ») est cherché sur Google
+                              Actualités (30 derniers jours). Au moins 5 titres de 3 sites différents qui le citent,
+                              et moins de 25 % de titres de drame ou de justice → ouvert au jeu (les joueurs qui
+                              l'avaient cherché sont prévenus, comme pour une validation). Sinon il reste en attente,
+                              avec le résultat dans le motif. Ça ne compte pas dans le cours : ça sert à l'admission.
 
 Garde-fou technique (pas une limite de jeu) : 60 mots par passage au plus, les plus cités d'abord.
 Secrets requis : SUPABASE_URL, SUPABASE_SERVICE_KEY.
@@ -186,6 +192,49 @@ def automatique(sb):
     print(f"Mots ajoutés automatiquement : {len(ajoutes)}" + ("\n  " + "\n  ".join(ajoutes) if ajoutes else ""))
 
 
+GOOGLE = "https://news.google.com/rss/search?q=%22{q}%22+when:30d&hl=fr&gl=FR&ceid=FR:fr"
+DRAME_JUSTICE = [" " + x + " " for x in ("mort morts morte tue tuee deces victime victimes meurtre assassinat attentat viol agression "
+                 "suicide noyade feminicide drame tragedie poignarde abattu enlevement proces accuse accusee condamne condamnee "
+                 "garde a vue assises meurtrier prison detenu suspect interpelle crime homicide disparu disparue").split()]
+
+
+def verifier(sb):
+    from rss import lire
+    from etude_rss import items
+    depuis = iso(datetime.now(timezone.utc) - timedelta(days=7))
+    vieux = iso(datetime.now(timezone.utc) - timedelta(hours=24))
+    mots = sb.appel("GET", "/rest/v1/titres?select=titre,expressions,motif&statut=eq.attente&cree_par=not.is.null"
+                           f"&cree_le=gt.{depuis}&or=(verif_google.is.null,verif_google.lt.{vieux})&limit=20") or []
+    for m in mots:
+        if not (m.get("motif") or "").startswith(("Aucun article", "Personne privée", "Google")):
+            continue
+        ex = [e for e in m["expressions"] if e.strip()]
+        try:
+            its = items(lire(GOOGLE.format(q=urllib.parse.quote(ex[0].strip()))))
+        except Exception as e:
+            print(f"  {m['titre']} : Google Actualités injoignable ({str(e)[:60]})"); continue
+        bons = []
+        for it in its:
+            t = it["titre"]; site = t.rsplit(" - ", 1)[-1] if " - " in t else "?"
+            nt = norm(t.rsplit(" - ", 1)[0] if " - " in t else t)
+            if any(e in nt for e in ex):
+                bons.append((nt, site))
+        sites = {s for _, s in bons}
+        drame = sum(1 for nt, _ in bons if any(d in nt for d in DRAME_JUSTICE)) / len(bons) if bons else 0
+        maintenant = datetime.now(timezone.utc).isoformat()
+        filtre = "/rest/v1/titres?titre=eq." + urllib.parse.quote(m["titre"])
+        if len(bons) >= 5 and len(sites) >= 3 and drame < 0.25:
+            sb.appel("PATCH", filtre, {"statut": "actif", "motif": None, "valide_le": maintenant, "verif_google": maintenant},
+                     prefer="return=minimal")
+            sb.appel("POST", "/rest/v1/rpc/avancer_titre", {"t": m["titre"]})
+            print(f"  {m['titre']} : ouvert ({len(bons)} titres Google, {len(sites)} sites)")
+        else:
+            motif = (f"Google Actualités : {len(bons)} titre(s) sur 30 jours, {len(sites)} site(s)"
+                     + (f", {round(drame * 100)} % drame ou justice" if bons else ""))
+            sb.appel("PATCH", filtre, {"motif": motif, "verif_google": maintenant}, prefer="return=minimal")
+            print(f"  {m['titre']} : reste en attente ({motif})")
+
+
 def liste(sb, chemin):
     mots = [x if isinstance(x, dict) else {"nom": x} for x in json.load(open(chemin, encoding="utf-8"))]
     bilan = Counter()
@@ -207,6 +256,8 @@ def main():
     sb = Supabase(url, cle)
     if len(sys.argv) > 2 and sys.argv[1] == "liste":
         liste(sb, sys.argv[2])
+    elif len(sys.argv) > 1 and sys.argv[1] == "verifier":
+        verifier(sb)
     else:
         automatique(sb)
 

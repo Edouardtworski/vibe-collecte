@@ -5,6 +5,8 @@
 -- L'administrateur voit les mots ajoutés automatiquement (7 jours) et peut les retirer s'ils ne sont détenus par personne.
 
 alter table public.titres add column if not exists auto boolean not null default false;
+-- vérification sur Google Actualités d'un mot de joueur que nos sources n'ont pas vu (scripts/decouverte.py verifier)
+alter table public.titres add column if not exists verif_google timestamptz;
 
 -- forcer : mot ancien trié à l'avance sur un an de titres (drame < 35 %, au moins 8 sites) → coté même sans article récent
 -- sensible : part de drame ≥ 25 % mesurée sur l'année
