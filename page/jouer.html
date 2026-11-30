@@ -1037,14 +1037,15 @@ function traduire(m) {
 $('b-deco').onclick = () => sb.auth.signOut();
 
 // ───── Données ─────
-async function toutesCotes() {          // l'API renvoie 1 000 lignes au plus : on lit par pages
+async function toutesCotes() {          // l'API renvoie 1 000 lignes au plus : pages lues en même temps
+  const page = k => sb.from('cotes').select('*').order('titre').range(k, k + 999);
+  const pages = await Promise.all([0, 1000, 2000].map(page));
   let out = [];
-  for (let k = 0; ; k += 1000) {
-    const r = await sb.from('cotes').select('*').order('titre').range(k, k + 999);
-    if (r.error) return r;
-    out = out.concat(r.data || []);
-    if ((r.data || []).length < 1000) return {data: out};
+  for (const r of pages) { if (r.error) return r; out = out.concat(r.data || []); }
+  for (let k = 3000; (pages.at(-1).data || []).length === 1000; k += 1000) {   // au-delà de 3 000 mots
+    const r = await page(k); if (r.error) return r; out = out.concat(r.data || []); pages.push(r);
   }
+  return {data: out};
 }
 async function charger() {
   const [c, p, j, o, l, au] = await Promise.all([
