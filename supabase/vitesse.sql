@@ -10,7 +10,23 @@ create or replace view public.cotes as
   where t.statut = 'actif';
 grant select on public.cotes to anon, authenticated;
 
+-- analyse d'un mot (admission) : recherche par l'index trigramme, expression par expression.
+-- L'ancienne version (« like any » + tri par date) parcourait toute la presse pour un mot rare : ~10 s au lieu de 0,2 s.
+create or replace function public.analyser_mot(t text) returns json
+language sql stable security definer set search_path = public, extensions as $$
+  with pats as (select '%' || e || '%' as p from titres, unnest(expressions) e where titre = t),
+  m as materialized (select distinct x.id, x.lot, x.texte, x.source
+                     from pats cross join lateral (select id, lot, texte, source from presse where texte like pats.p offset 0) x),
+  a as (select texte, source from m order by lot desc limit 400)
+  select json_build_object(
+    'articles', (select count(*) from a),
+    'drame', round(coalesce((select count(*) filter (where exists (select 1 from mots_drame d where a.texte like '%' || d.mot || '%'))::numeric
+                             / nullif(count(*), 0) from a), 0), 3),
+    'sources', (select count(distinct source) from a where source is not null))
+$$;
+
 -- file de validation : avec plus de 100 mots en attente, le calcul des statistiques dépassait le délai de l'API.
+-- (exemples : titres encore disponibles, ceux de plus de 7 jours n'ont plus de titre.)
 -- On renvoie les 15 plus anciens (le total est dans chaque ligne) ; l'écran Admin recharge après chaque décision.
 drop function if exists public.mots_en_attente();
 create or replace function public.mots_en_attente(n int default 15) returns json
@@ -20,9 +36,10 @@ begin
   return (select coalesce(json_agg(x order by x.cree_le), '[]'::json) from (
     select t.titre, t.motif, t.cree_le, j.pseudo as par, analyser_mot(t.titre) as stats,
            (select count(*) from titres where statut = 'attente') as total,
-           (select json_agg(p.titre) from (select p.titre from presse p
-              where p.titre is not null and p.texte like any (array(select '%' || e || '%' from unnest(t.expressions) e))
-              order by p.lot desc limit 5) p) as exemples
+           (select json_agg(z.titre) from (select distinct on (x.id) x.titre, x.lot
+              from unnest(t.expressions) e cross join lateral
+                (select id, titre, lot from presse where texte like '%' || e || '%' and titre is not null offset 0) x
+              order by x.id) z) as exemples
     from (select * from titres where statut = 'attente' order by cree_le, titre limit n) t
     left join joueurs j on j.id = t.cree_par) x);
 end $$;
