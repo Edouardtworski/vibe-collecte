@@ -223,6 +223,10 @@ figure svg{display:block;width:100%;height:auto}
 .auto-r label{display:flex;align-items:center;gap:6px}
 .auto-r input{width:58px;padding:6px 8px;border:1px solid var(--trait);border-radius:10px;font:inherit;font-family:var(--mono);background:var(--fond, transparent);color:inherit}
 .auto-b{display:flex;align-items:center;gap:12px}
+.auto-m{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.auto-m .ach{border:1px solid var(--trait);background:none;color:var(--gris);border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;font-weight:600}
+.auto-m .ach.on{border-color:var(--violet);color:var(--violet);background:rgba(109,74,255,.08)}
+.auto-r input{width:72px}
 .auto-n{font-size:11.5px;color:var(--gris);margin:8px 0 0;line-height:1.45}
 /* Onglets Ordres / Chat */
 .ftabs{display:flex;gap:18px;padding:14px 4px 6px;border-bottom:1px solid var(--trait);margin-bottom:2px}
@@ -1022,7 +1026,7 @@ async function charger() {
     sb.from('joueurs').select('pseudo, solde, avatar, cree_le, masque, admin').eq('id', moi.id).maybeSingle(),
     sb.from('ordres').select('titre, sens, montant, prix, cree_le').order('cree_le'),
     sb.from('classement').select('pseudo, total, avatar, jid').order('total', {ascending: false}),
-    sb.from('ordres_auto').select('titre, haut, bas')
+    sb.from('ordres_auto').select('titre, haut, bas, mode')
   ]);
   if (c.error || p.error) return dire('Connexion au jeu impossible pour le moment.');
   cotes = c.data; porte = p.data; ordres = o.data || []; classement = l.data || []; autos = au?.data || [];
@@ -1037,7 +1041,7 @@ async function charger() {
 }
 
 // ───── Série de jours joués (bonus versé une fois par jour) ─────
-let autos = [], pointe = false;
+let autos = [], pointe = false, modeAuto = {};
 function pointerJour() {
   if (pointe || !moi) return; pointe = true;
   sb.rpc('noter', {p_type: 'ouverture'});
@@ -1588,10 +1592,11 @@ function vPorte() {
   $('p-liste').querySelectorAll('[data-f]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.f));
   $('p-liste').querySelectorAll('[data-aok]').forEach(b => b.onclick = async () => {
     const z = b.closest('.auto'), h = z.querySelector('[data-ah]').value, ba = z.querySelector('[data-ab]').value;
-    const haut = h === '' ? null : Number(h) / 100, bas = ba === '' ? null : Number(ba) / 100;
+    const m = modeAuto[b.dataset.aok] || 'pct', k = m === 'pct' ? 100 : 1;
+    const haut = h === '' ? null : Number(h) / k, bas = ba === '' ? null : Number(ba) / k;
     if (haut == null && bas == null) return dire('Indique au moins un seuil.');
-    if ((haut != null && !(haut >= 0.01 && haut <= 10)) || (bas != null && !(bas >= 0.01 && bas <= 0.95))) return dire('Seuils : de 1 à 1 000 % à la hausse, de 1 à 95 % à la baisse.');
-    const r = await sb.rpc('regler_auto', {t: b.dataset.aok, p_haut: haut, p_bas: bas});
+    if (m === 'pct' && ((haut != null && !(haut >= 0.01 && haut <= 10)) || (bas != null && !(bas >= 0.01 && bas <= 0.95)))) return dire('Seuils : de 1 à 1 000 % à la hausse, de 1 à 95 % à la baisse.');
+    const r = await sb.rpc('regler_auto', {t: b.dataset.aok, p_haut: haut, p_bas: bas, p_mode: m});
     if (r.error) return dire(r.error.message);
     dire('⏱ Revente automatique enregistrée.'); charger();
   });
@@ -1599,6 +1604,7 @@ function vPorte() {
     const r = await sb.rpc('regler_auto', {t: b.dataset.aoff, p_haut: null, p_bas: null});
     if (r.error) return dire(r.error.message); dire('Revente automatique désactivée.'); charger();
   });
+  $('p-liste').querySelectorAll('[data-amode]').forEach(b => b.onclick = () => { modeAuto[b.dataset.at] = b.dataset.amode; vPorte(); });
   if (ouverte && porte.some(p => p.titre === ouverte)) courbePosition(ouverte);
   $('p-liste').querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sel = b.dataset.a; sens = 'achat'; montant = null; aller('ordre'); });
   $('p-liste').querySelectorAll('[data-v]').forEach(b => b.onclick = () => { sel = b.dataset.v; sens = 'vente'; montant = null; aller('ordre'); });
@@ -1606,11 +1612,22 @@ function vPorte() {
 
 function blocAuto(p) {
   const a = autos.find(x => x.titre === p.titre), pv = p.valeur / p.investi - 1;
-  const h = a ? (a.haut != null ? Math.round(a.haut * 100) : '') : 20, b = a ? (a.bas != null ? Math.round(a.bas * 100) : '') : 15;
+  const m = modeAuto[p.titre] || (a && a.mode) || 'pct', meme = a && (a.mode || 'pct') === m;
+  const px = Number(p.prix), val = Number(p.valeur), arr = x => Math.round(x);
+  const def = {pct: [20, 15], cours: [arr(px * 1.2), arr(px * 0.85)], pts: [arr(val * 1.2), arr(val * 0.85)]}[m];
+  const k = m === 'pct' ? 100 : 1;
+  const h = meme ? (a.haut != null ? arr(a.haut * k) : '') : def[0], b = meme ? (a.bas != null ? arr(a.bas * k) : '') : def[1];
+  const u = {pct: '%', cours: '', pts: 'pts'}[m];
+  const lib = {pct: ['Si ça monte de', 'Si ça baisse de'], cours: ['Si le cours atteint', 'Si le cours tombe à'], pts: ['Si ma position vaut', 'Si elle tombe à']}[m];
+  const note = {pct: `Par rapport à ce que tu as investi (en ce moment ${pct(pv)}).`,
+                cours: `Cours du mot en ce moment : ${fmt(px)}.`,
+                pts: `Ta position vaut en ce moment ${fmt(val)} pts.`}[m];
+  const ch = (v, t) => `<button type="button" class="ach${m === v ? ' on' : ''}" data-amode="${v}" data-at="${esc(p.titre)}" aria-pressed="${m === v}">${t}</button>`;
   return `<div class="auto"><div class="auto-t">REVENTE AUTOMATIQUE${a ? ' · <b>ACTIVE</b>' : ''}</div>
-    <div class="auto-r"><label>Si ça monte de <input type="number" inputmode="numeric" data-ah min="1" max="1000" value="${h}" aria-label="Seuil de hausse en %"> %</label><label>Si ça baisse de <input type="number" inputmode="numeric" data-ab min="1" max="95" value="${b}" aria-label="Seuil de baisse en %"> %</label></div>
+    <div class="auto-m">${ch('pct', 'En %')}${ch('cours', 'Cours du mot')}${ch('pts', 'Valeur en pts')}</div>
+    <div class="auto-r"><label>${lib[0]} <input type="number" inputmode="numeric" data-ah min="1" value="${h}" aria-label="Seuil haut"> ${u}</label><label>${lib[1]} <input type="number" inputmode="numeric" data-ab min="1" value="${b}" aria-label="Seuil bas"> ${u}</label></div>
     <div class="auto-b"><button type="button" class="btn violet petit" data-aok="${esc(p.titre)}">${a ? 'Modifier' : 'Activer'}</button>${a ? `<button type="button" class="lien" data-aoff="${esc(p.titre)}">Désactiver</button>` : ''}</div>
-    <p class="auto-n">Par rapport à ce que tu as investi (en ce moment ${pct(pv)}). Vérifié à chaque mise à jour des cours ; toute la position est revendue au cours du moment. Laisse une case vide pour ne régler qu'un seul seuil.</p></div>`;
+    <p class="auto-n">${note} Vérifié à chaque mise à jour des cours ; toute la position est revendue au cours du moment. Laisse une case vide pour ne régler qu'un seul seuil.</p></div>`;
 }
 
 async function courbePosition(t) {

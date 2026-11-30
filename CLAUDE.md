@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 30/11/2026 (injection historique : suppression des doublons exacts, idempotente).
+Dernière mise à jour : 30/11/2026 (revente automatique en %, au cours du mot ou en points).
 
 ---
 
@@ -169,6 +169,7 @@ absent chez GDELT depuis plus de 6 h) ; `0` ancien format, redemandé s'il a moi
 | 8 | `pression.sql` | effet joueurs : aller-retour neutre |
 | 9 | `admin.sql` | back-office (joueurs, remarques, modération du chat) + annonce des mots validés |
 | 11 | `sante.sql` | table `sante` (une ligne par passage GDELT, par relevé RSS, par alerte), `admin_sante`, `mes_annonces` étendu aux alertes |
+| 12 | `revente.sql` | revente automatique : colonne `ordres_auto.mode` (`pct` / `cours` / `pts`), `regler_auto(t, haut, bas, mode)`, `executer_ordres_auto` |
 | 10 | `familles.sql` | familles de mots (`variantes`, `familles`), synonymes admin (`admin_mot`, `admin_synonymes`), `recalculer_titre` ; contient une mise à jour ponctuelle des mots existants (rejouable sans effet : seuls les mots qui changent sont touchés) |
 | — | `reprise_trou.sql` | correction ponctuelle **faite** le 30/11 — ne jamais rejouer |
 | — | `reprise_ordres.sql` | ordres passés pendant le trou de presse recalculés au prix corrigé, **fait** le 30/11 — ne jamais rejouer |
@@ -265,7 +266,7 @@ portefeuille, classement (`#e-ligue`), mon compte, fiche joueur, admin, calcul (
   (effet en direct) / Détenteurs, « Comment est calculé ce cours ? », « Dans la presse » (articles
   cliquables vers la source).
 - Ordres : achat et vente sur un même écran (champ libre + montants rapides), revente automatique
-  (seuil haut/bas), portefeuille dépliable par achat.
+  (seuil haut/bas, au choix **en %** de l'investi, **au cours du mot** ou **en valeur de la position en pts** — décision d'Eddy du 30/11), portefeuille dépliable par achat.
 - Social : fil des ordres allégé avec réactions, onglets Ordres / Chat ; chat général (500 caractères,
   1 message / 5 s, gros mots masqués, signalement → masqué au 3e, admin supprime tout).
 - Engagement : **gong** à chaque mise à jour (écran de résultat si quelque chose a changé), série de
