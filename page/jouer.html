@@ -437,10 +437,34 @@ body.sombre .majb b{color:var(--lime)}
 .pubf .nm{font-family:var(--titre);font-weight:800;font-size:22px;line-height:1.1}
 .pubf .tx{font-size:13px;color:var(--gris);line-height:1.4;max-width:24ch}
 .pubf .dm{font-family:var(--mono);font-size:10.5px;color:var(--gris)}
+
+/* ───── Très grand écran : colonne de droite commune (chat + pub) et écrans sur deux colonnes ───── */
+.cote-g,.p-actu,.l-fiche{display:none}
+@media (min-width:1320px){
+  body.avec-cote .app{padding-right:360px}
+  body.avec-cote .cote-g{display:flex;flex-direction:column;position:fixed;top:0;right:0;bottom:0;width:360px;padding:20px;overflow-y:auto;border-left:1px solid var(--trait);background:var(--papier);z-index:5}
+  .cote-g #chat-msgs{max-height:calc(100vh - 470px);min-height:160px;overflow-y:auto}
+  body.avec-cote .flash{padding-left:max(16px,calc((100% - 1120px) / 2 + 16px))}
+  #e-titre,#e-portefeuille,#e-ligue{max-width:1120px}
+  #e-titre>.pad{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:32px;grid-auto-flow:row dense;align-items:start}
+  #e-titre>.pad>*{grid-column:1}
+  #e-titre>.pad>#t-pos,#e-titre>.pad>#t-pourquoi,#e-titre>.pad>#t-info{grid-column:2}
+  #e-titre .pied{max-width:none}
+  #e-portefeuille{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:32px;grid-auto-flow:row dense;align-items:start}
+  #e-portefeuille>*{grid-column:1}
+  #e-portefeuille>.p-actu{display:block;grid-column:2;grid-row:1 / span 4;margin-top:20px}
+  #e-ligue{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:32px;grid-auto-flow:row dense;align-content:start;align-items:start}
+  #e-ligue>*{grid-column:1}
+  #e-ligue>.l-fiche{display:block;grid-column:2;grid-row:1 / span 6}
+  .l-fiche #e-joueur{max-width:none;padding:0}
+  .l-fiche #e-joueur .retour{display:none}
+  .joueur.sel{outline:2px solid var(--violet);outline-offset:2px}
+}
 </style>
 </head>
 <body class="sans-nav">
 
+<aside class="cote-g" id="cote-g" aria-label="Chat et partenaires"><div class="cote"><h3>💬 CHAT</h3><div class="sous">Tous les joueurs, en direct</div><div id="cg-chat"></div></div><div class="pubf" aria-label="Emplacement publicitaire fictif"><span class="tag">PUB FICTIVE · BÊTA</span><div class="dm">emplacement 300 × 250</div><div class="nm">Le Progrès</div><div class="tx">Emplacement réservé à un partenaire presse régional</div></div></aside>
 <!-- Accueil : 4 écrans à la première ouverture (et depuis « Mon compte ») -->
 <div class="acc" id="accueil" hidden role="dialog" aria-label="Présentation de STRILLO">
  <div class="acc-in">
@@ -697,6 +721,7 @@ body.sombre .majb b{color:var(--lime)}
     </div>
     <div class="rub">MES POSITIONS</div>
     <div class="liste" id="p-liste"></div>
+    <div class="p-actu"><div class="cote"><h3>📰 L'ACTU DE TES MOTS</h3><div class="sous">Le dernier article sur chaque mot que tu détiens</div><div id="p-actu"></div></div></div>
   </section>
 
   <!-- 04 · Ligue -->
@@ -712,6 +737,7 @@ body.sombre .majb b{color:var(--lime)}
       <span style="font-weight:700;font-size:13px;color:var(--violet)">Copier le lien</span>
     </button>
     <p style="font-size:12px;color:var(--gris);padding:14px 4px 0;line-height:1.5">Classement sur la valeur totale : points disponibles + ce que tu détiens, au prix auquel tu pourrais le revendre. Touche un joueur pour voir son portefeuille.</p>
+    <div class="l-fiche" id="l-fiche"></div>
   </section>
 
   <!-- 11 · Mon compte -->
@@ -924,6 +950,7 @@ function afficher() {
   document.querySelector('meta[name=theme-color]').content = ECRANS_SOMBRES.includes(e) ? '#191523' : '#FAF8F3';
   if (afficher.dernier !== e) window.scrollTo(0, 0);
   afficher.dernier = e;
+  if (moi) { document.body.classList.toggle('avec-cote', LARGE.matches && ECRANS_COTE.includes(e)); majOngletFil(); majLigueLarge(e); }
   ({marche: vMarche, recherche: vRecherche, titre: vTitre, ordre: vOrdre, confirm: vConfirm, portefeuille: vPorte, ligue: vLigue, compte: vCompte, joueur: vJoueur, admin: vAdmin}[e] || (() => {}))();
 }
 
@@ -1212,11 +1239,17 @@ let ongletFil = 'ordres', chatMsgs = [], chatVu = 0, chatCanal = null;
 try { ongletFil = localStorage.getItem('strillo-fil') || 'ordres'; chatVu = Number(localStorage.getItem('strillo-chat-vu') || 0); } catch (e) {}
 // très grand écran : le chat quitte l'onglet de gauche et s'affiche en grand au centre, sous « Ça retombe »
 const LARGE = matchMedia('(min-width:1320px)');
-function chatVisible() { return LARGE.matches || ongletFil === 'chat'; }
+const ECRANS_COTE = ['recherche', 'titre', 'portefeuille', 'ligue', 'joueur'];   // colonne de droite (chat + pub) sur très grand écran
+function cibleChat() {
+  if (!LARGE.matches) return null;
+  const e = afficher.dernier;
+  return e === 'marche' ? $('z-chat-c') : ECRANS_COTE.includes(e) ? $('cg-chat') : null;
+}
+function chatVisible() { return !!cibleChat() || (ongletFil === 'chat' && afficher.dernier === 'marche'); }
 function majOngletFil() {
-  const ch = $('m-chat');
-  if (LARGE.matches) {
-    if (ch.parentElement !== $('z-chat-c')) $('z-chat-c').appendChild(ch);
+  const ch = $('m-chat'), cible = cibleChat();
+  if (cible) {
+    if (ch.parentElement !== cible) cible.appendChild(ch);
     document.querySelectorAll('[data-ft]').forEach(b => b.setAttribute('aria-selected', b.dataset.ft === 'ordres'));
     $('m-fil').hidden = false; ch.hidden = false;
   } else {
@@ -1226,7 +1259,7 @@ function majOngletFil() {
   }
   if (chatVisible()) { vuChat(); const z = $('chat-msgs'); z.scrollTop = z.scrollHeight; }
 }
-LARGE.addEventListener?.('change', () => { majOngletFil(); if (LARGE.matches) { chargerChat(); majUne(); } });
+LARGE.addEventListener?.('change', () => { if (moi) afficher(); if (LARGE.matches) { chargerChat(); majUne(); } });
 document.querySelectorAll('[data-ft]').forEach(b => b.onclick = () => {
   ongletFil = b.dataset.ft; try { localStorage.setItem('strillo-fil', ongletFil); } catch (e) {}
   majOngletFil(); if (ongletFil === 'chat') chargerChat();
@@ -1252,7 +1285,7 @@ async function chargerChat() {
     return `<div class="cmsg${mien ? ' moi' : ''}"><span class="av">${avatar(c.avatar, c.pseudo)}</span><div class="cm-corps"><div class="cm-tete"><b>${esc(mien ? 'Toi' : c.pseudo)}</b><span class="q">${ilya(c.cree_le).replace('il y a ', '')}</span>${act}</div><div class="cm-txt">${esc(c.texte)}</div></div></div>`;
   }).join('') || '<div class="vide">Personne n’a encore écrit. Lance la discussion !</div>';
   if (enBas || chatVisible()) z.scrollTop = z.scrollHeight;
-  if (chatVisible() && ecranCourant() === 'marche' && !document.hidden) vuChat(); else majPastille();
+  if (chatVisible() && !document.hidden) vuChat(); else majPastille();
 }
 $('chat-msgs').addEventListener('click', async e => {
   const s = e.target.closest('[data-sup]'), g = e.target.closest('[data-sig]');
@@ -1486,7 +1519,23 @@ $('c-partager').onclick = async () => {
 };
 
 // ───── 05 · Portefeuille ─────
+const actuCache = {};
+async function majActuPorte() {
+  const z = $('p-actu'); if (!LARGE.matches || !z) return;
+  const ts = porte.map(p => p.titre).slice(0, 8);
+  if (!ts.length) { z.innerHTML = '<div class="vide">Investis sur un mot pour suivre son actu ici.</div>'; return; }
+  const res = await Promise.all(ts.map(async t => {
+    if (actuCache[t] && Date.now() - actuCache[t].le < 300e3) return [t, actuCache[t].a];
+    const r = await sb.rpc('pourquoi', {t}); const a = (r.data || [])[0] || null;
+    actuCache[t] = {a, le: Date.now()}; return [t, a];
+  }));
+  z.innerHTML = res.filter(([, a]) => a).map(([t, a]) => {
+    const c = cotes.find(x => x.titre === t), v = c ? Number(c.var24h) : null;
+    return `<a class="une" href="${esc(a.url)}" target="_blank" rel="noopener"><div class="m">${esc(nom(t))} ${v == null ? '' : `<span class="${v >= 0 ? 'up' : 'down'}">${pct(v)}</span>`}</div><div class="t"><b>${esc(media(a.source))}</b> · ${esc(a.titre)} ↗</div></a>`;
+  }).join('') || '<div class="vide">Pas d’article récent sur tes mots.</div>';
+}
 function vPorte() {
+  majActuPorte();
   $('p-total').textContent = fmt(moi.total) + ' pts';
   const g = moi.total / DEPART - 1; $('p-perf').textContent = pct(g) + ' depuis le départ'; $('p-perf').style.color = g >= 0 ? 'var(--lime)' : 'var(--down2)';
   $('p-jeu').textContent = fmt(moi.valeur); $('p-dispo').textContent = fmt(moi.solde); $('p-nb').textContent = porte.length;
@@ -1546,7 +1595,21 @@ function vLigue() {
     return `<button type="button" data-j="${esc(x.jid)}" style="width:100%;text-align:left;font:inherit" class="joueur${m ? ' moi' : ''}${i === 0 ? ' tete1' : ''}"><div class="rg">${i + 1}</div><div class="av">${avatar(x.avatar, x.pseudo)}</div><div style="flex:1 1 auto;min-width:0"><div class="nom" style="font-size:14.5px">${esc(x.pseudo)}${m ? ' — toi' : ''}</div><div class="sous">${sous}</div></div><div style="text-align:right"><div style="font-family:var(--mono);font-weight:600;font-size:14px">${fmt(x.total)}</div><div class="${v === 0 ? '' : cls(v)}" style="font-family:var(--mono);font-size:10px">${v === 0 ? '— stable' : pct(v)}</div></div></button>`;
   }).join('');
 }
-document.addEventListener('click', e => { const b = e.target.closest('[data-j]'); if (b) { joueurVu = b.dataset.j; aller('joueur'); } });
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-j]'); if (!b) return;
+  joueurVu = b.dataset.j;
+  if (LARGE.matches && ecranCourant() === 'ligue') { marquerJoueur(); vJoueur(); } else aller('joueur');
+});
+// très grand écran : la fiche du joueur choisi s'affiche à droite du classement, sans changer de page
+function marquerJoueur() { document.querySelectorAll('#l-liste [data-j]').forEach(b => b.classList.toggle('sel', b.dataset.j === joueurVu)); }
+function majLigueLarge(e) {
+  const jo = $('e-joueur'), z = $('l-fiche');
+  if (LARGE.matches && e === 'ligue') {
+    if (jo.parentElement !== z) z.appendChild(jo);
+    jo.hidden = false; if (!joueurVu) joueurVu = moi.id;
+    setTimeout(() => { marquerJoueur(); vJoueur(); }, 0);
+  } else if (jo.parentElement === z) { $('e-ligue').after(jo); jo.hidden = e !== 'joueur'; }
+}
 let joueurVu = null;
 $('l-inviter').onclick = async () => {
   const lien = location.origin + location.pathname;

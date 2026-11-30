@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 30/11/2026 (marché sur très grand écran : chat au centre, « À la une », pubs fictives).
+Dernière mise à jour : 30/11/2026 (très grand écran : colonne chat + pub sur tous les écrans de jeu, écrans sur deux colonnes).
 
 ---
 
@@ -228,6 +228,13 @@ portefeuille, classement (`#e-ligue`), mon compte, fiche joueur, admin, calcul (
   **2 emplacements « PUB FICTIVE · BÊTA »** 300 × 250 (Le Progrès à droite, Le Parisien sous le fil),
   noms en texte simple, **sans logo ni charte des journaux** ; bandeau FLASH aligné sur le contenu (≥ 1040 px).
   En dessous de 1320 px : rien ne change (chat en onglet).
+- Autres écrans sur **très grand écran (≥ 1320 px)**, décision d'Eddy du 30/11 : **colonne de droite commune**
+  (`#cote-g`, `body.avec-cote`, liste `ECRANS_COTE` : recherche, fiche titre, portefeuille, classement, joueur ;
+  **pas** Mon compte, ordre, règles, admin) = chat en direct (le même `#m-chat`, déplacé par `cibleChat`) +
+  emplacement « PUB FICTIVE · BÊTA » Le Progrès. Mises en page sur deux colonnes : **fiche titre** (courbe et
+  jauges à gauche ; position, « Pourquoi ça monte » à droite) ; **portefeuille** (positions à gauche ;
+  « L'actu de tes mots » = dernier article de chaque mot détenu, `majActuPorte`) ; **classement** (liste à
+  gauche, fiche du joueur choisi à droite sans changer de page, `majLigueLarge`).
 - Fiche titre : cours, variation, courbe 24 h / 48 h / 1 S / 1 M / 3 M / 1 AN, cases Presse / Joueurs
   (effet en direct) / Détenteurs, « Comment est calculé ce cours ? », « Dans la presse » (articles
   cliquables vers la source).
