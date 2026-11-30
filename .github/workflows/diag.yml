@@ -7,8 +7,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for h in 151500 153000 160000; do
-            for u in "https://data.gdeltproject.org/gdeltv2/20261130$h.translation.gkg.csv.zip" "https://data.gdeltproject.org/gdeltv2/20261130$h.translation.gkg.csv.zip?t=$RANDOM" "http://data.gdeltproject.org/gdeltv2/20261130$h.translation.gkg.csv.zip"; do
-              echo "== $u"; curl -sI -H "Cache-Control: no-cache" "$u" | grep -iE "^HTTP|last-modified|age:|cache|via|server|x-" ; done; done
-          curl -s https://data.gdeltproject.org/gdeltv2/lastupdate-translation.txt; curl -s http://data.gdeltproject.org/gdeltv2/lastupdate-translation.txt
-          dig +short data.gdeltproject.org
+          for h in 153000 154500 160000 161500; do
+            for u in "https://storage.googleapis.com/download/storage/v1/b/data.gdeltproject.org/o/gdeltv2%2F20261130$h.translation.gkg.csv.zip?alt=media" "https://storage.googleapis.com/data.gdeltproject.org/gdeltv2/20261130$h.translation.gkg.csv.zip"; do
+              echo "== $u"; curl -s -o /dev/null -w "%{http_code} %{size_download}\n" "$u"; curl -sI "$u" | grep -iE "^age|cache-control"; done; done
