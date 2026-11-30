@@ -169,6 +169,53 @@ figure svg{display:block;width:100%;height:auto}
 .tuile .p{font-family:var(--mono);font-weight:600;font-size:12px}
 .tuile .c{font-family:var(--mono);font-size:10px;color:var(--gris)}
 .tuile.det{border-color:var(--lime);box-shadow:inset 0 0 0 1px var(--lime)}
+/* Flash */
+.flash{display:flex;align-items:center;gap:10px;width:100%;border:0;background:#D9F24B;color:#191523;padding:9px max(16px,env(safe-area-inset-left,0px));font-size:13.5px;text-align:left;cursor:pointer}
+.flash .fl-e{font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.12em;background:#191523;color:#D9F24B;border-radius:6px;padding:3px 7px;flex:0 0 auto}
+.flash .fl-t{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flash .fl-x{flex:0 0 auto;font-size:18px;line-height:1;padding:2px 6px;opacity:.6}
+@media (prefers-reduced-motion:no-preference){.flash .fl-e{animation:clign 1.4s ease-in-out infinite}}
+@keyframes clign{50%{opacity:.45}}
+/* Gong (résultat d'une mise à jour) */
+#gong{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(420px,calc(100% - 24px));background:#191523;color:#F1EEF8;border-radius:22px;padding:18px 18px 14px;z-index:30;box-shadow:0 18px 50px rgba(25,21,35,.35);overflow:hidden}
+#gong .g-e{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:#A49DB5}
+#gong .g-v{font-family:var(--titre);font-weight:800;font-size:34px;line-height:1.1;margin:6px 0 2px}
+#gong .g-l{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:7px 0;border-top:1px solid rgba(255,255,255,.08)}
+#gong .g-l span:first-child{color:#A49DB5}
+#gong .g-l b{font-family:var(--mono)}
+#gong .g-x{position:absolute;top:10px;right:12px;border:0;background:none;color:#A49DB5;font-size:22px;line-height:1;padding:4px}
+#gong .g-ok{width:100%;margin-top:10px;min-height:40px;border:0;border-radius:999px;background:#6D4AFF;color:#fff;font-weight:700;font-size:14px}
+#gong .g-up{color:#D9F24B}#gong .g-down{color:#FF8FA3}
+@media (min-width:1040px){#gong{bottom:28px}}
+@media (prefers-reduced-motion:no-preference){
+  #gong{animation:monte .35s cubic-bezier(.2,.9,.3,1.2)}
+  @keyframes monte{from{transform:translate(-50%,40px);opacity:0}}
+  .eclat{position:absolute;width:8px;height:8px;border-radius:2px;top:40%;left:50%;animation:eclat 1.1s ease-out forwards}
+  @keyframes eclat{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+}
+/* Réactions */
+.reacs{display:flex;gap:2px;flex:0 0 auto}
+.reacs button{border:0;background:none;padding:3px 4px;font-size:13px;line-height:1;border-radius:8px;display:inline-flex;align-items:center;gap:2px;opacity:.4;filter:grayscale(1)}
+.reacs button.n{opacity:1;filter:none}
+.reacs button.mien{background:rgba(109,74,255,.14);opacity:1;filter:none}
+.reacs button small{font-family:var(--mono);font-size:10px;color:var(--gris)}
+.evt-go{display:flex;align-items:center;gap:9px;flex:1 1 auto;min-width:0;border:0;background:none;padding:0;text-align:left;color:inherit;font:inherit}
+/* Badges */
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.badge{border:1px solid var(--trait);border-radius:14px;padding:10px 8px;text-align:center;background:var(--blanc)}
+.badge .bi{font-size:24px;line-height:1}
+.badge .bn{font-weight:700;font-size:12.5px;margin-top:6px}
+.badge .bd{font-size:11px;color:var(--gris);line-height:1.35;margin-top:3px}
+.badge.non{opacity:.45;filter:grayscale(1);border-style:dashed}
+/* Revente automatique */
+.auto{border:1px solid var(--trait);border-radius:14px;padding:10px 12px;background:var(--blanc)}
+.auto-t{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--gris);font-weight:600}
+.auto-t b{color:var(--violet)}
+.auto-r{display:flex;flex-wrap:wrap;gap:8px 14px;margin:8px 0;font-size:13px}
+.auto-r label{display:flex;align-items:center;gap:6px}
+.auto-r input{width:58px;padding:6px 8px;border:1px solid var(--trait);border-radius:10px;font:inherit;font-family:var(--mono);background:var(--fond, transparent);color:inherit}
+.auto-b{display:flex;align-items:center;gap:12px}
+.auto-n{font-size:11.5px;color:var(--gris);margin:8px 0 0;line-height:1.45}
 /* Onglets Ordres / Chat */
 .ftabs{display:flex;gap:18px;padding:14px 4px 6px;border-bottom:1px solid var(--trait);margin-bottom:2px}
 .ftabs button{border:0;background:none;padding:4px 0 8px;margin-bottom:-7px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--gris);border-bottom:2px solid transparent;display:inline-flex;align-items:center;gap:6px}
@@ -296,6 +343,7 @@ body.sombre .majb b{color:var(--lime)}
 
   <div class="bande" id="bande" aria-label="À la une de la presse" hidden><div class="bande-piste" id="bande-piste"></div></div>
   <div class="majb" id="majb" hidden role="timer" aria-live="off"><i aria-hidden="true"></i>Prochaine mise à jour des cours dans <b id="majb-t">--:--</b></div>
+  <div class="flash" id="flash" role="button" tabindex="0" hidden><span class="fl-e">FLASH</span><span class="fl-t" id="flash-t"></span><span class="fl-x" id="flash-x" role="button" aria-label="Fermer l'alerte">×</span></div>
 
   <!-- 08 · Connexion façon onboarding -->
   <section class="ecran pad" id="e-connexion" hidden>
@@ -339,7 +387,7 @@ body.sombre .majb b{color:var(--lime)}
         <span>Disponible : <span id="m-dispo" style="color:#F1EEF8"></span></span>
         <span>Positions : <span id="m-nb" style="color:#F1EEF8"></span></span>
       </div>
-      <div id="m-rang" style="font-family:var(--mono);font-size:11px;color:var(--gris2);margin-top:6px"></div>
+      <div style="display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-top:6px"><div id="m-rang" style="font-family:var(--mono);font-size:11px;color:var(--gris2)"></div><div id="m-serie" style="font-family:var(--mono);font-size:11px;color:#D9F24B"></div></div>
     </a>
     <div class="z-tops">
     <div class="periode" role="group" aria-label="Période des variations"><button type="button" data-per="1h" aria-pressed="false">1 h</button><button type="button" data-per="24h" aria-pressed="true">24 h</button></div>
@@ -530,6 +578,16 @@ body.sombre .majb b{color:var(--lime)}
       <div class="stats" id="k-stats"></div>
     </div>
     <div class="bloc">
+      <h3>MES BADGES</h3>
+      <div class="badges" id="k-badges"></div>
+    </div>
+    <div class="bloc">
+      <h3>NOTIFICATIONS</h3>
+      <p style="margin:0 0 10px;font-size:14px;line-height:1.5">Reçois une alerte sur ton téléphone quand un mot que tu détiens bouge de 10 % ou plus en 1 h, ou quand une revente automatique se déclenche.</p>
+      <button type="button" class="btn violet petit" id="k-notif">Activer les notifications</button>
+      <p id="k-notif-info" style="margin:10px 0 0;font-size:12.5px;color:var(--gris);line-height:1.5" hidden></p>
+    </div>
+    <div class="bloc">
       <h3 style="display:flex;align-items:center;gap:8px">PORTEFEUILLE MASQUÉ <span class="puce" style="font-size:9.5px;padding:2px 8px">PREMIUM · OFFERT PENDANT LA BÊTA</span></h3>
       <label style="display:flex;align-items:center;gap:12px;cursor:pointer"><input type="checkbox" id="k-masque" style="width:22px;height:22px;accent-color:var(--violet)"><span style="font-size:14px;line-height:1.45">Les autres joueurs ne voient ni mes positions ni mes coups, seulement mon pseudo, mon rang et ma valeur totale.</span></label>
     </div>
@@ -604,9 +662,10 @@ body.sombre .majb b{color:var(--lime)}
       <p style="margin:0;font-size:14px;line-height:1.6"><b>La presse a de la mémoire :</b> un article compte à 100 % quand il sort, à 50 % au bout de 2 jours et demi, à 25 % au bout de 5 jours… Un buzz monte vite et retombe en pente douce, sans faux pics la nuit ni le week-end.</p>
     </div>
     <div class="bloc">
-      <h3>2 · LE BONUS JOUEURS (JUSQU'À +30 %)</h3>
-      <p style="margin:0;font-size:14px;line-height:1.6">Comme en Bourse, <b>plus un mot est détenu, plus il vaut</b>. Si 20 % des joueurs actifs le détiennent, son cours prend +20 %. Le bonus est <b>plafonné à +30 %</b>, pour que la presse reste le moteur.</p>
-      <p style="margin:8px 0 0;font-size:13px;line-height:1.55;color:var(--gris)">Ne comptent que les joueurs inscrits depuis plus de 7 jours et actifs dans la semaine. Quand tu revends, c'est au cours <b>sans ton propre bonus</b> : impossible de gonfler un mot pour le revendre aussitôt.</p>
+      <h3>2 · LE BONUS JOUEURS (DE −15 % À +30 %), EN DIRECT</h3>
+      <p style="margin:0;font-size:14px;line-height:1.6">Le cours <b>réagit tout de suite aux ordres</b> : quand des joueurs investissent sur un mot, il monte ; quand ils revendent, il baisse. Un ordre compte pleinement à l'instant, puis son effet s'efface en 24 h.</p>
+      <div class="eq" style="margin-top:10px"><span>1 000 pts investis à l'instant</span><span>+3 %</span><span>5 000 pts</span><span>+14 %</span><span>20 000 pts et plus</span><span>vers +30 %</span></div>
+      <p style="margin:0;font-size:13px;line-height:1.55;color:var(--gris)">Plafond +30 %, plancher −15 %, pour que la presse reste le moteur. <b>Tes propres ordres ne comptent jamais</b> dans le prix que tu paies ou que tu touches : impossible de gonfler un mot pour le revendre aussitôt.</p>
     </div>
     <div class="bloc">
       <h3>3 · LE PLANCHER</h3>
@@ -634,6 +693,7 @@ body.sombre .majb b{color:var(--lime)}
   <a href="#compte" data-o="compte"><span class="nav-av" id="n-av" aria-hidden="true"></span>Mon compte</a>
 </div></nav>
 <div id="toast" role="status" aria-live="polite" hidden></div>
+<div id="gong" role="dialog" aria-label="Résultat de la mise à jour" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
@@ -715,21 +775,116 @@ $('b-deco').onclick = () => sb.auth.signOut();
 
 // ───── Données ─────
 async function charger() {
-  const [c, p, j, o, l] = await Promise.all([
+  const [c, p, j, o, l, au] = await Promise.all([
     sb.from('cotes').select('*'),
     sb.rpc('mon_portefeuille'),
     sb.from('joueurs').select('pseudo, solde, avatar, cree_le, masque, admin').eq('id', moi.id).maybeSingle(),
     sb.from('ordres').select('titre, sens, montant, prix, cree_le').order('cree_le'),
-    sb.from('classement').select('pseudo, total, avatar, jid').order('total', {ascending: false})
+    sb.from('classement').select('pseudo, total, avatar, jid').order('total', {ascending: false}),
+    sb.from('ordres_auto').select('titre, haut, bas')
   ]);
   if (c.error || p.error) return dire('Connexion au jeu impossible pour le moment.');
-  cotes = c.data; porte = p.data; ordres = o.data || []; classement = l.data || [];
+  cotes = c.data; porte = p.data; ordres = o.data || []; classement = l.data || []; autos = au?.data || [];
   moi.pseudo = j.data?.pseudo; moi.solde = Number(j.data?.solde ?? 0); moi.avatar = j.data?.avatar; moi.cree_le = j.data?.cree_le; moi.masque = !!j.data?.masque; moi.admin = !!j.data?.admin;
   $('n-av').innerHTML = avatar(moi.avatar, moi.pseudo);
   brancherChat(); majOngletFil();
   moi.valeur = porte.reduce((s, x) => s + Number(x.valeur), 0); moi.total = moi.solde + moi.valeur;
   histo = {}; mini = {};
   if (ecranCourant() !== 'ordre' || !afficher.dernier) afficher();       // ne pas effacer un montant en cours de saisie
+  majFlash(); verifierGong(); pointerJour();
+}
+
+// ───── Série de jours joués (bonus versé une fois par jour) ─────
+let autos = [], pointe = false;
+function pointerJour() {
+  if (pointe || !moi) return; pointe = true;
+  sb.rpc('pointer').then(r => {
+    if (r.error || !r.data) return;
+    moi.serie = r.data.serie; majSerie();
+    if (r.data.bonus) { dire(`🔥 Série de ${r.data.serie} jours : +${r.data.bonus} pts offerts !`); charger(); }
+  });
+}
+function majSerie() {
+  const n = moi?.serie || 0;
+  $('m-serie').textContent = n >= 2 ? `🔥 Série : ${n} jours` : n === 1 ? '🔥 Reviens demain pour lancer ta série' : '';
+}
+
+// ───── Flash : un mot qui s'envole ─────
+function majFlash() {
+  const f = cotes.filter(c => (c.var1h ?? 0) >= 0.10 && (c.mentions24h ?? 0) >= 3).sort((a, b) => b.var1h - a.var1h)[0];
+  let ferme = ''; try { ferme = localStorage.getItem('strillo-flash') || ''; } catch (e) {}
+  const el = $('flash');
+  if (!f || ferme === f.titre + f.maj || ecranCourant() === 'connexion') { el.hidden = true; return; }
+  el.hidden = false; el.dataset.t = f.titre; el.dataset.k = f.titre + f.maj;
+  $('flash-t').innerHTML = `<b>${esc(nom(f.titre))}</b> s'envole : ${pct(f.var1h)} en 1 h`;
+}
+$('flash').onclick = e => {
+  if (e.target.id === 'flash-x') { try { localStorage.setItem('strillo-flash', $('flash').dataset.k); } catch (er) {} $('flash').hidden = true; return; }
+  ouvrirTitre($('flash').dataset.t);
+};
+$('flash').onkeydown = e => { if (e.key === 'Enter') $('flash').click(); };
+
+// ───── Gong : le résultat de chaque mise à jour ─────
+let instant = null;
+const majCotes = () => cotes.reduce((m, c) => c.maj > m ? c.maj : m, '');
+function verifierGong() {
+  if (!moi || !cotes.length) return;
+  const n = {maj: majCotes(), total: moi.total, val: Object.fromEntries(porte.map(x => [x.titre, Number(x.valeur)])),
+             base: Object.fromEntries(cotes.map(c => [c.titre, Number(c.base)]))};
+  let a = instant, visite = false;
+  if (!a) { try { a = JSON.parse(localStorage.getItem('strillo-instant-' + moi.id) || 'null'); visite = true; } catch (e) {} }
+  if (a && a.maj && n.maj > a.maj) gong(a, n, visite);
+  instant = n; try { localStorage.setItem('strillo-instant-' + moi.id, JSON.stringify(n)); } catch (e) {}
+}
+function gong(a, n, visite) {
+  if (['ordre', 'confirm', 'connexion'].includes(ecranCourant())) return;
+  const d = n.total - a.total, r = a.total ? d / a.total : 0;
+  const coups = Object.keys(n.val).filter(t => a.val[t] > 0).map(t => [t, n.val[t] / a.val[t] - 1]).sort((x, y) => y[1] - x[1]);
+  const marche = Object.keys(n.base).filter(t => a.base[t] > 120).map(t => [t, n.base[t] / a.base[t] - 1]).sort((x, y) => y[1] - x[1]);
+  if (Math.abs(d) < 1 && !(marche[0]?.[1] > 0.001)) return;      // rien de neuf à raconter
+  const heure = new Date(n.maj).toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'});
+  const ligne = (k, v) => `<div class="g-l"><span>${k}</span>${v}</div>`;
+  const signe = x => `<b class="${x >= 0 ? 'g-up' : 'g-down'}">${pct(x)}</b>`;
+  const g = $('gong');
+  g.innerHTML = `<button type="button" class="g-x" aria-label="Fermer">×</button>
+    <div class="g-e">${visite ? 'DEPUIS TA DERNIÈRE VISITE' : 'MISE À JOUR DE ' + heure}</div>
+    <div class="g-v ${d >= 0 ? 'g-up' : 'g-down'}">${d >= 0 ? '+' : '−'}${fmt(Math.abs(d))} pts <span style="font-size:18px">${pct(r)}</span></div>
+    ${coups.length ? ligne('Ton meilleur coup', `<span><b>${esc(nom(coups[0][0]))}</b> ${signe(coups[0][1])}</span>`) : ligne('Ton portefeuille', '<b>vide : lance-toi !</b>')}
+    ${coups.length > 1 && coups.at(-1)[1] < 0 ? ligne('Ton coup dur', `<span><b>${esc(nom(coups.at(-1)[0]))}</b> ${signe(coups.at(-1)[1])}</span>`) : ''}
+    ${marche[0]?.[1] > 0 ? ligne('Plus forte hausse du marché', `<span><b>${esc(nom(marche[0][0]))}</b> ${signe(marche[0][1])}</span>`) : ''}
+    <button type="button" class="g-ok">Continuer</button>`;
+  g.hidden = false;
+  const fermer = () => { g.hidden = true; clearTimeout(gong.t); };
+  g.querySelector('.g-x').onclick = fermer; g.querySelector('.g-ok').onclick = fermer;
+  clearTimeout(gong.t); gong.t = setTimeout(fermer, 12000);
+  if (d > 0 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (let i = 0; i < 22; i++) {
+      const e = document.createElement('i'); e.className = 'eclat';
+      e.style.background = ['#D9F24B', '#6D4AFF', '#F1EEF8', '#FF8FA3'][i % 4];
+      e.style.setProperty('--dx', (Math.random() * 360 - 180) + 'px'); e.style.setProperty('--dy', (Math.random() * -160 - 20) + 'px');
+      e.style.setProperty('--r', (Math.random() * 540) + 'deg'); g.appendChild(e);
+    }
+  }
+}
+
+// ───── Badges ─────
+const BADGES = [
+  ['bapteme', '🎬', 'Baptême', 'Passer son premier ordre'],
+  ['pionnier', '🧭', 'Pionnier', 'Faire entrer un mot en bourse'],
+  ['decouvreur', '🔭', 'Découvreur', 'Premier à investir sur un mot qui a depuis doublé'],
+  ['flair', '👃', 'Flair', 'Revendre à +25 % ou plus'],
+  ['gros_coup', '💰', 'Gros coup', 'Gagner 1 000 pts sur une revente'],
+  ['sang_froid', '🧊', 'Sang-froid', 'Garder une position 7 jours'],
+  ['eclectique', '🎨', 'Éclectique', 'Détenir des mots de 5 catégories'],
+  ['assidu', '🔥', 'Assidu', 'Jouer 7 jours d’affilée'],
+  ['cap_11000', '🚀', 'Cap des 11 000', 'Atteindre 11 000 pts de valeur totale']
+];
+function grilleBadges(liste, tous = true) {
+  const eus = new Map((liste || []).map(b => [b.code, b.le]));
+  return BADGES.filter(([k]) => tous || eus.has(k)).map(([k, i, n, d]) => `<div class="badge${eus.has(k) ? '' : ' non'}" title="${esc(d)}"><div class="bi" aria-hidden="true">${i}</div><div class="bn">${n}</div><div class="bd">${eus.has(k) ? 'obtenu le ' + new Date(eus.get(k)).toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'}) : d}</div></div>`).join('');
+}
+function annoncerBadges(codes) {
+  (codes || []).forEach((k, i) => { const b = BADGES.find(x => x[0] === k); if (b) setTimeout(() => dire(`${b[1]} Nouveau badge : ${b[2]} !`), 1200 + i * 4200); });
 }
 async function chargerMini(titres) {
   const manque = titres.filter(t => !mini[t]); if (!manque.length) return;
@@ -846,10 +1001,17 @@ async function fil(anime) {
   $('m-fil').innerHTML = r.data.map(o => {
     const neuf = anime && filVus && !filVus.has(cle(o)), moiMeme = o.pseudo === moi.pseudo;
     const inv = o.sens === 'investir';
-    return `<button type="button" class="evt${neuf ? ' neuf' : ''}" data-t="${esc(o.titre)}" aria-label="${esc(moiMeme ? 'Toi' : o.pseudo)} ${inv ? 'a investi' : 'a revendu'} ${fmt(o.montant)} sur ${esc(nom(o.titre))}"><span class="av">${avatar(o.avatar, o.pseudo)}</span><span class="tx"><b>${esc(moiMeme ? 'Toi' : o.pseudo)}</b> ${inv ? 'investit' : 'revend'} <span class="mt ${inv ? 'up' : 'down'}">${inv ? '+' : '−'}${fmt(o.montant)}</span> <b>${esc(nom(o.titre))}</b></span><span class="q">${ilya(o.cree_le).replace('il y a ', '')}</span></button>`;
+    const reacs = ['🔥', '👏', '😬'].map(e => { const k = o.reactions?.[e] || 0;
+      return `<button type="button" data-r="${e}" data-o="${o.id}" class="${k ? 'n' : ''}${o.ma_reaction === e ? ' mien' : ''}" aria-label="Réagir ${e}${k ? ', ' + k : ''}" aria-pressed="${o.ma_reaction === e}">${e}${k ? `<small>${k}</small>` : ''}</button>`; }).join('');
+    return `<div class="evt${neuf ? ' neuf' : ''}"><button type="button" class="evt-go" data-t="${esc(o.titre)}" aria-label="${esc(moiMeme ? 'Toi' : o.pseudo)} ${inv ? 'a investi' : 'a revendu'} ${fmt(o.montant)} sur ${esc(nom(o.titre))}"><span class="av">${avatar(o.avatar, o.pseudo)}</span><span class="tx"><b>${esc(moiMeme ? 'Toi' : o.pseudo)}</b> ${inv ? 'investit' : 'revend'} <span class="mt ${inv ? 'up' : 'down'}">${inv ? '+' : '−'}${fmt(o.montant)}</span> <b>${esc(nom(o.titre))}</b></span></button><span class="reacs">${reacs}</span><span class="q">${ilya(o.cree_le).replace('il y a ', '')}</span></div>`;
   }).join('');
+  const nouveaux = anime && filVus && r.data.some(o => !filVus.has(cle(o)));
   filVus = new Set(r.data.map(cle));
-  $('m-fil').querySelectorAll('.evt').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.t));
+  $('m-fil').querySelectorAll('.evt-go').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.t));
+  $('m-fil').querySelectorAll('[data-r]').forEach(b => b.onclick = async () => {
+    const x = await sb.rpc('reagir', {o: Number(b.dataset.o), e: b.dataset.r}); if (x.error) dire(x.error.message); fil();
+  });
+  if (nouveaux) charger();          // un ordre vient de passer : les cours ont bougé (bonus joueurs en direct)
 }
 setInterval(() => { if (moi && ecranCourant() === 'marche' && !document.hidden) fil(true); }, 15000);
 
@@ -961,11 +1123,12 @@ async function vTitre() {
   $('t-nom').textContent = nom(c.titre); $('t-cat').textContent = `${c.cat} · ${c.mentions24h ?? 0} articles en 24 h`;
   $('t-badge').hidden = tops().top[0]?.titre !== c.titre; $('t-badge').textContent = 'N°1 DU JOUR';
   $('t-prix').textContent = fmt(c.prix);
-  const bonus = c.base > 0 ? c.prix / c.base - 1 : 0;
+  const bonus = c.joueurs != null ? Number(c.joueurs) : (c.base > 0 ? c.prix / c.base - 1 : 0);
+  const sb2 = b => (b >= 0 ? '+' : '−') + Math.abs(Math.round(b * 100)) + ' %';
   $('j-presse').innerHTML = `${c.mentions24h ?? 0} <small>art./24 h</small>`;
-  $('j-joueurs').innerHTML = `+${Math.round(bonus * 100)} % <small>max 30</small>`;
+  $('j-joueurs').innerHTML = `${sb2(bonus)} <small>en direct</small>`;
   $('j-det').innerHTML = '… <small>joueurs</small>';
-  $('t-info').textContent = `Cours presse ${fmt(c.base)}${bonus > 0.0005 ? ', plus le bonus joueurs' : ''} · mis à jour à ${new Date(c.maj).toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'})}.`;
+  $('t-info').textContent = `Cours presse ${fmt(c.base)}${Math.abs(bonus) > 0.0005 ? ', avec le bonus joueurs' : ''} · mis à jour à ${new Date(c.maj).toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'})}.`;
   sb.rpc('infos_titre', {t: c.titre}).then(r => { if (!r.error && sel === c.titre) { $('j-det').innerHTML = `${r.data.detenteurs} <small>sur ${r.data.joueurs}</small>`; if (r.data.premier) $('t-info').textContent += ` Coté pour la première fois par ${r.data.premier}.`; } });
   if (p) {
     const pv = p.valeur - p.investi;
@@ -973,10 +1136,10 @@ async function vTitre() {
   } else $('t-pos').innerHTML = '';
   $('t-vendre').disabled = !p;
   const sur1000 = c.base / 1000;
-  $('t-calcul-corps').innerHTML = `<div class="eq"><span>Part dans la presse</span><span>${fmt(c.base)}</span><span>Bonus joueurs</span><span>+${Math.round(bonus * 100)} %</span><span class="tot">Cours</span><span class="tot">${fmt(c.prix)}</span></div>
+  $('t-calcul-corps').innerHTML = `<div class="eq"><span>Part dans la presse</span><span>${fmt(c.base)}</span><span>Bonus joueurs (en direct)</span><span>${sb2(bonus)}</span><span class="tot">Cours</span><span class="tot">${fmt(c.prix)}</span></div>
     En ce moment, environ <b style="color:var(--encre)">${sur1000 >= 10 ? fmt(sur1000 / 10) + ' titre' + (sur1000 >= 20 ? 's' : '') + ' de presse sur 100' : sur1000.toLocaleString('fr-FR', {maximumFractionDigits: 1}) + ' titre' + (sur1000 >= 2 ? 's' : '') + ' de presse sur 1 000'}</b> parle${sur1000 >= 2 ? 'nt' : ''} de ${esc(nom(c.titre))}, en comptant les articles récents plus fort que les anciens (${c.mentions24h ?? 0} articles ces dernières 24 h).
     ${c.base <= 100.5 ? ' Il est au <b style="color:var(--encre)">plancher</b> : la presse en parle trop peu pour le pousser plus haut.' : ''}
-    ${bonus > 0.0005 ? '' : ' Le bonus joueurs est à 0 : il ne compte qu\'après 7 jours de jeu des détenteurs.'}
+    ${Math.abs(bonus) > 0.0005 ? (bonus > 0 ? ' Des joueurs ont investi dessus ces dernières heures : ça pousse le cours.' : ' Des joueurs ont revendu ces dernières heures : ça pèse sur le cours.') : ' Aucun ordre ces dernières 24 h : pas de bonus joueurs.'}
     <div style="margin-top:8px"><a href="#calcul" style="color:var(--violet);font-weight:700">Tout comprendre en 1 minute →</a></div>`;
   pourquoi(c);
   $('t-plages').innerHTML = PLAGES.map(([k, l]) => `<button type="button" data-k="${k}" aria-pressed="${k === plage}">${l}</button>`).join('');
@@ -1077,6 +1240,7 @@ $('o-cta').onclick = async () => {
   const r = achat ? await sb.rpc('investir', {t: sel, montant}) : await sb.rpc('retirer', {t: sel, montant: tout ? null : montant});
   $('o-cta').disabled = false;
   if (r.error) { $('o-msg').textContent = r.error.message; $('o-msg').hidden = false; return; }
+  annoncerBadges(r.data.badges);
   derniere = {achat, titre: sel, montant: r.data.montant, prix: r.data.prix, investi: achat ? null : p.investi * (tout ? 1 : montant / p.valeur), prixAchat: achat ? null : prixMoyen(sel)};
   montant = null; location.hash = 'confirm'; await charger();
 };
@@ -1123,13 +1287,35 @@ function vPorte() {
     const pv = p.valeur / p.investi - 1, o = ouverte === p.titre, achats = ordres.filter(x => x.titre === p.titre && x.sens === 'investir');
     const lots = achats.slice(-6).map(a => { const val = Number(a.montant) * Number(p.prix) / Number(a.prix), r = val / Number(a.montant) - 1;
       return `<div class="lot"><span style="color:var(--gris);min-width:0"><span class="q">${new Date(a.cree_le).toLocaleString('fr-FR', {weekday: 'short', hour: '2-digit', minute: '2-digit'})}</span>investi ${fmt(a.montant)} au cours de ${fmt(a.prix)}</span><span class="${cls(r)}">${fmt(val)} · ${pct(r)}</span></div>`; }).join('');
-    return `<div class="pos${o ? ' ouverte' : ''}"><button type="button" data-p="${esc(p.titre)}" aria-expanded="${o}"><span style="flex:1 1 auto;min-width:0"><span class="nom">${esc(nom(p.titre))}</span><span class="sous">investi ${fmt(p.investi)} pts · ${achats.length} achat${achats.length > 1 ? 's' : ''}</span></span><span style="text-align:right"><span style="display:block;font-family:var(--mono);font-weight:600;font-size:14px">${fmt(p.valeur)} pts</span><span class="${cls(pv)}" style="display:block;font-family:var(--mono);font-size:11px;font-weight:600">${pct(pv)}</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${o ? '#6D4AFF' : '#6A6477'}" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex:0 0 auto;transform:rotate(${o ? 180 : 0}deg)"><polyline points="6,10 12,16 18,10"/></svg></button>${o ? `<div class="lots"><svg id="p-courbe" viewBox="0 0 342 120" style="touch-action:pan-y" role="img" aria-label="Cours sur 7 jours, avec tes achats" style="display:block;width:100%;height:auto;margin-bottom:2px"></svg><div class="axes" id="p-axes" style="padding:0 2px 6px"></div>${lots}<button type="button" class="btn contour" style="min-height:38px;font-size:13px;margin-top:4px" data-f="${esc(p.titre)}">Voir la fiche du titre</button><div style="display:flex;gap:8px"><button type="button" class="btn violet" style="min-height:38px;font-size:13px" data-a="${esc(p.titre)}">Renforcer</button><button type="button" class="btn contour" style="min-height:38px;font-size:13px" data-v="${esc(p.titre)}">Vendre</button></div></div>` : ''}</div>`;
+    return `<div class="pos${o ? ' ouverte' : ''}"><button type="button" data-p="${esc(p.titre)}" aria-expanded="${o}"><span style="flex:1 1 auto;min-width:0"><span class="nom">${esc(nom(p.titre))}</span><span class="sous">investi ${fmt(p.investi)} pts · ${achats.length} achat${achats.length > 1 ? 's' : ''}${autos.some(a => a.titre === p.titre) ? ' · ⏱ revente auto' : ''}</span></span><span style="text-align:right"><span style="display:block;font-family:var(--mono);font-weight:600;font-size:14px">${fmt(p.valeur)} pts</span><span class="${cls(pv)}" style="display:block;font-family:var(--mono);font-size:11px;font-weight:600">${pct(pv)}</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${o ? '#6D4AFF' : '#6A6477'}" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex:0 0 auto;transform:rotate(${o ? 180 : 0}deg)"><polyline points="6,10 12,16 18,10"/></svg></button>${o ? `<div class="lots"><svg id="p-courbe" viewBox="0 0 342 120" style="touch-action:pan-y" role="img" aria-label="Cours sur 7 jours, avec tes achats" style="display:block;width:100%;height:auto;margin-bottom:2px"></svg><div class="axes" id="p-axes" style="padding:0 2px 6px"></div>${lots}${blocAuto(p)}<button type="button" class="btn contour" style="min-height:38px;font-size:13px;margin-top:4px" data-f="${esc(p.titre)}">Voir la fiche du titre</button><div style="display:flex;gap:8px"><button type="button" class="btn violet" style="min-height:38px;font-size:13px" data-a="${esc(p.titre)}">Renforcer</button><button type="button" class="btn contour" style="min-height:38px;font-size:13px" data-v="${esc(p.titre)}">Vendre</button></div></div>` : ''}</div>`;
   }).join('');
   $('p-liste').querySelectorAll('[data-p]').forEach(b => b.onclick = () => { ouverte = ouverte === b.dataset.p ? null : b.dataset.p; vPorte(); });
   $('p-liste').querySelectorAll('[data-f]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.f));
+  $('p-liste').querySelectorAll('[data-aok]').forEach(b => b.onclick = async () => {
+    const z = b.closest('.auto'), h = z.querySelector('[data-ah]').value, ba = z.querySelector('[data-ab]').value;
+    const haut = h === '' ? null : Number(h) / 100, bas = ba === '' ? null : Number(ba) / 100;
+    if (haut == null && bas == null) return dire('Indique au moins un seuil.');
+    if ((haut != null && !(haut >= 0.01 && haut <= 10)) || (bas != null && !(bas >= 0.01 && bas <= 0.95))) return dire('Seuils : de 1 à 1 000 % à la hausse, de 1 à 95 % à la baisse.');
+    const r = await sb.rpc('regler_auto', {t: b.dataset.aok, p_haut: haut, p_bas: bas});
+    if (r.error) return dire(r.error.message);
+    dire('⏱ Revente automatique enregistrée.'); charger();
+  });
+  $('p-liste').querySelectorAll('[data-aoff]').forEach(b => b.onclick = async () => {
+    const r = await sb.rpc('regler_auto', {t: b.dataset.aoff, p_haut: null, p_bas: null});
+    if (r.error) return dire(r.error.message); dire('Revente automatique désactivée.'); charger();
+  });
   if (ouverte && porte.some(p => p.titre === ouverte)) courbePosition(ouverte);
   $('p-liste').querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sel = b.dataset.a; sens = 'achat'; montant = null; aller('ordre'); });
   $('p-liste').querySelectorAll('[data-v]').forEach(b => b.onclick = () => { sel = b.dataset.v; sens = 'vente'; montant = null; aller('ordre'); });
+}
+
+function blocAuto(p) {
+  const a = autos.find(x => x.titre === p.titre), pv = p.valeur / p.investi - 1;
+  const h = a ? (a.haut != null ? Math.round(a.haut * 100) : '') : 20, b = a ? (a.bas != null ? Math.round(a.bas * 100) : '') : 15;
+  return `<div class="auto"><div class="auto-t">REVENTE AUTOMATIQUE${a ? ' · <b>ACTIVE</b>' : ''}</div>
+    <div class="auto-r"><label>Si ça monte de <input type="number" inputmode="numeric" data-ah min="1" max="1000" value="${h}" aria-label="Seuil de hausse en %"> %</label><label>Si ça baisse de <input type="number" inputmode="numeric" data-ab min="1" max="95" value="${b}" aria-label="Seuil de baisse en %"> %</label></div>
+    <div class="auto-b"><button type="button" class="btn violet petit" data-aok="${esc(p.titre)}">${a ? 'Modifier' : 'Activer'}</button>${a ? `<button type="button" class="lien" data-aoff="${esc(p.titre)}">Désactiver</button>` : ''}</div>
+    <p class="auto-n">Par rapport à ce que tu as investi (en ce moment ${pct(pv)}). Vérifié à chaque mise à jour des cours ; toute la position est revendue au cours du moment. Laisse une case vide pour ne régler qu'un seul seuil.</p></div>`;
 }
 
 async function courbePosition(t) {
@@ -1179,7 +1365,44 @@ async function vJoueur() {
     <div class="rub">SES MEILLEURS COUPS</div><div class="liste">${coups || '<div class="vide">Pas encore de vente.</div>'}</div>
     <p style="font-size:12px;color:var(--gris);padding:12px 4px 0;line-height:1.5">Les positions s'affichent avec 24 h de décalage et en part du portefeuille, jamais en montant : on peut s'en inspirer, pas copier en direct.</p>`;
   brancher($('jo-corps'));
+  sb.rpc('mes_badges', {j: joueurVu}).then(r => { if (!r.error && r.data.length && ecranCourant() === 'joueur') $('jo-corps').insertAdjacentHTML('afterbegin', `<div class="rub">SES BADGES</div><div class="badges">${grilleBadges(r.data, false)}</div>`); });
 }
+
+// ───── Notifications sur le téléphone ─────
+const pushOk = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+async function abonnement() { if (!pushOk()) return null; const r = await navigator.serviceWorker.ready; return r.pushManager.getSubscription(); }
+async function majNotif() {
+  const b = $('k-notif'), info = $('k-notif-info');
+  if (!pushOk()) {
+    b.hidden = true; info.hidden = false;
+    info.textContent = ios ? 'Sur iPhone : ajoute d’abord STRILLO à l’écran d’accueil (Partager → « Sur l’écran d’accueil »), ouvre-le depuis l’icône, puis reviens ici.' : 'Ton navigateur ne permet pas les notifications.';
+    return;
+  }
+  const sub = await abonnement().catch(() => null);
+  b.hidden = false; b.textContent = sub ? 'Désactiver les notifications' : 'Activer les notifications';
+  b.className = sub ? 'btn contour petit' : 'btn violet petit';
+  info.hidden = !(sub || Notification.permission === 'denied');
+  info.textContent = Notification.permission === 'denied' ? 'Les notifications sont bloquées pour ce site : autorise-les dans les réglages du navigateur.' : 'Notifications activées sur cet appareil.';
+}
+const b64 = s => { const p = '='.repeat((4 - s.length % 4) % 4), r = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(r, c => c.charCodeAt(0)); };
+$('k-notif').onclick = async () => {
+  try {
+    const sub = await abonnement();
+    if (sub) { await sb.rpc('desabonner_push', {p_endpoint: sub.endpoint}); await sub.unsubscribe(); dire('Notifications désactivées.'); return majNotif(); }
+    if (await Notification.requestPermission() !== 'granted') return majNotif();
+    const k = await sb.rpc('cle_push');
+    if (k.error || !k.data) return dire('Les notifications seront disponibles d’ici quelques minutes. Réessaie bientôt.');
+    const reg = await navigator.serviceWorker.ready;
+    const n = await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64(k.data)});
+    const j = n.toJSON();
+    const r = await sb.rpc('abonner_push', {p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth});
+    if (r.error) throw r.error;
+    dire('🔔 Notifications activées !');
+  } catch (e) { dire('Impossible d’activer les notifications : ' + (e.message || e)); }
+  majNotif();
+};
 
 // ───── Photo de profil ─────
 function avatar(url, pseudo) { return url ? `<img src="${esc(url)}" alt="">` : esc(String(pseudo || '?').slice(0, 2).toUpperCase()); }
@@ -1210,6 +1433,8 @@ $('k-sans-photo').onclick = async () => { const r = await sb.rpc('maj_profil', {
 // ───── 11 · Mon compte ─────
 async function vCompte() {
   $('k-masque').checked = !!moi.masque;
+  sb.rpc('mes_badges', {j: null}).then(r => { if (!r.error) $('k-badges').innerHTML = grilleBadges(r.data); });
+  majNotif();
   $('k-av').innerHTML = avatar(moi.avatar, moi.pseudo); $('k-sans-photo').hidden = !moi.avatar;
   $('k-pseudo').textContent = moi.pseudo || ''; $('k-nouveau').value = moi.pseudo || '';
   $('k-depuis').textContent = moi.cree_le ? 'joue depuis le ' + new Date(moi.cree_le).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'}) : '';
