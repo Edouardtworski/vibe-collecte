@@ -1028,6 +1028,7 @@ async function charger() {
     sb.from('classement').select('pseudo, total, avatar, jid').order('total', {ascending: false}),
     sb.from('ordres_auto').select('titre, haut, bas, mode')
   ]);
+  if (au?.error) { const v = await sb.from('ordres_auto').select('titre, haut, bas'); au.data = v.data; }
   if (c.error || p.error) return dire('Connexion au jeu impossible pour le moment.');
   cotes = c.data; porte = p.data; ordres = o.data || []; classement = l.data || []; autos = au?.data || [];
   moi.pseudo = j.data?.pseudo; moi.solde = Number(j.data?.solde ?? 0); moi.avatar = j.data?.avatar; moi.cree_le = j.data?.cree_le; moi.masque = !!j.data?.masque; moi.admin = !!j.data?.admin;
@@ -1596,7 +1597,7 @@ function vPorte() {
     const haut = h === '' ? null : Number(h) / k, bas = ba === '' ? null : Number(ba) / k;
     if (haut == null && bas == null) return dire('Indique au moins un seuil.');
     if (m === 'pct' && ((haut != null && !(haut >= 0.01 && haut <= 10)) || (bas != null && !(bas >= 0.01 && bas <= 0.95)))) return dire('Seuils : de 1 à 1 000 % à la hausse, de 1 à 95 % à la baisse.');
-    const r = await sb.rpc('regler_auto', {t: b.dataset.aok, p_haut: haut, p_bas: bas, p_mode: m});
+    const r = await sb.rpc('regler_auto', m === 'pct' ? {t: b.dataset.aok, p_haut: haut, p_bas: bas} : {t: b.dataset.aok, p_haut: haut, p_bas: bas, p_mode: m});
     if (r.error) return dire(r.error.message);
     dire('⏱ Revente automatique enregistrée.'); charger();
   });
