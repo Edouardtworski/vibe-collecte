@@ -263,8 +263,15 @@ def main():
             print(f"paquet {i // 20} : {e} ; reprise titre par titre")
             for t in paquet:
                 sb.appel("POST", "/rest/v1/rpc/avancer_titre", {"t": t})
-    sb.appel("POST", "/rest/v1/rpc/nettoyer_presse", {})
     print(f"{len(titres)} titres recalculés en {time.time() - t0:.0f} s.")
+    # ménage : léger à chaque passage ; courbes et catégories une fois par heure (lourd avec ~2 000 mots).
+    # Une erreur ici ne doit jamais empêcher la ligne de santé ni la suite.
+    try:
+        sb.appel("POST", "/rest/v1/rpc/nettoyer_presse", {}, essais=1)
+        if datetime.now(timezone.utc).minute < 15:
+            sb.appel("POST", "/rest/v1/rpc/menage_heure", {}, essais=1)
+    except Exception as e:
+        print(f"Ménage en échec (sans conséquence sur les cours) : {e}")
 
     # santé : une ligne par passage (lue par l'écran Admin et par scripts/sante.py)
     try:

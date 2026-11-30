@@ -45,3 +45,26 @@ begin
 end $$;
 revoke all on function public.mots_en_attente(int) from public, anon;
 grant execute on function public.mots_en_attente(int) to authenticated;
+
+-- ménage de la presse : avec ~2 000 mots, compacter les courbes et reclasser les catégories à chaque passage
+-- dépassait le délai (passages des 30/11 22 h 45 et 23 h UTC sans ligne de santé). Séparé :
+--   nettoyer_presse() : à chaque passage, effacements légers (titres/adresses de plus de 7 jours par paquets de 20 000) ;
+--   menage_heure()    : une fois par heure (passage de :00), courbes et catégories.
+create or replace function public.nettoyer_presse() returns void
+language sql security definer set search_path = public as $$
+  delete from presse where lot < now() - interval '31 days';
+  delete from presse_lots where lot < now() - interval '31 days';
+  update presse set titre = null, url = null where id in
+    (select id from presse where lot < now() - interval '7 days' and titre is not null limit 20000);
+$$;
+create or replace function public.menage_heure() returns void
+language sql security definer set search_path = public as $$
+  select compacter_courbes();
+  select classer_autres();
+$$;
+revoke all on function public.menage_heure() from public, anon, authenticated;
+do $$ begin
+  if exists (select 1 from pg_roles where rolname = 'service_role') then
+    grant execute on function public.nettoyer_presse(), public.menage_heure() to service_role;
+  end if;
+end $$;
