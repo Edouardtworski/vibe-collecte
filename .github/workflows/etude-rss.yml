@@ -1,0 +1,31 @@
+name: STRILLO · Étude des flux RSS
+
+on:
+  workflow_dispatch:
+    inputs:
+      duree:
+        description: "Durée du relevé (minutes)"
+        default: "60"
+      attente:
+        description: "Attente ensuite pour que GDELT rattrape (minutes)"
+        default: "35"
+
+permissions:
+  contents: read
+
+jobs:
+  etude:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: Relever les flux puis comparer avec GDELT
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/etude_rss.py ${{ inputs.duree }} ${{ inputs.attente }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: etude-rss
+          path: etude/*.json
+          retention-days: 14
