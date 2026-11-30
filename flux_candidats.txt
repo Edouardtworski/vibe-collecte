@@ -1,15 +1,60 @@
-Les Échos | https://services.lesechos.fr/rss/les-echos-une.xml
-Le Point | https://www.lepoint.fr/politique/rss.xml
-Sud Ouest | https://www.sudouest.fr/rss.xml
-La Voix du Nord | https://www.lavoixdunord.fr/rss
-Le Télégramme | https://www.letelegramme.fr/rss.xml
-actu.fr | https://actu.fr/rss.xml
+# Régions manquantes
+La Montagne | https://www.lamontagne.fr/rss
+La Montagne | https://www.lamontagne.fr/rss.xml
+La Nouvelle République | https://www.lanouvellerepublique.fr/rss
+La Nouvelle République | https://www.lanouvellerepublique.fr/rss.xml
+Corse-Matin | https://www.corsematin.com/rss
+Corse-Matin | https://www.corsematin.com/rss.xml
+Var-Matin | https://www.varmatin.com/rss
+Var-Matin | https://www.varmatin.com/rss.xml
+Le Courrier picard | https://www.courrier-picard.fr/rss
+Le Courrier picard | https://www.courrier-picard.fr/rss.xml
+Paris-Normandie | https://www.paris-normandie.fr/rss
+Paris-Normandie | https://www.paris-normandie.fr/rss.xml
+L'Union | https://www.lunion.fr/rss
+L'Union | https://www.lunion.fr/rss.xml
+Charente Libre | https://www.charentelibre.fr/rss.xml
+Charente Libre | https://www.charentelibre.fr/rss
+La République des Pyrénées | https://www.larepubliquedespyrenees.fr/rss.xml
+La République des Pyrénées | https://www.larepubliquedespyrenees.fr/rss
+Le Berry républicain | https://www.leberry.fr/rss
+L'Yonne républicaine | https://www.lyonne.fr/rss
+Le Populaire du Centre | https://www.lepopulaire.fr/rss
+L'Ardennais | https://www.lardennais.fr/rss
+Le Maine libre | https://www.lemainelibre.fr/rss.xml
+Presse Océan | https://www.presseocean.fr/rss.xml
+Le Journal de la Haute-Marne | https://www.jhm.fr/rss
+La Charente libre | https://www.charentelibre.fr/actualite/rss.xml
+# Culture et people
+Télérama | https://www.telerama.fr/rss/une.xml
+Télérama | https://www.telerama.fr/rss.xml
+Les Inrocks | https://www.lesinrocks.com/feed/
+Première | https://www.premiere.fr/rss/actu-live
+Première | https://www.premiere.fr/rss.xml
+Paris Match | https://www.parismatch.com/rss
+Paris Match | https://www.parismatch.com/feed
+Gala | https://www.gala.fr/rss
+Gala | https://www.gala.fr/feeds/rss
+Voici | https://www.voici.fr/rss
+Voici | https://www.voici.fr/feeds/rss
+AlloCiné | https://www.allocine.fr/rss/news.xml
+Konbini | https://www.konbini.com/fr/feed/
+# Économie, sport, tech, politique
+La Tribune | https://www.latribune.fr/rss/rubriques/actualite.html
+La Tribune | https://www.latribune.fr/feed.xml
+Capital | https://www.capital.fr/rss
+Capital | https://feed.prismamediadigital.com/v1/cap/rss
+BFM Business | https://www.bfmtv.com/rss/economie/
+So Foot | https://www.sofoot.com/rss.xml
+So Foot | https://www.sofoot.com/feed
+Foot Mercato | https://www.footmercato.net/flux-rss
+Foot Mercato | https://www.footmercato.net/rss
+Eurosport | https://www.eurosport.fr/rss.xml
+Le Monde Informatique | https://www.lemondeinformatique.fr/flux-rss/thematique/toutes-les-actualites/rss.xml
 L'Usine Digitale | https://www.usine-digitale.fr/rss
-GN Les Échos | https://news.google.com/rss/search?q=site:lesechos.fr+when:1d&hl=fr&gl=FR&ceid=FR:fr
-GN Le Point | https://news.google.com/rss/search?q=site:lepoint.fr+when:1d&hl=fr&gl=FR&ceid=FR:fr
-GN RTL | https://news.google.com/rss/search?q=site:rtl.fr+when:1d&hl=fr&gl=FR&ceid=FR:fr
-GN Sud Ouest | https://news.google.com/rss/search?q=site:sudouest.fr+when:1d&hl=fr&gl=FR&ceid=FR:fr
-GN La Voix du Nord | https://news.google.com/rss/search?q=site:lavoixdunord.fr+when:1d&hl=fr&gl=FR&ceid=FR:fr
-GN Le Télégramme | https://news.google.com/rss/search?q=site:letelegramme.fr+when:1d&hl=fr&gl=FR&ceid=FR:fr
-GN La Provence | https://news.google.com/rss/search?q=site:laprovence.com+when:1d&hl=fr&gl=FR&ceid=FR:fr
-GN AFP | https://news.google.com/rss/search?q=AFP+when:1h&hl=fr&gl=FR&ceid=FR:fr
+L'Usine Nouvelle | https://www.usinenouvelle.com/rss
+Korben | https://korben.info/feed
+Public Sénat | https://www.publicsenat.fr/rss.xml
+Public Sénat | https://www.publicsenat.fr/feed
+LCP | https://lcp.fr/rss.xml
+LCP | https://lcp.fr/actualites/rss.xml

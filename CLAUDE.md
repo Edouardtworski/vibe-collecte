@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 30/11/2026 (file de validation : 15 mots en 2,5 s, exemples récents).
+Dernière mise à jour : 30/11/2026 (diag.yml : test des flux candidats ; nouveaux médias à venir).
 
 ---
 
