@@ -1,3 +1,5 @@
+> Pour Claude (et toute personne qui reprend le projet) : lire d'abord **[CLAUDE.md](CLAUDE.md)**, la référence complète et à jour.
+
 # STRILLO · Collecte presse FR
 
 Collecteur automatique des titres de la presse francophone, à partir des fichiers publics

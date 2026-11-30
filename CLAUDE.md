@@ -1,0 +1,316 @@
+# STRILLO — consignes pour toute conversation Claude qui travaille sur ce dépôt
+
+Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
+même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
+Dernière mise à jour : 30/11/2026.
+
+---
+
+## 0. Règles de travail (non négociables)
+
+### Avec Eddy
+- Eddy (Edouard Tworski) est le porteur du projet. **Débutant technique** : réponses en français,
+  courtes, simples, sans jargon, « pas de romans ». Décisions posées en choix multiples quand il y a
+  plusieurs options.
+- Il voit l'appli sur son téléphone : expliquer ce qu'il verra à l'écran, pas le code.
+- Ne jamais lui demander de taper une commande. Lui demander une action seulement quand c'est
+  impossible autrement (ex. coller un secret dans GitHub).
+
+### Sécurité
+- **La clé secrète Supabase (service_role) n'est jamais donnée à Claude.** Eddy la colle lui-même dans
+  les secrets GitHub (`SUPABASE_URL`, `SUPABASE_SERVICE_KEY`). Ne jamais la demander, l'afficher, l'écrire.
+- Claude ne tape jamais d'identifiant ni de mot de passe.
+- La clé publique Supabase (`page/config.js`) est faite pour être publique.
+
+### Une seule conversation « chantier »
+- Plusieurs conversations peuvent exister en parallèle (questions, bugs, analyses). **Une seule
+  modifie le jeu** (code, base, tâches) à un moment donné. Les autres lisent, cherchent, proposent.
+- Avant de modifier : `git pull`. Après : commit + push tout de suite, message en français.
+- Pour une petite correction hors chantier : vérifier dans `git log` que personne n'a touché au même
+  fichier dans l'heure, et ne jamais rejouer un fichier SQL entier (seulement la fonction concernée).
+
+### Vocabulaire à l'écran (décisions juridiques)
+- On **investit** des points ; jamais « mise », « miser », « pari », « parier », « cote » au sens pari.
+- Pas de « parts », pas de « frais », pas de « trader » / « trading ».
+- Les titres s'affichent **sans le signe $** (il existe en base : `$MACRON` ; l'écran montre `MACRON`).
+- Points jamais achetables ni revendables ; jamais de lot de valeur aux gagnants.
+- Neutralité : pas de score de tonalité (positif/négatif) ; on cote l'attention médiatique.
+- Baseline : « Ne suivez plus l'actualité. Jouez-la. »
+
+### Ne pas régresser
+- Toute règle visible par le joueur doit rester expliquée dans l'écran « Comment est calculé ce cours ? »
+  (`#e-calcul` dans `page/jouer.html`). Changer une règle = changer ce texte dans le même commit.
+- Ne jamais supprimer une fonctionnalité listée en section 5 sans accord explicite d'Eddy.
+- Les fichiers SQL sont rejouables mais **dans l'ordre** (section 3.3). Rejouer `univers.sql` seul
+  écrase des fonctions corrigées ensuite : il faut alors rejouer `vivant.sql`, `correctifs.sql`, `pression.sql`.
+- Une correction ponctuelle de données (ex. `reprise_trou.sql`) **n'est pas idempotente** : ne jamais la rejouer.
+
+---
+
+## 1. Le jeu en bref
+
+Jeu gratuit de simulation : chaque joueur reçoit **10 000 points** et les **investit** sur des mots de
+l'actualité (personnes publiques, pays, sujets). Le cours d'un mot suit **la place qu'il prend dans la
+presse francophone**, plus un petit effet des ordres des joueurs. Classement à la valeur totale.
+
+- Univers ouvert : un joueur tape n'importe quel mot ; s'il n'est pas sur liste noire il est coté
+  sur-le-champ (213 mots pré-remplis au départ, `depart.json`).
+- Interdits : personnes privées, victimes et mis en cause de faits divers, mineurs, santé d'une personne.
+- Bêta familiale en cours (2 joueurs, ~10 attendus). Pas de ligues ni de saisons pendant la bêta.
+
+Adresses :
+- Jeu : https://edouardtworski.github.io/vibe-collecte/jouer.html
+- Page publique de cote (ancienne, 38 titres d'essai) : https://edouardtworski.github.io/vibe-collecte/
+- Dépôt : https://github.com/Edouardtworski/vibe-collecte (public, compte GitHub `Edouardtworski`)
+- Supabase : projet `strillo`, réf. `kyuryckivpqgoqqwsplv`, offre gratuite. Admin du jeu : edouard.tworski@gmail.com.
+
+---
+
+## 2. Architecture (tout est gratuit)
+
+```
+GDELT (fichiers « translation » toutes les 15 min)
+   │  scripts/collecte.py  ── release GitHub « donnees » (titres du jour, lots.csv)
+   ▼
+GitHub Actions  collecte.yml  (déclenché toutes les 15 min)
+   │  scripts/presse.py   ── envoie la presse à Supabase, fait avancer la formule F6 de chaque mot
+   │  scripts/alertes.py  ── reventes auto, badges, notifications téléphone
+   │  scripts/rattrapage.py courbes --nouveaux ── courbe d'un an des nouveaux mots
+   │  publie page/ sur GitHub Pages
+   ▼
+Supabase (PostgreSQL + Auth + Realtime + Storage)  ◄──  page/jouer.html (appli web, installable)
+
+En parallèle, sans effet sur les cours :
+GitHub Actions rss.yml ── scripts/rss.py ── release « rss » (veille RSS de 32 médias, toutes les 5 min)
+```
+
+### 2.1 Déclenchement
+- **cron-job.org** (compte d'Eddy) lance `collecte.yml` via l'API GitHub à **:00, :15, :30, :45**
+  (+ ~30 s). C'est le déclencheur principal (événement `workflow_dispatch`).
+- Secours : planning GitHub `7,22,37,52 * * * *` dans `collecte.yml` (GitHub le décale souvent).
+- `concurrency: collecte` : jamais deux passages en même temps.
+- **Le PC d'Eddy n'est plus nécessaire** (l'ancienne tâche planifiée Windows `collecte.ps1` est arrêtée).
+  Il ne sert que quand Claude modifie la base via l'éditeur SQL (section 7).
+
+### 2.2 Étapes de `collecte.yml` (dans l'ordre)
+1. Checkout + branche `amorce` (historique du PC, utilisée une seule fois au tout premier passage).
+2. `collecte.py` : quarts d'heure manquants sur 30 jours, 60 max par passage.
+3. `cours.py` : calcule `site/cours.json` pour l'ancienne page publique, copie `page/*` dans `site/`.
+4. `presse.py` : envoi à Supabase + recalcul des cours (par paquets de 20 mots) + `nettoyer_presse()`
+   + pré-remplissage des mots de `depart.json` pas encore cotés.
+5. `alertes.py` (continue-on-error) : `executer_ordres_auto`, `verifier_tous_badges`, notifications.
+6. Courbes d'un an des nouveaux mots (continue-on-error) ; à 02 h UTC, `rattrapage.py archiver`.
+7. Relance de la veille RSS si elle ne tourne plus.
+8. Publication GitHub Pages (2 essais).
+
+### 2.3 Secrets et réglages GitHub
+- Secrets : `SUPABASE_URL`, `SUPABASE_SERVICE_KEY` (posés par Eddy).
+- GitHub Pages : source = GitHub Actions (environnement `github-pages`).
+- Permissions des workflows : `contents: write` (releases), `pages`, `id-token`, `actions: write`.
+
+---
+
+## 3. Données et stockage
+
+### 3.1 Releases GitHub (fichiers, pas de base)
+| Release | Contenu | Durée |
+|---|---|---|
+| `donnees` | `lots.csv` (index : `ts, articles_fr`) + `titres-AAAA-MM-JJ.tsv.gz` (lot, source, url, titre) | fenêtre de collecte 30 j ; fichiers jamais effacés |
+| `archive` | un an de titres (`titres-*.tsv.gz`, 364 j rattrapés le 30/11/2026, ~286 Mo) + `complet.txt` | an glissant, complété chaque nuit depuis `donnees` |
+| `rss` | `rss-AAAA-MM-JJ.tsv.gz` (vu, publié, média, url, titre) | veille en cours |
+
+`lots.csv` : `articles_fr` = nombre d'articles FR du lot ; **`00` = lot vérifié vide** (vraiment
+absent chez GDELT depuis plus de 6 h) ; `0` ancien format, redemandé s'il a moins de 2 jours.
+
+### 3.2 Supabase — tables
+- Presse et cours : `presse` (lot, texte normalisé, titre, source, url ; 31 j ; titre/url effacés après 7 j),
+  `presse_lots` (lot, volume ; 31 j), `titres` (état F6 de chaque mot : m, v, plancher, dernier_lot,
+  dernier_mention, expressions, cat, statut, sensible, motif, rattrape, cree_par), `cours` (base, var24h,
+  var1h, mentions24h, maj), `courbes` (titre, mois, pas 1/24/168 h, `v int[]` = prix × 10),
+  `liste_noire`, `rubriques`, `lexique` (catégorisation), `mots_drame` (lexique des drames).
+- Joueurs : `joueurs` (solde, pseudo, avatar, masque, admin, jours_bonus), `positions` (quantite,
+  bonus_entree…), `ordres`, `ordres_auto` (revente auto haut/bas), `presences` (jours joués),
+  `badges`, `reactions`, `messages`, `signalements`, `gros_mots`, `remarques` (retours joueurs),
+  `abonnements_push`, `notifications`, `cles_push` (clés VAPID, lisibles par le serveur seulement),
+  `evenements` (mesures d'usage).
+- Storage : seau `avatars` (public, 2 Mo, jpeg/png/webp, un dossier par joueur).
+- Auth : e-mail + mot de passe (`signUp`, `signInWithPassword`, mot de passe oublié).
+  **Confirmation d'e-mail non exigée pendant la bêta** (`exige_email()` renvoie false).
+- Realtime : `messages` (chat, canal `chat-general`). Le fil des ordres se recharge à chaque mise à jour.
+- La limite de l'API (1 000 lignes par réponse) impose de lire les courbes via `courbe_json` / `courbes_mini_json`.
+
+### 3.3 Fichiers SQL — ordre d'application
+| Ordre | Fichier | Rôle |
+|---|---|---|
+| 1 | `schema.sql` | tables de base, `investir`/`retirer` d'origine, vues `classement`/`cotes` |
+| — | `cours_auto.sql` | **obsolète** (ancienne cote via pg_cron), annulé par `univers.sql` |
+| 2 | `compte.sql` | profil, photo, remarques, suppression de compte, fil des ordres |
+| 3 | `joueurs.sql` | fiche joueur, portefeuille masqué |
+| 4 | `univers.sql` | presse, F6 (`avancer_titre`), courbes, catégories, `coter`, `pourquoi`, ménage |
+| — | `courbes.sql` | migration ponctuelle **faite** (table `historique` supprimée) |
+| 5 | `chat.sql` | chat général |
+| 6 | `vivant.sql` | effet joueurs, badges, série, revente auto, réactions, notifications |
+| 7 | `correctifs.sql` | décisions post-audits du 30/11 (série, bonus non encaissable, mots sensibles, mesures) |
+| 8 | `pression.sql` | effet joueurs : aller-retour neutre |
+| — | `reprise_trou.sql` | correction ponctuelle **faite** le 30/11 — ne jamais rejouer |
+
+La dernière ligne de `correctifs.sql` (marquage `sensible` de tous les mots) est lourde : la passer par
+paquets de 30 mots si l'éditeur dépasse le délai.
+
+---
+
+## 4. Formules (à garder identiques entre SQL, scripts et texte de règles)
+
+### 4.1 Cours presse — formule F6 (`avancer_titre`, `rattrapage.py rejouer`)
+Par quart d'heure (lot) : `d = 0,5^(1/240)` (le poids d'un article est divisé par 2 tous les 2,5 jours)
+- `m = d·m + n` où **n = nombre de sites distincts** citant le mot dans ce lot
+  (un site compte **une fois par mot et par quart d'heure** — empêche les déversements d'archives).
+- `v = d·v + V` (V = nombre total de titres du lot).
+- `base = max(plancher, 1 000 000 × m / v)`.
+- Plancher : 100 ; **+5 par article** quand le mot est cité (plafond 100) ; après 72 h sans mention,
+  −1 %/jour jusqu'à 50.
+- `mentions24h` = couples (lot, site) distincts sur 24 h. `pourquoi` = 5 articles de 5 sites différents.
+- var24h / var1h calculées avec `prix_a` sur les courbes.
+
+### 4.2 Effet joueurs (`pression`, `bonus_joueurs`, `echelle_joueurs`, `prix`, `prix_achat`)
+- Pression d'un mot = somme, par joueur, de ses ordres des 24 dernières heures, chacun pesant
+  `1 → 0` linéairement en 24 h ; plafonnée à ±2 000 par joueur.
+- **Aller-retour neutre** : une vente annule d'abord les achats du même joueur encore dans la fenêtre
+  (les plus récents d'abord) ; seule la part au-delà pèse.
+- `bonus = 10 % × tanh(pression / (3 000 × √(actifs / 2)))` → borné à ±10 %.
+- Actifs : compte de plus de 24 h et au moins 3 ordres en 7 jours (+ e-mail confirmé si `exige_email()`).
+- Ses propres ordres ne comptent jamais dans le prix qu'on paie ou touche.
+- **Bonus non encaissable** : `positions.bonus_entree` (moyenne pondérée) ; à la revente le prix est
+  `base × (1 + min(bonus actuel hors soi, bonus d'entrée))`.
+
+### 4.3 Règles d'ordre
+- Minimum 10 points ; plusieurs achats sur un même mot possibles ; pas de plafond par mot ;
+  pas de vente à découvert ; zéro frais.
+- Un mot en `attente` ne peut pas être investi.
+
+### 4.4 Admission d'un nouveau mot (`admettre`, `coter`)
+- Liste noire → refus. Aucun article en 30 jours → `attente`.
+- Part de titres « drame » ≥ 35 % → `attente` ; ≥ 25 % → `sensible` (reste coté).
+- 2 mots ou plus, ≤ 5 articles et ≤ 2 sites → `attente` (personne privée possible).
+- Validation par l'admin : écran Admin (`mots_en_attente`, `valider_mot`) ; un refus ajoute le mot à la liste noire.
+- Mots **sensibles** exclus du FLASH, du top/flop, du gong, du bandeau et des notifications.
+
+### 4.5 Série de jours et badges
+- +50 pts par jour joué **consécutif**, sur les 30 premiers jours payés de la vie du joueur (1 500 pts max).
+  Jour manqué : la série repart à 1, les points restent.
+- 9 badges : Baptême, Pionnier, Découvreur, Flair, Gros coup, Sang-froid, Éclectique, Assidu, Cap des 11 000.
+
+### 4.6 Courbes
+- Point horaire écrit par `avancer_titre` ; `compacter_courbes` passe les mois de plus de 31 jours à un
+  point par jour (par semaine pour les mots dormants) et efface au-delà d'un an.
+- Un an d'historique rejoué depuis l'archive (`rattrapage.py courbes`) ; `completer_courbes` ne remplace
+  jamais un point déjà présent ; `titres.rattrape` marque les mots faits.
+
+---
+
+## 5. Fonctionnalités en place (ne pas en perdre)
+
+Écrans de `page/jouer.html` : connexion, marché, recherche, fiche titre, ordre, confirmation,
+portefeuille, classement (`#e-ligue`), mon compte, fiche joueur, admin, calcul (règles), réglages.
+
+- Marché : bandeau défilant d'actualité (`bandeau`), compte à rebours de la prochaine mise à jour,
+  **FLASH** (var1h ≥ +10 %, ≥ 3 mentions, non sensible), top/flop 10 en 1 h ou 24 h avec
+  **catégories** (Tout, Politique, Monde, Société, Économie, Tech, Sport, Culture, Autres), recherche
+  souple (crée le mot s'il n'existe pas ; message si mot en attente).
+- Fiche titre : cours, variation, courbe 24 h / 48 h / 1 S / 1 M / 3 M / 1 AN, cases Presse / Joueurs
+  (effet en direct) / Détenteurs, « Comment est calculé ce cours ? », « Dans la presse » (articles
+  cliquables vers la source).
+- Ordres : achat et vente sur un même écran (champ libre + montants rapides), revente automatique
+  (seuil haut/bas), portefeuille dépliable par achat.
+- Social : fil des ordres allégé avec réactions, onglets Ordres / Chat ; chat général (500 caractères,
+  1 message / 5 s, gros mots masqués, signalement → masqué au 3e, admin supprime tout).
+- Engagement : **gong** à chaque mise à jour (écran de résultat si quelque chose a changé), série de
+  jours, badges, notifications téléphone (revente auto faite, mot détenu à ±10 % en 1 h, mots en
+  attente pour l'admin), partage.
+- Compte : pseudo, photo, portefeuille masqué (option premium offerte en bêta), remarques à l'admin,
+  suppression du compte.
+- Admin (Eddy) : file des mots en attente, tableau de bord (cohortes J1/J7/J30 via `tableau_bord`).
+- Appli installable : `manifest.webmanifest`, icônes, `sw.js` (notifications, clic → bonne page).
+- Mesures : `noter(type, titre)` (ouverture, fiche, notif `?src=notif`, partage, recherche).
+
+---
+
+## 6. Veille RSS (en parallèle, sans effet sur les cours)
+
+- `rss.yml` tourne ~340 min puis se relance lui-même ; `collecte.yml` le relance s'il est arrêté.
+- `scripts/rss.py` relève **32 flux** toutes les 5 min (plusieurs adresses par média, la première qui
+  répond est gardée ; cookies acceptés), dédoublonne par adresse ou titre normalisé, dépose le fichier
+  du jour toutes les 15 min dans la release `rss`.
+- Flux sans adresse qui marche à ce jour : Les Échos, Le Point, RTL, Sud Ouest (à trouver).
+- Étude ponctuelle : `etude-rss.yml` / `scripts/etude_rss.py` (rapport imprimé dans le journal entre
+  `RAPPORT-DEBUT` et `RAPPORT-FIN`).
+- **Prochaine étape** (vers le 7/12/2026) : comparer GDELT seul vs GDELT + RSS sur une semaine, puis
+  proposer à Eddy la bascule (les flux RSS alimenteraient alors les cours).
+
+---
+
+## 7. Comment Claude travaille sur ce projet (outils et pièges)
+
+- **Code** : dépôt cloné, commit + push sur `main` (pas de branche). Un push ne relance rien : pour
+  publier la page tout de suite, lancer `gh workflow run collecte.yml --ref main`.
+- **GitHub** : GraphQL est bloqué depuis les sessions Claude → utiliser l'API REST
+  (`gh api repos/Edouardtworski/vibe-collecte/...`). Télécharger un fichier de release :
+  `gh api repos/.../releases/assets/<id> -H "Accept: application/octet-stream"`.
+  `gh release download` / `gh release view` ne marchent pas ici (GraphQL), mais marchent dans les workflows.
+- **Réseau** : le shell de Claude ne joint pas GDELT ni les médias (proxy). Passer par un workflow
+  GitHub, ou par le navigateur intégré de l'appli Claude de bureau d'Eddy.
+- **Base Supabase (DDL, fonctions, corrections)** : pas de clé secrète pour Claude. On passe par
+  l'éditeur SQL du tableau de bord Supabase, ouvert dans le **navigateur intégré de l'appli Claude de
+  bureau d'Eddy** (son PC doit être allumé, appli ouverte, Eddy connecté à Supabase) :
+  1. pousser le fichier SQL sur GitHub ;
+  2. dans l'onglet de l'éditeur : `fetch` du fichier brut au SHA du commit
+     (`https://raw.githubusercontent.com/Edouardtworski/vibe-collecte/<sha>/supabase/<fichier>.sql`),
+     puis `monaco.editor.getEditors()[0].setValue(sql)` ;
+  3. cliquer Run : `[...document.querySelectorAll('button')].find(b=>/^Run/.test(b.innerText.trim())).click()` ;
+  4. boîte « Potential issue detected » : bouton `Run query` (opération destructive) ou
+     `Run and enable RLS` (création de table) ;
+  5. lire le résultat dans le texte de la page après « Results ». Ajouter une dernière requête avec un
+     jeton unique (`select 'x123' as jeton, …`) pour savoir que c'est bien le nouveau résultat.
+  6. Requêtes lourdes : par paquets (ex. 30 mots, `limit 30 offset n`) sinon délai dépassé ;
+     ne jamais lancer deux paquets en même temps.
+- Lecture seule sans le PC : l'API publique (clé publishable) lit `cotes`, `classement`, `bandeau`…
+- **Éviter de modifier la base pendant un passage de collecte** (aux :00/:15/:30/:45 + ~2 min) quand la
+  modification touche `titres`, `presse` ou `presse_lots`.
+
+---
+
+## 8. Incidents passés (ne pas les réintroduire)
+
+- **Plafond de 1 000 lignes** de l'API : courbes tronquées → fonctions `courbe_json` / `courbes_mini_json`.
+- **Collision CSS** du chat (`.msg`, `.corps`) → classes `.cmsg` / `cm-*`.
+- **Gong à +0** → garde-fou si rien n'a changé.
+- **Filtre « drame » trop large** (termes de justice) → retirés ; seuils 0,25 / 0,35.
+- **Exploit multi-comptes** sur l'effet joueurs → bonus non encaissable + joueurs actifs plus stricts.
+- **Flash Burkina** (30/11) : un site a déversé 51 vieux articles en un quart d'heure → un site compte
+  une fois par mot et par quart d'heure (prix, mentions, « pourquoi », rattrapage).
+- **Trou de presse du 29/11 15 h UTC au 30/11 11 h UTC** : GDELT publiait en retard, la collecte marquait
+  les lots absents comme vides pour toujours → un lot absent de moins de 6 h est redemandé ; les lots
+  marqués vides depuis moins de 2 jours sont revérifiés. Trou récupéré et rejoué (`reprise_trou.sql`).
+- **Aller-retour d'un joueur** qui faisait baisser le mot → `pression.sql`.
+
+---
+
+## 9. Décisions prises et à venir
+
+Pris (bêta) : pas de ligues ni saisons ; chat général unique ; série 50 pts × 30 jours consécutifs ;
+pas de confirmation d'e-mail ; bonus joueurs visible mais non encaissable ; mots sensibles en attente +
+validation ; plafond par mot : non (liberté joueur) ; dépêches reprises : inchangées ; plancher progressif.
+
+Après la bêta / à faire :
+- comparaison RSS puis bascule éventuelle (section 6) ; adresses des 4 flux manquants ;
+- ligues et saisons (saison officielle de 3 semaines, ligues privées 1–8 semaines), classement par zone ;
+- chat général mieux modéré, puis un chat par ligue ;
+- dossier partenaire média dès les premiers chiffres de bêta ; juriste avant toute monétisation ;
+  dépôt INPI de la marque STRILLO et domaines strillo.fr / strillo.net avant l'ouverture large ;
+- paiement (Stripe) pour l'option portefeuille masqué ; écrans de fin de saison ;
+- version école gratuite (piste Semaine de la presse et des médias, mars 2027).
+
+Documents de référence (Claude Docs, compte d'Eddy) :
+- Dossier complet : https://claude.ai/artifact/DeVLDi5mEEMRQZpYKYSuTu
+- Synthèse des 4 audits + décisions : https://claude.ai/artifact/5tpVj1Cjpmt47qW9eAkP8S
+- Étude concurrence (Trendio, Word Street, Evolutio) : https://claude.ai/artifact/GBBKAXFcNYrrxswNUFPLNV
