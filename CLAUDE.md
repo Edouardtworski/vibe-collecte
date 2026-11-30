@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 30/11/2026 (test d'une 3e vague de flux RSS).
+Dernière mise à jour : 30/11/2026 (veille RSS : 118 médias, 3e vague).
 
 ---
 
@@ -341,11 +341,14 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
 - `scripts/rss.py` relève les flux toutes les 5 min (plusieurs adresses par média, la première qui
   répond est gardée ; cookies acceptés), dédoublonne par adresse ou titre normalisé, dépose le fichier
   du jour toutes les 15 min dans la release `rss`.
-- **97 médias** depuis le 30/11 au soir : nationaux, **presse régionale** (Nice-Matin, L'Est Républicain, DNA, Midi Libre,
+- **97 médias** à 22 h le 30/11 : nationaux, **presse régionale** (Nice-Matin, L'Est Républicain, DNA, Midi Libre,
   ici, Lyon Capitale, actu.fr, Charente Libre, La Montagne, La Nouvelle République, Corse-Matin, Var-Matin, Courrier
   picard, Paris-Normandie, L'Union…), **culture/people** (Télérama, Paris Match, AlloCiné, Les Inrocks, Première, Gala,
   Voici), **éco/sport/tech/politique** (La Tribune, Capital, BFM Business, Foot Mercato, So Foot, Eurosport, Le Monde
   Informatique, Korben, L'Usine Digitale, Public Sénat, LCP) et **tech/sciences** (01net, Futura, Next, The Conversation…).
+  3e vague (30/11, 22 h 50) → **118 médias** : TF1 Info, L'Humanité, L'Opinion, France Culture, Le Monde diplomatique ;
+  outre-mer (La 1ère, Clicanoo, France-Antilles, Outremers360) ; Jeuxvideo.com, Gamekult, Caradisiac, Auto Plus,
+  60 Millions de consommateurs, Que Choisir ; Reporterre, Vert, Novethic ; Elle, Marie Claire, Madame Figaro.
   Pas de presse francophone hors France (choix d'Eddy du 30/11).
 - En-têtes de navigateur (certains médias refusent les robots déclarés). Les médias qui bloquent les machines
   GitHub (Les Échos, Le Point, RTL, La Voix du Nord, Le Télégramme, La Provence ; Sud Ouest en secours) passent par

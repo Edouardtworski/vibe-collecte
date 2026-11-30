@@ -130,6 +130,28 @@ FLUX = {
     "L'Usine Nouvelle": ["gn:usinenouvelle.com"],
     "Public Sénat": ["https://www.publicsenat.fr/feed"],
     "LCP": ["https://lcp.fr/rss.xml"],
+    # 30/11, 3e vague (décision d'Eddy : nationaux manquants, outre-mer, jeux vidéo / auto / conso, environnement, féminins)
+    "TF1 Info": ["https://www.tf1info.fr/feeds/rss-une.xml"],
+    "L'Humanité": ["https://www.humanite.fr/feed"],
+    "L'Opinion": ["https://www.lopinion.fr/index.rss"],
+    "France Culture": ["https://www.radiofrance.fr/franceculture/rss"],
+    "Le Monde diplomatique": ["https://www.monde-diplomatique.fr/rss/"],
+    "La 1ère": ["gn:la1ere.francetvinfo.fr"],
+    "Clicanoo": ["https://www.clicanoo.re/rss"],
+    "France-Antilles": ["gn:franceantilles.fr"],
+    "Outremers360": ["gn:outremers360.com"],
+    "Jeuxvideo.com": ["https://www.jeuxvideo.com/rss/rss.xml"],
+    "Gamekult": ["https://www.gamekult.com/feed.xml"],
+    "Caradisiac": ["https://www.caradisiac.com/rss.xml"],
+    "Auto Plus": ["https://www.autoplus.fr/feed"],
+    "60 Millions de consommateurs": ["https://www.60millions-mag.com/feed"],
+    "Que Choisir": ["gn:quechoisir.org"],
+    "Reporterre": ["https://reporterre.net/spip.php?page=backend"],
+    "Vert": ["https://vert.eco/feed"],
+    "Novethic": ["https://www.novethic.fr/feed"],
+    "Elle": ["gn:elle.fr"],
+    "Marie Claire": ["gn:marieclaire.fr"],
+    "Madame Figaro": ["gn:madame.lefigaro.fr"],
 }
 # « gn:domaine » : média qui bloque les machines GitHub → ses titres via la recherche Google Actualités
 # (articles de ce site publiés dans les 2 dernières heures ; le « - Nom du média » final est retiré).
