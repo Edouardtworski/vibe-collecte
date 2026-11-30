@@ -577,6 +577,10 @@ body.sombre .majb b{color:var(--lime)}
       <h3>MES STATS</h3>
       <div class="stats" id="k-stats"></div>
     </div>
+    <div class="bloc" id="k-admin" hidden>
+      <h3>ADMINISTRATION</h3>
+      <a href="#admin" class="btn violet petit" style="text-decoration:none;display:inline-flex">Mots en attente et tableau de bord</a>
+    </div>
     <div class="bloc">
       <h3>MES BADGES</h3>
       <div class="badges" id="k-badges"></div>
@@ -645,6 +649,18 @@ body.sombre .majb b{color:var(--lime)}
     <div id="jo-corps"></div>
   </section>
 
+  <!-- Administration (Eddy) -->
+  <section class="ecran pad" id="e-admin" hidden>
+    <div class="tete" style="justify-content:flex-start">
+      <button type="button" class="retour" data-retour aria-label="Retour"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><polyline points="14,5 7,12 14,19"/></svg></button>
+      <div style="font-family:var(--titre);font-weight:800;font-size:22px">Administration</div>
+    </div>
+    <div class="rub">MOTS EN ATTENTE DE VALIDATION</div>
+    <div id="ad-attente"></div>
+    <div class="rub">TABLEAU DE BORD</div>
+    <div id="ad-chiffres"></div>
+  </section>
+
   <!-- Comment sont calculés les cours -->
   <section class="ecran pad" id="e-calcul" hidden>
     <div class="tete" style="justify-content:flex-start">
@@ -671,11 +687,12 @@ body.sombre .majb b{color:var(--lime)}
         <li><b>Le bonus reste entre −10 % et +10 %</b> : la presse reste le moteur.</li>
       </ul>
       <div class="eq"><span>2 joueurs actifs : un joueur à fond</span><span>+6 %</span><span>10 joueurs actifs : un joueur à fond</span><span>+3 %</span><span>10 joueurs actifs : cinq à fond</span><span>+9 %</span></div>
+      <p style="margin:0 0 8px;font-size:14px;line-height:1.6"><b>Le bonus se paie, il ne s'encaisse pas.</b> Quand tu achètes, tu paies le bonus du moment. Quand tu revends, tu touches le plus petit des deux : le bonus d'aujourd'hui ou celui que tu as payé. Suivre la foule coûte donc quand l'élan retombe, et l'élan créé par les autres après ton achat ne te rapporte rien : tes gains viennent de la presse, donc de ton flair.</p>
       <p style="margin:0;font-size:13px;line-height:1.55;color:var(--gris)"><b>Tes propres ordres ne comptent jamais</b> dans le prix que tu paies ou que tu touches : impossible de gonfler un mot pour le revendre aussitôt.</p>
     </div>
     <div class="bloc">
       <h3>3 · LE PLANCHER</h3>
-      <p style="margin:0;font-size:14px;line-height:1.6">Un mot ne vaut <b>jamais moins de 100</b> tant qu'il est dans l'actu. S'il disparaît de la presse plus de 3 jours, le plancher s'use de 1 % par jour, sans jamais descendre sous 50.</p>
+      <p style="margin:0;font-size:14px;line-height:1.6">Un mot ne vaut <b>jamais moins de 100</b> tant qu'il est dans l'actu. S'il disparaît de la presse plus de 3 jours, le plancher s'use de 1 % par jour, sans jamais descendre sous 50. Quand le mot revient dans l'actu, le plancher remonte de 5 points par article : pas de bond d'un coup.</p>
     </div>
     <div class="bloc">
       <h3>EN PRATIQUE</h3>
@@ -713,7 +730,7 @@ const nom = t => String(t).replace(/^\$/, '');          // le $ reste dans la ba
 const norm = s => ' ' + s.toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
 const DEPART = 10000;
 const ECRANS_SOMBRES = ['connexion', 'ordre', 'confirm', 'config'];
-const ECRANS_NAV = ['marche', 'recherche', 'titre', 'portefeuille', 'ligue', 'compte', 'calcul', 'joueur'];
+const ECRANS_NAV = ['marche', 'recherche', 'titre', 'portefeuille', 'ligue', 'compte', 'calcul', 'joueur', 'admin'];
 
 let periode = '24h', categorie = 'tout';
 try { categorie = localStorage.getItem('strillo-cat') || 'tout'; } catch (e) {}
@@ -741,13 +758,13 @@ function afficher() {
   document.body.classList.toggle('sombre', ECRANS_SOMBRES.includes(e));
   const nav = !!moi && ECRANS_NAV.includes(e);
   $('nav').hidden = !nav; document.body.classList.toggle('sans-nav', !nav);
-  const onglet = e === 'recherche' || e === 'titre' ? 'marche' : e === 'joueur' ? 'ligue' : e === 'calcul' ? 'compte' : e;
+  const onglet = e === 'recherche' || e === 'titre' ? 'marche' : e === 'joueur' ? 'ligue' : e === 'calcul' || e === 'admin' ? 'compte' : e;
   document.querySelectorAll('nav.onglets a').forEach(a => a.setAttribute('aria-current', a.dataset.o === onglet ? 'page' : 'false'));
   $('bande').hidden = !moi; $('majb').hidden = !moi; if (moi) requestAnimationFrame(ajusterBande);
   document.querySelector('meta[name=theme-color]').content = ECRANS_SOMBRES.includes(e) ? '#191523' : '#FAF8F3';
   if (afficher.dernier !== e) window.scrollTo(0, 0);
   afficher.dernier = e;
-  ({marche: vMarche, recherche: vRecherche, titre: vTitre, ordre: vOrdre, confirm: vConfirm, portefeuille: vPorte, ligue: vLigue, compte: vCompte, joueur: vJoueur}[e] || (() => {}))();
+  ({marche: vMarche, recherche: vRecherche, titre: vTitre, ordre: vOrdre, confirm: vConfirm, portefeuille: vPorte, ligue: vLigue, compte: vCompte, joueur: vJoueur, admin: vAdmin}[e] || (() => {}))();
 }
 
 // ───── Connexion ─────
@@ -804,10 +821,12 @@ async function charger() {
 let autos = [], pointe = false;
 function pointerJour() {
   if (pointe || !moi) return; pointe = true;
+  sb.rpc('noter', {p_type: 'ouverture'});
+  if (/[?&]src=notif/.test(location.search)) sb.rpc('noter', {p_type: 'notif'});
   sb.rpc('pointer').then(r => {
     if (r.error || !r.data) return;
     moi.serie = r.data.serie; majSerie();
-    if (r.data.bonus) { dire(`🔥 Série de ${r.data.serie} jours : +${r.data.bonus} pts offerts !`); charger(); }
+    if (r.data.bonus) { dire(`🔥 +${r.data.bonus} pts pour ta visite du jour (jour ${r.data.jour} sur ${r.data.jours_bonus}).`); charger(); }
   });
 }
 function majSerie() {
@@ -817,7 +836,7 @@ function majSerie() {
 
 // ───── Flash : un mot qui s'envole ─────
 function majFlash() {
-  const f = cotes.filter(c => (c.var1h ?? 0) >= 0.10 && (c.mentions24h ?? 0) >= 3).sort((a, b) => b.var1h - a.var1h)[0];
+  const f = cotes.filter(c => (c.var1h ?? 0) >= 0.10 && (c.mentions24h ?? 0) >= 3 && !c.sensible).sort((a, b) => b.var1h - a.var1h)[0];
   let ferme = ''; try { ferme = localStorage.getItem('strillo-flash') || ''; } catch (e) {}
   const el = $('flash');
   if (!f || ferme === f.titre + f.maj || ecranCourant() === 'connexion') { el.hidden = true; return; }
@@ -836,7 +855,7 @@ const majCotes = () => cotes.reduce((m, c) => c.maj > m ? c.maj : m, '');
 function verifierGong() {
   if (!moi || !cotes.length) return;
   const n = {maj: majCotes(), total: moi.total, val: Object.fromEntries(porte.map(x => [x.titre, Number(x.valeur)])),
-             base: Object.fromEntries(cotes.map(c => [c.titre, Number(c.base)]))};
+             base: Object.fromEntries(cotes.filter(c => !c.sensible).map(c => [c.titre, Number(c.base)]))};
   let a = instant, visite = false;
   if (!a) { try { a = JSON.parse(localStorage.getItem('strillo-instant-' + moi.id) || 'null'); visite = true; } catch (e) {} }
   if (a && a.maj && n.maj > a.maj) gong(a, n, visite);
@@ -947,7 +966,7 @@ function brancher(conteneur) { conteneur.querySelectorAll('.tuile[data-t]').forE
 function ouvrirTitre(t) { sel = t; plage = 'h24'; try { sessionStorage.setItem('strillo-sel', t); } catch (e) {} aller('titre'); }
 const vari = c => periode === '1h' ? c.var1h : c.var24h;
 function tops() {
-  const actifs = cotes.filter(c => vari(c) != null && (categorie === 'tout' || c.cat === categorie));
+  const actifs = cotes.filter(c => vari(c) != null && !c.sensible && (categorie === 'tout' || c.cat === categorie));
   return {
     // à variation égale (au point près), les mots les plus cotés passent devant :
     // sans ça, tous les mots dont personne n'a parlé depuis 24 h finissent ex æquo
@@ -1104,6 +1123,8 @@ $('f-cherche').onsubmit = async e => {
   $('b-cherche').disabled = false; $('b-cherche').textContent = 'Chercher';
   if (r.error) { $('r-msg').textContent = r.error.message; $('r-msg').hidden = false; return; }
   $('cherche').value = '';
+  sb.rpc('noter', {p_type: 'recherche', p_titre: r.data.titre});
+  if (r.data.attente) { dire(`« ${nom(r.data.titre)} » est en cours de vérification (règles STRILLO sur les drames et les personnes privées). Il sera jouable après validation.`); return; }
   if (r.data.nouveau) dire(`Tu es le premier : ${nom(r.data.titre)} entre en bourse avec ${r.data.articles} article${r.data.articles > 1 ? 's' : ''} sur 30 jours.`);
   sel = r.data.titre; try { sessionStorage.setItem('strillo-sel', sel); } catch (e) {}
   location.hash = 'titre'; await charger();
@@ -1126,6 +1147,7 @@ const depuisN = (h, n) => { if (!h.length) return h; const lim = h[h.length - 1]
 async function vTitre() {
   const c = cotes.find(x => x.titre === sel); if (!c) return;
   const p = porte.find(x => x.titre === sel);
+  sb.rpc('noter', {p_type: 'fiche', p_titre: c.titre});
   $('t-nom').textContent = nom(c.titre); $('t-cat').textContent = `${c.cat} · ${c.mentions24h ?? 0} articles en 24 h`;
   $('t-badge').hidden = tops().top[0]?.titre !== c.titre; $('t-badge').textContent = 'N°1 DU JOUR';
   $('t-prix').textContent = fmt(c.prix);
@@ -1277,6 +1299,7 @@ function vConfirm() {
   $('c-nom').textContent = n; $('c-sign').textContent = `@${moi.pseudo} · bêta · ${d.achat ? 'je le sens venir' : "je l'avais vu venir"}`;
 }
 $('c-partager').onclick = async () => {
+  sb.rpc('noter', {p_type: 'partage', p_titre: derniere?.titre || null});
   const d = derniere, lien = location.origin + location.pathname;
   const t = d.achat ? `J'investis sur ${nom(d.titre)} sur STRILLO 📈 ${lien}` : `${nom(d.titre)} : ${$('c-detail').textContent} (${$('c-perf').textContent}) sur STRILLO 📈 ${lien}`;
   if (navigator.share) { try { await navigator.share({text: t}); } catch (e) {} return; }
@@ -1374,6 +1397,31 @@ async function vJoueur() {
   sb.rpc('mes_badges', {j: joueurVu}).then(r => { if (!r.error && r.data.length && ecranCourant() === 'joueur') $('jo-corps').insertAdjacentHTML('afterbegin', `<div class="rub">SES BADGES</div><div class="badges">${grilleBadges(r.data, false)}</div>`); });
 }
 
+// ───── Administration : validation des mots, tableau de bord ─────
+async function vAdmin() {
+  if (!moi.admin) return aller('compte');
+  $('ad-attente').innerHTML = $('ad-chiffres').innerHTML = '<div class="vide">Chargement…</div>';
+  const [a, t] = await Promise.all([sb.rpc('mots_en_attente'), sb.rpc('tableau_bord')]);
+  const mots = a.data || [];
+  $('ad-attente').innerHTML = mots.length ? mots.map(m => `<div class="bloc" style="margin-bottom:8px">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><b>${esc(nom(m.titre))}</b><span class="q" style="font-family:var(--mono);font-size:10px;color:var(--gris)">par ${esc(m.par || '?')} · ${ilya(m.cree_le)}</span></div>
+      <div style="font-size:13px;color:var(--down);margin:4px 0">${esc(m.motif || '')}</div>
+      <div style="font-size:12px;color:var(--gris)">${m.stats.articles} article(s) sur 30 jours · ${Math.round(m.stats.drame * 100)} % sur un drame · ${m.stats.sources} source(s) sur 7 jours</div>
+      ${(m.exemples || []).length ? `<ul style="font-size:12.5px;margin:6px 0;padding-left:18px">${m.exemples.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+      <div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="btn violet petit" data-ok="${esc(m.titre)}">Valider</button><button type="button" class="btn contour petit" data-non="${esc(m.titre)}">Refuser (liste noire)</button></div>
+    </div>`).join('') : '<div class="vide">Aucun mot en attente.</div>';
+  $('ad-attente').querySelectorAll('[data-ok],[data-non]').forEach(b => b.onclick = async () => {
+    const ok = !!b.dataset.ok, r = await sb.rpc('valider_mot', {t: b.dataset.ok || b.dataset.non, ok});
+    dire(r.error ? r.error.message : ok ? 'Mot validé : il est jouable.' : 'Mot refusé et ajouté à la liste noire.'); vAdmin(); if (ok) charger();
+  });
+  const d = t.data; if (!d) { $('ad-chiffres').innerHTML = `<div class="vide">${esc(t.error?.message || '')}</div>`; return; }
+  const pc = v => v == null ? '—' : v + ' %';
+  $('ad-chiffres').innerHTML = `<div class="stats" style="margin-bottom:10px">${[[d.inscrits, 'inscrits'], [d.ayant_investi, 'ont investi'], [d.actifs_jour, 'joueurs aujourd’hui'], [d.actifs_semaine, 'joueurs sur 7 jours']].map(([v, l]) => `<div><div style="font-family:var(--titre);font-weight:800;font-size:28px;line-height:1">${v}</div><div style="font-size:12px;color:var(--gris);margin-top:4px">${l}</div></div>`).join('')}</div>
+    <div class="bloc" style="overflow-x:auto"><h3>RÉTENTION PAR JOUR D'INSCRIPTION</h3><table style="width:100%;font-size:12.5px;border-collapse:collapse"><tr style="text-align:left;color:var(--gris)"><th>Inscrits le</th><th>Nb</th><th>J1</th><th>J7</th><th>J30</th></tr>${(d.cohortes || []).map(c => `<tr><td>${new Date(c.j0).toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'})}</td><td>${c.inscrits}</td><td>${pc(c.j1)}</td><td>${pc(c.j7)}</td><td>${pc(c.j30)}</td></tr>`).join('')}</table></div>
+    <div class="bloc" style="overflow-x:auto"><h3>ACTIVITÉ DES 14 DERNIERS JOURS</h3><table style="width:100%;font-size:12.5px;border-collapse:collapse"><tr style="text-align:left;color:var(--gris)"><th>Jour</th><th>Joueurs</th><th>Inscr.</th><th>Ordres</th><th>Fiches</th><th>Notifs</th><th>Chat</th></tr>${(d.par_jour || []).map(j => `<tr><td>${new Date(j.jour).toLocaleDateString('fr-FR', {weekday: 'short', day: 'numeric'})}</td><td>${j.joueurs}</td><td>${j.inscriptions}</td><td>${j.ordres}</td><td>${j.fiches}</td><td>${j.notifs}</td><td>${j.messages}</td></tr>`).join('')}</table></div>
+    <div class="bloc"><h3>MOTS LES PLUS CONSULTÉS (7 JOURS)</h3>${(d.mots_vus || []).map(m => `<div style="display:flex;justify-content:space-between;font-size:13px;padding:3px 0"><span>${esc(nom(m.titre))}</span><b>${m.vues}</b></div>`).join('') || '<div class="vide">Pas encore de données.</div>'}</div>`;
+}
+
 // ───── Notifications sur le téléphone ─────
 const pushOk = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
 const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
@@ -1438,6 +1486,7 @@ $('k-sans-photo').onclick = async () => { const r = await sb.rpc('maj_profil', {
 
 // ───── 11 · Mon compte ─────
 async function vCompte() {
+  $('k-admin').hidden = !moi.admin;
   $('k-masque').checked = !!moi.masque;
   sb.rpc('mes_badges', {j: null}).then(r => { if (!r.error) $('k-badges').innerHTML = grilleBadges(r.data); });
   majNotif();

@@ -3,6 +3,7 @@
 -- et s'il est hors liste noire, il est coté (au plancher de 100 s'il n'est pas encore dans la presse),
 -- il est coté sur-le-champ, avec son historique (formule F6).
 -- À coller une fois dans SQL Editor › Run (après schema.sql).
+-- Si on le rejoue : rejouer ensuite vivant.sql puis correctifs.sql, qui remplacent certaines fonctions (coter, bandeau, prix…).
 
 create extension if not exists pg_trgm with schema extensions;
 create extension if not exists unaccent with schema extensions;
@@ -569,7 +570,8 @@ begin
     st.m := st.m * d + r.n;
     st.v := st.v * d + r.volume;
     if r.n > 0 then
-      st.dernier_mention := r.lot; st.plancher := 100;
+      -- le plancher remonte doucement (+5 par article) au lieu de sauter d'un coup à 100
+      st.dernier_mention := r.lot; st.plancher := least(100, st.plancher + 5 * r.n);
     elsif coalesce(r.lot - st.dernier_mention, r.lot - st.cree_le) > interval '72 hours' then
       -- 72 h sans mention (ou, pour un mot jamais cité, 72 h après sa création) : le plancher s'use
       st.plancher := greatest(50, st.plancher * u);

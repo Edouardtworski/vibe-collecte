@@ -61,21 +61,24 @@ def main():
     print(f"Reventes automatiques : {len(faits)}")
     sb.appel("POST", "/rest/v1/rpc/verifier_tous_badges", {})
 
-    messages = []          # (joueur, titre, titre_notif, texte, tag)
+    messages = []          # (joueur, titre, titre_notif, texte, tag, page)
     for f in faits:
         messages.append((f["joueur"], f["titre"], "⏱ Revente automatique",
                          f"{nom(f['titre'])} revendu à {pct(float(f['perf']))} : {int(round(float(f['montant']))):,} pts récupérés.".replace(",", " "),
-                         "auto-" + f["titre"]))
+                         "auto-" + f["titre"], "portefeuille"))
     for a in sb.appel("POST", "/rest/v1/rpc/alertes_a_envoyer", {}) or []:
         v = float(a["var1h"])
         messages.append((a["joueur"], a["titre"], ("📈 " if v > 0 else "📉 ") + nom(a["titre"]),
-                         f"{pct(v)} en 1 h. Tu en détiens : à toi de jouer.", "var-" + a["titre"]))
+                         f"{pct(v)} en 1 h. Tu en détiens : à toi de jouer.", "var-" + a["titre"], "portefeuille"))
+    for a in sb.appel("POST", "/rest/v1/rpc/attente_a_signaler", {}) or []:
+        messages.append((a["joueur"], a["titre"], "🛡 Mot à valider : " + nom(a["titre"]),
+                         a.get("motif") or "Un joueur a cherché un mot à vérifier.", "attente-" + a["titre"], "admin"))
     if not messages:
         print("Aucune notification à envoyer."); return
 
     from pywebpush import webpush, WebPushException
     envoyees = 0
-    for joueur, titre, t, texte, tag in messages:
+    for joueur, titre, t, texte, tag, page in messages:
         sb.appel("POST", "/rest/v1/notifications", {"joueur": joueur, "titre": titre, "texte": texte},
                  prefer="return=minimal")
         abos = sb.appel("GET", "/rest/v1/abonnements_push?select=endpoint,p256dh,auth&joueur=eq." + joueur) or []
@@ -83,7 +86,7 @@ def main():
             try:
                 webpush({"endpoint": ab["endpoint"], "keys": {"p256dh": ab["p256dh"], "auth": ab["auth"]}},
                         json.dumps({"titre": t, "texte": texte, "tag": tag,
-                                    "url": "jouer.html#portefeuille"}, ensure_ascii=False),
+                                    "url": "jouer.html?src=notif#" + page}, ensure_ascii=False),
                         vapid_private_key=privee, vapid_claims={"sub": SUJET}, ttl=3600)
                 envoyees += 1
             except WebPushException as e:
