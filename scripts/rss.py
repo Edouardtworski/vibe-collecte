@@ -1,0 +1,163 @@
+#!/usr/bin/env python3
+"""Veille RSS (mode parallèle) : relève les flux des grands médias toutes les 5 minutes.
+
+Ne touche pas aux cours du jeu : les articles sont seulement rangés, un fichier par jour,
+dans la release GitHub « rss » (rss-AAAA-MM-JJ.tsv.gz), pour comparer ensuite avec GDELT.
+Colonnes : vu (AAAAMMJJHHMMSS, UTC) · publié (ISO ou vide) · média · adresse · titre.
+Un article est compté une fois : même adresse ou même titre normalisé dans la journée.
+
+Usage : rss.py DUREE_MINUTES   (le circuit GitHub relance le script à la fin)
+"""
+import concurrent.futures as cf
+import gzip
+import http.cookiejar
+import os
+import subprocess
+import sys
+import time
+import urllib.request
+from datetime import datetime, timezone
+
+sys.path.insert(0, os.path.dirname(__file__))
+from etude_rss import items                       # noqa: E402  (lecture RSS / Atom)
+from presse import norm                           # noqa: E402
+
+RELEASE = "rss"
+DOSSIER = "rss"
+PAS = 300                    # secondes entre deux relevés
+DEPOT_TOUS = 3               # dépôt du fichier du jour tous les 3 relevés (15 min)
+
+# plusieurs adresses possibles par média : la première qui répond est gardée
+FLUX = {
+    "Le Monde": ["https://www.lemonde.fr/rss/en_continu.xml", "https://www.lemonde.fr/rss/une.xml"],
+    "Le Figaro": ["https://www.lefigaro.fr/rss/figaro_flash-actu.xml", "https://www.lefigaro.fr/rss/figaro_actualites.xml"],
+    "franceinfo": ["https://www.francetvinfo.fr/titres.rss"],
+    "franceinfo sport": ["https://www.francetvinfo.fr/sports.rss"],
+    "Libération": ["https://www.liberation.fr/arc/outboundfeeds/rss-all/?outputType=xml"],
+    "20 Minutes": ["https://www.20minutes.fr/feeds/rss-une.xml"],
+    "BFMTV": ["https://www.bfmtv.com/rss/news-24-7/"],
+    "Le Parisien": ["https://feeds.leparisien.fr/leparisien/rss"],
+    "Ouest-France": ["https://www.ouest-france.fr/rss/une"],
+    "L'Équipe": ["https://dwh.lequipe.fr/api/edito/rss?path=/"],
+    "Les Échos": ["https://syndication.lesechos.fr/rss/rss_une.xml", "https://services.lesechos.fr/rss/les-echos-une.xml"],
+    "France 24": ["https://www.france24.com/fr/rss"],
+    "RFI": ["https://www.rfi.fr/fr/rss"],
+    "Le Point": ["https://www.lepoint.fr/24h-infos/rss.xml", "https://www.lepoint.fr/rss.xml"],
+    "L'Express": ["https://www.lexpress.fr/arc/outboundfeeds/rss/alaune.xml"],
+    "L'Obs": ["https://www.nouvelobs.com/a-la-une/rss.xml"],
+    "Mediapart": ["https://www.mediapart.fr/articles/feed"],
+    "La Croix": ["https://www.la-croix.com/RSS"],
+    "HuffPost": ["https://www.huffingtonpost.fr/rss/all_headline.xml"],
+    "Europe 1": ["https://www.europe1.fr/rss.xml"],
+    "RTL": ["https://www.rtl.fr/sujet/actu/rss", "https://www.rtl.fr/actu/rss"],
+    "Sud Ouest": ["https://www.sudouest.fr/rss.xml", "https://www.sudouest.fr/actualite/rss.xml"],
+    "La Dépêche": ["https://www.ladepeche.fr/rss.xml"],
+    "Le Progrès": ["https://www.leprogres.fr/rss"],
+    "Le Dauphiné": ["https://www.ledauphine.com/rss"],
+    "Courrier international": ["https://www.courrierinternational.com/feed/all/rss.xml"],
+    "Marianne": ["https://www.marianne.net/rss.xml"],
+    "Le JDD": ["https://www.lejdd.fr/rss.xml"],
+    "Valeurs actuelles": ["https://www.valeursactuelles.com/rss.xml", "https://www.valeursactuelles.com/feed"],
+    "Challenges": ["https://www.challenges.fr/rss.xml"],
+    "Numerama": ["https://www.numerama.com/feed/"],
+    "RMC Sport": ["https://rmcsport.bfmtv.com/rss/info/flux-rss/flux-toutes-les-actualites/", "https://rmcsport.bfmtv.com/rss/football/"],
+}
+ENTETES = {"User-Agent": "Mozilla/5.0 (compatible; STRILLO-veille/1.0; +https://edouardtworski.github.io/vibe-collecte/)"}
+OUVREUR = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+choisi = {}                  # média -> adresse qui marche
+
+
+def lire(url):
+    with OUVREUR.open(urllib.request.Request(url, headers=ENTETES), timeout=20) as r:
+        return r.read()
+
+
+def relever_media(m):
+    urls = [choisi[m]] if m in choisi else FLUX[m]
+    for u in urls:
+        try:
+            its = items(lire(u))
+            choisi[m] = u
+            return m, its, None
+        except Exception as e:
+            err = f"{u} : {str(e)[:90]}"
+    choisi.pop(m, None)
+    return m, [], err
+
+
+def gh(*a, check=False):
+    return subprocess.run(["gh", *a], capture_output=True, text=True, check=check)
+
+
+def fichier(jour):
+    return os.path.join(DOSSIER, f"rss-{jour}.tsv.gz")
+
+
+def charger(jour, lignes, vus):
+    if jour in lignes:
+        return
+    lignes[jour] = []
+    gh("release", "download", RELEASE, "-p", os.path.basename(fichier(jour)), "-D", DOSSIER, "--clobber")
+    if os.path.exists(fichier(jour)):
+        with gzip.open(fichier(jour), "rt", encoding="utf-8") as f:
+            for l in f:
+                p = l.rstrip("\n").split("\t")
+                if len(p) == 5:
+                    lignes[jour].append(p)
+                    vus.add(p[3]); vus.add(norm(p[4]))
+
+
+def deposer(jour, lignes):
+    with gzip.open(fichier(jour), "wt", encoding="utf-8") as f:
+        for p in lignes[jour]:
+            f.write("\t".join(p) + "\n")
+    r = gh("release", "upload", RELEASE, fichier(jour), "--clobber")
+    if r.returncode:
+        print(f"  dépôt en échec : {r.stderr[:200]}", flush=True)
+
+
+def main():
+    duree = int(sys.argv[1]) if len(sys.argv) > 1 else 345
+    os.makedirs(DOSSIER, exist_ok=True)
+    if gh("release", "view", RELEASE).returncode:
+        gh("release", "create", RELEASE, "--title", "Veille RSS",
+           "--notes", "Titres des flux RSS des grands médias, relevés toutes les 5 minutes (mode parallèle, hors cours du jeu).")
+    lignes, vus, modifies = {}, set(), set()
+    fin, tour = time.time() + duree * 60, 0
+    while True:
+        tour += 1
+        t0 = time.time()
+        maintenant = datetime.now(timezone.utc)
+        jour, vu = maintenant.date().isoformat(), maintenant.strftime("%Y%m%d%H%M%S")
+        charger(jour, lignes, vus)
+        nouveaux, pannes = 0, []
+        with cf.ThreadPoolExecutor(8) as ex:
+            for m, its, err in ex.map(relever_media, FLUX):
+                if err:
+                    pannes.append(err)
+                for it in its:
+                    n = norm(it["titre"])
+                    if len(n.strip()) < 8 or n in vus or (it["lien"] and it["lien"] in vus):
+                        continue
+                    vus.add(n)
+                    if it["lien"]:
+                        vus.add(it["lien"])
+                    lignes[jour].append([vu, it["pub"] or "", m, it["lien"].replace("\t", " "), it["titre"].replace("\t", " ")])
+                    nouveaux += 1
+        if nouveaux:
+            modifies.add(jour)
+        print(f"{vu} : +{nouveaux} articles ({len(lignes[jour])} aujourd'hui), {len(pannes)} flux en panne", flush=True)
+        if tour == 1 and pannes:
+            print("  pannes : " + " | ".join(pannes), flush=True)
+        derniere = time.time() + PAS > fin
+        if tour % DEPOT_TOUS == 0 or derniere:
+            for j in sorted(modifies):
+                deposer(j, lignes)
+            modifies.clear()
+        if derniere:
+            break
+        time.sleep(max(0, PAS - (time.time() - t0)))
+
+
+if __name__ == "__main__":
+    main()

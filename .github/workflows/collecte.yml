@@ -9,6 +9,7 @@ permissions:
   contents: write               # mettre à jour la release « donnees »
   pages: write                  # publier la page de cote
   id-token: write
+  actions: write                # relancer la veille RSS si elle s'est arrêtée
 
 concurrency:
   group: collecte               # jamais deux passages en même temps
@@ -66,6 +67,13 @@ jobs:
           pip install -q pyahocorasick
           if [ "$(date -u +%H)" = "02" ]; then python3 scripts/rattrapage.py archiver; fi
           python3 scripts/rattrapage.py courbes --nouveaux
+      - name: Veille RSS toujours en marche
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh run list --workflow rss.yml --limit 10 --json status -q '[.[]|select(.status=="in_progress" or .status=="queued" or .status=="waiting")]|length')
+          if [ "$n" = "0" ]; then gh workflow run rss.yml --ref main && echo "Veille RSS relancée"; else echo "Veille RSS en marche"; fi
       - name: Préparer la page de cote
         uses: actions/upload-pages-artifact@v3
         continue-on-error: true

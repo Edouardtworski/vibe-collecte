@@ -1,0 +1,30 @@
+name: STRILLO · Veille RSS (toutes les 5 min)
+
+# Tourne près de 6 h d'affilée, puis se relance lui-même. La collecte des 15 minutes
+# le relance aussi s'il s'est arrêté (voir collecte.yml).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: rss
+  cancel-in-progress: false
+
+jobs:
+  veille:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@v4
+      - name: Relever les flux toutes les 5 minutes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/rss.py 340
+      - name: Se relancer
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run rss.yml --ref main
