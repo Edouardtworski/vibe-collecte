@@ -1,42 +1,13 @@
-TF1 Info | https://www.tf1info.fr/rss.xml
-TF1 Info | https://www.tf1info.fr/feeds/rss-une.xml
-L'Humanité | https://www.humanite.fr/feed
-L'Humanité | https://www.humanite.fr/rss.xml
-L'Opinion | https://www.lopinion.fr/index.rss
-L'Opinion | https://www.lopinion.fr/rss
-France Culture | https://www.radiofrance.fr/franceculture/rss
-France Culture | https://www.radiofrance.fr/franceculture/podcasts/rss
-Le Monde diplomatique | https://www.monde-diplomatique.fr/rss/
-Ouest-France Bretagne | https://www.ouest-france.fr/rss/region-bretagne
-Ouest-France Pays de la Loire | https://www.ouest-france.fr/rss/region-pays-de-la-loire
-Ouest-France Normandie | https://www.ouest-france.fr/rss/region-normandie
-La 1ère | https://la1ere.francetvinfo.fr/rss
-La 1ère | https://la1ere.franceinfo.fr/rss
-Clicanoo | https://www.clicanoo.re/rss
-Clicanoo | https://www.clicanoo.re/feed
-France-Antilles | https://www.martinique.franceantilles.fr/rss
-France-Antilles | https://www.guadeloupe.franceantilles.fr/rss
-Outremers360 | https://outremers360.com/feed
-Outremers360 | https://outremers360.com/rss.xml
-Jeuxvideo.com | https://www.jeuxvideo.com/rss/rss.xml
-Jeuxvideo.com | https://www.jeuxvideo.com/rss/rss-news.xml
-Gamekult | https://www.gamekult.com/feed.xml
-Gamekult | https://www.gamekult.com/rss.xml
-Caradisiac | https://www.caradisiac.com/rss/
-Caradisiac | https://www.caradisiac.com/rss.xml
-Auto Plus | https://www.autoplus.fr/feed
-Auto Plus | https://www.autoplus.fr/rss.xml
-60 Millions de consommateurs | https://www.60millions-mag.com/rss.xml
-60 Millions de consommateurs | https://www.60millions-mag.com/feed
-Que Choisir | https://www.quechoisir.org/rss/actualites.xml
-Que Choisir | https://www.quechoisir.org/rss.xml
-Reporterre | https://reporterre.net/spip.php?page=backend
-Vert | https://vert.eco/feed
-Novethic | https://www.novethic.fr/rss.xml
-Novethic | https://www.novethic.fr/feed
-Elle | https://www.elle.fr/rss
-Elle | https://www.elle.fr/feeds/rss
-Marie Claire | https://www.marieclaire.fr/rss
-Marie Claire | https://www.marieclaire.fr/feed
-Madame Figaro | https://madame.lefigaro.fr/rss
-Madame Figaro | https://madame.lefigaro.fr/rss.xml
+Femme Actuelle | https://www.femmeactuelle.fr/feeds/rss
+Femme Actuelle | https://www.femmeactuelle.fr/rss
+Femme Actuelle | https://feed.prismamediadigital.com/v1/fac/rss
+Ça m'intéresse | https://www.caminteresse.fr/feeds/rss
+Ça m'intéresse | https://feed.prismamediadigital.com/v1/cam/rss
+GEO | https://www.geo.fr/feeds/rss
+GEO | https://feed.prismamediadigital.com/v1/geo/rss
+Science & Vie | https://www.science-et-vie.com/feed
+Science & Vie | https://www.science-et-vie.com/rss.xml
+L'Internaute | https://www.linternaute.com/rss/
+L'Internaute | https://www.linternaute.com/actualite/rss/
+Journal des Femmes | https://www.journaldesfemmes.fr/rss/
+Journal des Femmes | https://www.journaldesfemmes.fr/people/rss/
