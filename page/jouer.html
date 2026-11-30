@@ -232,6 +232,13 @@ figure svg{display:block;width:100%;height:auto}
 .ftabs{display:flex;gap:18px;padding:14px 4px 6px;border-bottom:1px solid var(--trait);margin-bottom:2px}
 .ftabs button{border:0;background:none;padding:4px 0 8px;margin-bottom:-7px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--gris);border-bottom:2px solid transparent;display:inline-flex;align-items:center;gap:6px}
 .ftabs button[aria-selected=true]{color:var(--violet);border-bottom-color:var(--violet)}
+nav.onglets a{position:relative}
+.n-pas{position:absolute;top:0;left:calc(50% + 6px);background:#CE2F4C;color:#fff;border-radius:999px;font-size:10px;font-weight:700;line-height:1.4;padding:1px 5px}
+.c-tete{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-top:22px;padding-bottom:4px}
+.c-tete h1{font-family:var(--titre);font-weight:800;font-size:26px;letter-spacing:-.02em;margin:0}
+.c-regle{font-size:12px;color:var(--gris);margin:0 0 6px;line-height:1.4}
+#e-chat #chat-msgs{max-height:none;overflow:visible}
+#e-chat .chat-form{position:sticky;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:5;box-shadow:0 -12px 18px -6px var(--papier)}
 .pastille{background:#CE2F4C;color:#fff;border-radius:999px;font-size:10px;letter-spacing:0;padding:1px 6px}
 /* Chat */
 .cmsgs{max-height:440px;overflow-y:auto;display:flex;flex-direction:column;padding:4px 0}
@@ -318,6 +325,7 @@ body.sombre .majb b{color:var(--lime)}
   .pied{border-radius:18px;border:1px solid var(--trait);margin:12px 0 20px}
 }
 @media (min-width:1040px){
+  #e-chat .chat-form{bottom:12px}
   body{padding-left:96px}
   .app{padding-bottom:0}
   nav.onglets{top:0;bottom:0;right:auto;width:96px;border-top:0;border-right:1px solid var(--trait);padding:110px 0 0}
@@ -425,7 +433,7 @@ body.sombre .majb b{color:var(--lime)}
   .z-cote{display:block;grid-area:cote;grid-row:1 / span 3}
   .z-chat-c{display:block}
   .z-chat-c #chat-msgs{max-height:380px;overflow-y:auto}
-  .ftabs [data-ft=chat]{display:none}
+  nav.onglets .n-chat{display:none}
   .pubf{display:flex}
 }
 .cote{background:var(--blanc);border:1px solid var(--trait);border-radius:18px;padding:16px}
@@ -603,7 +611,6 @@ body.sombre .majb b{color:var(--lime)}
     <div class="z-fil">
     <div class="ftabs" role="tablist" aria-label="En direct">
       <button type="button" role="tab" data-ft="ordres" aria-selected="true"><span class="direct"><i aria-hidden="true"></i>EN DIRECT · ORDRES</span></button>
-      <button type="button" role="tab" data-ft="chat" aria-selected="false">CHAT <span class="pastille" id="chat-nb" hidden></span></button>
     </div>
     <div class="fil" id="m-fil" aria-live="polite"></div>
     <div id="m-chat" hidden>
@@ -618,6 +625,13 @@ body.sombre .majb b{color:var(--lime)}
     <div class="pubf" aria-label="Emplacement publicitaire fictif"><span class="tag">PUB FICTIVE · BÊTA</span><div class="dm">emplacement 300 × 250</div><div class="nm">Le Parisien</div><div class="tx">Emplacement réservé à un partenaire presse</div></div>
     </div>
     </div>
+  </section>
+
+  <!-- Chat (téléphone et écran moyen) -->
+  <section class="ecran pad" id="e-chat" hidden>
+    <div class="c-tete"><h1>Chat</h1><span class="direct" style="font-family:var(--mono);font-size:11px;color:var(--gris)"><i aria-hidden="true"></i>EN DIRECT</span></div>
+    <p class="c-regle">Un seul chat pour tous les joueurs · 500 caractères · 1 message toutes les 5 s · reste correct 🙂</p>
+    <div id="chat-place"></div>
   </section>
 
   <!-- 07 · Recherche -->
@@ -934,6 +948,7 @@ body.sombre .majb b{color:var(--lime)}
   <a href="#marche" data-o="marche"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><polyline points="3,17 9,11 13,14 21,6"/><polyline points="15,6 21,6 21,12"/></svg>Marché</a>
   <a href="#ligue" data-o="ligue"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.6 0 4.5 1.8 4.5 4.3"/></svg>Classement</a>
   <a href="#portefeuille" data-o="portefeuille"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M16 13h3"/><path d="M7 7V5.5A1.5 1.5 0 0 1 8.5 4h7A1.5 1.5 0 0 1 17 5.5V7"/></svg>Portefeuille</a>
+  <a href="#chat" data-o="chat" class="n-chat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="n-pas" id="chat-nb" hidden></span>Chat</a>
   <a href="#compte" data-o="compte"><span class="nav-av" id="n-av" aria-hidden="true"></span>Mon compte</a>
 </div></nav>
 <div id="toast" role="status" aria-live="polite" hidden></div>
@@ -951,7 +966,7 @@ const nom = t => String(t).replace(/^\$/, '');          // le $ reste dans la ba
 const norm = s => ' ' + s.toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
 const DEPART = 10000;
 const ECRANS_SOMBRES = ['connexion', 'ordre', 'confirm', 'config'];
-const ECRANS_NAV = ['marche', 'recherche', 'titre', 'portefeuille', 'ligue', 'compte', 'calcul', 'joueur', 'admin'];
+const ECRANS_NAV = ['marche', 'chat', 'recherche', 'titre', 'portefeuille', 'ligue', 'compte', 'calcul', 'joueur', 'admin'];
 
 let periode = '24h', categorie = 'tout';
 try { categorie = localStorage.getItem('strillo-cat') || 'tout'; } catch (e) {}
@@ -986,7 +1001,7 @@ function afficher() {
   if (afficher.dernier !== e) window.scrollTo(0, 0);
   afficher.dernier = e;
   if (moi) { document.body.classList.toggle('avec-cote', LARGE.matches && ECRANS_COTE.includes(e)); majOngletFil(); majLigueLarge(e); }
-  ({marche: vMarche, recherche: vRecherche, titre: vTitre, ordre: vOrdre, confirm: vConfirm, portefeuille: vPorte, ligue: vLigue, compte: vCompte, joueur: vJoueur, admin: vAdmin}[e] || (() => {}))();
+  ({marche: vMarche, chat: chargerChat, recherche: vRecherche, titre: vTitre, ordre: vOrdre, confirm: vConfirm, portefeuille: vPorte, ligue: vLigue, compte: vCompte, joueur: vJoueur, admin: vAdmin}[e] || (() => {}))();
 }
 
 // ───── Connexion ─────
@@ -1279,16 +1294,17 @@ setInterval(() => { if (moi && ecranCourant() === 'marche' && !document.hidden) 
 
 // ───── Chat général ─────
 let ongletFil = 'ordres', chatMsgs = [], chatVu = 0, chatCanal = null;
-try { ongletFil = localStorage.getItem('strillo-fil') || 'ordres'; chatVu = Number(localStorage.getItem('strillo-chat-vu') || 0); } catch (e) {}
+try { chatVu = Number(localStorage.getItem('strillo-chat-vu') || 0); } catch (e) {}
 // très grand écran : le chat quitte l'onglet de gauche et s'affiche en grand au centre, sous « Ça retombe »
 const LARGE = matchMedia('(min-width:1320px)');
 const ECRANS_COTE = ['recherche', 'titre', 'portefeuille', 'ligue', 'joueur'];   // colonne de droite (chat + pub) sur très grand écran
 function cibleChat() {
-  if (!LARGE.matches) return null;
   const e = afficher.dernier;
+  if (e === 'chat') return $('chat-place');
+  if (!LARGE.matches) return null;
   return e === 'marche' ? $('z-chat-c') : ECRANS_COTE.includes(e) ? $('cg-chat') : null;
 }
-function chatVisible() { return !!cibleChat() || (ongletFil === 'chat' && afficher.dernier === 'marche'); }
+function chatVisible() { return !!cibleChat(); }
 function majOngletFil() {
   const ch = $('m-chat'), cible = cibleChat();
   if (cible) {
@@ -1300,7 +1316,7 @@ function majOngletFil() {
     document.querySelectorAll('[data-ft]').forEach(b => b.setAttribute('aria-selected', b.dataset.ft === ongletFil));
     $('m-fil').hidden = ongletFil !== 'ordres'; ch.hidden = ongletFil !== 'chat';
   }
-  if (chatVisible()) { vuChat(); const z = $('chat-msgs'); z.scrollTop = z.scrollHeight; }
+  if (chatVisible()) { vuChat(); const z = $('chat-msgs'); z.scrollTop = z.scrollHeight; if (afficher.dernier === 'chat') window.scrollTo(0, document.body.scrollHeight); }
 }
 LARGE.addEventListener?.('change', () => { if (moi) afficher(); if (LARGE.matches) { chargerChat(); majUne(); } });
 document.querySelectorAll('[data-ft]').forEach(b => b.onclick = () => {

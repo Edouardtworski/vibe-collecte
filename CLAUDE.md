@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 30/11/2026 (décision : pas de remboursement des mots peu cités).
+Dernière mise à jour : 30/11/2026 (chat : bouton dans la barre du bas, écran #chat).
 
 ---
 
@@ -240,7 +240,7 @@ sans compte, mémorisé dans le téléphone `strillo-accueil-vu` ; revoir depuis
 moment : mots qui bougent, mot du jour = plus forte hausse 24 h (≥ 3 mentions, non sensible) parmi les **sujets légers**
 (sport, culture, tech, économie) dont aucun article récent ne parle de procès, drame ou violence — décision
 d'Eddy du 30/11 ; sinon exemple fixe SAINTELYON ; sa courbe 48 h, son dernier article ; dernier bouton « Je crée mon compte » → inscription), connexion, marché, recherche, fiche titre, ordre, confirmation,
-portefeuille, classement (`#e-ligue`), mon compte, fiche joueur, admin, calcul (règles), réglages.
+portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche joueur, admin, calcul (règles), réglages.
 
 - Marché : bandeau défilant d'actualité (`bandeau`), compte à rebours de la prochaine mise à jour,
   **FLASH** (var1h ≥ +10 %, ≥ 3 mentions, non sensible), top/flop 10 en 1 h ou 24 h avec
@@ -250,11 +250,11 @@ portefeuille, classement (`#e-ligue`), mon compte, fiche joueur, admin, calcul (
   foncé, plus grande), avec en dessous les **« Tendances »** = 5 plus fortes hausses 24 h non sensibles (≥ 3 mentions),
   cliquables (`majTendances`) — choix « 2 » d'Eddy du 30/11.
 - Marché sur **très grand écran (≥ 1320 px)**, décision d'Eddy du 30/11 (« variante D ») : 3 colonnes ;
-  le **chat** quitte l'onglet de gauche et s'affiche en grand au centre sous « Ça retombe » (déplacé par
+  le **chat** s'affiche en grand au centre sous « Ça retombe » (déplacé par
   `majOngletFil`, `LARGE`) ; colonne de droite **« À la une »** (6 articles du `bandeau`, cliquables) ;
   **2 emplacements « PUB FICTIVE · BÊTA »** 300 × 250 (Le Progrès à droite, Le Parisien sous le fil),
   noms en texte simple, **sans logo ni charte des journaux** ; bandeau FLASH aligné sur le contenu (≥ 1040 px).
-  En dessous de 1320 px : rien ne change (chat en onglet).
+  En dessous de 1320 px : chat par le bouton « Chat » de la barre de navigation.
 - Autres écrans sur **très grand écran (≥ 1320 px)**, décision d'Eddy du 30/11 : **colonne de droite commune**
   (`#cote-g`, `body.avec-cote`, liste `ECRANS_COTE` : recherche, fiche titre, portefeuille, classement, joueur ;
   **pas** Mon compte, ordre, règles, admin) = chat en direct (le même `#m-chat`, déplacé par `cibleChat`) +
@@ -267,7 +267,9 @@ portefeuille, classement (`#e-ligue`), mon compte, fiche joueur, admin, calcul (
   cliquables vers la source).
 - Ordres : achat et vente sur un même écran (champ libre + montants rapides), revente automatique
   (seuil haut/bas, au choix **en %** de l'investi, **au cours du mot** ou **en valeur de la position en pts** — décision d'Eddy du 30/11), portefeuille dépliable par achat.
-- Social : fil des ordres allégé avec réactions, onglets Ordres / Chat ; chat général (500 caractères,
+- Social : fil des ordres allégé avec réactions ; **chat = 5e bouton « Chat » de la barre du bas** (pastille rouge des
+  messages non lus, écran `#e-chat`, le même `#m-chat` déplacé par `cibleChat`) — décision d'Eddy du 30/11 (« solution 1 »),
+  l'onglet Chat à côté du fil des ordres est supprimé ; bouton masqué ≥ 1320 px (chat déjà visible) ; chat général (500 caractères,
   1 message / 5 s, gros mots masqués, signalement → masqué au 3e, admin supprime tout).
 - Engagement : **gong** à chaque mise à jour (écran de résultat si quelque chose a changé), série de
   jours, badges, notifications téléphone (revente auto faite, mot détenu à ±10 % en 1 h, mots en
