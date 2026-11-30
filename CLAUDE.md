@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 30/11/2026 (ajout des 300 mots les plus cités du mois par le flux normal d'admission).
+Dernière mise à jour : 30/11/2026 (coter_auto : options forcer / sensible pour les mots anciens triés sur un an).
 
 ---
 
@@ -229,6 +229,8 @@ Par quart d'heure (lot) : `d = 0,5^(1/240)` (le poids d'un article est divisé p
   `mots.yml` (à la main) → `decouverte.py liste mots_ajout.json`.
   Le 30/11 : `mots_ajout.json` = 300 noms/sujets les plus cités du mois (GDELT + RSS), ajoutés par ce flux (décision d'Eddy :
   pas de relecture préalable, les douteux partent en attente).
+  `coter_auto(x, motif, forcer, sensible)` : `forcer` = mot ancien trié à l'avance sur un an de titres (drame < 35 %,
+  ≥ 8 sites) coté même sans article depuis 30 jours ; `sensible` = drame ≥ 25 % sur l'année (champs `forcer`, `drame` du JSON).
 - Mots **sensibles** exclus du FLASH, du top/flop, du gong, du bandeau et des notifications.
 
 ### 4.5 Série de jours et badges

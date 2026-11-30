@@ -6,7 +6,11 @@
 
 alter table public.titres add column if not exists auto boolean not null default false;
 
-create or replace function public.coter_auto(x text, motif_auto text default null) returns json
+-- forcer : mot ancien trié à l'avance sur un an de titres (drame < 35 %, au moins 8 sites) → coté même sans article récent
+-- sensible : part de drame ≥ 25 % mesurée sur l'année
+drop function if exists public.coter_auto(text, text);
+create or replace function public.coter_auto(x text, motif_auto text default null, forcer boolean default false,
+                                             sensible boolean default false) returns json
 language plpgsql security definer set search_path = public, extensions as $$
 declare e text := normaliser(x); nom text; st text; ex text[];
 begin
@@ -25,9 +29,13 @@ begin
   update titres set cat = deviner_cat(nom) where titre = nom;
   perform avancer_titre(nom);
   st := admettre(nom);
+  if forcer and st = 'attente' and (select motif from titres where titre = nom) = 'Aucun article en 30 jours' then
+    update titres set statut = 'actif', motif = null where titre = nom; st := 'actif';
+  end if;
+  if sensible then update titres set sensible = true where titre = nom; end if;
   return json_build_object('etat', st, 'titre', nom);
 end $$;
-revoke all on function public.coter_auto(text, text) from public, anon, authenticated;
+revoke all on function public.coter_auto(text, text, boolean, boolean) from public, anon, authenticated;
 
 create or replace function public.admin_auto() returns json
 language plpgsql stable security definer set search_path = public as $$
@@ -53,7 +61,7 @@ revoke all on function public.admin_auto(), public.admin_retirer_auto(text) from
 grant execute on function public.admin_auto(), public.admin_retirer_auto(text) to authenticated;
 do $$ begin
   if exists (select 1 from pg_roles where rolname = 'service_role') then
-    grant execute on function public.coter_auto(text, text) to service_role;
+    grant execute on function public.coter_auto(text, text, boolean, boolean) to service_role;
   end if;
 end $$;
 
