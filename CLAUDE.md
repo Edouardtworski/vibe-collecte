@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 30/11/2026 (nettoyer_presse par paquets de 5 000 lignes).
+Dernière mise à jour : 30/11/2026 (piège : une exception annule aussi les écritures du même bloc).
 
 ---
 
@@ -409,6 +409,8 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
   5 bis. **Ne jamais ajouter le contrôle `do $$ … raise exception 'INFO %' …` à la fin du fichier qu'on applique** :
      l'éditeur exécute tout dans une seule transaction, l'exception annule tout le fichier (vu le 30/11). Faire le
      contrôle dans une exécution séparée, après.
+     De même, un `perform fonction()` suivi d'un `raise exception` dans le même bloc est **annulé** : pour mesurer
+     une fonction qui écrit, l'appeler avec un simple `select`, puis contrôler à part.
   6. Requêtes lourdes : par paquets (ex. 30 mots, `limit 30 offset n`) sinon délai dépassé ;
      ne jamais lancer deux paquets en même temps.
 - Lecture seule sans le PC : l'API publique (clé publishable) lit `cotes`, `classement`, `bandeau`…
