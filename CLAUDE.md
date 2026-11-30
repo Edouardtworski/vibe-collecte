@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 30/11/2026 (RSS : 63 médias, Google Actualités pour les médias qui bloquent GitHub).
+Dernière mise à jour : 30/11/2026 (étude des plans de site pour l'historique RSS).
 
 ---
 

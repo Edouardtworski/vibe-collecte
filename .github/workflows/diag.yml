@@ -7,13 +7,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Tous les flux de la veille (scripts/rss.py)
-        run: |
-          python3 - <<'PY'
-          import sys, concurrent.futures as cf
-          sys.path.insert(0, "scripts")
-          import rss
-          with cf.ThreadPoolExecutor(10) as ex:
-              for m, its, err in ex.map(rss.relever_media, rss.FLUX):
-                  print(("OK " if its else "KO ") + f"{m:28} {len(its):4} " + (its[0]["titre"][:70] if its else str(err)[:90]), flush=True)
-          PY
+      - name: Étude des plans de site
+        run: python3 scripts/etude_sitemaps.py lemonde.fr lefigaro.fr francetvinfo.fr liberation.fr 20minutes.fr bfmtv.com leparisien.fr ouest-france.fr lequipe.fr lexpress.fr nouvelobs.com la-croix.com ladepeche.fr leprogres.fr 01net.com futura-sciences.com france24.com rfi.fr
