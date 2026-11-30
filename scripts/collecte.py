@@ -80,7 +80,12 @@ def lire_lot(ts):
             break
         except urllib.error.HTTPError as e:
             if e.code == 404:
-                return None          # lot absent chez GDELT (rare) : on le marque vide
+                # GDELT publie parfois avec retard : un lot récent absent sera redemandé plus tard ;
+                # au-delà de 6 h, il est vraiment absent (rare) et on le marque vide
+                age = datetime.now(timezone.utc) - datetime.strptime(ts, "%Y%m%d%H%M%S").replace(tzinfo=timezone.utc)
+                if age < timedelta(hours=6):
+                    raise RuntimeError("pas encore publié chez GDELT")
+                return None
             if essai == 2:
                 raise
         except Exception:
@@ -136,7 +141,11 @@ def main():
                 if row and row[0].isdigit():
                     fait[row[0]] = row[1]
 
-    manquants = [ts for ts in lots_attendus(datetime.now(timezone.utc)) if ts not in fait]
+    # un lot marqué vide depuis moins de 2 jours est redemandé : GDELT l'a peut-être publié en retard
+    # (le 29-30 novembre, des lots en retard ont été marqués vides à tort)
+    recent = (datetime.now(timezone.utc) - timedelta(days=2)).strftime("%Y%m%d%H%M%S")
+    manquants = [ts for ts in lots_attendus(datetime.now(timezone.utc))
+                 if ts not in fait or (fait[ts].strip() == "0" and ts >= recent)]
     a_faire = manquants[:MAX_LOTS]
     print(f"{len(fait)} lots déjà collectés, {len(manquants)} manquants, {len(a_faire)} traités ce passage")
     if not a_faire:
@@ -152,7 +161,7 @@ def main():
             erreurs += 1
             continue
         n, titres = res if res else (0, [])
-        fait[ts] = str(n)
+        fait[ts] = str(n) if n else "00"            # « 00 » : vraiment vide (vérifié), pas redemandé
         par_jour[ts[:8]].extend(titres)
         print(f"  {ts} : {n} articles FR, {len(titres)} titres")
 
