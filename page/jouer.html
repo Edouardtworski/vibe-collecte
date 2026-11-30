@@ -1706,7 +1706,17 @@ async function accDonnees() {
     const ticker = [...l].sort((a, b) => Math.abs(b.var24h) - Math.abs(a.var24h)).slice(0, 8)
       .map(c => `<span>${esc(nom(c.titre))} <i class="${c.var24h >= 0 ? 'u' : 'd'}">${pct(c.var24h)}</i></span>`).join('');
     $('acc-defile').innerHTML = ticker + ticker;
-    const m = l[0]; if (!m || m.var24h <= 0) return;
+    // mot du jour : la plus forte hausse parmi les sujets légers (sport, culture, tech, économie),
+    // dont aucun article récent ne parle de procès, de drame ou de violence ; sinon on garde l'exemple fixe
+    const LEGERS = ['sport', 'culture', 'tech', 'entreprises'];
+    const DRAME = /proc[eè]s|condamn|terror|apologie|prison|tribunal|justice|enqu[eê]te|garde à vue|police|mort|tu[ée]|meurtr|viol|attentat|guerre|bombard|accident|d[ée]c[eè]s|agress|victime|drame|incendie|fusillade|bless|otage|crash|suicide/i;
+    let m = null, arts = null;
+    for (const c of l.filter(c => c.var24h > 0 && LEGERS.includes(c.cat)).slice(0, 6)) {
+      const r2 = await sb.rpc('pourquoi', {t: c.titre});
+      const a = r2.data || [];
+      if (a.length && !a.some(x => DRAME.test(x.titre || ''))) { m = c; arts = a; break; }
+    }
+    if (!m) return;
     const cat = (CATS.find(x => x[0] === m.cat) || [0, m.cat || 'actu'])[1];
     $('acc-mot').textContent = nom(m.titre);
     $('acc-mot-s').textContent = `${cat.toLowerCase()} · ${m.mentions24h} articles en 24 h`;
@@ -1714,10 +1724,7 @@ async function accDonnees() {
     $('acc-mot-v').textContent = pct(m.var24h) + ' / 24 h';
     $('acc-sugg-n').textContent = nom(m.titre);
     $('acc-sugg-v').textContent = fmt(m.prix) + ' ' + pct(m.var24h);
-    const [c, p] = await Promise.all([
-      sb.rpc('courbes_mini_json', {ts: [m.titre], depuis: new Date(Date.now() - 49 * 3600e3).toISOString()}),
-      sb.rpc('pourquoi', {t: m.titre})
-    ]);
+    const c = await sb.rpc('courbes_mini_json', {ts: [m.titre], depuis: new Date(Date.now() - 49 * 3600e3).toISOString()});
     const s = (c.data?.[m.titre] || []).map(Number).filter(x => x > 0);
     if (s.length > 2) {
       const mn = Math.min(...s), mx = Math.max(...s), rg = mx - mn || 1;
@@ -1725,7 +1732,7 @@ async function accDonnees() {
       $('acc-ligne').setAttribute('d', 'M' + pts.join(' L'));
       $('acc-aire').setAttribute('d', 'M' + pts.join(' L') + ' L300 110 L0 110 Z');
     }
-    const a = p.data?.[0];
+    const a = arts[0];
     if (a) $('acc-art').innerHTML = `<b>${esc(a.source || '')}</b> · ${esc(a.titre)} ↗`;
   } catch (e) {}
 }

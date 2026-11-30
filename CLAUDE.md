@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 30/11/2026 (écrans d'accueil, aperçu WhatsApp).
+Dernière mise à jour : 30/11/2026 (écrans d'accueil : mot du jour « sujets légers »).
 
 ---
 
@@ -213,8 +213,9 @@ Par quart d'heure (lot) : `d = 0,5^(1/240)` (le poids d'un article est divisé p
 
 Écrans de `page/jouer.html` : **accueil** (4 écrans en surimpression `#accueil`, à la première ouverture
 sans compte, mémorisé dans le téléphone `strillo-accueil-vu` ; revoir depuis Mon compte ; vrais chiffres du
-moment : mots qui bougent, mot du jour = plus forte hausse 24 h avec ≥ 3 mentions non sensible, sa courbe 48 h,
-son dernier article ; dernier bouton « Je crée mon compte » → inscription), connexion, marché, recherche, fiche titre, ordre, confirmation,
+moment : mots qui bougent, mot du jour = plus forte hausse 24 h (≥ 3 mentions, non sensible) parmi les **sujets légers**
+(sport, culture, tech, économie) dont aucun article récent ne parle de procès, drame ou violence — décision
+d'Eddy du 30/11 ; sinon exemple fixe SAINTELYON ; sa courbe 48 h, son dernier article ; dernier bouton « Je crée mon compte » → inscription), connexion, marché, recherche, fiche titre, ordre, confirmation,
 portefeuille, classement (`#e-ligue`), mon compte, fiche joueur, admin, calcul (règles), réglages.
 
 - Marché : bandeau défilant d'actualité (`bandeau`), compte à rebours de la prochaine mise à jour,
