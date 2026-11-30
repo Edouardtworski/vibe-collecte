@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 30/11/2026 (reprise des ordres passés pendant le trou de presse).
+Dernière mise à jour : 30/11/2026 (écrans d'accueil, aperçu WhatsApp).
 
 ---
 
@@ -30,7 +30,7 @@ Dernière mise à jour : 30/11/2026 (reprise des ordres passés pendant le trou 
   fichier dans l'heure, et ne jamais rejouer un fichier SQL entier (seulement la fonction concernée).
 
 ### Vocabulaire à l'écran (décisions juridiques)
-- On **investit** des points ; jamais « mise », « miser », « pari », « parier », « cote » au sens pari.
+- On **investit** des points ; le joueur a un **pseudo** (jamais « nom de trader ») ; jamais « mise », « miser », « pari », « parier », « cote » au sens pari.
 - Pas de « parts », pas de « frais », pas de « trader » / « trading ».
 - Les titres s'affichent **sans le signe $** (il existe en base : `$MACRON` ; l'écran montre `MACRON`).
 - Points jamais achetables ni revendables ; jamais de lot de valeur aux gagnants.
@@ -211,7 +211,10 @@ Par quart d'heure (lot) : `d = 0,5^(1/240)` (le poids d'un article est divisé p
 
 ## 5. Fonctionnalités en place (ne pas en perdre)
 
-Écrans de `page/jouer.html` : connexion, marché, recherche, fiche titre, ordre, confirmation,
+Écrans de `page/jouer.html` : **accueil** (4 écrans en surimpression `#accueil`, à la première ouverture
+sans compte, mémorisé dans le téléphone `strillo-accueil-vu` ; revoir depuis Mon compte ; vrais chiffres du
+moment : mots qui bougent, mot du jour = plus forte hausse 24 h avec ≥ 3 mentions non sensible, sa courbe 48 h,
+son dernier article ; dernier bouton « Je crée mon compte » → inscription), connexion, marché, recherche, fiche titre, ordre, confirmation,
 portefeuille, classement (`#e-ligue`), mon compte, fiche joueur, admin, calcul (règles), réglages.
 
 - Marché : bandeau défilant d'actualité (`bandeau`), compte à rebours de la prochaine mise à jour,
@@ -231,6 +234,7 @@ portefeuille, classement (`#e-ligue`), mon compte, fiche joueur, admin, calcul (
 - Compte : pseudo, photo, portefeuille masqué (option premium offerte en bêta), remarques à l'admin,
   suppression du compte.
 - Admin (Eddy) : file des mots en attente, tableau de bord (cohortes J1/J7/J30 via `tableau_bord`).
+- Aperçu de lien (WhatsApp…) : balises `og:` dans `jouer.html` (titre, baseline, logo `icone-512.png`).
 - Appli installable : `manifest.webmanifest`, icônes, `sw.js` (notifications, clic → bonne page).
 - Mesures : `noter(type, titre)` (ouverture, fiche, notif `?src=notif`, partage, recherche).
 

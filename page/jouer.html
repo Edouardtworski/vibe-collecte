@@ -4,7 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>STRILLO · Jouer</title>
-<meta name="description" content="STRILLO, bêta familiale : investissez sur les titres de l'actualité.">
+<meta name="description" content="Le jeu où la presse fait les cours. 10 000 points offerts : investis-les sur les mots de l'actualité et défie tes proches.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STRILLO">
+<meta property="og:title" content="STRILLO · Ne suivez plus l'actualité. Jouez-la.">
+<meta property="og:description" content="Le jeu où la presse fait les cours. 10 000 points offerts : investis-les sur les mots de l'actu et défie tes proches.">
+<meta property="og:url" content="https://edouardtworski.github.io/vibe-collecte/jouer.html">
+<meta property="og:image" content="https://edouardtworski.github.io/vibe-collecte/icone-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -336,9 +344,129 @@ body.sombre .majb b{color:var(--lime)}
 .formu input{width:100%;background:var(--encre2);border:1.5px solid var(--trait2);border-radius:16px;padding:14px 16px;font:600 16px var(--texte);color:#F1EEF8;outline:0}
 .formu input:focus{border-color:var(--violet)}
 .lien{background:none;border:0;color:var(--gris2);font-size:14px;text-decoration:underline;padding:10px}
+
+/* ───── Accueil (première ouverture) ───── */
+.acc{position:fixed;inset:0;z-index:200;background:var(--papier);color:var(--encre);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+.acc-in{width:100%;max-width:480px;margin:0 auto;flex:1;display:flex;flex-direction:column;min-height:0}
+.acc-haut{display:flex;justify-content:space-between;align-items:center;padding:16px max(22px,env(safe-area-inset-left,0px)) 0}
+.acc-logo{display:inline-flex;align-items:center;gap:7px;font-family:var(--titre);font-weight:800;font-size:20px;letter-spacing:-.03em}
+.acc-logo svg{width:24px;height:24px}
+.acc-passer{background:none;border:0;color:var(--gris);font-weight:600;font-size:14px;padding:8px 4px}
+.acc-piste{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;min-height:0}
+.acc-piste::-webkit-scrollbar{display:none}
+.acc-e{flex:0 0 100%;scroll-snap-align:start;display:flex;flex-direction:column;padding:6px 24px 0;min-width:0;overflow-y:auto;scrollbar-width:none}
+.acc-e::-webkit-scrollbar{display:none}
+.acc-v{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:0;padding:8px 0}
+.acc h2{font-family:var(--titre);font-weight:800;font-size:clamp(25px,7.6vw,31px);line-height:1.03;letter-spacing:-.025em;margin:0 0 10px;text-wrap:balance;flex:0 0 auto}
+.acc h2 em{font-style:normal;background:var(--lime);color:#191523;padding:0 6px;border-radius:6px}
+.acc-t{font-size:15px;line-height:1.5;color:var(--gris);margin:0 0 8px;max-width:34ch;flex:0 0 auto}
+.acc-t b{color:var(--encre)}
+.acc-bas{padding:12px 24px calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px;align-items:center}
+.acc-pts{display:flex;gap:7px}
+.acc-pts i{width:7px;height:7px;border-radius:99px;background:var(--trait);transition:all .25s}
+.acc-pts i.on{width:22px;background:var(--encre)}
+.acc-btn{width:100%;border:0;border-radius:999px;padding:16px;font-weight:700;font-size:16px;background:var(--encre);color:var(--papier)}
+.acc-btn.go{background:var(--violet);color:#fff}
+.acc-grand{display:flex;flex-direction:column;align-items:center;gap:clamp(12px,3vh,22px);width:100%}
+.acc-grand>svg{width:clamp(56px,16vh,96px);height:clamp(56px,16vh,96px)}
+.acc-bande{width:calc(100% + 48px);overflow:hidden;border-block:1px solid var(--trait);padding:10px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.acc-defile{display:flex;gap:22px;width:max-content;animation:acc-defile 26s linear infinite}
+.acc-defile span{font:600 14px var(--mono);white-space:nowrap}
+.acc-defile i{font-style:normal}.acc-defile .u{color:var(--up)}.acc-defile .d{color:var(--down)}
+@keyframes acc-defile{to{transform:translateX(-50%)}}
+.acc-cadeau{display:inline-flex;align-items:baseline;gap:6px;background:var(--blanc);border:1px solid var(--trait);border-radius:18px;padding:12px 18px}
+.acc-cadeau b{font-family:var(--titre);font-size:34px;letter-spacing:-.03em}
+.acc-source{font-size:13px;color:var(--gris);text-align:center}
+.acc-fiche{width:100%;background:var(--blanc);border:1px solid var(--trait);border-radius:22px;padding:18px}
+.acc-jour{display:inline-block;font:600 11px var(--mono);background:var(--lime);color:#191523;border-radius:6px;padding:2px 7px;margin-bottom:10px}
+.acc-fiche .n{font-family:var(--titre);font-weight:800;font-size:22px;letter-spacing:-.02em}
+.acc-fiche .s{font:500 12px var(--mono);color:var(--gris);margin-top:2px}
+.acc-fiche .c{display:flex;align-items:baseline;gap:10px;margin:10px 0 6px}
+.acc-fiche .c b{font-family:var(--titre);font-size:clamp(34px,6vh,44px);letter-spacing:-.04em}
+.acc-fiche .c span{font:600 15px var(--mono)}
+.acc-trace{stroke-dasharray:1200;stroke-dashoffset:1200}
+.acc-e.vu .acc-trace{animation:acc-trace 1.8s ease-out forwards}
+@keyframes acc-trace{to{stroke-dashoffset:0}}
+.acc-etiq{font:500 11px var(--mono);color:var(--gris);display:flex;justify-content:space-between;margin-top:4px}
+.acc-boite{width:100%;display:flex;flex-direction:column;gap:12px}
+.acc-rech{display:flex;align-items:center;gap:10px;background:var(--blanc);border:2px solid var(--encre);border-radius:16px;padding:13px 15px;font-size:17px;font-weight:600}
+.acc-rech svg{width:18px;height:18px;flex:0 0 auto}
+.acc-curseur{display:inline-block;width:2px;height:19px;background:var(--violet);vertical-align:-3px;animation:acc-clig 1s steps(1) infinite}
+@keyframes acc-clig{50%{opacity:0}}
+.acc-sugg{display:flex;justify-content:space-between;align-items:center;background:var(--blanc);border:1px solid var(--trait);border-radius:14px;padding:12px 15px;opacity:0;transform:translateY(6px);transition:all .35s}
+.acc-sugg.on{opacity:1;transform:none}
+.acc-sugg b{font-family:var(--titre);font-size:17px}
+.acc-sugg span{font:600 13px var(--mono)}
+.acc-pq{font:600 12px var(--mono);color:var(--violet);letter-spacing:.12em;margin-top:4px}
+.acc-art{background:var(--blanc);border:1px solid var(--trait);border-radius:14px;padding:11px 14px;font-size:14px;line-height:1.4}
+.acc-club{width:100%;background:var(--blanc);border:1px solid var(--trait);border-radius:22px;padding:8px 16px}
+.acc-lig{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--trait)}
+.acc-lig:last-child{border:0}
+.acc-lig .r{font:600 13px var(--mono);color:var(--gris);width:18px}
+.acc-lig .a{width:32px;height:32px;border-radius:99px;display:grid;place-items:center;font-weight:700;font-size:13px;color:#fff}
+.acc-lig .p{flex:1;font-weight:600}
+.acc-lig .v{font:600 13.5px var(--mono)}
+.acc-lig.toi{background:var(--soft);margin:0 -16px;padding:11px 16px}
+.acc-plus{display:flex;gap:8px;width:100%;margin-top:12px}
+.acc-plus div{flex:1;background:var(--blanc);border:1px solid var(--trait);border-radius:14px;padding:10px;text-align:center;font-size:12.5px;color:var(--gris);line-height:1.3}
+.acc-plus b{display:block;font-size:20px;margin-bottom:2px}
 </style>
 </head>
 <body class="sans-nav">
+
+<!-- Accueil : 4 écrans à la première ouverture (et depuis « Mon compte ») -->
+<div class="acc" id="accueil" hidden role="dialog" aria-label="Présentation de STRILLO">
+ <div class="acc-in">
+  <div class="acc-haut"><span class="acc-logo"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M22 0 H80 L120 40 V98 a22 22 0 0 1 -22 22 H22 a22 22 0 0 1 -22 -22 V22 a22 22 0 0 1 22 -22 Z" fill="#191523"/><path d="M80 0 L120 40 H88 a8 8 0 0 1 -8 -8 Z" fill="#D9F24B"/><path d="M73 40 C66 31 44 30 39 42 C33 56 75 56 75 75 C75 93 45 97 35 85" fill="none" stroke="#FAF8F3" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></svg>STRILLO</span><button type="button" class="acc-passer" id="acc-passer">Passer</button></div>
+  <div class="acc-piste" id="acc-piste">
+    <section class="acc-e vu">
+      <div class="acc-v"><div class="acc-grand">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M22 0 H80 L120 40 V98 a22 22 0 0 1 -22 22 H22 a22 22 0 0 1 -22 -22 V22 a22 22 0 0 1 22 -22 Z" fill="#191523"/><path d="M80 0 L120 40 H88 a8 8 0 0 1 -8 -8 Z" fill="#D9F24B"/><path d="M73 40 C66 31 44 30 39 42 C33 56 75 56 75 75 C75 93 45 97 35 85" fill="none" stroke="#FAF8F3" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="acc-bande"><div class="acc-defile" id="acc-defile"><span>MACRON <i class="u">▲ +4 %</i></span><span>GAZA <i class="d">▼ −2 %</i></span><span>OL <i class="u">▲ +9 %</i></span><span>NETFLIX <i class="d">▼ −3 %</i></span><span>XV DE FRANCE <i class="u">▲ +6 %</i></span><span>MACRON <i class="u">▲ +4 %</i></span><span>GAZA <i class="d">▼ −2 %</i></span><span>OL <i class="u">▲ +9 %</i></span><span>NETFLIX <i class="d">▼ −3 %</i></span><span>XV DE FRANCE <i class="u">▲ +6 %</i></span></div></div>
+        <div class="acc-cadeau"><b>10 000</b><span>points offerts</span></div>
+        <div class="acc-source">📰 calculé à partir des titres de la presse francophone</div>
+      </div></div>
+      <h2>Ne suivez plus l'actualité. <em>Jouez-la.</em></h2>
+      <p class="acc-t">Le jeu où <b>la presse fait les cours.</b> Lis l'actu, repère ce qui va compter, investis tes 10 000 points.</p>
+    </section>
+    <section class="acc-e">
+      <div class="acc-v"><div class="acc-fiche">
+        <span class="acc-jour">LE MOT DU JOUR</span>
+        <div class="n" id="acc-mot">SAINTELYON</div>
+        <div class="s" id="acc-mot-s">sport · cité dans la presse</div>
+        <div class="c"><b id="acc-mot-c">241</b><span id="acc-mot-v" style="color:var(--up)">▲ +22 % / 24 h</span></div>
+        <svg viewBox="0 0 300 110" width="100%" preserveAspectRatio="none" aria-hidden="true" id="acc-courbe"><path id="acc-aire" d="M0 100 L24 14 L60 30 L96 44 L140 60 L190 70 L230 74 L250 80 L262 16 L284 26 L300 30 L300 110 L0 110 Z" fill="#E7F3EC"/><path class="acc-trace" id="acc-ligne" d="M0 100 L24 14 L60 30 L96 44 L140 60 L190 70 L230 74 L250 80 L262 16 L284 26 L300 30" fill="none" stroke="#0C8F57" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+        <div class="acc-etiq"><span>il y a 48 h</span><span>maintenant</span></div>
+      </div></div>
+      <h2>Les journalistes <em>font le cours.</em></h2>
+      <p class="acc-t">Toutes les 15 minutes, STRILLO lit les titres de la presse francophone. <b>Plus de médias différents en parlent, plus le mot monte.</b> Un sujet oublié redescend.</p>
+    </section>
+    <section class="acc-e">
+      <div class="acc-v"><div class="acc-boite">
+        <div class="acc-rech"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span id="acc-tape"></span><span class="acc-curseur"></span></div>
+        <div class="acc-sugg" id="acc-sugg"><b id="acc-sugg-n">SAINTELYON</b><span id="acc-sugg-v" style="color:var(--up)">241 ▲ +22 %</span></div>
+        <div class="acc-pq">POURQUOI ÇA MONTE</div>
+        <div class="acc-art" id="acc-art"><b>mlyon.fr</b> · SaintéLyon 2026 : les Lyonnais Virgile Moriset et Marie Goncalves triomphent à domicile ↗</div>
+      </div></div>
+      <h2>Chaque mouvement <em>a sa source.</em></h2>
+      <p class="acc-t">Derrière chaque hausse, les articles qui l'expliquent. <b>Un clic et tu lis l'article chez le média.</b> Cherche n'importe quel mot, il est coté.</p>
+    </section>
+    <section class="acc-e">
+      <div class="acc-v"><div style="width:100%">
+        <div class="acc-club">
+          <div class="acc-lig"><span class="r">1</span><span class="a" style="background:#6D4AFF">C</span><span class="p">Camille</span><span class="v">10 412</span></div>
+          <div class="acc-lig toi"><span class="r">2</span><span class="a" style="background:#0C8F57">?</span><span class="p">Toi</span><span class="v">10 000</span></div>
+          <div class="acc-lig"><span class="r">3</span><span class="a" style="background:#CE2F4C">L</span><span class="p">Léo</span><span class="v">9 871</span></div>
+        </div>
+        <div class="acc-plus"><div><b>🔥</b>+50 pts par jour joué</div><div><b>🏅</b>9 badges à gagner</div><div><b>📰</b>des articles à chaque fiche</div></div>
+      </div></div>
+      <h2>Le mieux informé <em>gagne.</em></h2>
+      <p class="acc-t">Défie tes proches sur l'actu. <b>Pas d'argent, pas de hasard :</b> juste ta lecture de l'info. +50 points chaque jour où tu joues, pendant 30 jours.</p>
+    </section>
+  </div>
+  <div class="acc-bas"><div class="acc-pts" id="acc-pts"><i class="on"></i><i></i><i></i><i></i></div><button type="button" class="acc-btn" id="acc-suivant">Suivant</button></div>
+ </div>
+</div>
 <div class="app">
 
   <div class="bande" id="bande" aria-label="À la une de la presse" hidden><div class="bande-piste" id="bande-piste"></div></div>
@@ -353,7 +481,7 @@ body.sombre .majb b{color:var(--lime)}
       <p>Investis une monnaie virtuelle sur les mots dont la presse va parler. Achète avant le buzz, revends au sommet, grimpe au classement.</p>
       <form class="formu" id="f-auth" novalidate>
         <div id="bloc-pseudo" hidden style="display:flex;flex-direction:column;gap:10px">
-          <label for="pseudo">TON NOM DE TRADER (VISIBLE AU CLASSEMENT)</label>
+          <label for="pseudo">TON PSEUDO (VISIBLE AU CLASSEMENT)</label>
           <input id="pseudo" autocomplete="nickname" maxlength="24" placeholder="eddy">
         </div>
         <label for="email">E-MAIL</label>
@@ -608,6 +736,7 @@ body.sombre .majb b{color:var(--lime)}
       <div class="rang2"><input id="k-mdp" type="password" autocomplete="new-password" minlength="6"><button type="button" class="btn violet petit" id="k-b-mdp">Changer</button></div>
     </div>
     <a href="#calcul" class="bloc" style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px"><i class="i" aria-hidden="true">?</i>Comment sont calculés les cours ?<span style="margin-left:auto;color:var(--violet)">→</span></a>
+    <a href="#" id="k-revoir" class="bloc" style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px"><i class="i" aria-hidden="true">▶</i>Revoir la présentation du jeu<span style="margin-left:auto;color:var(--violet)">→</span></a>
     <div class="bloc">
       <h3>LES RÈGLES EN BREF</h3>
       <ul class="regles" style="padding-left:18px;margin:0">
@@ -780,7 +909,7 @@ $('f-auth').onsubmit = async e => {
   const email = $('email').value.trim(), password = $('mdp').value, pseudo = $('pseudo').value.trim().replace(/^@/, '');
   const err = t => { $('m-auth').textContent = t; $('m-auth').hidden = false; };
   if (!email || password.length < 6) return err('E-mail et mot de passe (6 caractères minimum) requis.');
-  if (inscription && pseudo.length < 2) return err('Choisis un nom de trader (2 caractères minimum).');
+  if (inscription && pseudo.length < 2) return err('Choisis un pseudo (2 caractères minimum).');
   $('b-auth').disabled = true;
   const r = inscription ? await sb.auth.signUp({email, password, options: {data: {pseudo}}}) : await sb.auth.signInWithPassword({email, password});
   $('b-auth').disabled = false;
@@ -1543,6 +1672,72 @@ setInterval(() => {
   $('majb-t').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
 }, 1000);
 
+// ───── Accueil : 4 écrans à la première ouverture ─────
+// Vu une fois (mémorisé sur le téléphone) ; « Revoir la présentation » dans Mon compte.
+const ACC_CLE = 'strillo-accueil-vu';
+let accCour = 0, accTape = null;
+function accVu() { try { return localStorage.getItem(ACC_CLE) === '1'; } catch (e) { return false; } }
+function accFermer() {
+  try { localStorage.setItem(ACC_CLE, '1'); } catch (e) {}
+  $('accueil').hidden = true; document.body.style.overflow = '';
+  if (!moi) { modeAuth(true); afficher(); }
+}
+function accMaj() {
+  const piste = $('acc-piste'), ecr = [...piste.children], i = Math.round(piste.scrollLeft / piste.clientWidth);
+  accCour = i; ecr[i]?.classList.add('vu');
+  [...$('acc-pts').children].forEach((p, k) => p.classList.toggle('on', k === i));
+  const fin = i === ecr.length - 1;
+  $('acc-suivant').textContent = fin ? (moi ? "C'est parti" : 'Je crée mon compte') : 'Suivant';
+  $('acc-suivant').classList.toggle('go', fin);
+  $('acc-passer').style.visibility = fin ? 'hidden' : 'visible';
+  if (i === 2) accTaper();
+}
+function accTaper() {
+  if (accTape) return;
+  const mot = $('acc-sugg-n').textContent.toLowerCase(); let k = 0;
+  accTape = setInterval(() => { $('acc-tape').textContent = mot.slice(0, ++k); if (k >= Math.min(5, mot.length)) $('acc-sugg').classList.add('on'); if (k >= mot.length) clearInterval(accTape); }, 140);
+}
+async function accDonnees() {
+  // vrais chiffres du moment : mots qui bougent (bandeau), mot du jour (plus forte hausse sur 24 h), sa courbe, son dernier article
+  try {
+    const r = await sb.from('cotes').select('titre,cat,prix,var24h,mentions24h,sensible').not('var24h', 'is', null).gte('mentions24h', 3).eq('sensible', false).order('var24h', {ascending: false}).limit(40);
+    if (r.error || !r.data?.length) return;
+    const l = r.data.map(c => ({...c, prix: Number(c.prix), var24h: Number(c.var24h)}));
+    const ticker = [...l].sort((a, b) => Math.abs(b.var24h) - Math.abs(a.var24h)).slice(0, 8)
+      .map(c => `<span>${esc(nom(c.titre))} <i class="${c.var24h >= 0 ? 'u' : 'd'}">${pct(c.var24h)}</i></span>`).join('');
+    $('acc-defile').innerHTML = ticker + ticker;
+    const m = l[0]; if (!m || m.var24h <= 0) return;
+    const cat = (CATS.find(x => x[0] === m.cat) || [0, m.cat || 'actu'])[1];
+    $('acc-mot').textContent = nom(m.titre);
+    $('acc-mot-s').textContent = `${cat.toLowerCase()} · ${m.mentions24h} articles en 24 h`;
+    $('acc-mot-c').textContent = fmt(m.prix);
+    $('acc-mot-v').textContent = pct(m.var24h) + ' / 24 h';
+    $('acc-sugg-n').textContent = nom(m.titre);
+    $('acc-sugg-v').textContent = fmt(m.prix) + ' ' + pct(m.var24h);
+    const [c, p] = await Promise.all([
+      sb.rpc('courbes_mini_json', {ts: [m.titre], depuis: new Date(Date.now() - 49 * 3600e3).toISOString()}),
+      sb.rpc('pourquoi', {t: m.titre})
+    ]);
+    const s = (c.data?.[m.titre] || []).map(Number).filter(x => x > 0);
+    if (s.length > 2) {
+      const mn = Math.min(...s), mx = Math.max(...s), rg = mx - mn || 1;
+      const pts = s.map((y, i) => (i / (s.length - 1) * 300).toFixed(1) + ' ' + (100 - (y - mn) / rg * 86).toFixed(1));
+      $('acc-ligne').setAttribute('d', 'M' + pts.join(' L'));
+      $('acc-aire').setAttribute('d', 'M' + pts.join(' L') + ' L300 110 L0 110 Z');
+    }
+    const a = p.data?.[0];
+    if (a) $('acc-art').innerHTML = `<b>${esc(a.source || '')}</b> · ${esc(a.titre)} ↗`;
+  } catch (e) {}
+}
+function montrerAccueil() {
+  $('accueil').hidden = false; document.body.style.overflow = 'hidden';
+  $('acc-piste').scrollLeft = 0; accMaj(); accDonnees();
+}
+$('acc-piste').addEventListener('scroll', () => { clearTimeout(accMaj.t); accMaj.t = setTimeout(accMaj, 60); });
+$('acc-suivant').onclick = () => { const p = $('acc-piste'); if (accCour < p.children.length - 1) p.scrollTo({left: (accCour + 1) * p.clientWidth, behavior: 'smooth'}); else accFermer(); };
+$('acc-passer').onclick = () => { const p = $('acc-piste'); p.scrollTo({left: (p.children.length - 1) * p.clientWidth, behavior: 'smooth'}); };
+$('k-revoir').onclick = e => { e.preventDefault(); montrerAccueil(); };
+
 // ───── Démarrage ─────
 const C = window.STRILLO_CONFIG || {};
 window.__config = !!(C.url && C.cle && window.supabase);
@@ -1556,7 +1751,7 @@ else {
       if (moi?.id === session.user.id) return;
       clearInterval(minuteur); moi = {id: session.user.id};
       charger(); minuteur = setInterval(charger, 60000);
-    } else { clearInterval(minuteur); moi = null; cotes = []; modeAuth(false); afficher(); }
+    } else { clearInterval(minuteur); moi = null; cotes = []; modeAuth(false); afficher(); if (!accVu()) montrerAccueil(); }
   });
 }
 </script>
