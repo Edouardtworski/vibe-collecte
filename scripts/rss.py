@@ -12,6 +12,7 @@ import concurrent.futures as cf
 import gzip
 import http.cookiejar
 import os
+import re
 import subprocess
 import sys
 import time
@@ -39,18 +40,18 @@ FLUX = {
     "Le Parisien": ["https://feeds.leparisien.fr/leparisien/rss"],
     "Ouest-France": ["https://www.ouest-france.fr/rss/une"],
     "L'Équipe": ["https://dwh.lequipe.fr/api/edito/rss?path=/"],
-    "Les Échos": ["https://syndication.lesechos.fr/rss/rss_une.xml", "https://services.lesechos.fr/rss/les-echos-une.xml"],
+    "Les Échos": ["gn:lesechos.fr"],
     "France 24": ["https://www.france24.com/fr/rss"],
     "RFI": ["https://www.rfi.fr/fr/rss"],
-    "Le Point": ["https://www.lepoint.fr/24h-infos/rss.xml", "https://www.lepoint.fr/rss.xml"],
+    "Le Point": ["gn:lepoint.fr"],
     "L'Express": ["https://www.lexpress.fr/arc/outboundfeeds/rss/alaune.xml"],
     "L'Obs": ["https://www.nouvelobs.com/a-la-une/rss.xml"],
     "Mediapart": ["https://www.mediapart.fr/articles/feed"],
     "La Croix": ["https://www.la-croix.com/RSS"],
     "HuffPost": ["https://www.huffingtonpost.fr/rss/all_headline.xml"],
     "Europe 1": ["https://www.europe1.fr/rss.xml"],
-    "RTL": ["https://www.rtl.fr/sujet/actu/rss", "https://www.rtl.fr/actu/rss"],
-    "Sud Ouest": ["https://www.sudouest.fr/rss.xml", "https://www.sudouest.fr/actualite/rss.xml"],
+    "RTL": ["gn:rtl.fr"],
+    "Sud Ouest": ["https://www.sudouest.fr/rss.xml", "gn:sudouest.fr"],
     "La Dépêche": ["https://www.ladepeche.fr/rss.xml"],
     "Le Progrès": ["https://www.leprogres.fr/rss"],
     "Le Dauphiné": ["https://www.ledauphine.com/rss"],
@@ -61,8 +62,48 @@ FLUX = {
     "Challenges": ["https://www.challenges.fr/rss.xml"],
     "Numerama": ["https://www.numerama.com/feed/"],
     "RMC Sport": ["https://rmcsport.bfmtv.com/rss/info/flux-rss/flux-toutes-les-actualites/", "https://rmcsport.bfmtv.com/rss/football/"],
+    # ── presse régionale (ajout du 30/11/2026) ──
+    "Nice-Matin": ["https://www.nicematin.com/rss"],
+    "L'Est Républicain": ["https://www.estrepublicain.fr/rss"],
+    "DNA": ["https://www.dna.fr/rss"],
+    "Le Républicain Lorrain": ["https://www.republicain-lorrain.fr/rss"],
+    "Le Bien Public": ["https://www.bienpublic.com/rss"],
+    "Le Journal de Saône-et-Loire": ["https://www.lejsl.com/rss"],
+    "Midi Libre": ["https://www.midilibre.fr/rss.xml"],
+    "L'Indépendant": ["https://www.lindependant.fr/rss.xml"],
+    "ici": ["https://www.francebleu.fr/rss/infos.xml"],
+    "France Inter": ["https://www.radiofrance.fr/franceinter/rss"],
+    "Lyon Capitale": ["https://www.lyoncapitale.fr/feed/"],
+    "actu.fr": ["https://actu.fr/rss.xml"],
+    "La Voix du Nord": ["gn:lavoixdunord.fr"],
+    "Le Télégramme": ["gn:letelegramme.fr"],
+    "La Provence": ["gn:laprovence.com"],
+    # ── tech et sciences (ajout du 30/11/2026) ──
+    "01net": ["https://www.01net.com/feed/"],
+    "Futura": ["https://www.futura-sciences.com/rss/actualites.xml"],
+    "Sciences et Avenir": ["https://www.sciencesetavenir.fr/rss.xml"],
+    "Frandroid": ["https://www.frandroid.com/feed"],
+    "Les Numériques": ["https://www.lesnumeriques.com/rss.xml"],
+    "Clubic": ["https://www.clubic.com/feed/news.rss"],
+    "ZDNet": ["https://www.zdnet.fr/feeds/rss/actualites/"],
+    "Siècle Digital": ["https://siecledigital.fr/feed/"],
+    "Journal du Geek": ["https://www.journaldugeek.com/feed/"],
+    "Pour la Science": ["https://www.pourlascience.fr/rss.xml"],
+    "Le Monde Sciences": ["https://www.lemonde.fr/sciences/rss_full.xml"],
+    "Le Monde Pixels": ["https://www.lemonde.fr/pixels/rss_full.xml"],
+    "CNRS Le journal": ["https://lejournal.cnrs.fr/rss"],
+    "Next": ["https://next.ink/feed/"],
+    "Journal du Net": ["https://www.journaldunet.com/rss/"],
+    "The Conversation": ["https://theconversation.com/fr/articles.atom"],
 }
-ENTETES = {"User-Agent": "Mozilla/5.0 (compatible; STRILLO-veille/1.0; +https://edouardtworski.github.io/vibe-collecte/)"}
+# « gn:domaine » : média qui bloque les machines GitHub → ses titres via la recherche Google Actualités
+# (articles de ce site publiés dans les 2 dernières heures ; le « - Nom du média » final est retiré).
+GN = "https://news.google.com/rss/search?q=site:{d}+when:2h&hl=fr&gl=FR&ceid=FR:fr"
+# domaine de chaque média passant par Google Actualités (le lien pointe vers news.google.com)
+DOMAINES_GN = {m: u[3:] for m, us in FLUX.items() for u in us if u.startswith("gn:")}
+# en-têtes de navigateur : certains médias (Sud Ouest, actu.fr…) refusent les robots déclarés
+ENTETES = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+           "Accept": "application/rss+xml, application/xml;q=0.9, */*;q=0.8", "Accept-Language": "fr-FR,fr;q=0.9"}
 OUVREUR = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
 choisi = {}                  # média -> adresse qui marche
 
@@ -76,7 +117,12 @@ def relever_media(m):
     urls = [choisi[m]] if m in choisi else FLUX[m]
     for u in urls:
         try:
-            its = items(lire(u))
+            if u.startswith("gn:"):
+                its = items(lire(GN.format(d=u[3:])))
+                for it in its:
+                    it["titre"] = re.sub(r"\s+-\s+[^-]{2,60}$", "", it["titre"]).strip()
+            else:
+                its = items(lire(u))
             choisi[m] = u
             return m, its, None
         except Exception as e:

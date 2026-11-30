@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 30/11/2026 (bascule RSS ; outil de test des flux, option en-têtes navigateur).
+Dernière mise à jour : 30/11/2026 (RSS : 63 médias, Google Actualités pour les médias qui bloquent GitHub).
 
 ---
 
@@ -297,12 +297,18 @@ portefeuille, classement (`#e-ligue`), mon compte, fiche joueur, admin, calcul (
   par des sites différents comptent toujours (décision « dépêches reprises : inchangées »).
 
 - `rss.yml` tourne ~340 min puis se relance lui-même ; `collecte.yml` le relance s'il est arrêté.
-- `scripts/rss.py` relève **32 flux** toutes les 5 min (plusieurs adresses par média, la première qui
+- `scripts/rss.py` relève les flux toutes les 5 min (plusieurs adresses par média, la première qui
   répond est gardée ; cookies acceptés), dédoublonne par adresse ou titre normalisé, dépose le fichier
   du jour toutes les 15 min dans la release `rss`.
-- Flux sans adresse qui marche à ce jour : Les Échos, Le Point, RTL, Sud Ouest (à trouver).
-- Outil de test des flux : `diag.yml` lance `scripts/test_flux.py flux_candidats.txt` (une ligne « Média | adresse »)
-  et affiche, depuis une machine GitHub, réponse, nombre d'articles et date du plus récent.
+- **63 médias** depuis le 30/11 : nationaux, **presse régionale** (Nice-Matin, L'Est Républicain, DNA, Midi Libre,
+  ici, Lyon Capitale, actu.fr…) et **tech/sciences** (01net, Futura, Sciences et Avenir, Next, The Conversation…).
+- En-têtes de navigateur (certains médias refusent les robots déclarés). Les médias qui bloquent les machines
+  GitHub (Les Échos, Le Point, RTL, La Voix du Nord, Le Télégramme, La Provence ; Sud Ouest en secours) passent par
+  la **recherche Google Actualités** (`gn:domaine` dans `FLUX`, articles du site des 2 dernières heures, « - Média »
+  final retiré) ; `presse.py` rattache ces articles à leur vrai site (`DOMAINES_GN`).
+- Encore sans flux : Le Monde Informatique, L'Usine Digitale, La Nouvelle République, La Montagne, Corse-Matin.
+- Outils : `scripts/test_flux.py flux_candidats.txt` (une ligne « Média | adresse » ; `UA_NAVIGATEUR=1` pour les
+  en-têtes de navigateur) ; `diag.yml` (lancé à la main) teste tous les flux de `rss.py` depuis une machine GitHub.
 - Étude ponctuelle : `etude-rss.yml` / `scripts/etude_rss.py` (rapport imprimé dans le journal entre
   `RAPPORT-DEBUT` et `RAPPORT-FIN`).
 - Recoupement mesuré le 30/11 : GDELT ne captait que ~16 % des titres des grands médias → bascule avancée.
@@ -372,7 +378,7 @@ pas de confirmation d'e-mail ; bonus joueurs visible mais non encaissable ; mots
 validation ; plafond par mot : non (liberté joueur) ; dépêches reprises : inchangées ; plancher progressif.
 
 Après la bêta / à faire :
-- comparaison RSS puis bascule éventuelle (section 6) ; adresses des 4 flux manquants ;
+- historique RSS sur 31 jours par les plans de sites (sitemaps), puis recalcul (section 6) ;
 - ligues et saisons (saison officielle de 3 semaines, ligues privées 1–8 semaines), classement par zone ;
 - chat général mieux modéré, puis un chat par ligue ;
 - dossier partenaire média dès les premiers chiffres de bêta ; juriste avant toute monétisation ;

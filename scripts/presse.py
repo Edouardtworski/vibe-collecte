@@ -45,8 +45,11 @@ def norm(s):
     return " " + re.sub(r"[^a-z0-9]+", " ", s).strip() + " "
 
 
-def domaine(url):
+def domaine(url, media=""):
     h = (urllib.parse.urlparse(url).hostname or "").lower()
+    if h.endswith("news.google.com"):             # média lu via Google Actualités : son vrai site
+        from rss import DOMAINES_GN
+        return DOMAINES_GN.get(media, media)
     return h[4:] if h.startswith("www.") else h
 
 
@@ -68,7 +71,7 @@ def charger_rss(jours):
                     continue
                 t = datetime.strptime(p[0], "%Y%m%d%H%M%S")
                 lot = t.replace(minute=t.minute - t.minute % 15, second=0).strftime("%Y%m%d%H%M%S")
-                site = domaine(p[3]) or p[2]
+                site = domaine(p[3], p[2]) or p[2]
                 par_lot[lot].append((norm(p[4]), p[4].strip()[:300], site[:80], p[3][:500]))
     return par_lot
 
