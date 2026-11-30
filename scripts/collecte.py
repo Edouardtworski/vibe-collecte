@@ -75,7 +75,11 @@ def lire_lot(ts):
     """Télécharge un lot GDELT et renvoie (nb_articles_fr, [(ts, source, url, titre), ...])."""
     for essai in range(3):
         try:
-            with urllib.request.urlopen(URL.format(ts=ts), timeout=90) as r:
+            # « cache » : un fichier demandé avant sa publication renvoie 404, et ce 404 reste ensuite en cache
+            # chez l'intermédiaire de GDELT pendant parfois plus d'une heure ; on force une version fraîche
+            req = urllib.request.Request(URL.format(ts=ts) + f"?t={int(time.time())}",
+                                         headers={"Cache-Control": "no-cache", "Pragma": "no-cache"})
+            with urllib.request.urlopen(req, timeout=90) as r:
                 brut = r.read()
             break
         except urllib.error.HTTPError as e:
