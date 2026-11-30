@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 30/11/2026 (grand écran : grande barre de recherche centrée + tendances).
+Dernière mise à jour : 30/11/2026 (grand écran : grande barre de recherche centrée + tendances ; correctif de grille).
 
 ---
 
