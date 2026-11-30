@@ -60,6 +60,36 @@ def main():
         k += 1000
     print(f"{len(lots)} quarts d'heure dans le jeu")
 
+    # 0. doublons exacts (même quart d'heure, même titre normalisé, même site) : on n'en garde qu'un
+    #    (les adresses étant effacées après 7 jours, une 2e injection pouvait re-ajouter d'anciens articles)
+    existants, doublons, k = set(), [], 0
+    while True:
+        page = sb.appel("GET", "/rest/v1/presse?select=id,lot,texte,source&order=id&limit=1000&offset=" + str(k)
+                        + "&lot=gt." + urllib.parse.quote(borne.isoformat())) or []
+        for x in page:
+            c3 = (datetime.fromisoformat(x["lot"]).strftime("%Y%m%d%H%M%S"), x["texte"], x["source"])
+            if c3 in existants:
+                doublons.append((x["id"], c3[0]))
+            else:
+                existants.add(c3)
+        if len(page) < 1000:
+            break
+        k += 1000
+    if doublons:
+        moins = defaultdict(int)
+        for i in range(0, len(doublons), 200):
+            ids = ",".join(str(d[0]) for d in doublons[i:i + 200])
+            sb.appel("DELETE", f"/rest/v1/presse?id=in.({ids})", prefer="return=minimal")
+        for _, l in doublons:
+            moins[l] += 1
+        for l, n in moins.items():
+            if l in lots:
+                lots[l] = max(0, lots[l] - n)
+        maj = [{"lot": iso(l), "volume": lots[l]} for l in moins if l in lots]
+        for i in range(0, len(maj), 500):
+            sb.appel("POST", "/rest/v1/presse_lots?on_conflict=lot", maj[i:i + 500], prefer="resolution=merge-duplicates,return=minimal")
+    print(f"Doublons exacts supprimés : {len(doublons)}")
+
     # 1. articles RSS déjà en base mais rangés à l'heure de relevé d'un « déversement » : on les retire
     #    (ils seront remis ci-dessous à leur heure de publication)
     a_retirer = defaultdict(list)
@@ -100,13 +130,16 @@ def main():
                 if lot not in lots:
                     hors_lot += 1
                     continue
-                deja_vu.add(cu)
-                a_ajouter[lot].append({"lot": iso(lot), "texte": norm(p[4]), "titre": p[4].strip()[:300],
-                                       "source": (domaine(p[3], p[2]) or p[2])[:80], "url": p[3][:500]})
+                texte, site = norm(p[4]), (domaine(p[3], p[2]) or p[2])[:80]
+                if (lot, texte, site) in existants:
+                    continue
+                deja_vu.add(cu); existants.add((lot, texte, site))
+                a_ajouter[lot].append({"lot": iso(lot), "texte": texte, "titre": p[4].strip()[:300],
+                                       "source": site, "url": p[3][:500]})
     n = sum(len(v) for v in a_ajouter.values())
     print(f"À ajouter : {n} articles dans {len(a_ajouter)} quarts d'heure ({hors_lot} hors des quarts d'heure du jeu)")
     if not n:
-        if retires:
+        if retires or doublons:
             sb.appel("PATCH", "/rest/v1/titres?titre=not.is.null", {"a_recalculer": True}, prefer="return=minimal")
         return
 
