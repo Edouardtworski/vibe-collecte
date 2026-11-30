@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 30/11/2026 (historique RSS par plans de site : étude).
+Dernière mise à jour : 30/11/2026 (historique RSS : extraction + injection, workflow histo.yml).
 
 ---
 
@@ -307,6 +307,14 @@ portefeuille, classement (`#e-ligue`), mon compte, fiche joueur, admin, calcul (
   la **recherche Google Actualités** (`gn:domaine` dans `FLUX`, articles du site des 2 dernières heures, « - Média »
   final retiré) ; `presse.py` rattache ces articles à leur vrai site (`DOMAINES_GN`).
 - Encore sans flux : Le Monde Informatique, L'Usine Digitale, La Nouvelle République, La Montagne, Corse-Matin.
+- **Historique RSS** (`histo.yml`, lancé à la main, groupe de concurrence `collecte`) : `scripts/histo_rss.py
+  extraire DEBUT FIN` relit les **plans de site** de Le Monde, Le Figaro, franceinfo, La Croix, La Dépêche, BFMTV,
+  01net (≈ 1 300 articles/jour ; titre = `news:title` ou reconstruit depuis l'adresse) → `rss-histo-*.tsv.gz`
+  (release `rss`) ; `scripts/injecter_histo.py` les injecte, avec les articles de la veille RSS relevés avant la
+  bascule, dans les quarts d'heure passés (adresse déjà connue de GDELT ou de Supabase = ignorée ; volume du
+  quart d'heure augmenté), puis marque tous les mots `a_recalculer`. 20 Minutes, Le Parisien, Ouest-France,
+  L'Équipe, France 24, RFI : plans de site inaccessibles ou sans novembre. Étude : `histo_rss.py etude`,
+  `scripts/etude_sitemaps.py dom1 dom2…`.
 - Outils : `scripts/test_flux.py flux_candidats.txt` (une ligne « Média | adresse » ; `UA_NAVIGATEUR=1` pour les
   en-têtes de navigateur) ; `diag.yml` (lancé à la main) teste tous les flux de `rss.py` depuis une machine GitHub.
 - Étude ponctuelle : `etude-rss.yml` / `scripts/etude_rss.py` (rapport imprimé dans le journal entre
