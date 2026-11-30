@@ -24,7 +24,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 DATA = "donnees"
 LOT_PAR_ENVOI = 2000
@@ -80,22 +80,43 @@ def main():
     depuis_cle = datetime.fromisoformat(depuis).strftime("%Y%m%d%H%M%S") if depuis else "0"
     print(f"Supabase a la presse jusqu'au lot {depuis or '(aucun)'}")
 
-    lots_connus = set()
+    lots_connus, pleins = set(), set()
     with open(os.path.join(DATA, "lots.csv"), encoding="utf-8") as f:
         for row in csv.reader(f):
             if row and row[0].isdigit():
                 lots_connus.add(row[0])
+                if len(row) > 1 and row[1].strip() not in ("", "0", "00"):
+                    pleins.add(row[0])
+
+    # lots arrivés en retard chez GDELT (plus anciens que le dernier lot de Supabase, jamais envoyés) :
+    # on les envoie aussi, puis tous les mots sont recalculés sur 31 jours (colonne a_recalculer)
+    borne = (datetime.now(timezone.utc) - timedelta(days=30)).strftime("%Y%m%d%H%M%S")
+    presents, k = set(), 0
+    while depuis:
+        page = sb.appel("GET", "/rest/v1/presse_lots?select=lot&order=lot&limit=1000&offset=" + str(k)
+                        + "&lot=gt." + urllib.parse.quote(iso(borne))) or []
+        presents |= {datetime.fromisoformat(x["lot"]).strftime("%Y%m%d%H%M%S") for x in page}
+        if len(page) < 1000:
+            break
+        k += 1000
+    en_retard = sorted(l for l in pleins if borne < l < depuis_cle and l not in presents) if depuis else []
+    if en_retard:
+        print(f"Lots en retard à rattraper : {len(en_retard)} ({en_retard[0]} … {en_retard[-1]})")
+    retard = set(en_retard)
+    premier_jour = min([depuis_cle] + en_retard)[:8]
 
     textes = defaultdict(list)
     for chemin in sorted(glob.glob(os.path.join(DATA, "titres-*.tsv.gz"))):
         jour = os.path.basename(chemin)[7:17].replace("-", "")
-        if jour + "235959" <= depuis_cle:
+        if jour < premier_jour:
             continue
         with gzip.open(chemin, "rt", encoding="utf-8") as f:
             for ligne in f:
                 p = ligne.rstrip("\n").split("\t")
-                if len(p) >= 4 and p[0] in lots_connus and p[0] > depuis_cle:
+                if len(p) >= 4 and p[0] in lots_connus and (p[0] > depuis_cle or p[0] in retard):
                     textes[p[0]].append((norm(p[3]), p[3].strip()[:300], p[1][:80], p[2][:500]))
+    for l in en_retard:                         # restes d'un envoi interrompu
+        sb.appel("DELETE", "/rest/v1/presse?lot=eq." + urllib.parse.quote(iso(l)), prefer="return=minimal")
 
     nouveaux = sorted(textes)
     if not nouveaux:
@@ -119,10 +140,13 @@ def main():
                  prefer="resolution=merge-duplicates,return=minimal")
     if nouveaux:
         print(f"Envoyé au jeu : {len(nouveaux)} lots, {n_lignes} titres de presse.")
+    if any(l in retard for l in nouveaux):
+        sb.appel("PATCH", "/rest/v1/titres?titre=not.is.null", {"a_recalculer": True}, prefer="return=minimal")
+        print("Lots en retard envoyés : tous les mots seront recalculés sur 31 jours.")
 
     # mots dont les expressions ont changé (familles, synonymes) : recalcul complet, quelques-uns par passage
     try:
-        for t in sb.appel("GET", "/rest/v1/titres?select=titre&a_recalculer=eq.true&limit=15") or []:
+        for t in sb.appel("GET", "/rest/v1/titres?select=titre&a_recalculer=eq.true&limit=40") or []:
             sb.appel("POST", "/rest/v1/rpc/recalculer_titre", {"t": t["titre"]}, essais=1)
             print(f"Recalculé : {t['titre']}")
     except Exception as e:
