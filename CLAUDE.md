@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 30/11/2026 (santé de la collecte ; collecte GDELT sans cache).
+Dernière mise à jour : 30/11/2026 (santé de la collecte ; collecte GDELT sans cache ; diagnostic temporaire).
 
 ---
 

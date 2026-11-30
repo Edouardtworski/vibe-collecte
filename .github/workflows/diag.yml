@@ -1,0 +1,14 @@
+name: STRILLO · Diagnostic GDELT (temporaire)
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for h in 151500 153000 160000; do
+            for u in "https://data.gdeltproject.org/gdeltv2/20261130$h.translation.gkg.csv.zip" "https://data.gdeltproject.org/gdeltv2/20261130$h.translation.gkg.csv.zip?t=$RANDOM" "http://data.gdeltproject.org/gdeltv2/20261130$h.translation.gkg.csv.zip"; do
+              echo "== $u"; curl -sI -H "Cache-Control: no-cache" "$u" | grep -iE "^HTTP|last-modified|age:|cache|via|server|x-" ; done; done
+          curl -s https://data.gdeltproject.org/gdeltv2/lastupdate-translation.txt; curl -s http://data.gdeltproject.org/gdeltv2/lastupdate-translation.txt
+          dig +short data.gdeltproject.org
