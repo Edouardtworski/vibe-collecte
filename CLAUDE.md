@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 30/11/2026 (étude des plans de site pour l'historique RSS).
+Dernière mise à jour : 30/11/2026 (historique RSS par plans de site : étude).
 
 ---
 
