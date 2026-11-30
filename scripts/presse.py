@@ -120,6 +120,14 @@ def main():
     if nouveaux:
         print(f"Envoyé au jeu : {len(nouveaux)} lots, {n_lignes} titres de presse.")
 
+    # mots dont les expressions ont changé (familles, synonymes) : recalcul complet, quelques-uns par passage
+    try:
+        for t in sb.appel("GET", "/rest/v1/titres?select=titre&a_recalculer=eq.true&limit=15") or []:
+            sb.appel("POST", "/rest/v1/rpc/recalculer_titre", {"t": t["titre"]}, essais=1)
+            print(f"Recalculé : {t['titre']}")
+    except Exception as e:
+        print(f"Recalcul en échec : {e}")
+
     # recalcul des cours : un titre à la fois pour rester sous les délais de Supabase
     titres = sb.appel("GET", "/rest/v1/titres?select=titre&order=titre")
     t0 = time.time()

@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 30/11/2026 (back-office : joueurs, remarques, modération ; annonce des mots validés).
+Dernière mise à jour : 30/11/2026 (familles de mots et synonymes modifiables).
 
 ---
 
@@ -153,6 +153,7 @@ absent chez GDELT depuis plus de 6 h) ; `0` ancien format, redemandé s'il a moi
 | 7 | `correctifs.sql` | décisions post-audits du 30/11 (série, bonus non encaissable, mots sensibles, mesures) |
 | 8 | `pression.sql` | effet joueurs : aller-retour neutre |
 | 9 | `admin.sql` | back-office (joueurs, remarques, modération du chat) + annonce des mots validés |
+| 10 | `familles.sql` | familles de mots (`variantes`, `familles`), synonymes admin (`admin_mot`, `admin_synonymes`), `recalculer_titre` ; contient une mise à jour ponctuelle des mots existants (rejouable sans effet : seuls les mots qui changent sont touchés) |
 | — | `reprise_trou.sql` | correction ponctuelle **faite** le 30/11 — ne jamais rejouer |
 | — | `reprise_ordres.sql` | ordres passés pendant le trou de presse recalculés au prix corrigé, **fait** le 30/11 — ne jamais rejouer |
 
@@ -171,6 +172,11 @@ Par quart d'heure (lot) : `d = 0,5^(1/240)` (le poids d'un article est divisé p
 - `base = max(plancher, 1 000 000 × m / v)`.
 - Plancher : 100 ; **+5 par article** quand le mot est cité (plafond 100) ; après 72 h sans mention,
   −1 %/jour jusqu'à 50.
+- **Familles de mots** (`variantes`) : un mot seul d'au moins 6 lettres compte aussi pluriel (+s), -ie ↔ -ique(s),
+  -al ↔ -aux/-ale(s) ; appliqué à la création (`coter`, `creer_titre`) et une fois aux mots existants (sauf variante
+  déjà prise par un autre mot). **Synonymes** modifiables par l'admin (écran Admin → « Synonymes d'un mot »,
+  `admin_synonymes`) → recalcul complet du mot sur 31 jours (`recalculer_titre`). Les mots marqués
+  `titres.a_recalculer` sont recalculés par `presse.py` (15 par passage). Courbes de plus de 31 jours : non recalculées.
 - `mentions24h` = couples (lot, site) distincts sur 24 h. `pourquoi` = 5 articles de 5 sites différents.
 - var24h / var1h calculées avec `prix_a` sur les courbes.
 
