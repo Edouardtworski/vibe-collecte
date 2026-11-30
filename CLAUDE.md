@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 30/11/2026 (ménage de la presse allégé : nettoyer_presse / menage_heure).
+Dernière mise à jour : 30/11/2026 (nettoyer_presse par paquets de 5 000 lignes).
 
 ---
 
