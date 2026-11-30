@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 30/11/2026 (revente automatique en %, au cours du mot ou en points ; la page tolère revente.sql pas encore appliqué).
+Dernière mise à jour : 30/11/2026 (décision : pas de remboursement des mots peu cités).
 
 ---
 
@@ -392,7 +392,7 @@ portefeuille, classement (`#e-ligue`), mon compte, fiche joueur, admin, calcul (
 
 Pris (bêta) : pas de ligues ni saisons ; chat général unique ; série 50 pts × 30 jours consécutifs ;
 pas de confirmation d'e-mail ; bonus joueurs visible mais non encaissable ; mots sensibles en attente +
-validation ; plafond par mot : non (liberté joueur) ; dépêches reprises : inchangées ; plancher progressif.
+validation ; plafond par mot : non (liberté joueur) ; pas de remboursement quand un mot trouve peu d'articles (cas RSA-256 / FACTORISATION, 30/11) ; dépêches reprises : inchangées ; plancher progressif.
 
 Après la bêta / à faire :
 - historique RSS sur 31 jours par les plans de sites (sitemaps), puis recalcul (section 6) ;
