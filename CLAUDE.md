@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 30/11/2026 (santé de la collecte ; collecte GDELT sans cache ; diagnostic temporaire).
+Dernière mise à jour : 30/11/2026 (santé de la collecte ; GDELT téléchargé directement sur le stockage Google).
 
 ---
 
@@ -347,9 +347,10 @@ portefeuille, classement (`#e-ligue`), mon compte, fiche joueur, admin, calcul (
   marqués vides depuis moins de 2 jours sont revérifiés. Trou récupéré et rejoué (`reprise_trou.sql`) ; les ordres passés pendant le trou ont été recalculés au
   prix corrigé (`reprise_ordres.sql`, parts recalculées, points investis inchangés, reventes ajustées au solde).
 - **Aller-retour d'un joueur** qui faisait baisser le mot → `pression.sql`.
-- **404 de GDELT mis en cache** (30/11) : un lot demandé avant sa publication renvoyait 404, et ce 404 restait en
-  cache côté GDELT pour les machines GitHub (> 1 h) alors que le fichier existait → `collecte.py` ajoute `?t=` et
-  `Cache-Control: no-cache`. Détecté grâce à la nouvelle alerte de santé.
+- **404 de GDELT mis en cache** (30/11, cause réelle du trou du 29-30/11) : `data.gdeltproject.org` est un cache
+  Google qui garde jusqu'à 1 h un 404 obtenu avant la publication d'un fichier (un paramètre `?t=` n'y change rien).
+  → `collecte.py` télécharge par l'API de stockage Google (`storage.googleapis.com/download/storage/v1/b/
+  data.gdeltproject.org/o/gdeltv2%2F….zip?alt=media`) : 404 jamais mis en cache. Détecté par l'alerte de santé.
 
 ---
 

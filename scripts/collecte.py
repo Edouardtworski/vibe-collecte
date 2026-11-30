@@ -31,7 +31,10 @@ from datetime import datetime, timedelta, timezone
 RELEASE = os.environ.get("STRILLO_RELEASE", "donnees")
 FENETRE_J = int(os.environ.get("STRILLO_FENETRE_JOURS", "30"))
 MAX_LOTS = int(os.environ.get("STRILLO_MAX_LOTS", "60"))
-URL = "https://data.gdeltproject.org/gdeltv2/{ts}.translation.gkg.csv.zip"
+# Téléchargement direct sur le stockage Google de GDELT (et non par data.gdeltproject.org) : l'adresse
+# habituelle garde en cache pendant jusqu'à 1 h un « 404 » obtenu avant la publication du fichier,
+# ce qui faisait manquer des quarts d'heure pourtant publiés (incident du 29-30/11). Ici, un 404 n'est jamais mis en cache.
+URL = "https://storage.googleapis.com/download/storage/v1/b/data.gdeltproject.org/o/gdeltv2%2F{ts}.translation.gkg.csv.zip?alt=media"
 TITRE_RE = re.compile(r"<PAGE_TITLE>(.*?)</PAGE_TITLE>")
 TRAVAIL = tempfile.mkdtemp(prefix="strillo_")
 
@@ -75,10 +78,7 @@ def lire_lot(ts):
     """Télécharge un lot GDELT et renvoie (nb_articles_fr, [(ts, source, url, titre), ...])."""
     for essai in range(3):
         try:
-            # « cache » : un fichier demandé avant sa publication renvoie 404, et ce 404 reste ensuite en cache
-            # chez l'intermédiaire de GDELT pendant parfois plus d'une heure ; on force une version fraîche
-            req = urllib.request.Request(URL.format(ts=ts) + f"?t={int(time.time())}",
-                                         headers={"Cache-Control": "no-cache", "Pragma": "no-cache"})
+            req = urllib.request.Request(URL.format(ts=ts), headers={"Cache-Control": "no-cache"})
             with urllib.request.urlopen(req, timeout=90) as r:
                 brut = r.read()
             break
