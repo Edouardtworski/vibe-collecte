@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 30/11/2026 (très grand écran : colonne chat + pub sur tous les écrans de jeu, écrans sur deux colonnes).
+Dernière mise à jour : 30/11/2026 (grand écran : grande barre de recherche centrée + tendances).
 
 ---
 
@@ -222,6 +222,9 @@ portefeuille, classement (`#e-ligue`), mon compte, fiche joueur, admin, calcul (
   **FLASH** (var1h ≥ +10 %, ≥ 3 mentions, non sensible), top/flop 10 en 1 h ou 24 h avec
   **catégories** (Tout, Politique, Monde, Société, Économie, Tech, Sport, Culture, Autres), recherche
   souple (crée le mot s'il n'existe pas ; message si mot en attente).
+- Marché sur **grand écran (≥ 1040 px)** : **grande barre de recherche centrée** au-dessus des colonnes (bord
+  foncé, plus grande), avec en dessous les **« Tendances »** = 5 plus fortes hausses 24 h non sensibles (≥ 3 mentions),
+  cliquables (`majTendances`) — choix « 2 » d'Eddy du 30/11.
 - Marché sur **très grand écran (≥ 1320 px)**, décision d'Eddy du 30/11 (« variante D ») : 3 colonnes ;
   le **chat** quitte l'onglet de gauche et s'affiche en grand au centre sous « Ça retombe » (déplacé par
   `majOngletFil`, `LARGE`) ; colonne de droite **« À la une »** (6 articles du `bandeau`, cliquables) ;
