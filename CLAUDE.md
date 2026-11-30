@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 30/11/2026 (diag.yml : étude des plans de site des nouveaux médias).
+Dernière mise à jour : 30/11/2026 (historique par plans de site : 8 nouveaux médias, plans par semaine ou par année).
 
 ---
 
@@ -358,7 +358,11 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
   (release `rss`) ; `scripts/injecter_histo.py` les injecte, avec les articles de la veille RSS relevés avant la
   bascule, dans les quarts d'heure passés (adresse déjà connue de GDELT ou de Supabase = ignorée ; volume du
   quart d'heure augmenté), puis marque tous les mots `a_recalculer`. 20 Minutes, Le Parisien, Ouest-France,
-  L'Équipe, France 24, RFI : plans de site inaccessibles ou sans novembre. Étude : `histo_rss.py etude`,
+  L'Équipe, France 24, RFI : plans de site inaccessibles ou sans novembre. Ajoutés le 30/11 au soir : Charente Libre,
+  La République des Pyrénées, Gala, Télérama, Corse-Matin, La Tribune, La Nouvelle République, Paris Match (modèles
+  `{j}` jour, `{m}` mois, `{sem}` / `{isosem}` semaine, `{a}` année ; `HISTO_MEDIAS=m1,m2` limite à quelques médias).
+  Sans plan de site lisible : La Montagne, Var-Matin, Le Berry, L'Yonne, Le Populaire, AlloCiné, Korben, LCP ; bloqués (403) :
+  Courrier picard, Paris-Normandie, L'Union, Le Maine libre, Presse Océan, Première, Eurosport. Étude : `histo_rss.py etude`,
   `scripts/etude_sitemaps.py dom1 dom2…`.
 - Outils : `scripts/test_flux.py flux_candidats.txt` (une ligne « Média | adresse » ; `UA_NAVIGATEUR=1` pour les
   en-têtes de navigateur) ; `diag.yml` (lancé à la main) teste tous les flux de `rss.py` depuis une machine GitHub.

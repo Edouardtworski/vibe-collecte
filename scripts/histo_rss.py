@@ -32,7 +32,18 @@ SOURCES = {
               "https://www.bfmtv.com/sitemaps/rubriquesContenus/{m}-2.xml.gz"],
     "20 Minutes": ["https://www.20minutes.fr/sitemaps/contents-{m}.xml.gz"],
     "01net": ["https://www.01net.com/post-sitemap-{m}.xml"],
+    # 30/11 soir : nouveaux médias de la veille RSS dont les plans de site sont lisibles
+    "Charente Libre": ["https://www.charentelibre.fr/sitemap/articles-{m}.xml"],
+    "La République des Pyrénées": ["https://www.larepubliquedespyrenees.fr/sitemap/articles-{m}.xml"],
+    "Gala": ["https://www.gala.fr/sitemaps/articles/{m}.xml"],
+    "Télérama": ["https://www.telerama.fr/sitemaps/articles/{j}.php"],
+    "Corse-Matin": ["https://www.corsematin.com/sitemap/edito/{sem}.xml"],
+    "La Tribune": ["https://www.latribune.fr/sitemaps/edito/{sem}.xml"],
+    "La Nouvelle République": ["https://www.lanouvellerepublique.fr/sitemap.xml?part=contentweek&year={an}&week={isosem}"],
+    "Paris Match": ["https://www.parismatch.com/sitemaps/articles-{a}.xml"],
 }
+if os.environ.get("HISTO_MEDIAS"):                # étude ou extraction limitée à quelques médias
+    SOURCES = {m: u for m, u in SOURCES.items() if m in os.environ["HISTO_MEDIAS"].split(",")}
 
 
 def get(u):
@@ -98,6 +109,13 @@ def adresses(modeles, debut, fin):
             d = debut
             while d <= fin:
                 out.append(m.format(j=d.isoformat())); d += timedelta(days=1)
+        elif "{sem}" in m or "{isosem}" in m:        # plans de site par semaine (du lundi au dimanche)
+            lun = debut - timedelta(days=debut.weekday())
+            while lun <= fin:
+                dim = lun + timedelta(days=6); a, s, _ = lun.isocalendar()
+                out.append(m.format(sem=f"{lun:%d-%m-%Y}-au-{dim:%d-%m-%Y}", an=a, isosem=s)); lun += timedelta(days=7)
+        elif "{a}" in m:
+            out += [m.format(a=a) for a in range(debut.year, fin.year + 1)]
         else:
             mois = sorted({(debut + timedelta(days=i)).strftime("%Y-%m") for i in range((fin - debut).days + 1)})
             out += [m.format(m=x) for x in mois]

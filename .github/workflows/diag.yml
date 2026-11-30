@@ -7,7 +7,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Plans de site des nouveaux médias (historique possible ?)
+      - name: Historique des nouveaux médias par plans de site (étude 20-29/11)
         env:
           UA_NAVIGATEUR: "1"
-        run: python3 scripts/etude_sitemaps.py charentelibre.fr larepubliquedespyrenees.fr jhm.fr lamontagne.fr lanouvellerepublique.fr corsematin.com varmatin.com courrier-picard.fr paris-normandie.fr lunion.fr leberry.fr lyonne.fr lepopulaire.fr lemainelibre.fr presseocean.fr telerama.fr parismatch.com allocine.fr lesinrocks.com premiere.fr gala.fr voici.fr latribune.fr capital.fr footmercato.net sofoot.com eurosport.fr lemondeinformatique.fr korben.info usine-digitale.fr usinenouvelle.com publicsenat.fr lcp.fr
+          HISTO_MEDIAS: "Charente Libre,La République des Pyrénées,Gala,Télérama,Corse-Matin,La Tribune,La Nouvelle République,Paris Match"
+        run: python3 scripts/histo_rss.py etude
