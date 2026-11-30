@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 30/11/2026 (vérification Google Actualités des mots de joueurs en attente faute d'articles).
+Dernière mise à jour : 30/11/2026 (diag.yml : test de la vérification Google Actualités).
 
 ---
 
