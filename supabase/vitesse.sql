@@ -39,7 +39,7 @@ begin
            (select json_agg(z.titre) from (select distinct on (x.id) x.titre, x.lot
               from unnest(t.expressions) e cross join lateral
                 (select id, titre, lot from presse where texte like '%' || e || '%' and titre is not null offset 0) x
-              order by x.id) z) as exemples
+              order by x.id desc limit 5) z) as exemples
     from (select * from titres where statut = 'attente' order by cree_le, titre limit n) t
     left join joueurs j on j.id = t.cree_par) x);
 end $$;
