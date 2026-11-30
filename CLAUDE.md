@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 30/11/2026 (mots ajoutés automatiquement : decouverte.py, decouverte.sql, mots.yml).
+Dernière mise à jour : 30/11/2026 (piège de l'éditeur SQL : contrôle par exception à faire à part).
 
 ---
 
@@ -371,6 +371,9 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
      `Run and enable RLS` (création de table) ;
   5. lire le résultat dans le texte de la page après « Results ». Ajouter une dernière requête avec un
      jeton unique (`select 'x123' as jeton, …`) pour savoir que c'est bien le nouveau résultat.
+  5 bis. **Ne jamais ajouter le contrôle `do $$ … raise exception 'INFO %' …` à la fin du fichier qu'on applique** :
+     l'éditeur exécute tout dans une seule transaction, l'exception annule tout le fichier (vu le 30/11). Faire le
+     contrôle dans une exécution séparée, après.
   6. Requêtes lourdes : par paquets (ex. 30 mots, `limit 30 offset n`) sinon délai dépassé ;
      ne jamais lancer deux paquets en même temps.
 - Lecture seule sans le PC : l'API publique (clé publishable) lit `cotes`, `classement`, `bandeau`…
