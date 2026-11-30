@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 30/11/2026 (diag.yml : test des flux candidats ; nouveaux médias à venir).
+Dernière mise à jour : 30/11/2026 (veille RSS : 97 médias, dont régions, culture/people, éco, sport, tech, politique).
 
 ---
 
@@ -335,13 +335,17 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
 - `scripts/rss.py` relève les flux toutes les 5 min (plusieurs adresses par média, la première qui
   répond est gardée ; cookies acceptés), dédoublonne par adresse ou titre normalisé, dépose le fichier
   du jour toutes les 15 min dans la release `rss`.
-- **63 médias** depuis le 30/11 : nationaux, **presse régionale** (Nice-Matin, L'Est Républicain, DNA, Midi Libre,
-  ici, Lyon Capitale, actu.fr…) et **tech/sciences** (01net, Futura, Sciences et Avenir, Next, The Conversation…).
+- **97 médias** depuis le 30/11 au soir : nationaux, **presse régionale** (Nice-Matin, L'Est Républicain, DNA, Midi Libre,
+  ici, Lyon Capitale, actu.fr, Charente Libre, La Montagne, La Nouvelle République, Corse-Matin, Var-Matin, Courrier
+  picard, Paris-Normandie, L'Union…), **culture/people** (Télérama, Paris Match, AlloCiné, Les Inrocks, Première, Gala,
+  Voici), **éco/sport/tech/politique** (La Tribune, Capital, BFM Business, Foot Mercato, So Foot, Eurosport, Le Monde
+  Informatique, Korben, L'Usine Digitale, Public Sénat, LCP) et **tech/sciences** (01net, Futura, Next, The Conversation…).
+  Pas de presse francophone hors France (choix d'Eddy du 30/11).
 - En-têtes de navigateur (certains médias refusent les robots déclarés). Les médias qui bloquent les machines
   GitHub (Les Échos, Le Point, RTL, La Voix du Nord, Le Télégramme, La Provence ; Sud Ouest en secours) passent par
   la **recherche Google Actualités** (`gn:domaine` dans `FLUX`, articles du site des 2 dernières heures, « - Média »
   final retiré) ; `presse.py` rattache ces articles à leur vrai site (`DOMAINES_GN`).
-- Encore sans flux : Le Monde Informatique, L'Usine Digitale, La Nouvelle République, La Montagne, Corse-Matin.
+- Konbini : bloque les machines (403), non ajouté.
 - **Historique RSS** (`histo.yml`, lancé à la main, groupe de concurrence `collecte`) : `scripts/histo_rss.py
   extraire DEBUT FIN` relit les **plans de site** de Le Monde, Le Figaro, franceinfo, La Croix, La Dépêche, BFMTV,
   01net (≈ 1 300 articles/jour ; titre = `news:title` ou reconstruit depuis l'adresse) → `rss-histo-*.tsv.gz`
