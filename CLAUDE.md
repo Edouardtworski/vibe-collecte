@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 30/11/2026 (chat : bouton dans la barre du bas, écran #chat).
+Dernière mise à jour : 30/11/2026 (mots ajoutés automatiquement : decouverte.py, decouverte.sql, mots.yml).
 
 ---
 
@@ -102,6 +102,7 @@ GitHub Actions rss.yml ── scripts/rss.py ── release « rss » (veille RS
    passage) + recalcul des cours (par paquets de 20 mots) + `nettoyer_presse()`
    + pré-remplissage des mots de `depart.json` pas encore cotés.
 5. `alertes.py` (continue-on-error) : `executer_ordres_auto`, `verifier_tous_badges`, notifications.
+5 ter. `decouverte.py` (continue-on-error, au passage de :00 seulement) : **mots qui montent** cotés automatiquement (§ 4.4).
 5 bis. `sante.py` (continue-on-error) : vérifie la santé de la collecte et alerte l'admin (voir § 2.4).
 6. Courbes d'un an des nouveaux mots (continue-on-error) ; à 02 h UTC, `rattrapage.py archiver`.
 7. Relance de la veille RSS si elle ne tourne plus.
@@ -170,6 +171,7 @@ absent chez GDELT depuis plus de 6 h) ; `0` ancien format, redemandé s'il a moi
 | 9 | `admin.sql` | back-office (joueurs, remarques, modération du chat) + annonce des mots validés |
 | 11 | `sante.sql` | table `sante` (une ligne par passage GDELT, par relevé RSS, par alerte), `admin_sante`, `mes_annonces` étendu aux alertes |
 | 12 | `revente.sql` | revente automatique : colonne `ordres_auto.mode` (`pct` / `cours` / `pts`), `regler_auto(t, haut, bas, mode)`, `executer_ordres_auto` |
+| 13 | `decouverte.sql` | mots ajoutés automatiquement : colonne `titres.auto`, `coter_auto` (serveur), `admin_auto`, `admin_retirer_auto` |
 | 10 | `familles.sql` | familles de mots (`variantes`, `familles`), synonymes admin (`admin_mot`, `admin_synonymes`), `recalculer_titre` ; contient une mise à jour ponctuelle des mots existants (rejouable sans effet : seuls les mots qui changent sont touchés) |
 | — | `reprise_trou.sql` | correction ponctuelle **faite** le 30/11 — ne jamais rejouer |
 | — | `reprise_ordres.sql` | ordres passés pendant le trou de presse recalculés au prix corrigé, **fait** le 30/11 — ne jamais rejouer |
@@ -218,6 +220,13 @@ Par quart d'heure (lot) : `d = 0,5^(1/240)` (le poids d'un article est divisé p
 - Part de titres « drame » ≥ 35 % → `attente` ; ≥ 25 % → `sensible` (reste coté).
 - 2 mots ou plus, ≤ 5 articles et ≤ 2 sites → `attente` (personne privée possible).
 - Validation par l'admin : écran Admin (`mots_en_attente`, `valider_mot`) ; un refus ajoute le mot à la liste noire.
+- **Ajout automatique** (décision d'Eddy du 30/11 : « sans limite ») : `scripts/decouverte.py`, chaque heure, lit les titres
+  des 24 h (`presse.titre`), repère les noms propres / sigles en capitales (sans prénoms seuls, médias, départements,
+  régions, mots génériques — listes `EXCLUS`, `PRENOMS`), cités par **≥ 8 sites** en 24 h et **≥ 2 ×** leur moyenne de sites
+  par jour des 6 jours d'avant ; `coter_auto` (même admission qu'un mot de joueur, `titres.auto = true`, `cree_par` vide).
+  Garde-fou technique : 60 mots par passage. Admin → « Mots ajoutés automatiquement · 7 jours » : **Retirer** (statut
+  `refuse`, sans liste noire ; impossible si un joueur le détient). Liste ponctuelle validée par l'admin :
+  `mots.yml` (à la main) → `decouverte.py liste mots_ajout.json`.
 - Mots **sensibles** exclus du FLASH, du top/flop, du gong, du bandeau et des notifications.
 
 ### 4.5 Série de jours et badges
@@ -277,6 +286,7 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
 - Compte : pseudo, photo, portefeuille masqué (option premium offerte en bêta), remarques à l'admin,
   suppression du compte.
 - Admin (Eddy, `jouer.html#admin`, lien aussi dans Mon compte) : **santé de la collecte** (§ 2.4), file des mots en attente (Valider / Refuser),
+  **mots ajoutés automatiquement** (7 jours, Retirer),
   tableau de bord (cohortes J1/J7/J30 via `tableau_bord`), **liste des joueurs** (e-mail, inscription, dernière
   visite, jours, ordres, valeur, notifications ; `admin_joueurs`), **remarques des joueurs** (`admin_remarques`),
   **modération du chat** (messages signalés ou masqués : Rétablir / Supprimer ; `admin_moderation`,

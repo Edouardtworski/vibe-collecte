@@ -1,0 +1,211 @@
+#!/usr/bin/env python3
+"""Découverte automatique des mots qui montent dans la presse (décision d'Eddy du 30/11 : sans limite).
+
+  decouverte.py               chaque heure (collecte.yml) : lit les titres des dernières 24 h dans Supabase,
+                              repère les noms propres, sigles et sujets en capitales cités par au moins
+                              SITES_MIN sites différents, qui montent (au moins 2 fois plus de sites que
+                              leur moyenne des 6 jours d'avant), et les cote via coter_auto (mêmes règles
+                              d'admission qu'un mot tapé par un joueur).
+  decouverte.py liste F.json  ajoute une liste validée par l'administrateur ([{"nom": ...}, ...]).
+
+Garde-fou technique (pas une limite de jeu) : 60 mots par passage au plus, les plus cités d'abord.
+Secrets requis : SUPABASE_URL, SUPABASE_SERVICE_KEY.
+"""
+import json
+import os
+import re
+import sys
+import urllib.parse
+from collections import Counter, defaultdict
+from datetime import datetime, timedelta, timezone
+
+sys.path.insert(0, os.path.dirname(__file__))
+from presse import Supabase, norm                 # noqa: E402
+
+SITES_MIN = 8
+HAUSSE = 2.0
+PAR_PASSAGE = 60
+
+STOP = set("""le la les un une des de du d l au aux et ou en a à pour par sur dans avec sans sous chez vers pourquoi
+comment quand qui que quoi quel quelle quels quelles ce cet cette ces son sa ses leur leurs mon ma mes ton ta tes notre
+nos votre vos il elle ils elles on nous vous je tu y est sont sera ont fait plus moins tout tous toute toutes après
+avant depuis selon entre contre face lors alors mais donc car ni non oui si ne pas très bien encore déjà aussi comme
+lundi mardi mercredi jeudi vendredi samedi dimanche janvier février mars avril mai juin juillet août septembre octobre
+novembre décembre vidéo video direct live info infos exclusif exclu photos photo replay podcast interview edito édito
+tribune chronique analyse enquête témoignage récit portrait débat opinion décryptage carte graphique quiz sondage météo
+m mme mr dr st ste saint sainte monsieur madame président présidente ministre gouvernement état etat ville région
+département france""".split())
+LIENS = {"de", "du", "des", "la", "le", "d", "l", "d'", "l'"}
+# médias, régions et départements, mots génériques : jamais cotés automatiquement
+EXCLUS = set(norm(x) for x in """le monde;le figaro;le parisien;franceinfo;france info;bfmtv;bfm;rtl;europe 1;rmc;libération;
+les echos;le point;l express;l obs;mediapart;20 minutes;ouest france;sud ouest;la croix;la depeche;le progres;afp;reuters;
+france 24;rfi;tf1;france 2;france 3;france 5;france inter;france culture;lci;cnews;l equipe;huffpost;konbini;brut;actu fr;
+midi libre;nice matin;var matin;la provence;le telegramme;la voix du nord;l est republicain;dna;ici;lyon capitale;01net;
+futura;numerama;next;the conversation;challenges;capital;marianne;valeurs actuelles;jdd;seneweb;koaci;abidjan net;
+jeune afrique;le soir;rtbf;rts;la presse;radio canada;tv5monde;apanews;linfodrome;fratmat;senego;dakaractu;paris match;
+gala;voici;closer;public;tele loisirs;eurosport;rmc sport;so foot;le dauphine;la montagne;sud radio;france bleu;
+ain;aisne;allier;ardeche;ardennes;ariege;aube;aude;aveyron;bouches du rhone;calvados;cantal;charente;charente maritime;
+cher;correze;creuse;dordogne;doubs;drome;eure;eure et loir;finistere;gard;haute garonne;gers;gironde;herault;
+ille et vilaine;indre;indre et loire;isere;jura;landes;loir et cher;loire;haute loire;loire atlantique;loiret;lot;
+lot et garonne;lozere;maine et loire;manche;marne;haute marne;mayenne;meurthe et moselle;meuse;morbihan;moselle;nievre;
+nord;oise;orne;pas de calais;puy de dome;pyrenees atlantiques;hautes pyrenees;pyrenees orientales;bas rhin;haut rhin;
+rhone;haute saone;saone et loire;sarthe;savoie;haute savoie;seine maritime;seine et marne;yvelines;deux sevres;somme;
+tarn;tarn et garonne;var;vaucluse;vendee;vienne;haute vienne;vosges;yonne;essonne;hauts de seine;seine saint denis;
+val de marne;val d oise;bretagne;normandie;occitanie;alsace;lorraine;bourgogne;franche comte;provence;pyrenees;alpes;
+rhin;val;champagne;picardie;limousin;auvergne;aquitaine;poitou;berry;grand est;hauts de france;ile de france;
+nouvelle aquitaine;pays de la loire;pdg;ong;led;oled;gps;sms;ram;usd;fcfa;cfa;xxl;u17;u19;u20;u21;suv;vpn;pme;
+europe;usa;asie;amerique;afrique;constitution;parlement;dieu;chef de l etat;office;education;enseignement;
+reunions;ceremonies;messes;assemblees;permanences;grand prix;seconde guerre;grande guerre;gen z;secu;top;championnat;
+mondiaux;salon;avent;edition;saison;episode;chapitre;partie;acte;tome;numero;special;bonus;breaking;urgent;alerte""".replace("\n", "").split(";"))
+# prénoms courants : seuls, ils désignent n'importe qui
+PRENOMS = set(norm(x).strip() for x in """Jean Pierre Michel Philippe Alain Nicolas Christophe Patrick Daniel Bernard Eric Éric Laurent Frédéric
+Pascal Thierry Olivier David Stéphane Sébastien Julien Thomas François Claude Louis Paul Jacques André Marc Guillaume
+Antoine Alexandre Vincent Maxime Mathieu Matthieu Hugo Lucas Léo Gabriel Raphaël Arthur Jules Adam Nathan Théo Martin
+Marie Nathalie Isabelle Sylvie Catherine Christine Sandrine Valérie Céline Sophie Julie Camille Laura Sarah Léa Emma
+Chloé Manon Anne Claire Caroline Émilie Emilie Aurélie Charlotte Lucie Inès Jade Louise Alice Lina Rose Anna Mia Juliette
+Ahmed Mohamed Mamadou Moussa Ibrahima Abdoulaye Ousmane Aminata Fatou Awa Mariama Cheikh Amadou Souleymane Ali Omar
+John James Robert William Charles George Harry Henry Michael Peter Mark Steve Kevin Brian Elizabeth Mary Jennifer
+Gérard Bruno Didier Dominique Serge Yves Gilles Henri Benoît Fabien Romain Benjamin Kevin Anthony Jérôme Arnaud Cédric""".split())
+TOKEN = re.compile(r"[\wÀ-ÿ][\wÀ-ÿ'’\-]*")
+
+
+def maj(w):
+    return w[:1].isupper() or (w[:2].lower() in ("d'", "l'", "d’", "l’") and w[2:3].isupper())
+
+
+def candidats(titres):
+    """Séquences en capitales (1 à 4 mots) → {forme écrite: [(lot, site), ...]}, sans les mots courants ni les prénoms."""
+    vus, bas, suivi, tete, total = defaultdict(list), Counter(), Counter(), Counter(), Counter()
+    for lot, site, t in titres:
+        if not t or t.lower() == t or t.upper() == t:
+            continue
+        t = re.sub(r"\s+[-–|]\s+[^-–|]{2,40}$", "", t)
+        toks = TOKEN.findall(t)
+        for w in toks:
+            if not maj(w):
+                bas[norm(w).strip()] += 1
+        k = 0
+        while k < len(toks):
+            if maj(toks[k]) and toks[k].lower() not in STOP:
+                seq, m = [toks[k]], k + 1
+                while m < len(toks):
+                    if maj(toks[m]) and toks[m].lower() not in STOP:
+                        seq.append(toks[m]); m += 1
+                    elif toks[m].lower() in LIENS and m + 1 < len(toks) and maj(toks[m + 1]) and toks[m + 1].lower() not in STOP:
+                        seq += [toks[m], toks[m + 1]]; m += 2
+                    else:
+                        break
+                seq[0] = re.sub(r"^[dlDL]['’]", "", seq[0])
+                if len(seq) > 1:
+                    suivi[norm(seq[0]).strip()] += 1
+                if len(seq) <= 4:
+                    c = " ".join(seq)
+                    vus[c].append((lot, site)); total[c] += 1
+                    if k == 0:
+                        tete[c] += 1
+                k = m
+            else:
+                k += 1
+    res = {}
+    for c, occ in vus.items():
+        n, nc = total[c], norm(c)
+        if len(nc.strip()) < 3 or nc in EXCLUS or tete[c] > 0.8 * n or nc.strip() in PRENOMS:
+            continue
+        premier = c.split()[0]
+        if re.search(r"\w['’]\w", premier) or re.search(r"-(vous|ce|il|elle|on|ils|elles|je|tu|nous)$", premier.lower()):
+            continue                                  # « J'ai », « Qu'est-ce », « Aurez-vous »
+        if " " not in nc.strip():
+            if bas[nc.strip()] > 0.25 * n or suivi[nc.strip()] > 0.6 * n:
+                continue
+        res[c] = occ
+    return res
+
+
+def iso(t):
+    return urllib.parse.quote(t.isoformat())
+
+
+def lire_titres(sb, depuis):
+    out, k = [], 0
+    while True:
+        page = sb.appel("GET", f"/rest/v1/presse?select=lot,source,titre&titre=not.is.null&lot=gt.{iso(depuis)}"
+                               f"&order=id&limit=1000&offset={k}") or []
+        out += [(x["lot"], x["source"], x["titre"]) for x in page]
+        if len(page) < 1000:
+            return out
+        k += 1000
+
+
+def sites_avant(sb, nc, debut, fin):
+    """Nombre moyen de sites par jour citant l'expression entre debut et fin."""
+    motif = urllib.parse.quote("*" + nc + "*")
+    r = sb.appel("GET", f"/rest/v1/presse?select=lot,source&texte=like.{motif}&lot=gte.{iso(debut)}&lot=lt.{iso(fin)}&limit=5000") or []
+    jours = defaultdict(set)
+    for x in r:
+        jours[x["lot"][:10]].add(x["source"])
+    return sum(len(s) for s in jours.values()) / max(1, (fin - debut).days)
+
+
+def coter(sb, nom):
+    r = sb.appel("POST", "/rest/v1/rpc/coter_auto", {"x": nom}) or {}
+    return r.get("etat"), r.get("titre")
+
+
+def automatique(sb):
+    maintenant = datetime.now(timezone.utc)
+    titres = lire_titres(sb, maintenant - timedelta(hours=24))
+    print(f"{len(titres)} titres des dernières 24 h")
+    cands = candidats(titres)
+    retenus = []
+    for c, occ in cands.items():
+        sites = {s for _, s in occ}
+        if len(sites) >= SITES_MIN:
+            retenus.append((len(sites), c))
+    retenus.sort(reverse=True)
+    # une forme contenue dans une autre plus citée (Abou Dhabi / Dhabi) : on garde la plus longue si elle couvre l'essentiel
+    garde = []
+    for n, c in retenus:
+        nc = norm(c)
+        if any(nc in norm(g) and gn >= 0.7 * n for gn, g in garde):
+            continue
+        garde.append((n, c))
+    ajoutes, faits = [], 0
+    for n, c in garde:
+        if faits >= PAR_PASSAGE:
+            break
+        avant = sites_avant(sb, norm(c), maintenant - timedelta(days=7), maintenant - timedelta(days=1))
+        if avant and n < HAUSSE * avant:
+            continue                                  # déjà très présent : ne monte pas
+        etat, t = coter(sb, c)
+        if etat in ("actif", "attente"):
+            faits += 1
+            ajoutes.append(f"{t} ({etat}, {n} sites)")
+    print(f"Mots ajoutés automatiquement : {len(ajoutes)}" + ("\n  " + "\n  ".join(ajoutes) if ajoutes else ""))
+
+
+def liste(sb, chemin):
+    noms = [x["nom"] if isinstance(x, dict) else x for x in json.load(open(chemin, encoding="utf-8"))]
+    bilan = Counter()
+    for nom in noms:
+        try:
+            etat, t = coter(sb, nom)
+        except Exception as e:                        # un mot qui échoue n'arrête pas les autres
+            etat, t = "erreur", str(e)[:120]
+        bilan[etat] += 1
+        print(f"  {nom} → {etat} {t or ''}")
+    print("Bilan :", dict(bilan))
+
+
+def main():
+    url, cle = os.environ.get("SUPABASE_URL", ""), os.environ.get("SUPABASE_SERVICE_KEY", "")
+    if not url or not cle:
+        print("Supabase non configuré."); return
+    sb = Supabase(url, cle)
+    if len(sys.argv) > 2 and sys.argv[1] == "liste":
+        liste(sb, sys.argv[2])
+    else:
+        automatique(sb)
+
+
+if __name__ == "__main__":
+    main()

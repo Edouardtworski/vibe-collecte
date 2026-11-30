@@ -78,6 +78,15 @@ jobs:
             for d in 0 1 2; do gh release download rss -p "rss-$(date -u -d "-$d day" +%F).tsv.gz" -D rss_dl --clobber || true; done
             python3 scripts/injecter_histo.py
           fi
+      - name: Mots qui montent dans la presse, ajoutés automatiquement (une fois par heure)
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          if [ "$(date -u +%M)" -lt 15 ]; then python3 scripts/decouverte.py; fi
       - name: Courbes d'un an des nouveaux titres (archive)
         continue-on-error: true
         timeout-minutes: 10

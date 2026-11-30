@@ -880,6 +880,8 @@ body.sombre .majb b{color:var(--lime)}
     <div id="ad-sante"></div>
     <div class="rub">MOTS EN ATTENTE DE VALIDATION</div>
     <div id="ad-attente"></div>
+    <div class="rub">MOTS AJOUTÉS AUTOMATIQUEMENT · 7 JOURS</div>
+    <div id="ad-auto"></div>
     <div class="rub">TABLEAU DE BORD</div>
     <div id="ad-chiffres"></div>
     <div class="rub">SYNONYMES D'UN MOT</div>
@@ -910,6 +912,7 @@ body.sombre .majb b{color:var(--lime)}
       <p style="margin:0;font-size:14px;line-height:1.6">Toutes les 15 minutes, on lit <b>les titres de tous les articles</b> de la presse francophone : ceux des grands médias, relevés en direct sur leurs flux toutes les 5 minutes, et ceux de centaines de sites régionaux et spécialisés (via GDELT). Un même article n'est compté qu'une fois. On compte combien parlent du mot, rapporté au total.</p>
       <div class="eq" style="margin-top:10px"><span>1 titre sur 1 000 parle du mot</span><span>cours 1 000</span><span>5 titres sur 1 000</span><span>cours 5 000</span><span>1 titre sur 100</span><span>cours 10 000</span></div>
       <p style="margin:0;font-size:14px;line-height:1.6"><b>Un mot et sa famille :</b> un titre compte s'il contient le mot ou une variante proche (pluriel, « cryptographie » et « cryptographique »…), sans tenir compte des accents ni des majuscules. Certains mots ont aussi des synonymes ajoutés par l'équipe.</p>
+      <p style="margin:0;font-size:14px;line-height:1.6"><b>De nouveaux mots chaque heure :</b> en plus des mots que vous cherchez, le jeu cote tout seul les noms et sujets qui montent dans la presse (cités par au moins 8 sites en 24 h, deux fois plus que d'habitude). Ils suivent les mêmes règles : pas de victimes, de drames ni de personnes privées.</p>
       <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>La presse a de la mémoire :</b> un article compte à 100 % quand il sort, à 50 % au bout de 2 jours et demi, à 25 % au bout de 5 jours… Un buzz monte vite et retombe en pente douce, sans faux pics la nuit ni le week-end.</p>
     </div>
     <div class="bloc">
@@ -1777,9 +1780,23 @@ async function vAdminPlus() {
   $('ad-moderation').querySelectorAll('[data-retab]').forEach(b => b.onclick = async () => { const q = await sb.rpc('admin_retablir_message', {m: Number(b.dataset.retab)}); dire(q.error ? q.error.message : 'Message rétabli.'); vAdminPlus(); chargerChat(); });
   $('ad-moderation').querySelectorAll('[data-supm]').forEach(b => b.onclick = async () => { const q = await sb.rpc('supprimer_message', {m: Number(b.dataset.supm)}); dire(q.error ? q.error.message : 'Message supprimé.'); vAdminPlus(); chargerChat(); });
 }
+async function vAuto() {
+  const r = await sb.rpc('admin_auto'); const z = $('ad-auto'); if (!z) return;
+  if (r.error) { z.innerHTML = `<div class="vide">${esc(r.error.message)}</div>`; return; }
+  const l = r.data || [];
+  z.innerHTML = !l.length ? '<div class="vide">Aucun mot ajouté automatiquement ces 7 derniers jours.</div>'
+    : `<div class="bloc"><div style="font-size:12.5px;color:var(--gris);margin-bottom:6px">${l.length} mot(s). Retirer = le mot disparaît du jeu (possible tant que personne ne le détient).</div>${l.map(m => `<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--trait)">
+        <div style="flex:1;min-width:0"><b>${esc(nom(m.titre))}</b>${m.sensible ? ' <span style="font-family:var(--mono);font-size:10px;color:var(--down)">SENSIBLE</span>' : ''}${m.statut === 'attente' ? ' <span style="font-family:var(--mono);font-size:10px;color:var(--gris)">EN ATTENTE</span>' : ''}
+        <div style="font-family:var(--mono);font-size:10.5px;color:var(--gris)">${ilya(m.cree_le)} · ${m.prix != null ? fmt(m.prix) : '—'} · ${m.mentions24h ?? 0} mention(s) 24 h · ${m.detenteurs} détenteur(s)</div></div>
+        ${m.detenteurs ? '' : `<button type="button" class="btn contour petit" data-retire="${esc(m.titre)}">Retirer</button>`}</div>`).join('')}</div>`;
+  z.querySelectorAll('[data-retire]').forEach(b => b.onclick = async () => {
+    if (b.dataset.ok !== '1') { b.dataset.ok = '1'; b.textContent = 'Confirmer ?'; return; }
+    const q = await sb.rpc('admin_retirer_auto', {t: b.dataset.retire}); dire(q.error ? q.error.message : 'Mot retiré du jeu.'); vAuto(); if (!q.error) charger();
+  });
+}
 async function vAdmin() {
   if (!moi.admin) return aller('compte');
-  vAdminPlus();
+  vAdminPlus(); vAuto();
   $('ad-attente').innerHTML = $('ad-chiffres').innerHTML = '<div class="vide">Chargement…</div>';
   const [a, t] = await Promise.all([sb.rpc('mots_en_attente'), sb.rpc('tableau_bord')]);
   const mots = a.data || [];

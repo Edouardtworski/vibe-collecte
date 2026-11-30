@@ -1,0 +1,21 @@
+name: STRILLO · Ajout d'une liste de mots (à la main)
+on:
+  workflow_dispatch:
+    inputs:
+      fichier:
+        description: "Liste JSON validée par l'administrateur"
+        default: "mots_ajout.json"
+concurrency: collecte
+permissions:
+  contents: read
+jobs:
+  ajout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ajout des mots (mêmes règles qu'un mot tapé par un joueur)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python3 scripts/decouverte.py liste "${{ inputs.fichier }}"
