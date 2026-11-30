@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 30/11/2026 (historique des 8 nouveaux médias injecté ; recalcul 120 mots par passage).
+Dernière mise à jour : 30/11/2026 (test d'une 3e vague de flux RSS).
 
 ---
 

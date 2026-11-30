@@ -1,60 +1,42 @@
-# Régions manquantes
-La Montagne | https://www.lamontagne.fr/rss
-La Montagne | https://www.lamontagne.fr/rss.xml
-La Nouvelle République | https://www.lanouvellerepublique.fr/rss
-La Nouvelle République | https://www.lanouvellerepublique.fr/rss.xml
-Corse-Matin | https://www.corsematin.com/rss
-Corse-Matin | https://www.corsematin.com/rss.xml
-Var-Matin | https://www.varmatin.com/rss
-Var-Matin | https://www.varmatin.com/rss.xml
-Le Courrier picard | https://www.courrier-picard.fr/rss
-Le Courrier picard | https://www.courrier-picard.fr/rss.xml
-Paris-Normandie | https://www.paris-normandie.fr/rss
-Paris-Normandie | https://www.paris-normandie.fr/rss.xml
-L'Union | https://www.lunion.fr/rss
-L'Union | https://www.lunion.fr/rss.xml
-Charente Libre | https://www.charentelibre.fr/rss.xml
-Charente Libre | https://www.charentelibre.fr/rss
-La République des Pyrénées | https://www.larepubliquedespyrenees.fr/rss.xml
-La République des Pyrénées | https://www.larepubliquedespyrenees.fr/rss
-Le Berry républicain | https://www.leberry.fr/rss
-L'Yonne républicaine | https://www.lyonne.fr/rss
-Le Populaire du Centre | https://www.lepopulaire.fr/rss
-L'Ardennais | https://www.lardennais.fr/rss
-Le Maine libre | https://www.lemainelibre.fr/rss.xml
-Presse Océan | https://www.presseocean.fr/rss.xml
-Le Journal de la Haute-Marne | https://www.jhm.fr/rss
-La Charente libre | https://www.charentelibre.fr/actualite/rss.xml
-# Culture et people
-Télérama | https://www.telerama.fr/rss/une.xml
-Télérama | https://www.telerama.fr/rss.xml
-Les Inrocks | https://www.lesinrocks.com/feed/
-Première | https://www.premiere.fr/rss/actu-live
-Première | https://www.premiere.fr/rss.xml
-Paris Match | https://www.parismatch.com/rss
-Paris Match | https://www.parismatch.com/feed
-Gala | https://www.gala.fr/rss
-Gala | https://www.gala.fr/feeds/rss
-Voici | https://www.voici.fr/rss
-Voici | https://www.voici.fr/feeds/rss
-AlloCiné | https://www.allocine.fr/rss/news.xml
-Konbini | https://www.konbini.com/fr/feed/
-# Économie, sport, tech, politique
-La Tribune | https://www.latribune.fr/rss/rubriques/actualite.html
-La Tribune | https://www.latribune.fr/feed.xml
-Capital | https://www.capital.fr/rss
-Capital | https://feed.prismamediadigital.com/v1/cap/rss
-BFM Business | https://www.bfmtv.com/rss/economie/
-So Foot | https://www.sofoot.com/rss.xml
-So Foot | https://www.sofoot.com/feed
-Foot Mercato | https://www.footmercato.net/flux-rss
-Foot Mercato | https://www.footmercato.net/rss
-Eurosport | https://www.eurosport.fr/rss.xml
-Le Monde Informatique | https://www.lemondeinformatique.fr/flux-rss/thematique/toutes-les-actualites/rss.xml
-L'Usine Digitale | https://www.usine-digitale.fr/rss
-L'Usine Nouvelle | https://www.usinenouvelle.com/rss
-Korben | https://korben.info/feed
-Public Sénat | https://www.publicsenat.fr/rss.xml
-Public Sénat | https://www.publicsenat.fr/feed
-LCP | https://lcp.fr/rss.xml
-LCP | https://lcp.fr/actualites/rss.xml
+TF1 Info | https://www.tf1info.fr/rss.xml
+TF1 Info | https://www.tf1info.fr/feeds/rss-une.xml
+L'Humanité | https://www.humanite.fr/feed
+L'Humanité | https://www.humanite.fr/rss.xml
+L'Opinion | https://www.lopinion.fr/index.rss
+L'Opinion | https://www.lopinion.fr/rss
+France Culture | https://www.radiofrance.fr/franceculture/rss
+France Culture | https://www.radiofrance.fr/franceculture/podcasts/rss
+Le Monde diplomatique | https://www.monde-diplomatique.fr/rss/
+Ouest-France Bretagne | https://www.ouest-france.fr/rss/region-bretagne
+Ouest-France Pays de la Loire | https://www.ouest-france.fr/rss/region-pays-de-la-loire
+Ouest-France Normandie | https://www.ouest-france.fr/rss/region-normandie
+La 1ère | https://la1ere.francetvinfo.fr/rss
+La 1ère | https://la1ere.franceinfo.fr/rss
+Clicanoo | https://www.clicanoo.re/rss
+Clicanoo | https://www.clicanoo.re/feed
+France-Antilles | https://www.martinique.franceantilles.fr/rss
+France-Antilles | https://www.guadeloupe.franceantilles.fr/rss
+Outremers360 | https://outremers360.com/feed
+Outremers360 | https://outremers360.com/rss.xml
+Jeuxvideo.com | https://www.jeuxvideo.com/rss/rss.xml
+Jeuxvideo.com | https://www.jeuxvideo.com/rss/rss-news.xml
+Gamekult | https://www.gamekult.com/feed.xml
+Gamekult | https://www.gamekult.com/rss.xml
+Caradisiac | https://www.caradisiac.com/rss/
+Caradisiac | https://www.caradisiac.com/rss.xml
+Auto Plus | https://www.autoplus.fr/feed
+Auto Plus | https://www.autoplus.fr/rss.xml
+60 Millions de consommateurs | https://www.60millions-mag.com/rss.xml
+60 Millions de consommateurs | https://www.60millions-mag.com/feed
+Que Choisir | https://www.quechoisir.org/rss/actualites.xml
+Que Choisir | https://www.quechoisir.org/rss.xml
+Reporterre | https://reporterre.net/spip.php?page=backend
+Vert | https://vert.eco/feed
+Novethic | https://www.novethic.fr/rss.xml
+Novethic | https://www.novethic.fr/feed
+Elle | https://www.elle.fr/rss
+Elle | https://www.elle.fr/feeds/rss
+Marie Claire | https://www.marieclaire.fr/rss
+Marie Claire | https://www.marieclaire.fr/feed
+Madame Figaro | https://madame.lefigaro.fr/rss
+Madame Figaro | https://madame.lefigaro.fr/rss.xml

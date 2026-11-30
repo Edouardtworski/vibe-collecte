@@ -7,8 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Historique des nouveaux médias par plans de site (étude 20-29/11)
+      - name: Test des flux candidats (en-têtes de navigateur)
         env:
           UA_NAVIGATEUR: "1"
-          HISTO_MEDIAS: "Charente Libre,La République des Pyrénées,Gala,Télérama,Corse-Matin,La Tribune,La Nouvelle République,Paris Match"
-        run: python3 scripts/histo_rss.py etude
+        run: python3 scripts/test_flux.py flux_candidats.txt
