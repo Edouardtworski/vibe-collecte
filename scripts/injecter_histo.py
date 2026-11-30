@@ -4,7 +4,7 @@ veille RSS relevés avant la bascule (rss_dl/rss-*.tsv.gz), dans les quarts d'he
 
   · un article déjà connu (même adresse, venue de GDELT ou déjà envoyée) est ignoré ;
   · chaque article entre dans le quart d'heure de sa date de publication ; le volume du quart d'heure est augmenté ;
-  · ensuite tous les mots sont marqués « à recalculer » (presse.py les recalcule sur 31 jours, 40 par passage).
+  · ensuite tous les mots sont marqués « à recalculer » (presse.py les recalcule sur 31 jours, 120 par passage).
 Secrets requis : SUPABASE_URL, SUPABASE_SERVICE_KEY.
 """
 import glob
@@ -151,7 +151,7 @@ def main():
         sb.appel("POST", "/rest/v1/presse_lots?on_conflict=lot", maj[i:i + 500],
                  prefer="resolution=merge-duplicates,return=minimal")
     sb.appel("PATCH", "/rest/v1/titres?titre=not.is.null", {"a_recalculer": True}, prefer="return=minimal")
-    print(f"Injecté : {n} articles ; tous les mots seront recalculés sur 31 jours (40 par passage de collecte).")
+    print(f"Injecté : {n} articles ; tous les mots seront recalculés sur 31 jours (120 par passage de collecte).")
 
 
 if __name__ == "__main__":
