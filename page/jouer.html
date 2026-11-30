@@ -1037,9 +1037,18 @@ function traduire(m) {
 $('b-deco').onclick = () => sb.auth.signOut();
 
 // ───── Données ─────
+async function toutesCotes() {          // l'API renvoie 1 000 lignes au plus : on lit par pages
+  let out = [];
+  for (let k = 0; ; k += 1000) {
+    const r = await sb.from('cotes').select('*').order('titre').range(k, k + 999);
+    if (r.error) return r;
+    out = out.concat(r.data || []);
+    if ((r.data || []).length < 1000) return {data: out};
+  }
+}
 async function charger() {
   const [c, p, j, o, l, au] = await Promise.all([
-    sb.from('cotes').select('*'),
+    toutesCotes(),
     sb.rpc('mon_portefeuille'),
     sb.from('joueurs').select('pseudo, solde, avatar, cree_le, masque, admin').eq('id', moi.id).maybeSingle(),
     sb.from('ordres').select('titre, sens, montant, prix, cree_le').order('cree_le'),

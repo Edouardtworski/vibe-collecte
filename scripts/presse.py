@@ -246,7 +246,13 @@ def main():
         print(f"Recalcul en échec : {e}")
 
     # recalcul des cours : un titre à la fois pour rester sous les délais de Supabase
-    titres = sb.appel("GET", "/rest/v1/titres?select=titre&order=titre")
+    titres, k = [], 0                            # l'API renvoie 1 000 lignes au plus : lecture par pages
+    while True:
+        page = sb.appel("GET", f"/rest/v1/titres?select=titre&statut=neq.refuse&order=titre&limit=1000&offset={k}") or []
+        titres += page
+        if len(page) < 1000:
+            break
+        k += 1000
     t0 = time.time()
     noms = [t["titre"] for t in titres]
     for i in range(0, len(noms), 20):            # par paquets de 20, sous le délai de Supabase

@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 30/11/2026 (bilan de l'ajout des 12 mois, mots_reprise.json).
+Dernière mise à jour : 30/11/2026 (plus de 1 000 mots : lecture par pages des titres et des cotes).
 
 ---
 
@@ -398,6 +398,9 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
 ## 8. Incidents passés (ne pas les réintroduire)
 
 - **Plafond de 1 000 lignes** de l'API : courbes tronquées → fonctions `courbe_json` / `courbes_mini_json`.
+  Le 30/11, en passant à ~2 000 mots : `presse.py` ne recalculait que 1 000 mots et la page ne chargeait que 1 000
+  cotes → lecture par pages (`presse.py`, `toutesCotes()` dans `jouer.html`). Toute nouvelle lecture d'une liste de
+  mots doit être paginée (`limit`/`offset` ou `.range`).
 - **Collision CSS** du chat (`.msg`, `.corps`) → classes `.cmsg` / `cm-*`.
 - **Gong à +0** → garde-fou si rien n'a changé.
 - **Filtre « drame » trop large** (termes de justice) → retirés ; seuils 0,25 / 0,35.
