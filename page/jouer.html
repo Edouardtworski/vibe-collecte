@@ -410,6 +410,33 @@ body.sombre .majb b{color:var(--lime)}
 .acc-plus{display:flex;gap:8px;width:100%;margin-top:12px}
 .acc-plus div{flex:1;background:var(--blanc);border:1px solid var(--trait);border-radius:14px;padding:10px;text-align:center;font-size:12.5px;color:var(--gris);line-height:1.3}
 .acc-plus b{display:block;font-size:20px;margin-bottom:2px}
+
+/* ───── Très grand écran (≥ 1320 px) : chat au centre, « À la une » et emplacements pub sur les côtés ───── */
+.z-cote,.z-chat-c,.pubf{display:none}
+@media (min-width:1040px){ .flash{padding-left:max(16px,calc((100% - var(--larg,1180px)) / 2 + 16px))} }
+@media (min-width:1320px){
+  body{--larg:1520px}
+  #e-marche{max-width:1520px}
+  .m-grille{grid-template-columns:360px minmax(0,1fr) 320px;grid-template-areas:"cherche tops cote" "carte tops cote" "fil tops cote"}
+  .z-cote{display:block;grid-area:cote;grid-row:1 / span 3}
+  .z-chat-c{display:block}
+  .z-chat-c #chat-msgs{max-height:380px;overflow-y:auto}
+  .ftabs [data-ft=chat]{display:none}
+  .pubf{display:flex}
+}
+.cote{background:var(--blanc);border:1px solid var(--trait);border-radius:18px;padding:16px}
+.cote h3{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;color:var(--violet);margin:0 0 2px}
+.cote .sous{font-size:12.5px;color:var(--gris);margin-bottom:6px}
+.une{display:block;padding:11px 0;border-bottom:1px solid var(--trait)}
+.une:last-child{border:0}
+.une .m{font-family:var(--mono);font-size:11.5px;font-weight:600}
+.une .t{font-size:13.5px;line-height:1.4;margin-top:3px}
+.une:hover .t{color:var(--violet)}
+.pubf{border:1px dashed #B9B2C6;border-radius:14px;background:repeating-linear-gradient(135deg,#F4F1EA 0 10px,#EFEBE2 10px 20px);flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:16px;gap:8px;margin-top:14px;min-height:250px}
+.pubf .tag{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.08em;background:#191523;color:#fff;border-radius:4px;padding:3px 7px}
+.pubf .nm{font-family:var(--titre);font-weight:800;font-size:22px;line-height:1.1}
+.pubf .tx{font-size:13px;color:var(--gris);line-height:1.4;max-width:24ch}
+.pubf .dm{font-family:var(--mono);font-size:10.5px;color:var(--gris)}
 </style>
 </head>
 <body class="sans-nav">
@@ -524,7 +551,10 @@ body.sombre .majb b{color:var(--lime)}
     <div class="tuiles" id="m-monte"></div>
     <div class="rub rouge">ÇA RETOMBE · <span class="lper">24 H</span></div>
     <div class="tuiles" id="m-retombe"></div>
+    <div class="z-chat-c" id="z-chat-c"><div class="rub">💬 CHAT</div></div>
     </div>
+    <div class="z-cote"><div class="cote"><h3>📰 À LA UNE</h3><div class="sous">Les articles derrière les mots qui bougent</div><div id="m-une"></div></div>
+      <div class="pubf" aria-label="Emplacement publicitaire fictif"><span class="tag">PUB FICTIVE · BÊTA</span><div class="dm">emplacement 300 × 250</div><div class="nm">Le Progrès</div><div class="tx">Emplacement réservé à un partenaire presse régional</div></div></div>
     <div class="z-fil">
     <div class="ftabs" role="tablist" aria-label="En direct">
       <button type="button" role="tab" data-ft="ordres" aria-selected="true"><span class="direct"><i aria-hidden="true"></i>EN DIRECT · ORDRES</span></button>
@@ -540,6 +570,7 @@ body.sombre .majb b{color:var(--lime)}
       <div class="chat-info"><span id="chat-err"></span><span id="chat-cpt">500</span></div>
     </div>
     <a href="#calcul" style="display:flex;align-items:center;gap:8px;margin-top:16px;padding:12px 14px;background:var(--blanc);border:1px solid var(--trait);border-radius:14px;font-weight:700;font-size:14px"><i class="i" aria-hidden="true">?</i>Comment sont calculés les cours ?<span style="margin-left:auto;color:var(--violet)">→</span></a>
+    <div class="pubf" aria-label="Emplacement publicitaire fictif"><span class="tag">PUB FICTIVE · BÊTA</span><div class="dm">emplacement 300 × 250</div><div class="nm">Le Parisien</div><div class="tx">Emplacement réservé à un partenaire presse</div></div>
     </div>
     </div>
   </section>
@@ -1059,11 +1090,18 @@ function ajusterBande() {
   const piste = $('bande-piste'), w = piste.firstElementChild?.getBoundingClientRect().width || 0;
   if (w > 0) piste.style.animationDuration = Math.max(30, w / 80) + 's';
 }
+let uneData = [];
+function majUne() {
+  const z = $('m-une'); if (!z) return;
+  z.innerHTML = uneData.slice(0, 6).map(x => `<a class="une" href="${esc(x.url)}" target="_blank" rel="noopener"><div class="m">${esc(nom(x.titre))} <span class="${(x.var24h ?? 0) >= 0 ? 'up' : 'down'}">${pct(Number(x.var24h))}</span></div><div class="t"><b>${esc(media(x.source))}</b> · ${esc(x.article || '')} ↗</div></a>`).join('')
+    || '<div class="vide">Les articles arrivent à la prochaine mise à jour.</div>';
+}
 async function bande() {
   // les titres qui bougent le plus, chacun avec le dernier article qui en parle ; à défaut, les dernières unes
   let lot = '';
   try {
     const r = await sb.rpc('bandeau');
+    if (!r.error) { uneData = r.data || []; majUne(); }
     if (!r.error && r.data.length) lot = r.data.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener"><b class="${(x.var24h ?? 0) >= 0 ? 'bu' : 'bd'}">${esc(nom(x.titre))} ${pct(Number(x.var24h))}</b> ${esc(media(x.source))} · ${esc(x.article)} ↗</a>`).join('');
   } catch (e) {}
   if (!lot) {
@@ -1172,11 +1210,23 @@ setInterval(() => { if (moi && ecranCourant() === 'marche' && !document.hidden) 
 // ───── Chat général ─────
 let ongletFil = 'ordres', chatMsgs = [], chatVu = 0, chatCanal = null;
 try { ongletFil = localStorage.getItem('strillo-fil') || 'ordres'; chatVu = Number(localStorage.getItem('strillo-chat-vu') || 0); } catch (e) {}
+// très grand écran : le chat quitte l'onglet de gauche et s'affiche en grand au centre, sous « Ça retombe »
+const LARGE = matchMedia('(min-width:1320px)');
+function chatVisible() { return LARGE.matches || ongletFil === 'chat'; }
 function majOngletFil() {
-  document.querySelectorAll('[data-ft]').forEach(b => b.setAttribute('aria-selected', b.dataset.ft === ongletFil));
-  $('m-fil').hidden = ongletFil !== 'ordres'; $('m-chat').hidden = ongletFil !== 'chat';
-  if (ongletFil === 'chat') { vuChat(); const z = $('chat-msgs'); z.scrollTop = z.scrollHeight; }
+  const ch = $('m-chat');
+  if (LARGE.matches) {
+    if (ch.parentElement !== $('z-chat-c')) $('z-chat-c').appendChild(ch);
+    document.querySelectorAll('[data-ft]').forEach(b => b.setAttribute('aria-selected', b.dataset.ft === 'ordres'));
+    $('m-fil').hidden = false; ch.hidden = false;
+  } else {
+    if (ch.parentElement !== $('m-fil').parentElement) $('m-fil').after(ch);
+    document.querySelectorAll('[data-ft]').forEach(b => b.setAttribute('aria-selected', b.dataset.ft === ongletFil));
+    $('m-fil').hidden = ongletFil !== 'ordres'; ch.hidden = ongletFil !== 'chat';
+  }
+  if (chatVisible()) { vuChat(); const z = $('chat-msgs'); z.scrollTop = z.scrollHeight; }
 }
+LARGE.addEventListener?.('change', () => { majOngletFil(); if (LARGE.matches) { chargerChat(); majUne(); } });
 document.querySelectorAll('[data-ft]').forEach(b => b.onclick = () => {
   ongletFil = b.dataset.ft; try { localStorage.setItem('strillo-fil', ongletFil); } catch (e) {}
   majOngletFil(); if (ongletFil === 'chat') chargerChat();
@@ -1201,8 +1251,8 @@ async function chargerChat() {
               : c.signale ? '<span class="cm-act" style="text-decoration:none">signalé</span>' : `<button type="button" class="cm-act" data-sig="${c.id}">signaler</button>`;
     return `<div class="cmsg${mien ? ' moi' : ''}"><span class="av">${avatar(c.avatar, c.pseudo)}</span><div class="cm-corps"><div class="cm-tete"><b>${esc(mien ? 'Toi' : c.pseudo)}</b><span class="q">${ilya(c.cree_le).replace('il y a ', '')}</span>${act}</div><div class="cm-txt">${esc(c.texte)}</div></div></div>`;
   }).join('') || '<div class="vide">Personne n’a encore écrit. Lance la discussion !</div>';
-  if (enBas || ongletFil === 'chat') z.scrollTop = z.scrollHeight;
-  if (ongletFil === 'chat' && ecranCourant() === 'marche' && !document.hidden) vuChat(); else majPastille();
+  if (enBas || chatVisible()) z.scrollTop = z.scrollHeight;
+  if (chatVisible() && ecranCourant() === 'marche' && !document.hidden) vuChat(); else majPastille();
 }
 $('chat-msgs').addEventListener('click', async e => {
   const s = e.target.closest('[data-sup]'), g = e.target.closest('[data-sig]');

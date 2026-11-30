@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 30/11/2026 (écrans d'accueil : mot du jour « sujets légers »).
+Dernière mise à jour : 30/11/2026 (marché sur très grand écran : chat au centre, « À la une », pubs fictives).
 
 ---
 
@@ -222,6 +222,12 @@ portefeuille, classement (`#e-ligue`), mon compte, fiche joueur, admin, calcul (
   **FLASH** (var1h ≥ +10 %, ≥ 3 mentions, non sensible), top/flop 10 en 1 h ou 24 h avec
   **catégories** (Tout, Politique, Monde, Société, Économie, Tech, Sport, Culture, Autres), recherche
   souple (crée le mot s'il n'existe pas ; message si mot en attente).
+- Marché sur **très grand écran (≥ 1320 px)**, décision d'Eddy du 30/11 (« variante D ») : 3 colonnes ;
+  le **chat** quitte l'onglet de gauche et s'affiche en grand au centre sous « Ça retombe » (déplacé par
+  `majOngletFil`, `LARGE`) ; colonne de droite **« À la une »** (6 articles du `bandeau`, cliquables) ;
+  **2 emplacements « PUB FICTIVE · BÊTA »** 300 × 250 (Le Progrès à droite, Le Parisien sous le fil),
+  noms en texte simple, **sans logo ni charte des journaux** ; bandeau FLASH aligné sur le contenu (≥ 1040 px).
+  En dessous de 1320 px : rien ne change (chat en onglet).
 - Fiche titre : cours, variation, courbe 24 h / 48 h / 1 S / 1 M / 3 M / 1 AN, cases Presse / Joueurs
   (effet en direct) / Détenteurs, « Comment est calculé ce cours ? », « Dans la presse » (articles
   cliquables vers la source).
