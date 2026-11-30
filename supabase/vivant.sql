@@ -7,22 +7,35 @@
 -- ═════════════ 1. Pression des joueurs ═════════════
 -- Les points nets investis sur un mot par les autres joueurs ces dernières 24 h
 -- (un ordre compte pleinement tout de suite, puis de moins en moins jusqu'à zéro au bout de 24 h).
--- Bonus = 30 % × tanh(pression / 10 000) quand on achète, jusqu'à −15 % quand on vend.
---   ex. 5 000 pts investis à l'instant par d'autres → +14 % ; 2 000 pts → +6 %.
+-- Garde-fous (bêta) :
+--   · chaque joueur pèse au plus 2 000 pts par mot (au-delà, ses ordres ne poussent plus le cours) ;
+--   · l'effet se dilue avec la taille du marché : échelle = 3 000 × √(joueurs actifs / 2) ;
+--   · bonus borné à ±10 % : bonus = 10 % × tanh(pression / échelle).
+--   ex. 2 joueurs actifs : un joueur à fond → +6 % ; 10 actifs : un → +3 %, cinq → +9 %.
 -- Ses propres ordres ne comptent jamais dans le prix qu'on paie ou qu'on touche (pas d'auto-gonflage).
 create index if not exists ordres_titre_date on public.ordres (titre, cree_le desc);
 
 create or replace function public.pression(t text, sans uuid default null) returns numeric
 language sql stable security definer set search_path = public as $$
-  select coalesce(sum((case when o.sens = 'investir' then o.montant else -o.montant end)
-                      * greatest(0, 1 - extract(epoch from now() - o.cree_le) / 86400)), 0)
-  from ordres o
-  where o.titre = t and o.cree_le > now() - interval '24 hours' and o.joueur is distinct from sans
+  select coalesce(sum(greatest(-2000, least(2000, x.f))), 0) from (
+    select sum((case when o.sens = 'investir' then o.montant else -o.montant end)
+               * greatest(0, 1 - extract(epoch from now() - o.cree_le) / 86400)) as f
+    from ordres o
+    where o.titre = t and o.cree_le > now() - interval '24 hours' and o.joueur is distinct from sans
+    group by o.joueur
+  ) x
+$$;
+
+-- joueurs actifs = au moins un ordre ces 7 derniers jours (2 au minimum)
+create or replace function public.echelle_joueurs() returns numeric
+language sql stable security definer set search_path = public as $$
+  select 3000 * sqrt(greatest(2, count(distinct joueur)) / 2.0)
+  from ordres where cree_le > now() - interval '7 days'
 $$;
 
 create or replace function public.bonus_joueurs(p numeric) returns numeric
-language sql immutable as $$
-  select case when p >= 0 then 0.30 * tanh(p / 10000.0) else 0.15 * tanh(p / 10000.0) end
+language sql stable security definer set search_path = public as $$
+  select 0.10 * tanh(p / echelle_joueurs())
 $$;
 
 create or replace function public.prix(t text, sans uuid default null) returns numeric
@@ -343,7 +356,7 @@ revoke all on function public.pression(text, uuid), public.pointer(), public.reg
 grant execute on function public.pointer(), public.regler_auto(text, numeric, numeric), public.mes_badges(uuid),
   public.reagir(bigint, text), public.fil_ordres(integer), public.cle_push(), public.abonner_push(text, text, text),
   public.desabonner_push(text), public.investir(text, numeric), public.retirer(text, numeric) to authenticated;
-grant execute on function public.pression(text, uuid), public.bonus_joueurs(numeric) to anon, authenticated;
+grant execute on function public.pression(text, uuid), public.bonus_joueurs(numeric), public.echelle_joueurs() to anon, authenticated;
 do $$ begin
   if exists (select 1 from pg_roles where rolname = 'service_role') then
     grant execute on function public.executer_ordres_auto(), public.alertes_a_envoyer(), public.verifier_badges(uuid), public.verifier_tous_badges()
