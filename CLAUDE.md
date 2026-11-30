@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 30/11/2026 (grand écran : grande barre de recherche centrée + tendances ; correctif de grille).
+Dernière mise à jour : 30/11/2026 (back-office : joueurs, remarques, modération ; annonce des mots validés).
 
 ---
 
@@ -152,6 +152,7 @@ absent chez GDELT depuis plus de 6 h) ; `0` ancien format, redemandé s'il a moi
 | 6 | `vivant.sql` | effet joueurs, badges, série, revente auto, réactions, notifications |
 | 7 | `correctifs.sql` | décisions post-audits du 30/11 (série, bonus non encaissable, mots sensibles, mesures) |
 | 8 | `pression.sql` | effet joueurs : aller-retour neutre |
+| 9 | `admin.sql` | back-office (joueurs, remarques, modération du chat) + annonce des mots validés |
 | — | `reprise_trou.sql` | correction ponctuelle **faite** le 30/11 — ne jamais rejouer |
 | — | `reprise_ordres.sql` | ordres passés pendant le trou de presse recalculés au prix corrigé, **fait** le 30/11 — ne jamais rejouer |
 
@@ -250,7 +251,14 @@ portefeuille, classement (`#e-ligue`), mon compte, fiche joueur, admin, calcul (
   attente pour l'admin), partage.
 - Compte : pseudo, photo, portefeuille masqué (option premium offerte en bêta), remarques à l'admin,
   suppression du compte.
-- Admin (Eddy) : file des mots en attente, tableau de bord (cohortes J1/J7/J30 via `tableau_bord`).
+- Admin (Eddy, `jouer.html#admin`, lien aussi dans Mon compte) : file des mots en attente (Valider / Refuser),
+  tableau de bord (cohortes J1/J7/J30 via `tableau_bord`), **liste des joueurs** (e-mail, inscription, dernière
+  visite, jours, ordres, valeur, notifications ; `admin_joueurs`), **remarques des joueurs** (`admin_remarques`),
+  **modération du chat** (messages signalés ou masqués : Rétablir / Supprimer ; `admin_moderation`,
+  `admin_retablir_message`).
+- **Mot validé → message aux joueurs** qui l'avaient fait entrer ou cherché (7 jours avant la validation) :
+  notification téléphone par `alertes.py` (`mots_valides_a_annoncer`, `notifications.type = 'valide'`) et
+  bandeau dans le jeu à la prochaine ouverture (`mes_annonces`, `notifications.vu`).
 - Aperçu de lien (WhatsApp…) : balises `og:` dans `jouer.html` (titre, baseline, logo `icone-512.png`).
 - Appli installable : `manifest.webmanifest`, icônes, `sw.js` (notifications, clic → bonne page).
 - Mesures : `noter(type, titre)` (ouverture, fiche, notif `?src=notif`, partage, recherche).

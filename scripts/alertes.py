@@ -3,7 +3,8 @@
 
   1. exécute les reventes automatiques arrivées à leur seuil (executer_ordres_auto) ;
   2. attribue les badges qui dépendent des cours (verifier_tous_badges) ;
-  3. envoie les notifications : revente automatique faite, mot détenu qui bouge de ±10 % en 1 h.
+  3. envoie les notifications : revente automatique faite, mot détenu qui bouge de ±10 % en 1 h,
+     mot validé par l'administrateur (aux joueurs qui l'avaient cherché ; aussi affiché dans le jeu).
 
 Les clés d'envoi des notifications (VAPID) sont créées ici au premier passage et rangées dans
 Supabase (table cles_push, lisible seulement par le serveur) : personne n'a à les manipuler.
@@ -61,7 +62,7 @@ def main():
     print(f"Reventes automatiques : {len(faits)}")
     sb.appel("POST", "/rest/v1/rpc/verifier_tous_badges", {})
 
-    messages = []          # (joueur, titre, titre_notif, texte, tag, page)
+    messages = []          # (joueur, titre, titre_notif, texte, tag, page[, type])
     for f in faits:
         messages.append((f["joueur"], f["titre"], "⏱ Revente automatique",
                          f"{nom(f['titre'])} revendu à {pct(float(f['perf']))} : {int(round(float(f['montant']))):,} pts récupérés.".replace(",", " "),
@@ -73,14 +74,20 @@ def main():
     for a in sb.appel("POST", "/rest/v1/rpc/attente_a_signaler", {}) or []:
         messages.append((a["joueur"], a["titre"], "🛡 Mot à valider : " + nom(a["titre"]),
                          a.get("motif") or "Un joueur a cherché un mot à vérifier.", "attente-" + a["titre"], "admin"))
+    for a in sb.appel("POST", "/rest/v1/rpc/mots_valides_a_annoncer", {}) or []:
+        messages.append((a["joueur"], a["titre"], "✅ " + nom(a["titre"]) + " est jouable",
+                         f"Le mot que tu as cherché a été validé : tu peux maintenant investir sur {nom(a['titre'])}.",
+                         "valide-" + a["titre"], "marche", "valide"))
     if not messages:
         print("Aucune notification à envoyer."); return
 
     from pywebpush import webpush, WebPushException
     envoyees = 0
-    for joueur, titre, t, texte, tag, page in messages:
-        sb.appel("POST", "/rest/v1/notifications", {"joueur": joueur, "titre": titre, "texte": texte},
-                 prefer="return=minimal")
+    for joueur, titre, t, texte, tag, page, *typ in messages:
+        ligne = {"joueur": joueur, "titre": titre, "texte": texte}
+        if typ:
+            ligne["type"] = typ[0]
+        sb.appel("POST", "/rest/v1/notifications", ligne, prefer="return=minimal")
         abos = sb.appel("GET", "/rest/v1/abonnements_push?select=endpoint,p256dh,auth&joueur=eq." + joueur) or []
         for ab in abos:
             try:

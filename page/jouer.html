@@ -862,6 +862,12 @@ body.sombre .majb b{color:var(--lime)}
     <div id="ad-attente"></div>
     <div class="rub">TABLEAU DE BORD</div>
     <div id="ad-chiffres"></div>
+    <div class="rub">JOUEURS</div>
+    <div id="ad-joueurs"></div>
+    <div class="rub">REMARQUES DES JOUEURS</div>
+    <div id="ad-remarques"></div>
+    <div class="rub">MODÉRATION DU CHAT · MESSAGES SIGNALÉS OU MASQUÉS</div>
+    <div id="ad-moderation"></div>
   </section>
 
   <!-- Comment sont calculés les cours -->
@@ -1015,6 +1021,7 @@ async function charger() {
   moi.pseudo = j.data?.pseudo; moi.solde = Number(j.data?.solde ?? 0); moi.avatar = j.data?.avatar; moi.cree_le = j.data?.cree_le; moi.masque = !!j.data?.masque; moi.admin = !!j.data?.admin;
   $('n-av').innerHTML = avatar(moi.avatar, moi.pseudo);
   brancherChat(); majOngletFil();
+  if (!charger.annonces) { charger.annonces = true; sb.rpc('mes_annonces').then(r => (r.data || []).forEach((a, i) => setTimeout(() => dire('✅ ' + a.texte), 1500 + i * 4200))); }
   moi.valeur = porte.reduce((s, x) => s + Number(x.valeur), 0); moi.total = moi.solde + moi.valeur;
   histo = {}; mini = {};
   if (ecranCourant() !== 'ordre' || !afficher.dernier) afficher();       // ne pas effacer un montant en cours de saisie
@@ -1663,8 +1670,21 @@ async function vJoueur() {
 }
 
 // ───── Administration : validation des mots, tableau de bord ─────
+async function vAdminPlus() {
+  const [j, r, m] = await Promise.all([sb.rpc('admin_joueurs'), sb.rpc('admin_remarques'), sb.rpc('admin_moderation')]);
+  const jour = d => d ? new Date(d).toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'}) : '—';
+  const th = 'style="text-align:left;color:var(--gris);font-weight:600;padding:4px 6px;font-size:11px;font-family:var(--mono)"', td = 'style="padding:6px;border-top:1px solid var(--trait)"';
+  $('ad-joueurs').innerHTML = j.error ? `<div class="vide">${esc(j.error.message)}</div>` : `<div class="bloc" style="overflow-x:auto"><table style="width:100%;font-size:12.5px;border-collapse:collapse">
+    <tr><th ${th}>PSEUDO</th><th ${th}>E-MAIL</th><th ${th}>INSCRIT</th><th ${th}>DERNIÈRE VISITE</th><th ${th}>JOURS</th><th ${th}>ORDRES</th><th ${th}>VALEUR</th><th ${th}>NOTIF.</th></tr>
+    ${(j.data || []).map(x => `<tr><td ${td}><b>${esc(x.pseudo)}</b></td><td ${td}>${esc(x.email || '')}</td><td ${td}>${jour(x.cree_le)}</td><td ${td}>${jour(x.derniere_visite)}</td><td ${td}>${x.jours_joues}</td><td ${td}>${x.ordres}</td><td ${td}>${fmt(x.total)}</td><td ${td}>${x.notifications ? '✓' : '—'}</td></tr>`).join('')}</table></div>`;
+  $('ad-remarques').innerHTML = r.error ? `<div class="vide">${esc(r.error.message)}</div>` : (r.data || []).map(x => `<div class="bloc" style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(x.pseudo)}</b><span style="font-family:var(--mono);font-size:10.5px;color:var(--gris)">${esc(ilya(x.le))}</span></div><div style="font-size:13.5px;line-height:1.5;margin-top:4px;white-space:pre-wrap">${esc(x.texte)}</div></div>`).join('') || '<div class="vide">Aucune remarque pour l’instant.</div>';
+  $('ad-moderation').innerHTML = m.error ? `<div class="vide">${esc(m.error.message)}</div>` : (m.data || []).map(x => `<div class="bloc" style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(x.pseudo)}</b><span style="font-family:var(--mono);font-size:10.5px;color:var(--gris)">${esc(ilya(x.le))} · ${x.signalements} signalement(s)${x.masque ? ' · masqué' : ''}</span></div><div style="font-size:13.5px;margin:4px 0 8px">${esc(x.texte)}</div><div style="display:flex;gap:8px"><button type="button" class="btn contour petit" data-retab="${x.id}">Rétablir</button><button type="button" class="btn contour petit" data-supm="${x.id}">Supprimer</button></div></div>`).join('') || '<div class="vide">Aucun message signalé.</div>';
+  $('ad-moderation').querySelectorAll('[data-retab]').forEach(b => b.onclick = async () => { const q = await sb.rpc('admin_retablir_message', {m: Number(b.dataset.retab)}); dire(q.error ? q.error.message : 'Message rétabli.'); vAdminPlus(); chargerChat(); });
+  $('ad-moderation').querySelectorAll('[data-supm]').forEach(b => b.onclick = async () => { const q = await sb.rpc('supprimer_message', {m: Number(b.dataset.supm)}); dire(q.error ? q.error.message : 'Message supprimé.'); vAdminPlus(); chargerChat(); });
+}
 async function vAdmin() {
   if (!moi.admin) return aller('compte');
+  vAdminPlus();
   $('ad-attente').innerHTML = $('ad-chiffres').innerHTML = '<div class="vide">Chargement…</div>';
   const [a, t] = await Promise.all([sb.rpc('mots_en_attente'), sb.rpc('tableau_bord')]);
   const mots = a.data || [];
