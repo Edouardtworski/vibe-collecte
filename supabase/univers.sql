@@ -562,7 +562,9 @@ begin
   for r in
     select l.lot, l.volume, coalesce(c.n, 0) as n
     from presse_lots l
-    left join (select p.lot, count(*) as n from presse p
+    -- une source compte une seule fois par quart d'heure : un site qui déverse 50 vieux articles d'un coup
+    -- (GDELT parcourant ses archives) ne fait pas 50 mentions
+    left join (select p.lot, count(distinct coalesce(p.source, p.texte)) as n from presse p
                where p.lot > depart and p.texte like any (pats) group by p.lot) c on c.lot = l.lot
     where l.lot > depart and l.volume > 0
     order by l.lot
@@ -614,7 +616,7 @@ begin
     insert into cours (titre, cat, base, var24h, mentions24h, maj, var1h)
     select t, st.cat, round(px::numeric, 1),
            round((px / nullif(prix_a(t, date_trunc('hour', st.dernier_lot) - interval '24 hours'), 0) - 1)::numeric, 4),
-           (select count(*) from presse p where p.lot > st.dernier_lot - interval '24 hours' and p.texte like any (pats)),
+           (select count(distinct (p.lot, coalesce(p.source, p.texte))) from presse p where p.lot > st.dernier_lot - interval '24 hours' and p.texte like any (pats)),
            st.dernier_lot,
            round((px / nullif(prix_a(t, date_trunc('hour', st.dernier_lot) - interval '1 hour'), 0) - 1)::numeric, 4)
     on conflict (titre) do update
@@ -735,11 +737,12 @@ alter table public.presse add column if not exists titre text, add column if not
 create or replace function public.pourquoi(t text) returns table (titre text, source text, url text, lot timestamptz)
 language sql stable security definer set search_path = public as $$
   select d.titre, d.source, d.url, d.lot from (
-    select distinct on (p.titre) p.titre, p.source, p.url, p.lot
+    -- un article par source au plus : les 5 derniers, de 5 sources différentes
+    select distinct on (coalesce(p.source, p.titre)) p.titre, p.source, p.url, p.lot
     from presse p, titres ti
     where ti.titre = t and p.titre is not null and p.lot > now() - interval '3 days'
       and p.texte like any (array(select '%' || e || '%' from unnest(ti.expressions) e))
-    order by p.titre, p.lot desc
+    order by coalesce(p.source, p.titre), p.lot desc
   ) d order by d.lot desc limit 5
 $$;
 grant execute on function public.pourquoi(text) to anon, authenticated;
@@ -750,7 +753,8 @@ language sql security definer set search_path = public as $$
   delete from presse_lots where lot < now() - interval '31 days';
   select compacter_courbes();
   select classer_autres();
-  update presse set titre = null, source = null, url = null where lot < now() - interval '7 days' and titre is not null;
+  -- la source reste 30 jours (elle sert à compter une seule fois une source qui publie en rafale)
+  update presse set titre = null, url = null where lot < now() - interval '7 days' and titre is not null;
 $$;
 
 -- ───────────── Bandeau défilant : les titres qui bougent le plus, avec l'article qui les fait bouger ─────────────

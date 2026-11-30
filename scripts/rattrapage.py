@@ -145,7 +145,7 @@ def rejouer(titres, fichiers):
     pts = [dict() for _ in range(n_t)]
 
     def lots():
-        lot, vol, hits = None, 0, None
+        lot, vol, hits, vus_lot = None, 0, None, set()
         for c in fichiers:
             with gzip.open(c, "rt", encoding="utf-8") as f:
                 for ligne in f:
@@ -155,13 +155,14 @@ def rejouer(titres, fichiers):
                     if p[0] != lot:
                         if lot is not None:
                             yield lot, vol, hits
-                        lot, vol, hits = p[0], 0, defaultdict(int)
+                        lot, vol, hits, vus_lot = p[0], 0, defaultdict(int), set()
                     vol += 1
                     trouves = set()
                     for _, ids in auto.iter(norm(p[3])):
                         trouves.update(ids)
-                    for i in trouves:
-                        hits[i] += 1
+                    for i in trouves:            # une source compte une seule fois par quart d'heure
+                        if (i, p[1]) not in vus_lot:
+                            vus_lot.add((i, p[1])); hits[i] += 1
         if lot is not None:
             yield lot, vol, hits
 
