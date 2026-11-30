@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 30/11/2026 (historique par plans de site : 8 nouveaux médias, plans par semaine ou par année).
+Dernière mise à jour : 30/11/2026 (historique des 8 nouveaux médias injecté ; recalcul 120 mots par passage).
 
 ---
 
@@ -98,7 +98,7 @@ GitHub Actions rss.yml ── scripts/rss.py ── release « rss » (veille RS
 2. `collecte.py` : quarts d'heure manquants sur 30 jours, 60 max par passage.
 3. `cours.py` : calcule `site/cours.json` pour l'ancienne page publique, copie `page/*` dans `site/`.
 4. `presse.py` : envoi à Supabase (y compris les **lots arrivés en retard**, plus anciens que le dernier lot de
-   Supabase : ils sont envoyés, puis **tous les mots** sont marqués `a_recalculer` et recalculés sur 31 jours, 40 par
+   Supabase : ils sont envoyés, puis **tous les mots** sont marqués `a_recalculer` et recalculés sur 31 jours, 120 par
    passage) + recalcul des cours (par paquets de 20 mots) + `nettoyer_presse()`
    + pré-remplissage des mots de `depart.json` pas encore cotés.
 5. `alertes.py` (continue-on-error) : `executer_ordres_auto`, `verifier_tous_badges`, notifications.
@@ -196,7 +196,7 @@ Par quart d'heure (lot) : `d = 0,5^(1/240)` (le poids d'un article est divisé p
   -al ↔ -aux/-ale(s) ; appliqué à la création (`coter`, `creer_titre`) et une fois aux mots existants (sauf variante
   déjà prise par un autre mot). **Synonymes** modifiables par l'admin (écran Admin → « Synonymes d'un mot »,
   `admin_synonymes`) → recalcul complet du mot sur 31 jours (`recalculer_titre`). Les mots marqués
-  `titres.a_recalculer` sont recalculés par `presse.py` (40 par passage). Courbes de plus de 31 jours : non recalculées.
+  `titres.a_recalculer` sont recalculés par `presse.py` (120 par passage depuis le 30/11, ~2 000 mots). Courbes de plus de 31 jours : non recalculées.
 - `mentions24h` = couples (lot, site) distincts sur 24 h. `pourquoi` = 5 articles de 5 sites différents.
 - var24h / var1h calculées avec `prix_a` sur les courbes.
 
