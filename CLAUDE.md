@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 30/11/2026.
+Dernière mise à jour : 30/11/2026 (ajout du contrôle automatique de la fiche).
 
 ---
 
@@ -253,6 +253,11 @@ portefeuille, classement (`#e-ligue`), mon compte, fiche joueur, admin, calcul (
 
 - **Code** : dépôt cloné, commit + push sur `main` (pas de branche). Un push ne relance rien : pour
   publier la page tout de suite, lancer `gh workflow run collecte.yml --ref main`.
+- **Contrôle de la fiche** : à chaque push, `controle-fiche.yml` échoue si `supabase/`, `scripts/`,
+  `page/`, les workflows, `depart.json` ou `titres.json` changent sans que `CLAUDE.md` change.
+  Après chaque push, vérifier : `gh run list --workflow controle-fiche.yml --limit 1`. Croix rouge →
+  mettre la fiche à jour (même un simple changement de date « Dernière mise à jour » si rien de
+  fonctionnel n'a bougé, en le disant dans le message de commit).
 - **GitHub** : GraphQL est bloqué depuis les sessions Claude → utiliser l'API REST
   (`gh api repos/Edouardtworski/vibe-collecte/...`). Télécharger un fichier de release :
   `gh api repos/.../releases/assets/<id> -H "Accept: application/octet-stream"`.

@@ -1,0 +1,36 @@
+name: STRILLO · Contrôle de la fiche CLAUDE.md
+
+# Garde-fou : si un envoi modifie le jeu (code, base, tâches) sans mettre à jour CLAUDE.md,
+# ce contrôle échoue (croix rouge) et liste les fichiers concernés.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Le jeu a changé, la fiche aussi ?
+        env:
+          AVANT: ${{ github.event.before }}
+          APRES: ${{ github.sha }}
+        run: |
+          if [ -z "$AVANT" ] || ! git cat-file -e "$AVANT" 2>/dev/null || [ "$AVANT" = "0000000000000000000000000000000000000000" ]; then
+            AVANT="$APRES~1"
+          fi
+          changes=$(git diff --name-only "$AVANT" "$APRES")
+          echo "Fichiers modifiés :"; echo "$changes"
+          jeu=$(echo "$changes" | grep -E '^(supabase/|scripts/|page/|\.github/workflows/|depart\.json|titres\.json)' | grep -v 'controle-fiche.yml' || true)
+          if [ -n "$jeu" ] && ! echo "$changes" | grep -qx 'CLAUDE.md'; then
+            echo "::error title=CLAUDE.md pas à jour::Le jeu a changé sans mise à jour de CLAUDE.md : $(echo $jeu | tr '\n' ' ')"
+            echo "Mettre à jour CLAUDE.md (ou confirmer qu'aucune règle, formule, tâche ni fonctionnalité n'a changé," >> "$GITHUB_STEP_SUMMARY"
+            echo "et l'écrire dans CLAUDE.md sous « Dernière mise à jour »)." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          echo "OK : fiche à jour ou pas de changement du jeu."
