@@ -826,7 +826,7 @@ function pointerJour() {
   sb.rpc('pointer').then(r => {
     if (r.error || !r.data) return;
     moi.serie = r.data.serie; majSerie();
-    if (r.data.bonus) { dire(`🔥 +${r.data.bonus} pts pour ta visite du jour (jour ${r.data.jour} sur ${r.data.jours_bonus}).`); charger(); }
+    if (r.data.bonus) { dire(`🔥 Série de ${r.data.serie} jour${r.data.serie > 1 ? 's' : ''} : +${r.data.bonus} pts (${r.data.jours_payes} jour${r.data.jours_payes > 1 ? 's' : ''} payé${r.data.jours_payes > 1 ? 's' : ''} sur ${r.data.jours_bonus}).`); charger(); }
   });
 }
 function majSerie() {

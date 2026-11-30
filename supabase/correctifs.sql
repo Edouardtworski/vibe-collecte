@@ -6,22 +6,28 @@
 -- (D, le plancher à remontée progressive, est dans avancer_titre, univers.sql)
 
 -- ═════════════ A. Série de jours ═════════════
+-- +50 pts par jour de série (jours consécutifs) ; un jour manqué, la série repart au jour 1, les points
+-- déjà gagnés restent. Plafond : 30 jours payés sur toute la vie du joueur, soit 1 500 pts.
+alter table public.joueurs add column if not exists jours_bonus integer not null default 0;
 create or replace function public.pointer() returns json
 language plpgsql security definer set search_path = public as $$
 declare uid uuid := auth.uid(); jour date := (now() at time zone 'Europe/Paris')::date;
-        n int; b int := 0; neuf boolean; joues int;
+        n int; b int := 0; neuf boolean; deja int;
 begin
   if uid is null then return null; end if;
   insert into presences values (uid, jour) on conflict do nothing;
   get diagnostics n = row_count; neuf := n > 0;
-  select count(*) into joues from presences where joueur = uid;
-  if neuf and joues <= 30 then
-    b := 50;
-    update joueurs set solde = solde + b where id = uid;
+  select jours_bonus into deja from joueurs where id = uid;
+  if neuf and deja < 30 then
+    b := 50; deja := deja + 1;
+    update joueurs set solde = solde + b, jours_bonus = deja where id = uid;
   end if;
   perform verifier_badges(uid);
-  return json_build_object('serie', serie(uid), 'bonus', b, 'jour', joues, 'jours_bonus', 30);
+  return json_build_object('serie', serie(uid), 'bonus', b, 'jours_payes', deja, 'jours_bonus', 30);
 end $$;
+
+-- ═════════════ Réglage bêta : confirmation d'e-mail non exigée (passer à true pour l'activer) ═════════════
+create or replace function public.exige_email() returns boolean language sql immutable as $$ select false $$;
 
 -- ═════════════ B. Bonus joueurs visible mais non encaissable ═════════════
 -- Chaque position retient le bonus joueurs payé à l'achat (moyenne pondérée par la quantité).
@@ -30,13 +36,13 @@ end $$;
 -- après son achat ; suivre la foule coûte quand l'élan retombe. La presse reste la seule source de gain.
 alter table public.positions add column if not exists bonus_entree numeric not null default 0;
 
--- joueurs actifs : e-mail confirmé, inscrits depuis plus de 24 h, au moins 3 ordres sur 7 jours (2 au minimum)
+-- joueurs actifs : inscrits depuis plus de 24 h, au moins 3 ordres sur 7 jours (2 au minimum), e-mail confirmé si exigé
 create or replace function public.echelle_joueurs() returns numeric
 language sql stable security definer set search_path = public as $$
   select 3000 * sqrt(greatest(2, count(*)) / 2.0) from (
     select o.joueur from ordres o
       join joueurs j on j.id = o.joueur and j.cree_le < now() - interval '24 hours'
-      join auth.users u on u.id = o.joueur and u.email_confirmed_at is not null
+      join auth.users u on u.id = o.joueur and (not exige_email() or u.email_confirmed_at is not null)
     where o.cree_le > now() - interval '7 days'
     group by o.joueur having count(*) >= 3
   ) a
@@ -62,7 +68,7 @@ language plpgsql security definer set search_path = public as $$
 declare uid uuid := auth.uid(); px numeric; b numeric; s numeric; q numeric; nouveaux json;
 begin
   if uid is null then raise exception 'Connecte-toi pour jouer'; end if;
-  if not exists (select 1 from auth.users where id = uid and email_confirmed_at is not null) then
+  if exige_email() and not exists (select 1 from auth.users where id = uid and email_confirmed_at is not null) then
     raise exception 'Confirme d''abord ton adresse e-mail (clique sur le lien reçu) pour pouvoir investir.';
   end if;
   if not exists (select 1 from titres where titre = t and statut = 'actif') then
