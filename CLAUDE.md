@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 30/11/2026 (top 300 de chaque mois sur 12 mois : mots_annee.json ; courbes 40 mots/passage dans la collecte).
+Dernière mise à jour : 30/11/2026 (bilan de l'ajout des 12 mois, mots_reprise.json).
 
 ---
 
@@ -236,6 +236,10 @@ Par quart d'heure (lot) : `d = 0,5^(1/240)` (le poids d'un article est divisé p
   ceux cités ≥ 30 % du temps avec des mots de justice ou de drame (84) partent en attente, les autres sont cotés.
   `mots.yml` a son propre groupe de concurrence (`mots`) et rattrape les courbes d'un an à la fin ; dans la collecte,
   `rattrapage.py courbes --nouveaux` est plafonné à 40 mots par passage (`RATTRAPAGE_MAX`).
+  Bilan du 30/11 : 1 336 cotés + 210 en attente ; les 103 noms pré-triés bloqués par la règle « personne privée possible »
+  (peu cités ces 30 derniers jours) ont été remis en `actif` à la main ; 108 restent en attente (drame, justice) ;
+  5 mots en délai dépassé relancés via `mots_reprise.json`. Le jeu compte ~2 090 mots. Piège : l'API renvoie
+  1 000 lignes au plus, `courbes --nouveaux` traite donc 1 000 mots par exécution.
 - Mots **sensibles** exclus du FLASH, du top/flop, du gong, du bandeau et des notifications.
 
 ### 4.5 Série de jours et badges

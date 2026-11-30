@@ -1,0 +1,42 @@
+[
+{
+"nom": "Saint-Pierre-et-Miquelon",
+"articles": 133,
+"sites": 66,
+"drame": 0.0,
+"mois": "2026-09",
+"forcer": true
+},
+{
+"nom": "Tokyo",
+"articles": 132,
+"sites": 82,
+"drame": 0.2,
+"mois": "2026-08",
+"forcer": true
+},
+{
+"nom": "IGPN",
+"articles": 132,
+"sites": 41,
+"drame": 0.21,
+"mois": "2026-10",
+"attente": "Souvent cité avec des mots de justice ou de drame (37 % des titres sur l'année)"
+},
+{
+"nom": "Chicago",
+"articles": 86,
+"sites": 50,
+"drame": 0.01,
+"mois": "2025-12",
+"forcer": true
+},
+{
+"nom": "Heated Rivalry",
+"articles": 48,
+"sites": 30,
+"drame": 0.0,
+"mois": "2026-02",
+"forcer": true
+}
+]
