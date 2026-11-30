@@ -1810,13 +1810,14 @@ async function vAdmin() {
   $('ad-attente').innerHTML = $('ad-chiffres').innerHTML = '<div class="vide">Chargement…</div>';
   const [a, t] = await Promise.all([sb.rpc('mots_en_attente'), sb.rpc('tableau_bord')]);
   const mots = a.data || [];
-  $('ad-attente').innerHTML = mots.length ? mots.map(m => `<div class="bloc" style="margin-bottom:8px">
+  if (a.error) $('ad-attente').innerHTML = `<div class="vide">${esc(a.error.message)}</div>`;
+  else $('ad-attente').innerHTML = (mots.length && mots[0].total > mots.length ? `<div style="font-size:12.5px;color:var(--gris);margin-bottom:8px">${mots[0].total} mots en attente · les ${mots.length} plus anciens d'abord (la liste se complète après chaque décision)</div>` : '') + (mots.length ? mots.map(m => `<div class="bloc" style="margin-bottom:8px">
       <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><b>${esc(nom(m.titre))}</b><span class="q" style="font-family:var(--mono);font-size:10px;color:var(--gris)">par ${esc(m.par || '?')} · ${ilya(m.cree_le)}</span></div>
       <div style="font-size:13px;color:var(--down);margin:4px 0">${esc(m.motif || '')}</div>
       <div style="font-size:12px;color:var(--gris)">${m.stats.articles} article(s) sur 30 jours · ${Math.round(m.stats.drame * 100)} % sur un drame · ${m.stats.sources} source(s) sur 7 jours</div>
       ${(m.exemples || []).length ? `<ul style="font-size:12.5px;margin:6px 0;padding-left:18px">${m.exemples.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
       <div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="btn violet petit" data-ok="${esc(m.titre)}">Valider</button><button type="button" class="btn contour petit" data-non="${esc(m.titre)}">Refuser (liste noire)</button></div>
-    </div>`).join('') : '<div class="vide">Aucun mot en attente.</div>';
+    </div>`).join('') : '<div class="vide">Aucun mot en attente.</div>');
   $('ad-attente').querySelectorAll('[data-ok],[data-non]').forEach(b => b.onclick = async () => {
     const ok = !!b.dataset.ok, r = await sb.rpc('valider_mot', {t: b.dataset.ok || b.dataset.non, ok});
     dire(r.error ? r.error.message : ok ? 'Mot validé : il est jouable.' : 'Mot refusé et ajouté à la liste noire.'); vAdmin(); if (ok) charger();

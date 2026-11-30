@@ -9,3 +9,22 @@ create or replace view public.cotes as
   from public.cours c join public.titres t on t.titre = c.titre left join b on b.titre = c.titre
   where t.statut = 'actif';
 grant select on public.cotes to anon, authenticated;
+
+-- file de validation : avec plus de 100 mots en attente, le calcul des statistiques dépassait le délai de l'API.
+-- On renvoie les 15 plus anciens (le total est dans chaque ligne) ; l'écran Admin recharge après chaque décision.
+drop function if exists public.mots_en_attente();
+create or replace function public.mots_en_attente(n int default 15) returns json
+language plpgsql stable security definer set search_path = public as $$
+begin
+  if not est_admin() then raise exception 'Réservé à l''administrateur'; end if;
+  return (select coalesce(json_agg(x order by x.cree_le), '[]'::json) from (
+    select t.titre, t.motif, t.cree_le, j.pseudo as par, analyser_mot(t.titre) as stats,
+           (select count(*) from titres where statut = 'attente') as total,
+           (select json_agg(p.titre) from (select p.titre from presse p
+              where p.titre is not null and p.texte like any (array(select '%' || e || '%' from unnest(t.expressions) e))
+              order by p.lot desc limit 5) p) as exemples
+    from (select * from titres where statut = 'attente' order by cree_le, titre limit n) t
+    left join joueurs j on j.id = t.cree_par) x);
+end $$;
+revoke all on function public.mots_en_attente(int) from public, anon;
+grant execute on function public.mots_en_attente(int) to authenticated;

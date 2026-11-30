@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 30/11/2026 (vitesse : vue cotes allégée, pages lues en parallèle).
+Dernière mise à jour : 30/11/2026 (file de validation par 15, la liste complète dépassait le délai).
 
 ---
 
@@ -172,7 +172,7 @@ absent chez GDELT depuis plus de 6 h) ; `0` ancien format, redemandé s'il a moi
 | 11 | `sante.sql` | table `sante` (une ligne par passage GDELT, par relevé RSS, par alerte), `admin_sante`, `mes_annonces` étendu aux alertes |
 | 12 | `revente.sql` | revente automatique : colonne `ordres_auto.mode` (`pct` / `cours` / `pts`), `regler_auto(t, haut, bas, mode)`, `executer_ordres_auto` |
 | 13 | `decouverte.sql` | mots ajoutés automatiquement : colonne `titres.auto`, `coter_auto` (serveur), `admin_auto`, `admin_retirer_auto` |
-| 14 | `vitesse.sql` | vue `cotes` : bonus joueurs calculé seulement pour les mots ayant un ordre en 24 h (sinon prix = base) |
+| 14 | `vitesse.sql` | vue `cotes` : bonus joueurs calculé seulement pour les mots ayant un ordre en 24 h (sinon prix = base) ; `mots_en_attente(n = 15)` : les 15 plus anciens (champ `total`), la liste entière dépassait le délai de l'API |
 | 10 | `familles.sql` | familles de mots (`variantes`, `familles`), synonymes admin (`admin_mot`, `admin_synonymes`), `recalculer_titre` ; contient une mise à jour ponctuelle des mots existants (rejouable sans effet : seuls les mots qui changent sont touchés) |
 | — | `reprise_trou.sql` | correction ponctuelle **faite** le 30/11 — ne jamais rejouer |
 | — | `reprise_ordres.sql` | ordres passés pendant le trou de presse recalculés au prix corrigé, **fait** le 30/11 — ne jamais rejouer |
