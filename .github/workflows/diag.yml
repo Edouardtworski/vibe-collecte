@@ -7,18 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Test de la vérification Google Actualités sur quelques mots
-        run: |
-          cd scripts && python3 - <<'PY'
-          import urllib.parse
-          from rss import lire
-          from etude_rss import items
-          from presse import norm
-          from decouverte import GOOGLE, DRAME_JUSTICE
-          for mot in ["rsa 256", "rsa 2048", "cryptographie", "saintelyon", "factorisation", "jean dupontel inconnu"]:
-              its = items(lire(GOOGLE.format(q=urllib.parse.quote(mot))))
-              e = " " + mot + " "
-              bons = [(norm(i["titre"].rsplit(" - ", 1)[0]), i["titre"].rsplit(" - ", 1)[-1]) for i in its]
-              bons = [b for b in bons if e in b[0]]
-              print(f"TEST {mot}: {len(its)} résultats, {len(bons)} titres le citent, {len({s for _, s in bons})} sites")
-          PY
+      - name: Plans de site des nouveaux médias (historique possible ?)
+        env:
+          UA_NAVIGATEUR: "1"
+        run: python3 scripts/etude_sitemaps.py charentelibre.fr larepubliquedespyrenees.fr jhm.fr lamontagne.fr lanouvellerepublique.fr corsematin.com varmatin.com courrier-picard.fr paris-normandie.fr lunion.fr leberry.fr lyonne.fr lepopulaire.fr lemainelibre.fr presseocean.fr telerama.fr parismatch.com allocine.fr lesinrocks.com premiere.fr gala.fr voici.fr latribune.fr capital.fr footmercato.net sofoot.com eurosport.fr lemondeinformatique.fr korben.info usine-digitale.fr usinenouvelle.com publicsenat.fr lcp.fr
