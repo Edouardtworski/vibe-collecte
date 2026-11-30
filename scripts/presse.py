@@ -7,6 +7,12 @@
   3. appelle maj_titres() : chaque titre coté avance d'autant de lots (formule F6), et la presse
      de plus de 30 jours est effacée.
 
+Depuis le 30/11/2026, les articles de la veille RSS (32+ grands médias, release « rss ») s'ajoutent
+à ceux de GDELT : un article RSS vu à l'instant t entre dans le quart d'heure qui contient t. Un même
+article (même titre normalisé, même site) n'est compté qu'une fois sur 48 h, qu'il vienne du RSS ou de
+GDELT (GDELT capte souvent plus tard). Les reprises d'une même dépêche par des sites différents comptent
+toujours chacune.
+
 Le texte envoyé est le titre de l'article « normalisé » (minuscules, sans accents, mots séparés
 par une espace, une espace au début et à la fin), pour chercher un nom en mots entiers.
 Secrets requis : SUPABASE_URL, SUPABASE_SERVICE_KEY. Sans eux, le script ne fait rien.
@@ -17,6 +23,7 @@ import gzip
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 import unicodedata
@@ -27,6 +34,7 @@ from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 
 DATA = "donnees"
+RSS_DOSSIER = "rss_dl"
 LOT_PAR_ENVOI = 2000
 LIGATURES = str.maketrans({"œ": "oe", "æ": "ae", "ß": "ss", "’": " ", "'": " "})
 
@@ -35,6 +43,34 @@ def norm(s):
     s = unicodedata.normalize("NFD", s.lower().translate(LIGATURES))
     s = "".join(c for c in s if unicodedata.category(c) != "Mn")
     return " " + re.sub(r"[^a-z0-9]+", " ", s).strip() + " "
+
+
+def domaine(url):
+    h = (urllib.parse.urlparse(url).hostname or "").lower()
+    return h[4:] if h.startswith("www.") else h
+
+
+def charger_rss(jours):
+    """Articles de la veille RSS des jours donnés : {lot: [(texte, titre, site, url)]}."""
+    os.makedirs(RSS_DOSSIER, exist_ok=True)
+    par_lot = defaultdict(list)
+    for j in jours:
+        nom = f"rss-{j}.tsv.gz"
+        subprocess.run(["gh", "release", "download", "rss", "-p", nom, "-D", RSS_DOSSIER, "--clobber"],
+                       capture_output=True, text=True)
+        chemin = os.path.join(RSS_DOSSIER, nom)
+        if not os.path.exists(chemin):
+            continue
+        with gzip.open(chemin, "rt", encoding="utf-8") as f:
+            for ligne in f:
+                p = ligne.rstrip("\n").split("\t")
+                if len(p) < 5 or not p[0].isdigit() or not p[4].strip():
+                    continue
+                t = datetime.strptime(p[0], "%Y%m%d%H%M%S")
+                lot = t.replace(minute=t.minute - t.minute % 15, second=0).strftime("%Y%m%d%H%M%S")
+                site = domaine(p[3]) or p[2]
+                par_lot[lot].append((norm(p[4]), p[4].strip()[:300], site[:80], p[3][:500]))
+    return par_lot
 
 
 def iso(lot):
@@ -117,6 +153,40 @@ def main():
                     textes[p[0]].append((norm(p[3]), p[3].strip()[:300], p[1][:80], p[2][:500]))
     for l in en_retard:                         # restes d'un envoi interrompu
         sb.appel("DELETE", "/rest/v1/presse?lot=eq." + urllib.parse.quote(iso(l)), prefer="return=minimal")
+
+    # ajout des articles RSS : seulement dans les quarts d'heure déjà publiés par GDELT (ou marqués vides)
+    a_envoyer = {l for l in lots_connus if l > depuis_cle} | retard
+    if a_envoyer:
+        jours = sorted({datetime.strptime(l, "%Y%m%d%H%M%S").date().isoformat() for l in a_envoyer})
+        rss = charger_rss(jours)
+        n_rss = 0
+        for l in a_envoyer:
+            if rss.get(l):
+                textes[l].extend(rss[l]); n_rss += len(rss[l])
+        print(f"Veille RSS : {n_rss} articles ajoutés aux quarts d'heure à envoyer")
+        # un même article (titre normalisé + site) ne compte qu'une fois sur 48 h, quelle que soit la source
+        deja, k = set(), 0
+        limite = urllib.parse.quote((datetime.now(timezone.utc) - timedelta(hours=48)).isoformat())
+        while True:
+            page = sb.appel("GET", f"/rest/v1/presse?select=texte,source&order=id&limit=1000&offset={k}&lot=gt.{limite}"
+                                + ("&lot=lte." + urllib.parse.quote(depuis) if depuis else "")) or []
+            deja |= {(x["texte"], x["source"]) for x in page}
+            if len(page) < 1000:
+                break
+            k += 1000
+        retires = 0
+        for l in sorted(textes):
+            garde = []
+            for x in textes[l]:
+                cle_x = (x[0], x[2])
+                if cle_x in deja:
+                    retires += 1
+                    continue
+                deja.add(cle_x); garde.append(x)
+            textes[l] = garde
+        print(f"Doublons retirés (même titre, même site, 48 h) : {retires}")
+        for l in [l for l in textes if not textes[l]]:
+            del textes[l]
 
     nouveaux = sorted(textes)
     if not nouveaux:

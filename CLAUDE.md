@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 30/11/2026 (lots GDELT arrivés en retard : envoyés puis recalcul complet).
+Dernière mise à jour : 30/11/2026 (bascule : le RSS alimente les cours avec GDELT).
 
 ---
 
@@ -80,8 +80,9 @@ GitHub Actions  collecte.yml  (déclenché toutes les 15 min)
    ▼
 Supabase (PostgreSQL + Auth + Realtime + Storage)  ◄──  page/jouer.html (appli web, installable)
 
-En parallèle, sans effet sur les cours :
-GitHub Actions rss.yml ── scripts/rss.py ── release « rss » (veille RSS de 32 médias, toutes les 5 min)
+En parallèle :
+GitHub Actions rss.yml ── scripts/rss.py ── release « rss » (veille RSS des grands médias, toutes les 5 min)
+   └─ lue par presse.py : les articles RSS entrent dans les cours avec ceux de GDELT (sans doublons)
 ```
 
 ### 2.1 Déclenchement
@@ -286,7 +287,14 @@ portefeuille, classement (`#e-ligue`), mon compte, fiche joueur, admin, calcul (
 
 ---
 
-## 6. Veille RSS (en parallèle, sans effet sur les cours)
+## 6. Veille RSS — alimente les cours depuis le 30/11/2026 (avec GDELT)
+
+- **Décision d'Eddy du 30/11** : RSS + GDELT, rythme des cours inchangé (15 min). `presse.py` télécharge les
+  fichiers `rss-AAAA-MM-JJ.tsv.gz` des jours concernés et ajoute chaque article RSS au quart d'heure qui contient
+  son heure de relevé (`vu`), **seulement pour les quarts d'heure déjà publiés par GDELT** (ou marqués vides).
+  Site = domaine de l'adresse (comme GDELT). **Doublons** : un même couple (titre normalisé, site) n'est compté
+  qu'une fois sur 48 h, quelle que soit la source (requête sur `presse` des 48 h). Les reprises d'une dépêche
+  par des sites différents comptent toujours (décision « dépêches reprises : inchangées »).
 
 - `rss.yml` tourne ~340 min puis se relance lui-même ; `collecte.yml` le relance s'il est arrêté.
 - `scripts/rss.py` relève **32 flux** toutes les 5 min (plusieurs adresses par média, la première qui
@@ -295,8 +303,7 @@ portefeuille, classement (`#e-ligue`), mon compte, fiche joueur, admin, calcul (
 - Flux sans adresse qui marche à ce jour : Les Échos, Le Point, RTL, Sud Ouest (à trouver).
 - Étude ponctuelle : `etude-rss.yml` / `scripts/etude_rss.py` (rapport imprimé dans le journal entre
   `RAPPORT-DEBUT` et `RAPPORT-FIN`).
-- **Prochaine étape** (vers le 7/12/2026) : comparer GDELT seul vs GDELT + RSS sur une semaine, puis
-  proposer à Eddy la bascule (les flux RSS alimenteraient alors les cours).
+- Recoupement mesuré le 30/11 : GDELT ne captait que ~16 % des titres des grands médias → bascule avancée.
 
 ---
 

@@ -44,6 +44,7 @@ jobs:
           cp page/* site/
       - name: Envoyer la presse au jeu et recalculer les cours (Supabase)
         env:
+          GH_TOKEN: ${{ github.token }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: python3 scripts/presse.py
