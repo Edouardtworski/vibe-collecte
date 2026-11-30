@@ -1,0 +1,25 @@
+name: STRILLO · Veille de santé (toutes les 30 min)
+
+# Vérifie, indépendamment de la collecte, que GDELT et la veille RSS arrivent bien ;
+# prévient l'administrateur sinon (scripts/sante.py). Utile surtout si la collecte s'arrête.
+on:
+  schedule:
+    - cron: "11,41 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sante:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vérifier la collecte
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          pip install -q pywebpush
+          python3 scripts/sante.py

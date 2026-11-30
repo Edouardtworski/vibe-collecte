@@ -56,6 +56,13 @@ jobs:
         run: |
           pip install -q pywebpush
           python3 scripts/alertes.py
+      - name: Santé de la collecte (alertes à l'administrateur)
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python3 scripts/sante.py
       - name: Courbes d'un an des nouveaux titres (archive)
         continue-on-error: true
         timeout-minutes: 10

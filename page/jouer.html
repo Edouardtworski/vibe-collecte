@@ -858,6 +858,8 @@ body.sombre .majb b{color:var(--lime)}
       <button type="button" class="retour" data-retour aria-label="Retour"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><polyline points="14,5 7,12 14,19"/></svg></button>
       <div style="font-family:var(--titre);font-weight:800;font-size:22px">Administration</div>
     </div>
+    <div class="rub">SANTÉ DE LA COLLECTE</div>
+    <div id="ad-sante"></div>
     <div class="rub">MOTS EN ATTENTE DE VALIDATION</div>
     <div id="ad-attente"></div>
     <div class="rub">TABLEAU DE BORD</div>
@@ -1027,7 +1029,7 @@ async function charger() {
   moi.pseudo = j.data?.pseudo; moi.solde = Number(j.data?.solde ?? 0); moi.avatar = j.data?.avatar; moi.cree_le = j.data?.cree_le; moi.masque = !!j.data?.masque; moi.admin = !!j.data?.admin;
   $('n-av').innerHTML = avatar(moi.avatar, moi.pseudo);
   brancherChat(); majOngletFil();
-  if (!charger.annonces) { charger.annonces = true; sb.rpc('mes_annonces').then(r => (r.data || []).forEach((a, i) => setTimeout(() => dire('✅ ' + a.texte), 1500 + i * 4200))); }
+  if (!charger.annonces) { charger.annonces = true; sb.rpc('mes_annonces').then(r => (r.data || []).forEach((a, i) => setTimeout(() => dire((a.type === 'sante' ? '⚠️ ' : '✅ ') + a.texte), 1500 + i * 4200))); }
   moi.valeur = porte.reduce((s, x) => s + Number(x.valeur), 0); moi.total = moi.solde + moi.valeur;
   histo = {}; mini = {};
   if (ecranCourant() !== 'ordre' || !afficher.dernier) afficher();       // ne pas effacer un montant en cours de saisie
@@ -1700,7 +1702,36 @@ $('ad-syn-f').onsubmit = async e => {
   if (!r.data) { synMot = null; $('ad-syn-r').innerHTML = '<div class="vide">Mot introuvable : il doit d’abord être coté (recherche du jeu).</div>'; return; }
   synMot = r.data; synMot.expressions = synMot.expressions || []; rendreSyn();
 };
+async function vSante() {
+  const z = $('ad-sante'); z.innerHTML = '<div class="vide">Chargement…</div>';
+  const r = await sb.rpc('admin_sante'); if (r.error) { z.innerHTML = `<div class="vide">${esc(r.error.message)}</div>`; return; }
+  const d = r.data, now = new Date(d.maintenant).getTime();
+  const min = t => t ? Math.round((now - new Date(t).getTime()) / 60000) : null;
+  const feu = (m, ok, moyen) => m == null ? '⚪' : m <= ok ? '🟢' : m <= moyen ? '🟠' : '🔴';
+  const duree = m => m == null ? 'jamais' : m < 60 ? `il y a ${m} min` : `il y a ${(m / 60).toFixed(1).replace('.', ',')} h`;
+  const mL = min(d.gdelt_dernier_lot), mP = min(d.gdelt_dernier_passage), mR = min(d.rss_dernier_releve);
+  const pannes = d.rss_flux_en_panne || [], rc = d.rss_recoupement;
+  const ligne = (f, t, s) => `<div style="display:flex;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--trait)"><span>${f}</span><b style="flex:0 0 150px;font-size:13.5px">${t}</b><span style="font-size:13px;color:var(--gris)">${s}</span></div>`;
+  const ph = d.par_heure || [], mx = Math.max(1, ...ph.map(x => Math.max(x.gdelt, x.rss)));
+  const barres = ph.map(x => { const h = new Date(x.h).getHours(); return `<div title="${h} h : GDELT ${x.gdelt} titres (${x.lots}/4 quarts d'heure) · RSS ${x.rss} articles" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0">
+      <div style="height:90px;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:1px">
+        <i style="width:42%;height:${Math.round(x.gdelt / mx * 100)}%;background:${x.lots < 4 && x.lots > 0 ? '#E9A23B' : x.lots === 0 ? '#CE2F4C' : '#6D4AFF'};border-radius:2px 2px 0 0;min-height:${x.gdelt ? 2 : 0}px"></i>
+        <i style="width:42%;height:${Math.round(x.rss / mx * 100)}%;background:#0C8F57;border-radius:2px 2px 0 0;min-height:${x.rss ? 2 : 0}px"></i></div>
+      <span style="font-family:var(--mono);font-size:9px;color:var(--gris)">${h % 3 === 0 ? h + 'h' : ''}</span></div>`; }).join('');
+  const al = (d.alertes || []).map(a => `<div style="font-size:13px;padding:5px 0;border-bottom:1px solid var(--trait)">${a.niveau === 'critique' ? '🔴' : '🟠'} ${esc(a.texte)} <span style="font-family:var(--mono);font-size:10.5px;color:var(--gris)">${esc(ilya(a.le))}</span></div>`).join('');
+  z.innerHTML = `<div class="bloc">
+    ${ligne(feu(mL, 35, 60), 'GDELT', `dernier quart d'heure reçu ${duree(mL)} · ${d.gdelt_lots_24h} / 96 quarts d'heure sur 24 h`)}
+    ${ligne(feu(mP, 25, 40), 'Collecte (15 min)', `dernier passage ${duree(mP)}`)}
+    ${ligne(feu(mR, 25, 40), 'Veille RSS', `dernier relevé ${duree(mR)} · ${pannes.length ? pannes.length + ' flux en panne : ' + esc(pannes.join(', ')) : 'tous les flux répondent'}`)}
+    ${rc ? ligne('📊', 'Ce que GDELT rate', `sur ${rc.rss} articles des grands médias (RSS), GDELT n'en a capté que ${rc.trouves}, soit ${rc.pct} %`) : ''}
+    <h3 style="margin:14px 0 6px">PAR HEURE, SUR 24 H</h3>
+    <div style="display:flex;gap:2px;align-items:flex-end">${barres}</div>
+    <div style="display:flex;gap:14px;font-size:12px;color:var(--gris);margin-top:6px;flex-wrap:wrap"><span><i style="display:inline-block;width:10px;height:10px;background:#6D4AFF;border-radius:2px"></i> GDELT (titres)</span><span><i style="display:inline-block;width:10px;height:10px;background:#0C8F57;border-radius:2px"></i> RSS (articles)</span><span><i style="display:inline-block;width:10px;height:10px;background:#E9A23B;border-radius:2px"></i> heure incomplète</span><span><i style="display:inline-block;width:10px;height:10px;background:#CE2F4C;border-radius:2px"></i> rien reçu</span></div>
+    <h3 style="margin:14px 0 4px">ALERTES (3 DERNIERS JOURS)</h3>${al || '<div style="font-size:13px;color:var(--gris)">Aucune alerte.</div>'}
+  </div>`;
+}
 async function vAdminPlus() {
+  vSante();
   const [j, r, m] = await Promise.all([sb.rpc('admin_joueurs'), sb.rpc('admin_remarques'), sb.rpc('admin_moderation')]);
   const jour = d => d ? new Date(d).toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'}) : '—';
   const th = 'style="text-align:left;color:var(--gris);font-weight:600;padding:4px 6px;font-size:11px;font-family:var(--mono)"', td = 'style="padding:6px;border-top:1px solid var(--trait)"';

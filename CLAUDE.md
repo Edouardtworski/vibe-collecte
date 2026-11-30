@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 30/11/2026 (familles de mots et synonymes modifiables).
+Dernière mise à jour : 30/11/2026 (santé de la collecte : suivi GDELT/RSS dans l'Admin, alertes).
 
 ---
 
@@ -99,9 +99,21 @@ GitHub Actions rss.yml ── scripts/rss.py ── release « rss » (veille RS
 4. `presse.py` : envoi à Supabase + recalcul des cours (par paquets de 20 mots) + `nettoyer_presse()`
    + pré-remplissage des mots de `depart.json` pas encore cotés.
 5. `alertes.py` (continue-on-error) : `executer_ordres_auto`, `verifier_tous_badges`, notifications.
+5 bis. `sante.py` (continue-on-error) : vérifie la santé de la collecte et alerte l'admin (voir § 2.4).
 6. Courbes d'un an des nouveaux mots (continue-on-error) ; à 02 h UTC, `rattrapage.py archiver`.
 7. Relance de la veille RSS si elle ne tourne plus.
 8. Publication GitHub Pages (2 essais).
+
+### 2.4 Santé de la collecte et alertes
+- `presse.py` écrit une ligne `sante` (source `gdelt`) à chaque passage ; `rss.py` une ligne (source `rss`) toutes
+  les 15 min (nouveaux articles, flux en panne) et, toutes les heures, le **recoupement** : part des titres RSS
+  (vus depuis plus d'1 h) retrouvés dans les titres GDELT du jour. Le 30/11 : **~16 %** seulement.
+- `scripts/sante.py` (après chaque collecte + `veille-sante.yml`, GitHub, à :11 et :41, indépendant de cron-job.org)
+  alerte l'admin si : dernier quart d'heure GDELT > 60 min (critique) ; dernier passage de collecte > 40 min
+  (critique) ; < 7 quarts d'heure en 3 h ; veille RSS muette > 40 min ; ≥ 8 flux RSS en panne. Même alerte pas
+  répétée avant 3 h. Envoi : notification téléphone (si activée), bandeau dans le jeu (`mes_annonces`), écran Admin.
+- Écran Admin → « Santé de la collecte » : voyants, barres par heure sur 24 h (GDELT titres / RSS articles),
+  flux en panne, recoupement, alertes des 3 derniers jours.
 
 ### 2.3 Secrets et réglages GitHub
 - Secrets : `SUPABASE_URL`, `SUPABASE_SERVICE_KEY` (posés par Eddy).
@@ -153,6 +165,7 @@ absent chez GDELT depuis plus de 6 h) ; `0` ancien format, redemandé s'il a moi
 | 7 | `correctifs.sql` | décisions post-audits du 30/11 (série, bonus non encaissable, mots sensibles, mesures) |
 | 8 | `pression.sql` | effet joueurs : aller-retour neutre |
 | 9 | `admin.sql` | back-office (joueurs, remarques, modération du chat) + annonce des mots validés |
+| 11 | `sante.sql` | table `sante` (une ligne par passage GDELT, par relevé RSS, par alerte), `admin_sante`, `mes_annonces` étendu aux alertes |
 | 10 | `familles.sql` | familles de mots (`variantes`, `familles`), synonymes admin (`admin_mot`, `admin_synonymes`), `recalculer_titre` ; contient une mise à jour ponctuelle des mots existants (rejouable sans effet : seuls les mots qui changent sont touchés) |
 | — | `reprise_trou.sql` | correction ponctuelle **faite** le 30/11 — ne jamais rejouer |
 | — | `reprise_ordres.sql` | ordres passés pendant le trou de presse recalculés au prix corrigé, **fait** le 30/11 — ne jamais rejouer |
@@ -257,7 +270,7 @@ portefeuille, classement (`#e-ligue`), mon compte, fiche joueur, admin, calcul (
   attente pour l'admin), partage.
 - Compte : pseudo, photo, portefeuille masqué (option premium offerte en bêta), remarques à l'admin,
   suppression du compte.
-- Admin (Eddy, `jouer.html#admin`, lien aussi dans Mon compte) : file des mots en attente (Valider / Refuser),
+- Admin (Eddy, `jouer.html#admin`, lien aussi dans Mon compte) : **santé de la collecte** (§ 2.4), file des mots en attente (Valider / Refuser),
   tableau de bord (cohortes J1/J7/J30 via `tableau_bord`), **liste des joueurs** (e-mail, inscription, dernière
   visite, jours, ordres, valeur, notifications ; `admin_joueurs`), **remarques des joueurs** (`admin_remarques`),
   **modération du chat** (messages signalés ou masqués : Rétablir / Supprimer ; `admin_moderation`,

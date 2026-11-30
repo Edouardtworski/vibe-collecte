@@ -143,6 +143,15 @@ def main():
     sb.appel("POST", "/rest/v1/rpc/nettoyer_presse", {})
     print(f"{len(titres)} titres recalculés en {time.time() - t0:.0f} s.")
 
+    # santé : une ligne par passage (lue par l'écran Admin et par scripts/sante.py)
+    try:
+        sb.appel("POST", "/rest/v1/sante", {"source": "gdelt", "donnees": {
+            "lots_envoyes": len(nouveaux), "titres": n_lignes, "dernier_lot": iso(nouveaux[-1]) if nouveaux else depuis,
+            "duree_s": round(time.time() - t0)}}, prefer="return=minimal")
+        sb.appel("POST", "/rest/v1/rpc/nettoyer_sante", {})
+    except Exception as e:
+        print(f"Santé non enregistrée : {e}")
+
     # pré-remplissage : titres de depart.json pas encore cotés
     if os.path.exists("depart.json"):
         connus = {t["titre"] for t in titres}

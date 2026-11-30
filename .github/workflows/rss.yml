@@ -22,6 +22,8 @@ jobs:
       - name: Relever les flux toutes les 5 minutes
         env:
           GH_TOKEN: ${{ github.token }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: python3 scripts/rss.py 340
       - name: Se relancer
         if: always()

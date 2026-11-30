@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""Santé de la collecte : vérifie que GDELT et la veille RSS arrivent bien, et prévient l'administrateur.
+
+Lancé après chaque passage de collecte (collecte.yml) et, à part, toutes les 30 minutes par GitHub
+(veille-sante.yml), pour alerter même si la collecte elle-même s'est arrêtée.
+Une alerte identique n'est pas répétée avant 3 heures. Elle part en notification sur le téléphone de
+l'administrateur (s'il les a activées), en bandeau dans le jeu, et reste visible dans l'écran Admin.
+Secrets requis : SUPABASE_URL, SUPABASE_SERVICE_KEY.
+"""
+import json
+import os
+import sys
+from datetime import datetime, timezone
+
+sys.path.insert(0, os.path.dirname(__file__))
+from presse import Supabase                       # noqa: E402
+
+SUJET = "https://edouardtworski.github.io/vibe-collecte/"
+
+
+def age_min(sb, chemin, champ):
+    r = sb.appel("GET", chemin) or []
+    if not r or not r[0].get(champ):
+        return None
+    t = datetime.fromisoformat(r[0][champ].replace("Z", "+00:00"))
+    return (datetime.now(timezone.utc) - t).total_seconds() / 60
+
+
+def main():
+    url, cle = os.environ.get("SUPABASE_URL", ""), os.environ.get("SUPABASE_SERVICE_KEY", "")
+    if not url or not cle:
+        print("Supabase non configuré."); return
+    sb = Supabase(url, cle)
+    alertes = []          # (clé, niveau, texte)
+
+    a = age_min(sb, "/rest/v1/presse_lots?select=lot&order=lot.desc&limit=1", "lot")
+    if a is not None and a > 60:
+        alertes.append(("gdelt-retard", "critique", f"GDELT : aucun nouvel article depuis {a / 60:.1f} h. Les cours ne bougent plus."))
+    p = age_min(sb, "/rest/v1/sante?select=le&source=eq.gdelt&order=le.desc&limit=1", "le")
+    if p is not None and p > 40:
+        alertes.append(("collecte-arretee", "critique", f"La collecte ne tourne plus depuis {round(p)} min (cron-job.org ou GitHub)."))
+    lots3h = sb.appel("GET", "/rest/v1/presse_lots?select=lot&volume=gt.0&lot=gt."
+                      + datetime.fromtimestamp(datetime.now(timezone.utc).timestamp() - 3 * 3600, timezone.utc).isoformat().replace("+", "%2B")) or []
+    if len(lots3h) < 7:
+        alertes.append(("gdelt-trous", "attention", f"GDELT : seulement {len(lots3h)} quarts d'heure reçus sur les 3 dernières heures (10 attendus)."))
+    r = age_min(sb, "/rest/v1/sante?select=le&source=eq.rss&order=le.desc&limit=1", "le")
+    if r is not None and r > 40:
+        alertes.append(("rss-arrete", "attention", f"Veille RSS arrêtée depuis {round(r)} min."))
+    dern = sb.appel("GET", "/rest/v1/sante?select=donnees&source=eq.rss&order=le.desc&limit=1") or []
+    pannes = (dern[0]["donnees"].get("pannes") or []) if dern else []
+    if len(pannes) >= 8:
+        alertes.append(("rss-pannes", "attention", f"Veille RSS : {len(pannes)} flux en panne ({', '.join(pannes[:6])}…)."))
+
+    # pas deux fois la même alerte en 3 h
+    recentes = sb.appel("GET", "/rest/v1/sante?select=donnees&source=eq.alerte&le=gt."
+                        + datetime.fromtimestamp(datetime.now(timezone.utc).timestamp() - 3 * 3600, timezone.utc).isoformat().replace("+", "%2B")) or []
+    deja = {x["donnees"].get("cle") for x in recentes}
+    nouvelles = [x for x in alertes if x[0] not in deja]
+    print(f"Santé : {len(alertes)} problème(s), {len(nouvelles)} nouvelle(s) alerte(s)")
+    if not nouvelles:
+        return
+    admins = [j["id"] for j in sb.appel("GET", "/rest/v1/joueurs?select=id&admin=eq.true") or []]
+    cles = sb.appel("GET", "/rest/v1/cles_push?select=privee&id=eq.1") or []
+    for cle_a, niveau, texte in nouvelles:
+        print("  " + texte)
+        sb.appel("POST", "/rest/v1/sante", {"source": "alerte", "donnees": {"cle": cle_a, "niveau": niveau, "texte": texte}},
+                 prefer="return=minimal")
+        for j in admins:
+            sb.appel("POST", "/rest/v1/notifications", {"joueur": j, "titre": None, "texte": texte, "type": "sante"},
+                     prefer="return=minimal")
+            if not cles:
+                continue
+            try:
+                from pywebpush import webpush
+            except ImportError:
+                continue
+            for ab in sb.appel("GET", "/rest/v1/abonnements_push?select=endpoint,p256dh,auth&joueur=eq." + j) or []:
+                try:
+                    webpush({"endpoint": ab["endpoint"], "keys": {"p256dh": ab["p256dh"], "auth": ab["auth"]}},
+                            json.dumps({"titre": ("🔴 " if niveau == "critique" else "🟠 ") + "STRILLO · collecte",
+                                        "texte": texte, "tag": "sante-" + cle_a, "url": "jouer.html?src=notif#admin"},
+                                       ensure_ascii=False),
+                            vapid_private_key=cles[0]["privee"], vapid_claims={"sub": SUJET}, ttl=3600)
+                except Exception as e:
+                    print(f"  envoi refusé : {str(e)[:80]}")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as e:
+        print(f"Santé en échec : {e}", file=sys.stderr)

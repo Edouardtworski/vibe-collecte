@@ -20,7 +20,7 @@ from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(__file__))
 from etude_rss import items                       # noqa: E402  (lecture RSS / Atom)
-from presse import norm                           # noqa: E402
+from presse import norm, Supabase                 # noqa: E402
 
 RELEASE = "rss"
 DOSSIER = "rss"
@@ -116,6 +116,28 @@ def deposer(jour, lignes):
         print(f"  dépôt en échec : {r.stderr[:200]}", flush=True)
 
 
+def supabase():
+    url, cle = os.environ.get("SUPABASE_URL", ""), os.environ.get("SUPABASE_SERVICE_KEY", "")
+    return Supabase(url, cle) if url and cle else None
+
+
+def recoupement(jour, lignes):
+    """Part des titres RSS (vus depuis plus d'une heure) que GDELT a aussi captés aujourd'hui."""
+    nom = f"titres-{jour}.tsv.gz"
+    gh("release", "download", "donnees", "-p", nom, "-D", DOSSIER, "--clobber")
+    chemin = os.path.join(DOSSIER, nom)
+    if not os.path.exists(chemin):
+        return None
+    with gzip.open(chemin, "rt", encoding="utf-8") as f:
+        gdelt = {norm(l.rstrip("\n").split("\t")[3]) for l in f if l.count("\t") >= 3}
+    limite = (datetime.now(timezone.utc).timestamp() - 3600)
+    vieux = [p for p in lignes if datetime.strptime(p[0], "%Y%m%d%H%M%S").replace(tzinfo=timezone.utc).timestamp() < limite]
+    if not vieux:
+        return None
+    trouves = sum(1 for p in vieux if norm(p[4]) in gdelt)
+    return {"rss": len(vieux), "trouves": trouves, "pct": round(100 * trouves / len(vieux))}
+
+
 def main():
     duree = int(sys.argv[1]) if len(sys.argv) > 1 else 345
     os.makedirs(DOSSIER, exist_ok=True)
@@ -123,6 +145,7 @@ def main():
         gh("release", "create", RELEASE, "--title", "Veille RSS",
            "--notes", "Titres des flux RSS des grands médias, relevés toutes les 5 minutes (mode parallèle, hors cours du jeu).")
     lignes, vus, modifies = {}, set(), set()
+    sb, depuis_sante, pannes_vues = supabase(), 0, []
     fin, tour = time.time() + duree * 60, 0
     while True:
         tour += 1
@@ -146,6 +169,8 @@ def main():
                     nouveaux += 1
         if nouveaux:
             modifies.add(jour)
+        depuis_sante += nouveaux
+        pannes_vues = [e.split(" : ")[0] for e in pannes]
         print(f"{vu} : +{nouveaux} articles ({len(lignes[jour])} aujourd'hui), {len(pannes)} flux en panne", flush=True)
         if tour == 1 and pannes:
             print("  pannes : " + " | ".join(pannes), flush=True)
@@ -154,6 +179,17 @@ def main():
             for j in sorted(modifies):
                 deposer(j, lignes)
             modifies.clear()
+            if sb:                                   # santé, toutes les 15 min (recoupement GDELT toutes les heures)
+                try:
+                    d = {"nouveaux": depuis_sante, "articles_jour": len(lignes[jour]), "pannes": [m for m in FLUX if m not in choisi]}
+                    if tour % (DEPOT_TOUS * 4) == 0:
+                        rc = recoupement(jour, lignes[jour])
+                        if rc:
+                            d["recoupement"] = rc
+                    sb.appel("POST", "/rest/v1/sante", {"source": "rss", "donnees": d}, prefer="return=minimal")
+                    depuis_sante = 0
+                except Exception as e:
+                    print(f"  santé non enregistrée : {e}", flush=True)
         if derniere:
             break
         time.sleep(max(0, PAS - (time.time() - t0)))
