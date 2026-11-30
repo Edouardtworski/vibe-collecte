@@ -1,0 +1,43 @@
+name: STRILLO · Historique RSS (plans de site) → cours
+
+# Lancé à la main. Reconstitue les articles des grands médias sur la période (plans de site), y ajoute
+# les articles de la veille RSS relevés avant la bascule, les injecte dans les quarts d'heure passés,
+# puis fait recalculer tous les mots. Sans risque de double compte : les adresses déjà connues sont ignorées.
+on:
+  workflow_dispatch:
+    inputs:
+      debut:
+        description: "Premier jour (AAAA-MM-JJ)"
+        default: "2026-10-31"
+      fin:
+        description: "Dernier jour (AAAA-MM-JJ)"
+        default: "2026-11-30"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collecte
+  cancel-in-progress: false
+
+jobs:
+  histo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Plans de site → histo/
+        run: python3 scripts/histo_rss.py extraire ${{ inputs.debut }} ${{ inputs.fin }}
+      - name: Fichiers de collecte et de veille RSS
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p donnees rss_dl
+          gh release download donnees -p "titres-*.tsv.gz" -D donnees --clobber
+          gh release download rss -p "rss-2*.tsv.gz" -D rss_dl --clobber || true
+          gh release upload rss histo/*.tsv.gz --clobber
+      - name: Injection dans le jeu
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python3 scripts/injecter_histo.py
