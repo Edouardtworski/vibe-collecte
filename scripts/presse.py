@@ -33,6 +33,9 @@ import urllib.request
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sources import exclu                         # noqa: E402  (sites écartés des cours, 1/12)
+
 DATA = "donnees"
 RSS_DOSSIER = "rss_dl"
 LOT_PAR_ENVOI = 2000
@@ -172,7 +175,7 @@ def main():
         with gzip.open(chemin, "rt", encoding="utf-8") as f:
             for ligne in f:
                 p = ligne.rstrip("\n").split("\t")
-                if len(p) >= 4 and p[0] in lots_connus and (p[0] > depuis_cle or p[0] in retard):
+                if len(p) >= 4 and p[0] in lots_connus and (p[0] > depuis_cle or p[0] in retard) and not exclu(p[1]):
                     textes[p[0]].append((norm(p[3]), p[3].strip()[:300], p[1][:80], p[2][:500]))
     for l in en_retard:                         # restes d'un envoi interrompu
         sb.appel("DELETE", "/rest/v1/presse?lot=eq." + urllib.parse.quote(iso(l)), prefer="return=minimal")

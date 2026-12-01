@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 01/12/2026 (Marché : onglets Les + cotés / Top / Flop, 6 h / 24 h).
+Dernière mise à jour : 01/12/2026 (sites écartés des cours : `scripts/sources.py`).
 
 ---
 
@@ -198,6 +198,11 @@ Par quart d'heure (lot) : `d = 0,5^(1/240)` (le poids d'un article est divisé p
   déjà prise par un autre mot). **Synonymes** modifiables par l'admin (écran Admin → « Synonymes d'un mot »,
   `admin_synonymes`) → recalcul complet du mot sur 31 jours (`recalculer_titre`). Les mots marqués
   `titres.a_recalculer` sont recalculés par `presse.py` (40 par passage ; 120 a saturé la base le 1/12). Courbes de plus de 31 jours : non recalculées.
+- **Sites écartés** (décision d'Eddy du 1/12) : `scripts/sources.py` (`EXCLUS`, `exclu(site)`, sous-domaines compris) —
+  propagande d'État (Syrie, Chine, Vietnam, Cambodge, Sputnik…), sites douteux (contenus fabriqués ou publicitaires,
+  fausses informations : worldtechtoday, francenetinfos, FranceSoir, Breizh-Info, AgoraVox…), pas de l'info (prénoms,
+  communiqués, boutiques) ; ~3 % des titres GDELT. Filtrés à la lecture par `presse.py` et `rattrapage.py` ; les fichiers
+  bruts GDELT restent complets. Ajouter un site = l'ajouter à `EXCLUS`.
 - `mentions24h` = couples (lot, site) distincts sur 24 h. `pourquoi` = 5 articles de 5 sites différents.
 - var24h / var1h calculées avec `prix_a` sur les courbes ; **var6h** (table `cours`) par le déclencheur `cours_var6h` (`six.sql`).
 

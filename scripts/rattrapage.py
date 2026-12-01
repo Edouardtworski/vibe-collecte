@@ -35,6 +35,7 @@ from datetime import date, datetime, timedelta, timezone
 sys.path.insert(0, os.path.dirname(__file__))
 from collecte import lire_lot                      # noqa: E402  (même lecture que la collecte)
 from presse import norm, Supabase                  # noqa: E402
+from sources import exclu                          # noqa: E402
 
 ARCHIVE = "archive"
 RELEASE_ARCHIVE = "archive"
@@ -150,7 +151,7 @@ def rejouer(titres, fichiers):
             with gzip.open(c, "rt", encoding="utf-8") as f:
                 for ligne in f:
                     p = ligne.rstrip("\n").split("\t")
-                    if len(p) < 4:
+                    if len(p) < 4 or exclu(p[1]):
                         continue
                     if p[0] != lot:
                         if lot is not None:
