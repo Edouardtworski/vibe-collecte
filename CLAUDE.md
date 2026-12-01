@@ -327,9 +327,12 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
   score = mentions 24 h × (0,1 + hausse 24 h bornée à 300 %), mots sensibles exclus ; « L'essentiel » = 3 sujets (≥ 10 mentions),
   puis 2 sujets par rubrique (≥ 5 mentions) ; un sujet dont l'article principal est déjà montré est sauté. Articles : 12 sites
   au plus par sujet, 18 h (36 h si trop peu), presse de référence d'abord (copie de `rang_media` dans `revue.py`, à garder identique).
-  Page : **onglet « Revue »** de la barre du bas (2e bouton ; décision d'Eddy : la carte en haut du Marché surchargeait) → écran `#e-revue`
-  (`vRevue` : éditions des derniers jours, L'essentiel, rubriques, 3 titres par sujet cliquables vers la source, « + » pour
-  investir, partage WhatsApp). **Roue ⚙️** (`revueReglages`) : « Sélection STRILLO » (par défaut) ou « Mes journaux » (liste
+  Page : **onglet « Revue »** de la barre du bas (4e bouton, après Portefeuille ; décision d'Eddy : la carte en haut du Marché
+  surchargeait) → écran `#e-revue` (`vRevue`). **Mise en page de journal** (décision d'Eddy : « plus information que trading,
+  plus officielle que jeu ») : police à empattements Newsreader, titre « La Revue de presse », double filet, édition et date,
+  onglets des éditions, sections « À la une » puis rubriques ; par sujet : surtitre rouge (nom du mot, touche → fiche),
+  grand titre du meilleur article, journal en italique, « à lire aussi » ; **ni cours, ni variation, ni bouton « + »** ;
+  fin d'édition ❦ + partage WhatsApp. **Roue ⚙️** (`revueReglages`) : « Sélection STRILLO » (par défaut) ou « Mes journaux » (liste
   `JOURNAUX`, mémorisé dans le téléphone `strillo-journaux`) ; si aucun journal choisi n'en parle → meilleur article d'un
   autre titre. **Partenaire sponsorisé** prévu (`donnees.partenaire = {s: domaine, nom}`, vide pendant la bêta) : son article
   est toujours ajouté avec le badge jaune « SPONSORISÉ » (obligatoire : publicité reconnaissable) ; ne change jamais ni les
@@ -365,7 +368,7 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
 - Ordres : achat et vente sur un même écran (champ libre + montants rapides), revente automatique
   (seuil haut/bas, au choix **en %** de l'investi, **au cours du mot** ou **en valeur de la position en pts** — décision d'Eddy du 30/11), portefeuille dépliable par achat.
 - **Barre du bas** (1/12, décision d'Eddy : toujours visible une fois connecté, écrans d'ordre et de confirmation compris) :
-  Marché, Revue, Classement, Portefeuille, Chat, Mon compte (`ECRANS_NAV`).
+  Marché, Classement, Portefeuille, Revue, Chat, Mon compte (`ECRANS_NAV`).
 - Social : fil des ordres allégé avec réactions ; **chat = bouton « Chat » de la barre du bas** (pastille rouge des
   messages non lus, écran `#e-chat`, le même `#m-chat` déplacé par `cibleChat`) — décision d'Eddy du 30/11 (« solution 1 »),
   l'onglet Chat à côté du fil des ordres est supprimé ; bouton masqué ≥ 1320 px (chat déjà visible) ; chat général (500 caractères,
