@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 01/12/2026 (121 mots surtout étrangers retirés).
+Dernière mise à jour : 01/12/2026 (liste Admin des mots ajoutés : sans les ajouts en masse, `masse.sql`).
 
 ---
 
@@ -174,6 +174,7 @@ absent chez GDELT depuis plus de 6 h) ; `0` ancien format, redemandé s'il a moi
 | 13 | `decouverte.sql` | mots ajoutés automatiquement : colonne `titres.auto`, `coter_auto` (serveur), `admin_auto`, `admin_retirer_auto` |
 | 14 | `vitesse.sql` | vue `cotes` : bonus joueurs calculé seulement pour les mots ayant un ordre en 24 h (sinon prix = base) ; `nettoyer_presse` allégé + `menage_heure` (courbes, catégories ; passage de :00 seulement) ; `mots_en_attente(n = 15)` : les 15 plus anciens (champ `total`), la liste entière dépassait le délai de l'API ; `analyser_mot` réécrit (recherche par l'index trigramme expression par expression : ~10 s → 0,2 s pour un mot rare) |
 | 15 | `six.sql` | variation sur 6 h : colonne `cours.var6h`, déclencheur `cours_var6h` (sans toucher `avancer_titre`), vue `cotes` avec `var6h` à la fin |
+| 16 | `masse.sql` | colonne `titres.en_masse` (mots ajoutés par liste, `decouverte.py liste`) ; `admin_auto` ne montre plus que les mots repérés chaque heure |
 | 10 | `familles.sql` | familles de mots (`variantes`, `familles`), synonymes admin (`admin_mot`, `admin_synonymes`), `recalculer_titre` ; contient une mise à jour ponctuelle des mots existants (rejouable sans effet : seuls les mots qui changent sont touchés) |
 | — | `reprise_trou.sql` | correction ponctuelle **faite** le 30/11 — ne jamais rejouer |
 | — | `reprise_ordres.sql` | ordres passés pendant le trou de presse recalculés au prix corrigé, **fait** le 30/11 — ne jamais rejouer |
@@ -235,7 +236,8 @@ Par quart d'heure (lot) : `d = 0,5^(1/240)` (le poids d'un article est divisé p
   des 24 h (`presse.titre`), repère les noms propres / sigles en capitales (sans prénoms seuls, médias, départements,
   régions, mots génériques — listes `EXCLUS`, `PRENOMS`), cités par **≥ 8 sites** en 24 h et **≥ 2 ×** leur moyenne de sites
   par jour des 6 jours d'avant ; `coter_auto` (même admission qu'un mot de joueur, `titres.auto = true`, `cree_par` vide).
-  Garde-fou technique : 60 mots par passage. Admin → « Mots ajoutés automatiquement · 7 jours » : **Retirer** (statut
+  Garde-fou technique : 60 mots par passage. Admin → « Mots ajoutés automatiquement · 7 jours » (sans les ajouts en masse,
+  `titres.en_masse`, décision d'Eddy du 1/12) : **Retirer** (statut
   `refuse`, sans liste noire ; impossible si un joueur le détient). Liste ponctuelle validée par l'admin :
   `mots.yml` (à la main) → `decouverte.py liste mots_ajout.json`.
   Le 30/11 : `mots_ajout.json` = 300 noms/sujets les plus cités du mois (GDELT + RSS), ajoutés par ce flux (décision d'Eddy :

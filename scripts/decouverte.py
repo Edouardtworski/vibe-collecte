@@ -296,6 +296,11 @@ def liste(sb, chemin):
         except Exception as e:                        # un mot qui échoue n'arrête pas les autres
             etat, t = "erreur", str(e)[:120]
         bilan[etat] += 1
+        if etat in ("actif", "attente") and t:      # ajout en masse : pas dans la liste Admin des nouveautés (1/12)
+            try:
+                sb.appel("PATCH", "/rest/v1/titres?titre=eq." + urllib.parse.quote(t), {"en_masse": True}, prefer="return=minimal")
+            except Exception:
+                pass
         print(f"  {nom} → {etat} {t or ''}")
     print("Bilan :", dict(bilan))
 
