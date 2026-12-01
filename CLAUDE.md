@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 01/12/2026 (étude des mots surtout cités à l'étranger).
+Dernière mise à jour : 01/12/2026 (121 mots surtout étrangers retirés).
 
 ---
 
@@ -398,6 +398,8 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
   en-têtes de navigateur) ; `diag.yml` (lancé à la main) teste tous les flux de `rss.py` depuis une machine GitHub.
 - Étude ponctuelle (1/12) : `etude-etrangers.yml` / `scripts/etude_etrangers.py` — mots actifs dont la presse française pèse
   peu sur un an (part des mentions venant de sites gardés vs écartés par `sources.py`) ; rapport dans le journal, ne modifie rien.
+  Résultat du 1/12 : 310 mots à < 25 % de presse française ; décision d'Eddy : les **120** à moins de 20 articles français
+  en un an (+ N É, mot coupé) passés en `refuse` (aucun détenteur). Le jeu compte ~1 970 mots actifs.
 - Étude ponctuelle : `etude-rss.yml` / `scripts/etude_rss.py` (rapport imprimé dans le journal entre
   `RAPPORT-DEBUT` et `RAPPORT-FIN`).
 - Recoupement mesuré le 30/11 : GDELT ne captait que ~16 % des titres des grands médias → bascule avancée.
