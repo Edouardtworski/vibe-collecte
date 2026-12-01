@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 01/12/2026 (page rafraîchie moins souvent : 2 min, rien en arrière-plan).
+Dernière mise à jour : 01/12/2026 (`rapide.sql` : calcul des cours plus léger).
 
 ---
 
@@ -182,6 +182,7 @@ absent chez GDELT depuis plus de 6 h) ; `0` ancien format, redemandé s'il a moi
 | 15 | `six.sql` | variation sur 6 h : colonne `cours.var6h`, déclencheur `cours_var6h` (sans toucher `avancer_titre`), vue `cotes` avec `var6h` à la fin |
 | 16 | `masse.sql` | colonne `titres.en_masse` (mots ajoutés par liste, `decouverte.py liste`) ; `admin_auto` ne montre plus que les mots repérés chaque heure |
 | 17 | `taille.sql` | `taille_base()` (serveur seulement) pour l'alerte « base > 400 Mo » de `sante.py` |
+| 18 | `rapide.sql` | `avancer_titre` (F6 inchangée) : `mentions24h` = 0 sans relire 24 h de presse si aucune mention depuis 24 h — remplace la version d'`univers.sql` |
 | 10 | `familles.sql` | familles de mots (`variantes`, `familles`), synonymes admin (`admin_mot`, `admin_synonymes`), `recalculer_titre` ; contient une mise à jour ponctuelle des mots existants (rejouable sans effet : seuls les mots qui changent sont touchés) |
 | — | `reprise_trou.sql` | correction ponctuelle **faite** le 30/11 — ne jamais rejouer |
 | — | `reprise_ordres.sql` | ordres passés pendant le trou de presse recalculés au prix corrigé, **fait** le 30/11 — ne jamais rejouer |
@@ -480,6 +481,9 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
   s'affichait déjà rempli (+20 % / −15 %) avec un bouton « Activer » juste au-dessus de « Voir la fiche » → un appui
   par erreur suffisait. → bloc fermé par défaut (bouton « ⏱ Programmer une revente automatique », `autoOuvert`),
   cases vides avec exemples en gris, bouton « Annuler ».
+- **Page lente pendant chaque mise à jour** (1/12, 4 à 6 s par écran) : `presse.py` occupait la base ~3 min par passage,
+  dont 138 s pour `avancer_titre` sur ~1 975 mots (recomptage de `mentions24h` sur 24 h de presse pour chaque mot).
+  → `rapide.sql` (0 direct si aucune mention depuis 24 h). Si on rejoue `univers.sql`, rejouer ensuite `rapide.sql`.
 - **Collision CSS** du chat (`.msg`, `.corps`) → classes `.cmsg` / `cm-*`.
 - **Gong à +0** → garde-fou si rien n'a changé.
 - **Filtre « drame » trop large** (termes de justice) → retirés ; seuils 0,25 / 0,35.
