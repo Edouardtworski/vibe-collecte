@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 30/11/2026 (piège : une exception annule aussi les écritures du même bloc).
+Dernière mise à jour : 01/12/2026 (base saturée le matin : redémarrage, recalcul ramené à 40 mots par passage).
 
 ---
 
@@ -98,7 +98,7 @@ GitHub Actions rss.yml ── scripts/rss.py ── release « rss » (veille RS
 2. `collecte.py` : quarts d'heure manquants sur 30 jours, 60 max par passage.
 3. `cours.py` : calcule `site/cours.json` pour l'ancienne page publique, copie `page/*` dans `site/`.
 4. `presse.py` : envoi à Supabase (y compris les **lots arrivés en retard**, plus anciens que le dernier lot de
-   Supabase : ils sont envoyés, puis **tous les mots** sont marqués `a_recalculer` et recalculés sur 31 jours, 120 par
+   Supabase : ils sont envoyés, puis **tous les mots** sont marqués `a_recalculer` et recalculés sur 31 jours, 40 par
    passage) + recalcul des cours (par paquets de 20 mots) + `nettoyer_presse()`
    + pré-remplissage des mots de `depart.json` pas encore cotés.
 5. `alertes.py` (continue-on-error) : `executer_ordres_auto`, `verifier_tous_badges`, notifications.
@@ -196,7 +196,7 @@ Par quart d'heure (lot) : `d = 0,5^(1/240)` (le poids d'un article est divisé p
   -al ↔ -aux/-ale(s) ; appliqué à la création (`coter`, `creer_titre`) et une fois aux mots existants (sauf variante
   déjà prise par un autre mot). **Synonymes** modifiables par l'admin (écran Admin → « Synonymes d'un mot »,
   `admin_synonymes`) → recalcul complet du mot sur 31 jours (`recalculer_titre`). Les mots marqués
-  `titres.a_recalculer` sont recalculés par `presse.py` (120 par passage depuis le 30/11, ~2 000 mots). Courbes de plus de 31 jours : non recalculées.
+  `titres.a_recalculer` sont recalculés par `presse.py` (40 par passage ; 120 a saturé la base le 1/12). Courbes de plus de 31 jours : non recalculées.
 - `mentions24h` = couples (lot, site) distincts sur 24 h. `pourquoi` = 5 articles de 5 sites différents.
 - var24h / var1h calculées avec `prix_a` sur les courbes.
 
@@ -425,6 +425,10 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
   Le 30/11, en passant à ~2 000 mots : `presse.py` ne recalculait que 1 000 mots et la page ne chargeait que 1 000
   cotes → lecture par pages (`presse.py`, `toutesCotes()` dans `jouer.html`). Toute nouvelle lecture d'une liste de
   mots doit être paginée (`limit`/`offset` ou `.range`).
+- **Base saturée** (1/12, nuit → 7 h) : après le passage à ~2 090 mots, 124 médias, l'injection d'historique et le
+  recalcul complet à 120 mots par passage, la petite base gratuite (NANO) ne répondait plus (page blanche, API en délai
+  dépassé, tableau de bord muet). → collecte mise en pause (workflows désactivés), projet redémarré depuis le tableau de
+  bord (accord d'Eddy), recalcul ramené à 40 mots par passage.
 - **Ménage trop lourd** (30/11, 22 h 45 UTC) : avec ~2 000 mots, `nettoyer_presse` (courbes + catégories) dépassait le
   délai ; l'erreur faisait sauter la ligne de santé → voyant « Collecte » orange alors que les cours avançaient.
   → `menage_heure` séparé, appel protégé (`try`) dans `presse.py`.
