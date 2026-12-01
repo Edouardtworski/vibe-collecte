@@ -1087,7 +1087,7 @@ async function charger() {
 }
 
 // ───── Série de jours joués (bonus versé une fois par jour) ─────
-let autos = [], pointe = false, modeAuto = {}, brouillonAuto = {};
+let autos = [], pointe = false, modeAuto = {}, brouillonAuto = {}, autoOuvert = {};
 function pointerJour() {
   if (pointe || !moi) return; pointe = true;
   sb.rpc('noter', {p_type: 'ouverture'});
@@ -1669,6 +1669,8 @@ function vPorte() {
     const r = await sb.rpc('regler_auto', {t: b.dataset.aoff, p_haut: null, p_bas: null});
     if (r.error) return dire(r.error.message); dire('Revente automatique désactivée.'); charger();
   });
+  $('p-liste').querySelectorAll('[data-aopen]').forEach(b => b.onclick = () => { autoOuvert[b.dataset.aopen] = true; vPorte(); });
+  $('p-liste').querySelectorAll('[data-aclose]').forEach(b => b.onclick = () => { delete autoOuvert[b.dataset.aclose]; delete brouillonAuto[b.dataset.aclose]; vPorte(); });
   $('p-liste').querySelectorAll('[data-amode]').forEach(b => b.onclick = () => { modeAuto[b.dataset.at] = b.dataset.amode; delete brouillonAuto[b.dataset.at]; vPorte(); });
   $('p-liste').querySelectorAll('.auto input').forEach(i => i.oninput = () => {
     const z = i.closest('.auto'), t = z.querySelector('[data-aok]').dataset.aok;
@@ -1681,11 +1683,13 @@ function vPorte() {
 
 function blocAuto(p) {
   const a = autos.find(x => x.titre === p.titre), pv = p.valeur / p.investi - 1;
+  // 1/12 : rien n'est proposé d'office (un « Activer » touché par erreur avec des seuils pré-remplis avait revendu LÉON MARCHAND)
+  if (!a && !autoOuvert[p.titre] && !brouillonAuto[p.titre]) return `<button type="button" class="btn contour" style="min-height:38px;font-size:13px;margin-top:4px" data-aopen="${esc(p.titre)}">⏱ Programmer une revente automatique</button>`;
   const m = modeAuto[p.titre] || (a && a.mode) || 'pct', meme = a && (a.mode || 'pct') === m;
   const px = Number(p.prix), val = Number(p.valeur), arr = x => Math.round(x);
   const def = {pct: [20, 15], cours: [arr(px * 1.2), arr(px * 0.85)], pts: [arr(val * 1.2), arr(val * 0.85)]}[m];
   const k = m === 'pct' ? 100 : 1;
-  let h = meme ? (a.haut != null ? arr(a.haut * k) : '') : def[0], b = meme ? (a.bas != null ? arr(a.bas * k) : '') : def[1];
+  let h = meme ? (a.haut != null ? arr(a.haut * k) : '') : '', b = meme ? (a.bas != null ? arr(a.bas * k) : '') : '';
   const br = brouillonAuto[p.titre]; if (br) { h = br.h; b = br.b; }
   const u = {pct: '%', cours: '', pts: 'pts'}[m];
   const lib = {pct: ['Si ça monte de', 'Si ça baisse de'], cours: ['Si le cours atteint', 'Si le cours tombe à'], pts: ['Si ma position vaut', 'Si elle tombe à']}[m];
@@ -1695,8 +1699,8 @@ function blocAuto(p) {
   const ch = (v, t) => `<button type="button" class="ach${m === v ? ' on' : ''}" data-amode="${v}" data-at="${esc(p.titre)}" aria-pressed="${m === v}">${t}</button>`;
   return `<div class="auto"><div class="auto-t">REVENTE AUTOMATIQUE${a ? ' · <b>ACTIVE</b>' : ''}</div>
     <div class="auto-m">${ch('pct', 'En %')}${ch('cours', 'Cours du mot')}${ch('pts', 'Valeur en pts')}</div>
-    <div class="auto-r"><label>${lib[0]} <input type="number" inputmode="numeric" data-ah min="1" value="${h}" aria-label="Seuil haut"> ${u}</label><label>${lib[1]} <input type="number" inputmode="numeric" data-ab min="1" value="${b}" aria-label="Seuil bas"> ${u}</label></div>
-    <div class="auto-b"><button type="button" class="btn violet petit" data-aok="${esc(p.titre)}">${a ? 'Modifier' : 'Activer'}</button>${a ? `<button type="button" class="lien" data-aoff="${esc(p.titre)}">Désactiver</button>` : ''}</div>
+    <div class="auto-r"><label>${lib[0]} <input type="number" inputmode="numeric" data-ah min="1" value="${h}" placeholder="ex. ${def[0]}" aria-label="Seuil haut"> ${u}</label><label>${lib[1]} <input type="number" inputmode="numeric" data-ab min="1" value="${b}" placeholder="ex. ${def[1]}" aria-label="Seuil bas"> ${u}</label></div>
+    <div class="auto-b"><button type="button" class="btn violet petit" data-aok="${esc(p.titre)}">${a ? 'Modifier' : 'Activer'}</button>${a ? `<button type="button" class="lien" data-aoff="${esc(p.titre)}">Désactiver</button>` : `<button type="button" class="lien" data-aclose="${esc(p.titre)}">Annuler</button>`}</div>
     <p class="auto-n">${note} Vérifié à chaque mise à jour des cours ; toute la position est revendue au cours du moment. Laisse une case vide pour ne régler qu'un seul seuil.</p></div>`;
 }
 

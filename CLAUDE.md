@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 01/12/2026 (France seulement ; noms coupés à la ponctuation dans `decouverte.py`).
+Dernière mise à jour : 01/12/2026 (revente auto : plus rien de pré-rempli, bloc fermé par défaut).
 
 ---
 
@@ -460,6 +460,10 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
   renvoyé en mode % (le mode n'était lu que dans le choix fait pendant la visite) → valeur refusée, rien enregistré ;
   en plus, le rafraîchissement de l'écran (chaque minute) effaçait ce qui était en cours de saisie. → mode repris du
   réglage existant (`autos`), saisie gardée dans `brouillonAuto`.
+- **Revente auto involontaire** (1/12, LÉON MARCHAND revendu sans qu'Eddy l'ait voulu) : le bloc de revente auto
+  s'affichait déjà rempli (+20 % / −15 %) avec un bouton « Activer » juste au-dessus de « Voir la fiche » → un appui
+  par erreur suffisait. → bloc fermé par défaut (bouton « ⏱ Programmer une revente automatique », `autoOuvert`),
+  cases vides avec exemples en gris, bouton « Annuler ».
 - **Collision CSS** du chat (`.msg`, `.corps`) → classes `.cmsg` / `cm-*`.
 - **Gong à +0** → garde-fou si rien n'a changé.
 - **Filtre « drame » trop large** (termes de justice) → retirés ; seuils 0,25 / 0,35.
