@@ -275,7 +275,10 @@ nav.onglets a{position:relative}
 .evt:last-child{border-bottom:0}
 .evt:hover{background:rgba(109,74,255,.05)}
 .evt .av{width:22px;height:22px;font-size:9px;flex:0 0 auto}
-.evt .tx{min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--gris)}
+.evt .tx{min-width:0;flex:1 1 auto;display:flex;align-items:baseline;gap:4px;white-space:nowrap;color:var(--gris)}
+.evt .tx>*{flex:0 0 auto}
+.evt .tx .ps{flex:0 3 auto;min-width:3ch;max-width:45%;overflow:hidden;text-overflow:ellipsis}
+.evt .tx .mo{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .evt .tx b{color:var(--encre, #191523);font-weight:600}
 .evt .mt{font-family:var(--mono);font-size:12px;font-weight:600}
 .evt .q{font-family:var(--mono);font-size:10px;color:var(--gris);white-space:nowrap}
@@ -1326,7 +1329,7 @@ async function fil(anime) {
     const inv = o.sens === 'investir';
     const reacs = ['🔥', '👏', '😬'].map(e => { const k = o.reactions?.[e] || 0;
       return `<button type="button" data-r="${e}" data-o="${o.id}" class="${k ? 'n' : ''}${o.ma_reaction === e ? ' mien' : ''}" aria-label="Réagir ${e}${k ? ', ' + k : ''}" aria-pressed="${o.ma_reaction === e}">${e}${k ? `<small>${k}</small>` : ''}</button>`; }).join('');
-    return `<div class="evt${neuf ? ' neuf' : ''}"><button type="button" class="evt-go" data-t="${esc(o.titre)}" aria-label="${esc(moiMeme ? 'Toi' : o.pseudo)} ${inv ? 'a investi' : 'a revendu'} ${fmt(o.montant)} sur ${esc(nom(o.titre))}"><span class="av">${avatar(o.avatar, o.pseudo)}</span><span class="tx"><b>${esc(moiMeme ? 'Toi' : o.pseudo)}</b> ${inv ? 'investit' : 'revend'} <span class="mt ${inv ? 'up' : 'down'}">${inv ? '+' : '−'}${fmt(o.montant)}</span> <b>${esc(nom(o.titre))}</b></span></button><span class="reacs">${reacs}</span><span class="q">${ilya(o.cree_le).replace('il y a ', '')}</span></div>`;
+    return `<div class="evt${neuf ? ' neuf' : ''}"><button type="button" class="evt-go" data-t="${esc(o.titre)}" aria-label="${esc(moiMeme ? 'Toi' : o.pseudo)} ${inv ? 'a investi' : 'a revendu'} ${fmt(o.montant)} sur ${esc(nom(o.titre))}"><span class="av">${avatar(o.avatar, o.pseudo)}</span><span class="tx"><b class="ps">${esc(moiMeme ? 'Toi' : o.pseudo)}</b><span>${inv ? 'investit' : 'revend'}</span><span class="mt ${inv ? 'up' : 'down'}">${inv ? '+' : '−'}${fmt(o.montant)}</span><b class="mo">${esc(nom(o.titre))}</b></span></button><span class="reacs">${reacs}</span><span class="q">${ilya(o.cree_le).replace('il y a ', '')}</span></div>`;
   }).join('');
   const nouveaux = anime && filVus && r.data.some(o => !filVus.has(cle(o)));
   filVus = new Set(r.data.map(cle));
