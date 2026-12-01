@@ -1,0 +1,18 @@
+name: STRILLO · Étude des vidéos courtes des médias (outil)
+on:
+  workflow_dispatch:
+    inputs:
+      comptes:
+        description: "Comptes YouTube (@nom sans @) séparés par des espaces (vide = liste par défaut)"
+        required: false
+        default: ""
+permissions:
+  contents: read
+jobs:
+  e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/etude_videos.py
+        env:
+          COMPTES: ${{ github.event.inputs.comptes }}
