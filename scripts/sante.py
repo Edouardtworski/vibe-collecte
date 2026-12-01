@@ -51,6 +51,13 @@ def main():
     if len(pannes) >= 8:
         alertes.append(("rss-pannes", "attention", f"Veille RSS : {len(pannes)} flux en panne ({', '.join(pannes[:6])}…)."))
 
+    try:                                    # offre gratuite Supabase : 500 Mo (alerte à 400 Mo, décision du 1/12)
+        taille = sb.appel("POST", "/rest/v1/rpc/taille_base", {})
+        if taille and int(taille) > 400 * 1024 * 1024:
+            alertes.append(("base-pleine", "attention", f"Base de données : {int(taille) / 1024 / 1024:.0f} Mo sur 500 Mo (offre gratuite)."))
+    except Exception as e:
+        print("taille de la base illisible :", e)
+
     # pas deux fois la même alerte en 3 h
     recentes = sb.appel("GET", "/rest/v1/sante?select=donnees&source=eq.alerte&le=gt."
                         + datetime.fromtimestamp(datetime.now(timezone.utc).timestamp() - 3 * 3600, timezone.utc).isoformat().replace("+", "%2B")) or []

@@ -1057,7 +1057,25 @@ function traduire(m) {
 $('b-deco').onclick = () => sb.auth.signOut();
 
 // ───── Données ─────
-async function toutesCotes() {          // l'API renvoie 1 000 lignes au plus : pages lues en même temps
+async function toutesCotes() {
+  // 1/12 : d'abord le fichier publié avec la page à chaque mise à jour (rapide, sans passer par la base),
+  // puis seulement les mots dont l'effet joueurs bouge en direct ; si le fichier manque ou date de plus de 40 min, la base.
+  try {
+    const ctl = new AbortController(), minuterie = setTimeout(() => ctl.abort(), 4000);
+    const f = await fetch('cotes.json?' + Math.floor(Date.now() / 60000), {signal: ctl.signal}).then(r => r.ok ? r.json() : null);
+    clearTimeout(minuterie);
+    if (f && f.cotes && f.cotes.length && Date.now() - new Date(f.genere) < 40 * 60e3) {
+      const vif = await sb.from('cotes').select('*').neq('joueurs', 0).limit(1000);
+      if (!vif.error) {
+        const m = new Map(f.cotes.map(c => [c.titre, c]));
+        for (const c of vif.data || []) m.set(c.titre, c);
+        return {data: [...m.values()]};
+      }
+    }
+  } catch (e) {}
+  return toutesCotesBase();
+}
+async function toutesCotesBase() {          // l'API renvoie 1 000 lignes au plus : pages lues en même temps
   const page = k => sb.from('cotes').select('*').order('titre').range(k, k + 999);
   const pages = await Promise.all([0, 1000, 2000].map(page));
   let out = [];

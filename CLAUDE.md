@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 01/12/2026 (liste Admin des mots ajoutés : sans les ajouts en masse, `masse.sql`).
+Dernière mise à jour : 01/12/2026 (cours en fichier `cotes.json` ; alerte base > 400 Mo).
 
 ---
 
@@ -104,6 +104,9 @@ GitHub Actions rss.yml ── scripts/rss.py ── release « rss » (veille RS
 5. `alertes.py` (continue-on-error) : `executer_ordres_auto`, `verifier_tous_badges`, notifications.
 5 ter. `decouverte.py` (continue-on-error, au passage de :00 seulement) : **mots qui montent** cotés automatiquement (§ 4.4).
 5 bis. `sante.py` (continue-on-error) : vérifie la santé de la collecte et alerte l'admin (voir § 2.4).
+5 quater. `cotes_fichier.py site/cotes.json` (continue-on-error) : **cours publiés en fichier** avec la page (décision d'Eddy
+   du 1/12). `toutesCotes()` dans `jouer.html` lit ce fichier, puis seulement les mots à effet joueurs non nul ; si le
+   fichier manque ou a plus de 40 min → lecture de la base par pages (`toutesCotesBase`).
 6. Courbes d'un an des nouveaux mots (continue-on-error) ; à 02 h UTC, `rattrapage.py archiver`.
 7. Relance de la veille RSS si elle ne tourne plus.
 8. Publication GitHub Pages (2 essais).
@@ -113,7 +116,7 @@ GitHub Actions rss.yml ── scripts/rss.py ── release « rss » (veille RS
   les 15 min (nouveaux articles, flux en panne) et, toutes les heures, le **recoupement** : part des titres RSS
   (vus depuis plus d'1 h) retrouvés dans les titres GDELT du jour. Le 30/11 : **~16 %** seulement.
 - `scripts/sante.py` (après chaque collecte + `veille-sante.yml`, GitHub, à :11 et :41, indépendant de cron-job.org)
-  alerte l'admin si : dernier quart d'heure GDELT > 60 min (critique) ; dernier passage de collecte > 40 min
+  alerte l'admin si : base > 400 Mo (`taille_base`, offre gratuite 500 Mo ; 225 Mo le 1/12) ; dernier quart d'heure GDELT > 60 min (critique) ; dernier passage de collecte > 40 min
   (critique) ; < 7 quarts d'heure en 3 h ; veille RSS muette > 40 min ; ≥ 8 flux RSS en panne. Même alerte pas
   répétée avant 3 h. Envoi : notification téléphone (si activée), bandeau dans le jeu (`mes_annonces`), écran Admin.
 - Écran Admin → « Santé de la collecte » : voyants, barres par heure sur 24 h (GDELT titres / RSS articles),
@@ -175,6 +178,7 @@ absent chez GDELT depuis plus de 6 h) ; `0` ancien format, redemandé s'il a moi
 | 14 | `vitesse.sql` | vue `cotes` : bonus joueurs calculé seulement pour les mots ayant un ordre en 24 h (sinon prix = base) ; `nettoyer_presse` allégé + `menage_heure` (courbes, catégories ; passage de :00 seulement) ; `mots_en_attente(n = 15)` : les 15 plus anciens (champ `total`), la liste entière dépassait le délai de l'API ; `analyser_mot` réécrit (recherche par l'index trigramme expression par expression : ~10 s → 0,2 s pour un mot rare) |
 | 15 | `six.sql` | variation sur 6 h : colonne `cours.var6h`, déclencheur `cours_var6h` (sans toucher `avancer_titre`), vue `cotes` avec `var6h` à la fin |
 | 16 | `masse.sql` | colonne `titres.en_masse` (mots ajoutés par liste, `decouverte.py liste`) ; `admin_auto` ne montre plus que les mots repérés chaque heure |
+| 17 | `taille.sql` | `taille_base()` (serveur seulement) pour l'alerte « base > 400 Mo » de `sante.py` |
 | 10 | `familles.sql` | familles de mots (`variantes`, `familles`), synonymes admin (`admin_mot`, `admin_synonymes`), `recalculer_titre` ; contient une mise à jour ponctuelle des mots existants (rejouable sans effet : seuls les mots qui changent sont touchés) |
 | — | `reprise_trou.sql` | correction ponctuelle **faite** le 30/11 — ne jamais rejouer |
 | — | `reprise_ordres.sql` | ordres passés pendant le trou de presse recalculés au prix corrigé, **fait** le 30/11 — ne jamais rejouer |

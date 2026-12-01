@@ -89,6 +89,12 @@ jobs:
           python3 scripts/decouverte.py verifier || true
           python3 scripts/decouverte.py google_attente site/google-attente.json || true
           if [ "$(date -u +%M)" -lt 15 ]; then python3 scripts/decouverte.py; fi
+      - name: Cours publiés en fichier avec la page (chargement rapide)
+        continue-on-error: true
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python3 scripts/cotes_fichier.py site/cotes.json
       - name: Courbes d'un an des nouveaux titres (archive)
         continue-on-error: true
         timeout-minutes: 10
