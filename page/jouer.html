@@ -168,6 +168,17 @@ figure svg{display:block;width:100%;height:auto}
 .periode{display:inline-flex;background:var(--blanc);border:1px solid var(--trait);border-radius:999px;padding:3px;gap:2px}
 .periode button{border:0;background:transparent;font:600 12px var(--mono);color:var(--gris);border-radius:999px;padding:6px 14px}
 .periode button[aria-pressed=true]{background:#191523;color:#fff}
+.plusc{background:var(--blanc);border:1px solid var(--trait);border-radius:16px;overflow:hidden}
+.plusc .pc-l{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:0;border-top:1px solid var(--trait);background:transparent;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.plusc .pc-l:first-child{border-top:0}
+.plusc .pc-r{font-family:var(--mono);font-size:11px;color:var(--gris);width:18px;text-align:right}
+.plusc .pc-n{flex:1;min-width:0;font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plusc .pc-c{font-family:var(--mono);font-weight:600;font-size:14px}
+.plusc .pc-v{font-family:var(--mono);font-size:11px;font-weight:600;width:60px;text-align:right}
+.plusc .pc-b{height:4px;border-radius:9px;background:#EFEAFF;margin-top:4px}
+.plusc .pc-b i{display:block;height:100%;border-radius:9px;background:var(--violet)}
+.plusc .pc-l.det .pc-n::after{content:" ●";color:var(--violet);font-size:10px}
+.plusc-note{font-size:11.5px;color:var(--gris);line-height:1.5;padding:8px 4px 0;margin:0}
 
 /* Tuiles top / flop */
 .tuiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
@@ -598,12 +609,13 @@ body.sombre .majb b{color:var(--lime)}
       <div style="display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-top:6px"><div id="m-rang" style="font-family:var(--mono);font-size:11px;color:var(--gris2)"></div><div id="m-serie" style="font-family:var(--mono);font-size:11px;color:#D9F24B"></div></div>
     </a>
     <div class="z-tops">
-    <div class="periode" role="group" aria-label="Période des variations"><button type="button" data-per="1h" aria-pressed="false">1 h</button><button type="button" data-per="24h" aria-pressed="true">24 h</button></div>
+    <div class="periode" role="group" aria-label="Période des variations"><button type="button" data-per="1h" aria-pressed="false">1 h</button><button type="button" data-per="24h" aria-pressed="true">24 h</button><button type="button" data-per="top" aria-pressed="false">Les + cotés</button></div>
     <div class="cats" role="group" aria-label="Catégorie"></div>
-    <div class="rub">ÇA MONTE · <span class="lper">24 H</span></div>
-    <div class="tuiles" id="m-monte"></div>
-    <div class="rub rouge">ÇA RETOMBE · <span class="lper">24 H</span></div>
-    <div class="tuiles" id="m-retombe"></div>
+    <div id="m-plus" hidden><div class="rub">LES + COTÉS · CE QUI OCCUPE LA PRESSE</div><div class="plusc" id="m-plus-l"></div><p class="plusc-note">Le cours suit la place du mot dans la presse, les articles récents pesant le plus (le poids d'un article est divisé par 2 tous les 2,5 jours) : c'est surtout la dernière semaine.</p></div>
+    <div class="rub mvar">ÇA MONTE · <span class="lper">24 H</span></div>
+    <div class="tuiles mvar" id="m-monte"></div>
+    <div class="rub rouge mvar">ÇA RETOMBE · <span class="lper">24 H</span></div>
+    <div class="tuiles mvar" id="m-retombe"></div>
     <div class="z-chat-c" id="z-chat-c"><div class="rub">💬 CHAT</div></div>
     </div>
     <div class="z-cote"><div class="cote"><h3>📰 À LA UNE</h3><div class="sous">Les articles derrière les mots qui bougent</div><div id="m-une"></div></div>
@@ -1224,7 +1236,7 @@ function tuile(c) {
 }
 function brancher(conteneur) { conteneur.querySelectorAll('.tuile[data-t]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.t)); conteneur.querySelectorAll('.ligne[data-t]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.t)); }
 function ouvrirTitre(t) { sel = t; plage = 'h24'; try { sessionStorage.setItem('strillo-sel', t); } catch (e) {} aller('titre'); }
-const vari = c => periode === '1h' ? c.var1h : c.var24h;
+const vari = c => periode === '1h' ? c.var1h : c.var24h;   // « Les + cotés » (top) : variations sur 24 h
 function tops() {
   const actifs = cotes.filter(c => vari(c) != null && !c.sensible && (categorie === 'tout' || c.cat === categorie));
   return {
@@ -1253,7 +1265,7 @@ function majPeriode() {
   const html = CATS.filter(([k]) => k === 'tout' || presentes.has(k))
     .map(([k, l]) => `<button type="button" data-cat="${k}" aria-pressed="${k === categorie}">${l}</button>`).join('');
   document.querySelectorAll('.cats').forEach(x => { if (x.innerHTML !== html) x.innerHTML = html; });
-  document.querySelectorAll('[data-per]').forEach(b => b.setAttribute('aria-pressed', b.dataset.per === periode));
+  document.querySelectorAll('[data-per]').forEach(b => b.setAttribute('aria-pressed', b.dataset.per === (periode === 'top' && b.closest('#r-tendances') ? '24h' : periode)));
   document.querySelectorAll('.lper').forEach(x => x.textContent = periode === '1h' ? '1 H' : '24 H');
 }
 // ───── 01 · Marché ─────
@@ -1271,6 +1283,15 @@ async function vMarche() {
   $('m-rang').textContent = rang ? `Classement : ${rang}${rang === 1 ? 'er' : 'e'} sur ${classement.length}` : '';
   majPeriode();
   const {top, flop} = tops();
+  const plus = periode === 'top';
+  $('m-plus').hidden = !plus; document.querySelectorAll('#e-marche .mvar').forEach(x => x.hidden = plus);
+  if (plus) {
+    const l = cotes.filter(c => !c.sensible && c.prix != null && (categorie === 'tout' || c.cat === categorie))
+      .sort((a, b) => b.prix - a.prix).slice(0, 10);
+    const max = l.length ? l[0].prix : 1;
+    $('m-plus-l').innerHTML = l.map((c, i) => `<button type="button" class="pc-l${porte.some(p => p.titre === c.titre) ? ' det' : ''}" data-t="${esc(c.titre)}"><span class="pc-r">${i + 1}</span><span class="pc-n">${esc(nom(c.titre))}<div class="pc-b"><i style="width:${Math.max(3, Math.round(c.prix / max * 100))}%"></i></div></span><span class="pc-c">${fmt(c.prix)}</span><span class="pc-v ${cls(c.var24h)}">${c.var24h == null ? '' : pct(c.var24h)}</span></button>`).join('') || vide();
+    $('m-plus-l').querySelectorAll('[data-t]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.t));
+  }
   $('m-monte').innerHTML = top.slice(0, 12).map(tuile).join('') || vide();
   $('m-retombe').innerHTML = flop.slice(0, 12).map(tuile).join('') || vide();
   brancher($('m-monte')); brancher($('m-retombe'));
