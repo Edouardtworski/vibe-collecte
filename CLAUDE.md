@@ -353,7 +353,7 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
   cours ni le choix des sujets. Notification « 📰 La revue du matin / du soir » par `alertes.py` (`revue_du_jour`, une fois
   par édition et par joueur abonné, `notifications.type = 'revue'`, ouvre `#revue`).
   **« ⚡ Stories »** (2/12, décision d'Eddy, inspirée du format HugoDécrypte) : 3e bouton du sélecteur (après Écouter) → plein écran (`ouvrirStories`),
-  une carte par sujet de l'édition (9 au plus), 7 s chacune, tap à droite / à gauche, appui long = pause, ✕ ; couleur et emoji
+  une carte par sujet de l'édition (9 au plus), 7 s chacune, tap à droite / à gauche, appui long = pause, ✕ (au-dessus des zones de tap, `.sto .haut` z-index 4 ; 2/12 : la croix ne répondait pas) ; couleur et emoji
   selon la **rubrique** (`STO_STYLE`, jamais le ton) ; grand texte = titre du meilleur article (sans IA), « à lire aussi »,
   « selon tel journal », « Lire l'article ↗ » ; dernière carte « Tu es à jour. En 1 minute. » avec les mots du jour (→ fiche).
   Les journaux choisis par la roue ⚙️ s'appliquent aussi (`revueArticles`).
