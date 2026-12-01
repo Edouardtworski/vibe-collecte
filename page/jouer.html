@@ -168,6 +168,17 @@ figure svg{display:block;width:100%;height:auto}
 .periode{display:inline-flex;background:var(--blanc);border:1px solid var(--trait);border-radius:999px;padding:3px;gap:2px}
 .periode button{border:0;background:transparent;font:600 12px var(--mono);color:var(--gris);border-radius:999px;padding:6px 14px}
 .periode button[aria-pressed=true]{background:#191523;color:#fff}
+.brief{background:var(--blanc);border:1px solid var(--trait);border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.brief .tt{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--violet)}
+.brief .gros{font-family:var(--titre);font-size:28px;font-weight:800;margin:4px 0 2px}
+.brief .gros span{font-size:14px;font-family:var(--mono);margin-left:6px}
+.brief .sub{font-size:12.5px;color:var(--gris);margin-bottom:8px}
+.brief .suj{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--trait);padding:9px 0;font:inherit;color:inherit}
+.brief .suj .l1{display:flex;justify-content:space-between;font-weight:700;font-size:14px}
+.brief .suj .l1 span{font-family:var(--mono);font-size:12px}
+.brief .suj .art{font-size:12.5px;color:var(--gris);margin-top:2px;line-height:1.35}
+.brief .suj .art b{color:var(--encre);font-weight:600}
+.brief .ferme{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
 .plusc{background:var(--blanc);border:1px solid var(--trait);border-radius:16px;overflow:hidden}
 .plusc .pc-l{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:0;border-top:1px solid var(--trait);background:transparent;text-align:left;font:inherit;color:inherit;cursor:pointer}
 .plusc .pc-l:first-child{border-top:0}
@@ -596,6 +607,7 @@ body.sombre .majb b{color:var(--lime)}
       <a class="logo" href="#marche" aria-label="STRILLO, marché"><svg class="logo-page" viewBox="0 0 120 120" aria-hidden="true"><path d="M22 0 H80 L120 40 V98 a22 22 0 0 1 -22 22 H22 a22 22 0 0 1 -22 -22 V22 a22 22 0 0 1 22 -22 Z" fill="#191523"/><path d="M80 0 L120 40 H88 a8 8 0 0 1 -8 -8 Z" fill="#D9F24B"/><path d="M73 40 C66 31 44 30 39 42 C33 56 75 56 75 75 C75 93 45 97 35 85" fill="none" stroke="#FAF8F3" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></svg><span>STRILLO</span><svg class="logo-cri" viewBox="0 0 54 70" aria-hidden="true"><path d="M6 40 L30 22 M10 58 L46 50 M4 22 L20 4" fill="none" stroke="#6D4AFF" stroke-width="10" stroke-linecap="round"/></svg></a>
       <span class="puce">BÊTA</span>
     </div>
+    <div class="brief" id="m-brief" hidden></div>
     <div class="m-grille">
     <div class="z-cherche"><a href="#recherche" class="champ" style="padding:11px 16px" aria-label="Ouvrir la recherche de titres">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6A6477" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>
@@ -1304,8 +1316,29 @@ function majTendances() {
   $('m-tendances').innerHTML = t.length ? 'Tendances : ' + t.map(c => `<button type="button" class="tuile-t" data-tt="${esc(c.titre)}">${esc(nom(c.titre))}</button>`).join('') : '';
   $('m-tendances').querySelectorAll('[data-tt]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.tt));
 }
+// ───── Brief du matin (1/12) : à la première ouverture de la journée, en haut du Marché ─────
+const jourBrief = () => new Date().toLocaleDateString('fr-FR');
+function briefVu() { try { return localStorage.getItem('strillo-brief') === jourBrief(); } catch (e) { return false; } }
+async function majBrief() {
+  const z = $('m-brief'); if (!z || briefVu() || majBrief.fait === jourBrief()) { if (z && briefVu()) z.hidden = true; return; }
+  majBrief.fait = jourBrief();
+  let hier = moi.solde; for (const p of porte) { const c = cotes.find(x => x.titre === p.titre); hier += Number(p.valeur) / (1 + Number(c?.var24h || 0)); }
+  const g = hier > 0 ? moi.total / hier - 1 : 0, rang = classement.findIndex(x => x.pseudo === moi.pseudo) + 1;
+  const montent = cotes.filter(c => !c.sensible && (c.mentions24h || 0) >= 5 && c.var24h != null).sort((a, b) => b.var24h - a.var24h).slice(0, 3);
+  const arts = await Promise.all(montent.map(c => sb.rpc('pourquoi', {t: c.titre}).then(r => (r.data || [])[0] || null).catch(() => null)));
+  z.innerHTML = `<div class="tt">TON BRIEF · ${new Date().toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'short'}).toUpperCase()}</div>
+    <div class="gros">${fmt(moi.total)} pts${porte.length ? `<span class="${g >= 0 ? 'up' : 'down'}">${pct(g)}</span>` : ''}</div>
+    <div class="sub">${porte.length ? 'en 24 h' : 'tes points disponibles'}${rang ? ` · ${rang}${rang === 1 ? 'er' : 'e'} au classement` : ''}</div>
+    ${montent.map((c, i) => `<button type="button" class="suj" data-t="${esc(c.titre)}"><div class="l1">${esc(nom(c.titre))} <span class="up">${pct(c.var24h)}</span></div>${arts[i] ? `<div class="art"><b>${esc(media(arts[i].source))}</b> · ${esc(arts[i].titre)}</div>` : ''}</button>`).join('')}
+    <div class="ferme"><button type="button" class="lien" id="m-brief-x">Fermer</button><a class="btn violet petit" href="#portefeuille" id="m-brief-p">Voir mes mots</a></div>`;
+  z.hidden = false;
+  z.querySelectorAll('[data-t]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.t));
+  const vu = () => { try { localStorage.setItem('strillo-brief', jourBrief()); } catch (e) {} z.hidden = true; };
+  $('m-brief-x').onclick = vu; $('m-brief-p').onclick = vu;
+}
+
 async function vMarche() {
-  majTendances();
+  majTendances(); majBrief();
   $('m-total').textContent = fmt(moi.total) + ' pts';
   $('m-jeu').textContent = fmt(moi.valeur); $('m-dispo').textContent = fmt(moi.solde); $('m-nb').textContent = porte.length;
   const g = moi.total / DEPART - 1; $('m-perf').textContent = pct(g) + ' depuis le départ'; $('m-perf').style.color = g >= 0 ? 'var(--lime)' : 'var(--down2)';
@@ -1444,10 +1477,35 @@ async function vRecherche() {
   $('r-top').innerHTML = top.slice(0, 15).map(tuile).join('') || vide(); $('r-flop').innerHTML = flop.slice(0, 15).map(tuile).join('') || vide();
   brancher($('r-tendances')); suggestions(); setTimeout(() => $('cherche').focus(), 50);
 }
+// 1/12 : suggestions pendant la frappe, classées (début du nom, début d'un mot, contenu, faute de frappe proche),
+// puis une dernière ligne « Coter … comme nouveau mot » : moins de doublons et de fautes de frappe à valider.
+function proche(a, b) {                      // distance d'édition ≤ 1 (≤ 2 pour les mots longs), inversion = 1
+  if (Math.abs(a.length - b.length) > 2) return false;
+  const m = a.length, n = b.length, d = Array.from({length: m + 1}, (_, i) => [i]);
+  for (let j = 1; j <= n; j++) d[0][j] = j;
+  for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++)
+  { d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1); }   // lettres inversées
+  return d[m][n] <= (Math.min(m, n) >= 7 ? 2 : 1);
+}
 function suggestions() {
-  const q = $('cherche').value.trim(), nq = norm(q).slice(0, -1);
-  const s = q.length >= 2 ? cotes.filter(c => norm(nom(c.titre)).includes(nq)).slice(0, 6) : [];
-  $('r-sugg').innerHTML = s.map(ligneTitre).join(''); brancher($('r-sugg'));
+  const q = $('cherche').value.trim(), nq = norm(q).trim(), mq = nq.split(' ').filter(Boolean);
+  let s = [];
+  if (q.length >= 2) {
+    for (const c of cotes) {
+      const n = norm(nom(c.titre)).trim(), mots = n.split(' ');
+      let r = n.startsWith(nq) ? 0 : (' ' + n).includes(' ' + nq) ? 1 : n.includes(nq) ? 2 : 9;
+      if (r === 9 && nq.length >= 4 && mq.every(w => w.length < 4 || mots.some(x => proche(w, x.slice(0, Math.max(w.length, x.length - 2))) || proche(w, x)))
+          && mq.some(w => w.length >= 4)) r = 3;
+      if (r < 9) s.push([r, -Number(c.prix || 0), c]);
+    }
+    s = s.sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, 6).map(x => x[2]);
+  }
+  const exact = s.some(c => norm(nom(c.titre)).trim() === nq);
+  $('r-sugg').innerHTML = s.map(ligneTitre).join('') + (q.length >= 2 && !exact
+    ? `<button type="button" class="ligne" id="r-coter" style="background:var(--soft)"><span class="g"><span class="nom" style="color:var(--gris)">＋ Coter « ${esc(q)} » comme nouveau mot</span><span class="sous">${s.length ? 'seulement si ce n’est aucun des mots ci-dessus' : 'aucun mot coté ne ressemble à ta recherche'}</span></span></button>` : '');
+  brancher($('r-sugg'));
+  if ($('r-coter')) $('r-coter').onclick = () => $('f-cherche').requestSubmit();
   $('r-tendances').hidden = q.length >= 2;
 }
 $('cherche').oninput = () => { $('r-msg').hidden = true; suggestions(); };

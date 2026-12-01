@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 01/12/2026 (mots à valider : joueurs d'abord, « Rattacher » ; `rattacher.sql`).
+Dernière mise à jour : 01/12/2026 (recherche avec suggestions et fautes de frappe ; brief du matin).
 
 ---
 
@@ -310,6 +310,15 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
   semaine) / **Top** (ça monte) / **Flop** (ça retombe) ; pour Top et Flop seulement, choix **6 h / 24 h** (6 h au lieu
   de 1 h pour ne pas trop aider ; le FLASH et les alertes téléphone restent sur 1 h) ; mémorisé `strillo-vue` ; recherche
   souple (crée le mot s'il n'existe pas ; message si mot en attente).
+- **Recherche** (1/12, décision d'Eddy) : suggestions pendant la frappe (`suggestions`, dès 2 lettres) classées : début du
+  nom, début d'un mot, contenu, puis **faute de frappe proche** (`proche` : distance d'édition ≤ 1, ≤ 2 si ≥ 7 lettres,
+  inversion comptée 1 ; « micael caine » → MICHAEL CAINE) ; 6 au plus, triées par cours ; dernière ligne « ＋ Coter « … »
+  comme nouveau mot » (sauf si le nom exact existe).
+- **Brief du matin** (1/12, décision d'Eddy) : carte `#m-brief` en haut du Marché à la première ouverture de la journée
+  (`majBrief`, mémorisé `strillo-brief`) : valeur totale, évolution 24 h estimée (positions ÷ (1 + var24h)), rang, 3 sujets
+  qui montent (non sensibles, ≥ 5 mentions 24 h) avec leur dernier article (`pourquoi`) ; « Fermer » / « Voir mes mots ».
+  Notification téléphone « ☀️ Ton brief STRILLO » au premier passage après 8 h (heure de Paris) par `alertes.py`
+  (`brief_du_matin`, une fois par jour et par joueur abonné, `notifications.type = 'brief'`, non affichée en bandeau).
 - Marché sur **grand écran (≥ 1040 px)** : **grande barre de recherche centrée** au-dessus des colonnes (bord
   foncé, plus grande), avec en dessous les **« Tendances »** = 5 plus fortes hausses 24 h non sensibles (≥ 3 mentions),
   cliquables (`majTendances`) — choix « 2 » d'Eddy du 30/11.

@@ -4,7 +4,9 @@
   1. exécute les reventes automatiques arrivées à leur seuil (executer_ordres_auto) ;
   2. attribue les badges qui dépendent des cours (verifier_tous_badges) ;
   3. envoie les notifications : revente automatique faite, mot détenu qui bouge de ±10 % en 1 h,
-     mot validé par l'administrateur (aux joueurs qui l'avaient cherché ; aussi affiché dans le jeu).
+     mot validé par l'administrateur (aux joueurs qui l'avaient cherché ; aussi affiché dans le jeu) ;
+  4. le « brief du matin » (1/12, décision d'Eddy) : au premier passage après 8 h (heure de Paris), une notification
+     par joueur abonné : évolution de son portefeuille sur 24 h et les 3 sujets qui montent.
 
 Les clés d'envoi des notifications (VAPID) sont créées ici au premier passage et rangées dans
 Supabase (table cles_push, lisible seulement par le serveur) : personne n'a à les manipuler.
@@ -51,6 +53,59 @@ def pct(x):
     return ("+" if x >= 0 else "−") + s + " %"
 
 
+def toutes(sb, chemin):
+    """Lecture par pages de 1 000 (plafond de l'API)."""
+    res, k = [], 0
+    while True:
+        page = sb.appel("GET", f"{chemin}&limit=1000&offset={k}") or []
+        res += page
+        if len(page) < 1000:
+            return res
+        k += 1000
+
+
+def brief_du_matin(sb):
+    """Messages du brief du matin, une seule fois par jour et par joueur abonné (type « brief »)."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    maintenant = datetime.now(ZoneInfo("Europe/Paris"))
+    if maintenant.hour != 8 and os.environ.get("BRIEF_FORCER") != "1":
+        return []
+    debut = maintenant.replace(hour=0, minute=0, second=0, microsecond=0).isoformat()
+    joueurs = sorted({a["joueur"] for a in toutes(sb, "/rest/v1/abonnements_push?select=joueur&order=joueur")})
+    if not joueurs:
+        return []
+    deja = {n["joueur"] for n in sb.appel("GET", "/rest/v1/notifications?select=joueur&type=eq.brief&cree_le=gte."
+                                          + urllib.parse.quote(debut)) or []}
+    joueurs = [j for j in joueurs if j not in deja]
+    if not joueurs:
+        return []
+    cotes = {c["titre"]: c for c in toutes(sb, "/rest/v1/cotes?select=titre,prix,var24h,mentions24h,sensible&order=titre")}
+    montent = sorted((c for c in cotes.values() if not c.get("sensible") and (c.get("mentions24h") or 0) >= 5
+                      and c.get("var24h") is not None), key=lambda c: -float(c["var24h"]))[:3]
+    sujets = ", ".join(nom(c["titre"]) for c in montent)
+    out = []
+    for j in joueurs:
+        pos = sb.appel("GET", f"/rest/v1/positions?select=titre,quantite&quantite=gt.0&joueur=eq.{j}") or []
+        solde = (sb.appel("GET", f"/rest/v1/joueurs?select=solde&id=eq.{j}") or [{}])[0].get("solde") or 0
+        maint = hier = float(solde)
+        for p in pos:
+            c = cotes.get(p["titre"])
+            if not c or c.get("prix") is None:
+                continue
+            v = float(p["quantite"]) * float(c["prix"])
+            maint += v
+            hier += v / (1 + float(c["var24h"] or 0))
+        texte = ""
+        if pos and hier > 0:
+            texte = f"Ton portefeuille : {pct(maint / hier - 1)} en 24 h ({int(round(maint)):,} pts). ".replace(",", " ")
+        if sujets:
+            texte += f"Ça monte : {sujets}."
+        if texte:
+            out.append((j, None, "☀️ Ton brief STRILLO", texte.strip(), "brief", "marche", "brief"))
+    return out
+
+
 def main():
     url, cle = os.environ.get("SUPABASE_URL", ""), os.environ.get("SUPABASE_SERVICE_KEY", "")
     if not url or not cle:
@@ -78,6 +133,10 @@ def main():
         messages.append((a["joueur"], a["titre"], "✅ " + nom(a["titre"]) + " est jouable",
                          f"Le mot que tu as cherché a été validé : tu peux maintenant investir sur {nom(a['titre'])}.",
                          "valide-" + a["titre"], "marche", "valide"))
+    try:
+        messages += brief_du_matin(sb)
+    except Exception as e:                 # le brief ne doit jamais empêcher les autres notifications
+        print("Brief du matin en échec :", e)
     if not messages:
         print("Aucune notification à envoyer."); return
 
