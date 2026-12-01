@@ -110,7 +110,8 @@ GitHub Actions rss.yml ── scripts/rss.py ── release « rss » (veille RS
 5 bis. `sante.py` (continue-on-error) : vérifie la santé de la collecte et alerte l'admin (voir § 2.4).
 5 quater. `cotes_fichier.py site/cotes.json` (continue-on-error) : **cours publiés en fichier** avec la page (décision d'Eddy
    du 1/12). `toutesCotes()` dans `jouer.html` lit ce fichier, puis seulement les mots à effet joueurs non nul et les mots cotés depuis la fabrication du fichier
-   (`titres.cree_le` > `genere` ; 1/12 : un mot tout juste créé restait introuvable jusqu'au passage suivant) ; si le
+   (`titres.cree_le` > `genere` ; 1/12 : un mot tout juste créé restait introuvable jusqu'au passage suivant ; de plus, le
+   mot qu'on vient de coter est ajouté aussitôt à la liste) ; si le
    fichier manque ou a plus de 40 min → lecture de la base par pages (`toutesCotesBase`).
    Rafraîchissement de la page (1/12, décision d'Eddy : moins de données envoyées par Supabase, limite gratuite 5 Go/mois) :
    `charger` toutes les 2 min (et à chaque mise à jour des cours), rien en arrière-plan, rechargement au retour après > 1 min ;

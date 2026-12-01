@@ -1772,6 +1772,9 @@ $('f-cherche').onsubmit = async e => {
   if (r.data.attente) { dire(`« ${nom(r.data.titre)} » est en cours de vérification (règles STRILLO sur les drames et les personnes privées). Il sera jouable après validation.`); return; }
   if (r.data.nouveau) dire(`Tu es le premier : ${nom(r.data.titre)} entre en bourse avec ${r.data.articles} article${r.data.articles > 1 ? 's' : ''} sur 30 jours.`);
   sel = r.data.titre; try { sessionStorage.setItem('strillo-sel', sel); } catch (e) {}
+  // le mot vient d'être coté : on l'ajoute tout de suite à la liste, sans attendre le fichier des cours (1/12, PRISON, FONSECA)
+  const neuf = await sb.from('cotes').select('*').eq('titre', sel).maybeSingle();
+  if (neuf.data && !cotes.some(c => c.titre === sel)) cotes.push(neuf.data);
   location.hash = 'titre'; await charger();
 };
 
