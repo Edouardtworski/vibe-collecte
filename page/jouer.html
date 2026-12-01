@@ -103,7 +103,7 @@ body.sombre .btn.contour{border-color:var(--trait2);color:#F1EEF8}
 /* Barre d'onglets */
 nav.onglets{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--blanc);border-top:1px solid var(--trait);padding:8px 8px calc(10px + env(safe-area-inset-bottom,0px))}
 nav.onglets .in{max-width:480px;margin:0 auto;display:flex}
-nav.onglets a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--gris);font-size:10.5px;font-weight:500;padding:4px 0}
+nav.onglets a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--gris);font-size:10px;font-weight:500;padding:4px 0;white-space:nowrap}
 nav.onglets a[aria-current=page]{color:var(--violet);font-weight:700}
 
 /* Recherche */
@@ -124,6 +124,9 @@ figure svg{display:block;width:100%;height:auto}
 .bulle b{display:block;font-family:var(--titre);font-weight:800;font-size:17px}
 .bulle em{font-style:normal;font-family:var(--mono);font-size:10.5px;font-weight:600}
 .bulle .up{color:#5BE39B}.bulle .down{color:#FF8A9C}
+.carte-noire .bulle{background:#F1EEF8;color:#191523}
+.carte-noire .bulle span{color:#6A6477}
+.carte-noire .bulle .up{color:#0C8F57}.carte-noire .bulle .down{color:#CE2F4C}
 .plages{display:flex;gap:6px}
 .plages button{flex:1;font-family:var(--mono);font-size:11.5px;font-weight:600;background:transparent;color:var(--gris);border:1px solid var(--trait);border-radius:999px;padding:7px 0}
 .plages button[aria-pressed=true]{background:#191523;color:#fff;border-color:#191523}
@@ -182,24 +185,7 @@ figure svg{display:block;width:100%;height:auto}
 .periode{display:inline-flex;background:var(--blanc);border:1px solid var(--trait);border-radius:999px;padding:3px;gap:2px}
 .periode button{border:0;background:transparent;font:600 12px var(--mono);color:var(--gris);border-radius:999px;padding:6px 14px}
 .periode button[aria-pressed=true]{background:#191523;color:#fff}
-.brief{background:var(--blanc);border:1px solid var(--trait);border-radius:18px;padding:14px 16px;margin-bottom:12px}
-.brief .tt{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--violet)}
-.brief .gros{font-family:var(--titre);font-size:28px;font-weight:800;margin:4px 0 2px}
-.brief .gros span{font-size:14px;font-family:var(--mono);margin-left:6px}
-.brief .sub{font-size:12.5px;color:var(--gris);margin-bottom:8px}
-.brief .suj{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--trait);padding:9px 0;font:inherit;color:inherit}
-.brief .suj .l1{display:flex;justify-content:space-between;font-weight:700;font-size:14px}
-.brief .suj .l1 span{font-family:var(--mono);font-size:12px}
-.brief .suj .art{font-size:12.5px;color:var(--gris);margin-top:2px;line-height:1.35}
-.brief .suj .art b{color:var(--encre);font-weight:600}
-.brief .ferme{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
 /* Revue de presse (1/12) */
-.revue-c{display:flex;align-items:center;gap:12px;background:var(--encre);color:#fff;border-radius:18px;padding:12px 14px;margin-bottom:12px;text-decoration:none}
-.revue-c .i{font-size:24px;flex:none}
-.revue-c .tx{flex:1;min-width:0}
-.revue-c .k{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--lime)}
-.revue-c .s{display:block;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.revue-c .go{font-family:var(--mono);font-size:11.5px;color:var(--lime);flex:none}
 .rv-une{background:var(--encre);color:#fff;border-radius:20px;padding:16px 16px 14px;margin-top:14px;position:relative}
 .rv-une .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--lime)}
 .rv-une h1{font-family:var(--titre);font-size:28px;margin:4px 0 2px;line-height:1.05}
@@ -655,8 +641,6 @@ body.sombre .majb b{color:var(--lime)}
       <a class="logo" href="#marche" aria-label="STRILLO, marché"><svg class="logo-page" viewBox="0 0 120 120" aria-hidden="true"><path d="M22 0 H80 L120 40 V98 a22 22 0 0 1 -22 22 H22 a22 22 0 0 1 -22 -22 V22 a22 22 0 0 1 22 -22 Z" fill="#191523"/><path d="M80 0 L120 40 H88 a8 8 0 0 1 -8 -8 Z" fill="#D9F24B"/><path d="M73 40 C66 31 44 30 39 42 C33 56 75 56 75 75 C75 93 45 97 35 85" fill="none" stroke="#FAF8F3" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></svg><span>STRILLO</span><svg class="logo-cri" viewBox="0 0 54 70" aria-hidden="true"><path d="M6 40 L30 22 M10 58 L46 50 M4 22 L20 4" fill="none" stroke="#6D4AFF" stroke-width="10" stroke-linecap="round"/></svg></a>
       <span class="puce">BÊTA</span>
     </div>
-    <div class="brief" id="m-brief" hidden></div>
-    <a class="revue-c" id="m-revue" href="#revue" hidden></a>
     <div class="m-grille">
     <div class="z-cherche"><a href="#recherche" class="champ" style="padding:11px 16px" aria-label="Ouvrir la recherche de titres">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6A6477" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>
@@ -844,7 +828,7 @@ body.sombre .majb b{color:var(--lime)}
         <span>Disponible : <span id="p-dispo" style="color:#F1EEF8"></span></span>
         <span>Positions : <span id="p-nb" style="color:#F1EEF8"></span></span>
       </div>
-      <svg id="p-val" viewBox="0 0 320 110" style="display:block;width:100%;height:auto;margin-top:10px" role="img" aria-label="Valeur totale du portefeuille dans le temps"></svg>
+      <svg id="p-val" viewBox="0 0 320 130" style="display:block;width:100%;height:auto;margin-top:10px" role="img" aria-label="Valeur totale du portefeuille dans le temps"></svg>
       <div class="p-per" role="group" aria-label="Période de la courbe"><button type="button" data-pv="7" aria-pressed="false">7 J</button><button type="button" data-pv="30" aria-pressed="true">1 MOIS</button><button type="button" data-pv="400" aria-pressed="false">TOUT</button></div>
     </div>
     <div class="rub">MES POSITIONS</div>
@@ -1045,6 +1029,7 @@ body.sombre .majb b{color:var(--lime)}
 
 <nav class="onglets" id="nav" hidden aria-label="Rubriques du jeu"><div class="in">
   <a href="#marche" data-o="marche"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><polyline points="3,17 9,11 13,14 21,6"/><polyline points="15,6 21,6 21,12"/></svg>Marché</a>
+  <a href="#revue" data-o="revue"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v13a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v9a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5M8 16h3"/></svg>Revue</a>
   <a href="#ligue" data-o="ligue"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.6 0 4.5 1.8 4.5 4.3"/></svg>Classement</a>
   <a href="#portefeuille" data-o="portefeuille"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M16 13h3"/><path d="M7 7V5.5A1.5 1.5 0 0 1 8.5 4h7A1.5 1.5 0 0 1 17 5.5V7"/></svg>Portefeuille</a>
   <a href="#chat" data-o="chat" class="n-chat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="n-pas" id="chat-nb" hidden></span>Chat</a>
@@ -1065,7 +1050,7 @@ const nom = t => String(t).replace(/^\$/, '');          // le $ reste dans la ba
 const norm = s => ' ' + s.toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
 const DEPART = 10000;
 const ECRANS_SOMBRES = ['connexion', 'ordre', 'confirm', 'config'];
-const ECRANS_NAV = ['marche', 'revue', 'chat', 'recherche', 'titre', 'portefeuille', 'ligue', 'compte', 'calcul', 'joueur', 'admin'];
+const ECRANS_NAV = ['marche', 'revue', 'ordre', 'confirm', 'chat', 'recherche', 'titre', 'portefeuille', 'ligue', 'compte', 'calcul', 'joueur', 'admin'];
 
 let periode = '24h', categorie = 'tout', vue = 'plus';
 try { categorie = localStorage.getItem('strillo-cat') || 'tout'; } catch (e) {}
@@ -1096,7 +1081,7 @@ function afficher() {
   document.body.classList.toggle('sombre', ECRANS_SOMBRES.includes(e));
   const nav = !!moi && ECRANS_NAV.includes(e);
   $('nav').hidden = !nav; document.body.classList.toggle('sans-nav', !nav);
-  const onglet = e === 'recherche' || e === 'titre' || e === 'revue' ? 'marche' : e === 'joueur' ? 'ligue' : e === 'calcul' || e === 'admin' ? 'compte' : e;
+  const onglet = e === 'recherche' || e === 'titre' || e === 'ordre' || e === 'confirm' ? 'marche' : e === 'joueur' ? 'ligue' : e === 'calcul' || e === 'admin' ? 'compte' : e;
   document.querySelectorAll('nav.onglets a').forEach(a => a.setAttribute('aria-current', a.dataset.o === onglet ? 'page' : 'false'));
   $('bande').hidden = !moi; $('majb').hidden = !moi; if (moi) requestAnimationFrame(ajusterBande);
   document.querySelector('meta[name=theme-color]').content = ECRANS_SOMBRES.includes(e) ? '#191523' : '#FAF8F3';
@@ -1385,27 +1370,6 @@ function majTendances() {
   $('m-tendances').innerHTML = t.length ? 'Tendances : ' + t.map(c => `<button type="button" class="tuile-t" data-tt="${esc(c.titre)}">${esc(nom(c.titre))}</button>`).join('') : '';
   $('m-tendances').querySelectorAll('[data-tt]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.tt));
 }
-// ───── Brief du matin (1/12) : à la première ouverture de la journée, en haut du Marché ─────
-const jourBrief = () => new Date().toLocaleDateString('fr-FR');
-function briefVu() { try { return localStorage.getItem('strillo-brief') === jourBrief(); } catch (e) { return false; } }
-async function majBrief() {
-  const z = $('m-brief'); if (!z || briefVu() || majBrief.fait === jourBrief()) { if (z && briefVu()) z.hidden = true; return; }
-  majBrief.fait = jourBrief();
-  let hier = moi.solde; for (const p of porte) { const c = cotes.find(x => x.titre === p.titre); hier += Number(p.valeur) / (1 + Number(c?.var24h || 0)); }
-  const g = hier > 0 ? moi.total / hier - 1 : 0, rang = classement.findIndex(x => x.pseudo === moi.pseudo) + 1;
-  const montent = cotes.filter(c => !c.sensible && (c.mentions24h || 0) >= 5 && c.var24h != null).sort((a, b) => b.var24h - a.var24h).slice(0, 3);
-  const arts = await Promise.all(montent.map(c => sb.rpc('pourquoi', {t: c.titre}).then(r => (r.data || [])[0] || null).catch(() => null)));
-  z.innerHTML = `<div class="tt">TON BRIEF · ${new Date().toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'short'}).toUpperCase()}</div>
-    <div class="gros">${fmt(moi.total)} pts${porte.length ? `<span class="${g >= 0 ? 'up' : 'down'}">${pct(g)}</span>` : ''}</div>
-    <div class="sub">${porte.length ? 'en 24 h' : 'tes points disponibles'}${rang ? ` · ${rang}${rang === 1 ? 'er' : 'e'} au classement` : ''}</div>
-    ${montent.map((c, i) => `<button type="button" class="suj" data-t="${esc(c.titre)}"><div class="l1">${esc(nom(c.titre))} <span class="up">${pct(c.var24h)}</span></div>${arts[i] ? `<div class="art"><b>${esc(media(arts[i].source))}</b> · ${esc(arts[i].titre)}</div>` : ''}</button>`).join('')}
-    <div class="ferme"><button type="button" class="lien" id="m-brief-x">Fermer</button><a class="btn violet petit" href="#portefeuille" id="m-brief-p">Voir mes mots</a></div>`;
-  z.hidden = false;
-  z.querySelectorAll('[data-t]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.t));
-  const vu = () => { try { localStorage.setItem('strillo-brief', jourBrief()); } catch (e) {} z.hidden = true; };
-  $('m-brief-x').onclick = vu; $('m-brief-p').onclick = vu;
-}
-
 // ───── Revue de presse (1/12, décision d'Eddy) : édition du matin (7 h) et du soir (18 h 30), table revues (revue.sql) ─────
 // Les sujets et les articles sont choisis par scripts/revue.py. Ici : affichage et choix des journaux (roue ⚙️).
 const JOURNAUX = [['lemonde.fr', 'Le Monde', 'Référence'], ['lefigaro.fr', 'Le Figaro', 'Référence'], ['liberation.fr', 'Libération', 'Référence'],
@@ -1439,14 +1403,6 @@ async function revueEditions(forcer) {
   const r = await sb.from('revues').select('cle').order('cle', {ascending: false}).limit(14);
   revueListe = {l: (r.data || []).map(x => x.cle), le: Date.now()};
   return revueListe.l;
-}
-async function majRevueCarte() {
-  const z = $('m-revue'); if (!z) return;
-  const l = await revueEditions(); if (!l.length) { z.hidden = true; return; }
-  const d = await revueLire(l[0]); if (!d) return;
-  const noms = (d.essentiel || []).map(s => nom(s.titre)).concat((d.rubriques || []).flatMap(r => r.sujets.map(s => nom(s.titre)))).slice(0, 4);
-  z.innerHTML = `<span class="i" aria-hidden="true">📰</span><span class="tx"><span class="k">LA REVUE DU ${d.edition === 'soir' ? 'SOIR' : 'MATIN'} · ${nomEd(l[0]).toUpperCase()}</span><span class="s">${esc(noms.join(', '))}…</span></span><span class="go">1 min →</span>`;
-  z.hidden = false;
 }
 function revueArticles(s, d) {
   const p = revueGarde || revuePref(), part = d.partenaire, tous = s.articles || [];
@@ -1522,7 +1478,7 @@ function revueReglages() {
 }
 
 async function vMarche() {
-  majTendances(); majBrief(); majRevueCarte();
+  majTendances();
   $('m-total').textContent = fmt(moi.total) + ' pts';
   $('m-jeu').textContent = fmt(moi.valeur); $('m-dispo').textContent = fmt(moi.solde); $('m-nb').textContent = porte.length;
   const g = moi.total / DEPART - 1; $('m-perf').textContent = pct(g) + ' depuis le départ'; $('m-perf').style.color = g >= 0 ? 'var(--lime)' : 'var(--down2)';
@@ -1957,18 +1913,45 @@ async function majCourbePorte() {
   if (!pts) { const r = await sb.rpc('ma_courbe', {jours: k}); pts = (r.data || []).map(([t, v]) => [t * 1000, Number(v)]); courbeCache[k] = {p: pts, le: Date.now()}; }
   pts = pts.concat([[Date.now(), moi.total]]);
   if (pts.length < 2) { z.innerHTML = ''; return; }
-  const W = 320, H = 110, x0 = pts[0][0], x1 = pts[pts.length - 1][0], vs = pts.map(p => p[1]).concat([DEPART]);
-  const mn = Math.min(...vs), mx = Math.max(...vs), e = (mx - mn) || 1;
-  const X = t => ((t - x0) / ((x1 - x0) || 1)) * (W - 4) + 2, Y = v => H - 14 - ((v - mn) / e) * (H - 26);
+  // axe vertical gradué + curseur au doigt ou à la souris (1/12, demande d'Eddy)
+  const W = 320, H = 130, L = 44, R = 6, T = 8, B = 16, x0 = pts[0][0], x1 = pts[pts.length - 1][0], vs = pts.map(p => p[1]).concat([DEPART]);
+  const mn0 = Math.min(...vs), mx0 = Math.max(...vs), marge = (mx0 - mn0 || mx0 * .02 || 1) * .12, mn = mn0 - marge, mx = mx0 + marge;
+  const X = t => L + ((t - x0) / ((x1 - x0) || 1)) * (W - L - R), Y = v => T + (H - T - B) * (1 - (v - mn) / ((mx - mn) || 1));
   const d = pts.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join(' ');
   const date = t => new Date(t).toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'});
-  z.innerHTML = `<line x1="0" y1="${Y(DEPART).toFixed(1)}" x2="${W}" y2="${Y(DEPART).toFixed(1)}" stroke="#6A6477" stroke-dasharray="3 4"/>
-    <text x="2" y="${(Y(DEPART) - 4).toFixed(1)}" font-family="IBM Plex Mono, monospace" font-size="9" fill="#A49DB5">départ 10 000</text>
-    <path d="${d} L${X(x1).toFixed(1)} ${H} L${X(x0).toFixed(1)} ${H}Z" fill="rgba(217,242,75,.12)"/>
+  const grad = [0, 1 / 3, 2 / 3, 1].map(f => mn + (mx - mn) * (0.08 + f * 0.84));
+  const mono = 'font-family="IBM Plex Mono, monospace" font-size="9" fill="#A49DB5"';
+  z.setAttribute('viewBox', `0 0 ${W} ${H}`); z.style.touchAction = 'pan-y';
+  z.innerHTML = grad.map(g => `<line x1="${L}" y1="${Y(g).toFixed(1)}" x2="${W - R}" y2="${Y(g).toFixed(1)}" stroke="#37304A"/><text x="${L - 5}" y="${(Y(g) + 3).toFixed(1)}" text-anchor="end" ${mono}>${fmt(Math.round(g))}</text>`).join('')
+    + `<line x1="${L}" y1="${Y(DEPART).toFixed(1)}" x2="${W - R}" y2="${Y(DEPART).toFixed(1)}" stroke="#A49DB5" stroke-dasharray="3 4"/>
+    <text x="${W - R}" y="${(Y(DEPART) - 4).toFixed(1)}" text-anchor="end" ${mono}>départ 10 000</text>
+    <path d="${d} L${X(x1).toFixed(1)} ${H - B} L${X(x0).toFixed(1)} ${H - B}Z" fill="rgba(217,242,75,.12)"/>
     <path d="${d}" fill="none" stroke="#D9F24B" stroke-width="2.2" stroke-linejoin="round"/>
     <circle cx="${X(x1).toFixed(1)}" cy="${Y(moi.total).toFixed(1)}" r="4" fill="#D9F24B"/>
-    <text x="2" y="${H - 1}" font-family="IBM Plex Mono, monospace" font-size="9" fill="#A49DB5">${date(x0)}</text>
-    <text x="${W - 2}" y="${H - 1}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9" fill="#A49DB5">maintenant</text>`;
+    <text x="${L}" y="${H - 3}" ${mono}>${date(x0)}</text>
+    <text x="${W - R}" y="${H - 3}" text-anchor="end" ${mono}>maintenant</text>
+    <g class="survol" visibility="hidden"><line y1="${T}" y2="${H - B}" stroke="#F1EEF8" stroke-width="1" stroke-dasharray="3 3"/><circle r="5" fill="#D9F24B" stroke="#191523" stroke-width="2"/></g>
+    <rect x="${L}" y="0" width="${W - L - R}" height="${H}" fill="transparent" style="cursor:crosshair"/>`;
+  const cadre = z.parentElement; cadre.style.position = 'relative';
+  let bulle = cadre.querySelector('.bulle');
+  if (!bulle) { bulle = document.createElement('div'); bulle.className = 'bulle'; cadre.appendChild(bulle); }
+  bulle.hidden = true;
+  const g = z.querySelector('.survol'), ligne = g.querySelector('line'), rond = g.querySelector('circle');
+  const montrer = ev => {
+    const r = z.getBoundingClientRect(), xs = (ev.clientX - r.left) / r.width * W, t = x0 + (xs - L) / (W - L - R) * (x1 - x0);
+    let i = 0; for (let k = 1; k < pts.length; k++) if (Math.abs(pts[k][0] - t) < Math.abs(pts[i][0] - t)) i = k;
+    const x = X(pts[i][0]), y = Y(pts[i][1]), dv = pts[i][1] / DEPART - 1;
+    ligne.setAttribute('x1', x); ligne.setAttribute('x2', x); rond.setAttribute('cx', x); rond.setAttribute('cy', y); g.setAttribute('visibility', 'visible');
+    bulle.innerHTML = `<span>${i === pts.length - 1 ? 'maintenant' : new Date(pts[i][0]).toLocaleString('fr-FR', {weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'})}</span><b>${fmt(pts[i][1])} pts</b><em class="${cls(dv)}">${pct(dv)} depuis le départ</em>`;
+    bulle.hidden = false;
+    const cr = cadre.getBoundingClientRect(), px = x / W * r.width + (r.left - cr.left), py = y / H * r.height + (r.top - cr.top);
+    const bw = bulle.offsetWidth, cw = cadre.clientWidth;
+    bulle.style.left = Math.max(4, Math.min(cw - bw - 4, px - bw / 2)) + 'px';
+    bulle.style.top = Math.max(4, py - bulle.offsetHeight - 14) + 'px';
+  };
+  const cacher = () => { g.setAttribute('visibility', 'hidden'); bulle.hidden = true; };
+  const zone = z.querySelector('rect');
+  zone.addEventListener('pointermove', montrer); zone.addEventListener('pointerdown', montrer); zone.addEventListener('pointerleave', cacher);
 }
 function vSuivis() {
   const z = $('p-suivis'); if (!z) return;

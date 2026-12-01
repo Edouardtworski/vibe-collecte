@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 01/12/2026 (revue de presse matin 7 h et soir 18 h 30 ; `revue.sql`, `revue.py` ; carte du Marché).
+Dernière mise à jour : 01/12/2026 (revue de presse en onglet, brief retiré, barre du bas toujours visible, courbe du portefeuille avec axe et curseur).
 
 ---
 
@@ -320,16 +320,14 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
   nom, début d'un mot, contenu, puis **faute de frappe proche** (`proche` : distance d'édition ≤ 1, ≤ 2 si ≥ 7 lettres,
   inversion comptée 1 ; « micael caine » → MICHAEL CAINE) ; 6 au plus, triées par cours ; dernière ligne « ＋ Coter « … »
   comme nouveau mot » (sauf si le nom exact existe).
-- **Brief du matin** (1/12, décision d'Eddy) : carte `#m-brief` en haut du Marché à la première ouverture de la journée
-  (`majBrief`, mémorisé `strillo-brief`) : valeur totale, évolution 24 h estimée (positions ÷ (1 + var24h)), rang, 3 sujets
-  qui montent (non sensibles, ≥ 5 mentions 24 h) avec leur dernier article (`pourquoi`) ; « Fermer » / « Voir mes mots ».
-  La notification du matin est désormais celle de la revue de presse (7 h, avec l'évolution du portefeuille).
+- **Brief du matin** : retiré le 1/12 (décision d'Eddy : doublon avec la revue de presse) ; la notification du matin est
+  celle de la revue (7 h, avec l'évolution du portefeuille).
 - **Revue de presse** (1/12, décision d'Eddy : « comme les vrais médias, une du matin et une du soir » ; 7 h et 18 h 30) : `scripts/revue.py`
   fabrique l'édition (table `revues`, 14 jours gardés). Sujets choisis par la place dans la presse, jamais par le ton :
   score = mentions 24 h × (0,1 + hausse 24 h bornée à 300 %), mots sensibles exclus ; « L'essentiel » = 3 sujets (≥ 10 mentions),
   puis 2 sujets par rubrique (≥ 5 mentions) ; un sujet dont l'article principal est déjà montré est sauté. Articles : 12 sites
   au plus par sujet, 18 h (36 h si trop peu), presse de référence d'abord (copie de `rang_media` dans `revue.py`, à garder identique).
-  Page : carte noire « 📰 La revue du matin / du soir » en haut du Marché (`#m-revue`, `majRevueCarte`) → écran `#e-revue`
+  Page : **onglet « Revue »** de la barre du bas (2e bouton ; décision d'Eddy : la carte en haut du Marché surchargeait) → écran `#e-revue`
   (`vRevue` : éditions des derniers jours, L'essentiel, rubriques, 3 titres par sujet cliquables vers la source, « + » pour
   investir, partage WhatsApp). **Roue ⚙️** (`revueReglages`) : « Sélection STRILLO » (par défaut) ou « Mes journaux » (liste
   `JOURNAUX`, mémorisé dans le téléphone `strillo-journaux`) ; si aucun journal choisi n'en parle → meilleur article d'un
@@ -341,7 +339,8 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
   de ±10 % en 1 h » ; rubrique « MOTS SUIVIS ★ » dans le Portefeuille (`vSuivis`) ; 100 au plus ; notification par
   `alertes.py` (`alertes_suivis`, pas pour un mot détenu, déjà couvert).
 - **Courbe du portefeuille** (1/12) : dans la carte noire du Portefeuille (`#p-val`, `majCourbePorte`) : valeur totale
-  dans le temps (7 J / 1 MOIS / TOUT), ligne pointillée « départ 10 000 », point final = valeur actuelle.
+  dans le temps (7 J / 1 MOIS / TOUT), **axe vertical gradué**, ligne pointillée « départ 10 000 », point final = valeur actuelle,
+  **curseur** au doigt ou à la souris (bulle : date, valeur, écart depuis le départ).
 - **Investir en 2 gestes** (1/12) : bouton « + » (`.pinv`, `data-inv`) sur les lignes (Les + cotés, recherche, mots
   suivis…) → volet en bas (`investirVite` : 100 / 500 / 1 000 / 2 000 / Tout, « Voir la fiche complète »).
 - Marché sur **grand écran (≥ 1040 px)** : **grande barre de recherche centrée** au-dessus des colonnes (bord
@@ -365,7 +364,9 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
   cliquables vers la source).
 - Ordres : achat et vente sur un même écran (champ libre + montants rapides), revente automatique
   (seuil haut/bas, au choix **en %** de l'investi, **au cours du mot** ou **en valeur de la position en pts** — décision d'Eddy du 30/11), portefeuille dépliable par achat.
-- Social : fil des ordres allégé avec réactions ; **chat = 5e bouton « Chat » de la barre du bas** (pastille rouge des
+- **Barre du bas** (1/12, décision d'Eddy : toujours visible une fois connecté, écrans d'ordre et de confirmation compris) :
+  Marché, Revue, Classement, Portefeuille, Chat, Mon compte (`ECRANS_NAV`).
+- Social : fil des ordres allégé avec réactions ; **chat = bouton « Chat » de la barre du bas** (pastille rouge des
   messages non lus, écran `#e-chat`, le même `#m-chat` déplacé par `cibleChat`) — décision d'Eddy du 30/11 (« solution 1 »),
   l'onglet Chat à côté du fil des ordres est supprimé ; bouton masqué ≥ 1320 px (chat déjà visible) ; chat général (500 caractères,
   1 message / 5 s, gros mots masqués, signalement → masqué au 3e, admin supprime tout).
