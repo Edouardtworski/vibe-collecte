@@ -467,7 +467,7 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
   en un an (+ N É, mot coupé) passés en `refuse` (aucun détenteur). Le jeu compte ~1 970 mots actifs.
 - **Flash audio (essai, 1/12)** : `audio.yml` (lancé à la main) / `scripts/flash_audio.py` : texte de la dernière revue (titres +
   « selon tel journal »), lu par **Piper** (voix libres françaises siwis, upmc, tom, gratuites, sur la machine GitHub) →
-  MP3 en artefact du lancement (titres coupés « … » lus en dernier ; ffmpeg installé par apt). Rien dans le jeu pour l'instant (décision d'Eddy attendue).
+  MP3 dans la release `audio` (titres coupés « … » lus en dernier ; ffmpeg installé par apt). Rien dans le jeu pour l'instant (décision d'Eddy attendue).
 - Étude ponctuelle : `etude-rss.yml` / `scripts/etude_rss.py` (rapport imprimé dans le journal entre
   `RAPPORT-DEBUT` et `RAPPORT-FIN`).
 - Recoupement mesuré le 30/11 : GDELT ne captait que ~16 % des titres des grands médias → bascule avancée.
