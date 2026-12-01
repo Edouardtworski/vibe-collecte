@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 01/12/2026 (revue : onglets Lire / Écouter, journaux radio ; FLASH en retard ; bouton La Revue).
+Dernière mise à jour : 02/12/2026 (revue : onglets Lire / Écouter, journaux radio ; FLASH en retard ; bouton La Revue).
 
 ---
 
@@ -357,7 +357,7 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
   sélecteur → plein écran (`ouvrirStories`) : Shorts YouTube des 24 h (`scripts/videos.py`, liste `CHAINES` : Brut, Le Parisien,
   TF1 Info, Le Figaro, Le Monde, L'Express, LCI, Le Point, France Culture, franceinfo ; Konbini écarté ; 3 par média au plus,
   du plus récent) → `site/videos.json` publié avec la page ; lecteur officiel YouTube (`youtube-nocookie`, API iframe), nom du
-  média, barres de progression, « ↑ Précédente / Suivante ↓ », glisser haut/bas, vidéo suivante à la fin, ✕ ; met en pause la
+  média, barres de progression, **fil vertical qu'on fait défiler au doigt** (2/12, demande d'Eddy : plus de boutons Précédente / Suivante ; une page par vidéo, aimantée, vignette YouTube pendant le glissement, un seul lecteur posé sur la page affichée, voile transparent : toucher = pause / reprise, ▶ si le téléphone refuse de lancer seul ; flèches du clavier), vidéo suivante à la fin, ✕ ; met en pause la
   radio. Pas d'Instagram (aucun accès autorisé aux stories des autres comptes).
   **Onglets « 📰 Lire » / « 🎧 Écouter » / « 📺 Regarder »** (dans cet ordre, 2/12) (sélecteur en pilule, l'onglet choisi en noir) sous le titre de la revue (1/12, décision d'Eddy, variante 1 : la revue écrite reste
   intacte) : « Écouter » = derniers **journaux radio** publiés en podcast (`scripts/radio.py`, liste `JOURNAUX` : France Inter (flux officiel « Les journaux de France Inter », le plus récent), franceinfo « Le fil info » (flux officiel « L'info en 1 minute », le dernier fil info, 1 min, celui que joue l'appli franceinfo) et « Le 8h30 »
