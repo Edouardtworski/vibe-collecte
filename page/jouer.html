@@ -1824,6 +1824,7 @@ async function vAdmin() {
       <div style="font-size:13px;color:var(--down);margin:4px 0">${esc(m.motif || '')}</div>
       <div style="font-size:12px;color:var(--gris)">${m.stats.articles} article(s) sur 30 jours · ${Math.round(m.stats.drame * 100)} % sur un drame · ${m.stats.sources} source(s) sur 7 jours</div>
       ${(m.exemples || []).length ? `<ul style="font-size:12.5px;margin:6px 0;padding-left:18px">${m.exemples.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+      <a class="lien" style="display:inline-block;font-size:13px;margin-top:4px" target="_blank" rel="noopener" href="https://news.google.com/search?q=${encodeURIComponent('"' + nom(m.titre) + '"')}&hl=fr&gl=FR&ceid=FR:fr">🔎 Voir ce mot sur Google Actualités ↗</a>
       <div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="btn violet petit" data-ok="${esc(m.titre)}">Valider</button><button type="button" class="btn contour petit" data-non="${esc(m.titre)}">Refuser (liste noire)</button></div>
     </div>`).join('') : '<div class="vide">Aucun mot en attente.</div>');
   $('ad-attente').querySelectorAll('[data-ok],[data-non]').forEach(b => b.onclick = async () => {
