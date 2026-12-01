@@ -25,7 +25,8 @@ JOURNAUX = {"lemonde.fr": "Le Monde", "lefigaro.fr": "Le Figaro", "liberation.fr
             "ledauphine.com": "Le Dauphiné", "sudouest.fr": "Sud Ouest", "ladepeche.fr": "La Dépêche",
             "lavoixdunord.fr": "La Voix du Nord", "nicematin.com": "Nice-Matin", "lequipe.fr": "L'Équipe", "telerama.fr": "Télérama",
             "lesinrocks.com": "Les Inrocks", "01net.com": "01net", "numerama.com": "Numerama", "futura-sciences.com": "Futura",
-            "theconversation.com": "The Conversation", "lcp.fr": "LCP", "publicsenat.fr": "Public Sénat", "ici.fr": "ici"}
+            "theconversation.com": "The Conversation", "lcp.fr": "LCP", "publicsenat.fr": "Public Sénat", "ici.fr": "ici", "sciencesetavenir.fr": "Sciences et Avenir", "huffingtonpost.fr": "le HuffPost",
+            "estrepublicain.fr": "L'Est Républicain", "midilibre.fr": "Midi Libre", "letelegramme.fr": "Le Télégramme"}
 MOIS = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
 JOURS = "lundi mardi mercredi jeudi vendredi samedi dimanche".split()
 
@@ -45,7 +46,8 @@ def nom(t):
 
 
 def phrase(t):
-    t = re.sub(r"\s*[…\.]+\s*$", "", t.strip())
+    t = re.sub(r"^\[[^\]]*\]\s*", "", t.strip())
+    t = re.sub(r"\s*[…\.]+\s*$", "", t)
     t = t.replace("«", "").replace("»", "").replace('"', "").replace("“", "").replace("”", "")
     return t[0].upper() + t[1:] if t else t
 
@@ -57,7 +59,7 @@ def texte(d):
                 f"{'er' if j.day == 1 else ''} {MOIS[j.month - 1]}, édition du {'soir' if soir else 'matin'}."]
 
     def sujet(s):
-        a = s["articles"][:2]
+        a = sorted(s["articles"], key=lambda x: x["t"].endswith("…"))[:2]   # titres coupés en dernier
         if not a:
             return ""
         out = f"{phrase(a[0]['t'])}, selon {journal(a[0]['s'])}."
