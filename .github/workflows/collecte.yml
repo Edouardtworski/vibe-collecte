@@ -119,7 +119,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 3
         run: python3 scripts/radio.py site/radio.json
-      - name: Vidéos courtes des médias (Stories de la revue)
+      - name: Vidéos courtes des médias (onglet Regarder de la revue)
         continue-on-error: true
         timeout-minutes: 3
         run: python3 scripts/videos.py site/videos.json

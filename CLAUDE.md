@@ -103,7 +103,7 @@ GitHub Actions rss.yml ── scripts/rss.py ── release « rss » (veille RS
    + pré-remplissage des mots de `depart.json` pas encore cotés.
 4 ter. `flash.py` (continue-on-error) : FLASH repéré puis publié 30 min plus tard, un par heure au plus (§ 5).
 5 quinquies. `radio.py site/radio.json` et `videos.py site/videos.json` (continue-on-error) : journaux radio de l'onglet
-   « 🎧 Écouter » et vidéos courtes des médias de « ⚡ Stories » (§ 5).
+   « 🎧 Écouter » et vidéos courtes des médias de « 📺 Regarder » (§ 5).
 4 bis. `revue.py` (continue-on-error) : **revue de presse**, édition du matin au premier passage après 7 h (Paris), du soir
    après 18 h 30 (§ 5, décision d'Eddy du 1/12 : 7 h gardé, peu d'articles entre 7 h et 8 h) ; `REVUE_FORCER=matin|soir` (entrée `revue_forcer` du lancement à la main) la refait.
 5. `alertes.py` (continue-on-error) : `executer_ordres_auto`, `verifier_tous_badges`, notifications.
@@ -353,13 +353,13 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
   est toujours ajouté avec le badge jaune « SPONSORISÉ » (obligatoire : publicité reconnaissable) ; ne change jamais ni les
   cours ni le choix des sujets. Notification « 📰 La revue du matin / du soir » par `alertes.py` (`revue_du_jour`, une fois
   par édition et par joueur abonné, `notifications.type = 'revue'`, ouvre `#revue`).
-  **« ⚡ Stories »** (2/12, décision d'Eddy : pas les mêmes infos que la revue → **vidéos courtes des médias**) : 3e bouton du
+  **« 📺 Regarder »** (2/12, décision d'Eddy, nom choisi le 2/12 au lieu de « Stories » : pas les mêmes infos que la revue → **vidéos courtes des médias**) : 3e bouton du
   sélecteur → plein écran (`ouvrirStories`) : Shorts YouTube des 24 h (`scripts/videos.py`, liste `CHAINES` : Brut, Le Parisien,
   TF1 Info, Le Figaro, Le Monde, L'Express, LCI, Le Point, France Culture, franceinfo ; Konbini écarté ; 3 par média au plus,
   du plus récent) → `site/videos.json` publié avec la page ; lecteur officiel YouTube (`youtube-nocookie`, API iframe), nom du
   média, barres de progression, « ↑ Précédente / Suivante ↓ », glisser haut/bas, vidéo suivante à la fin, ✕ ; met en pause la
   radio. Pas d'Instagram (aucun accès autorisé aux stories des autres comptes).
-  **Onglets « 📰 Lire » / « 🎧 Écouter » / « ⚡ Stories »** (dans cet ordre, 2/12) (sélecteur en pilule, l'onglet choisi en noir) sous le titre de la revue (1/12, décision d'Eddy, variante 1 : la revue écrite reste
+  **Onglets « 📰 Lire » / « 🎧 Écouter » / « 📺 Regarder »** (dans cet ordre, 2/12) (sélecteur en pilule, l'onglet choisi en noir) sous le titre de la revue (1/12, décision d'Eddy, variante 1 : la revue écrite reste
   intacte) : « Écouter » = derniers **journaux radio** publiés en podcast (`scripts/radio.py`, liste `JOURNAUX` : France Inter (flux officiel « Les journaux de France Inter », le plus récent), franceinfo « Le fil info » (flux officiel « L'info en 1 minute », le dernier fil info, 1 min, celui que joue l'appli franceinfo) et « Le 8h30 »
   (pas d'autre flux officiel des flashs franceinfo ; les flux « rss-rf.aerion.me » sont un site tiers, non utilisés),
   HugoDécrypte « Actus et interviews » (flux officiel Acast ; 2/12, demande d'Eddy : l'info des 15-30 ans), 20 Minutes flash,
