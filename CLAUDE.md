@@ -535,6 +535,11 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
   marqués vides depuis moins de 2 jours sont revérifiés. Trou récupéré et rejoué (`reprise_trou.sql`) ; les ordres passés pendant le trou ont été recalculés au
   prix corrigé (`reprise_ordres.sql`, parts recalculées, points investis inchangés, reventes ajustées au solde).
 - **Aller-retour d'un joueur** qui faisait baisser le mot → `pression.sql`.
+- **Notifications muettes** (1/12) : la nouvelle version de `py_vapid` refuse un `sub` VAPID avec un chemin
+  (`https://…github.io/vibe-collecte/`) → `SUJET = "https://edouardtworski.github.io"` (`alertes.py`, `sante.py`) ; une erreur
+  d'envoi n'arrête plus les autres notifications.
+- **Base « Unhealthy »** (1/12, 21 h 44 → 21 h 55, heure de Paris) : plus aucune réponse, sans cause trouvée → projet redémarré
+  depuis le tableau de bord (accord d'Eddy).
 - **404 de GDELT mis en cache** (30/11, cause réelle du trou du 29-30/11) : `data.gdeltproject.org` est un cache
   Google qui garde jusqu'à 1 h un 404 obtenu avant la publication d'un fichier (un paramètre `?t=` n'y change rien).
   → `collecte.py` télécharge par l'API de stockage Google (`storage.googleapis.com/download/storage/v1/b/

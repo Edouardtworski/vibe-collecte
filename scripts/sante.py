@@ -15,7 +15,7 @@ from datetime import datetime, timezone
 sys.path.insert(0, os.path.dirname(__file__))
 from presse import Supabase                       # noqa: E402
 
-SUJET = "https://edouardtworski.github.io/vibe-collecte/"
+SUJET = "https://edouardtworski.github.io"   # sans chemin : py_vapid 1.9 refuse une adresse avec un chemin (1/12)
 
 
 def age_min(sb, chemin, champ):

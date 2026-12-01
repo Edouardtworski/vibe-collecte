@@ -22,7 +22,7 @@ import urllib.parse
 sys.path.insert(0, os.path.dirname(__file__))
 from presse import Supabase                       # noqa: E402
 
-SUJET = "https://edouardtworski.github.io/vibe-collecte/"
+SUJET = "https://edouardtworski.github.io"   # sans chemin : py_vapid 1.9 refuse une adresse avec un chemin (1/12)
 
 
 def b64(b):
@@ -173,6 +173,8 @@ def main():
                     sb.appel("DELETE", "/rest/v1/abonnements_push?endpoint=eq." + urllib.parse.quote(ab["endpoint"], safe=""),
                              prefer="return=minimal")
                 print(f"  envoi refusé ({code})")
+            except Exception as e:               # une erreur d'envoi ne doit pas bloquer les autres (1/12)
+                print(f"  envoi en échec : {str(e)[:120]}")
     print(f"Notifications : {len(messages)} alertes, {envoyees} envois")
 
 
