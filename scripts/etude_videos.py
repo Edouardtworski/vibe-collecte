@@ -5,6 +5,7 @@ Rapport entre RAPPORT-DEBUT et RAPPORT-FIN. Ne modifie rien. Lancé par etude-vi
 """
 import os
 import re
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
@@ -27,7 +28,7 @@ def main():
     lim = datetime.now(timezone.utc) - timedelta(hours=48)
     for c in COMPTES:
         try:
-            h = lire(f"https://www.youtube.com/@{c}")
+            h = lire("https://www.youtube.com/@" + urllib.parse.quote(c))
             m = re.search(r'"(?:externalId|channelId)":"(UC[\w-]{22})"', h) or re.search(r'channel_id=(UC[\w-]{22})', h)
             if not m:
                 lignes.append(f"@{c} | chaîne introuvable"); continue

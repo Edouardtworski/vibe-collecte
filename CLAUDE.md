@@ -490,7 +490,7 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
   Podcasts France) : heure de mise en ligne, durée, hébergeur ; entrées `recherches` (séparées par ;), `auteur` (filtre) et `flux` (flux à vérifier directement) ;
   rapport dans le journal, ne modifie rien.
 - Étude ponctuelle (2/12) : `etude-videos.yml` / `scripts/etude_videos.py` — vidéos courtes (Shorts) YouTube des médias :
-  identifiant de chaîne, nombre de vidéos et de Shorts sur 48 h ; rapport dans le journal, ne modifie rien.
+  identifiant de chaîne (nom encodé pour les accents), nombre de vidéos et de Shorts sur 48 h ; rapport dans le journal, ne modifie rien.
 - Étude ponctuelle : `etude-rss.yml` / `scripts/etude_rss.py` (rapport imprimé dans le journal entre
   `RAPPORT-DEBUT` et `RAPPORT-FIN`).
 - Recoupement mesuré le 30/11 : GDELT ne captait que ~16 % des titres des grands médias → bascule avancée.
