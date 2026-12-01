@@ -102,6 +102,7 @@ GitHub Actions rss.yml ── scripts/rss.py ── release « rss » (veille RS
    passage) + recalcul des cours (par paquets de 20 mots) + `nettoyer_presse()`
    + pré-remplissage des mots de `depart.json` pas encore cotés.
 4 ter. `flash.py` (continue-on-error) : FLASH repéré puis publié 30 min plus tard, un par heure au plus (§ 5).
+5 quinquies. `radio.py site/radio.json` (continue-on-error) : journaux radio de l'onglet « 🎧 Écouter » (§ 5).
 4 bis. `revue.py` (continue-on-error) : **revue de presse**, édition du matin au premier passage après 7 h (Paris), du soir
    après 18 h 30 (§ 5, décision d'Eddy du 1/12 : 7 h gardé, peu d'articles entre 7 h et 8 h) ; `REVUE_FORCER=matin|soir` (entrée `revue_forcer` du lancement à la main) la refait.
 5. `alertes.py` (continue-on-error) : `executer_ordres_auto`, `verifier_tous_badges`, notifications.
@@ -349,6 +350,13 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
   est toujours ajouté avec le badge jaune « SPONSORISÉ » (obligatoire : publicité reconnaissable) ; ne change jamais ni les
   cours ni le choix des sujets. Notification « 📰 La revue du matin / du soir » par `alertes.py` (`revue_du_jour`, une fois
   par édition et par joueur abonné, `notifications.type = 'revue'`, ouvre `#revue`).
+  **Onglets « Lire » / « 🎧 Écouter »** sous le titre de la revue (1/12, décision d'Eddy, variante 1 : la revue écrite reste
+  intacte) : « Écouter » = derniers **journaux radio** publiés en podcast (`scripts/radio.py`, liste `JOURNAUX` : 20 Minutes flash,
+  RTL, Europe 1 (journal, 20 h), RFI (Journal Monde, français facile), Radio Classique 7 h / 8 h, France Culture 8 h ;
+  3 épisodes de moins de 26 h par journal, ≤ 40 min) → `site/radio.json` publié avec la page. Filtre Tous / < 5 min / ≥ 5 min.
+  Lecture du **fichier original depuis le serveur de la radio**, sans montage ni publicité autour, nom de la radio + lien
+  « chez la radio ↗ » (comme une appli de podcasts ; une radio qui demande le retrait → on retire). **Lecteur** fixe au-dessus
+  de la barre du bas (`#lecteur`, `ecouter`), qui reste pendant la navigation ; écran verrouillé via `mediaSession`.
 - **Mots suivis** (1/12, décision d'Eddy) : étoile ☆/★ sur la fiche (`#t-suivre`), case « 🔔 Me prévenir quand ce mot bouge
   de ±10 % en 1 h » ; rubrique « MOTS SUIVIS ★ » dans le Portefeuille (`vSuivis`) ; 100 au plus ; notification par
   `alertes.py` (`alertes_suivis`, pas pour un mot détenu, déjà couvert).

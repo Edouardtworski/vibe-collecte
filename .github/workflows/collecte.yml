@@ -115,6 +115,10 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: python3 scripts/cotes_fichier.py site/cotes.json
+      - name: Journaux radio (onglet Écouter de la revue)
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python3 scripts/radio.py site/radio.json
       - name: Courbes d'un an des nouveaux titres (archive)
         continue-on-error: true
         timeout-minutes: 10

@@ -215,6 +215,30 @@ body.rv-calme #bande,body.rv-calme #majb,body.rv-calme #flash{display:none!impor
 .rv-fin{text-align:center;color:var(--gris);font-family:var(--serif);font-size:15px;line-height:1.6;margin:26px 0 10px}
 .rv-fin .orn{display:block;font-size:20px;color:var(--encre);margin-bottom:6px}
 .rv-note{text-align:center;color:var(--gris);font-size:11.5px;line-height:1.5;margin:4px 0 10px}
+.rv-ong{display:flex;justify-content:center;gap:26px;border-bottom:1px solid var(--trait);margin:10px 0 0}
+.rv-ong button{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:8px 0 9px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;color:var(--gris);cursor:pointer}
+.rv-ong button[aria-selected=true]{color:var(--encre);border-bottom-color:var(--encre);font-weight:600}
+.rv-chips{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 6px}
+.rv-chips button{font-size:12px;font-weight:600;border:1px solid var(--trait);border-radius:999px;padding:6px 11px;background:var(--blanc);cursor:pointer}
+.rv-chips button[aria-pressed=true]{background:var(--encre);color:#fff;border-color:var(--encre)}
+.rv-ep{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--trait)}
+.rv-ep .i{flex:1;min-width:0}
+.rv-ep .r{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.1em;color:#B4232C;text-transform:uppercase}
+.rv-ep .t{font-family:var(--serif);font-weight:600;font-size:16.5px;line-height:1.25;margin:2px 0}
+.rv-ep .d{font-family:var(--mono);font-size:10.5px;color:var(--gris)}
+.rv-ep .d a{color:var(--gris);text-decoration:underline}
+.rv-ep .jo{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:var(--encre);color:#fff;font-size:13px;cursor:pointer}
+.rv-ep.on .jo{background:var(--violet)}
+.lecteur{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));width:min(460px,calc(100% - 16px));z-index:15;background:#191523;color:#fff;border-radius:16px;padding:9px 10px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+body.sans-nav .lecteur{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+.lecteur .lp{width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:#191523;font-size:13px;flex:none}
+.lecteur .lm{flex:1;min-width:0}
+.lecteur .lm b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lecteur .lm span{font-family:var(--mono);font-size:10px;color:#A49DB5}
+.lecteur .lb{display:block;height:4px;background:#37304A;border-radius:3px;margin-top:5px;cursor:pointer}
+.lecteur .lb i{display:block;height:100%;width:0;background:#D9F24B;border-radius:3px}
+.lecteur .ll,.lecteur .lx{flex:none;color:#A49DB5;font-size:15px;background:none;border:0;padding:6px}
+body.avec-lecteur .app{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}
 .rv-j{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--trait);font-size:14px;font-weight:600;cursor:pointer}
 .rv-j span{flex:1}
 .rv-j small{display:block;font-weight:500;color:var(--gris);font-size:11.5px}
@@ -710,8 +734,12 @@ body.sombre .majb b{color:var(--lime)}
       <div class="rv-filets"><span id="rv-titre">Édition</span> · <span id="rv-date"></span></div>
       <button type="button" class="rv-roue" id="rv-roue" aria-label="Choisir mes journaux">⚙️</button>
     </div>
-    <div class="rv-eds" id="rv-eds" role="group" aria-label="Éditions"></div>
-    <div id="rv-corps"><p class="rv-fin">Chargement…</p></div>
+    <div class="rv-ong" role="tablist" aria-label="Lire ou écouter"><button type="button" role="tab" data-rvo="lire" aria-selected="true">Lire</button><button type="button" role="tab" data-rvo="ecouter" aria-selected="false">🎧 Écouter</button></div>
+    <div id="rv-lire">
+      <div class="rv-eds" id="rv-eds" role="group" aria-label="Éditions"></div>
+      <div id="rv-corps"><p class="rv-fin">Chargement…</p></div>
+    </div>
+    <div id="rv-radio" hidden></div>
   </section>
 
   <!-- Chat (téléphone et écran moyen) -->
@@ -1049,6 +1077,7 @@ body.sombre .majb b{color:var(--lime)}
   <a href="#chat" data-o="chat" class="n-chat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="n-pas" id="chat-nb" hidden></span>Chat</a>
   <a href="#compte" data-o="compte"><span class="nav-av" id="n-av" aria-hidden="true"></span>Mon compte</a>
 </div></nav>
+<div id="lecteur" class="lecteur" hidden><button type="button" class="lp" id="lect-p" aria-label="Lecture / pause">❚❚</button><span class="lm"><b id="lect-t"></b><span id="lect-d">0:00</span><span class="lb" id="lect-b"><i id="lect-i"></i></span></span><a class="ll" id="lect-l" href="#" target="_blank" rel="noopener" aria-label="Écouter chez la radio">↗</a><button type="button" class="lx" id="lect-x" aria-label="Fermer le lecteur">✕</button><audio id="lect-a" preload="none"></audio></div>
 <div id="toast" role="status" aria-live="polite" hidden></div>
 <div id="gong" role="dialog" aria-label="Résultat de la mise à jour" hidden></div>
 
@@ -1479,6 +1508,51 @@ async function vRevue() {
     try { await navigator.clipboard.writeText(t); dire('Texte copié : colle-le dans WhatsApp.'); } catch (e) { dire(t); }
   };
 }
+// ───── Journaux radio (1/12, décision d'Eddy : onglet « 🎧 Écouter », variante 1) : site/radio.json (scripts/radio.py) ─────
+// Le fichier original est lu depuis le serveur de la radio, sans le modifier, avec son nom (comme une appli de podcasts).
+let rvOnglet = 'lire', radioFiltre = 'tous', radioCache = null;
+function revueOnglet(o) {
+  rvOnglet = o;
+  document.querySelectorAll('[data-rvo]').forEach(b => b.setAttribute('aria-selected', b.dataset.rvo === o));
+  $('rv-lire').hidden = o !== 'lire'; $('rv-radio').hidden = o !== 'ecouter'; $('rv-roue').hidden = o !== 'lire';
+  if (o === 'ecouter') vRadio();
+}
+document.querySelectorAll('[data-rvo]').forEach(b => b.onclick = () => revueOnglet(b.dataset.rvo));
+const duree = s => !s ? '' : s < 60 ? s + ' s' : Math.round(s / 60) + ' min';
+async function vRadio() {
+  const z = $('rv-radio');
+  if (!radioCache || Date.now() - radioCache.le > 5 * 60e3) {
+    try { const r = await fetch('radio.json?v=' + Date.now()); radioCache = {d: await r.json(), le: Date.now()}; }
+    catch (e) { z.innerHTML = '<p class="rv-fin">Les journaux radio arrivent bientôt.</p>'; return; }
+  }
+  const tous = radioCache.d.journaux || [];
+  const l = tous.filter(j => radioFiltre === 'tous' || (radioFiltre === 'court' ? (j.duree || 0) < 300 : (j.duree || 0) >= 300));
+  const quand = d => { const t = new Date(d), auj = new Date(); const h = t.toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'});
+    return (t.toDateString() === auj.toDateString() ? "aujourd'hui " : t.getHours() < 12 && auj - t < 864e5 ? 'ce matin ' : 'hier ') + h; };
+  const enCours = $('lect-a').dataset.src || '';
+  z.innerHTML = `<div class="rv-chips">${[['tous', 'Tous'], ['court', 'Moins de 5 min'], ['long', 'Plus de 5 min']].map(([k, n]) => `<button type="button" data-rf="${k}" aria-pressed="${k === radioFiltre}">${n}</button>`).join('')}</div>`
+    + (l.map((j, i) => `<div class="rv-ep${j.audio === enCours ? ' on' : ''}"><div class="i"><div class="r">${esc(j.radio)}</div><div class="t">${esc(j.titre)}</div><div class="d">${quand(j.le)}${j.duree ? ' · ' + duree(j.duree) : ''}${j.lien ? ` · <a href="${esc(j.lien)}" target="_blank" rel="noopener">chez la radio ↗</a>` : ''}</div></div><button type="button" class="jo" data-ep="${tous.indexOf(j)}" aria-label="Écouter ${esc(j.titre)}">${j.audio === enCours && !$('lect-a').paused ? '❚❚' : '▶'}</button></div>`).join('') || '<p class="rv-fin">Aucun journal pour ce choix.</p>')
+    + `<p class="rv-note">Les journaux appartiennent à leurs radios : STRILLO les fait écouter tels quels, depuis leurs serveurs, comme une appli de podcasts. Mis à jour toutes les 15 min.</p>`;
+  z.querySelectorAll('[data-rf]').forEach(b => b.onclick = () => { radioFiltre = b.dataset.rf; vRadio(); });
+  z.querySelectorAll('[data-ep]').forEach(b => b.onclick = () => ecouter(tous[+b.dataset.ep]));
+}
+function ecouter(j) {
+  const a = $('lect-a');
+  if (a.dataset.src === j.audio) { a.paused ? a.play() : a.pause(); return; }
+  a.dataset.src = j.audio; a.src = j.audio; a.play().catch(() => dire('Lecture impossible pour ce journal.'));
+  $('lect-t').textContent = j.radio + ' · ' + j.titre; $('lect-l').href = j.lien || j.audio;
+  $('lecteur').hidden = false; document.body.classList.add('avec-lecteur');
+  if ('mediaSession' in navigator) { try { navigator.mediaSession.metadata = new MediaMetadata({title: j.titre, artist: j.radio, album: 'STRILLO · La Revue'}); } catch (e) {} }
+}
+(() => {
+  const a = $('lect-a'), mm = s => isFinite(s) ? Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0') : '0:00';
+  const maj = () => { $('lect-p').textContent = a.paused ? '▶' : '❚❚'; if (ecranCourant() === 'revue' && rvOnglet === 'ecouter') vRadio(); };
+  a.addEventListener('play', maj); a.addEventListener('pause', maj); a.addEventListener('ended', maj);
+  a.addEventListener('timeupdate', () => { $('lect-d').textContent = mm(a.currentTime) + ' / ' + mm(a.duration); $('lect-i').style.width = (a.duration ? a.currentTime / a.duration * 100 : 0) + '%'; });
+  $('lect-p').onclick = () => a.paused ? a.play() : a.pause();
+  $('lect-b').onclick = e => { const r = e.currentTarget.getBoundingClientRect(); if (a.duration) a.currentTime = (e.clientX - r.left) / r.width * a.duration; };
+  $('lect-x').onclick = () => { a.pause(); a.removeAttribute('src'); a.dataset.src = ''; $('lecteur').hidden = true; document.body.classList.remove('avec-lecteur'); if (rvOnglet === 'ecouter') vRadio(); };
+})();
 function revueReglages() {
   const p = revueGarde || revuePref() || {mode: 'selection', j: []};
   let mode = p.mode, choix = new Set(p.j || []);
