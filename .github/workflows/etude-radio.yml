@@ -1,5 +1,15 @@
 name: STRILLO · Étude des journaux radio en podcast (outil)
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      recherches:
+        description: "Recherches séparées par ; (vide = liste par défaut)"
+        required: false
+        default: ""
+      auteur:
+        description: "Garder seulement les auteurs ou flux qui contiennent (expression)"
+        required: false
+        default: ""
 permissions:
   contents: read
 jobs:
@@ -8,3 +18,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/etude_radio.py
+        env:
+          RECHERCHES: ${{ github.event.inputs.recherches }}
+          AUTEUR: ${{ github.event.inputs.auteur }}

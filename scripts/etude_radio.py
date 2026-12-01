@@ -16,6 +16,11 @@ RECHERCHES = ["journal France Inter", "journal franceinfo", "franceinfo flash", 
               "journal Sud Radio", "BFM journal", "journal France Bleu ici", "journal de 7h", "journal de 8h", "journal de 18h",
               "le flash info", "journal de 13h", "France 24 journal", "journal Radio Nova", "journal RMC"]
 MOTS = re.compile(r"journal|flash|info|actu", re.I)
+# variante : RECHERCHES="a;b;c" et AUTEUR="expression" (ex. Radio France seulement)
+import os
+if os.environ.get("RECHERCHES"):
+    RECHERCHES = [x.strip() for x in os.environ["RECHERCHES"].split(";") if x.strip()]
+AUTEUR = re.compile(os.environ.get("AUTEUR") or ".", re.I)
 UA = {"User-Agent": "Mozilla/5.0 (STRILLO etude)"}
 PARIS = ZoneInfo("Europe/Paris")
 
@@ -29,12 +34,12 @@ def main():
     for q in RECHERCHES:
         try:
             r = json.loads(lire("https://itunes.apple.com/search?" + urllib.parse.urlencode(
-                {"term": q, "country": "fr", "media": "podcast", "limit": 15})))
+                {"term": q, "country": "fr", "media": "podcast", "limit": 50})))
         except Exception as e:
             print("recherche en échec", q, e); continue
         for p in r.get("results", []):
             f, nom, aut = p.get("feedUrl"), p.get("collectionName", ""), p.get("artistName", "")
-            if not f or f in vus or not MOTS.search(nom):
+            if not f or f in vus or not MOTS.search(nom) or not (AUTEUR.search(aut) or AUTEUR.search(f)):
                 continue
             vus.add(f)
             try:
