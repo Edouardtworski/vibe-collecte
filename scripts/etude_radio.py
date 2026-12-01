@@ -31,7 +31,8 @@ def lire(url, n=20):
 
 def main():
     vus, lignes = set(), []
-    for q in RECHERCHES:
+    directs = [x.strip() for x in (os.environ.get("FLUX") or "").split(";") if x.strip()]
+    for q in ([] if directs else RECHERCHES):
         try:
             r = json.loads(lire("https://itunes.apple.com/search?" + urllib.parse.urlencode(
                 {"term": q, "country": "fr", "media": "podcast", "limit": 50})))
@@ -63,6 +64,21 @@ def main():
                     hote = urllib.parse.urlparse(enc.get("url", "")).netloc
             lignes.append(f"{aut} | {nom} | dernier {dern} | {len(x.findall('./channel/item'))} épisodes | heures {', '.join(heures[:6])}"
                           f" | durées {', '.join(durees[:4])} | audio {hote} | {f}")
+    for f in directs:
+        try:
+            x = ET.fromstring(lire(f))
+        except Exception as e:
+            lignes.append(f"FLUX ILLISIBLE {e} | {f}"); continue
+        items = x.findall("./channel/item")
+        heures = []
+        for it in items[:8]:
+            try:
+                heures.append(parsedate_to_datetime(it.findtext("pubDate")).astimezone(PARIS).strftime("%a %d %H:%M"))
+            except Exception:
+                pass
+        durees = [(it.findtext("{http://www.itunes.com/dtds/podcast-1.0.dtd}duration") or "") for it in items[:4]]
+        titres = [(it.findtext("title") or "")[:50] for it in items[:3]]
+        lignes.append(f"{x.findtext('./channel/title')} | {len(items)} épisodes | heures {', '.join(heures)} | durées {', '.join(durees)} | {' / '.join(titres)} | {f}")
     print("RAPPORT-DEBUT")
     for l in sorted(lignes):
         print(l)

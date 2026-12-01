@@ -10,6 +10,10 @@ on:
         description: "Garder seulement les auteurs ou flux qui contiennent (expression)"
         required: false
         default: ""
+      flux:
+        description: "Flux à vérifier directement, séparés par ; (remplace la recherche)"
+        required: false
+        default: ""
 permissions:
   contents: read
 jobs:
@@ -21,3 +25,4 @@ jobs:
         env:
           RECHERCHES: ${{ github.event.inputs.recherches }}
           AUTEUR: ${{ github.event.inputs.auteur }}
+          FLUX: ${{ github.event.inputs.flux }}
