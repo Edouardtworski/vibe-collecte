@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 01/12/2026 (cours en fichier `cotes.json` ; alerte base > 400 Mo).
+Dernière mise à jour : 01/12/2026 (page rafraîchie moins souvent : 2 min, rien en arrière-plan).
 
 ---
 
@@ -107,6 +107,9 @@ GitHub Actions rss.yml ── scripts/rss.py ── release « rss » (veille RS
 5 quater. `cotes_fichier.py site/cotes.json` (continue-on-error) : **cours publiés en fichier** avec la page (décision d'Eddy
    du 1/12). `toutesCotes()` dans `jouer.html` lit ce fichier, puis seulement les mots à effet joueurs non nul ; si le
    fichier manque ou a plus de 40 min → lecture de la base par pages (`toutesCotesBase`).
+   Rafraîchissement de la page (1/12, décision d'Eddy : moins de données envoyées par Supabase, limite gratuite 5 Go/mois) :
+   `charger` toutes les 2 min (et à chaque mise à jour des cours), rien en arrière-plan, rechargement au retour après > 1 min ;
+   fil des ordres 30 s ; chat 60 s (+ temps réel).
 6. Courbes d'un an des nouveaux mots (continue-on-error) ; à 02 h UTC, `rattrapage.py archiver`.
 7. Relance de la veille RSS si elle ne tourne plus.
 8. Publication GitHub Pages (2 essais).

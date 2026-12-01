@@ -1357,7 +1357,7 @@ async function fil(anime) {
   });
   if (nouveaux) charger();          // un ordre vient de passer : les cours ont bougé (bonus joueurs en direct)
 }
-setInterval(() => { if (moi && ecranCourant() === 'marche' && !document.hidden) fil(true); }, 15000);
+setInterval(() => { if (moi && ecranCourant() === 'marche' && !document.hidden) fil(true); }, 30000);
 
 // ───── Chat général ─────
 let ongletFil = 'ordres', chatMsgs = [], chatVu = 0, chatCanal = null;
@@ -1435,7 +1435,7 @@ function brancherChat() {
     .on('postgres_changes', {event: 'INSERT', schema: 'public', table: 'messages'}, () => chargerChat())
     .subscribe();
 }
-setInterval(() => { if (moi && !document.hidden) chargerChat(); }, 30000);   // filet de sécurité + messages supprimés
+setInterval(() => { if (moi && !document.hidden) chargerChat(); }, 60000);   // filet de sécurité + messages supprimés
 
 // ───── 07 · Recherche ─────
 async function vRecherche() {
@@ -2026,6 +2026,13 @@ setInterval(() => {
   $('majb-t').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
 }, 1000);
 
+// retour sur l'appli après plus d'une minute en arrière-plan : on recharge tout de suite (1/12)
+let cacheLe = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) cacheLe = Date.now();
+  else if (moi && cacheLe && Date.now() - cacheLe > 60e3) charger();
+});
+
 // ───── Accueil : 4 écrans à la première ouverture ─────
 // Vu une fois (mémorisé sur le téléphone) ; « Revoir la présentation » dans Mon compte.
 const ACC_CLE = 'strillo-accueil-vu';
@@ -2111,7 +2118,7 @@ else {
     if (session) {
       if (moi?.id === session.user.id) return;
       clearInterval(minuteur); moi = {id: session.user.id};
-      charger(); minuteur = setInterval(charger, 60000);
+      charger(); minuteur = setInterval(() => { if (!document.hidden) charger(); }, 120000);   // 1/12 : 2 min (au lieu de 1), rien si l'appli est en arrière-plan
     } else { clearInterval(minuteur); moi = null; cotes = []; modeAuth(false); afficher(); if (!accVu()) montrerAccueil(); }
   });
 }
