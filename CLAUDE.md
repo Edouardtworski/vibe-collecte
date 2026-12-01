@@ -352,7 +352,7 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
   par édition et par joueur abonné, `notifications.type = 'revue'`, ouvre `#revue`).
   **Onglets « Lire » / « 🎧 Écouter »** sous le titre de la revue (1/12, décision d'Eddy, variante 1 : la revue écrite reste
   intacte) : « Écouter » = derniers **journaux radio** publiés en podcast (`scripts/radio.py`, liste `JOURNAUX` : 20 Minutes flash,
-  RTL, Europe 1 (journal, 20 h), RFI (Journal Monde, français facile), Radio Classique 7 h / 8 h, France Culture 8 h ;
+  RTL, Europe 1 (journal sans météo ni nuit, 20 h en entier), RFI (Journal Monde, français facile), Radio Classique 7 h / 8 h, France Culture 8 h ;
   3 épisodes de moins de 26 h par journal, ≤ 40 min) → `site/radio.json` publié avec la page. Filtre Tous / < 5 min / ≥ 5 min.
   Lecture du **fichier original depuis le serveur de la radio**, sans montage ni publicité autour, nom de la radio + lien
   « chez la radio ↗ » (comme une appli de podcasts ; une radio qui demande le retrait → on retire). **Lecteur** fixe au-dessus

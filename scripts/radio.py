@@ -16,11 +16,11 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 
-JOURNAUX = [  # (radio, émission, flux)
+JOURNAUX = [  # (radio, émission, flux[, titres à garder (expression), titres à écarter])
     ("20 Minutes", "Le flash info", "https://feeds.acast.com/public/shows/69e234ef289eeb2c7b2b4918"),
     ("RTL", "Le journal RTL", "https://feeds.audiomeans.fr/feed/81fdd41c-51e9-4839-b867-7ad5bfe61dea.xml"),
-    ("Europe 1", "Le journal d'Europe 1", "https://feeds.audiomeans.fr/feed/44f6a116-20a6-44c4-98c4-b3e1bdd46dce.xml"),
-    ("Europe 1", "Le journal de 20 h", "https://feeds.audiomeans.fr/feed/702ec00c-a7ff-4e11-b31b-c49c8833ccb7.xml"),
+    ("Europe 1", "Le journal d'Europe 1", "https://feeds.audiomeans.fr/feed/44f6a116-20a6-44c4-98c4-b3e1bdd46dce.xml", r"journal", r"m[ée]t[ée]o|nuit"),
+    ("Europe 1", "Le journal de 20 h", "https://feeds.audiomeans.fr/feed/702ec00c-a7ff-4e11-b31b-c49c8833ccb7.xml", None, r"partie"),
     ("RFI", "Journal Monde", "https://apis.rfi.fr/products/get_product/fov-rfi-fr-get-journaux-podcast-v2-monde?token_application=975d23b8-7a07-11e8-9f62-005056a90194"),
     ("RFI", "Journal en français facile", "https://apis.fle.rfi.fr/products/get_product/fle_getpodcast_by_nid_author_rfi?token_application=applepodcast_fle&program.entrepriseId=WBMZ39-FLE-FR-20220627"),
     ("Radio Classique", "Le journal de 7 h", "https://feeds.audiomeans.fr/feed/8a49e759-1e2f-4437-bdff-e346204d0290.xml"),
@@ -49,7 +49,8 @@ def secondes(d):
 def main():
     limite = datetime.now(timezone.utc) - timedelta(hours=26)
     out, pannes = [], []
-    for radio, emission, flux in JOURNAUX:
+    for radio, emission, flux, *filtres in JOURNAUX:
+        garder, ecarter = (filtres + [None, None])[:2]
         try:
             x = ET.fromstring(urllib.request.urlopen(urllib.request.Request(flux, headers=UA), timeout=20).read())
         except Exception as e:
@@ -62,12 +63,15 @@ def main():
                 le = parsedate_to_datetime(it.findtext("pubDate")).astimezone(timezone.utc)
             except Exception:
                 continue
+            titre = re.sub(r"\s+", " ", it.findtext("title") or "").strip()
             if enc is None or not enc.get("url") or le < limite:
+                continue
+            if (garder and not re.search(garder, titre, re.I)) or (ecarter and re.search(ecarter, titre, re.I)):
                 continue
             duree = secondes(it.findtext(ITUNES + "duration"))
             if duree and duree > 40 * 60:
                 continue
-            out.append({"radio": radio, "emission": emission, "titre": re.sub(r"\s+", " ", (it.findtext("title") or emission)).strip(),
+            out.append({"radio": radio, "emission": emission, "titre": emission, "titre_radio": titre,
                         "le": le.isoformat(), "duree": duree, "audio": enc.get("url"),
                         "lien": (it.findtext("link") or lien_emission or "").strip()})
             n += 1
