@@ -1824,9 +1824,18 @@ async function vAdmin() {
       <div style="font-size:13px;color:var(--down);margin:4px 0">${esc(m.motif || '')}</div>
       <div style="font-size:12px;color:var(--gris)">${m.stats.articles} article(s) sur 30 jours · ${Math.round(m.stats.drame * 100)} % sur un drame · ${m.stats.sources} source(s) sur 7 jours</div>
       ${(m.exemples || []).length ? `<ul style="font-size:12.5px;margin:6px 0;padding-left:18px">${m.exemples.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
-      <a class="lien" style="display:inline-block;font-size:13px;margin-top:4px" target="_blank" rel="noopener" href="https://news.google.com/search?q=${encodeURIComponent('"' + nom(m.titre) + '"')}&hl=fr&gl=FR&ceid=FR:fr">🔎 Voir ce mot sur Google Actualités ↗</a>
+      <div class="g-att" data-g="${esc(m.titre)}" style="margin-top:6px;font-size:12.5px"></div>
       <div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="btn violet petit" data-ok="${esc(m.titre)}">Valider</button><button type="button" class="btn contour petit" data-non="${esc(m.titre)}">Refuser (liste noire)</button></div>
     </div>`).join('') : '<div class="vide">Aucun mot en attente.</div>');
+  // titres Google Actualités, lus par nos machines à chaque mise à jour (aucun nouvel onglet, aucune charge sur la base)
+  fetch('google-attente.json?' + Date.now()).then(r => r.ok ? r.json() : {}).catch(() => ({})).then(g => {
+    $('ad-attente').querySelectorAll('[data-g]').forEach(z => {
+      const e = g[z.dataset.g];
+      z.innerHTML = !e ? '<span style="color:var(--gris)">Titres Google Actualités : à la prochaine mise à jour des cours.</span>'
+        : !e.articles.length ? '<span style="color:var(--gris)">Google Actualités : aucun article sur 30 jours.</span>'
+        : `<div style="font-family:var(--mono);font-size:10px;color:var(--gris);letter-spacing:.06em">GOOGLE ACTUALITÉS</div><ul style="margin:4px 0 0;padding-left:18px">${e.articles.map(x => `<li>${esc(x.titre)}${x.site ? ` <span style="color:var(--gris)">— ${esc(x.site)}${x.date ? ', ' + esc(x.date) : ''}</span>` : ''}</li>`).join('')}</ul>`;
+    });
+  });
   $('ad-attente').querySelectorAll('[data-ok],[data-non]').forEach(b => b.onclick = async () => {
     const ok = !!b.dataset.ok, r = await sb.rpc('valider_mot', {t: b.dataset.ok || b.dataset.non, ok});
     dire(r.error ? r.error.message : ok ? 'Mot validé : il est jouable.' : 'Mot refusé et ajouté à la liste noire.'); vAdmin(); if (ok) charger();

@@ -235,6 +235,51 @@ def verifier(sb):
             print(f"  {m['titre']} : reste en attente ({motif})")
 
 
+PAGE_ATTENTE = "https://edouardtworski.github.io/vibe-collecte/google-attente.json"
+
+
+def google_attente(sb, sortie, par_passage=25):
+    """Quelques titres Google Actualités pour chaque mot en attente, affichés dans l'écran Admin (demande d'Eddy du 1/12).
+    Les titres sont lus par les machines GitHub (jamais par la base du jeu ni par le téléphone) et publiés avec la page
+    (fichier google-attente.json). Chaque mot n'est cherché qu'une fois ; 25 nouveaux mots au plus par passage."""
+    from rss import lire
+    from etude_rss import items
+    import urllib.request
+    try:
+        cache = json.load(urllib.request.urlopen(PAGE_ATTENTE, timeout=20))
+    except Exception:
+        cache = {}
+    mots, dernier = [], ""
+    while True:                                   # lecture par « titre suivant »
+        page = sb.appel("GET", "/rest/v1/titres?select=titre,expressions&statut=eq.attente&order=titre&limit=1000"
+                               + (f"&titre=gt.{urllib.parse.quote(dernier)}" if dernier else "")) or []
+        mots += page
+        if len(page) < 1000:
+            break
+        dernier = page[-1]["titre"]
+    garde, faits = {}, 0
+    for m in mots:
+        t = m["titre"]
+        if t in cache:
+            garde[t] = cache[t]; continue
+        if faits >= par_passage:
+            continue
+        nomaff = t.lstrip("$")
+        try:
+            its = items(lire(GOOGLE.format(q=urllib.parse.quote(nomaff))))
+        except Exception as e:
+            print(f"  {t} : Google Actualités injoignable ({str(e)[:60]})"); continue
+        faits += 1
+        lignes = []
+        for it in its[:6]:
+            titre = it["titre"]; site = titre.rsplit(" - ", 1)[-1] if " - " in titre else ""
+            lignes.append({"titre": titre.rsplit(" - ", 1)[0] if " - " in titre else titre, "site": site,
+                           "date": (it.get("pub") or "")[:10]})
+        garde[t] = {"vu": datetime.now(timezone.utc).isoformat()[:16], "articles": lignes}
+    json.dump(garde, open(sortie, "w", encoding="utf-8"), ensure_ascii=False)
+    print(f"Titres Google des mots en attente : {len(garde)} mots ({faits} cherchés ce passage)")
+
+
 def liste(sb, chemin):
     mots = [x if isinstance(x, dict) else {"nom": x} for x in json.load(open(chemin, encoding="utf-8"))]
     bilan = Counter()
@@ -258,6 +303,8 @@ def main():
         liste(sb, sys.argv[2])
     elif len(sys.argv) > 1 and sys.argv[1] == "verifier":
         verifier(sb)
+    elif len(sys.argv) > 2 and sys.argv[1] == "google_attente":
+        google_attente(sb, sys.argv[2])
     else:
         automatique(sb)
 

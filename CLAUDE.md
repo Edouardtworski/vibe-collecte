@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 01/12/2026 (Admin : lien « Voir ce mot sur Google Actualités » dans la file de validation).
+Dernière mise à jour : 01/12/2026 (Admin : titres Google Actualités affichés sous chaque mot en attente).
 
 ---
 
@@ -306,8 +306,10 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
 - Compte : pseudo, photo, portefeuille masqué (option premium offerte en bêta), remarques à l'admin,
   suppression du compte.
 - Admin (Eddy, `jouer.html#admin`, lien aussi dans Mon compte) : **santé de la collecte** (§ 2.4), file des mots en attente (Valider / Refuser),
-  chaque mot en attente a un lien **« Voir ce mot sur Google Actualités »** (ouvre la recherche dans un nouvel onglet,
-  à la demande, rien d'automatique — demande d'Eddy du 1/12),
+  sous chaque mot en attente, **6 titres Google Actualités** (titre, site, date) affichés dans la bulle (demande d'Eddy du
+  1/12 : pas de nouvel onglet) — `decouverte.py google_attente site/google-attente.json` à chaque passage de collecte :
+  lu par les machines GitHub, 25 nouveaux mots au plus par passage, chaque mot cherché une seule fois (cache = le fichier
+  publié la fois d'avant), aucune requête sur la base au-delà de la liste des mots en attente,
   **mots ajoutés automatiquement** (7 jours, Retirer),
   tableau de bord (cohortes J1/J7/J30 via `tableau_bord`), **liste des joueurs** (e-mail, inscription, dernière
   visite, jours, ordres, valeur, notifications ; `admin_joueurs`), **remarques des joueurs** (`admin_remarques`),
