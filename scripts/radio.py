@@ -2,7 +2,7 @@
 """Journaux radio (1/12/2026, décision d'Eddy : onglet « 🎧 Écouter » de la revue, variante 1).
 
 À chaque passage de collecte, lit les flux podcast publics de quelques journaux radio et écrit un petit fichier
-publié avec la page (site/radio.json) : les 3 derniers épisodes de moins de 26 h de chaque journal.
+publié avec la page (site/radio.json) : le dernier épisode de moins de 26 h de chaque journal.
 La page fait écouter le fichier original, depuis le serveur de la radio, sans le modifier, avec le nom de la radio
 et un lien « chez la radio » — comme une appli de podcasts. Jamais de montage ni de publicité autour.
 Liste trouvée par l'étude etude-radio.yml (1/12). Ajouter un journal = une ligne dans JOURNAUX.
@@ -75,7 +75,7 @@ def main():
                         "le": le.isoformat(), "duree": duree, "audio": enc.get("url"),
                         "lien": (it.findtext("link") or lien_emission or "").strip()})
             n += 1
-            if n >= 3:
+            if n >= 1:          # seulement le dernier épisode de chaque journal (1/12, remarque d'Eddy)
                 break
     out.sort(key=lambda j: j["le"], reverse=True)
     json.dump({"maj": datetime.now(timezone.utc).isoformat(), "journaux": out}, open(sys.argv[1], "w"), ensure_ascii=False)
