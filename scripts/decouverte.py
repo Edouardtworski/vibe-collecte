@@ -90,28 +90,32 @@ def candidats(titres):
         for w in toks:
             if not maj(w):
                 bas[norm(w).strip()] += 1
-        k = 0
-        while k < len(toks):
-            if maj(toks[k]) and toks[k].lower() not in STOP:
-                seq, m = [toks[k]], k + 1
-                while m < len(toks):
-                    if maj(toks[m]) and toks[m].lower() not in STOP:
-                        seq.append(toks[m]); m += 1
-                    elif toks[m].lower() in LIENS and m + 1 < len(toks) and maj(toks[m + 1]) and toks[m + 1].lower() not in STOP:
-                        seq += [toks[m], toks[m + 1]]; m += 2
-                    else:
-                        break
-                seq[0] = re.sub(r"^[dlDL]['’]", "", seq[0])
-                if len(seq) > 1:
-                    suivi[norm(seq[0]).strip()] += 1
-                if len(seq) <= 4:
-                    c = " ".join(seq)
-                    vus[c].append((lot, site)); total[c] += 1
-                    if k == 0:
-                        tete[c] += 1
-                k = m
-            else:
-                k += 1
+        # une séquence de noms ne traverse jamais une ponctuation (1/12 : « … est Breton : Cédric Maziller couronné »
+        # donnait le mot « BRETON CÉDRIC MAZILLER »)
+        for i_seg, seg in enumerate(re.split(r"[:;,.!?«»()\[\]\"“”…/]|\s[-–—]\s", t)):
+            toks = TOKEN.findall(seg)
+            k = 0
+            while k < len(toks):
+                if maj(toks[k]) and toks[k].lower() not in STOP:
+                    seq, m = [toks[k]], k + 1
+                    while m < len(toks):
+                        if maj(toks[m]) and toks[m].lower() not in STOP:
+                            seq.append(toks[m]); m += 1
+                        elif toks[m].lower() in LIENS and m + 1 < len(toks) and maj(toks[m + 1]) and toks[m + 1].lower() not in STOP:
+                            seq += [toks[m], toks[m + 1]]; m += 2
+                        else:
+                            break
+                    seq[0] = re.sub(r"^[dlDL]['’]", "", seq[0])
+                    if len(seq) > 1:
+                        suivi[norm(seq[0]).strip()] += 1
+                    if len(seq) <= 4:
+                        c = " ".join(seq)
+                        vus[c].append((lot, site)); total[c] += 1
+                        if k == 0 and i_seg == 0:      # en tête du titre (majuscule de phrase)
+                            tete[c] += 1
+                    k = m
+                else:
+                    k += 1
     res = {}
     for c, occ in vus.items():
         n, nc = total[c], norm(c)

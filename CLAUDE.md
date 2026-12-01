@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 01/12/2026 (sites écartés des cours : `scripts/sources.py`).
+Dernière mise à jour : 01/12/2026 (France seulement ; noms coupés à la ponctuation dans `decouverte.py`).
 
 ---
 
@@ -203,6 +203,10 @@ Par quart d'heure (lot) : `d = 0,5^(1/240)` (le poids d'un article est divisé p
   fausses informations : worldtechtoday, francenetinfos, FranceSoir, Breizh-Info, AgoraVox…), pas de l'info (prénoms,
   communiqués, boutiques) ; ~3 % des titres GDELT. Filtrés à la lecture par `presse.py` et `rattrapage.py` ; les fichiers
   bruts GDELT restent complets. Ajouter un site = l'ajouter à `EXCLUS`.
+  **France seulement** (décision d'Eddy du 1/12, comme la veille RSS) : `etranger(site)` écarte les extensions de pays
+  étrangers (`PAYS` ; outre-mer français gardé) et les sites étrangers en .com/.net/.org (`ETRANGERS` : Afrique, Maghreb,
+  Québec, Belgique…). Avec les sites douteux : ~36 % des titres GDELT écartés. Le 1/12, les lignes de ces sites ont été
+  effacées de `presse` (31 j), `presse_lots.volume` recompté, et tous les mots marqués `a_recalculer`.
 - `mentions24h` = couples (lot, site) distincts sur 24 h. `pourquoi` = 5 articles de 5 sites différents.
 - var24h / var1h calculées avec `prix_a` sur les courbes ; **var6h** (table `cours`) par le déclencheur `cours_var6h` (`six.sql`).
 
@@ -253,6 +257,8 @@ Par quart d'heure (lot) : `d = 0,5^(1/240)` (le poids d'un article est divisé p
   ≥ 5 titres, ≥ 3 sites, < 25 % de drame/justice → `actif` + `valide_le` (les joueurs qui l'avaient cherché sont
   prévenus) ; sinon motif « Google Actualités : … » et nouvel essai 24 h plus tard (`titres.verif_google`).
   Ne compte jamais dans le cours. Expliqué dans l'écran des règles.
+- `candidats()` (`decouverte.py`) : une séquence de noms ne traverse jamais une ponctuation (« est Breton : Cédric
+  Maziller » donnait BRETON CÉDRIC MAZILLER, 1/12) ; « en tête de titre » = premier morceau seulement.
 - Mots **sensibles** exclus du FLASH, du top/flop, du gong, du bandeau et des notifications.
 
 ### 4.5 Série de jours et badges
