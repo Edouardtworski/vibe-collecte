@@ -1071,7 +1071,7 @@ async function charger() {
 }
 
 // ───── Série de jours joués (bonus versé une fois par jour) ─────
-let autos = [], pointe = false, modeAuto = {};
+let autos = [], pointe = false, modeAuto = {}, brouillonAuto = {};
 function pointerJour() {
   if (pointe || !moi) return; pointe = true;
   sb.rpc('noter', {p_type: 'ouverture'});
@@ -1623,19 +1623,25 @@ function vPorte() {
   $('p-liste').querySelectorAll('[data-f]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.f));
   $('p-liste').querySelectorAll('[data-aok]').forEach(b => b.onclick = async () => {
     const z = b.closest('.auto'), h = z.querySelector('[data-ah]').value, ba = z.querySelector('[data-ab]').value;
-    const m = modeAuto[b.dataset.aok] || 'pct', k = m === 'pct' ? 100 : 1;
+    const ex = autos.find(x => x.titre === b.dataset.aok);
+    const m = modeAuto[b.dataset.aok] || (ex && ex.mode) || 'pct', k = m === 'pct' ? 100 : 1;
     const haut = h === '' ? null : Number(h) / k, bas = ba === '' ? null : Number(ba) / k;
     if (haut == null && bas == null) return dire('Indique au moins un seuil.');
     if (m === 'pct' && ((haut != null && !(haut >= 0.01 && haut <= 10)) || (bas != null && !(bas >= 0.01 && bas <= 0.95)))) return dire('Seuils : de 1 à 1 000 % à la hausse, de 1 à 95 % à la baisse.');
     const r = await sb.rpc('regler_auto', m === 'pct' ? {t: b.dataset.aok, p_haut: haut, p_bas: bas} : {t: b.dataset.aok, p_haut: haut, p_bas: bas, p_mode: m});
     if (r.error) return dire(r.error.message);
+    delete brouillonAuto[b.dataset.aok];
     dire('⏱ Revente automatique enregistrée.'); charger();
   });
   $('p-liste').querySelectorAll('[data-aoff]').forEach(b => b.onclick = async () => {
     const r = await sb.rpc('regler_auto', {t: b.dataset.aoff, p_haut: null, p_bas: null});
     if (r.error) return dire(r.error.message); dire('Revente automatique désactivée.'); charger();
   });
-  $('p-liste').querySelectorAll('[data-amode]').forEach(b => b.onclick = () => { modeAuto[b.dataset.at] = b.dataset.amode; vPorte(); });
+  $('p-liste').querySelectorAll('[data-amode]').forEach(b => b.onclick = () => { modeAuto[b.dataset.at] = b.dataset.amode; delete brouillonAuto[b.dataset.at]; vPorte(); });
+  $('p-liste').querySelectorAll('.auto input').forEach(i => i.oninput = () => {
+    const z = i.closest('.auto'), t = z.querySelector('[data-aok]').dataset.aok;
+    brouillonAuto[t] = {h: z.querySelector('[data-ah]').value, b: z.querySelector('[data-ab]').value};
+  });
   if (ouverte && porte.some(p => p.titre === ouverte)) courbePosition(ouverte);
   $('p-liste').querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sel = b.dataset.a; sens = 'achat'; montant = null; aller('ordre'); });
   $('p-liste').querySelectorAll('[data-v]').forEach(b => b.onclick = () => { sel = b.dataset.v; sens = 'vente'; montant = null; aller('ordre'); });
@@ -1647,7 +1653,8 @@ function blocAuto(p) {
   const px = Number(p.prix), val = Number(p.valeur), arr = x => Math.round(x);
   const def = {pct: [20, 15], cours: [arr(px * 1.2), arr(px * 0.85)], pts: [arr(val * 1.2), arr(val * 0.85)]}[m];
   const k = m === 'pct' ? 100 : 1;
-  const h = meme ? (a.haut != null ? arr(a.haut * k) : '') : def[0], b = meme ? (a.bas != null ? arr(a.bas * k) : '') : def[1];
+  let h = meme ? (a.haut != null ? arr(a.haut * k) : '') : def[0], b = meme ? (a.bas != null ? arr(a.bas * k) : '') : def[1];
+  const br = brouillonAuto[p.titre]; if (br) { h = br.h; b = br.b; }
   const u = {pct: '%', cours: '', pts: 'pts'}[m];
   const lib = {pct: ['Si ça monte de', 'Si ça baisse de'], cours: ['Si le cours atteint', 'Si le cours tombe à'], pts: ['Si ma position vaut', 'Si elle tombe à']}[m];
   const note = {pct: `Par rapport à ce que tu as investi (en ce moment ${pct(pv)}).`,

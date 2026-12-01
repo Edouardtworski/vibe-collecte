@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 01/12/2026 (lectures de la presse par « id suivant », plus jamais par décalage).
+Dernière mise à jour : 01/12/2026 (revente auto : bon mode à l'enregistrement, saisie conservée au rafraîchissement).
 
 ---
 
@@ -436,6 +436,10 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
 - **Ménage trop lourd** (30/11, 22 h 45 UTC) : avec ~2 000 mots, `nettoyer_presse` (courbes + catégories) dépassait le
   délai ; l'erreur faisait sauter la ligne de santé → voyant « Collecte » orange alors que les cours avançaient.
   → `menage_heure` séparé, appel protégé (`try`) dans `presse.py`.
+- **Revente auto « oubliée »** (1/12) : après rechargement, un réglage existant en mode « cours » ou « pts » était
+  renvoyé en mode % (le mode n'était lu que dans le choix fait pendant la visite) → valeur refusée, rien enregistré ;
+  en plus, le rafraîchissement de l'écran (chaque minute) effaçait ce qui était en cours de saisie. → mode repris du
+  réglage existant (`autos`), saisie gardée dans `brouillonAuto`.
 - **Collision CSS** du chat (`.msg`, `.corps`) → classes `.cmsg` / `cm-*`.
 - **Gong à +0** → garde-fou si rien n'a changé.
 - **Filtre « drame » trop large** (termes de justice) → retirés ; seuils 0,25 / 0,35.
