@@ -1,0 +1,32 @@
+name: STRILLO · Échantillon audio de la revue (outil)
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Texte de la dernière revue
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python3 scripts/flash_audio.py texte revue.txt
+      - name: Voix Piper (logiciel libre) et fichiers MP3
+        run: |
+          pip install -q piper-tts
+          mkdir -p voix sortie
+          for v in siwis/medium/fr_FR-siwis-medium upmc/medium/fr_FR-upmc-medium tom/medium/fr_FR-tom-medium; do
+            n=$(basename $v)
+            curl -sSL -o voix/$n.onnx "https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/$v.onnx"
+            curl -sSL -o voix/$n.onnx.json "https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/$v.onnx.json"
+            piper --model voix/$n.onnx --output_file sortie/$n.wav < revue.txt || python3 -m piper --model voix/$n.onnx --output_file sortie/$n.wav < revue.txt
+            ffmpeg -loglevel error -y -i sortie/$n.wav -codec:a libmp3lame -b:a 64k sortie/$n.mp3
+          done
+          ls -la sortie
+      - uses: actions/upload-artifact@v4
+        with:
+          name: echantillons
+          path: |
+            sortie/*.mp3
+            revue.txt
