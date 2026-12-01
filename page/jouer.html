@@ -187,6 +187,7 @@ figure svg{display:block;width:100%;height:auto}
 .periode button[aria-pressed=true]{background:#191523;color:#fff}
 /* Revue de presse (1/12) */
 /* Revue de presse : mise en page de journal (1/12, Eddy : « plus information que jeu, plus officielle ») */
+body.rv-calme #bande,body.rv-calme #majb,body.rv-calme #flash{display:none!important}
 #e-revue{--serif:'Newsreader',Georgia,'Times New Roman',serif}
 .rv-tete{position:relative;text-align:center;padding:22px 0 0}
 .rv-tete .k{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--gris)}
@@ -1090,6 +1091,7 @@ function afficher() {
   const onglet = e === 'recherche' || e === 'titre' || e === 'ordre' || e === 'confirm' ? 'marche' : e === 'joueur' ? 'ligue' : e === 'calcul' || e === 'admin' ? 'compte' : e;
   document.querySelectorAll('nav.onglets a').forEach(a => a.setAttribute('aria-current', a.dataset.o === onglet ? 'page' : 'false'));
   $('bande').hidden = !moi; $('majb').hidden = !moi; if (moi) requestAnimationFrame(ajusterBande);
+  document.body.classList.toggle('rv-calme', e === 'revue');   // revue : pas de bandeau des cours ni de FLASH (ton journal)
   document.querySelector('meta[name=theme-color]').content = ECRANS_SOMBRES.includes(e) ? '#191523' : '#FAF8F3';
   if (afficher.dernier !== e) window.scrollTo(0, 0);
   afficher.dernier = e;

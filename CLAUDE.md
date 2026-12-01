@@ -332,7 +332,7 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
   plus officielle que jeu ») : police à empattements Newsreader, titre « La Revue de presse », double filet, édition et date,
   onglets des éditions, sections « À la une » puis rubriques ; par sujet : surtitre rouge (nom du mot, touche → fiche),
   grand titre du meilleur article, journal en italique, « à lire aussi » ; **ni cours, ni variation, ni bouton « + »** ;
-  fin d'édition ❦ + partage WhatsApp. **Roue ⚙️** (`revueReglages`) : « Sélection STRILLO » (par défaut) ou « Mes journaux » (liste
+  fin d'édition ❦ + partage WhatsApp ; bandeau des cours, compte à rebours et FLASH masqués sur cet écran (`rv-calme`). **Roue ⚙️** (`revueReglages`) : « Sélection STRILLO » (par défaut) ou « Mes journaux » (liste
   `JOURNAUX`, mémorisé dans le téléphone `strillo-journaux`) ; si aucun journal choisi n'en parle → meilleur article d'un
   autre titre. **Partenaire sponsorisé** prévu (`donnees.partenaire = {s: domaine, nom}`, vide pendant la bêta) : son article
   est toujours ajouté avec le badge jaune « SPONSORISÉ » (obligatoire : publicité reconnaissable) ; ne change jamais ni les
