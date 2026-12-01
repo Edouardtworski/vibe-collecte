@@ -704,7 +704,7 @@ body.sombre .majb b{color:var(--lime)}
     </div>
   </section>
 
-  <!-- Revue de presse (1/12) : édition du matin (7 h) et du soir (19 h) -->
+  <!-- Revue de presse (1/12) : édition du matin (7 h) et du soir (18 h 30) -->
   <section class="ecran pad" id="e-revue" hidden>
     <div class="rv-une">
       <div class="k">STRILLO · LA REVUE</div>
@@ -1406,7 +1406,7 @@ async function majBrief() {
   $('m-brief-x').onclick = vu; $('m-brief-p').onclick = vu;
 }
 
-// ───── Revue de presse (1/12, décision d'Eddy) : édition du matin (7 h) et du soir (19 h), table revues (revue.sql) ─────
+// ───── Revue de presse (1/12, décision d'Eddy) : édition du matin (7 h) et du soir (18 h 30), table revues (revue.sql) ─────
 // Les sujets et les articles sont choisis par scripts/revue.py. Ici : affichage et choix des journaux (roue ⚙️).
 const JOURNAUX = [['lemonde.fr', 'Le Monde', 'Référence'], ['lefigaro.fr', 'Le Figaro', 'Référence'], ['liberation.fr', 'Libération', 'Référence'],
   ['la-croix.com', 'La Croix', 'Référence'], ['francetvinfo.fr', 'franceinfo', 'Service public'], ['radiofrance.fr', 'Radio France', 'Service public'],
@@ -1469,7 +1469,7 @@ function revueSujet(s, d) {
 }
 async function vRevue() {
   const l = await revueEditions(true);
-  if (!l.length) { $('rv-corps').innerHTML = '<p class="rv-fin">La première édition arrive à 7 h (et à 19 h).</p>'; $('rv-eds').innerHTML = ''; return; }
+  if (!l.length) { $('rv-corps').innerHTML = '<p class="rv-fin">La première édition arrive à 7 h (et à 18 h 30).</p>'; $('rv-eds').innerHTML = ''; return; }
   if (!revueVue || !l.includes(revueVue)) revueVue = l[0];
   $('rv-eds').innerHTML = l.slice(0, 8).map(c => `<button type="button" data-ed="${c}" aria-pressed="${c === revueVue}">${nomEd(c)}</button>`).join('');
   $('rv-eds').querySelectorAll('[data-ed]').forEach(b => b.onclick = () => { revueVue = b.dataset.ed; vRevue(); });
@@ -1478,8 +1478,8 @@ async function vRevue() {
   if (!d) { $('rv-corps').innerHTML = '<p class="rv-fin">Édition introuvable.</p>'; return; }
   const [a, m, j] = d.jour.split('-');
   $('rv-titre').textContent = d.edition === 'soir' ? 'Édition du soir' : 'Édition du matin';
-  $('rv-date').textContent = new Date(+a, m - 1, +j).toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'}) + (d.edition === 'soir' ? ' · 19 h' : ' · 7 h') + ' · lecture 1 min';
-  const prochaine = d.edition === 'soir' ? 'demain à 7 h' : 'à 19 h';
+  $('rv-date').textContent = new Date(+a, m - 1, +j).toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'}) + (d.edition === 'soir' ? ' · 18 h 30' : ' · 7 h') + ' · lecture 1 min';
+  const prochaine = d.edition === 'soir' ? 'demain à 7 h' : 'à 18 h 30';
   $('rv-corps').innerHTML = (d.essentiel?.length ? `<div class="rv-ess"><div class="rub">L'ESSENTIEL</div>${d.essentiel.map(s => revueSujet(s, d)).join('')}</div>` : '')
     + (d.rubriques || []).map(r => `<div class="rub">${esc(r.nom.toUpperCase())}</div>${r.sujets.map(s => revueSujet(s, d)).join('')}`).join('')
     + `<div class="rv-fin">C'est tout pour cette édition.<br>Prochaine édition ${revueVue === l[0] ? prochaine : 'disponible en haut'}.<br><button type="button" class="btn violet petit" id="rv-part" style="margin-top:10px">Partager la revue</button></div>

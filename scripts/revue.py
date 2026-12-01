@@ -2,7 +2,7 @@
 """La revue de presse STRILLO (1/12/2026, décision d'Eddy) : deux éditions par jour, comme un journal.
 
   « matin » : au premier passage de collecte après 7 h (heure de Paris) ;
-  « soir »  : au premier passage après 19 h.
+  « soir »  : au premier passage après 18 h 30 (décision d'Eddy du 1/12 : sortie du travail, avant le 20 h).
 
 Choix des sujets (jamais par leur ton, seulement par la place qu'ils prennent dans la presse) :
   score = mentions sur 24 h × (0,1 + hausse sur 24 h, bornée à 300 %) ; mots sensibles exclus.
@@ -143,7 +143,7 @@ def main():
     sb = Supabase(url, cle)
     maintenant = datetime.now(ZoneInfo("Europe/Paris"))
     forcer = os.environ.get("REVUE_FORCER", "")
-    edition = forcer or ("soir" if maintenant.hour >= 19 else "matin" if maintenant.hour >= 7 else "")
+    edition = forcer or ("soir" if (maintenant.hour, maintenant.minute) >= (18, 30) else "matin" if maintenant.hour >= 7 else "")
     if not edition:
         return
     jour = maintenant.date().isoformat()

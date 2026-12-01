@@ -6,7 +6,7 @@
   3. envoie les notifications : revente automatique faite, mot détenu qui bouge de ±10 % en 1 h,
      mot validé par l'administrateur (aux joueurs qui l'avaient cherché ; aussi affiché dans le jeu) ;
   3 bis. mot suivi (★, alerte activée) qui bouge de ±10 % en 1 h ;
-  4. la revue de presse (revue.py, 1/12, décision d'Eddy) : une notification par édition (7 h et 19 h, heure de Paris)
+  4. la revue de presse (revue.py, 1/12, décision d'Eddy) : une notification par édition (7 h et 18 h 30, heure de Paris)
      et par joueur abonné ; celle du matin donne aussi l'évolution du portefeuille sur 24 h (ancien « brief » de 8 h).
 
 Les clés d'envoi des notifications (VAPID) sont créées ici au premier passage et rangées dans
@@ -67,7 +67,7 @@ def toutes(sb, chemin):
 
 def revue_du_jour(sb):
     """Notification de la revue de presse (revue.py) : édition du matin (7 h, avec l'évolution du portefeuille,
-    remplace le brief de 8 h) et du soir (19 h). Une fois par édition et par joueur abonné (type « revue »)."""
+    remplace le brief de 8 h) et du soir (18 h 30). Une fois par édition et par joueur abonné (type « revue »)."""
     from datetime import datetime, timedelta, timezone
     r = sb.appel("GET", "/rest/v1/revues?select=cle,cree_le,donnees&order=cree_le.desc&limit=1") or []
     if not r:

@@ -102,7 +102,7 @@ GitHub Actions rss.yml ── scripts/rss.py ── release « rss » (veille RS
    passage) + recalcul des cours (par paquets de 20 mots) + `nettoyer_presse()`
    + pré-remplissage des mots de `depart.json` pas encore cotés.
 4 bis. `revue.py` (continue-on-error) : **revue de presse**, édition du matin au premier passage après 7 h (Paris), du soir
-   après 19 h (§ 5) ; `REVUE_FORCER=matin|soir` (entrée `revue_forcer` du lancement à la main) la refait.
+   après 18 h 30 (§ 5, décision d'Eddy du 1/12 : 7 h gardé, peu d'articles entre 7 h et 8 h) ; `REVUE_FORCER=matin|soir` (entrée `revue_forcer` du lancement à la main) la refait.
 5. `alertes.py` (continue-on-error) : `executer_ordres_auto`, `verifier_tous_badges`, notifications.
 5 ter. `decouverte.py` (continue-on-error, au passage de :00 seulement) : **mots qui montent** cotés automatiquement (§ 4.4).
 5 bis. `sante.py` (continue-on-error) : vérifie la santé de la collecte et alerte l'admin (voir § 2.4).
@@ -324,7 +324,7 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
   (`majBrief`, mémorisé `strillo-brief`) : valeur totale, évolution 24 h estimée (positions ÷ (1 + var24h)), rang, 3 sujets
   qui montent (non sensibles, ≥ 5 mentions 24 h) avec leur dernier article (`pourquoi`) ; « Fermer » / « Voir mes mots ».
   La notification du matin est désormais celle de la revue de presse (7 h, avec l'évolution du portefeuille).
-- **Revue de presse** (1/12, décision d'Eddy : « comme les vrais médias, une du matin et une du soir ») : `scripts/revue.py`
+- **Revue de presse** (1/12, décision d'Eddy : « comme les vrais médias, une du matin et une du soir » ; 7 h et 18 h 30) : `scripts/revue.py`
   fabrique l'édition (table `revues`, 14 jours gardés). Sujets choisis par la place dans la presse, jamais par le ton :
   score = mentions 24 h × (0,1 + hausse 24 h bornée à 300 %), mots sensibles exclus ; « L'essentiel » = 3 sujets (≥ 10 mentions),
   puis 2 sujets par rubrique (≥ 5 mentions) ; un sujet dont l'article principal est déjà montré est sauté. Articles : 12 sites
