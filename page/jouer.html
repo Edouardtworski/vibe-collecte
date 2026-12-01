@@ -1175,10 +1175,12 @@ async function toutesCotes() {
     const f = await fetch('cotes.json?' + Math.floor(Date.now() / 60000), {signal: ctl.signal}).then(r => r.ok ? r.json() : null);
     clearTimeout(minuterie);
     if (f && f.cotes && f.cotes.length && Date.now() - new Date(f.genere) < 40 * 60e3) {
-      const vif = await sb.from('cotes').select('*').neq('joueurs', 0).limit(1000);
+      // + les mots cotés depuis la fabrication du fichier (1/12 : PRISON créé par Eddy restait introuvable jusqu'au passage suivant)
+      const [vif, neufs] = await Promise.all([sb.from('cotes').select('*').neq('joueurs', 0).limit(1000),
+                                             sb.from('cotes').select('*').gt('maj', f.genere).limit(1000)]);
       if (!vif.error) {
         const m = new Map(f.cotes.map(c => [c.titre, c]));
-        for (const c of vif.data || []) m.set(c.titre, c);
+        for (const c of (neufs.data || []).concat(vif.data || [])) m.set(c.titre, c);
         return {data: [...m.values()]};
       }
     }
