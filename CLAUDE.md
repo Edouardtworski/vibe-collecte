@@ -42,7 +42,7 @@ Dernière mise à jour : 01/12/2026 (`rapide.sql` : calcul des cours plus léger
   (`#e-calcul` dans `page/jouer.html`). Changer une règle = changer ce texte dans le même commit.
 - Ne jamais supprimer une fonctionnalité listée en section 5 sans accord explicite d'Eddy.
 - Les fichiers SQL sont rejouables mais **dans l'ordre** (section 3.3). Rejouer `univers.sql` seul
-  écrase des fonctions corrigées ensuite : il faut alors rejouer `vivant.sql`, `correctifs.sql`, `pression.sql`.
+  écrase des fonctions corrigées ensuite : il faut alors rejouer `vivant.sql`, `correctifs.sql`, `pression.sql`, puis `rapide.sql`.
 - Une correction ponctuelle de données (ex. `reprise_trou.sql`) **n'est pas idempotente** : ne jamais la rejouer.
 
 ---
