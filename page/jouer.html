@@ -611,7 +611,7 @@ body.sombre .majb b{color:var(--lime)}
     <div class="z-tops">
     <div class="cats" role="group" aria-label="Catégorie"></div>
     <div id="m-plus"><div class="rub">LES + COTÉS · CE QUI OCCUPE LA PRESSE</div><div class="plusc" id="m-plus-l"></div><p class="plusc-note">Le cours suit la place du mot dans la presse, les articles récents pesant le plus (le poids d'un article est divisé par 2 tous les 2,5 jours) : c'est surtout la dernière semaine.</p></div>
-    <div class="periode" role="group" aria-label="Période des variations" style="margin-top:16px"><button type="button" data-per="1h" aria-pressed="false">1 h</button><button type="button" data-per="24h" aria-pressed="true">24 h</button></div>
+    <div class="periode" role="group" aria-label="Période des variations" style="margin-top:16px"><button type="button" data-per="6h" aria-pressed="false">6 h</button><button type="button" data-per="24h" aria-pressed="true">24 h</button></div>
     <div class="rub mvar">TOP TENDANCE · ÇA MONTE · <span class="lper">24 H</span></div>
     <div class="tuiles mvar" id="m-monte"></div>
     <div class="rub rouge mvar">FLOP TENDANCE · ÇA RETOMBE · <span class="lper">24 H</span></div>
@@ -661,7 +661,7 @@ body.sombre .majb b{color:var(--lime)}
     <p class="msg" id="r-msg" hidden></p>
     <div class="liste" id="r-sugg" style="margin-top:10px"></div>
     <div id="r-tendances">
-      <div class="periode" role="group" aria-label="Période des variations" style="margin-top:12px"><button type="button" data-per="1h" aria-pressed="false">1 h</button><button type="button" data-per="24h" aria-pressed="true">24 h</button></div>
+      <div class="periode" role="group" aria-label="Période des variations" style="margin-top:12px"><button type="button" data-per="6h" aria-pressed="false">6 h</button><button type="button" data-per="24h" aria-pressed="true">24 h</button></div>
     <div class="cats" role="group" aria-label="Catégorie"></div>
       <div class="rub">TOP 15 · ÇA MONTE · <span class="lper">24 H</span></div>
       <div class="tuiles" id="r-top"></div>
@@ -988,7 +988,7 @@ let periode = '24h', categorie = 'tout';
 try { categorie = localStorage.getItem('strillo-cat') || 'tout'; } catch (e) {}
 const CATS = [['tout', 'Tout'], ['politique', 'Politique'], ['monde', 'Monde'], ['société', 'Société'], ['entreprises', 'Économie'], ['tech', 'Tech'], ['sport', 'Sport'], ['culture', 'Culture'], ['actu', 'Autres']];
 try { periode = localStorage.getItem('strillo-periode') || '24h'; } catch (e) {}
-if (periode !== '1h') periode = '24h';
+if (periode !== '6h') periode = '24h';
 let sb, moi = null, cotes = [], porte = [], ordres = [], classement = [], sel = null, sens = 'achat', plage = 'h24', histo = {}, mini = {}, ouverte = null, derniere = null, inscription = false, minuteur, montant = 1000;
 try { sel = sessionStorage.getItem('strillo-sel'); } catch (e) {}
 
@@ -1237,7 +1237,7 @@ function tuile(c) {
 }
 function brancher(conteneur) { conteneur.querySelectorAll('.tuile[data-t]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.t)); conteneur.querySelectorAll('.ligne[data-t]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.t)); }
 function ouvrirTitre(t) { sel = t; plage = 'h24'; try { sessionStorage.setItem('strillo-sel', t); } catch (e) {} aller('titre'); }
-const vari = c => periode === '1h' ? c.var1h : c.var24h;
+const vari = c => periode === '6h' ? (c.var6h !== undefined ? c.var6h : c.var1h) : c.var24h;   // Top / Flop tendance : 6 h ou 24 h (décision du 1/12)
 function tops() {
   const actifs = cotes.filter(c => vari(c) != null && !c.sensible && (categorie === 'tout' || c.cat === categorie));
   return {
@@ -1267,7 +1267,7 @@ function majPeriode() {
     .map(([k, l]) => `<button type="button" data-cat="${k}" aria-pressed="${k === categorie}">${l}</button>`).join('');
   document.querySelectorAll('.cats').forEach(x => { if (x.innerHTML !== html) x.innerHTML = html; });
   document.querySelectorAll('[data-per]').forEach(b => b.setAttribute('aria-pressed', b.dataset.per === periode));
-  document.querySelectorAll('.lper').forEach(x => x.textContent = periode === '1h' ? '1 H' : '24 H');
+  document.querySelectorAll('.lper').forEach(x => x.textContent = periode === '6h' ? '6 H' : '24 H');
 }
 // ───── 01 · Marché ─────
 function majTendances() {

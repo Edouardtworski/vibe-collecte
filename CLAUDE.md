@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 01/12/2026 (Marché : « Les + cotés » en tête, puis Top / Flop tendance).
+Dernière mise à jour : 01/12/2026 (Marché : Top / Flop tendance en 6 h / 24 h, `six.sql`).
 
 ---
 
@@ -142,7 +142,7 @@ absent chez GDELT depuis plus de 6 h) ; `0` ancien format, redemandé s'il a moi
 - Presse et cours : `presse` (lot, texte normalisé, titre, source, url ; 31 j ; titre/url effacés après 7 j),
   `presse_lots` (lot, volume ; 31 j), `titres` (état F6 de chaque mot : m, v, plancher, dernier_lot,
   dernier_mention, expressions, cat, statut, sensible, motif, rattrape, cree_par), `cours` (base, var24h,
-  var1h, mentions24h, maj), `courbes` (titre, mois, pas 1/24/168 h, `v int[]` = prix × 10),
+  var1h, var6h, mentions24h, maj), `courbes` (titre, mois, pas 1/24/168 h, `v int[]` = prix × 10),
   `liste_noire`, `rubriques`, `lexique` (catégorisation), `mots_drame` (lexique des drames).
 - Joueurs : `joueurs` (solde, pseudo, avatar, masque, admin, jours_bonus), `positions` (quantite,
   bonus_entree…), `ordres`, `ordres_auto` (revente auto haut/bas), `presences` (jours joués),
@@ -173,6 +173,7 @@ absent chez GDELT depuis plus de 6 h) ; `0` ancien format, redemandé s'il a moi
 | 12 | `revente.sql` | revente automatique : colonne `ordres_auto.mode` (`pct` / `cours` / `pts`), `regler_auto(t, haut, bas, mode)`, `executer_ordres_auto` |
 | 13 | `decouverte.sql` | mots ajoutés automatiquement : colonne `titres.auto`, `coter_auto` (serveur), `admin_auto`, `admin_retirer_auto` |
 | 14 | `vitesse.sql` | vue `cotes` : bonus joueurs calculé seulement pour les mots ayant un ordre en 24 h (sinon prix = base) ; `nettoyer_presse` allégé + `menage_heure` (courbes, catégories ; passage de :00 seulement) ; `mots_en_attente(n = 15)` : les 15 plus anciens (champ `total`), la liste entière dépassait le délai de l'API ; `analyser_mot` réécrit (recherche par l'index trigramme expression par expression : ~10 s → 0,2 s pour un mot rare) |
+| 15 | `six.sql` | variation sur 6 h : colonne `cours.var6h`, déclencheur `cours_var6h` (sans toucher `avancer_titre`), vue `cotes` avec `var6h` à la fin |
 | 10 | `familles.sql` | familles de mots (`variantes`, `familles`), synonymes admin (`admin_mot`, `admin_synonymes`), `recalculer_titre` ; contient une mise à jour ponctuelle des mots existants (rejouable sans effet : seuls les mots qui changent sont touchés) |
 | — | `reprise_trou.sql` | correction ponctuelle **faite** le 30/11 — ne jamais rejouer |
 | — | `reprise_ordres.sql` | ordres passés pendant le trou de presse recalculés au prix corrigé, **fait** le 30/11 — ne jamais rejouer |
@@ -198,7 +199,7 @@ Par quart d'heure (lot) : `d = 0,5^(1/240)` (le poids d'un article est divisé p
   `admin_synonymes`) → recalcul complet du mot sur 31 jours (`recalculer_titre`). Les mots marqués
   `titres.a_recalculer` sont recalculés par `presse.py` (40 par passage ; 120 a saturé la base le 1/12). Courbes de plus de 31 jours : non recalculées.
 - `mentions24h` = couples (lot, site) distincts sur 24 h. `pourquoi` = 5 articles de 5 sites différents.
-- var24h / var1h calculées avec `prix_a` sur les courbes.
+- var24h / var1h calculées avec `prix_a` sur les courbes ; **var6h** (table `cours`) par le déclencheur `cours_var6h` (`six.sql`).
 
 ### 4.2 Effet joueurs (`pression`, `bonus_joueurs`, `echelle_joueurs`, `prix`, `prix_achat`)
 - Pression d'un mot = somme, par joueur, de ses ordres des 24 dernières heures, chacun pesant
@@ -272,11 +273,12 @@ d'Eddy du 30/11 ; sinon exemple fixe SAINTELYON ; sa courbe 48 h, son dernier ar
 portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche joueur, admin, calcul (règles), réglages.
 
 - Marché : bandeau défilant d'actualité (`bandeau`), compte à rebours de la prochaine mise à jour,
-  **FLASH** (var1h ≥ +10 %, ≥ 3 mentions, non sensible), top/flop 10 en 1 h ou 24 h avec
+  **FLASH** (var1h ≥ +10 %, ≥ 3 mentions, non sensible), top/flop en 6 h ou 24 h avec
   **catégories** (Tout, Politique, Monde, Société, Économie, Tech, Sport, Culture, Autres), ordre de la page
   (décision d'Eddy du 1/12) : catégories, puis **« Les + cotés »** (10 cours les plus hauts, non sensibles, selon la
   catégorie : rang, barre par rapport au 1er, variation 24 h ; phrase sur la période : poids divisé par 2 tous les
-  2,5 jours ≈ dernière semaine), puis le choix 1 h / 24 h qui ne s'applique qu'à **Top tendance** (ça monte) et
+  2,5 jours ≈ dernière semaine), puis le choix **6 h / 24 h** (décision d'Eddy du 1/12 : 6 h au lieu de 1 h, pour ne pas trop aider ; le FLASH et les
+  alertes téléphone restent sur 1 h) qui ne s'applique qu'à **Top tendance** (ça monte) et
   **Flop tendance** (ça retombe) ; recherche
   souple (crée le mot s'il n'existe pas ; message si mot en attente).
 - Marché sur **grand écran (≥ 1040 px)** : **grande barre de recherche centrée** au-dessus des colonnes (bord
