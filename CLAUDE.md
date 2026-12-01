@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 01/12/2026 (inscription : exemple de pseudo « eddy » retiré).
+Dernière mise à jour : 01/12/2026 (inscription : texte d’accroche tourné vers l’info, choix d’Eddy).
 
 ---
 
