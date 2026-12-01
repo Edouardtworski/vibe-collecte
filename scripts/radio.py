@@ -59,6 +59,9 @@ def main():
         except Exception as e:
             pannes.append(f"{radio} · {emission} ({e})"); continue
         lien_emission = x.findtext("./channel/link") or ""
+        # pochette fournie par la radio dans son flux pour les applis de podcasts (itunes:image), jamais un logo pris ailleurs
+        im = x.find("./channel/" + ITUNES + "image")
+        image = (im.get("href") if im is not None else None) or x.findtext("./channel/image/url") or ""
         n = 0
         for it in x.findall("./channel/item"):
             enc = it.find("enclosure")
@@ -76,7 +79,7 @@ def main():
                 continue
             out.append({"radio": radio, "emission": emission, "titre": emission, "titre_radio": titre,
                         "le": le.isoformat(), "duree": duree, "audio": enc.get("url"),
-                        "lien": (it.findtext("link") or lien_emission or "").strip()})
+                        "lien": (it.findtext("link") or lien_emission or "").strip(), "image": image})
             n += 1
             if n >= 1:          # seulement le dernier épisode de chaque journal (1/12, remarque d'Eddy)
                 break

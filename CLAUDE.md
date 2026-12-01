@@ -354,7 +354,8 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
   intacte) : « Écouter » = derniers **journaux radio** publiés en podcast (`scripts/radio.py`, liste `JOURNAUX` : France Inter (flux officiel « Les journaux de France Inter », le plus récent), franceinfo « Le fil info » (flux officiel « L'info en 1 minute », le dernier fil info, 1 min, celui que joue l'appli franceinfo) et « Le 8h30 »
   (pas d'autre flux officiel des flashs franceinfo ; les flux « rss-rf.aerion.me » sont un site tiers, non utilisés), 20 Minutes flash,
   RTL, Europe 1 (journal sans météo ni nuit, 20 h en entier), RFI (Journal Monde, français facile), Radio Classique 7 h / 8 h, France Culture 8 h ;
-  seulement le **dernier épisode** de chaque journal (moins de 26 h, ≤ 40 min ; 1/12, remarque d'Eddy : la même radio revenait plusieurs fois)) → `site/radio.json` publié avec la page. Filtre Tous / < 5 min / ≥ 5 min.
+  seulement le **dernier épisode** de chaque journal (moins de 26 h, ≤ 40 min ; 1/12, remarque d'Eddy : la même radio revenait plusieurs fois)) → `site/radio.json` publié avec la page. Filtre Tous / < 5 min / ≥ 5 min. Vignette = **pochette du podcast fournie par la radio dans son flux** (`itunes:image`,
+  prévue pour les applis de podcasts ; jamais un logo récupéré ailleurs — 1/12, demande d'Eddy).
   Lecture du **fichier original depuis le serveur de la radio**, sans montage ni publicité autour, nom de la radio + lien
   « chez la radio ↗ » (comme une appli de podcasts ; une radio qui demande le retrait → on retire). **Lecteur** fixe au-dessus
   de la barre du bas (`#lecteur`, `ecouter`), qui reste pendant la navigation ; écran verrouillé via `mediaSession`.

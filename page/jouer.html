@@ -223,6 +223,7 @@ body.rv-calme #bande,body.rv-calme #majb,body.rv-calme #flash{display:none!impor
 .rv-chips button{font-size:12px;font-weight:600;border:1px solid var(--trait);border-radius:999px;padding:6px 11px;background:var(--blanc);cursor:pointer}
 .rv-chips button[aria-pressed=true]{background:var(--encre);color:#fff;border-color:var(--encre)}
 .rv-ep{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--trait)}
+.rv-ep .epi{flex:none;width:52px;height:52px;border-radius:10px;object-fit:cover;background:var(--soft);border:1px solid var(--trait)}
 .rv-ep .ei{flex:1;min-width:0}
 .rv-ep .er{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.1em;color:#B4232C;text-transform:uppercase}
 .rv-ep .et{font-family:var(--serif);font-weight:600;font-size:16.5px;line-height:1.25;margin:2px 0}
@@ -1532,7 +1533,7 @@ async function vRadio() {
     return (t.toDateString() === auj.toDateString() ? "aujourd'hui " : t.getHours() < 12 && auj - t < 864e5 ? 'ce matin ' : 'hier ') + h; };
   const enCours = $('lect-a').dataset.src || '';
   z.innerHTML = `<div class="rv-chips">${[['tous', 'Tous'], ['court', 'Moins de 5 min'], ['long', 'Plus de 5 min']].map(([k, n]) => `<button type="button" data-rf="${k}" aria-pressed="${k === radioFiltre}">${n}</button>`).join('')}</div>`
-    + (l.map((j, i) => `<div class="rv-ep${j.audio === enCours ? ' on' : ''}"><div class="ei"><div class="er">${esc(j.radio)}</div><div class="et">${esc(j.titre)}</div><div class="ed">${quand(j.le)}${j.duree ? ' · ' + duree(j.duree) : ''}${j.lien ? ` · <a href="${esc(j.lien)}" target="_blank" rel="noopener">chez la radio ↗</a>` : ''}</div></div><button type="button" class="jo" data-ep="${tous.indexOf(j)}" aria-label="Écouter ${esc(j.titre)}">${j.audio === enCours && !$('lect-a').paused ? '❚❚' : '▶'}</button></div>`).join('') || '<p class="rv-fin">Aucun journal pour ce choix.</p>')
+    + (l.map((j, i) => `<div class="rv-ep${j.audio === enCours ? ' on' : ''}">${j.image ? `<img class="epi" src="${esc(j.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<span class="epi"></span>'}<div class="ei"><div class="er">${esc(j.radio)}</div><div class="et">${esc(j.titre)}</div><div class="ed">${quand(j.le)}${j.duree ? ' · ' + duree(j.duree) : ''}${j.lien ? ` · <a href="${esc(j.lien)}" target="_blank" rel="noopener">chez la radio ↗</a>` : ''}</div></div><button type="button" class="jo" data-ep="${tous.indexOf(j)}" aria-label="Écouter ${esc(j.titre)}">${j.audio === enCours && !$('lect-a').paused ? '❚❚' : '▶'}</button></div>`).join('') || '<p class="rv-fin">Aucun journal pour ce choix.</p>')
     + `<p class="rv-note">Les journaux appartiennent à leurs radios : STRILLO les fait écouter tels quels, depuis leurs serveurs, comme une appli de podcasts. Mis à jour toutes les 15 min.</p>`;
   z.querySelectorAll('[data-rf]').forEach(b => b.onclick = () => { radioFiltre = b.dataset.rf; vRadio(); });
   z.querySelectorAll('[data-ep]').forEach(b => b.onclick = () => ecouter(tous[+b.dataset.ep]));
