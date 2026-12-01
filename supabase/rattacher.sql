@@ -4,7 +4,8 @@
 --   • les mots tapés par un joueur passent avant ceux ajoutés automatiquement ;
 --   • un mot en attente peut être rattaché à un mot déjà coté (ex. MICAEL CAINE → CAINE) : son expression devient un
 --     synonyme du mot existant (la recherche d'un joueur mène alors au mot existant), le mot en attente est retiré
---     (sans liste noire). Le mot existant n'est recalculé que si la nouvelle expression lui apporte des articles.
+--     (sans liste noire). Le mot existant n'est recalculé que si la nouvelle expression lui apporte des articles ;
+--   • un mot en attente peut être retiré sans liste noire (faute de frappe…) : admin_retirer_attente.
 
 create or replace function public.mots_en_attente(n int default 15) returns json
 language plpgsql stable security definer set search_path = public as $$
@@ -47,5 +48,17 @@ begin
 end $$;
 revoke all on function public.admin_rattacher(text, text) from public, anon;
 grant execute on function public.admin_rattacher(text, text) to authenticated;
+
+-- retirer un mot en attente SANS liste noire (faute de frappe, doublon…) : il pourra être tapé à nouveau plus tard
+create or replace function public.admin_retirer_attente(t text) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if not est_admin() then raise exception 'Réservé à l''administrateur'; end if;
+  update titres set statut = 'refuse', expressions = '{}', motif = 'Retiré par l''administrateur (sans liste noire)'
+    where titre = t and statut = 'attente';
+  if not found then raise exception 'Ce mot n''est plus en attente.'; end if;
+end $$;
+revoke all on function public.admin_retirer_attente(text) from public, anon;
+grant execute on function public.admin_retirer_attente(text) to authenticated;
 
 select 'rattacher-ok' as jeton;

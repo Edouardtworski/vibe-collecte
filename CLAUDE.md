@@ -183,7 +183,7 @@ absent chez GDELT depuis plus de 6 h) ; `0` ancien format, redemandé s'il a moi
 | 16 | `masse.sql` | colonne `titres.en_masse` (mots ajoutés par liste, `decouverte.py liste`) ; `admin_auto` ne montre plus que les mots repérés chaque heure |
 | 17 | `taille.sql` | `taille_base()` (serveur seulement) pour l'alerte « base > 400 Mo » de `sante.py` |
 | 18 | `rapide.sql` | `avancer_titre` (F6 inchangée) : `mentions24h` tenu à jour sans relire 24 h de presse (0 si aucune mention depuis 24 h, sinon ancienne valeur + nouveaux quarts d'heure − quarts d'heure sortis ; recompte complet après un trou > 24 h ou un recalcul) — remplace la version d'`univers.sql` |
-| 19 | `rattacher.sql` | `mots_en_attente` : mots demandés par les joueurs d'abord, champs `joueur` et `proches` ; `admin_rattacher(t, cible)` |
+| 19 | `rattacher.sql` | `mots_en_attente` : mots demandés par les joueurs d'abord, champs `joueur` et `proches` ; `admin_rattacher(t, cible)` ; `admin_retirer_attente(t)` |
 | 10 | `familles.sql` | familles de mots (`variantes`, `familles`), synonymes admin (`admin_mot`, `admin_synonymes`), `recalculer_titre` ; contient une mise à jour ponctuelle des mots existants (rejouable sans effet : seuls les mots qui changent sont touchés) |
 | — | `reprise_trou.sql` | correction ponctuelle **faite** le 30/11 — ne jamais rejouer |
 | — | `reprise_ordres.sql` | ordres passés pendant le trou de presse recalculés au prix corrigé, **fait** le 30/11 — ne jamais rejouer |
@@ -245,6 +245,7 @@ Par quart d'heure (lot) : `d = 0,5^(1/240)` (le poids d'un article est divisé p
   un mot en attente peut être rattaché à un mot coté (ex. MICAEL CAINE → CAINE ; propositions = mots cotés dont une
   expression contient l'autre, ou saisie libre) : son expression devient synonyme du mot coté (recalcul seulement si elle
   apporte des articles), le mot en attente passe en `refuse` sans liste noire (`admin_rattacher`).
+  **Retirer** (1/12) : mot en attente retiré sans liste noire (faute de frappe, doublon ; `admin_retirer_attente`).
 - **Ajout automatique** (décision d'Eddy du 30/11 : « sans limite ») : `scripts/decouverte.py`, chaque heure, lit les titres
   des 24 h (`presse.titre`), repère les noms propres / sigles en capitales (sans prénoms seuls, médias, départements,
   régions, mots génériques — listes `EXCLUS`, `PRENOMS`), cités par **≥ 8 sites** en 24 h et **≥ 2 ×** leur moyenne de sites

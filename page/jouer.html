@@ -1882,7 +1882,7 @@ async function vAdmin() {
       <div style="font-size:12px;color:var(--gris)">${m.stats.articles} article(s) sur 30 jours · ${Math.round(m.stats.drame * 100)} % sur un drame · ${m.stats.sources} source(s) sur 7 jours</div>
       ${(m.exemples || []).length ? `<ul style="font-size:12.5px;margin:6px 0;padding-left:18px">${m.exemples.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
       <div class="g-att" data-g="${esc(m.titre)}" style="margin-top:6px;font-size:12.5px"></div>
-      <div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="btn violet petit" data-ok="${esc(m.titre)}">Valider</button><button type="button" class="btn contour petit" data-non="${esc(m.titre)}">Refuser (liste noire)</button></div>
+      <div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="btn violet petit" data-ok="${esc(m.titre)}">Valider</button><button type="button" class="btn contour petit" data-non="${esc(m.titre)}">Refuser (liste noire)</button><button type="button" class="btn contour petit" data-retirer="${esc(m.titre)}">Retirer</button></div>
       <div style="margin-top:8px;font-size:12.5px"><span style="color:var(--gris)">Ou rattacher à un mot déjà coté :</span>
         ${(m.proches || []).map(p => `<button type="button" class="btn contour petit" style="margin:4px 4px 0 0" data-ratt="${esc(m.titre)}" data-cible="${esc(p)}">→ ${esc(nom(p))}</button>`).join('')}
         <div style="display:flex;gap:6px;margin-top:6px"><input style="flex:1;min-width:0;border:1px solid var(--trait);border-radius:12px;padding:9px 12px;font:inherit;font-size:13px" list="ad-liste-mots" placeholder="Autre mot coté…" data-ratt-champ="${esc(m.titre)}"><button type="button" class="btn violet petit" data-ratt-ok="${esc(m.titre)}">Rattacher</button></div></div>
@@ -1901,6 +1901,10 @@ async function vAdmin() {
     const r = await sb.rpc('admin_rattacher', {t, cible});
     dire(r.error ? r.error.message : `${nom(t)} rattaché à ${nom(cible)}${r.data.recalcule ? ' (cours recalculé)' : ''}.`); vAdmin(); charger();
   };
+  $('ad-attente').querySelectorAll('[data-retirer]').forEach(b => b.onclick = async () => {
+    const r = await sb.rpc('admin_retirer_attente', {t: b.dataset.retirer});
+    dire(r.error ? r.error.message : `${nom(b.dataset.retirer)} retiré (pas de liste noire : il pourra être tapé à nouveau).`); vAdmin();
+  });
   $('ad-attente').querySelectorAll('[data-ratt]').forEach(b => b.onclick = () => rattacher(b.dataset.ratt, b.dataset.cible));
   $('ad-attente').querySelectorAll('[data-ratt-ok]').forEach(b => b.onclick = () => {
     const v = $('ad-attente').querySelector(`[data-ratt-champ="${CSS.escape(b.dataset.rattOk)}"]`).value.trim().toUpperCase();
