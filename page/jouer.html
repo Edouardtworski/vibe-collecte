@@ -1205,14 +1205,17 @@ function majSerie() {
   $('m-serie').textContent = n >= 2 ? `🔥 Série : ${n} jours` : n === 1 ? '🔥 Reviens demain pour lancer ta série' : '';
 }
 
-// ───── Flash : un mot qui s'envole ─────
-function majFlash() {
-  const f = cotes.filter(c => (c.var1h ?? 0) >= 0.10 && (c.mentions24h ?? 0) >= 3 && !c.sensible).sort((a, b) => b.var1h - a.var1h)[0];
-  let ferme = ''; try { ferme = localStorage.getItem('strillo-flash') || ''; } catch (e) {}
+// ───── Flash : un mot qui s'est envolé (1/12, décision d'Eddy : plus rare et en retard, table flashs, scripts/flash.py) ─────
+// ≥ +25 % en 1 h et ≥ 10 mentions, montré 30 min après la hausse, un seul par heure au plus.
+async function majFlash() {
   const el = $('flash');
-  if (!f || ferme === f.titre + f.maj || ecranCourant() === 'connexion') { el.hidden = true; return; }
-  el.hidden = false; el.dataset.t = f.titre; el.dataset.k = f.titre + f.maj;
-  $('flash-t').innerHTML = `<b>${esc(nom(f.titre))}</b> s'envole : ${pct(f.var1h)} en 1 h`;
+  let r = {}; try { r = await sb.from('flashs').select('id,titre,var1h,detecte_le').gt('publie_le', new Date(Date.now() - 3600e3).toISOString()).order('publie_le', {ascending: false}).limit(1); } catch (e) {}
+  const f = (r && r.data || [])[0];
+  let ferme = ''; try { ferme = localStorage.getItem('strillo-flash') || ''; } catch (e) {}
+  if (!f || ferme === String(f.id) || ecranCourant() === 'connexion') { el.hidden = true; return; }
+  const min = Math.max(30, Math.round((Date.now() - new Date(f.detecte_le)) / 60e3 / 5) * 5);
+  el.hidden = false; el.dataset.t = f.titre; el.dataset.k = String(f.id);
+  $('flash-t').innerHTML = `<b>${esc(nom(f.titre))}</b> s'est envolé de ${pct(Number(f.var1h))} en 1 h · il y a ${min} min`;
 }
 $('flash').onclick = e => {
   if (e.target.id === 'flash-x') { try { localStorage.setItem('strillo-flash', $('flash').dataset.k); } catch (er) {} $('flash').hidden = true; return; }

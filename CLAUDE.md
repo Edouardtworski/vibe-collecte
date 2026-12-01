@@ -101,6 +101,7 @@ GitHub Actions rss.yml ── scripts/rss.py ── release « rss » (veille RS
    Supabase : ils sont envoyés, puis **tous les mots** sont marqués `a_recalculer` et recalculés sur 31 jours, 40 par
    passage) + recalcul des cours (par paquets de 20 mots) + `nettoyer_presse()`
    + pré-remplissage des mots de `depart.json` pas encore cotés.
+4 ter. `flash.py` (continue-on-error) : FLASH repéré puis publié 30 min plus tard, un par heure au plus (§ 5).
 4 bis. `revue.py` (continue-on-error) : **revue de presse**, édition du matin au premier passage après 7 h (Paris), du soir
    après 18 h 30 (§ 5, décision d'Eddy du 1/12 : 7 h gardé, peu d'articles entre 7 h et 8 h) ; `REVUE_FORCER=matin|soir` (entrée `revue_forcer` du lancement à la main) la refait.
 5. `alertes.py` (continue-on-error) : `executer_ordres_auto`, `verifier_tous_badges`, notifications.
@@ -190,6 +191,7 @@ absent chez GDELT depuis plus de 6 h) ; `0` ancien format, redemandé s'il a moi
 | 21 | `suivis.sql` | mots suivis (`suivis`, `suivre`, `alertes_suivis`) ; courbe du portefeuille (`valeurs` : un point par joueur et par heure, `noter_valeurs` appelé par `presse.py`, `ma_courbe`) ; historique reconstitué une fois depuis les ordres et les courbes |
 | — | `recaler.sql` | recalage ponctuel des achats après le recalcul des cours du 1/12 (France seulement) : achats encore détenus, écart > 10 % au cours recalculé de leur heure → prix recalculé, parts recalculées, points investis inchangés ; à passer après la fin du recalcul complet — **ne jamais rejouer** |
 | 22 | `revue.sql` | table `revues` (une ligne par édition de la revue de presse, `cle` = `AAAA-MM-JJ-matin` / `-soir`, `donnees` jsonb), lisible par tous |
+| 23 | `flash.sql` | table `flashs` (mot repéré, var1h, `detecte_le`, `publie_le`), lisible quand publié |
 | 10 | `familles.sql` | familles de mots (`variantes`, `familles`), synonymes admin (`admin_mot`, `admin_synonymes`), `recalculer_titre` ; contient une mise à jour ponctuelle des mots existants (rejouable sans effet : seuls les mots qui changent sont touchés) |
 | — | `reprise_trou.sql` | correction ponctuelle **faite** le 30/11 — ne jamais rejouer |
 | — | `reprise_ordres.sql` | ordres passés pendant le trou de presse recalculés au prix corrigé, **fait** le 30/11 — ne jamais rejouer |
@@ -310,7 +312,9 @@ d'Eddy du 30/11 ; sinon exemple fixe SAINTELYON ; sa courbe 48 h, son dernier ar
 portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche joueur, admin, calcul (règles), réglages.
 
 - Marché : bandeau défilant d'actualité (`bandeau`), compte à rebours de la prochaine mise à jour,
-  **FLASH** (var1h ≥ +10 %, ≥ 3 mentions, non sensible), top/flop en 6 h ou 24 h avec
+  **FLASH** (1/12, décision d'Eddy : « ça donne beaucoup d'indications aux joueurs » → plus rare et en retard : ≥ +25 % en 1 h,
+  ≥ 10 mentions, non sensible, repéré par `scripts/flash.py`, publié **30 min plus tard**, **un seul par heure** au plus, table
+  `flashs` ; texte « X s'est envolé de +N % en 1 h · il y a 30 min »), top/flop en 6 h ou 24 h avec
   **catégories** (Tout, Politique, Monde, Société, Économie, Tech, Sport, Culture, Autres), onglets (décision d'Eddy du
   1/12, comme avant) **« Les + cotés »** (par défaut ; 10 cours les plus hauts, non sensibles, selon la catégorie : rang,
   barre par rapport au 1er, variation 24 h ; phrase sur la période : poids divisé par 2 tous les 2,5 jours ≈ dernière
