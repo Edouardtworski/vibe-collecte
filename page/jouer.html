@@ -193,6 +193,40 @@ figure svg{display:block;width:100%;height:auto}
 .brief .suj .art{font-size:12.5px;color:var(--gris);margin-top:2px;line-height:1.35}
 .brief .suj .art b{color:var(--encre);font-weight:600}
 .brief .ferme{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+/* Revue de presse (1/12) */
+.revue-c{display:flex;align-items:center;gap:12px;background:var(--encre);color:#fff;border-radius:18px;padding:12px 14px;margin-bottom:12px;text-decoration:none}
+.revue-c .i{font-size:24px;flex:none}
+.revue-c .tx{flex:1;min-width:0}
+.revue-c .k{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--lime)}
+.revue-c .s{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.revue-c .go{font-family:var(--mono);font-size:11.5px;color:var(--lime);flex:none}
+.rv-une{background:var(--encre);color:#fff;border-radius:20px;padding:16px 16px 14px;margin-top:14px;position:relative}
+.rv-une .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--lime)}
+.rv-une h1{font-family:var(--titre);font-size:28px;margin:4px 0 2px;line-height:1.05}
+.rv-une .d{font-size:12.5px;color:var(--gris2)}
+.rv-roue{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:19px;cursor:pointer}
+.rv-eds{display:flex;gap:6px;margin-top:12px;overflow-x:auto;scrollbar-width:none}
+.rv-eds button{flex:none;font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;cursor:pointer}
+.rv-eds button[aria-pressed=true]{background:var(--lime);color:var(--encre);border-color:var(--lime)}
+.rv-ess{background:var(--blanc);border:1px solid var(--trait);border-radius:18px;margin-top:12px;padding:2px 14px 4px}
+.rv-ess .rub{padding-left:0}
+.rv-suj{padding:8px 0 12px;border-top:1px solid var(--trait)}
+.rv-suj:first-of-type{border-top:0}
+.rv-suj .l1{display:flex;align-items:center;gap:8px}
+.rv-suj .mot{font-family:var(--titre);font-weight:800;font-size:17px;flex:1;min-width:0;background:none;border:0;padding:0;text-align:left;color:inherit;cursor:pointer}
+.rv-suj .v{font-family:var(--mono);font-size:12px;font-weight:600}
+.rv-a{display:block;color:var(--gris);font-size:13px;line-height:1.4;padding:3px 0 3px 10px;border-left:2px solid var(--trait);margin:5px 0;text-decoration:none}
+.rv-a b{color:var(--encre);font-weight:700}
+.rv-a.h{color:var(--encre);font-weight:600;font-size:14.5px;border-left-color:var(--violet)}
+.rv-a.sp{background:#FFF8D6;border-left-color:#E8C400}
+.rv-a.sp em{font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;background:#E8C400;color:var(--encre);padding:1px 5px;border-radius:4px;margin-right:4px}
+.rv-a .aut{font-size:11px;color:var(--gris)}
+.rv-fin{text-align:center;color:var(--gris);font-size:13px;line-height:1.6;margin:22px 0 10px}
+.rv-j{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--trait);font-size:14px;font-weight:600;cursor:pointer}
+.rv-j span{flex:1}
+.rv-j small{display:block;font-weight:500;color:var(--gris);font-size:11.5px}
+.rv-j input{width:20px;height:20px;accent-color:var(--up)}
+.rv-liste{max-height:52vh;overflow-y:auto;margin-top:6px}
 .plusc{background:var(--blanc);border:1px solid var(--trait);border-radius:16px;overflow:hidden}
 .plusc .pc-l{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:0;border-top:1px solid var(--trait);background:transparent;text-align:left;font:inherit;color:inherit;cursor:pointer}
 .plusc .pc-l:first-child{border-top:0}
@@ -622,6 +656,7 @@ body.sombre .majb b{color:var(--lime)}
       <span class="puce">BÊTA</span>
     </div>
     <div class="brief" id="m-brief" hidden></div>
+    <a class="revue-c" id="m-revue" href="#revue" hidden></a>
     <div class="m-grille">
     <div class="z-cherche"><a href="#recherche" class="champ" style="padding:11px 16px" aria-label="Ouvrir la recherche de titres">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6A6477" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>
@@ -667,6 +702,18 @@ body.sombre .majb b{color:var(--lime)}
     <div class="pubf" aria-label="Emplacement publicitaire fictif"><span class="tag">PUB FICTIVE · BÊTA</span><div class="dm">emplacement 300 × 250</div><div class="nm">Le Parisien</div><div class="tx">Emplacement réservé à un partenaire presse</div></div>
     </div>
     </div>
+  </section>
+
+  <!-- Revue de presse (1/12) : édition du matin (7 h) et du soir (19 h) -->
+  <section class="ecran pad" id="e-revue" hidden>
+    <div class="rv-une">
+      <div class="k">STRILLO · LA REVUE</div>
+      <h1 id="rv-titre">La revue</h1>
+      <div class="d" id="rv-date"></div>
+      <button type="button" class="rv-roue" id="rv-roue" aria-label="Choisir mes journaux">⚙️</button>
+      <div class="rv-eds" id="rv-eds" role="group" aria-label="Éditions"></div>
+    </div>
+    <div id="rv-corps"><p class="rv-fin">Chargement…</p></div>
   </section>
 
   <!-- Chat (téléphone et écran moyen) -->
@@ -1018,7 +1065,7 @@ const nom = t => String(t).replace(/^\$/, '');          // le $ reste dans la ba
 const norm = s => ' ' + s.toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
 const DEPART = 10000;
 const ECRANS_SOMBRES = ['connexion', 'ordre', 'confirm', 'config'];
-const ECRANS_NAV = ['marche', 'chat', 'recherche', 'titre', 'portefeuille', 'ligue', 'compte', 'calcul', 'joueur', 'admin'];
+const ECRANS_NAV = ['marche', 'revue', 'chat', 'recherche', 'titre', 'portefeuille', 'ligue', 'compte', 'calcul', 'joueur', 'admin'];
 
 let periode = '24h', categorie = 'tout', vue = 'plus';
 try { categorie = localStorage.getItem('strillo-cat') || 'tout'; } catch (e) {}
@@ -1049,14 +1096,14 @@ function afficher() {
   document.body.classList.toggle('sombre', ECRANS_SOMBRES.includes(e));
   const nav = !!moi && ECRANS_NAV.includes(e);
   $('nav').hidden = !nav; document.body.classList.toggle('sans-nav', !nav);
-  const onglet = e === 'recherche' || e === 'titre' ? 'marche' : e === 'joueur' ? 'ligue' : e === 'calcul' || e === 'admin' ? 'compte' : e;
+  const onglet = e === 'recherche' || e === 'titre' || e === 'revue' ? 'marche' : e === 'joueur' ? 'ligue' : e === 'calcul' || e === 'admin' ? 'compte' : e;
   document.querySelectorAll('nav.onglets a').forEach(a => a.setAttribute('aria-current', a.dataset.o === onglet ? 'page' : 'false'));
   $('bande').hidden = !moi; $('majb').hidden = !moi; if (moi) requestAnimationFrame(ajusterBande);
   document.querySelector('meta[name=theme-color]').content = ECRANS_SOMBRES.includes(e) ? '#191523' : '#FAF8F3';
   if (afficher.dernier !== e) window.scrollTo(0, 0);
   afficher.dernier = e;
   if (moi) { document.body.classList.toggle('avec-cote', LARGE.matches && ECRANS_COTE.includes(e)); majOngletFil(); majLigueLarge(e); }
-  ({marche: vMarche, chat: chargerChat, recherche: vRecherche, titre: vTitre, ordre: vOrdre, confirm: vConfirm, portefeuille: vPorte, ligue: vLigue, compte: vCompte, joueur: vJoueur, admin: vAdmin}[e] || (() => {}))();
+  ({marche: vMarche, revue: vRevue, chat: chargerChat, recherche: vRecherche, titre: vTitre, ordre: vOrdre, confirm: vConfirm, portefeuille: vPorte, ligue: vLigue, compte: vCompte, joueur: vJoueur, admin: vAdmin}[e] || (() => {}))();
 }
 
 // ───── Connexion ─────
@@ -1359,8 +1406,123 @@ async function majBrief() {
   $('m-brief-x').onclick = vu; $('m-brief-p').onclick = vu;
 }
 
+// ───── Revue de presse (1/12, décision d'Eddy) : édition du matin (7 h) et du soir (19 h), table revues (revue.sql) ─────
+// Les sujets et les articles sont choisis par scripts/revue.py. Ici : affichage et choix des journaux (roue ⚙️).
+const JOURNAUX = [['lemonde.fr', 'Le Monde', 'Référence'], ['lefigaro.fr', 'Le Figaro', 'Référence'], ['liberation.fr', 'Libération', 'Référence'],
+  ['la-croix.com', 'La Croix', 'Référence'], ['francetvinfo.fr', 'franceinfo', 'Service public'], ['radiofrance.fr', 'Radio France', 'Service public'],
+  ['humanite.fr', "L'Humanité", 'Référence'], ['lopinion.fr', "L'Opinion", 'Référence'], ['lesechos.fr', 'Les Échos', 'Économie'],
+  ['latribune.fr', 'La Tribune', 'Économie'], ['challenges.fr', 'Challenges', 'Économie'], ['capital.fr', 'Capital', 'Économie'],
+  ['lepoint.fr', 'Le Point', 'Hebdo'], ['lexpress.fr', "L'Express", 'Hebdo'], ['nouvelobs.com', "L'Obs", 'Hebdo'], ['marianne.net', 'Marianne', 'Hebdo'],
+  ['courrierinternational.com', 'Courrier international', 'Monde'], ['france24.com', 'France 24', 'Monde'], ['rfi.fr', 'RFI', 'Monde'],
+  ['leparisien.fr', 'Le Parisien', 'Grand public'], ['20minutes.fr', '20 Minutes', 'Grand public'], ['bfmtv.com', 'BFMTV', 'Grand public'],
+  ['tf1info.fr', 'TF1 Info', 'Grand public'], ['ouest-france.fr', 'Ouest-France', 'Régionale'], ['leprogres.fr', 'Le Progrès', 'Régionale'],
+  ['ledauphine.com', 'Le Dauphiné', 'Régionale'], ['sudouest.fr', 'Sud Ouest', 'Régionale'], ['ladepeche.fr', 'La Dépêche', 'Régionale'],
+  ['lavoixdunord.fr', 'La Voix du Nord', 'Régionale'], ['nicematin.com', 'Nice-Matin', 'Régionale'], ['lequipe.fr', "L'Équipe", 'Sport'],
+  ['telerama.fr', 'Télérama', 'Culture'], ['lesinrocks.com', 'Les Inrocks', 'Culture'], ['01net.com', '01net', 'Tech'], ['numerama.com', 'Numerama', 'Tech'],
+  ['futura-sciences.com', 'Futura', 'Sciences'], ['theconversation.com', 'The Conversation', 'Sciences']];
+const domJ = d => String(d || '').toLowerCase().replace(/^www\./, '');
+const jDe = d => { const x = domJ(d); return JOURNAUX.find(([k]) => x === k || x.endsWith('.' + k)); };
+const nomJ = d => (jDe(d) || [0, media(d)])[1];
+function revuePref() { try { return JSON.parse(localStorage.getItem('strillo-journaux') || 'null'); } catch (e) { return null; } }
+function revueSauver(p) { try { localStorage.setItem('strillo-journaux', JSON.stringify(p)); } catch (e) {} revueGarde = p; }
+let revueGarde = null, revueCache = {}, revueListe = null, revueVue = null;
+const nomEd = c => { const [a, m, j, ed] = c.split('-'); const d = new Date(+a, m - 1, +j);
+  const auj = new Date(); auj.setHours(0, 0, 0, 0); const n = Math.round((auj - d) / 864e5);
+  return (n === 0 ? 'Ce ' : n === 1 ? 'Hier ' : d.toLocaleDateString('fr-FR', {weekday: 'short'}).replace('.', '') + ' ') + (ed === 'matin' ? 'matin' : 'soir'); };
+async function revueLire(cle) {
+  if (revueCache[cle]) return revueCache[cle];
+  const r = await sb.from('revues').select('donnees').eq('cle', cle).maybeSingle();
+  return (revueCache[cle] = r.data?.donnees || null);
+}
+async function revueEditions(forcer) {
+  if (!forcer && revueListe && Date.now() - revueListe.le < 10 * 60e3) return revueListe.l;
+  const r = await sb.from('revues').select('cle').order('cle', {ascending: false}).limit(14);
+  revueListe = {l: (r.data || []).map(x => x.cle), le: Date.now()};
+  return revueListe.l;
+}
+async function majRevueCarte() {
+  const z = $('m-revue'); if (!z) return;
+  const l = await revueEditions(); if (!l.length) { z.hidden = true; return; }
+  const d = await revueLire(l[0]); if (!d) return;
+  const noms = (d.essentiel || []).map(s => nom(s.titre)).concat((d.rubriques || []).flatMap(r => r.sujets.map(s => nom(s.titre)))).slice(0, 4);
+  z.innerHTML = `<span class="i" aria-hidden="true">📰</span><span class="tx"><span class="k">LA REVUE DU ${d.edition === 'soir' ? 'SOIR' : 'MATIN'} · ${nomEd(l[0]).toUpperCase()}</span><span class="s">${esc(noms.join(', '))}…</span></span><span class="go">1 min →</span>`;
+  z.hidden = false;
+}
+function revueArticles(s, d) {
+  const p = revueGarde || revuePref(), part = d.partenaire, tous = s.articles || [];
+  const partD = part ? domJ(part.s) : null;
+  let choisis = tous.filter(a => !partD || domJ(a.s) !== partD), autre = false;
+  if (p && p.mode === 'mes' && p.j?.length) {
+    const mes = choisis.filter(a => p.j.some(k => domJ(a.s) === k || domJ(a.s).endsWith('.' + k)));
+    if (mes.length) choisis = mes; else { choisis = choisis.slice(0, 1); autre = true; }
+  }
+  const out = choisis.slice(0, 3).map((a, i) => ({...a, h: i === 0, autre}));
+  const sp = partD && tous.find(a => domJ(a.s) === partD);
+  if (sp) out.push({...sp, sp: true});
+  return out;
+}
+function revueSujet(s, d) {
+  const v = s.var24h == null ? '' : `<span class="v ${s.var24h >= 0 ? 'up' : 'down'}">${pct(s.var24h)}</span>`;
+  const estCote = cotes.some(c => c.titre === s.titre);
+  return `<div class="rv-suj"><div class="l1"><button type="button" class="mot" data-t="${esc(s.titre)}">${esc(nom(s.titre))}</button>${v}${estCote ? `<span class="pinv" role="button" tabindex="0" data-inv="${esc(s.titre)}" aria-label="Investir sur ${esc(nom(s.titre))}">+</span>` : ''}</div>
+    ${revueArticles(s, d).map(a => `<a class="rv-a${a.h ? ' h' : ''}${a.sp ? ' sp' : ''}" href="${esc(a.u)}" target="_blank" rel="noopener">${a.sp ? '<em>SPONSORISÉ</em>' : ''}<b>${esc(nomJ(a.s))}</b> · ${esc(a.t)}${a.autre ? ' <span class="aut">(aucun de tes journaux n\'en parle)</span>' : ''}</a>`).join('')}</div>`;
+}
+async function vRevue() {
+  const l = await revueEditions(true);
+  if (!l.length) { $('rv-corps').innerHTML = '<p class="rv-fin">La première édition arrive à 7 h (et à 19 h).</p>'; $('rv-eds').innerHTML = ''; return; }
+  if (!revueVue || !l.includes(revueVue)) revueVue = l[0];
+  $('rv-eds').innerHTML = l.slice(0, 8).map(c => `<button type="button" data-ed="${c}" aria-pressed="${c === revueVue}">${nomEd(c)}</button>`).join('');
+  $('rv-eds').querySelectorAll('[data-ed]').forEach(b => b.onclick = () => { revueVue = b.dataset.ed; vRevue(); });
+  $('rv-roue').onclick = revueReglages;
+  const d = await revueLire(revueVue);
+  if (!d) { $('rv-corps').innerHTML = '<p class="rv-fin">Édition introuvable.</p>'; return; }
+  const [a, m, j] = d.jour.split('-');
+  $('rv-titre').textContent = d.edition === 'soir' ? 'Édition du soir' : 'Édition du matin';
+  $('rv-date').textContent = new Date(+a, m - 1, +j).toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'}) + (d.edition === 'soir' ? ' · 19 h' : ' · 7 h') + ' · lecture 1 min';
+  const prochaine = d.edition === 'soir' ? 'demain à 7 h' : 'à 19 h';
+  $('rv-corps').innerHTML = (d.essentiel?.length ? `<div class="rv-ess"><div class="rub">L'ESSENTIEL</div>${d.essentiel.map(s => revueSujet(s, d)).join('')}</div>` : '')
+    + (d.rubriques || []).map(r => `<div class="rub">${esc(r.nom.toUpperCase())}</div>${r.sujets.map(s => revueSujet(s, d)).join('')}`).join('')
+    + `<div class="rv-fin">C'est tout pour cette édition.<br>Prochaine édition ${revueVue === l[0] ? prochaine : 'disponible en haut'}.<br><button type="button" class="btn violet petit" id="rv-part" style="margin-top:10px">Partager la revue</button></div>
+       <p class="rv-fin" style="font-size:11.5px;margin-top:0">Sujets choisis par la place qu'ils prennent dans la presse française, jamais par leur ton. Articles : presse de référence d'abord.</p>`;
+  $('rv-corps').querySelectorAll('[data-t]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.t));
+  brancherInv($('rv-corps'));
+  $('rv-part').onclick = async () => {
+    sb.rpc('noter', {p_type: 'partage', p_titre: null});
+    const sujets = (d.essentiel || []).concat((d.rubriques || []).flatMap(r => r.sujets)).slice(0, 3);
+    const t = `📰 La revue STRILLO du ${d.edition === 'soir' ? 'soir' : 'matin'}\n` + sujets.map((s, i) => `${i + 1}. ${nom(s.titre)} : ${(s.articles[0] || {}).t || ''}`).join('\n')
+      + `\nL'actu en 1 minute : ${location.origin + location.pathname}#revue`;
+    if (navigator.share) { try { await navigator.share({text: t}); } catch (e) {} return; }
+    try { await navigator.clipboard.writeText(t); dire('Texte copié : colle-le dans WhatsApp.'); } catch (e) { dire(t); }
+  };
+}
+function revueReglages() {
+  const p = revueGarde || revuePref() || {mode: 'selection', j: []};
+  let mode = p.mode, choix = new Set(p.j || []);
+  const part = revueCache[revueVue]?.partenaire;
+  const fond = document.createElement('div'); fond.className = 'feuille-v';
+  const peindre = () => {
+    fond.innerHTML = `<div class="f" role="dialog" aria-label="Mes journaux"><div class="poi"></div><h4>Mes journaux</h4>
+      <div class="s">Les journaux montrés dans ta revue de presse.</div>
+      <div class="pu"><button type="button" data-mode="selection" aria-pressed="${mode === 'selection'}">Sélection STRILLO</button><button type="button" data-mode="mes" aria-pressed="${mode === 'mes'}">Mes journaux</button></div>
+      ${mode === 'selection' ? '<div class="s" style="margin-top:10px">Un mélange de presse de référence, de grands médias et de presse régionale, choisi pour chaque sujet.</div>'
+        : `<div class="rv-liste">${JOURNAUX.map(([k, n, g]) => `<label class="rv-j"><span>${esc(n)}<small>${esc(g)}</small></span><input type="checkbox" data-j="${k}" ${choix.has(k) ? 'checked' : ''}></label>`).join('')}
+           ${part ? `<div class="rv-j"><span>${esc(part.nom || nomJ(part.s))} · partenaire<small>Sponsorisé, toujours affiché</small></span></div>` : ''}</div>
+           <div class="s" style="margin-top:8px">Si aucun de tes journaux ne parle d'un sujet, on montre le meilleur article d'un autre titre.</div>`}
+      <button type="button" class="btn violet" id="rv-ok" style="width:100%;margin-top:12px">Enregistrer</button></div>`;
+    fond.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { mode = b.dataset.mode; peindre(); });
+    fond.querySelectorAll('[data-j]').forEach(b => b.onchange = () => { if (b.checked) choix.add(b.dataset.j); else choix.delete(b.dataset.j); });
+    fond.querySelector('#rv-ok').onclick = () => {
+      if (mode === 'mes' && !choix.size) return dire('Coche au moins un journal.');
+      revueSauver({mode, j: [...choix]}); fond.remove(); vRevue();
+      dire(mode === 'mes' ? `✅ Ta revue utilise tes ${choix.size} journaux.` : '✅ Ta revue utilise la sélection STRILLO.');
+    };
+  };
+  fond.onclick = e => { if (e.target === fond) fond.remove(); };
+  peindre(); document.body.appendChild(fond);
+}
+
 async function vMarche() {
-  majTendances(); majBrief();
+  majTendances(); majBrief(); majRevueCarte();
   $('m-total').textContent = fmt(moi.total) + ' pts';
   $('m-jeu').textContent = fmt(moi.valeur); $('m-dispo').textContent = fmt(moi.solde); $('m-nb').textContent = porte.length;
   const g = moi.total / DEPART - 1; $('m-perf').textContent = pct(g) + ' depuis le départ'; $('m-perf').style.color = g >= 0 ? 'var(--lime)' : 'var(--down2)';

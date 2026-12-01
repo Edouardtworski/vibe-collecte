@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "7,22,37,52 * * * *"   # toutes les 15 minutes, hors des heures pile (moins encombrées chez GitHub)
   workflow_dispatch:            # bouton « Run workflow » pour lancer à la main
+    inputs:
+      revue_forcer:
+        description: "Refaire la revue de presse du jour tout de suite (matin ou soir)"
+        required: false
+        default: ""
 
 permissions:
   contents: write               # mettre à jour la release « donnees »
@@ -48,6 +53,14 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: python3 scripts/presse.py
+      - name: Revue de presse (édition du matin à 7 h, du soir à 19 h)
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          REVUE_FORCER: ${{ github.event.inputs.revue_forcer }}
+        run: python3 scripts/revue.py
       - name: Reventes automatiques, badges et notifications
         continue-on-error: true
         timeout-minutes: 5

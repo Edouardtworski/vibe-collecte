@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 01/12/2026 (mots suivis, courbe du portefeuille, investir en 2 gestes ; `suivis.sql`).
+Dernière mise à jour : 01/12/2026 (revue de presse matin et soir ; `revue.sql`, `revue.py`).
 
 ---
 
@@ -101,6 +101,8 @@ GitHub Actions rss.yml ── scripts/rss.py ── release « rss » (veille RS
    Supabase : ils sont envoyés, puis **tous les mots** sont marqués `a_recalculer` et recalculés sur 31 jours, 40 par
    passage) + recalcul des cours (par paquets de 20 mots) + `nettoyer_presse()`
    + pré-remplissage des mots de `depart.json` pas encore cotés.
+4 bis. `revue.py` (continue-on-error) : **revue de presse**, édition du matin au premier passage après 7 h (Paris), du soir
+   après 19 h (§ 5) ; `REVUE_FORCER=matin|soir` (entrée `revue_forcer` du lancement à la main) la refait.
 5. `alertes.py` (continue-on-error) : `executer_ordres_auto`, `verifier_tous_badges`, notifications.
 5 ter. `decouverte.py` (continue-on-error, au passage de :00 seulement) : **mots qui montent** cotés automatiquement (§ 4.4).
 5 bis. `sante.py` (continue-on-error) : vérifie la santé de la collecte et alerte l'admin (voir § 2.4).
@@ -186,6 +188,7 @@ absent chez GDELT depuis plus de 6 h) ; `0` ancien format, redemandé s'il a moi
 | 19 | `rattacher.sql` | `mots_en_attente` : mots demandés par les joueurs d'abord, champs `joueur` et `proches` ; `admin_rattacher(t, cible)` ; `admin_retirer_attente(t)` |
 | 20 | `qualite.sql` | `rang_media(source)` (1 presse de référence, 2 grands médias et grande presse régionale, 3 autres) ; `pourquoi` et `bandeau` montrent d'abord les articles des 24 h, puis par rang, puis les plus récents (ne change pas les cours) |
 | 21 | `suivis.sql` | mots suivis (`suivis`, `suivre`, `alertes_suivis`) ; courbe du portefeuille (`valeurs` : un point par joueur et par heure, `noter_valeurs` appelé par `presse.py`, `ma_courbe`) ; historique reconstitué une fois depuis les ordres et les courbes |
+| 22 | `revue.sql` | table `revues` (une ligne par édition de la revue de presse, `cle` = `AAAA-MM-JJ-matin` / `-soir`, `donnees` jsonb), lisible par tous |
 | 10 | `familles.sql` | familles de mots (`variantes`, `familles`), synonymes admin (`admin_mot`, `admin_synonymes`), `recalculer_titre` ; contient une mise à jour ponctuelle des mots existants (rejouable sans effet : seuls les mots qui changent sont touchés) |
 | — | `reprise_trou.sql` | correction ponctuelle **faite** le 30/11 — ne jamais rejouer |
 | — | `reprise_ordres.sql` | ordres passés pendant le trou de presse recalculés au prix corrigé, **fait** le 30/11 — ne jamais rejouer |
@@ -320,8 +323,20 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
 - **Brief du matin** (1/12, décision d'Eddy) : carte `#m-brief` en haut du Marché à la première ouverture de la journée
   (`majBrief`, mémorisé `strillo-brief`) : valeur totale, évolution 24 h estimée (positions ÷ (1 + var24h)), rang, 3 sujets
   qui montent (non sensibles, ≥ 5 mentions 24 h) avec leur dernier article (`pourquoi`) ; « Fermer » / « Voir mes mots ».
-  Notification téléphone « ☀️ Ton brief STRILLO » au premier passage après 8 h (heure de Paris) par `alertes.py`
-  (`brief_du_matin`, une fois par jour et par joueur abonné, `notifications.type = 'brief'`, non affichée en bandeau).
+  La notification du matin est désormais celle de la revue de presse (7 h, avec l'évolution du portefeuille).
+- **Revue de presse** (1/12, décision d'Eddy : « comme les vrais médias, une du matin et une du soir ») : `scripts/revue.py`
+  fabrique l'édition (table `revues`, 14 jours gardés). Sujets choisis par la place dans la presse, jamais par le ton :
+  score = mentions 24 h × (0,1 + hausse 24 h bornée à 300 %), mots sensibles exclus ; « L'essentiel » = 3 sujets (≥ 10 mentions),
+  puis 2 sujets par rubrique (≥ 5 mentions) ; un sujet dont l'article principal est déjà montré est sauté. Articles : 12 sites
+  au plus par sujet, 18 h (36 h si trop peu), presse de référence d'abord (copie de `rang_media` dans `revue.py`, à garder identique).
+  Page : carte noire « 📰 La revue du matin / du soir » en haut du Marché (`#m-revue`, `majRevueCarte`) → écran `#e-revue`
+  (`vRevue` : éditions des derniers jours, L'essentiel, rubriques, 3 titres par sujet cliquables vers la source, « + » pour
+  investir, partage WhatsApp). **Roue ⚙️** (`revueReglages`) : « Sélection STRILLO » (par défaut) ou « Mes journaux » (liste
+  `JOURNAUX`, mémorisé dans le téléphone `strillo-journaux`) ; si aucun journal choisi n'en parle → meilleur article d'un
+  autre titre. **Partenaire sponsorisé** prévu (`donnees.partenaire = {s: domaine, nom}`, vide pendant la bêta) : son article
+  est toujours ajouté avec le badge jaune « SPONSORISÉ » (obligatoire : publicité reconnaissable) ; ne change jamais ni les
+  cours ni le choix des sujets. Notification « 📰 La revue du matin / du soir » par `alertes.py` (`revue_du_jour`, une fois
+  par édition et par joueur abonné, `notifications.type = 'revue'`, ouvre `#revue`).
 - **Mots suivis** (1/12, décision d'Eddy) : étoile ☆/★ sur la fiche (`#t-suivre`), case « 🔔 Me prévenir quand ce mot bouge
   de ±10 % en 1 h » ; rubrique « MOTS SUIVIS ★ » dans le Portefeuille (`vSuivis`) ; 100 au plus ; notification par
   `alertes.py` (`alertes_suivis`, pas pour un mot détenu, déjà couvert).

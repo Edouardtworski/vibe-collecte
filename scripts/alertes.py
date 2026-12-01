@@ -6,8 +6,8 @@
   3. envoie les notifications : revente automatique faite, mot détenu qui bouge de ±10 % en 1 h,
      mot validé par l'administrateur (aux joueurs qui l'avaient cherché ; aussi affiché dans le jeu) ;
   3 bis. mot suivi (★, alerte activée) qui bouge de ±10 % en 1 h ;
-  4. le « brief du matin » (1/12, décision d'Eddy) : au premier passage après 8 h (heure de Paris), une notification
-     par joueur abonné : évolution de son portefeuille sur 24 h et les 3 sujets qui montent.
+  4. la revue de presse (revue.py, 1/12, décision d'Eddy) : une notification par édition (7 h et 19 h, heure de Paris)
+     et par joueur abonné ; celle du matin donne aussi l'évolution du portefeuille sur 24 h (ancien « brief » de 8 h).
 
 Les clés d'envoi des notifications (VAPID) sont créées ici au premier passage et rangées dans
 Supabase (table cles_push, lisible seulement par le serveur) : personne n'a à les manipuler.
@@ -65,45 +65,49 @@ def toutes(sb, chemin):
         k += 1000
 
 
-def brief_du_matin(sb):
-    """Messages du brief du matin, une seule fois par jour et par joueur abonné (type « brief »)."""
-    from datetime import datetime
-    from zoneinfo import ZoneInfo
-    maintenant = datetime.now(ZoneInfo("Europe/Paris"))
-    if maintenant.hour != 8 and os.environ.get("BRIEF_FORCER") != "1":
+def revue_du_jour(sb):
+    """Notification de la revue de presse (revue.py) : édition du matin (7 h, avec l'évolution du portefeuille,
+    remplace le brief de 8 h) et du soir (19 h). Une fois par édition et par joueur abonné (type « revue »)."""
+    from datetime import datetime, timedelta, timezone
+    r = sb.appel("GET", "/rest/v1/revues?select=cle,cree_le,donnees&order=cree_le.desc&limit=1") or []
+    if not r:
         return []
-    debut = maintenant.replace(hour=0, minute=0, second=0, microsecond=0).isoformat()
+    cree = datetime.fromisoformat(r[0]["cree_le"].replace("Z", "+00:00"))
+    if datetime.now(timezone.utc) - cree > timedelta(hours=3):
+        return []
+    d = r[0]["donnees"]
     joueurs = sorted({a["joueur"] for a in toutes(sb, "/rest/v1/abonnements_push?select=joueur&order=joueur")})
-    if not joueurs:
-        return []
-    deja = {n["joueur"] for n in sb.appel("GET", "/rest/v1/notifications?select=joueur&type=eq.brief&cree_le=gte."
-                                          + urllib.parse.quote(debut)) or []}
+    deja = {n["joueur"] for n in sb.appel("GET", "/rest/v1/notifications?select=joueur&type=eq.revue&cree_le=gte."
+                                          + urllib.parse.quote(r[0]["cree_le"])) or []}
     joueurs = [j for j in joueurs if j not in deja]
     if not joueurs:
         return []
-    cotes = {c["titre"]: c for c in toutes(sb, "/rest/v1/cotes?select=titre,prix,var24h,mentions24h,sensible&order=titre")}
-    montent = sorted((c for c in cotes.values() if not c.get("sensible") and (c.get("mentions24h") or 0) >= 5
-                      and c.get("var24h") is not None), key=lambda c: -float(c["var24h"]))[:3]
-    sujets = ", ".join(nom(c["titre"]) for c in montent)
+    noms = [nom(s["titre"]) for s in d.get("essentiel") or []]
+    if not noms:
+        noms = [nom(s["titre"]) for rb in d.get("rubriques") or [] for s in rb["sujets"]][:3]
+    sujets = (", ".join(noms) + "… l'actu en 1 minute.") if noms else "L'actu en 1 minute."
+    matin = d.get("edition") == "matin"
+    titre_n = "📰 La revue du " + ("matin" if matin else "soir")
+    cotes = {}
+    if matin:
+        cotes = {c["titre"]: c for c in toutes(sb, "/rest/v1/cotes?select=titre,prix,var24h&order=titre")}
     out = []
     for j in joueurs:
-        pos = sb.appel("GET", f"/rest/v1/positions?select=titre,quantite&quantite=gt.0&joueur=eq.{j}") or []
-        solde = (sb.appel("GET", f"/rest/v1/joueurs?select=solde&id=eq.{j}") or [{}])[0].get("solde") or 0
-        maint = hier = float(solde)
-        for p in pos:
-            c = cotes.get(p["titre"])
-            if not c or c.get("prix") is None:
-                continue
-            v = float(p["quantite"]) * float(c["prix"])
-            maint += v
-            hier += v / (1 + float(c["var24h"] or 0))
-        texte = ""
-        if pos and hier > 0:
-            texte = f"Ton portefeuille : {pct(maint / hier - 1)} en 24 h ({int(round(maint)):,} pts). ".replace(",", " ")
-        if sujets:
-            texte += f"Ça monte : {sujets}."
-        if texte:
-            out.append((j, None, "☀️ Ton brief STRILLO", texte.strip(), "brief", "marche", "brief"))
+        texte = sujets
+        if matin:
+            pos = sb.appel("GET", f"/rest/v1/positions?select=titre,quantite&quantite=gt.0&joueur=eq.{j}") or []
+            solde = (sb.appel("GET", f"/rest/v1/joueurs?select=solde&id=eq.{j}") or [{}])[0].get("solde") or 0
+            maint = hier = float(solde)
+            for p in pos:
+                c = cotes.get(p["titre"])
+                if not c or c.get("prix") is None:
+                    continue
+                v = float(p["quantite"]) * float(c["prix"])
+                maint += v
+                hier += v / (1 + float(c["var24h"] or 0))
+            if pos and hier > 0:
+                texte += f" Ton portefeuille : {pct(maint / hier - 1)} en 24 h."
+        out.append((j, None, titre_n, texte, "revue", "revue", "revue"))
     return out
 
 
@@ -142,9 +146,9 @@ def main():
                          f"Le mot que tu as cherché a été validé : tu peux maintenant investir sur {nom(a['titre'])}.",
                          "valide-" + a["titre"], "marche", "valide"))
     try:
-        messages += brief_du_matin(sb)
-    except Exception as e:                 # le brief ne doit jamais empêcher les autres notifications
-        print("Brief du matin en échec :", e)
+        messages += revue_du_jour(sb)
+    except Exception as e:                 # la revue ne doit jamais empêcher les autres notifications
+        print("Revue de presse en échec :", e)
     if not messages:
         print("Aucune notification à envoyer."); return
 
