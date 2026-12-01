@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 01/12/2026 (recherche avec suggestions et fautes de frappe ; brief du matin).
+Dernière mise à jour : 01/12/2026 (articles affichés : presse de référence d'abord, `qualite.sql`).
 
 ---
 
@@ -184,6 +184,7 @@ absent chez GDELT depuis plus de 6 h) ; `0` ancien format, redemandé s'il a moi
 | 17 | `taille.sql` | `taille_base()` (serveur seulement) pour l'alerte « base > 400 Mo » de `sante.py` |
 | 18 | `rapide.sql` | `avancer_titre` (F6 inchangée) : `mentions24h` tenu à jour sans relire 24 h de presse (0 si aucune mention depuis 24 h, sinon ancienne valeur + nouveaux quarts d'heure − quarts d'heure sortis ; recompte complet après un trou > 24 h ou un recalcul) — remplace la version d'`univers.sql` |
 | 19 | `rattacher.sql` | `mots_en_attente` : mots demandés par les joueurs d'abord, champs `joueur` et `proches` ; `admin_rattacher(t, cible)` ; `admin_retirer_attente(t)` |
+| 20 | `qualite.sql` | `rang_media(source)` (1 presse de référence, 2 grands médias et grande presse régionale, 3 autres) ; `pourquoi` et `bandeau` montrent d'abord les articles des 24 h, puis par rang, puis les plus récents (ne change pas les cours) |
 | 10 | `familles.sql` | familles de mots (`variantes`, `familles`), synonymes admin (`admin_mot`, `admin_synonymes`), `recalculer_titre` ; contient une mise à jour ponctuelle des mots existants (rejouable sans effet : seuls les mots qui changent sont touchés) |
 | — | `reprise_trou.sql` | correction ponctuelle **faite** le 30/11 — ne jamais rejouer |
 | — | `reprise_ordres.sql` | ordres passés pendant le trou de presse recalculés au prix corrigé, **fait** le 30/11 — ne jamais rejouer |
@@ -217,7 +218,8 @@ Par quart d'heure (lot) : `d = 0,5^(1/240)` (le poids d'un article est divisé p
   étrangers (`PAYS` ; outre-mer français gardé) et les sites étrangers en .com/.net/.org (`ETRANGERS` : Afrique, Maghreb,
   Québec, Belgique…). Avec les sites douteux : ~36 % des titres GDELT écartés. Le 1/12, les lignes de ces sites ont été
   effacées de `presse` (31 j), `presse_lots.volume` recompté, et tous les mots marqués `a_recalculer`.
-- `mentions24h` = couples (lot, site) distincts sur 24 h. `pourquoi` = 5 articles de 5 sites différents.
+- `mentions24h` = couples (lot, site) distincts sur 24 h. `pourquoi` = 5 articles de 5 sites différents, **presse de référence
+  d'abord** (décision d'Eddy du 1/12, `qualite.sql` : 24 h d'abord, puis `rang_media`, puis le plus récent ; idem pour le bandeau).
 - var24h / var1h calculées avec `prix_a` sur les courbes ; **var6h** (table `cours`) par le déclencheur `cours_var6h` (`six.sql`).
 
 ### 4.2 Effet joueurs (`pression`, `bonus_joueurs`, `echelle_joueurs`, `prix`, `prix_achat`)
