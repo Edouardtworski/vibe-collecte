@@ -296,6 +296,12 @@ body.rv-calme #bande,body.rv-calme #majb,body.rv-calme #flash{display:none!impor
 .ftabs button{border:0;background:none;padding:4px 0 8px;margin-bottom:-7px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--gris);border-bottom:2px solid transparent;display:inline-flex;align-items:center;gap:6px}
 .ftabs button[aria-selected=true]{color:var(--violet);border-bottom-color:var(--violet)}
 nav.onglets a{position:relative}
+/* Revue de presse : bouton rond central, surélevé (1/12, décision d'Eddy) ; point rouge = nouvelle édition pas encore lue */
+nav.onglets a.n-revue{color:var(--encre);font-weight:700}
+nav.onglets a.n-revue .rond{position:relative;width:50px;height:50px;margin-top:-26px;border-radius:50%;background:var(--encre);color:#fff;display:grid;place-items:center;border:4px solid var(--blanc);box-shadow:0 6px 14px -4px rgba(25,21,35,.45)}
+nav.onglets a.n-revue[aria-current=page] .rond{background:var(--violet)}
+nav.onglets a.n-revue[aria-current=page]{color:var(--violet)}
+nav.onglets a.n-revue .pt{position:absolute;top:1px;right:1px;width:11px;height:11px;border-radius:50%;background:#CE2F4C;border:2px solid var(--blanc)}
 .n-pas{position:absolute;top:0;left:calc(50% + 6px);background:#CE2F4C;color:#fff;border-radius:999px;font-size:10px;font-weight:700;line-height:1.4;padding:1px 5px}
 .c-tete{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-top:22px;padding-bottom:4px}
 .c-tete h1{font-family:var(--titre);font-weight:800;font-size:26px;letter-spacing:-.02em;margin:0}
@@ -398,6 +404,7 @@ body.sombre .majb b{color:var(--lime)}
   nav.onglets .in{flex-direction:column;gap:6px;max-width:none}
   nav.onglets a{flex:0 0 auto;padding:12px 0;font-size:11.5px}
   nav.onglets a[aria-current=page]{background:#EFEAFF;border-radius:14px;margin:0 10px}
+  nav.onglets a.n-revue .rond{margin-top:0}
   body.sans-nav{padding-left:0}
   #e-marche{max-width:1180px}
   .m-grille{display:grid;grid-template-columns:380px minmax(0,1fr);grid-template-areas:"cherche tops" "carte tops" "fil tops";grid-template-rows:auto auto 1fr;column-gap:28px;row-gap:12px;align-items:start}
@@ -1037,8 +1044,8 @@ body.sombre .majb b{color:var(--lime)}
 <nav class="onglets" id="nav" hidden aria-label="Rubriques du jeu"><div class="in">
   <a href="#marche" data-o="marche"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><polyline points="3,17 9,11 13,14 21,6"/><polyline points="15,6 21,6 21,12"/></svg>Marché</a>
   <a href="#ligue" data-o="ligue"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.6 0 4.5 1.8 4.5 4.3"/></svg>Classement</a>
+  <a href="#revue" data-o="revue" class="n-revue"><span class="rond"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v13a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v9a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5M8 16h3"/></svg><span class="pt" id="revue-nv" hidden></span></span>La Revue</a>
   <a href="#portefeuille" data-o="portefeuille"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M16 13h3"/><path d="M7 7V5.5A1.5 1.5 0 0 1 8.5 4h7A1.5 1.5 0 0 1 17 5.5V7"/></svg>Portefeuille</a>
-  <a href="#revue" data-o="revue"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v13a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v9a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5M8 16h3"/></svg>Revue</a>
   <a href="#chat" data-o="chat" class="n-chat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="n-pas" id="chat-nb" hidden></span>Chat</a>
   <a href="#compte" data-o="compte"><span class="nav-av" id="n-av" aria-hidden="true"></span>Mon compte</a>
 </div></nav>
@@ -1429,13 +1436,19 @@ function revueSujet(s, d, rub) {
   const arts = revueArticles(s, d), h = arts.find(x => !x.sp) || arts[0], autres = arts.filter(x => x !== h);
   if (!h) return '';
   const aut = h.autre ? ' <span class="aut">· aucun de tes journaux n\'en parle</span>' : '';
-  return `<div class="rv-suj"><button type="button" class="rv-kick" data-t="${esc(s.titre)}" title="Voir ce sujet sur STRILLO">${esc(nom(s.titre))}${rub ? ' · ' + esc(rub) : ''}</button>
+  return `<div class="rv-suj"><button type="button" class="rv-kick" data-t="${esc(s.titre)}" title="Voir ce sujet sur STRILLO">${[s.titre].concat(s.aussi || []).map(x => esc(nom(x))).join(' · ')}${rub ? ' · ' + esc(rub) : ''}</button>
     <a class="rv-h" href="${esc(h.u)}" target="_blank" rel="noopener">${h.sp ? '<em>SPONSORISÉ</em>' : ''}${esc(h.t)}</a>
     <div class="rv-src">${esc(nomJ(h.s))}${aut}</div>
     ${autres.length ? `<div class="rv-aussi">${autres.map(x => `<a class="rv-a${x.sp ? ' sp' : ''}" href="${esc(x.u)}" target="_blank" rel="noopener">${x.sp ? '<em>SPONSORISÉ</em>' : ''}${esc(x.t)} <i>— ${esc(nomJ(x.s))}</i></a>`).join('')}</div>` : ''}</div>`;
 }
+function revueLue() { try { return localStorage.getItem('strillo-revue-lue') || ''; } catch (e) { return ''; } }
+async function majPointRevue() {
+  const l = await revueEditions().catch(() => []); const p = $('revue-nv'); if (!p) return;
+  p.hidden = !l.length || l[0] <= revueLue() || ecranCourant() === 'revue';
+}
 async function vRevue() {
   const l = await revueEditions(true);
+  if (l.length) { try { localStorage.setItem('strillo-revue-lue', l[0]); } catch (e) {} if ($('revue-nv')) $('revue-nv').hidden = true; }
   if (!l.length) { $('rv-corps').innerHTML = '<p class="rv-fin">La première édition arrive à 7 h (et à 18 h 30).</p>'; $('rv-eds').innerHTML = ''; return; }
   if (!revueVue || !l.includes(revueVue)) revueVue = l[0];
   $('rv-eds').innerHTML = l.slice(0, 8).map(c => `<button type="button" data-ed="${c}" aria-pressed="${c === revueVue}">${nomEd(c)}</button>`).join('');
@@ -1490,7 +1503,7 @@ function revueReglages() {
 }
 
 async function vMarche() {
-  majTendances();
+  majTendances(); majPointRevue();
   $('m-total').textContent = fmt(moi.total) + ' pts';
   $('m-jeu').textContent = fmt(moi.valeur); $('m-dispo').textContent = fmt(moi.solde); $('m-nb').textContent = porte.length;
   const g = moi.total / DEPART - 1; $('m-perf').textContent = pct(g) + ' depuis le départ'; $('m-perf').style.color = g >= 0 ? 'var(--lime)' : 'var(--down2)';

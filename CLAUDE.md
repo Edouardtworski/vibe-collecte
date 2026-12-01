@@ -325,10 +325,16 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
 - **Revue de presse** (1/12, décision d'Eddy : « comme les vrais médias, une du matin et une du soir » ; 7 h et 18 h 30) : `scripts/revue.py`
   fabrique l'édition (table `revues`, 14 jours gardés). Sujets choisis par la place dans la presse, jamais par le ton :
   score = mentions 24 h × (0,1 + hausse 24 h bornée à 300 %), mots sensibles exclus ; « L'essentiel » = 3 sujets (≥ 10 mentions),
-  puis 2 sujets par rubrique (≥ 5 mentions) ; un sujet dont l'article principal est déjà montré est sauté. Articles : 12 sites
-  au plus par sujet, 18 h (36 h si trop peu), presse de référence d'abord (copie de `rang_media` dans `revue.py`, à garder identique).
-  Page : **onglet « Revue »** de la barre du bas (4e bouton, après Portefeuille ; décision d'Eddy : la carte en haut du Marché
-  surchargeait) → écran `#e-revue` (`vRevue`). **Mise en page de journal** (décision d'Eddy : « plus information que trading,
+  puis 2 sujets par rubrique (≥ 5 mentions). **Une seule histoire par sujet** (1/12, remarques d'Eddy : FRANCE en « Sport »,
+  MARA = GAYET, BATMAN = CAINE, dépêches identiques) : `articles()` (24 h) prend l'article qui a le plus de voisins (titres
+  partageant ≥ 2 mots porteurs hors nom du sujet) ; le sujet n'entre que si cette histoire couvre ≥ 3 sites et ≥ 30 % des
+  sites qui en parlent (écarte FRANCE, NOËL, IA…) ; deux sujets qui racontent la même histoire (`meme_histoire`) sont
+  regroupés (`aussi` : « JULIE GAYET · MARA ») ; une dépêche reprise mot pour mot (≥ 85 % de mots communs) n'est montrée
+  qu'une fois. 90 sujets examinés au plus. Articles : 12 sites au plus, presse de référence d'abord (copie de `rang_media`
+  dans `revue.py`, à garder identique).
+  Page : **bouton rond central « La Revue »** de la barre du bas (3e, noir, surélevé ; point rouge tant que la dernière édition
+  n'a pas été ouverte, `majPointRevue`, mémorisé `strillo-revue-lue` ; décision d'Eddy : la carte en haut du Marché surchargeait,
+  puis l'onglet ressemblait à une rubrique du jeu) → écran `#e-revue` (`vRevue`). **Mise en page de journal** (décision d'Eddy : « plus information que trading,
   plus officielle que jeu ») : police à empattements Newsreader, titre « La Revue de presse », double filet, édition et date,
   onglets des éditions, sections « À la une » puis rubriques ; par sujet : surtitre rouge (nom du mot, touche → fiche),
   grand titre du meilleur article, journal en italique, « à lire aussi » ; **ni cours, ni variation, ni bouton « + »** ;
@@ -368,7 +374,7 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
 - Ordres : achat et vente sur un même écran (champ libre + montants rapides), revente automatique
   (seuil haut/bas, au choix **en %** de l'investi, **au cours du mot** ou **en valeur de la position en pts** — décision d'Eddy du 30/11), portefeuille dépliable par achat.
 - **Barre du bas** (1/12, décision d'Eddy : toujours visible une fois connecté, écrans d'ordre et de confirmation compris) :
-  Marché, Classement, Portefeuille, Revue, Chat, Mon compte (`ECRANS_NAV`).
+  Marché, Classement, La Revue (bouton central), Portefeuille, Chat, Mon compte (`ECRANS_NAV`).
 - Social : fil des ordres allégé avec réactions ; **chat = bouton « Chat » de la barre du bas** (pastille rouge des
   messages non lus, écran `#e-chat`, le même `#m-chat` déplacé par `cibleChat`) — décision d'Eddy du 30/11 (« solution 1 »),
   l'onglet Chat à côté du fil des ordres est supprimé ; bouton masqué ≥ 1320 px (chat déjà visible) ; chat général (500 caractères,

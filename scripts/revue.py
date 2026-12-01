@@ -8,7 +8,7 @@ Choix des sujets (jamais par leur ton, seulement par la place qu'ils prennent da
   score = mentions sur 24 h × (0,1 + hausse sur 24 h, bornée à 300 %) ; mots sensibles exclus.
   « L'essentiel » = les 3 meilleurs (≥ 10 mentions) ; puis 2 sujets par rubrique (≥ 5 mentions).
   Un sujet dont l'article principal est déjà montré pour un autre sujet est sauté (même histoire).
-Articles : 12 sites différents au plus par sujet, des 18 dernières heures (36 h si trop peu),
+Articles : 12 sites différents au plus par sujet, des 24 dernières heures, une seule histoire par sujet (voir articles()),
 presse de référence d'abord (même classement que rang_media de qualite.sql), puis le plus récent.
 La page filtre ensuite selon les journaux choisis par le joueur (roue ⚙️).
 
@@ -19,6 +19,7 @@ Secrets requis : SUPABASE_URL, SUPABASE_SERVICE_KEY.
 import os
 import re
 import sys
+import unicodedata
 import urllib.parse
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
@@ -68,23 +69,77 @@ def toutes(sb, chemin):
         k += 1000
 
 
-def articles(sb, titre, heures):
+MOTS_VIDES = set("""avec pour dans sans sous apres avant entre contre chez plus moins tres tout tous toute toutes leur leurs
+cette ceux celle celles comme mais donc quand quel quelle quels quelles sont etait etre avoir fait faire selon deux trois
+depuis encore aussi deja bien elle elles nous vous notre votre alors ainsi dont vers lors pendant faut peut veut nouveau
+nouvelle nouveaux nouvelles premier premiere apres jour jours mois annee heure heures quoi pourquoi comment sera serait
+ont aux des les une est qui que sur par pas ses son sur cet""".split())
+
+
+def mots(texte):
+    """Mots porteurs d'un titre : minuscules, sans accents, 4 lettres ou plus (ou une année), sans mots vides."""
+    t = unicodedata.normalize("NFD", (texte or "").lower())
+    t = "".join(ch for ch in t if unicodedata.category(ch) != "Mn")
+    return {w for w in re.split(r"[^a-z0-9]+", t) if (len(w) >= 4 or (w.isdigit() and len(w) == 4)) and w not in MOTS_VIDES}
+
+
+def articles(sb, titre):
+    """Articles d'un sujet qui racontent UNE même histoire (1/12, décision d'Eddy) :
+    - histoire = l'article qui a le plus de « voisins » (titres partageant au moins 2 mots porteurs, hors nom du sujet) ;
+    - le sujet n'entre dans la revue que si cette histoire couvre au moins 3 sites et 30 % des sites qui en parlent
+      (écarte les mots trop généraux comme FRANCE, PARIS, NOËL, dont les articles parlent de tout) ;
+    - un article par site, et une dépêche reprise mot pour mot par plusieurs journaux n'est montrée qu'une fois.
+    Renvoie (articles, mots de l'histoire) ou ([], set())."""
     ex = (sb.appel("GET", "/rest/v1/titres?select=expressions&titre=eq." + urllib.parse.quote(titre)) or [{}])[0].get("expressions") or []
     if not ex:
-        return []
-    depuis = (datetime.now(timezone.utc) - timedelta(hours=heures)).isoformat().replace("+", "%2B")
+        return [], set()
+    depuis = (datetime.now(timezone.utc) - timedelta(hours=24)).isoformat().replace("+", "%2B")
     ou = ",".join('texte.like."*' + re.sub(r'[",()]', " ", e) + '*"' for e in ex[:12])
     lignes = sb.appel("GET", "/rest/v1/presse?select=titre,source,url,lot&titre=not.is.null&lot=gt." + depuis
                       + "&or=(" + urllib.parse.quote(ou, safe='*.,"()=') + ")&order=lot.desc&limit=300") or []
-    vus, out = set(), []
-    for l in lignes:            # le plus récent de chaque site
+    du_sujet = set().union(*(mots(e) for e in ex)) | mots(titre)
+    arts = []
+    for l in lignes:
         s = (l.get("source") or "").lower().replace("www.", "")
-        if not s or s in vus or not l.get("url"):
+        if not s or not l.get("url"):
             continue
-        vus.add(s)
-        out.append({"t": propre(l["titre"]), "s": s, "u": l["url"], "r": rang(s), "lot": l["lot"]})
-    out.sort(key=lambda a: a["r"])     # tri stable : rang, puis le plus récent (déjà dans l'ordre)
-    return out[:12]
+        tous = mots(l["titre"])
+        arts.append({"t": propre(l["titre"]), "s": s, "u": l["url"], "r": rang(s), "lot": l["lot"],
+                     "m": tous, "h": tous - du_sujet})
+    sites = {a["s"] for a in arts}
+    if len(sites) < 3:
+        return [], set()
+    meilleur, groupe = None, []
+    for i, a in enumerate(arts):
+        if len(a["h"]) < 2:
+            continue
+        v = [b for b in arts if b is a or len(a["h"] & b["h"]) >= 2]
+        n = len({b["s"] for b in v})
+        if meilleur is None or n > meilleur or (n == meilleur and a["r"] < groupe[0]["r"]):
+            meilleur, groupe = n, [a] + [b for b in v if b is not a]
+    if not meilleur or meilleur < 3 or meilleur < 0.3 * len(sites):
+        return [], set()
+    choisis, vus = [], set()
+    for a in sorted(groupe, key=lambda a: (a["r"], -datetime.fromisoformat(a["lot"].replace("Z", "+00:00")).timestamp())):
+        if a["s"] in vus:
+            continue
+        if any(len(a["m"] & c["m"]) >= 0.85 * max(1, len(a["m"] | c["m"])) for c in choisis):
+            continue            # même dépêche reprise mot pour mot
+        vus.add(a["s"])
+        choisis.append(a)
+        if len(choisis) >= 12:
+            break
+    compte = {}
+    for a in choisis[:5]:
+        for w in a["m"]:
+            compte[w] = compte.get(w, 0) + 1
+    histoire = {w for w, n in compte.items() if n >= 2} or choisis[0]["m"]
+    return [{"t": a["t"], "s": a["s"], "u": a["u"], "r": a["r"]} for a in choisis], histoire
+
+
+def meme_histoire(h1, h2):
+    commun = len(h1 & h2)
+    return commun >= 2 and commun >= 0.5 * min(len(h1), len(h2))
 
 
 def fabriquer(sb, cle, edition, jour):
@@ -96,44 +151,55 @@ def fabriquer(sb, cle, edition, jour):
             continue
         cand.append((m * (0.1 + min(max(float(v), 0), 3)), c))
     cand.sort(key=lambda x: -x[0])
-    urls, essentiel, rub = set(), [], {k: [] for k, _ in RUBRIQUES}
+    urls, essentiel, rub, choisis, essais = set(), [], {k: [] for k, _ in RUBRIQUES}, [], [0]
 
     def sujet(c):
-        arts = articles(sb, c["titre"], 18)
-        if len(arts) < 2:
-            arts = articles(sb, c["titre"], 36)
+        """None si le sujet est écarté ; « fusion » s'il raconte la même histoire qu'un sujet déjà retenu."""
+        if essais[0] >= 90:             # garde-fou : pas plus de 90 sujets examinés
+            return None
+        essais[0] += 1
+        arts, histoire = articles(sb, c["titre"])
         if not arts or arts[0]["u"] in urls:
             return None
+        for s in choisis:               # même histoire qu'un sujet déjà retenu → un seul sujet, deux noms
+            if meme_histoire(histoire, s["_h"]):
+                if c["titre"] not in s["aussi"] and len(s["aussi"]) < 2:
+                    s["aussi"].append(c["titre"])
+                return "fusion"
         urls.update(a["u"] for a in arts[:2])
-        for a in arts:
-            a.pop("lot", None)
-        return {"titre": c["titre"], "cat": c.get("cat") or "actu", "prix": c.get("prix"),
-                "var24h": c.get("var24h"), "mentions24h": c.get("mentions24h"), "articles": arts}
+        s = {"titre": c["titre"], "aussi": [], "cat": c.get("cat") or "actu", "prix": c.get("prix"),
+             "var24h": c.get("var24h"), "mentions24h": c.get("mentions24h"), "articles": arts, "_h": histoire}
+        choisis.append(s)
+        return s
 
     for _, c in cand:
         if len(essentiel) >= 3:
             break
         if (c.get("mentions24h") or 0) >= 10:
             s = sujet(c)
-            if s:
+            if isinstance(s, dict):
                 essentiel.append(s)
-    pris = {s["titre"] for s in essentiel}
+    vus = {s["titre"] for s in choisis}
     for _, c in cand:
         k = c.get("cat")
-        if c["titre"] in pris or k not in rub or len(rub[k]) >= 2:
+        if c["titre"] in vus or k not in rub or len(rub[k]) >= 2:
             continue
         s = sujet(c)
-        if s:
+        if isinstance(s, dict):
             rub[k].append(s)
-        if all(len(v) >= 2 for v in rub.values()):
+        if all(len(v) >= 2 for v in rub.values()) or essais[0] >= 90:
             break
+    for s in choisis:
+        s.pop("_h", None)
     donnees = {"cle": cle, "edition": edition, "jour": jour, "faite": datetime.now(timezone.utc).isoformat(),
                "essentiel": essentiel, "partenaire": None,
                "rubriques": [{"cat": k, "nom": n, "sujets": rub[k]} for k, n in RUBRIQUES if rub[k]]}
     sb.appel("POST", "/rest/v1/revues", {"cle": cle, "donnees": donnees},
              prefer="resolution=merge-duplicates,return=minimal")
     n = len(essentiel) + sum(len(v) for v in rub.values())
-    print(f"Revue {cle} : {n} sujets ({', '.join(s['titre'] for s in essentiel)})")
+    print(f"Revue {cle} : {n} sujets, {essais[0]} examinés")
+    for s in choisis:
+        print(f"  {s['cat']:<12} {s['titre']}{' + ' + ', '.join(s['aussi']) if s['aussi'] else ''} · {len(s['articles'])} articles")
 
 
 def main():
