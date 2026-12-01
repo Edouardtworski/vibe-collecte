@@ -81,6 +81,20 @@ body.sombre .retour{background:var(--encre2);border-color:var(--trait2)}
 body.sombre .btn.contour{border-color:var(--trait2);color:#F1EEF8}
 .btn:disabled{opacity:.45;cursor:default}
 .carte-noire{background:#191523;border-radius:22px;padding:18px 20px;color:#F1EEF8}
+.pinv{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--violet);color:#fff;display:inline-grid;place-items:center;font-weight:700;font-size:18px;line-height:1;cursor:pointer}
+.feuille-v{position:fixed;inset:0;background:rgba(25,21,35,.45);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.feuille-v .f{background:var(--papier);color:var(--encre);border-radius:22px 22px 0 0;padding:14px 18px calc(18px + env(safe-area-inset-bottom,0px));width:100%;max-width:480px}
+.feuille-v .poi{width:40px;height:4px;border-radius:9px;background:var(--trait);margin:0 auto 10px}
+.feuille-v h4{margin:0;font-family:var(--titre);font-size:21px}
+.feuille-v .s{font-size:12.5px;color:var(--gris);margin:2px 0 12px}
+.feuille-v .pu{display:flex;gap:6px;flex-wrap:wrap}
+.feuille-v .pu button{border:1px solid var(--trait);background:var(--blanc);border-radius:999px;padding:9px 13px;font-family:var(--mono);font-size:13px;font-weight:600}
+.feuille-v .pu button[aria-pressed=true]{background:var(--encre);color:#fff;border-color:var(--encre)}
+.p-per{display:flex;gap:4px;margin-top:6px}
+.p-per button{font-family:var(--mono);font-size:10.5px;padding:3px 9px;border-radius:999px;border:1px solid #37304A;background:none;color:#A49DB5}
+.p-per button[aria-pressed=true]{background:var(--lime);color:#191523;border-color:var(--lime)}
+.etoile-b{flex:0 0 auto;background:none;border:0;font-size:26px;line-height:1;color:#C9A227;padding:4px 6px;cursor:pointer}
+.t-alerte{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--gris);margin:4px 0 0}
 .etiq{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--gris2)}
 .gros{font-family:var(--titre);font-weight:800;font-size:32px;line-height:1.1}
 .msg{font-size:13.5px;color:var(--down);padding:8px 4px 0}
@@ -694,8 +708,10 @@ body.sombre .majb b{color:var(--lime)}
         <button type="button" class="retour" data-retour aria-label="Retour"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><polyline points="14,5 7,12 14,19"/></svg></button>
         <div style="flex:1 1 auto;min-width:0"><div class="nom" id="t-nom" style="font-family:var(--titre);font-weight:800;font-size:22px"></div><div class="sous" id="t-cat"></div></div>
         <span class="puce" id="t-badge" hidden></span>
+        <button type="button" class="etoile-b" id="t-suivre" aria-pressed="false" aria-label="Suivre ce mot">☆</button>
       </div>
       <div class="cours"><div class="val" id="t-prix"></div><div class="pc" id="t-perf"></div></div>
+      <label class="t-alerte" id="t-alerte-l" hidden><input type="checkbox" id="t-alerte"> 🔔 Me prévenir quand ce mot bouge de ±10 % en 1 h</label>
       <figure>
         <svg id="t-svg" viewBox="0 0 342 160" style="touch-action:pan-y" role="img" aria-label="Courbe du cours"></svg>
         <div class="axes" id="t-axes"></div>
@@ -781,9 +797,13 @@ body.sombre .majb b{color:var(--lime)}
         <span>Disponible : <span id="p-dispo" style="color:#F1EEF8"></span></span>
         <span>Positions : <span id="p-nb" style="color:#F1EEF8"></span></span>
       </div>
+      <svg id="p-val" viewBox="0 0 320 110" style="display:block;width:100%;height:auto;margin-top:10px" role="img" aria-label="Valeur totale du portefeuille dans le temps"></svg>
+      <div class="p-per" role="group" aria-label="Période de la courbe"><button type="button" data-pv="7" aria-pressed="false">7 J</button><button type="button" data-pv="30" aria-pressed="true">1 MOIS</button><button type="button" data-pv="400" aria-pressed="false">TOUT</button></div>
     </div>
     <div class="rub">MES POSITIONS</div>
     <div class="liste" id="p-liste"></div>
+    <div class="rub">MOTS SUIVIS ★</div>
+    <div class="liste" id="p-suivis"></div>
     <div class="p-actu"><div class="cote"><h3>📰 L'ACTU DE TES MOTS</h3><div class="sous">Le dernier article sur chaque mot que tu détiens</div><div id="p-actu"></div></div></div>
   </section>
 
@@ -1098,14 +1118,16 @@ async function toutesCotesBase() {          // l'API renvoie 1 000 lignes au plu
   return {data: out};
 }
 async function charger() {
-  const [c, p, j, o, l, au] = await Promise.all([
+  const [c, p, j, o, l, au, su] = await Promise.all([
     toutesCotes(),
     sb.rpc('mon_portefeuille'),
     sb.from('joueurs').select('pseudo, solde, avatar, cree_le, masque, admin').eq('id', moi.id).maybeSingle(),
     sb.from('ordres').select('titre, sens, montant, prix, cree_le').order('cree_le'),
     sb.from('classement').select('pseudo, total, avatar, jid').order('total', {ascending: false}),
-    sb.from('ordres_auto').select('titre, haut, bas, mode')
+    sb.from('ordres_auto').select('titre, haut, bas, mode'),
+    sb.from('suivis').select('titre, alerte')
   ]);
+  suivis = su && !su.error ? su.data || [] : [];
   if (au?.error) { const v = await sb.from('ordres_auto').select('titre, haut, bas'); au.data = v.data; }
   if (c.error || p.error) return dire('Connexion au jeu impossible pour le moment.');
   cotes = c.data; porte = p.data; ordres = o.data || []; classement = l.data || []; autos = au?.data || [];
@@ -1120,7 +1142,7 @@ async function charger() {
 }
 
 // ───── Série de jours joués (bonus versé une fois par jour) ─────
-let autos = [], pointe = false, modeAuto = {}, brouillonAuto = {}, autoOuvert = {};
+let autos = [], pointe = false, modeAuto = {}, brouillonAuto = {}, autoOuvert = {}, suivis = [], courbePv = 30, courbeCache = {};
 function pointerJour() {
   if (pointe || !moi) return; pointe = true;
   sb.rpc('noter', {p_type: 'ouverture'});
@@ -1265,13 +1287,13 @@ function spark(s, v) {
 }
 function ligneTitre(c) {
   const detenu = porte.some(p => p.titre === c.titre);
-  return `<button type="button" class="ligne" data-t="${esc(c.titre)}"><span class="g"><span class="nom">${esc(nom(c.titre))}${detenu ? ' <span style="font-family:var(--mono);font-size:10px;background:var(--lime);color:#191523;border-radius:6px;padding:1px 6px;vertical-align:2px">détenu</span>' : ''}</span><span class="sous">${esc(c.cat)} · ${fmt(c.prix)}</span></span>${spark(mini[c.titre], c.var24h)}<span class="perf ${cls(c.var24h)}">${pct(c.var24h)}</span></button>`;
+  return `<button type="button" class="ligne" data-t="${esc(c.titre)}"><span class="g"><span class="nom">${esc(nom(c.titre))}${detenu ? ' <span style="font-family:var(--mono);font-size:10px;background:var(--lime);color:#191523;border-radius:6px;padding:1px 6px;vertical-align:2px">détenu</span>' : ''}</span><span class="sous">${esc(c.cat)} · ${fmt(c.prix)}</span></span>${spark(mini[c.titre], c.var24h)}<span class="perf ${cls(c.var24h)}">${pct(c.var24h)}</span><span class="pinv" role="button" tabindex="0" aria-label="Investir sur ${esc(nom(c.titre))}" data-inv="${esc(c.titre)}">+</span></button>`;
 }
 function tuile(c) {
   const detenu = porte.some(p => p.titre === c.titre);
   return `<button type="button" class="tuile${detenu ? ' det' : ''}" data-t="${esc(c.titre)}" title="${esc(nom(c.titre))}"><span class="n">${esc(nom(c.titre))}</span><span class="p ${cls(vari(c))}">${pct(vari(c))}</span><span class="c">${fmt(c.prix)}${vari(c) < 0 && !c.mentions24h ? ' · silence 24 h' : ''}</span></button>`;
 }
-function brancher(conteneur) { conteneur.querySelectorAll('.tuile[data-t]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.t)); conteneur.querySelectorAll('.ligne[data-t]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.t)); }
+function brancher(conteneur) { conteneur.querySelectorAll('.tuile[data-t]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.t)); conteneur.querySelectorAll('.ligne[data-t]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.t)); if (typeof brancherInv === 'function') brancherInv(conteneur); }
 function ouvrirTitre(t) { sel = t; plage = 'h24'; try { sessionStorage.setItem('strillo-sel', t); } catch (e) {} aller('titre'); }
 const vari = c => periode === '6h' ? (c.var6h !== undefined ? c.var6h : c.var1h) : c.var24h;   // Top / Flop tendance : 6 h ou 24 h (décision du 1/12)
 function tops() {
@@ -1354,8 +1376,8 @@ async function vMarche() {
     const l = cotes.filter(c => !c.sensible && c.prix != null && (categorie === 'tout' || c.cat === categorie))
       .sort((a, b) => b.prix - a.prix).slice(0, 10);
     const max = l.length ? l[0].prix : 1;
-    $('m-plus-l').innerHTML = l.map((c, i) => `<button type="button" class="pc-l${porte.some(p => p.titre === c.titre) ? ' det' : ''}" data-t="${esc(c.titre)}"><span class="pc-r">${i + 1}</span><span class="pc-n">${esc(nom(c.titre))}<div class="pc-b"><i style="width:${Math.max(3, Math.round(c.prix / max * 100))}%"></i></div></span><span class="pc-c">${fmt(c.prix)}</span><span class="pc-v ${cls(c.var24h)}">${c.var24h == null ? '' : pct(c.var24h)}</span></button>`).join('') || vide();
-    $('m-plus-l').querySelectorAll('[data-t]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.t));
+    $('m-plus-l').innerHTML = l.map((c, i) => `<button type="button" class="pc-l${porte.some(p => p.titre === c.titre) ? ' det' : ''}" data-t="${esc(c.titre)}"><span class="pc-r">${i + 1}</span><span class="pc-n">${esc(nom(c.titre))}<div class="pc-b"><i style="width:${Math.max(3, Math.round(c.prix / max * 100))}%"></i></div></span><span class="pc-c">${fmt(c.prix)}</span><span class="pc-v ${cls(c.var24h)}">${c.var24h == null ? '' : pct(c.var24h)}</span><span class="pinv" role="button" tabindex="0" aria-label="Investir sur ${esc(nom(c.titre))}" data-inv="${esc(c.titre)}">+</span></button>`).join('') || vide();
+    $('m-plus-l').querySelectorAll('[data-t]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.t)); brancherInv($('m-plus-l'));
   }
   $('m-monte').innerHTML = top.slice(0, 12).map(tuile).join('') || vide();
   $('m-retombe').innerHTML = flop.slice(0, 12).map(tuile).join('') || vide();
@@ -1547,6 +1569,10 @@ async function vTitre() {
   $('t-nom').textContent = nom(c.titre); $('t-cat').textContent = `${c.cat} · ${c.mentions24h ?? 0} articles en 24 h`;
   $('t-badge').hidden = tops().top[0]?.titre !== c.titre; $('t-badge').textContent = 'N°1 DU JOUR';
   $('t-prix').textContent = fmt(c.prix);
+  const sv = suivis.find(x => x.titre === c.titre);
+  $('t-suivre').textContent = sv ? '★' : '☆'; $('t-suivre').setAttribute('aria-pressed', !!sv);
+  $('t-suivre').setAttribute('aria-label', sv ? 'Ne plus suivre ce mot' : 'Suivre ce mot');
+  $('t-alerte-l').hidden = !sv; $('t-alerte').checked = !!sv?.alerte;
   const bonus = c.joueurs != null ? Number(c.joueurs) : (c.base > 0 ? c.prix / c.base - 1 : 0);
   const sb2 = b => (b >= 0 ? '+' : '−') + Math.abs(Math.round(b * 100)) + ' %';
   $('j-presse').innerHTML = `${c.mentions24h ?? 0} <small>art./24 h</small>`;
@@ -1718,8 +1744,79 @@ async function majActuPorte() {
     return `<a class="une" href="${esc(a.url)}" target="_blank" rel="noopener"><div class="m">${esc(nom(t))} ${v == null ? '' : `<span class="${v >= 0 ? 'up' : 'down'}">${pct(v)}</span>`}</div><div class="t"><b>${esc(media(a.source))}</b> · ${esc(a.titre)} ↗</div></a>`;
   }).join('') || '<div class="vide">Pas d’article récent sur tes mots.</div>';
 }
+async function suivre(t, oui, alerte) {
+  const r = await sb.rpc('suivre', {t, oui, avec_alerte: !!alerte});
+  if (r.error) return dire(r.error.message);
+  suivis = suivis.filter(x => x.titre !== t); if (oui) suivis.push({titre: t, alerte: !!alerte});
+  if (ecranCourant() === 'titre') vTitre(); else vSuivis();
+}
+$('t-suivre').onclick = () => { const on = suivis.some(x => x.titre === sel); suivre(sel, !on, false); dire(on ? 'Mot retiré de tes mots suivis.' : '★ ' + nom(sel) + ' ajouté à tes mots suivis (dans ton Portefeuille).'); };
+$('t-alerte').onchange = () => suivre(sel, true, $('t-alerte').checked);
+
+// ───── Investir en 2 gestes depuis les listes (1/12) ─────
+function brancherInv(z) {
+  z.querySelectorAll('[data-inv]').forEach(b => {
+    const ouvrir = e => { e.stopPropagation(); e.preventDefault(); investirVite(b.dataset.inv); };
+    b.onclick = ouvrir; b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') ouvrir(e); };
+  });
+}
+function investirVite(t) {
+  const c = cotes.find(x => x.titre === t); if (!c) return;
+  let montant = Math.min(500, Math.floor(moi.solde));
+  const fond = document.createElement('div'); fond.className = 'feuille-v';
+  const choix = [100, 500, 1000, 2000].filter(v => v <= moi.solde);
+  const peindre = () => {
+    fond.innerHTML = `<div class="f" role="dialog" aria-label="Investir sur ${esc(nom(t))}"><div class="poi"></div><h4>${esc(nom(t))}</h4>
+      <div class="s">Cours ${fmt(c.prix)} · ${pct(c.var24h)} en 24 h · tu as ${fmt(moi.solde)} pts disponibles</div>
+      ${moi.solde < 10 ? '<div class="s">Plus assez de points disponibles (10 au minimum).</div>' : `<div class="pu">${choix.map(v => `<button type="button" data-m="${v}" aria-pressed="${v === montant}">${fmt(v)}</button>`).join('')}<button type="button" data-m="${Math.floor(moi.solde)}" aria-pressed="${montant === Math.floor(moi.solde)}">Tout</button></div>
+      <button type="button" class="btn violet" id="fv-ok" style="width:100%;margin-top:12px">Investir ${fmt(montant)} pts</button>`}
+      <button type="button" class="lien" id="fv-fiche" style="display:block;margin:6px auto 0">Voir la fiche complète</button></div>`;
+    fond.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { montant = Number(b.dataset.m); peindre(); });
+    fond.querySelector('#fv-fiche').onclick = () => { fond.remove(); ouvrirTitre(t); };
+    const ok = fond.querySelector('#fv-ok');
+    if (ok) ok.onclick = async () => {
+      ok.disabled = true; ok.textContent = '…';
+      const r = await sb.rpc('investir', {t, montant});
+      fond.remove();
+      if (r.error) return dire(r.error.message);
+      dire(`✅ ${fmt(montant)} pts investis sur ${nom(t)}.`); charger();
+    };
+  };
+  fond.onclick = e => { if (e.target === fond) fond.remove(); };
+  peindre(); document.body.appendChild(fond);
+}
+
+// ───── Courbe de la valeur totale (1/12) : un point par heure (table valeurs, ma_courbe) ─────
+async function majCourbePorte() {
+  const z = $('p-val'); if (!z) return;
+  document.querySelectorAll('[data-pv]').forEach(b => { b.setAttribute('aria-pressed', Number(b.dataset.pv) === courbePv); b.onclick = () => { courbePv = Number(b.dataset.pv); majCourbePorte(); }; });
+  const k = courbePv, c = courbeCache[k];
+  let pts = c && Date.now() - c.le < 120e3 ? c.p : null;
+  if (!pts) { const r = await sb.rpc('ma_courbe', {jours: k}); pts = (r.data || []).map(([t, v]) => [t * 1000, Number(v)]); courbeCache[k] = {p: pts, le: Date.now()}; }
+  pts = pts.concat([[Date.now(), moi.total]]);
+  if (pts.length < 2) { z.innerHTML = ''; return; }
+  const W = 320, H = 110, x0 = pts[0][0], x1 = pts[pts.length - 1][0], vs = pts.map(p => p[1]).concat([DEPART]);
+  const mn = Math.min(...vs), mx = Math.max(...vs), e = (mx - mn) || 1;
+  const X = t => ((t - x0) / ((x1 - x0) || 1)) * (W - 4) + 2, Y = v => H - 14 - ((v - mn) / e) * (H - 26);
+  const d = pts.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join(' ');
+  const date = t => new Date(t).toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'});
+  z.innerHTML = `<line x1="0" y1="${Y(DEPART).toFixed(1)}" x2="${W}" y2="${Y(DEPART).toFixed(1)}" stroke="#6A6477" stroke-dasharray="3 4"/>
+    <text x="2" y="${(Y(DEPART) - 4).toFixed(1)}" font-family="IBM Plex Mono, monospace" font-size="9" fill="#A49DB5">départ 10 000</text>
+    <path d="${d} L${X(x1).toFixed(1)} ${H} L${X(x0).toFixed(1)} ${H}Z" fill="rgba(217,242,75,.12)"/>
+    <path d="${d}" fill="none" stroke="#D9F24B" stroke-width="2.2" stroke-linejoin="round"/>
+    <circle cx="${X(x1).toFixed(1)}" cy="${Y(moi.total).toFixed(1)}" r="4" fill="#D9F24B"/>
+    <text x="2" y="${H - 1}" font-family="IBM Plex Mono, monospace" font-size="9" fill="#A49DB5">${date(x0)}</text>
+    <text x="${W - 2}" y="${H - 1}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9" fill="#A49DB5">maintenant</text>`;
+}
+function vSuivis() {
+  const z = $('p-suivis'); if (!z) return;
+  const l = suivis.map(x => cotes.find(c => c.titre === x.titre)).filter(Boolean);
+  z.innerHTML = l.map(ligneTitre).join('') || '<div class="vide">Touche l’étoile ☆ sur la fiche d’un mot pour le suivre ici, sans y investir.</div>';
+  brancher(z); brancherInv(z);
+}
+
 function vPorte() {
-  majActuPorte();
+  majActuPorte(); majCourbePorte(); vSuivis();
   $('p-total').textContent = fmt(moi.total) + ' pts';
   const g = moi.total / DEPART - 1; $('p-perf').textContent = pct(g) + ' depuis le départ'; $('p-perf').style.color = g >= 0 ? 'var(--lime)' : 'var(--down2)';
   $('p-jeu').textContent = fmt(moi.valeur); $('p-dispo').textContent = fmt(moi.solde); $('p-nb').textContent = porte.length;

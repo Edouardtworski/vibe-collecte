@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 01/12/2026 (articles affichés : presse de référence d'abord, `qualite.sql`).
+Dernière mise à jour : 01/12/2026 (mots suivis, courbe du portefeuille, investir en 2 gestes ; `suivis.sql`).
 
 ---
 
@@ -185,6 +185,7 @@ absent chez GDELT depuis plus de 6 h) ; `0` ancien format, redemandé s'il a moi
 | 18 | `rapide.sql` | `avancer_titre` (F6 inchangée) : `mentions24h` tenu à jour sans relire 24 h de presse (0 si aucune mention depuis 24 h, sinon ancienne valeur + nouveaux quarts d'heure − quarts d'heure sortis ; recompte complet après un trou > 24 h ou un recalcul) — remplace la version d'`univers.sql` |
 | 19 | `rattacher.sql` | `mots_en_attente` : mots demandés par les joueurs d'abord, champs `joueur` et `proches` ; `admin_rattacher(t, cible)` ; `admin_retirer_attente(t)` |
 | 20 | `qualite.sql` | `rang_media(source)` (1 presse de référence, 2 grands médias et grande presse régionale, 3 autres) ; `pourquoi` et `bandeau` montrent d'abord les articles des 24 h, puis par rang, puis les plus récents (ne change pas les cours) |
+| 21 | `suivis.sql` | mots suivis (`suivis`, `suivre`, `alertes_suivis`) ; courbe du portefeuille (`valeurs` : un point par joueur et par heure, `noter_valeurs` appelé par `presse.py`, `ma_courbe`) ; historique reconstitué une fois depuis les ordres et les courbes |
 | 10 | `familles.sql` | familles de mots (`variantes`, `familles`), synonymes admin (`admin_mot`, `admin_synonymes`), `recalculer_titre` ; contient une mise à jour ponctuelle des mots existants (rejouable sans effet : seuls les mots qui changent sont touchés) |
 | — | `reprise_trou.sql` | correction ponctuelle **faite** le 30/11 — ne jamais rejouer |
 | — | `reprise_ordres.sql` | ordres passés pendant le trou de presse recalculés au prix corrigé, **fait** le 30/11 — ne jamais rejouer |
@@ -321,6 +322,13 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
   qui montent (non sensibles, ≥ 5 mentions 24 h) avec leur dernier article (`pourquoi`) ; « Fermer » / « Voir mes mots ».
   Notification téléphone « ☀️ Ton brief STRILLO » au premier passage après 8 h (heure de Paris) par `alertes.py`
   (`brief_du_matin`, une fois par jour et par joueur abonné, `notifications.type = 'brief'`, non affichée en bandeau).
+- **Mots suivis** (1/12, décision d'Eddy) : étoile ☆/★ sur la fiche (`#t-suivre`), case « 🔔 Me prévenir quand ce mot bouge
+  de ±10 % en 1 h » ; rubrique « MOTS SUIVIS ★ » dans le Portefeuille (`vSuivis`) ; 100 au plus ; notification par
+  `alertes.py` (`alertes_suivis`, pas pour un mot détenu, déjà couvert).
+- **Courbe du portefeuille** (1/12) : dans la carte noire du Portefeuille (`#p-val`, `majCourbePorte`) : valeur totale
+  dans le temps (7 J / 1 MOIS / TOUT), ligne pointillée « départ 10 000 », point final = valeur actuelle.
+- **Investir en 2 gestes** (1/12) : bouton « + » (`.pinv`, `data-inv`) sur les lignes (Les + cotés, recherche, mots
+  suivis…) → volet en bas (`investirVite` : 100 / 500 / 1 000 / 2 000 / Tout, « Voir la fiche complète »).
 - Marché sur **grand écran (≥ 1040 px)** : **grande barre de recherche centrée** au-dessus des colonnes (bord
   foncé, plus grande), avec en dessous les **« Tendances »** = 5 plus fortes hausses 24 h non sensibles (≥ 3 mentions),
   cliquables (`majTendances`) — choix « 2 » d'Eddy du 30/11.

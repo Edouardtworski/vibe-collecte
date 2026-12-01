@@ -277,6 +277,10 @@ def main():
             sb.appel("POST", "/rest/v1/rpc/menage_heure", {}, essais=1)
     except Exception as e:
         print(f"Ménage en échec (sans conséquence sur les cours) : {e}")
+    try:                                    # courbe du portefeuille : un point par joueur et par heure (suivis.sql)
+        sb.appel("POST", "/rest/v1/rpc/noter_valeurs", {}, essais=1)
+    except Exception as e:
+        print(f"Valeurs des portefeuilles non notées : {e}")
 
     # santé : une ligne par passage (lue par l'écran Admin et par scripts/sante.py)
     try:

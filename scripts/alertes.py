@@ -5,6 +5,7 @@
   2. attribue les badges qui dépendent des cours (verifier_tous_badges) ;
   3. envoie les notifications : revente automatique faite, mot détenu qui bouge de ±10 % en 1 h,
      mot validé par l'administrateur (aux joueurs qui l'avaient cherché ; aussi affiché dans le jeu) ;
+  3 bis. mot suivi (★, alerte activée) qui bouge de ±10 % en 1 h ;
   4. le « brief du matin » (1/12, décision d'Eddy) : au premier passage après 8 h (heure de Paris), une notification
      par joueur abonné : évolution de son portefeuille sur 24 h et les 3 sujets qui montent.
 
@@ -126,6 +127,13 @@ def main():
         v = float(a["var1h"])
         messages.append((a["joueur"], a["titre"], ("📈 " if v > 0 else "📉 ") + nom(a["titre"]),
                          f"{pct(v)} en 1 h. Tu en détiens : à toi de jouer.", "var-" + a["titre"], "portefeuille"))
+    try:                                   # mots suivis avec alerte (suivis.sql, 1/12)
+        for a in sb.appel("POST", "/rest/v1/rpc/alertes_suivis", {}) or []:
+            v = float(a["var1h"])
+            messages.append((a["joueur"], a["titre"], ("📈 " if v > 0 else "📉 ") + "★ " + nom(a["titre"]),
+                             f"{pct(v)} en 1 h sur un mot que tu suis.", "var-" + a["titre"], "titre"))
+    except Exception as e:
+        print("Alertes des mots suivis en échec :", e)
     for a in sb.appel("POST", "/rest/v1/rpc/attente_a_signaler", {}) or []:
         messages.append((a["joueur"], a["titre"], "🛡 Mot à valider : " + nom(a["titre"]),
                          a.get("motif") or "Un joueur a cherché un mot à vérifier.", "attente-" + a["titre"], "admin"))
