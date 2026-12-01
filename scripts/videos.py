@@ -19,6 +19,7 @@ CHAINES = [  # (média, identifiant de chaîne YouTube) — choix d'Eddy du 2/12
     ("Le Monde", "UCYpRDnhk5H8h16jpS84uqsA"), ("L'Express", "UCp2kK3DyhpgFOdILF3BBC9A"),
     ("LCI", "UCewhc0fvja891XkpIPGRMxQ"), ("Le Point", "UCQd5LYcykaFeZtjDaP3bNSA"),
     ("France Culture", "UCd5DKToXYTKAQ6khzewww2g"), ("franceinfo", "UCO6K_kkdP-lnSCiO3tPx7WA"),
+    ("France Télévisions", "UCh4o9ioiqbUveUrCLP8Wv6A"), ("France 3 Régions", "UC_GxHrDkwwADSaAjmXxqtXA"),
 ]
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36",
       "Accept-Language": "fr-FR,fr;q=0.9"}

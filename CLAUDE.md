@@ -355,7 +355,7 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
   par édition et par joueur abonné, `notifications.type = 'revue'`, ouvre `#revue`).
   **« 📺 Regarder »** (2/12, décision d'Eddy, nom choisi le 2/12 au lieu de « Stories » : pas les mêmes infos que la revue → **vidéos courtes des médias**) : 3e bouton du
   sélecteur → plein écran (`ouvrirStories`) : Shorts YouTube des 24 h (`scripts/videos.py`, liste `CHAINES` : Brut, Le Parisien,
-  TF1 Info, Le Figaro, Le Monde, L'Express, LCI, Le Point, France Culture, franceinfo ; Konbini écarté ; 3 par média au plus,
+  TF1 Info, Le Figaro, Le Monde, L'Express, LCI, Le Point, France Culture, franceinfo, France Télévisions, France 3 Régions (2/12) ; Konbini écarté ; 3 par média au plus,
   du plus récent) → `site/videos.json` publié avec la page ; lecteur officiel YouTube (`youtube-nocookie`, API iframe), nom du
   média, barres de progression, **fil vertical qu'on fait défiler au doigt** (2/12, demande d'Eddy : plus de boutons Précédente / Suivante ; une page par vidéo, aimantée, vignette YouTube pendant le glissement, un seul lecteur posé sur la page affichée, voile transparent : toucher = pause / reprise, ▶ si le téléphone refuse de lancer seul ; flèches du clavier), vidéo suivante à la fin, ✕ ; met en pause la
   radio. Pas d'Instagram (aucun accès autorisé aux stories des autres comptes).
