@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 01/12/2026 (`rapide.sql` : calcul des cours plus léger).
+Dernière mise à jour : 01/12/2026 (mots à valider : joueurs d'abord, « Rattacher » ; `rattacher.sql`).
 
 ---
 
@@ -183,6 +183,7 @@ absent chez GDELT depuis plus de 6 h) ; `0` ancien format, redemandé s'il a moi
 | 16 | `masse.sql` | colonne `titres.en_masse` (mots ajoutés par liste, `decouverte.py liste`) ; `admin_auto` ne montre plus que les mots repérés chaque heure |
 | 17 | `taille.sql` | `taille_base()` (serveur seulement) pour l'alerte « base > 400 Mo » de `sante.py` |
 | 18 | `rapide.sql` | `avancer_titre` (F6 inchangée) : `mentions24h` tenu à jour sans relire 24 h de presse (0 si aucune mention depuis 24 h, sinon ancienne valeur + nouveaux quarts d'heure − quarts d'heure sortis ; recompte complet après un trou > 24 h ou un recalcul) — remplace la version d'`univers.sql` |
+| 19 | `rattacher.sql` | `mots_en_attente` : mots demandés par les joueurs d'abord, champs `joueur` et `proches` ; `admin_rattacher(t, cible)` |
 | 10 | `familles.sql` | familles de mots (`variantes`, `familles`), synonymes admin (`admin_mot`, `admin_synonymes`), `recalculer_titre` ; contient une mise à jour ponctuelle des mots existants (rejouable sans effet : seuls les mots qui changent sont touchés) |
 | — | `reprise_trou.sql` | correction ponctuelle **faite** le 30/11 — ne jamais rejouer |
 | — | `reprise_ordres.sql` | ordres passés pendant le trou de presse recalculés au prix corrigé, **fait** le 30/11 — ne jamais rejouer |
@@ -240,6 +241,10 @@ Par quart d'heure (lot) : `d = 0,5^(1/240)` (le poids d'un article est divisé p
 - Part de titres « drame » ≥ 35 % → `attente` ; ≥ 25 % → `sensible` (reste coté).
 - 2 mots ou plus, ≤ 5 articles et ≤ 2 sites → `attente` (personne privée possible).
 - Validation par l'admin : écran Admin (`mots_en_attente`, `valider_mot`) ; un refus ajoute le mot à la liste noire.
+  File : mots **demandés par les joueurs d'abord**, puis les plus anciens (décision d'Eddy du 1/12). **Rattacher** (1/12) :
+  un mot en attente peut être rattaché à un mot coté (ex. MICAEL CAINE → CAINE ; propositions = mots cotés dont une
+  expression contient l'autre, ou saisie libre) : son expression devient synonyme du mot coté (recalcul seulement si elle
+  apporte des articles), le mot en attente passe en `refuse` sans liste noire (`admin_rattacher`).
 - **Ajout automatique** (décision d'Eddy du 30/11 : « sans limite ») : `scripts/decouverte.py`, chaque heure, lit les titres
   des 24 h (`presse.titre`), repère les noms propres / sigles en capitales (sans prénoms seuls, médias, départements,
   régions, mots génériques — listes `EXCLUS`, `PRENOMS`), cités par **≥ 8 sites** en 24 h et **≥ 2 ×** leur moyenne de sites
