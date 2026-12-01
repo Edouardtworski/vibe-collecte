@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 01/12/2026 (base saturée le matin : redémarrage, recalcul ramené à 40 mots par passage).
+Dernière mise à jour : 01/12/2026 (lectures de la presse par « id suivant », plus jamais par décalage).
 
 ---
 
@@ -429,6 +429,10 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
   recalcul complet à 120 mots par passage, la petite base gratuite (NANO) ne répondait plus (page blanche, API en délai
   dépassé, tableau de bord muet). → collecte mise en pause (workflows désactivés), projet redémarré depuis le tableau de
   bord (accord d'Eddy), recalcul ramené à 40 mots par passage.
+  Cause principale : les lectures de `presse` par **décalage** (`offset`) — doublons RSS sur 48 h à chaque passage,
+  titres 24 h de `decouverte.py`, 30 jours dans `injecter_histo.py` : chaque page relisait tout depuis le début
+  (premières erreurs à 4 h 30 UTC sur la lecture des 48 h). → lecture par « id suivant » (`id=gt.<dernier>`).
+  **Ne jamais paginer `presse` avec `offset`.**
 - **Ménage trop lourd** (30/11, 22 h 45 UTC) : avec ~2 000 mots, `nettoyer_presse` (courbes + catégories) dépassait le
   délai ; l'erreur faisait sauter la ligne de santé → voyant « Collecte » orange alors que les cours avançaient.
   → `menage_heure` séparé, appel protégé (`try`) dans `presse.py`.

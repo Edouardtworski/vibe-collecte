@@ -132,14 +132,14 @@ def iso(t):
 
 
 def lire_titres(sb, depuis):
-    out, k = [], 0
+    out, dernier = [], 0                         # lecture par « id suivant », jamais par décalage
     while True:
-        page = sb.appel("GET", f"/rest/v1/presse?select=lot,source,titre&titre=not.is.null&lot=gt.{iso(depuis)}"
-                               f"&order=id&limit=1000&offset={k}") or []
+        page = sb.appel("GET", f"/rest/v1/presse?select=id,lot,source,titre&titre=not.is.null&lot=gt.{iso(depuis)}"
+                               f"&order=id&limit=1000&id=gt.{dernier}") or []
         out += [(x["lot"], x["source"], x["titre"]) for x in page]
         if len(page) < 1000:
             return out
-        k += 1000
+        dernier = page[-1]["id"]
 
 
 def sites_avant(sb, nc, debut, fin):

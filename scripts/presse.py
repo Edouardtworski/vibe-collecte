@@ -188,15 +188,17 @@ def main():
                 textes[l].extend(rss[l]); n_rss += len(rss[l])
         print(f"Veille RSS : {n_rss} articles ajoutés aux quarts d'heure à envoyer")
         # un même article (titre normalisé + site) ne compte qu'une fois sur 48 h, quelle que soit la source
-        deja, k = set(), 0
+        # lecture par « id suivant » (jamais par décalage : avec ~40 000 lignes en 48 h, le décalage relisait
+        # tout à chaque page et a saturé la base le 1/12)
+        deja, dernier = set(), 0
         limite = urllib.parse.quote((datetime.now(timezone.utc) - timedelta(hours=48)).isoformat())
         while True:
-            page = sb.appel("GET", f"/rest/v1/presse?select=texte,source&order=id&limit=1000&offset={k}&lot=gt.{limite}"
+            page = sb.appel("GET", f"/rest/v1/presse?select=id,texte,source&order=id&limit=1000&id=gt.{dernier}&lot=gt.{limite}"
                                 + ("&lot=lte." + urllib.parse.quote(depuis) if depuis else "")) or []
             deja |= {(x["texte"], x["source"]) for x in page}
             if len(page) < 1000:
                 break
-            k += 1000
+            dernier = page[-1]["id"]
         retires = 0
         for l in sorted(textes):
             garde = []

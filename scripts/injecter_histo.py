@@ -39,13 +39,13 @@ def main():
                 p = l.rstrip("\n").split("\t")
                 if len(p) >= 3:
                     connues.add(cle_url(p[2]))
-    k = 0
+    dernier = 0                                   # lecture par « id suivant », jamais par décalage
     while True:
-        page = sb.appel("GET", f"/rest/v1/presse?select=url&url=not.is.null&order=id&limit=1000&offset={k}") or []
+        page = sb.appel("GET", f"/rest/v1/presse?select=id,url&url=not.is.null&order=id&limit=1000&id=gt.{dernier}") or []
         connues |= {cle_url(x["url"]) for x in page if x.get("url")}
         if len(page) < 1000:
             break
-        k += 1000
+        dernier = page[-1]["id"]
     print(f"{len(connues)} adresses déjà connues")
 
     # quarts d'heure présents dans Supabase et leur volume
@@ -62,9 +62,9 @@ def main():
 
     # 0. doublons exacts (même quart d'heure, même titre normalisé, même site) : on n'en garde qu'un
     #    (les adresses étant effacées après 7 jours, une 2e injection pouvait re-ajouter d'anciens articles)
-    existants, doublons, k = set(), [], 0
+    existants, doublons, dernier = set(), [], 0
     while True:
-        page = sb.appel("GET", "/rest/v1/presse?select=id,lot,texte,source&order=id&limit=1000&offset=" + str(k)
+        page = sb.appel("GET", "/rest/v1/presse?select=id,lot,texte,source&order=id&limit=1000&id=gt." + str(dernier)
                         + "&lot=gt." + urllib.parse.quote(borne.isoformat())) or []
         for x in page:
             c3 = (datetime.fromisoformat(x["lot"]).strftime("%Y%m%d%H%M%S"), x["texte"], x["source"])
@@ -74,7 +74,7 @@ def main():
                 existants.add(c3)
         if len(page) < 1000:
             break
-        k += 1000
+        dernier = page[-1]["id"]
     if doublons:
         moins = defaultdict(int)
         for i in range(0, len(doublons), 200):
