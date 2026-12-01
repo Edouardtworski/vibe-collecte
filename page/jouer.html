@@ -609,13 +609,14 @@ body.sombre .majb b{color:var(--lime)}
       <div style="display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-top:6px"><div id="m-rang" style="font-family:var(--mono);font-size:11px;color:var(--gris2)"></div><div id="m-serie" style="font-family:var(--mono);font-size:11px;color:#D9F24B"></div></div>
     </a>
     <div class="z-tops">
+    <div class="periode" role="group" aria-label="Classement affiché"><button type="button" data-vue="plus" aria-pressed="true">Les + cotés</button><button type="button" data-vue="top" aria-pressed="false">Top</button><button type="button" data-vue="flop" aria-pressed="false">Flop</button></div>
+    <div class="periode" id="m-per" role="group" aria-label="Période des variations" style="margin-left:6px"><button type="button" data-per="6h" aria-pressed="false">6 h</button><button type="button" data-per="24h" aria-pressed="true">24 h</button></div>
     <div class="cats" role="group" aria-label="Catégorie"></div>
     <div id="m-plus"><div class="rub">LES + COTÉS · CE QUI OCCUPE LA PRESSE</div><div class="plusc" id="m-plus-l"></div><p class="plusc-note">Le cours suit la place du mot dans la presse, les articles récents pesant le plus (le poids d'un article est divisé par 2 tous les 2,5 jours) : c'est surtout la dernière semaine.</p></div>
-    <div class="periode" role="group" aria-label="Période des variations" style="margin-top:16px"><button type="button" data-per="6h" aria-pressed="false">6 h</button><button type="button" data-per="24h" aria-pressed="true">24 h</button></div>
-    <div class="rub mvar">TOP TENDANCE · ÇA MONTE · <span class="lper">24 H</span></div>
-    <div class="tuiles mvar" id="m-monte"></div>
-    <div class="rub rouge mvar">FLOP TENDANCE · ÇA RETOMBE · <span class="lper">24 H</span></div>
-    <div class="tuiles mvar" id="m-retombe"></div>
+    <div class="rub mtop">TOP TENDANCE · ÇA MONTE · <span class="lper">24 H</span></div>
+    <div class="tuiles mtop" id="m-monte"></div>
+    <div class="rub rouge mflop">FLOP TENDANCE · ÇA RETOMBE · <span class="lper">24 H</span></div>
+    <div class="tuiles mflop" id="m-retombe"></div>
     <div class="z-chat-c" id="z-chat-c"><div class="rub">💬 CHAT</div></div>
     </div>
     <div class="z-cote"><div class="cote"><h3>📰 À LA UNE</h3><div class="sous">Les articles derrière les mots qui bougent</div><div id="m-une"></div></div>
@@ -984,11 +985,13 @@ const DEPART = 10000;
 const ECRANS_SOMBRES = ['connexion', 'ordre', 'confirm', 'config'];
 const ECRANS_NAV = ['marche', 'chat', 'recherche', 'titre', 'portefeuille', 'ligue', 'compte', 'calcul', 'joueur', 'admin'];
 
-let periode = '24h', categorie = 'tout';
+let periode = '24h', categorie = 'tout', vue = 'plus';
 try { categorie = localStorage.getItem('strillo-cat') || 'tout'; } catch (e) {}
 const CATS = [['tout', 'Tout'], ['politique', 'Politique'], ['monde', 'Monde'], ['société', 'Société'], ['entreprises', 'Économie'], ['tech', 'Tech'], ['sport', 'Sport'], ['culture', 'Culture'], ['actu', 'Autres']];
 try { periode = localStorage.getItem('strillo-periode') || '24h'; } catch (e) {}
 if (periode !== '6h') periode = '24h';
+try { vue = localStorage.getItem('strillo-vue') || 'plus'; } catch (e) {}
+if (!['plus', 'top', 'flop'].includes(vue)) vue = 'plus';
 let sb, moi = null, cotes = [], porte = [], ordres = [], classement = [], sel = null, sens = 'achat', plage = 'h24', histo = {}, mini = {}, ouverte = null, derniere = null, inscription = false, minuteur, montant = 1000;
 try { sel = sessionStorage.getItem('strillo-sel'); } catch (e) {}
 
@@ -1255,6 +1258,11 @@ document.addEventListener('click', e => {
   afficher();
 });
 document.addEventListener('click', e => {
+  const b = e.target.closest('[data-vue]'); if (!b) return;
+  vue = b.dataset.vue; try { localStorage.setItem('strillo-vue', vue); } catch (er) {}
+  afficher();
+});
+document.addEventListener('click', e => {
   const b = e.target.closest('[data-per]'); if (!b) return;
   periode = b.dataset.per; try { localStorage.setItem('strillo-periode', periode); } catch (er) {}
   afficher();
@@ -1284,6 +1292,10 @@ async function vMarche() {
   $('m-rang').textContent = rang ? `Classement : ${rang}${rang === 1 ? 'er' : 'e'} sur ${classement.length}` : '';
   majPeriode();
   const {top, flop} = tops();
+  document.querySelectorAll('[data-vue]').forEach(b => b.setAttribute('aria-pressed', b.dataset.vue === vue));
+  $('m-plus').hidden = vue !== 'plus'; $('m-per').hidden = vue === 'plus';
+  document.querySelectorAll('#e-marche .mtop').forEach(x => x.hidden = vue !== 'top');
+  document.querySelectorAll('#e-marche .mflop').forEach(x => x.hidden = vue !== 'flop');
   {
     const l = cotes.filter(c => !c.sensible && c.prix != null && (categorie === 'tout' || c.cat === categorie))
       .sort((a, b) => b.prix - a.prix).slice(0, 10);
