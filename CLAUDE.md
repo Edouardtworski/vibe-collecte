@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 01/12/2026 (inscription : texte d’accroche tourné vers l’info, choix d’Eddy).
+Dernière mise à jour : 01/12/2026 (découverte : plus de noms avec initiale ; YANN B retiré).
 
 ---
 
@@ -259,6 +259,9 @@ Par quart d'heure (lot) : `d = 0,5^(1/240)` (le poids d'un article est divisé p
   Ne compte jamais dans le cours. Expliqué dans l'écran des règles.
 - `candidats()` (`decouverte.py`) : une séquence de noms ne traverse jamais une ponctuation (« est Breton : Cédric
   Maziller » donnait BRETON CÉDRIC MAZILLER, 1/12) ; « en tête de titre » = premier morceau seulement.
+  Un candidat contenant une **initiale** (une seule lettre : « Yann B. », « S&P », « É.-U. ») est écarté (1/12 : YANN B,
+  mis en cause dans une affaire de viols, avait été coté automatiquement ; retiré + liste noire ; É U, C B, S P, T N
+  retirés). `mots_drame` complété le même jour (pluriels : viols, pédocriminels, meurtres, agressions ; inceste…).
 - Mots **sensibles** exclus du FLASH, du top/flop, du gong, du bandeau et des notifications.
 
 ### 4.5 Série de jours et badges

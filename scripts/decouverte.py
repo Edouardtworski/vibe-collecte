@@ -121,6 +121,8 @@ def candidats(titres):
         n, nc = total[c], norm(c)
         if len(nc.strip()) < 3 or nc in EXCLUS or tete[c] > 0.8 * n or nc.strip() in PRENOMS:
             continue
+        if any(len(w.strip(".&'’")) <= 1 for w in c.split()):
+            continue                                  # initiale (« Yann B. » = mis en cause anonymisé, 1/12) ou sigle coupé (S&P)
         premier = c.split()[0]
         if re.search(r"\w['’]\w", premier) or re.search(r"-(vous|ce|il|elle|on|ils|elles|je|tu|nous)$", premier.lower()):
             continue                                  # « J'ai », « Qu'est-ce », « Aurez-vous »
