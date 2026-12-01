@@ -188,6 +188,7 @@ absent chez GDELT depuis plus de 6 h) ; `0` ancien format, redemandé s'il a moi
 | 19 | `rattacher.sql` | `mots_en_attente` : mots demandés par les joueurs d'abord, champs `joueur` et `proches` ; `admin_rattacher(t, cible)` ; `admin_retirer_attente(t)` |
 | 20 | `qualite.sql` | `rang_media(source)` (1 presse de référence, 2 grands médias et grande presse régionale, 3 autres) ; `pourquoi` et `bandeau` montrent d'abord les articles des 24 h, puis par rang, puis les plus récents (ne change pas les cours) |
 | 21 | `suivis.sql` | mots suivis (`suivis`, `suivre`, `alertes_suivis`) ; courbe du portefeuille (`valeurs` : un point par joueur et par heure, `noter_valeurs` appelé par `presse.py`, `ma_courbe`) ; historique reconstitué une fois depuis les ordres et les courbes |
+| — | `recaler.sql` | recalage ponctuel des achats après le recalcul des cours du 1/12 (France seulement) : achats encore détenus, écart > 10 % au cours recalculé de leur heure → prix recalculé, parts recalculées, points investis inchangés ; à passer après la fin du recalcul complet — **ne jamais rejouer** |
 | 22 | `revue.sql` | table `revues` (une ligne par édition de la revue de presse, `cle` = `AAAA-MM-JJ-matin` / `-soir`, `donnees` jsonb), lisible par tous |
 | 10 | `familles.sql` | familles de mots (`variantes`, `familles`), synonymes admin (`admin_mot`, `admin_synonymes`), `recalculer_titre` ; contient une mise à jour ponctuelle des mots existants (rejouable sans effet : seuls les mots qui changent sont touchés) |
 | — | `reprise_trou.sql` | correction ponctuelle **faite** le 30/11 — ne jamais rejouer |
@@ -332,7 +333,7 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
   regroupés (`aussi` : « JULIE GAYET · MARA ») ; une dépêche reprise mot pour mot (≥ 85 % de mots communs) n'est montrée
   qu'une fois. 90 sujets examinés au plus. Articles : 12 sites au plus, presse de référence d'abord (copie de `rang_media`
   dans `revue.py`, à garder identique).
-  Page : **bouton rond central « La Revue »** de la barre du bas (3e, noir, surélevé ; point rouge tant que la dernière édition
+  Page : **bouton rond « La Revue »** de la barre du bas (4e, après Portefeuille, noir, surélevé ; point rouge tant que la dernière édition
   n'a pas été ouverte, `majPointRevue`, mémorisé `strillo-revue-lue` ; décision d'Eddy : la carte en haut du Marché surchargeait,
   puis l'onglet ressemblait à une rubrique du jeu) → écran `#e-revue` (`vRevue`). **Mise en page de journal** (décision d'Eddy : « plus information que trading,
   plus officielle que jeu ») : police à empattements Newsreader, titre « La Revue de presse », double filet, édition et date,
@@ -374,7 +375,7 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
 - Ordres : achat et vente sur un même écran (champ libre + montants rapides), revente automatique
   (seuil haut/bas, au choix **en %** de l'investi, **au cours du mot** ou **en valeur de la position en pts** — décision d'Eddy du 30/11), portefeuille dépliable par achat.
 - **Barre du bas** (1/12, décision d'Eddy : toujours visible une fois connecté, écrans d'ordre et de confirmation compris) :
-  Marché, Classement, La Revue (bouton central), Portefeuille, Chat, Mon compte (`ECRANS_NAV`).
+  Marché, Classement, Portefeuille, La Revue (bouton rond noir), Chat, Mon compte (`ECRANS_NAV`).
 - Social : fil des ordres allégé avec réactions ; **chat = bouton « Chat » de la barre du bas** (pastille rouge des
   messages non lus, écran `#e-chat`, le même `#m-chat` déplacé par `cibleChat`) — décision d'Eddy du 30/11 (« solution 1 »),
   l'onglet Chat à côté du fil des ordres est supprimé ; bouton masqué ≥ 1320 px (chat déjà visible) ; chat général (500 caractères,
