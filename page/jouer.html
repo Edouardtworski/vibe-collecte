@@ -219,6 +219,28 @@ body.rv-calme #bande,body.rv-calme #majb,body.rv-calme #flash{display:none!impor
 .rv-ong button{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:7px 18px;border:0;border-radius:999px;background:none;color:var(--gris);cursor:pointer;transition:background .15s,color .15s}
 .rv-ong button:hover{color:var(--encre)}
 .rv-ong button[aria-selected=true]{background:var(--encre);color:#fff;font-weight:600}
+.rv-ong button{padding:7px 13px}
+.sto{position:fixed;inset:0;z-index:80;background:#000;display:flex;justify-content:center}
+.sto .sc{position:relative;width:100%;max-width:480px;height:100%;color:#fff;padding:calc(14px + env(safe-area-inset-top,0px)) 18px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;user-select:none}
+.sto .barres{display:flex;gap:4px}
+.sto .barres i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden}
+.sto .barres i b{display:block;height:100%;width:0;background:#fff}
+.sto .barres i.ok b{width:100%}
+.sto .haut{display:flex;align-items:center;justify-content:space-between;margin-top:10px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;opacity:.9}
+.sto .haut button{background:none;border:0;color:#fff;font-size:22px;padding:4px 8px;position:relative;z-index:3}
+.sto .emo{font-size:54px;margin-top:34px}
+.sto .kick{font-family:var(--mono);font-size:11px;letter-spacing:.12em;margin-top:14px;opacity:.9;text-transform:uppercase}
+.sto .gros{font-family:var(--titre);font-weight:800;font-size:28px;line-height:1.1;margin-top:10px}
+.sto .aussi{margin-top:16px;background:rgba(255,255,255,.14);border-radius:14px;padding:11px 13px;font-size:14px;line-height:1.4}
+.sto .aussi b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;margin-bottom:4px;opacity:.85}
+.sto .bas{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:3}
+.sto .src{font-family:var(--serif,Georgia),serif;font-style:italic;font-size:15px;opacity:.95}
+.sto .lire{background:#fff;color:#191523;border-radius:999px;padding:10px 15px;font-weight:700;font-size:13px;white-space:nowrap;text-decoration:none}
+.sto .zone{position:absolute;top:0;bottom:0;z-index:2}
+.sto .zg{left:0;width:33%}.sto .zd{right:0;width:67%}
+.sto .rec{margin-top:16px;display:flex;flex-direction:column;gap:8px;position:relative;z-index:3}
+.sto .rec button{background:rgba(255,255,255,.12);border:0;border-radius:12px;padding:11px 12px;font-size:14px;font-weight:600;color:#fff;text-align:left}
+.sto .fin2{margin-top:14px;background:#D9F24B;color:#191523;border:0;border-radius:999px;padding:13px;font-weight:800;font-size:14px;position:relative;z-index:3}
 .rv-chips{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 6px}
 .rv-chips button{font-size:12px;font-weight:600;border:1px solid var(--trait);border-radius:999px;padding:6px 11px;background:var(--blanc);cursor:pointer}
 .rv-chips button[aria-pressed=true]{background:var(--encre);color:#fff;border-color:var(--encre)}
@@ -736,7 +758,7 @@ body.sombre .majb b{color:var(--lime)}
       <div class="rv-filets"><span id="rv-titre">Édition</span> · <span id="rv-date"></span></div>
       <button type="button" class="rv-roue" id="rv-roue" aria-label="Choisir mes journaux">⚙️</button>
     </div>
-    <div class="rv-ong" role="tablist" aria-label="Lire ou écouter"><button type="button" role="tab" data-rvo="lire" aria-selected="true">Lire</button><button type="button" role="tab" data-rvo="ecouter" aria-selected="false">🎧 Écouter</button></div>
+    <div class="rv-ong" role="tablist" aria-label="Lire, stories ou écouter"><button type="button" role="tab" data-rvo="lire" aria-selected="true">Lire</button><button type="button" role="tab" data-rvo="stories" aria-selected="false">⚡ Stories</button><button type="button" role="tab" data-rvo="ecouter" aria-selected="false">🎧 Écouter</button></div>
     <div id="rv-lire">
       <div class="rv-eds" id="rv-eds" role="group" aria-label="Éditions"></div>
       <div id="rv-corps"><p class="rv-fin">Chargement…</p></div>
@@ -1518,7 +1540,67 @@ async function vRevue() {
 // ───── Journaux radio (1/12, décision d'Eddy : onglet « 🎧 Écouter », variante 1) : site/radio.json (scripts/radio.py) ─────
 // Le fichier original est lu depuis le serveur de la radio, sans le modifier, avec son nom (comme une appli de podcasts).
 let rvOnglet = 'lire', radioFiltre = 'tous', radioCache = null;
+// ───── Revue en stories (2/12, décision d'Eddy, inspirée du format HugoDécrypte) : une carte par sujet de l'édition ─────
+// Sans IA : le grand texte est le titre du meilleur article (source citée). Couleur et emoji selon la rubrique, jamais le ton.
+const STO_STYLE = {politique: ['🏛️', '#C2410C', '#6B1D0A'], monde: ['🌍', '#6D4AFF', '#2A1A7A'], entreprises: ['💼', '#0369A1', '#0B2E4A'],
+  'société': ['👥', '#B45309', '#4A2A0B'], tech: ['💻', '#0F766E', '#073B37'], sport: ['🏅', '#0C8F57', '#073D2B'],
+  culture: ['🎬', '#BE185D', '#4E0B2A'], actu: ['📰', '#475569', '#1E293B']};
+let stoMinuterie = null;
+async function ouvrirStories() {
+  const l = await revueEditions(); if (!l.length) return dire('Pas encore d\'édition.');
+  const d = await revueLire(revueVue || l[0]); if (!d) return;
+  const sujets = (d.essentiel || []).map(x => ({...x, ess: true})).concat((d.rubriques || []).flatMap(r => r.sujets)).slice(0, 9);
+  if (!sujets.length) return;
+  const nomRub = k => (CATS.find(x => x[0] === k) || [0, 'Actu'])[1];
+  const fond = document.createElement('div'); fond.className = 'sto'; fond.setAttribute('role', 'dialog'); fond.setAttribute('aria-label', 'La revue en stories');
+  document.body.appendChild(fond);
+  let i = 0, debut = 0, pause = false, reste = 0;
+  const DUREE = 7000, n = sujets.length + 1;
+  const fermer = () => { clearInterval(stoMinuterie); fond.remove(); };
+  const aller = k => { if (k < 0) k = 0; if (k >= n) return fermer(); i = k; peindre(); };
+  const peindre = () => {
+    const barres = `<div class="barres">${Array.from({length: n}, (_, k) => `<i class="${k < i ? 'ok' : ''}"><b${k === i ? ' id="sto-b"' : ''}></b></i>`).join('')}</div>`;
+    if (i < sujets.length) {
+      const s = sujets[i], [emo, c1, c2] = STO_STYLE[s.cat] || STO_STYLE.actu;
+      const arts = revueArticles(s, d), h = arts.find(x => !x.sp) || arts[0] || {}, autre = arts.filter(x => x !== h && !x.sp)[0];
+      fond.innerHTML = `<div class="sc" style="background:linear-gradient(165deg,${c1},${c2})">${barres}
+        <div class="haut"><span>STRILLO · ${s.ess ? "L'ESSENTIEL" : esc(nomRub(s.cat).toUpperCase())}</span><span>${i + 1}/${n}<button type="button" data-x aria-label="Fermer">✕</button></span></div>
+        <div class="emo" aria-hidden="true">${emo}</div>
+        <div class="kick">${[s.titre].concat(s.aussi || []).map(x => esc(nom(x))).join(' · ')}</div>
+        <div class="gros">${esc(h.t || '')}</div>
+        ${autre ? `<div class="aussi"><b>À LIRE AUSSI · ${esc(nomJ(autre.s).toUpperCase())}</b>${esc(autre.t)}</div>` : ''}
+        <div class="bas"><span class="src">selon ${esc(nomJ(h.s))}</span>${h.u ? `<a class="lire" href="${esc(h.u)}" target="_blank" rel="noopener">Lire l'article ↗</a>` : ''}</div>
+        <div class="zone zg" data-prec></div><div class="zone zd" data-suiv></div></div>`;
+    } else {
+      fond.innerHTML = `<div class="sc" style="background:#191523">${barres}
+        <div class="haut"><span>STRILLO</span><span>${n}/${n}<button type="button" data-x aria-label="Fermer">✕</button></span></div>
+        <div class="emo" aria-hidden="true">✅</div>
+        <div class="gros">Tu es à jour.<br>En 1 minute.</div>
+        <div class="rec">${sujets.map(s => `<button type="button" data-t="${esc(s.titre)}">${(STO_STYLE[s.cat] || STO_STYLE.actu)[0]} ${esc(nom(s.titre))}</button>`).join('')}</div>
+        <button type="button" class="fin2" data-x>Revenir à la revue</button>
+        <div class="zone zg" data-prec style="bottom:auto;height:30%"></div></div>`;
+      fond.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { fermer(); ouvrirTitre(b.dataset.t); });
+    }
+    fond.querySelectorAll('[data-x]').forEach(b => b.onclick = fermer);
+    fond.querySelector('[data-prec]').onclick = () => aller(i - 1);
+    const sv = fond.querySelector('[data-suiv]'); if (sv) sv.onclick = () => aller(i + 1);
+    debut = Date.now(); reste = DUREE;
+  };
+  // appui long = pause
+  fond.addEventListener('pointerdown', () => { pause = true; reste = Math.max(0, reste - (Date.now() - debut)); });
+  fond.addEventListener('pointerup', () => { pause = false; debut = Date.now(); });
+  clearInterval(stoMinuterie);
+  stoMinuterie = setInterval(() => {
+    if (!document.body.contains(fond)) return clearInterval(stoMinuterie);
+    if (pause || i >= sujets.length) return;
+    const ecoule = DUREE - reste + (Date.now() - debut), b = document.getElementById('sto-b');
+    if (b) b.style.width = Math.min(100, ecoule / DUREE * 100) + '%';
+    if (ecoule >= DUREE) aller(i + 1);
+  }, 100);
+  peindre();
+}
 function revueOnglet(o) {
+  if (o === 'stories') { ouvrirStories(); return; }      // plein écran, on reste sur l'onglet d'avant en dessous
   rvOnglet = o;
   document.querySelectorAll('[data-rvo]').forEach(b => b.setAttribute('aria-selected', b.dataset.rvo === o));
   $('rv-lire').hidden = o !== 'lire'; $('rv-radio').hidden = o !== 'ecouter'; $('rv-roue').hidden = o !== 'lire';

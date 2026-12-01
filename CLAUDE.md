@@ -352,7 +352,12 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
   est toujours ajouté avec le badge jaune « SPONSORISÉ » (obligatoire : publicité reconnaissable) ; ne change jamais ni les
   cours ni le choix des sujets. Notification « 📰 La revue du matin / du soir » par `alertes.py` (`revue_du_jour`, une fois
   par édition et par joueur abonné, `notifications.type = 'revue'`, ouvre `#revue`).
-  **Onglets « Lire » / « 🎧 Écouter »** (sélecteur en pilule, l'onglet choisi en noir) sous le titre de la revue (1/12, décision d'Eddy, variante 1 : la revue écrite reste
+  **« ⚡ Stories »** (2/12, décision d'Eddy, inspirée du format HugoDécrypte) : 3e bouton du sélecteur → plein écran (`ouvrirStories`),
+  une carte par sujet de l'édition (9 au plus), 7 s chacune, tap à droite / à gauche, appui long = pause, ✕ ; couleur et emoji
+  selon la **rubrique** (`STO_STYLE`, jamais le ton) ; grand texte = titre du meilleur article (sans IA), « à lire aussi »,
+  « selon tel journal », « Lire l'article ↗ » ; dernière carte « Tu es à jour. En 1 minute. » avec les mots du jour (→ fiche).
+  Les journaux choisis par la roue ⚙️ s'appliquent aussi (`revueArticles`).
+  **Onglets « Lire » / « ⚡ Stories » / « 🎧 Écouter »** (sélecteur en pilule, l'onglet choisi en noir) sous le titre de la revue (1/12, décision d'Eddy, variante 1 : la revue écrite reste
   intacte) : « Écouter » = derniers **journaux radio** publiés en podcast (`scripts/radio.py`, liste `JOURNAUX` : France Inter (flux officiel « Les journaux de France Inter », le plus récent), franceinfo « Le fil info » (flux officiel « L'info en 1 minute », le dernier fil info, 1 min, celui que joue l'appli franceinfo) et « Le 8h30 »
   (pas d'autre flux officiel des flashs franceinfo ; les flux « rss-rf.aerion.me » sont un site tiers, non utilisés),
   HugoDécrypte « Actus et interviews » (flux officiel Acast ; 2/12, demande d'Eddy : l'info des 15-30 ans), 20 Minutes flash,
