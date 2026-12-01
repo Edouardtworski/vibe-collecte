@@ -1,11 +1,12 @@
 -- STRILLO · calcul des cours plus léger (1/12/2026). À exécuter après taille.sql. Rejouable.
 -- Mêmes règles qu'univers.sql (formule F6 inchangée). Seul changement : « mentions24h » n'est plus recompté en relisant
--- 24 h de presse pour les mots qui n'ont eu aucune mention depuis 24 h (résultat identique : 0).
+-- 24 h de presse à chaque quart d'heure : 0 si aucune mention depuis 24 h, sinon ancienne valeur + entrées − sorties.
 -- Cause : chaque passage de collecte occupait la base ~2 min 20 s ; pendant ce temps, la page mettait 4 à 6 s à répondre.
 
 create or replace function public.avancer_titre(t text) returns numeric
 language plpgsql security definer set search_path = public, extensions as $$
 declare
+  ancien_lot timestamptz; ajout integer := 0; avant integer; m24 integer;   -- mentions 24 h tenues à jour (1/12)
   st titres%rowtype;
   pats text[];
   r record;
@@ -20,6 +21,7 @@ begin
   if not found then raise exception 'Titre inconnu : %', t; end if;
   pats := array(select '%' || e || '%' from unnest(st.expressions) e);
   depart := coalesce(st.dernier_lot, '-infinity'::timestamptz);
+  ancien_lot := st.dernier_lot;
   px := st.prix;
 
   for r in
@@ -32,7 +34,7 @@ begin
     where l.lot > depart and l.volume > 0
     order by l.lot
   loop
-    st.m := st.m * d + r.n;
+    st.m := st.m * d + r.n; ajout := ajout + r.n;
     st.v := st.v * d + r.volume;
     if r.n > 0 then
       -- le plancher remonte doucement (+5 par article) au lieu de sauter d'un coup à 100
@@ -76,14 +78,26 @@ begin
     where titre = t;
 
   if px is not null then
+    -- mentions 24 h : ancienne valeur + mentions des nouveaux quarts d'heure − celles des quarts d'heure sortis de la fenêtre
+    -- (lecture de quelques quarts d'heure seulement) ; recompte complet si pas d'ancienne valeur ou trou de plus de 24 h.
+    -- Les titres sont lus « quart d'heure d'abord » (offset 0) : l'index trigramme était très lent sur les mots courts.
+    select mentions24h into avant from cours where titre = t;
+    if st.dernier_mention is null or st.dernier_mention <= st.dernier_lot - interval '24 hours' then
+      m24 := 0;
+    elsif avant is not null and ancien_lot is not null and st.dernier_lot - ancien_lot < interval '24 hours' then
+      m24 := avant + ajout - (select count(distinct (p.lot, coalesce(p.source, p.texte)))
+                              from (select lot, source, texte from presse
+                                    where lot > ancien_lot - interval '24 hours' and lot <= st.dernier_lot - interval '24 hours' offset 0) p
+                              where p.texte like any (pats));
+    else
+      m24 := (select count(distinct (p.lot, coalesce(p.source, p.texte)))
+              from (select lot, source, texte from presse where lot > st.dernier_lot - interval '24 hours' offset 0) p
+              where p.texte like any (pats));
+    end if;
     insert into cours (titre, cat, base, var24h, mentions24h, maj, var1h)
     select t, st.cat, round(px::numeric, 1),
            round((px / nullif(prix_a(t, date_trunc('hour', st.dernier_lot) - interval '24 hours'), 0) - 1)::numeric, 4),
-           -- 1/12 : un mot sans mention depuis 24 h a 0 mention (pas besoin de relire 24 h de presse ; c'était l'essentiel du
-           -- temps de calcul : ~1 900 mots × ~10 000 titres à chaque quart d'heure)
-           case when st.dernier_mention is null or st.dernier_mention <= st.dernier_lot - interval '24 hours' then 0
-                else (select count(distinct (p.lot, coalesce(p.source, p.texte))) from presse p
-                      where p.lot > st.dernier_lot - interval '24 hours' and p.texte like any (pats)) end,
+           greatest(0, m24),
            st.dernier_lot,
            round((px / nullif(prix_a(t, date_trunc('hour', st.dernier_lot) - interval '1 hour'), 0) - 1)::numeric, 4)
     on conflict (titre) do update
