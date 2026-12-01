@@ -241,6 +241,11 @@ body.rv-calme #bande,body.rv-calme #majb,body.rv-calme #flash{display:none!impor
 .sto .rec{margin-top:16px;display:flex;flex-direction:column;gap:8px;position:relative;z-index:3}
 .sto .rec button{background:rgba(255,255,255,.12);border:0;border-radius:12px;padding:11px 12px;font-size:14px;font-weight:600;color:#fff;text-align:left}
 .sto .fin2{margin-top:14px;background:#D9F24B;color:#191523;border:0;border-radius:999px;padding:13px;font-weight:800;font-size:14px;position:relative;z-index:3}
+.t-defil{overflow:hidden;white-space:nowrap;text-overflow:clip!important}
+.t-defil span{display:inline-block}
+.t-defil span.defile{animation:defile-nom var(--duree,6s) ease-in-out infinite alternate}
+@keyframes defile-nom{0%,15%{transform:translateX(0)}85%,100%{transform:translateX(var(--dx))}}
+@media (prefers-reduced-motion:reduce){.t-defil{white-space:normal}.t-defil span.defile{animation:none}}
 .rv-chips{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 6px}
 .rv-chips button{font-size:12px;font-weight:600;border:1px solid var(--trait);border-radius:999px;padding:6px 11px;background:var(--blanc);cursor:pointer}
 .rv-chips button[aria-pressed=true]{background:var(--encre);color:#fff;border-color:var(--encre)}
@@ -803,7 +808,7 @@ body.sombre .majb b{color:var(--lime)}
     <div class="pad">
       <div class="tete" style="justify-content:flex-start">
         <button type="button" class="retour" data-retour aria-label="Retour"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><polyline points="14,5 7,12 14,19"/></svg></button>
-        <div style="flex:1 1 auto;min-width:0"><div class="nom" id="t-nom" style="font-family:var(--titre);font-weight:800;font-size:22px"></div><div class="sous" id="t-cat"></div></div>
+        <div style="flex:1 1 auto;min-width:0"><div class="nom t-defil" id="t-nom" style="font-family:var(--titre);font-weight:800;font-size:22px"><span id="t-nom-t"></span></div><div class="sous" id="t-cat"></div></div>
         <span class="puce" id="t-badge" hidden></span>
         <button type="button" class="etoile-b" id="t-suivre" aria-pressed="false" aria-label="Suivre ce mot">☆</button>
       </div>
@@ -1878,7 +1883,7 @@ async function vTitre() {
   const c = cotes.find(x => x.titre === sel); if (!c) return;
   const p = porte.find(x => x.titre === sel);
   sb.rpc('noter', {p_type: 'fiche', p_titre: c.titre});
-  $('t-nom').textContent = nom(c.titre); $('t-cat').textContent = `${c.cat} · ${c.mentions24h ?? 0} articles en 24 h`;
+  $('t-nom-t').textContent = nom(c.titre); requestAnimationFrame(defilerNom); $('t-cat').textContent = `${c.cat} · ${c.mentions24h ?? 0} articles en 24 h`;
   $('t-badge').hidden = tops().top[0]?.titre !== c.titre; $('t-badge').textContent = 'N°1 DU JOUR';
   $('t-prix').textContent = fmt(c.prix);
   const sv = suivis.find(x => x.titre === c.titre);
@@ -2146,6 +2151,13 @@ async function majCourbePorte() {
   const cacher = () => { g.setAttribute('visibility', 'hidden'); bulle.hidden = true; };
   const zone = z.querySelector('rect');
   zone.addEventListener('pointermove', montrer); zone.addEventListener('pointerdown', montrer); zone.addEventListener('pointerleave', cacher);
+}
+// Nom trop long dans la fiche (2/12, demande d'Eddy) : il défile doucement d'un bout à l'autre au lieu d'être coupé
+function defilerNom() {
+  const z = $('t-nom'), t = $('t-nom-t'); if (!z || !t) return;
+  t.classList.remove('defile'); t.style.removeProperty('--dx');
+  const trop = t.scrollWidth - z.clientWidth;
+  if (trop > 4) { t.style.setProperty('--dx', -trop + 'px'); t.style.setProperty('--duree', Math.max(4, trop / 25 + 3) + 's'); t.classList.add('defile'); }
 }
 function vSuivis() {
   const z = $('p-suivis'); if (!z) return;

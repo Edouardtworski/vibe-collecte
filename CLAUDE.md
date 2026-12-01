@@ -391,7 +391,7 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
   jauges à gauche ; position, « Pourquoi ça monte » à droite) ; **portefeuille** (positions à gauche ;
   « L'actu de tes mots » = dernier article de chaque mot détenu, `majActuPorte`) ; **classement** (liste à
   gauche, fiche du joueur choisi à droite sans changer de page, `majLigueLarge`).
-- Fiche titre : cours, variation, courbe 24 h / 48 h / 1 S / 1 M / 3 M / 1 AN, cases Presse / Joueurs
+- Fiche titre : nom trop long → **défile doucement** d'un bout à l'autre au lieu d'être coupé (`defilerNom`, 2/12) ; cours, variation, courbe 24 h / 48 h / 1 S / 1 M / 3 M / 1 AN, cases Presse / Joueurs
   (effet en direct) / Détenteurs, « Comment est calculé ce cours ? », « Dans la presse » (articles
   cliquables vers la source).
 - Ordres : achat et vente sur un même écran (champ libre + montants rapides), revente automatique
