@@ -20,6 +20,7 @@ JOURNAUX = [  # (radio, émission, flux[, titres à garder (expression), titres 
     ("France Inter", "Le journal de France Inter", "https://radiofrance-podcast.net/podcast09/rss_21003.xml"),
     ("franceinfo", "Le fil info", "https://radiofrance-podcast.net/podcast09/podcast_c50cacaa-df76-4e33-9c6c-815caf5ac372.xml", r"fil info"),
     ("franceinfo", "Le 8h30 franceinfo", "https://radiofrance-podcast.net/podcast09/podcast_326affac-ccc2-4e97-956f-59c73541ddb0.xml"),
+    ("HugoDécrypte", "Les actus", "https://feeds.acast.com/public/shows/95497e34-ecc2-596a-b910-bb3342918621"),
     ("20 Minutes", "Le flash info", "https://feeds.acast.com/public/shows/69e234ef289eeb2c7b2b4918"),
     ("RTL", "Le journal RTL", "https://feeds.audiomeans.fr/feed/81fdd41c-51e9-4839-b867-7ad5bfe61dea.xml"),
     ("Europe 1", "Le journal d'Europe 1", "https://feeds.audiomeans.fr/feed/44f6a116-20a6-44c4-98c4-b3e1bdd46dce.xml", r"journal", r"m[ée]t[ée]o|nuit"),

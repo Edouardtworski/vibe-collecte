@@ -354,7 +354,8 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
   par édition et par joueur abonné, `notifications.type = 'revue'`, ouvre `#revue`).
   **Onglets « Lire » / « 🎧 Écouter »** (sélecteur en pilule, l'onglet choisi en noir) sous le titre de la revue (1/12, décision d'Eddy, variante 1 : la revue écrite reste
   intacte) : « Écouter » = derniers **journaux radio** publiés en podcast (`scripts/radio.py`, liste `JOURNAUX` : France Inter (flux officiel « Les journaux de France Inter », le plus récent), franceinfo « Le fil info » (flux officiel « L'info en 1 minute », le dernier fil info, 1 min, celui que joue l'appli franceinfo) et « Le 8h30 »
-  (pas d'autre flux officiel des flashs franceinfo ; les flux « rss-rf.aerion.me » sont un site tiers, non utilisés), 20 Minutes flash,
+  (pas d'autre flux officiel des flashs franceinfo ; les flux « rss-rf.aerion.me » sont un site tiers, non utilisés),
+  HugoDécrypte « Actus et interviews » (flux officiel Acast ; 2/12, demande d'Eddy : l'info des 15-30 ans), 20 Minutes flash,
   RTL, Europe 1 (journal sans météo ni nuit, 20 h en entier), RFI (Journal Monde, français facile), Radio Classique 7 h / 8 h, France Culture 8 h ;
   seulement le **dernier épisode** de chaque journal (moins de 26 h, ≤ 40 min ; 1/12, remarque d'Eddy : la même radio revenait plusieurs fois)) → `site/radio.json` publié avec la page. Filtre Tous / < 5 min / ≥ 5 min. Vignette = **pochette du podcast fournie par la radio dans son flux** (`itunes:image`,
   prévue pour les applis de podcasts ; jamais un logo récupéré ailleurs — 1/12, demande d'Eddy).
@@ -590,7 +591,7 @@ Après la bêta / à faire :
 - historique RSS sur 31 jours par les plans de sites (sitemaps), puis recalcul (section 6) ;
 - ligues et saisons (saison officielle de 3 semaines, ligues privées 1–8 semaines), classement par zone ;
 - chat général mieux modéré, puis un chat par ligue ;
-- dossier partenaire média dès les premiers chiffres de bêta ; juriste avant toute monétisation ;
+- dossier partenaire média dès les premiers chiffres de bêta (piste notée le 2/12 : **HugoDécrypte**, audience 15-30 ans) ; juriste avant toute monétisation ;
   dépôt INPI de la marque STRILLO et domaines strillo.fr / strillo.net avant l'ouverture large ;
 - paiement (Stripe) pour l'option portefeuille masqué ; écrans de fin de saison ;
 - version école gratuite (piste Semaine de la presse et des médias, mars 2027).
