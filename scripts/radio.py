@@ -17,6 +17,8 @@ from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 
 JOURNAUX = [  # (radio, émission, flux[, titres à garder (expression), titres à écarter])
+    ("France Inter", "Le journal de France Inter", "https://radiofrance-podcast.net/podcast09/rss_21003.xml"),
+    ("franceinfo", "Le 8h30 franceinfo", "https://radiofrance-podcast.net/podcast09/podcast_326affac-ccc2-4e97-956f-59c73541ddb0.xml"),
     ("20 Minutes", "Le flash info", "https://feeds.acast.com/public/shows/69e234ef289eeb2c7b2b4918"),
     ("RTL", "Le journal RTL", "https://feeds.audiomeans.fr/feed/81fdd41c-51e9-4839-b867-7ad5bfe61dea.xml"),
     ("Europe 1", "Le journal d'Europe 1", "https://feeds.audiomeans.fr/feed/44f6a116-20a6-44c4-98c4-b3e1bdd46dce.xml", r"journal", r"m[ée]t[ée]o|nuit"),
