@@ -1176,8 +1176,11 @@ async function toutesCotes() {
     clearTimeout(minuterie);
     if (f && f.cotes && f.cotes.length && Date.now() - new Date(f.genere) < 40 * 60e3) {
       // + les mots cotés depuis la fabrication du fichier (1/12 : PRISON créé par Eddy restait introuvable jusqu'au passage suivant)
-      const [vif, neufs] = await Promise.all([sb.from('cotes').select('*').neq('joueurs', 0).limit(1000),
-                                             sb.from('cotes').select('*').gt('maj', f.genere).limit(1000)]);
+      // (cours.maj = heure du dernier quart d'heure de presse, pas la création : on part de titres.cree_le)
+      const [vif, crees] = await Promise.all([sb.from('cotes').select('*').neq('joueurs', 0).limit(1000),
+                                              sb.from('titres').select('titre').eq('statut', 'actif').gt('cree_le', f.genere).limit(200)]);
+      const ids = (crees.data || []).map(x => x.titre);
+      const neufs = ids.length ? await sb.from('cotes').select('*').in('titre', ids) : {data: []};
       if (!vif.error) {
         const m = new Map(f.cotes.map(c => [c.titre, c]));
         for (const c of (neufs.data || []).concat(vif.data || [])) m.set(c.titre, c);
