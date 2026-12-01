@@ -1,0 +1,10 @@
+name: STRILLO · Étude des journaux radio en podcast (outil)
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/etude_radio.py
