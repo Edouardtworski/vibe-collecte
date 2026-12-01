@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 01/12/2026 (Marché : onglet « Les + cotés »).
+Dernière mise à jour : 01/12/2026 (Marché : « Les + cotés » en tête, puis Top / Flop tendance).
 
 ---
 
@@ -273,10 +273,11 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
 
 - Marché : bandeau défilant d'actualité (`bandeau`), compte à rebours de la prochaine mise à jour,
   **FLASH** (var1h ≥ +10 %, ≥ 3 mentions, non sensible), top/flop 10 en 1 h ou 24 h avec
-  **catégories** (Tout, Politique, Monde, Société, Économie, Tech, Sport, Culture, Autres), 3e bouton
-  **« Les + cotés »** à côté de 1 h / 24 h (choix « 1 » d'Eddy du 1/12) : remplace « Ça monte / Ça retombe » par les
-  10 cours les plus hauts (non sensibles, selon la catégorie : rang, barre par rapport au 1er, variation 24 h) et une
-  phrase sur la période (poids divisé par 2 tous les 2,5 jours ≈ dernière semaine) ; recherche
+  **catégories** (Tout, Politique, Monde, Société, Économie, Tech, Sport, Culture, Autres), ordre de la page
+  (décision d'Eddy du 1/12) : catégories, puis **« Les + cotés »** (10 cours les plus hauts, non sensibles, selon la
+  catégorie : rang, barre par rapport au 1er, variation 24 h ; phrase sur la période : poids divisé par 2 tous les
+  2,5 jours ≈ dernière semaine), puis le choix 1 h / 24 h qui ne s'applique qu'à **Top tendance** (ça monte) et
+  **Flop tendance** (ça retombe) ; recherche
   souple (crée le mot s'il n'existe pas ; message si mot en attente).
 - Marché sur **grand écran (≥ 1040 px)** : **grande barre de recherche centrée** au-dessus des colonnes (bord
   foncé, plus grande), avec en dessous les **« Tendances »** = 5 plus fortes hausses 24 h non sensibles (≥ 3 mentions),
