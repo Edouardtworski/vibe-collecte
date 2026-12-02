@@ -611,4 +611,5 @@ Documents de référence (Claude Docs, compte d'Eddy) :
 - Étude concurrence (Trendio, Word Street, Evolutio) : https://claude.ai/artifact/GBBKAXFcNYrrxswNUFPLNV
 - Présentation complète du jeu (version propre, à jour, pour la critique externe, 2/12) : https://claude.ai/artifact/GiUmT3dvFUY8u8k3gEboVk
 - Demande d'analyse critique (2e série d'avis, 2/12) : https://claude.ai/artifact/RS4KvzsjAmnYqZb5xd6K7j
+- Synthèse de la 2e série d'avis (4 IA, 2/12 ; constat : **aucune sauvegarde de la base sur l'offre gratuite**) : https://claude.ai/artifact/3qRi5TtePyMTrhhge6hbaQ
   (dossier complet et synthèse mis à jour le 2/12 ; à tenir à jour après chaque grosse évolution)
