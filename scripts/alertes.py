@@ -150,6 +150,11 @@ def main():
     publique, privee = cles(sb)          # créées au premier passage : la page en a besoin pour s'abonner
     faits = sb.appel("POST", "/rest/v1/rpc/executer_ordres_auto", {}) or []
     print(f"Reventes automatiques : {len(faits)}")
+    try:                                   # achats programmés (achats.sql, 2/12)
+        achats = sb.appel("POST", "/rest/v1/rpc/executer_achats_prog", {}) or []
+    except Exception as e:
+        achats = []; print("Achats programmés en échec :", e)
+    print(f"Achats programmés : {len(achats)}")
     sb.appel("POST", "/rest/v1/rpc/verifier_tous_badges", {})
 
     messages = []          # (joueur, titre, titre_notif, texte, tag, page[, type])
@@ -157,6 +162,18 @@ def main():
         messages.append((f["joueur"], f["titre"], "⏱ Revente automatique",
                          f"{nom(f['titre'])} revendu à {pct(float(f['perf']))} : {int(round(float(f['montant']))):,} pts récupérés.".replace(",", " "),
                          "auto-" + f["titre"], "portefeuille"))
+    for a in achats:
+        n, m = nom(a["titre"]), f"{int(round(float(a['montant']))):,}".replace(",", " ")
+        if a["etat"] == "fait":
+            texte = f"{n} : {m} pts investis au cours de {int(round(float(a.get('prix') or 0))):,}.".replace(",", " ")
+            messages.append((a["joueur"], a["titre"], "⏱ Achat programmé fait", texte, "achat-" + a["titre"], "portefeuille"))
+        elif a["etat"] == "echec":
+            messages.append((a["joueur"], a["titre"], "⏱ Achat programmé non passé", f"{n} : {a.get('note') or 'impossible'}.",
+                             "achat-" + a["titre"], "portefeuille"))
+        else:
+            messages.append((a["joueur"], a["titre"], "⏱ Achat programmé expiré",
+                             f"{n} : la condition n'a pas été remplie, tes {m} pts sont de nouveau disponibles.",
+                             "achat-" + a["titre"], "portefeuille"))
     for a in sb.appel("POST", "/rest/v1/rpc/alertes_a_envoyer", {}) or []:
         v = float(a["var1h"])
         messages.append((a["joueur"], a["titre"], ("📈 " if v > 0 else "📉 ") + nom(a["titre"]),

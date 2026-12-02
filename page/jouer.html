@@ -142,6 +142,19 @@ body.sombre .btn.contour{border-color:var(--trait2);color:#F1EEF8}
 .feuille-v .pu{display:flex;gap:6px;flex-wrap:wrap}
 .feuille-v .pu button{border:1px solid var(--trait);background:var(--blanc);border-radius:999px;padding:9px 13px;font-family:var(--mono);font-size:13px;font-weight:600}
 .feuille-v .pu button[aria-pressed=true]{background:var(--encre);color:#fff;border-color:var(--encre)}
+/* Achats programmés (2/12) */
+.feuille-v .f.pa{max-height:92vh;overflow-y:auto}
+.pa-ong{display:flex;background:#EFEBE1;border-radius:999px;padding:3px;margin-bottom:10px}
+.pa-ong button{flex:1;border:0;background:none;border-radius:999px;padding:9px;font:700 13px var(--texte);color:var(--gris)}
+.pa-ong button[aria-pressed=true]{background:var(--encre);color:#fff}
+.pa-lab{font:600 10.5px var(--mono);color:var(--gris);letter-spacing:.05em;margin:12px 0 6px}
+.pa-champ{width:100%;border:1.5px solid var(--trait);border-radius:12px;padding:10px 12px;font:600 16px var(--mono);background:var(--blanc);color:var(--encre)}
+.pa-res{background:#F1EEE6;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.45;margin:12px 0}
+.pa-l{display:flex;gap:10px;align-items:center;padding:10px 12px;background:var(--blanc);border:1px solid var(--trait);border-radius:14px}
+.pa-l .i{width:34px;height:34px;border-radius:10px;background:#EFEAFF;display:grid;place-items:center;font-size:16px;flex:none}
+.pa-l .t{flex:1;min-width:0;font-size:13.5px}
+.pa-l .t small{display:block;color:var(--gris);font-size:12px;margin-top:2px}
+.pa-l .x{border:0;background:none;color:var(--down);font-weight:700;font-size:12.5px}
 .p-per{display:flex;gap:4px;margin-top:6px}
 .p-per button{font-family:var(--mono);font-size:10.5px;padding:3px 9px;border-radius:999px;border:1px solid #37304A;background:none;color:#A49DB5}
 .p-per button[aria-pressed=true]{background:var(--lime);color:#191523;border-color:var(--lime)}
@@ -904,6 +917,7 @@ body.sombre .majb b{color:var(--lime)}
         <div><div class="k">DÉTENTEURS</div><div class="v" id="j-det"></div></div>
       </div>
       <details class="calcul" id="t-calcul"><summary><i class="i" aria-hidden="true">?</i>Comment est calculé ce cours ?</summary><div class="corps" id="t-calcul-corps"></div></details>
+      <button type="button" class="btn contour" id="t-prog" style="width:100%;margin-top:10px">⏱ Programmer un achat</button>
       <div id="t-pos"></div>
       <div id="t-pourquoi"></div>
       <p id="t-info" style="font-size:12px;color:var(--gris);padding:12px 4px 16px;line-height:1.5;margin:0"></p>
@@ -981,6 +995,7 @@ body.sombre .majb b{color:var(--lime)}
       <svg id="p-val" viewBox="0 0 320 130" style="display:block;width:100%;height:auto;margin-top:10px" role="img" aria-label="Valeur totale du portefeuille dans le temps"></svg>
       <div class="p-per" role="group" aria-label="Période de la courbe"><button type="button" data-pv="7" aria-pressed="false">7 J</button><button type="button" data-pv="30" aria-pressed="true">1 MOIS</button><button type="button" data-pv="400" aria-pressed="false">TOUT</button></div>
     </div>
+    <div id="p-prog-b" hidden><div class="rub">⏱ ACHATS PROGRAMMÉS</div><div class="liste" id="p-prog" style="gap:7px"></div></div>
     <div class="rub">MES POSITIONS</div>
     <div class="liste" id="p-liste"></div>
     <div class="rub">MOTS SUIVIS ★</div>
@@ -1181,6 +1196,7 @@ body.sombre .majb b{color:var(--lime)}
       <ul class="regles" style="padding-left:18px;margin:0">
         <li><b>Achète avant que la presse s'emballe</b> : c'est là que le cours décolle.</li>
         <li><b>Revends quand le soufflé retombe</b> : la mémoire efface la moitié du buzz tous les 2 jours et demi.</li>
+        <li><b>Programme tes ordres</b> : une revente automatique (seuil haut ou bas) sur un mot détenu, ou un <b>achat programmé</b> sur n'importe quel mot, à un cours (« s'il descend sous… », « s'il dépasse… ») ou à une date et une heure. L'achat se fait à la première mise à jour des cours où la condition est remplie, au cours de ce moment-là. Les points sont <b>réservés</b> dès la programmation (ils comptent toujours dans ta valeur) ; l'ordre est valable 7 jours au plus et jamais au-delà de la fin du mois : sinon il tombe et les points redeviennent disponibles.</li>
         <li>Les variations affichées (▲ ▼) comparent au cours d'il y a 24 h.</li>
       </ul>
     </div>
@@ -1321,25 +1337,28 @@ async function toutesCotesBase() {          // l'API renvoie 1 000 lignes au plu
   return {data: out};
 }
 async function charger() {
-  const [c, p, j, o, l, au, su] = await Promise.all([
+  const [c, p, j, o, l, au, su, ap] = await Promise.all([
     toutesCotes(),
     sb.rpc('mon_portefeuille'),
     sb.from('joueurs').select('pseudo, solde, avatar, cree_le, masque, admin').eq('id', moi.id).maybeSingle(),
     sb.from('ordres').select('titre, sens, montant, prix, cree_le').order('cree_le'),
     sb.from('classement').select('pseudo, total, avatar, jid').order('total', {ascending: false}),
     sb.from('ordres_auto').select('titre, haut, bas, mode'),
-    sb.from('suivis').select('titre, alerte')
+    sb.from('suivis').select('titre, alerte'),
+    sb.from('achats_prog').select('id, titre, montant, mode, sens, seuil, quand, expire').eq('statut', 'attente').order('cree_le')
   ]);
+  achatsProg = ap && !ap.error ? ap.data || [] : [];
   suivis = su && !su.error ? su.data || [] : [];
   if (au?.error) { const v = await sb.from('ordres_auto').select('titre, haut, bas'); au.data = v.data; }
   if (c.error || p.error) return dire('Connexion au jeu impossible pour le moment.');
   saisonRang = null;
   cotes = c.data; porte = p.data; ordres = o.data || []; classement = l.data || []; autos = au?.data || [];
-  moi.pseudo = j.data?.pseudo; moi.solde = Number(j.data?.solde ?? 0); moi.avatar = j.data?.avatar; moi.cree_le = j.data?.cree_le; moi.masque = !!j.data?.masque; moi.admin = !!j.data?.admin;
+  moi.pseudo = j.data?.pseudo; moi.reserve = achatsProg.reduce((a, x) => a + Number(x.montant), 0); moi.solde = Number(j.data?.solde ?? 0) - moi.reserve;   // disponible = solde − points réservés (achats programmés)
+  moi.solde = Math.max(0, moi.solde); moi.avatar = j.data?.avatar; moi.cree_le = j.data?.cree_le; moi.masque = !!j.data?.masque; moi.admin = !!j.data?.admin;
   $('n-av').innerHTML = avatar(moi.avatar, moi.pseudo);
   brancherChat(); majOngletFil();
   if (!charger.annonces) { charger.annonces = true; sb.rpc('mes_annonces').then(r => (r.data || []).forEach((a, i) => setTimeout(() => dire((a.type === 'sante' ? '⚠️ ' : '✅ ') + a.texte), 1500 + i * 4200))); }
-  moi.valeur = porte.reduce((s, x) => s + Number(x.valeur), 0); moi.total = moi.solde + moi.valeur;
+  moi.valeur = porte.reduce((s, x) => s + Number(x.valeur), 0); moi.total = moi.solde + moi.reserve + moi.valeur;
   histo = {}; mini = {};
   if (ecranCourant() !== 'ordre' || !afficher.dernier) afficher();       // ne pas effacer un montant en cours de saisie
   majFlash(); verifierGong(); pointerJour();
@@ -1348,7 +1367,7 @@ async function charger() {
 }
 
 // ───── Série de jours joués (bonus versé une fois par jour) ─────
-let autos = [], pointe = false, modeAuto = {}, brouillonAuto = {}, autoOuvert = {}, suivis = [], courbePv = 30, courbeCache = {};
+let achatsProg = [], autos = [], pointe = false, modeAuto = {}, brouillonAuto = {}, autoOuvert = {}, suivis = [], courbePv = 30, courbeCache = {};
 function pointerJour() {
   if (pointe || !moi) return; pointe = true;
   sb.rpc('noter', {p_type: 'ouverture'});
@@ -2410,11 +2429,74 @@ function vSuivis() {
   brancher(z); brancherInv(z);
 }
 
+// ───── Achats programmés (2/12, décision d'Eddy) : à un cours ou à un moment ; points réservés ; 7 jours, avant la fin du mois ─────
+const quandTxt = d => new Date(d).toLocaleString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'}).replace(/(\d\d):(\d\d)/, (x, h, m) => `${Number(h)} h${m === '00' ? '' : ' ' + m}`);
+function txtAchat(a) { return a.mode === 'cours' ? (a.sens === 'sous' ? `si le cours descend sous ${fmt(a.seuil)}` : `si le cours dépasse ${fmt(a.seuil)}`) : quandTxt(a.quand); }
+function vAchatsProg() {
+  const z = $('p-prog'); $('p-prog-b').hidden = !achatsProg.length;
+  z.innerHTML = achatsProg.map(a => `<div class="pa-l"><span class="i">${a.mode === 'cours' ? '🎯' : '🕐'}</span><span class="t"><b>${fmt(a.montant)} pts sur ${esc(nom(a.titre))}</b><small>${esc(txtAchat(a))} · points réservés · jusqu'au ${new Date(a.expire).toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'})}</small></span><button type="button" class="x" data-pa="${a.id}">Annuler</button></div>`).join('');
+  z.querySelectorAll('[data-pa]').forEach(b => b.onclick = async () => {
+    b.disabled = true; const r = await sb.rpc('annuler_achat', {i: Number(b.dataset.pa)});
+    if (r.error) { b.disabled = false; return dire(r.error.message); }
+    dire('Achat programmé annulé : tes points sont de nouveau disponibles.'); charger();
+  });
+}
+function programmerAchat(t) {
+  const c = cotes.find(x => x.titre === t); if (!c) return;
+  const loc = d => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
+  const fin = (() => { const n = new Date(), a = new Date(Date.now() + 7 * 864e5), m = new Date(n.getFullYear(), n.getMonth() + 1, 1); m.setMinutes(-1); return a < m ? a : m; })();
+  const proch = (j, h) => { const d = new Date(); d.setDate(d.getDate() + j); d.setHours(h, 0, 0, 0); return d; };
+  const jour = k => { const d = new Date(); d.setDate(d.getDate() + ((k - d.getDay() + 7) % 7 || 7)); return d; };
+  const samedi = jour(6); samedi.setHours(12, 0, 0, 0); const lundi = jour(1); lundi.setHours(8, 0, 0, 0);
+  const soir = proch(0, 18);
+  const raccourcis = [[soir > new Date(Date.now() + 15 * 6e4) ? soir : proch(1, 18), soir > new Date(Date.now() + 15 * 6e4) ? 'Ce soir 18 h' : 'Demain 18 h'],
+                      [proch(1, 8), 'Demain 8 h'], [samedi, 'Samedi 12 h'], [lundi, 'Lundi 8 h']].filter(x => x[0] < fin);
+  let mode = 'cours', sens = 'sous', seuil = Math.round(c.prix * 0.93), mom = raccourcis.length ? 0 : -1, perso = loc(new Date(Math.min(proch(1, 9), fin - 6e4))), montant = Math.min(500, Math.floor(moi.solde));
+  const quand = () => mom === -1 ? new Date(perso) : raccourcis[mom][0];
+  const fond = document.createElement('div'); fond.className = 'feuille-v';
+  const peindre = () => {
+    const ok = montant >= 10 && montant <= moi.solde && (mode === 'moment' ? quand() > new Date() && quand() < fin : seuil > 0);
+    const phrase = mode === 'cours' ? (sens === 'sous' ? `si ${esc(nom(t))} descend sous ${fmt(seuil)}` : `si ${esc(nom(t))} dépasse ${fmt(seuil)}`) : esc(quandTxt(quand()));
+    fond.innerHTML = `<div class="f pa" role="dialog" aria-label="Programmer un achat"><div class="poi"></div><h4>⏱ Programmer un achat</h4>
+      <div class="s">${esc(nom(t))} · cours actuel ${fmt(c.prix)} · disponible ${fmt(moi.solde)} pts</div>
+      <div class="pa-ong"><button type="button" data-mo="cours" aria-pressed="${mode === 'cours'}">🎯 À un cours</button><button type="button" data-mo="moment" aria-pressed="${mode === 'moment'}">🕐 À un moment</button></div>
+      ${mode === 'cours' ? `<div class="pa-lab">ACHETER QUAND LE COURS…</div><div class="pu"><button type="button" data-se="sous" aria-pressed="${sens === 'sous'}">▼ descend sous</button><button type="button" data-se="dessus" aria-pressed="${sens === 'dessus'}">▲ dépasse</button></div>
+        <div class="pa-lab">CE COURS</div><input class="pa-champ" id="pa-seuil" inputmode="numeric" value="${seuil}">
+        <div class="pu" style="margin-top:6px">${[-10, -5, 5, 10].map(x => `<button type="button" data-pc="${x}">${x > 0 ? '+' : ''}${x} %</button>`).join('')}</div>`
+      : `<div class="pa-lab">ACHETER À LA PREMIÈRE MISE À JOUR APRÈS…</div><div class="pu">${raccourcis.map((x, i) => `<button type="button" data-mm="${i}" aria-pressed="${mom === i}">${x[1]}</button>`).join('')}<button type="button" data-mm="-1" aria-pressed="${mom === -1}">📅 Choisir…</button></div>
+        ${mom === -1 ? `<div class="pa-lab">TA DATE ET TON HEURE</div><input class="pa-champ" id="pa-dt" type="datetime-local" value="${perso}" min="${loc(new Date(Date.now() + 15 * 6e4))}" max="${loc(fin)}"><div class="s" style="margin:4px 0 0">Entre maintenant et ${esc(quandTxt(fin))} (7 jours au plus, avant la fin du mois).</div>` : ''}`}
+      <div class="pa-lab">MONTANT</div><div class="pu">${[100, 500, 1000, 2000].filter(v => v <= moi.solde).map(v => `<button type="button" data-m="${v}" aria-pressed="${v === montant}">${fmt(v)}</button>`).join('')}</div>
+      <div class="pa-res">Investir <b>${fmt(montant)} pts</b> sur ${esc(nom(t))} <b>${phrase}</b>.<br>Les points sont mis de côté dès maintenant. Valable 7 jours au plus : sinon, ils redeviennent disponibles.</div>
+      <button type="button" class="btn violet" id="pa-ok" style="width:100%" ${ok ? '' : 'disabled'}>Programmer l'achat</button>
+      <button type="button" class="lien" id="pa-x" style="display:block;margin:6px auto 0">Annuler</button></div>`;
+    const si = fond.querySelector('#pa-seuil');
+    if (si) si.oninput = () => { seuil = Number(si.value.replace(/\D/g, '')) || 0; fond.querySelector('.pa-res b+b').textContent = sens === 'sous' ? `si ${nom(t)} descend sous ${fmt(seuil)}` : `si ${nom(t)} dépasse ${fmt(seuil)}`; fond.querySelector('#pa-ok').disabled = !(seuil > 0 && montant >= 10 && montant <= moi.solde); };
+    const dt = fond.querySelector('#pa-dt'); if (dt) dt.onchange = () => { perso = dt.value || perso; peindre(); };
+    fond.querySelector('#pa-x').onclick = () => fond.remove();
+    fond.querySelector('#pa-ok').onclick = async () => {
+      const b = fond.querySelector('#pa-ok'); b.disabled = true; b.textContent = '…';
+      const r = await sb.rpc('programmer_achat', {t, montant, p_mode: mode, p_sens: mode === 'cours' ? sens : null, p_seuil: mode === 'cours' ? seuil : null, p_quand: mode === 'moment' ? quand().toISOString() : null});
+      if (r.error) { b.disabled = false; b.textContent = 'Programmer l\'achat'; return dire(r.error.message); }
+      fond.remove(); dire(`⏱ Achat programmé : ${fmt(montant)} pts réservés. Tu le retrouves dans ton Portefeuille.`); charger();
+    };
+  };
+  fond.onclick = e => {
+    if (e.target === fond) return fond.remove();
+    const b = e.target.closest('button'); if (!b) return; const k = b.dataset;
+    if (k.mo) { mode = k.mo; peindre(); } else if (k.se) { sens = k.se; seuil = Math.round(c.prix * (sens === 'sous' ? 0.93 : 1.05)); peindre(); }
+    else if (k.pc) { const x = Number(k.pc); seuil = Math.round(c.prix * (1 + x / 100)); sens = x < 0 ? 'sous' : 'dessus'; peindre(); }
+    else if (k.mm) { mom = Number(k.mm); peindre(); } else if (k.m) { montant = Number(k.m); peindre(); }
+  };
+  peindre(); document.body.appendChild(fond);
+}
+$('t-prog').onclick = () => { if (sel) programmerAchat(sel); };
+
 function vPorte() {
   majActuPorte(); majCourbePorte(); vSuivis();
   $('p-total').textContent = fmt(moi.total) + ' pts';
   const g = moi.total / DEPART - 1; $('p-perf').textContent = pct(g) + ' depuis le départ'; $('p-perf').style.color = g >= 0 ? 'var(--lime)' : 'var(--down2)';
-  $('p-jeu').textContent = fmt(moi.valeur); $('p-dispo').textContent = fmt(moi.solde); $('p-nb').textContent = porte.length;
+  $('p-jeu').textContent = fmt(moi.valeur); $('p-dispo').textContent = fmt(moi.solde) + (moi.reserve ? ` · Réservé : ${fmt(moi.reserve)}` : ''); $('p-nb').textContent = porte.length;
+  vAchatsProg();
   if (!porte.length) { $('p-liste').innerHTML = '<div class="vide">Aucune position pour l\'instant. Cherche un nom dans le Marché et investis.</div>'; return; }
   $('p-liste').innerHTML = porte.map(p => {
     const pv = p.valeur / p.investi - 1, o = ouverte === p.titre, achats = ordres.filter(x => x.titre === p.titre && x.sens === 'investir');

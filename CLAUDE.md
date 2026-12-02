@@ -201,6 +201,7 @@ absent chez GDELT depuis plus de 6 h) ; `0` ancien format, redemandé s'il a moi
 | 23 | `flash.sql` | table `flashs` (mot repéré, var1h, `detecte_le`, `publie_le`), lisible quand publié |
 | 24 | `saisons.sql` | saisons mensuelles : tables `saisons` (id `AAAA-MM`, numero, debut, fin heure de Paris, mode `gain`/`remise`, `cloturee`, `palmares` jsonb) et `resultats` (rang, nb, pct, valeur, depart, palier, meilleure position) ; `saison_courante`, `palier(rang)`, `distinctions()` (paliers de la dernière saison clôturée = avantages du mois), `_calcul_saison` (classés = ≥ 1 ordre dans la saison ; départ = 10 000, ou en mode `gain` la 1re valeur horaire du mois), `classement_saison(s)`, `trophees(j)`, `cloturer_saison(s)` (serveur : résultats, paliers, palmarès, saison suivante créée, **remise à 10 000** si la suivante est en mode `remise` : `ordres_auto` et `positions` vidés, `solde` = 10 000) ; saisons insérées : `2026-12` (n° 0, `gain`), `2027-01` (n° 1, `remise`) |
 | 25 | `serie.sql` | `pointer()` sans plafond : +50 pts par jour joué, tout le temps (remplace la version de `correctifs.sql`) |
+| 26 | `achats.sql` | **achats programmés** (2/12) : table `achats_prog` (mode `cours` sens `sous`/`dessus` + seuil, ou `moment` + `quand` ; `expire` = 7 jours au plus et fin de la saison en cours ; statut `attente`/`fait`/`annule`/`expire`/`echec`) ; `reserve_achats(uid)` ; `investir_pour(uid, t, montant)` (même corps que `investir` de `correctifs.sql`, **à garder identique**) ; **`investir` redéfini** (refuse de dépenser les points réservés) ; `programmer_achat`, `annuler_achat` (joueur) ; `executer_achats_prog()` (serveur, appelé par `alertes.py`) |
 | 10 | `familles.sql` | familles de mots (`variantes`, `familles`), synonymes admin (`admin_mot`, `admin_synonymes`), `recalculer_titre` ; contient une mise à jour ponctuelle des mots existants (rejouable sans effet : seuls les mots qui changent sont touchés) |
 | — | `reprise_trou.sql` | correction ponctuelle **faite** le 30/11 — ne jamais rejouer |
 | — | `reprise_ordres.sql` | ordres passés pendant le trou de presse recalculés au prix corrigé, **fait** le 30/11 — ne jamais rejouer |
@@ -253,6 +254,7 @@ Par quart d'heure (lot) : `d = 0,5^(1/240)` (le poids d'un article est divisé p
 - Minimum 10 points ; plusieurs achats sur un même mot possibles ; pas de plafond par mot ;
   pas de vente à découvert ; zéro frais.
 - Un mot en `attente` ne peut pas être investi.
+- Points réservés par des achats programmés : non dépensables (`investir` les déduit), mais comptés dans la valeur totale.
 
 ### 4.4 Admission d'un nouveau mot (`admettre`, `coter`)
 - Liste noire → refus. Aucun article en 30 jours → `attente`.
@@ -430,6 +432,13 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
 - Fiche titre : nom trop long → **défile doucement** d'un bout à l'autre au lieu d'être coupé (`defilerNom`, styles `.t-defil`, 2/12 ; perdus par erreur avec les vidéos puis remis le même jour) ; cours, variation, courbe 24 h / 48 h / 1 S / 1 M / 3 M / 1 AN, cases Presse / Joueurs
   (effet en direct) / Détenteurs, « Comment est calculé ce cours ? », « Dans la presse » (articles
   cliquables vers la source).
+- **Achats programmés** (2/12, décision d'Eddy après maquette) : fiche titre → « ⏱ Programmer un achat » (`programmerAchat`, volet) :
+  **🎯 À un cours** (« descend sous » / « dépasse », cours libre ou −10/−5/+5/+10 %) ou **🕐 À un moment** (raccourcis Ce soir 18 h,
+  Demain 8 h, Samedi 12 h, Lundi 8 h, ou « 📅 Choisir… » date et heure libres) ; montant 100–2 000 ; **points réservés** dès la programmation
+  (disponible = solde − réservé, `moi.reserve` ; la valeur totale les compte toujours) ; 7 jours au plus, jamais après la fin du mois ;
+  20 en attente au plus. Exécuté à la première mise à jour où la condition est remplie (prix d'achat du joueur, `prix_achat`), au cours
+  du moment ; notification « ⏱ Achat programmé fait / non passé / expiré » (`alertes.py`). Portefeuille → « ⏱ ACHATS PROGRAMMÉS »
+  (`vAchatsProg`, bouton Annuler) et « Disponible : X · Réservé : Y ». Expliqué dans les règles (« En pratique »).
 - Ordres : achat et vente sur un même écran (champ libre + montants rapides), revente automatique
   (seuil haut/bas, au choix **en %** de l'investi, **au cours du mot** ou **en valeur de la position en pts** — décision d'Eddy du 30/11), portefeuille dépliable par achat.
 - **Barre du bas** (1/12, décision d'Eddy : toujours visible une fois connecté, écrans d'ordre et de confirmation compris) :
