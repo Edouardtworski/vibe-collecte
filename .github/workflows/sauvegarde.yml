@@ -1,0 +1,38 @@
+name: STRILLO · Sauvegarde des joueurs (chaque nuit)
+
+on:
+  schedule:
+    - cron: "17 3 * * *"          # 3 h 17 UTC, chaque nuit
+  workflow_dispatch:
+
+permissions:
+  contents: write                 # release « sauvegardes »
+
+concurrency:
+  group: sauvegarde
+  cancel-in-progress: false
+
+jobs:
+  sauvegarde:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copier les tables des joueurs et les comptes
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python3 scripts/sauvegarde.py sauvegarde.json.gz
+      - name: Chiffrer (mot de passe = clé secrète Supabase) et déposer dans la release « sauvegardes »
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          f="sauvegarde-$(date -u +%F).json.gz.enc"
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in sauvegarde.json.gz -out "$f" -pass env:SUPABASE_SERVICE_KEY
+          gh release view sauvegardes >/dev/null 2>&1 || gh release create sauvegardes --title "Sauvegardes chiffrées des joueurs" --notes "Une sauvegarde par nuit, chiffrée (AES-256, mot de passe = clé secrète Supabase). 30 dernières gardées."
+          gh release upload sauvegardes "$f" --clobber
+          # garder les 30 plus récentes
+          gh api repos/${{ github.repository }}/releases/tags/sauvegardes -q '.assets | sort_by(.name) | reverse | .[30:] | .[].id' | while read id; do
+            gh api -X DELETE repos/${{ github.repository }}/releases/assets/$id; done
+          ls -l "$f"

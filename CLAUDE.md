@@ -147,6 +147,7 @@ GitHub Actions rss.yml ── scripts/rss.py ── release « rss » (veille RS
 | `donnees` | `lots.csv` (index : `ts, articles_fr`) + `titres-AAAA-MM-JJ.tsv.gz` (lot, source, url, titre) | fenêtre de collecte 30 j ; fichiers jamais effacés |
 | `archive` | un an de titres (`titres-*.tsv.gz`, 364 j rattrapés le 30/11/2026, ~286 Mo) + `complet.txt` | an glissant, complété chaque nuit depuis `donnees` |
 | `rss` | `rss-AAAA-MM-JJ.tsv.gz` (vu, publié, média, url, titre) | veille en cours |
+| `sauvegardes` | `sauvegarde-AAAA-MM-JJ.json.gz.enc` : tables des joueurs (joueurs, positions, ordres, reventes auto, présences, badges, réactions, messages, signalements, remarques, suivis, valeurs, notifications, abonnements, événements), liste noire, `titres`, `flashs` et comptes Auth ; **chiffré** AES-256 (`openssl enc -d -aes-256-cbc -pbkdf2 -pass` = clé secrète Supabase, qu'Eddy seul détient) car la release est publique ; `sauvegarde.yml` chaque nuit à 3 h 17 UTC (2/12 : l'offre gratuite Supabase n'a aucune sauvegarde) ; presse et courbes non copiées (reconstruites depuis l'archive) | 30 dernières nuits |
 
 `lots.csv` : `articles_fr` = nombre d'articles FR du lot ; **`00` = lot vérifié vide** (vraiment
 absent chez GDELT depuis plus de 6 h) ; `0` ancien format, redemandé s'il a moins de 2 jours.
@@ -595,6 +596,12 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
 Pris (bêta) : pas de ligues ni saisons ; chat général unique ; série 50 pts × 30 jours consécutifs ;
 pas de confirmation d'e-mail ; bonus joueurs visible mais non encaissable ; mots sensibles en attente +
 validation ; plafond par mot : non (liberté joueur) ; pas de remboursement quand un mot trouve peu d'articles (cas RSA-256 / FACTORISATION, 30/11) ; dépêches reprises : inchangées ; plancher progressif.
+
+Décisions d'Eddy du 2/12 après la 2e série d'avis (synthèse dans les documents de référence) :
+1. sauvegarde : **export chiffré chaque nuit** (`sauvegarde.yml` / `scripts/sauvegarde.py`, voir § 3.1), pas d'offre payante pour l'instant ;
+2. série de jours : **gardée à 50 pts** ; 3. **ligues privées = prochain gros chantier** ; 4. podcasts : **lecteur gardé tel quel** ;
+5. bonus joueurs : **gardé à ±10 %**, à revoir à la hausse s'il y a beaucoup de joueurs (il se dilue avec le nombre de joueurs actifs) ;
+6. plafond par mot : **non, rien ne change** ; 7. avocat : **plus tard** ; 8. **pas de gel** des nouveautés.
 
 Après la bêta / à faire :
 - historique RSS sur 31 jours par les plans de sites (sitemaps), puis recalcul (section 6) ;
