@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 02/12/2026 (groupes de presse comptés comme un seul site ; ajout d'un mot bien visible dans la recherche ; ajout automatique à 6 sites ; revente automatique à une date ; « Ça monte » réservé aux mots vus par ≥ 3 grands médias ; Paris Match, actu.fr et suppléments magazine passés en rang 3 ; achat programmé depuis l'écran d'achat ; Marché allégé + « premier pas » du nouveau joueur ; revue : onglets Lire / Écouter, journaux radio ; FLASH en retard ; bouton La Revue).
+Dernière mise à jour : 02/12/2026 (mots auto liés à la justice ou au terrorisme en attente ; groupes de presse comptés comme un seul site ; ajout d'un mot bien visible dans la recherche ; ajout automatique à 6 sites ; revente automatique à une date ; « Ça monte » réservé aux mots vus par ≥ 3 grands médias ; Paris Match, actu.fr et suppléments magazine passés en rang 3 ; achat programmé depuis l'écran d'achat ; Marché allégé + « premier pas » du nouveau joueur ; revue : onglets Lire / Écouter, journaux radio ; FLASH en retard ; bouton La Revue).
 
 ---
 
@@ -279,6 +279,9 @@ Par quart d'heure (lot) : `d = 0,5^(1/240)` (le poids d'un article est divisé p
   des 24 h (`presse.titre`), repère les noms propres / sigles en capitales (sans prénoms seuls, médias, départements,
   régions, mots génériques — listes `EXCLUS`, `PRENOMS`), cités par **≥ 6 sites** en 24 h (8 jusqu'au 2/12 ; décision d'Eddy : plus de noms connus cotés d'office) et **≥ 2 ×** leur moyenne de sites
   par jour des 6 jours d'avant ; `coter_auto` (même admission qu'un mot de joueur, `titres.auto = true`, `cree_par` vide).
+  **Drame, justice, terrorisme** (2/12, cas SALAH ABDESLAM coté automatiquement pendant son procès ; retiré + liste noire) :
+  si ≥ 25 % des titres des 24 h qui citent le nom contiennent un mot de `DRAME_AUTO` (drame, justice, terrorisme), le mot part
+  **en attente** de validation (motif « Ajout automatique : N % … »).
   Garde-fou technique : 60 mots par passage. Admin → « Mots ajoutés automatiquement · 7 jours » (sans les ajouts en masse,
   `titres.en_masse`, décision d'Eddy du 1/12) : **Retirer** (statut
   `refuse`, sans liste noire ; impossible si un joueur le détient). Liste ponctuelle validée par l'admin :

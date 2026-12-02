@@ -191,7 +191,14 @@ def automatique(sb):
         avant = sites_avant(sb, norm(c), maintenant - timedelta(days=7), maintenant - timedelta(days=1))
         if avant and n < HAUSSE * avant:
             continue                                  # déjà très présent : ne monte pas
-        etat, t = coter(sb, c)
+        # 2/12 (cas SALAH ABDESLAM, coté automatiquement pendant son procès) : un nom souvent cité avec des mots de drame,
+        # de justice ou de terrorisme dans les titres des 24 h part en attente de validation au lieu d'être coté
+        nc = norm(c)
+        ts = [norm(t) for _, _, t in titres if t and nc in norm(t)]
+        part = sum(1 for x in ts if any(d in x for d in DRAME_AUTO)) / len(ts) if ts else 0
+        motif = f"Ajout automatique : {round(part * 100)} % des titres des 24 h parlent de drame, de justice ou de terrorisme" \
+            if part >= 0.25 else None
+        etat, t = coter(sb, c, attente=motif)
         if etat in ("actif", "attente"):
             faits += 1
             ajoutes.append(f"{t} ({etat}, {n} sites)")
@@ -202,6 +209,10 @@ GOOGLE = "https://news.google.com/rss/search?q=%22{q}%22+when:30d&hl=fr&gl=FR&ce
 DRAME_JUSTICE = [" " + x + " " for x in ("mort morts morte tue tuee deces victime victimes meurtre assassinat attentat viol agression "
                  "suicide noyade feminicide drame tragedie poignarde abattu enlevement proces accuse accusee condamne condamnee "
                  "garde a vue assises meurtrier prison detenu suspect interpelle crime homicide disparu disparue").split()]
+DRAME_AUTO = DRAME_JUSTICE + [" " + x + " " for x in (
+    "terroriste terroristes terrorisme djihadiste djihadistes jihadiste jihadistes attentats tueur tueurs perpetuite "
+    "tribunal juge juges jugement condamnation condamnes peine mis en examen detention prisonnier evasion braquage "
+    "trafic trafiquant narcotrafiquant gang fusillade").split()]
 
 
 def verifier(sb):
