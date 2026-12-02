@@ -36,8 +36,44 @@ body.sans-nav .app{padding-bottom:env(safe-area-inset-bottom,0px)}
 .ecran{display:flex;flex-direction:column;flex:1 1 auto;width:100%;max-width:480px;margin:0 auto}
 .m-grille{display:flex;flex-direction:column;gap:12px}
 .z-tops .rub:first-child,.z-fil .rub:first-child{padding-top:8px}
-.m-grille .tuile:nth-child(n+10){display:none}
 .majb{width:100%}
+/* Marché allégé + premier pas (2/12, décision d'Eddy) */
+.tete .m-d{display:flex;align-items:center;gap:8px}
+.m-maj{font-family:var(--mono);font-size:10.5px;color:var(--gris2);white-space:nowrap}
+.m-maj b{font-weight:600;color:var(--gris);font-variant-numeric:tabular-nums}
+.carte-noire.m-compact{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 18px}
+.m-compact .gros{font-size:26px}
+.m-c-d{text-align:right;font-family:var(--mono);font-size:11px;color:var(--gris2);line-height:1.55}
+.m-c-d #m-perf{font-size:13px;font-weight:600}
+.m-rangee{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.m-filtre{margin-left:auto;border:0;background:none;font:600 13px var(--texte);color:var(--violet);padding:6px 2px}
+.m-filtre .ch{background:var(--violet);color:#fff;border-radius:999px;padding:2px 8px;margin-right:5px;font-size:11px}
+.m-loin{display:block;width:100%;border:0;background:none;font:600 13px var(--texte);color:var(--violet);padding:10px 4px}
+.m-bravo{display:flex;gap:10px;align-items:flex-start;background:#E7F8EE;border:1px solid #BCE8CF;border-radius:16px;padding:12px 14px;font-size:13.5px;line-height:1.45;margin-bottom:10px}
+.m-bravo button{margin-left:auto;border:0;background:none;font-size:16px;color:var(--gris)}
+.pas{background:#191523;color:#F1EEF8;border-radius:22px;padding:16px 16px 18px}
+.pas .pp-b{display:flex;gap:6px;margin-bottom:10px}
+.pas .pp-b i{flex:1;height:4px;border-radius:4px;background:#3A3350}
+.pas .pp-b i.on{background:var(--lime)}
+.pas .pp-e{color:var(--lime)}
+.pas h3{font-family:var(--titre);font-weight:800;font-size:21px;line-height:1.15;margin:3px 0 6px;text-wrap:balance}
+.pas p{margin:0 0 10px;font-size:13.5px;line-height:1.45;color:#CFC9DD}
+.pas p b{color:#fff}
+.pas .pp-p{display:flex;gap:10px;align-items:center;background:var(--encre2);border-radius:14px;padding:10px 11px;margin-top:8px}
+.pas .pp-p .t{flex:1;min-width:0;border:0;background:none;color:inherit;font:inherit;text-align:left;padding:0}
+.pas .pp-p .t b{font-size:14.5px}
+.pas .pp-p small{display:block;font-size:12px;color:var(--gris2);line-height:1.35;margin-top:3px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.pas .pp-v{font-family:var(--mono);font-size:11.5px;font-weight:600}
+.pas .pp-go{border:0;background:var(--lime);color:#191523;font:700 12.5px var(--texte);border-radius:999px;padding:8px 12px;white-space:nowrap}
+.pas .pp-pos{display:flex;justify-content:space-between;gap:10px;background:var(--encre2);border-radius:12px;padding:10px 12px;font-family:var(--mono);font-size:13px;font-weight:600;margin-bottom:7px}
+.pas .pp-ch{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.pas .pp-ch button{border:0;background:#3A3350;color:#F1EEF8;font:700 12.5px var(--texte);border-radius:999px;padding:8px 12px}
+.pas .pp-t{font-family:var(--titre);font-weight:800;font-size:26px;font-variant-numeric:tabular-nums}
+.pas .pp-btn{display:block;text-align:center;background:var(--lime);color:#191523;font-weight:700;font-size:14px;border-radius:999px;padding:11px;margin-top:4px}
+.pas .pp-aide{font-size:12.5px;color:var(--gris2);margin-top:10px}
+.pas .pp-aide a{color:#F1EEF8;text-decoration:underline}
+@media (max-width:1039px){#e-marche .ftabs,#e-marche #m-fil{display:none}}
+@media (min-width:1040px){.l-ong .l-direct{display:none}}
 .pad{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 
 /* Bandeau des unes */
@@ -738,32 +774,32 @@ body.sombre .majb b{color:var(--lime)}
   <section class="ecran pad" id="e-marche" hidden>
     <div class="tete">
       <a class="logo" href="#marche" aria-label="STRILLO, marché"><svg class="logo-page" viewBox="0 0 120 120" aria-hidden="true"><path d="M22 0 H80 L120 40 V98 a22 22 0 0 1 -22 22 H22 a22 22 0 0 1 -22 -22 V22 a22 22 0 0 1 22 -22 Z" fill="#191523"/><path d="M80 0 L120 40 H88 a8 8 0 0 1 -8 -8 Z" fill="#D9F24B"/><path d="M73 40 C66 31 44 30 39 42 C33 56 75 56 75 75 C75 93 45 97 35 85" fill="none" stroke="#FAF8F3" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></svg><span>STRILLO</span><svg class="logo-cri" viewBox="0 0 54 70" aria-hidden="true"><path d="M6 40 L30 22 M10 58 L46 50 M4 22 L20 4" fill="none" stroke="#6D4AFF" stroke-width="10" stroke-linecap="round"/></svg></a>
-      <span class="puce">BÊTA</span>
+      <div class="m-d"><span class="m-maj" role="timer" aria-live="off">màj dans <b id="m-maj-t">--:--</b></span><span class="puce">BÊTA</span></div>
     </div>
     <div class="m-grille">
     <div class="z-cherche"><a href="#recherche" class="champ" style="padding:11px 16px" aria-label="Ouvrir la recherche de titres">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6A6477" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>
       <span style="font-size:14.5px;color:var(--gris)">Un nom, un événement, un mot…</span>
     </a><div class="tendances" id="m-tendances"></div></div>
-    <a href="#portefeuille" class="carte-noire z-carte" style="display:block">
-      <div class="etiq">MON PORTEFEUILLE · VALEUR TOTALE</div>
-      <div style="display:flex;align-items:baseline;gap:10px;margin-top:4px;flex-wrap:wrap"><div class="gros" id="m-total">—</div><div id="m-perf" style="font-family:var(--mono);font-size:13px;font-weight:600;color:var(--lime)"></div></div>
-      <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-family:var(--mono);font-size:11px;color:var(--gris2)">
-        <span>En jeu : <span id="m-jeu" style="color:#F1EEF8"></span></span>
-        <span>Disponible : <span id="m-dispo" style="color:#F1EEF8"></span></span>
-        <span>Positions : <span id="m-nb" style="color:#F1EEF8"></span></span>
-      </div>
-      <div style="display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-top:6px"><div id="m-rang" style="font-family:var(--mono);font-size:11px;color:var(--gris2)"></div><div id="m-serie" style="font-family:var(--mono);font-size:11px;color:#D9F24B"></div></div>
-    </a>
+    <div class="z-carte">
+      <div class="m-bravo" id="m-bravo" hidden>🎉 <span><b>Bravo, tu sais jouer !</b> Investis sur d'autres mots, et reviens chaque jour : +50 pts par jour joué.</span><button type="button" id="m-bravo-x" aria-label="Fermer">✕</button></div>
+      <div class="pas" id="m-debut" hidden></div>
+      <a href="#portefeuille" class="carte-noire m-compact" id="m-carte">
+        <div><div class="etiq">MON PORTEFEUILLE</div><div class="gros" id="m-total">—</div></div>
+        <div class="m-c-d"><div id="m-perf"></div><div id="m-rang"></div><div id="m-serie" style="color:#D9F24B"></div></div>
+      </a>
+    </div>
     <div class="z-tops">
-    <div class="periode" role="group" aria-label="Classement affiché"><button type="button" data-vue="plus" aria-pressed="true">Les + cotés</button><button type="button" data-vue="top" aria-pressed="false">Top</button><button type="button" data-vue="flop" aria-pressed="false">Flop</button></div>
-    <div class="periode" id="m-per" role="group" aria-label="Période des variations" style="margin-left:6px"><button type="button" data-per="6h" aria-pressed="false">6 h</button><button type="button" data-per="24h" aria-pressed="true">24 h</button></div>
-    <div class="cats" role="group" aria-label="Catégorie"></div>
-    <div id="m-plus"><div class="rub">LES + COTÉS · CE QUI OCCUPE LA PRESSE</div><div class="plusc" id="m-plus-l"></div><p class="plusc-note">Le cours suit la place du mot dans la presse, les articles récents pesant le plus (le poids d'un article est divisé par 2 tous les 2,5 jours) : c'est surtout la dernière semaine.</p></div>
+    <div class="m-rangee"><div class="periode" role="group" aria-label="Classement affiché"><button type="button" data-vue="plus" aria-pressed="true">Les + cotés</button><button type="button" data-vue="top" aria-pressed="false">Top</button><button type="button" data-vue="flop" aria-pressed="false">Flop</button></div>
+    <div class="periode" id="m-per" role="group" aria-label="Période des variations"><button type="button" data-per="6h" aria-pressed="false">6 h</button><button type="button" data-per="24h" aria-pressed="true">24 h</button></div>
+    <button type="button" class="m-filtre" id="m-filtre" hidden aria-expanded="false"></button></div>
+    <div class="cats" id="m-cats" role="group" aria-label="Catégorie"></div>
+    <div id="m-plus"><div class="rub">LES + COTÉS · CE QUI OCCUPE LA PRESSE</div><div class="plusc" id="m-plus-l"></div><button type="button" class="m-loin" id="m-plus-loin" hidden></button><p class="plusc-note" id="m-plus-note">Le cours suit la place du mot dans la presse, les articles récents pesant le plus (le poids d'un article est divisé par 2 tous les 2,5 jours) : c'est surtout la dernière semaine.</p></div>
     <div class="rub mtop">TOP TENDANCE · ÇA MONTE · <span class="lper">24 H</span></div>
     <div class="tuiles mtop" id="m-monte"></div>
     <div class="rub rouge mflop">FLOP TENDANCE · ÇA RETOMBE · <span class="lper">24 H</span></div>
     <div class="tuiles mflop" id="m-retombe"></div>
+    <button type="button" class="m-loin" id="m-t-loin" hidden></button>
     <div class="z-chat-c" id="z-chat-c"><div class="rub">💬 CHAT</div></div>
     </div>
     <div class="z-cote"><div class="cote"><h3>📰 À LA UNE</h3><div class="sous">Les articles derrière les mots qui bougent</div><div id="m-une"></div></div>
@@ -947,7 +983,7 @@ body.sombre .majb b{color:var(--lime)}
       <div><div style="font-family:var(--titre);font-weight:800;font-size:24px">Classement</div><div class="sous" id="l-info"></div></div>
       <span class="puce">BÊTA</span>
     </div>
-    <div class="l-ong" role="tablist" aria-label="Classements"><button type="button" role="tab" data-lv="saison">Saison</button><button type="button" role="tab" data-lv="general">Général</button><button type="button" role="tab" data-lv="palmares">Palmarès</button></div>
+    <div class="l-ong" role="tablist" aria-label="Classements"><button type="button" role="tab" data-lv="saison">Saison</button><button type="button" role="tab" data-lv="general">Général</button><button type="button" role="tab" data-lv="palmares">Palmarès</button><button type="button" role="tab" data-lv="direct" class="l-direct">● En direct</button></div>
     <div id="l-vue"></div>
     <div class="liste" id="l-liste" style="gap:7px"></div>
     <button type="button" id="l-inviter" style="margin-top:14px;width:100%;border:1.5px dashed var(--violet);background:transparent;border-radius:16px;padding:12px 16px;display:flex;align-items:center;gap:12px;text-align:left">
@@ -1201,7 +1237,7 @@ function afficher() {
   $('nav').hidden = !nav; document.body.classList.toggle('sans-nav', !nav);
   const onglet = e === 'recherche' || e === 'titre' || e === 'ordre' || e === 'confirm' ? 'marche' : e === 'joueur' ? 'ligue' : e === 'calcul' || e === 'admin' ? 'compte' : e;
   document.querySelectorAll('nav.onglets a').forEach(a => a.setAttribute('aria-current', a.dataset.o === onglet ? 'page' : 'false'));
-  $('bande').hidden = !moi; $('majb').hidden = !moi; if (moi) requestAnimationFrame(ajusterBande);
+  $('bande').hidden = !moi; $('majb').hidden = !moi || e === 'marche';   // Marché : petit compte à rebours à côté du logo (2/12) if (moi) requestAnimationFrame(ajusterBande);
   document.body.classList.toggle('rv-calme', e === 'revue');   // revue : pas de bandeau des cours ni de FLASH (ton journal)
   document.querySelector('meta[name=theme-color]').content = ECRANS_SOMBRES.includes(e) ? '#191523' : '#FAF8F3';
   if (afficher.dernier !== e) window.scrollTo(0, 0);
@@ -1286,6 +1322,7 @@ async function charger() {
   suivis = su && !su.error ? su.data || [] : [];
   if (au?.error) { const v = await sb.from('ordres_auto').select('titre, haut, bas'); au.data = v.data; }
   if (c.error || p.error) return dire('Connexion au jeu impossible pour le moment.');
+  saisonRang = null;
   cotes = c.data; porte = p.data; ordres = o.data || []; classement = l.data || []; autos = au?.data || [];
   moi.pseudo = j.data?.pseudo; moi.solde = Number(j.data?.solde ?? 0); moi.avatar = j.data?.avatar; moi.cree_le = j.data?.cree_le; moi.masque = !!j.data?.masque; moi.admin = !!j.data?.admin;
   $('n-av').innerHTML = avatar(moi.avatar, moi.pseudo);
@@ -1313,7 +1350,7 @@ function pointerJour() {
 }
 function majSerie() {
   const n = moi?.serie || 0;
-  $('m-serie').textContent = n >= 2 ? `🔥 Série : ${n} jours` : n === 1 ? '🔥 Reviens demain pour lancer ta série' : '';
+  $('m-serie').textContent = n >= 2 ? `🔥 Série : ${n} jours` : '';
 }
 
 // ───── Flash : un mot qui s'est envolé (1/12, décision d'Eddy : plus rare et en retard, table flashs, scripts/flash.py) ─────
@@ -1323,7 +1360,7 @@ async function majFlash() {
   let r = {}; try { r = await sb.from('flashs').select('id,titre,var1h,detecte_le').gt('publie_le', new Date(Date.now() - 3600e3).toISOString()).order('publie_le', {ascending: false}).limit(1); } catch (e) {}
   const f = (r && r.data || [])[0];
   let ferme = ''; try { ferme = localStorage.getItem('strillo-flash') || ''; } catch (e) {}
-  if (!f || ferme === String(f.id) || ecranCourant() === 'connexion') { el.hidden = true; return; }
+  if (!f || ferme === String(f.id) || ecranCourant() === 'connexion' || etapePas()) { el.hidden = true; return; }   // pas de FLASH avant le premier ordre (2/12)
   const min = Math.max(30, Math.round((Date.now() - new Date(f.detecte_le)) / 60e3 / 5) * 5);
   el.hidden = false; el.dataset.t = f.titre; el.dataset.k = String(f.id);
   $('flash-t').innerHTML = `<b>${esc(nom(f.titre))}</b> s'est envolé de ${pct(Number(f.var1h))} en 1 h · il y a ${min} min`;
@@ -1471,12 +1508,12 @@ function tops() {
 document.addEventListener('click', e => {
   const c = e.target.closest('[data-cat]'); if (!c) return;
   categorie = c.dataset.cat; try { localStorage.setItem('strillo-cat', categorie); } catch (er) {}
-  afficher();
+  plusLoin = false; filtreOuvert = false; afficher();
 });
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-vue]'); if (!b) return;
   vue = b.dataset.vue; try { localStorage.setItem('strillo-vue', vue); } catch (er) {}
-  afficher();
+  plusLoin = false; afficher();
 });
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-per]'); if (!b) return;
@@ -1730,30 +1767,134 @@ function revueReglages() {
   peindre(); document.body.appendChild(fond);
 }
 
+// Marché allégé (2/12, décision d'Eddy) : carte du portefeuille sur une ligne, 5 mots (10 sur grand écran) puis « Voir les 10 »,
+// fil des ordres dans Classement › En direct sous 1040 px, catégories derrière « Filtrer » pendant le premier pas.
+const M1040 = matchMedia('(min-width:1040px)');
+let plusLoin = false, filtreOuvert = false, saisonRang = null;
 async function vMarche() {
   majTendances(); majPointRevue();
+  const ep = etapePas(); majPas(ep);
   $('m-total').textContent = fmt(moi.total) + ' pts';
-  $('m-jeu').textContent = fmt(moi.valeur); $('m-dispo').textContent = fmt(moi.solde); $('m-nb').textContent = porte.length;
-  const g = moi.total / DEPART - 1; $('m-perf').textContent = pct(g) + ' depuis le départ'; $('m-perf').style.color = g >= 0 ? 'var(--lime)' : 'var(--down2)';
-  const rang = classement.findIndex(x => x.pseudo === moi.pseudo) + 1;
-  $('m-rang').textContent = rang ? `Classement : ${rang}${rang === 1 ? 'er' : 'e'} sur ${classement.length}` : '';
+  const g = moi.total / DEPART - 1; $('m-perf').textContent = pct(g); $('m-perf').style.color = g >= 0 ? 'var(--lime)' : 'var(--down2)';
+  majRangSaison();
   majPeriode();
+  const lab = (CATS.find(x => x[0] === categorie) || [0, ''])[1];
+  $('m-filtre').innerHTML = (categorie !== 'tout' ? `<span class="ch">${esc(lab)}</span>` : '') + `Filtrer ${filtreOuvert ? '▴' : '▾'}`;
+  $('m-filtre').setAttribute('aria-expanded', filtreOuvert);
+  $('m-cats').hidden = !!ep && !filtreOuvert;
   const {top, flop} = tops();
   document.querySelectorAll('[data-vue]').forEach(b => b.setAttribute('aria-pressed', b.dataset.vue === vue));
   $('m-plus').hidden = vue !== 'plus'; $('m-per').hidden = vue === 'plus';
   document.querySelectorAll('#e-marche .mtop').forEach(x => x.hidden = vue !== 'top');
   document.querySelectorAll('#e-marche .mflop').forEach(x => x.hidden = vue !== 'flop');
+  const loin = (n, total, base) => {
+    if (total <= base) return '';
+    return plusLoin ? 'Voir moins ‹' : categorie === 'tout' ? `Voir les ${Math.min(total, n)} ›` : `Voir tous les mots ${lab.toLowerCase()} ›`;
+  };
   {
-    const l = cotes.filter(c => !c.sensible && c.prix != null && (categorie === 'tout' || c.cat === categorie))
-      .sort((a, b) => b.prix - a.prix).slice(0, 10);
+    const tous = cotes.filter(c => !c.sensible && c.prix != null && (categorie === 'tout' || c.cat === categorie)).sort((a, b) => b.prix - a.prix);
+    const base = M1040.matches ? 10 : 5, n = categorie === 'tout' ? 10 : 40;
+    const l = tous.slice(0, plusLoin ? n : base);
     const max = l.length ? l[0].prix : 1;
     $('m-plus-l').innerHTML = l.map((c, i) => `<button type="button" class="pc-l${porte.some(p => p.titre === c.titre) ? ' det' : ''}" data-t="${esc(c.titre)}"><span class="pc-r">${i + 1}</span><span class="pc-n">${esc(nom(c.titre))}<div class="pc-b"><i style="width:${Math.max(3, Math.round(c.prix / max * 100))}%"></i></div></span><span class="pc-c">${fmt(c.prix)}</span><span class="pc-v ${cls(c.var24h)}">${c.var24h == null ? '' : pct(c.var24h)}</span><span class="pinv" role="button" tabindex="0" aria-label="Investir sur ${esc(nom(c.titre))}" data-inv="${esc(c.titre)}">+</span></button>`).join('') || vide();
     $('m-plus-l').querySelectorAll('[data-t]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.t)); brancherInv($('m-plus-l'));
+    const t = loin(n, Math.min(tous.length, n), base); $('m-plus-loin').textContent = t; $('m-plus-loin').hidden = !t;
+    $('m-plus-note').hidden = !plusLoin && !M1040.matches;
   }
-  $('m-monte').innerHTML = top.slice(0, 12).map(tuile).join('') || vide();
-  $('m-retombe').innerHTML = flop.slice(0, 12).map(tuile).join('') || vide();
-  brancher($('m-monte')); brancher($('m-retombe'));
-  fil();
+  {
+    const base = M1040.matches ? 12 : 6, n = categorie === 'tout' ? 12 : 30, l = vue === 'flop' ? flop : top;
+    $('m-monte').innerHTML = top.slice(0, plusLoin && vue === 'top' ? n : base).map(tuile).join('') || vide();
+    $('m-retombe').innerHTML = flop.slice(0, plusLoin && vue === 'flop' ? n : base).map(tuile).join('') || vide();
+    brancher($('m-monte')); brancher($('m-retombe'));
+    const t = vue === 'plus' ? '' : loin(n, Math.min(l.length, n), base); $('m-t-loin').textContent = t; $('m-t-loin').hidden = !t;
+  }
+  if (M1040.matches) fil();
+}
+$('m-plus-loin').onclick = $('m-t-loin').onclick = () => { plusLoin = !plusLoin; vMarche(); };
+$('m-filtre').onclick = () => { filtreOuvert = !filtreOuvert; vMarche(); };
+M1040.addEventListener?.('change', () => { if (moi && ecranCourant() === 'marche') vMarche(); if (moi && ecranCourant() === 'ligue' && lVue === 'direct') { lVue = 'saison'; vLigue(); } });
+// rang dans la saison en cours (sinon au classement général), relu au plus toutes les 2 min
+async function majRangSaison() {
+  const ecrire = () => { const r = saisonRang;
+    if (r && r.rang) $('m-rang').textContent = `${r.rang}${r.rang === 1 ? 'er' : 'e'} / ${r.nb} · saison`;
+    else { const k = classement.findIndex(x => x.pseudo === moi.pseudo) + 1; $('m-rang').textContent = k ? `${k}${k === 1 ? 'er' : 'e'} / ${classement.length} · général` : ''; } };
+  ecrire();
+  if (saisonRang && Date.now() - saisonRang.le < 120e3) return;
+  const r = await sb.rpc('classement_saison'); if (r.error) return;
+  const x = (r.data || []).find(y => y.jid === moi.id);
+  saisonRang = {le: Date.now(), rang: x?.rang, nb: x?.nb}; ecrire();
+}
+
+// ───── Premier pas (2/12, décision d'Eddy) : guide en 3 étapes pour un joueur qui n'a encore passé aucun ordre ─────
+// 1 · investir sur un ou plusieurs mots ; 2 · attendre la mise à jour des cours ; 3 · aller voir son rang (Classement).
+// État gardé dans le téléphone (strillo-pas-<id>) : « e1 », puis {maj} (heure des cours au premier ordre), « bravo », « fini ».
+// Un joueur qui a déjà des ordres sans état enregistré (ancien joueur, autre appareil) ne le voit jamais.
+const pasCle = () => 'strillo-pas-' + moi.id;
+function pasLire() { try { return localStorage.getItem(pasCle()); } catch (e) { return null; } }
+function pasEcrire(v) { try { localStorage.setItem(pasCle(), v); } catch (e) {} }
+function etapePas() {
+  if (!moi) return 0;
+  const v = pasLire();
+  if (v === 'fini' || v === 'bravo') return 0;
+  if (!v) { if (ordres.length) { pasEcrire('fini'); return 0; } pasEcrire('e1'); return 1; }
+  if (v === 'e1') { if (!ordres.length) return 1; pasEcrire(JSON.stringify({maj: majCotes()})); return 2; }
+  let o = {}; try { o = JSON.parse(v); } catch (e) {}
+  return o.maj && majCotes() > o.maj ? 3 : 2;
+}
+function finirPas() { if (etapePas() !== 3) return; pasEcrire('bravo'); dire('🎉 Premier pas terminé ! Ton Marché est maintenant complet.'); }
+$('m-bravo-x').onclick = () => { pasEcrire('fini'); $('m-bravo').hidden = true; };
+// 3 mots proposés : en hausse sur 24 h, ≥ 5 mentions, non sensibles, sujets légers d'abord, 3 catégories différentes,
+// sans article de drame ni de justice (même filtre que le mot du jour de l'accueil) ; une ligne = titre de son meilleur article
+let pasProps = null;
+async function propsPas() {
+  if (pasProps && Date.now() - pasProps.le < 30 * 60e3) return pasProps.l;
+  const LEGERS = ['sport', 'culture', 'tech', 'entreprises'];
+  const DRAME = /proc[eè]s|condamn|terror|apologie|prison|tribunal|justice|enqu[eê]te|garde à vue|police|mort|tu[ée]|meurtr|viol|attentat|guerre|bombard|accident|d[ée]c[eè]s|agress|victime|drame|incendie|fusillade|bless|otage|crash|suicide/i;
+  const cand = cotes.filter(c => !c.sensible && c.prix != null && Number(c.var24h) > 0 && (c.mentions24h ?? 0) >= 5)
+    .sort((a, b) => (LEGERS.includes(b.cat) - LEGERS.includes(a.cat)) || (b.mentions24h * (1 + Math.min(3, b.var24h))) - (a.mentions24h * (1 + Math.min(3, a.var24h))));
+  const l = [], cats = new Set(); let essais = 0;
+  for (const c of cand) {
+    if (l.length >= 3 || essais >= 10) break;
+    if (cats.has(c.cat)) continue;
+    essais++;
+    const r = await sb.rpc('pourquoi', {t: c.titre}); const a = r.data || [];
+    if (!a.length || a.some(x => DRAME.test(x.titre || ''))) continue;
+    l.push({c, a: a[0].titre || ''}); cats.add(c.cat);
+  }
+  pasProps = {le: Date.now(), l};
+  return l;
+}
+async function majPas(e) {
+  const z = $('m-debut');
+  $('m-carte').hidden = !!e; z.hidden = !e; $('m-filtre').hidden = !e;
+  $('m-bravo').hidden = pasLire() !== 'bravo';
+  if (!e) return;
+  const tete = `<div class="pp-b">${[1, 2, 3].map(k => `<i class="${k <= e ? 'on' : ''}"></i>`).join('')}</div><div class="etiq pp-e">TON PREMIER PAS · ${e} / 3</div>`;
+  const coul = v => `style="color:${v >= 0 ? 'var(--up2)' : 'var(--down2)'}"`;
+  if (!z.innerHTML) z.innerHTML = tete + '<h3>Choisis des mots qui font l\'actu</h3>';
+  if (e === 1) {
+    const props = await propsPas();
+    z.innerHTML = tete + `<h3>Choisis des mots qui font l'actu</h3><p>Tu as <b>${fmt(moi.solde)} pts</b> à répartir sur <b>autant de mots que tu veux</b>. Si la presse parle de plus en plus d'un mot, il prend de la valeur. Commence par 500 pts sur un premier mot.</p>`
+      + props.map(p => `<div class="pp-p"><button type="button" class="t" data-pt="${esc(p.c.titre)}"><b>${esc(nom(p.c.titre))}</b> <span class="pp-v" ${coul(p.c.var24h)}>${pct(p.c.var24h)}</span><small>${esc(p.a)}</small></button><button type="button" class="pp-go" data-inv="${esc(p.c.titre)}">Investir 500</button></div>`).join('')
+      + `<div class="pp-aide">Ou cherche ton propre mot juste en dessous · <a href="#calcul">Comment ça marche ?</a></div>`;
+  } else if (e === 2) {
+    const props = await propsPas();
+    const autres = props.map(p => p.c).concat(cotes.filter(c => !c.sensible && c.prix != null).sort((a, b) => b.prix - a.prix).slice(0, 6))
+      .filter((c, i, t) => !porte.some(p => p.titre === c.titre) && t.findIndex(x => x.titre === c.titre) === i).slice(0, 3);
+    z.innerHTML = tete + `<h3>C'est investi ! Maintenant, la presse décide.</h3>`
+      + porte.map(p => `<div class="pp-pos"><span>${esc(nom(p.titre))}</span><span>${fmt(p.investi)} pts</span></div>`).join('')
+      + `<p style="margin-top:10px">Il te reste <b>${fmt(moi.solde)} pts</b>. Ajoute d'autres mots pour répartir tes chances : si l'un baisse, un autre peut monter.</p>`
+      + (autres.length && moi.solde >= 10 ? `<div class="pp-ch">${autres.map(c => `<button type="button" data-inv="${esc(c.titre)}">+ ${esc(nom(c.titre))}</button>`).join('')}</div>` : '')
+      + `<p>Les cours sont mis à jour <b>toutes les 15 minutes</b>, selon la place du mot dans la presse. Reviens tout à l'heure pour voir s'ils ont bougé.</p><div class="etiq">PROCHAINE MISE À JOUR</div><div class="pp-t" id="pp-t">${$('m-maj-t').textContent}</div>`;
+  } else {
+    const G = porte.reduce((a, p) => a + Number(p.valeur) - Number(p.investi), 0);
+    z.innerHTML = tete + `<h3>${Math.abs(G) < 1 ? 'Première mise à jour passée !' : `Tes mots ont bougé : ${G >= 0 ? '+' : '−'}${fmt(Math.abs(G))} pts`}</h3>`
+      + porte.map(p => `<div class="pp-pos"><span>${esc(nom(p.titre))}</span><span ${coul(Number(p.valeur) - Number(p.investi))}>${fmt(p.valeur)} pts</span></div>`).join('')
+      + `<p style="margin-top:10px">Ce mois-ci, tout le monde est classé sur son <b>% de gain</b>. Les meilleurs gagnent un trophée et un titre sur leur profil. Va voir où tu en es.</p><a href="#ligue" class="pp-btn" id="pp-rang">🏆 Voir mon rang dans la saison</a>`;
+    $('pp-rang').onclick = () => { lVue = 'saison'; try { localStorage.setItem('strillo-lvue', 'saison'); } catch (er) {} };
+  }
+  z.querySelectorAll('[data-pt]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.pt));
+  brancherInv(z);
 }
 
 // ───── Fil en direct des derniers ordres ─────
@@ -1765,10 +1906,11 @@ function ilya(d) {
 }
 async function fil(anime) {
   const r = await sb.rpc('fil_ordres', {n: 15});
-  if (r.error || ecranCourant() !== 'marche') return;
-  if (!r.data.length) { $('m-fil').innerHTML = '<div class="vide">Aucun ordre pour l\'instant. Sois le premier à investir !</div>'; filVus = new Set(); return; }
+  const z = ecranCourant() === 'ligue' && lVue === 'direct' ? $('l-fil') : ecranCourant() === 'marche' ? $('m-fil') : null;   // Classement › En direct (2/12)
+  if (r.error || !z) return;
+  if (!r.data.length) { z.innerHTML = '<div class="vide">Aucun ordre pour l\'instant. Sois le premier à investir !</div>'; filVus = new Set(); return; }
   const cle = o => o.cree_le + o.pseudo + o.titre;
-  $('m-fil').innerHTML = r.data.map(o => {
+  z.innerHTML = r.data.map(o => {
     const neuf = anime && filVus && !filVus.has(cle(o)), moiMeme = o.pseudo === moi.pseudo;
     const inv = o.sens === 'investir';
     const reacs = ['🔥', '👏', '😬'].map(e => { const k = o.reactions?.[e] || 0;
@@ -1777,13 +1919,13 @@ async function fil(anime) {
   }).join('');
   const nouveaux = anime && filVus && r.data.some(o => !filVus.has(cle(o)));
   filVus = new Set(r.data.map(cle));
-  $('m-fil').querySelectorAll('.evt-go').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.t));
-  $('m-fil').querySelectorAll('[data-r]').forEach(b => b.onclick = async () => {
+  z.querySelectorAll('.evt-go').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.t));
+  z.querySelectorAll('[data-r]').forEach(b => b.onclick = async () => {
     const x = await sb.rpc('reagir', {o: Number(b.dataset.o), e: b.dataset.r}); if (x.error) dire(x.error.message); fil();
   });
   if (nouveaux) charger();          // un ordre vient de passer : les cours ont bougé (bonus joueurs en direct)
 }
-setInterval(() => { if (moi && ecranCourant() === 'marche' && !document.hidden) fil(true); }, 30000);
+setInterval(() => { if (moi && !document.hidden && ((ecranCourant() === 'marche' && M1040.matches) || (ecranCourant() === 'ligue' && lVue === 'direct'))) fil(true); }, 30000);
 
 // ───── Chat général ─────
 let ongletFil = 'ordres', chatMsgs = [], chatVu = 0, chatCanal = null;
@@ -2312,10 +2454,18 @@ async function chargerDistinctions() {
 const mq = jid => distinc[jid] ? ' mq-' + distinc[jid].palier : '';
 const tPro = jid => { const d = distinc[jid]; return d ? `<span class="t-pro ${d.palier}">${esc(titrePalier(d.palier, d.saison))}</span>` : ''; };
 function vLigue() {
+  finirPas();
+  if (lVue === 'direct' && M1040.matches) lVue = 'saison';
   document.querySelectorAll('[data-lv]').forEach(b => b.setAttribute('aria-selected', b.dataset.lv === lVue));
   const gen = lVue === 'general';
   $('l-liste').hidden = !gen; $('l-note').hidden = !gen; $('l-vue').hidden = gen;
-  if (gen) vGeneral(); else if (lVue === 'palmares') vPalmares(); else vSaison();
+  if (gen) vGeneral(); else if (lVue === 'palmares') vPalmares(); else if (lVue === 'direct') vDirect(); else vSaison();
+}
+// fil des ordres de tous les joueurs (déplacé du Marché sous 1040 px, 2/12)
+function vDirect() {
+  $('l-info').textContent = 'Les derniers ordres des joueurs';
+  if (!$('l-fil')) $('l-vue').innerHTML = '<div class="fil" id="l-fil" aria-live="polite"><div class="vide">Chargement…</div></div>';
+  fil();
 }
 document.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => { lVue = b.dataset.lv; try { localStorage.setItem('strillo-lvue', lVue); } catch (e) {} vLigue(); });
 function vGeneral() {
@@ -2689,7 +2839,8 @@ setInterval(() => {
   let r = cible - Date.now();
   if (r <= 0) { cible = prochaineMaj(); r = cible - Date.now(); if (ecranCourant() !== 'ordre') setTimeout(charger, 20e3); setTimeout(bande, 25e3); }
   const s = Math.max(0, Math.round(r / 1000));
-  $('majb-t').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  const t = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  $('majb-t').textContent = t; $('m-maj-t').textContent = t; if ($('pp-t')) $('pp-t').textContent = t;
 }, 1000);
 
 // retour sur l'appli après plus d'une minute en arrière-plan : on recharge tout de suite (1/12)

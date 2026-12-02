@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 02/12/2026 (revue : onglets Lire / Écouter, journaux radio ; FLASH en retard ; bouton La Revue).
+Dernière mise à jour : 02/12/2026 (Marché allégé + « premier pas » du nouveau joueur ; revue : onglets Lire / Écouter, journaux radio ; FLASH en retard ; bouton La Revue).
 
 ---
 
@@ -320,6 +320,19 @@ moment : mots qui bougent, mot du jour = plus forte hausse 24 h (≥ 3 mentions,
 d'Eddy du 30/11 ; sinon exemple fixe SAINTELYON ; sa courbe 48 h, son dernier article ; dernier bouton « Je crée mon compte » → inscription), connexion, marché, recherche, fiche titre, ordre, confirmation,
 portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche joueur, admin, calcul (règles), réglages.
 
+- **Marché allégé** (2/12, décision d'Eddy après maquette cliquable : un novice était perdu, page chargée) : compte à rebours en petit
+  à côté du logo (`#m-maj-t` ; la bande `#majb` reste sur les autres écrans) ; carte du portefeuille sur une ligne (`#m-carte` : valeur,
+  % depuis le départ, rang dans la saison sinon au général, série) ; 5 mots (10 sur grand écran ≥ 1040 px) puis « Voir les 10 » / « Voir tous
+  les mots <catégorie> » (`plusLoin`, 40 au plus ; Top/Flop : 6 tuiles, 12 sur grand écran, puis 12 ou 30) ; **fil des ordres déplacé dans
+  Classement › « ● En direct »** sous 1040 px (`vDirect`, `#l-fil` ; sur grand écran il reste sur le Marché et l'onglet est caché).
+- **Premier pas** (2/12, même décision) : tant qu'un joueur n'a passé aucun ordre, la carte du portefeuille est remplacée par une carte
+  en 3 étapes (`majPas`, `etapePas`, état dans le téléphone `strillo-pas-<id>` : `e1` → `{maj}` → `bravo` → `fini`) :
+  1 · « Choisis des mots qui font l'actu » (10 000 pts à répartir sur autant de mots qu'on veut) avec **3 mots proposés** (`propsPas` :
+  hausse 24 h, ≥ 5 mentions, non sensibles, sujets légers d'abord, 3 catégories différentes, sans article de drame ni de justice comme le mot
+  du jour de l'accueil ; ligne = titre du meilleur article ; bouton « Investir 500 » → volet `investirVite`) ; 2 · positions prises, points
+  restants, boutons « + MOT » pour en ajouter, compte à rebours de la mise à jour ; 3 · après la mise à jour suivante : ce qu'ont fait les
+  mots + « Voir mon rang dans la saison » → Classement, ce qui termine le parcours (`finirPas`, bandeau « Bravo, tu sais jouer ! »).
+  Pendant le parcours : **FLASH masqué**, catégories derrière « Filtrer ▾ » (`#m-filtre`). Un joueur qui a déjà des ordres ne le voit jamais.
 - Marché : bandeau défilant d'actualité (`bandeau`), compte à rebours de la prochaine mise à jour,
   **FLASH** (1/12, décision d'Eddy : « ça donne beaucoup d'indications aux joueurs » → plus rare et en retard : ≥ +25 % en 1 h,
   ≥ 10 mentions, non sensible, repéré par `scripts/flash.py`, publié **30 min plus tard**, **un seul par heure** au plus, table
