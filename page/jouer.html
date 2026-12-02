@@ -595,6 +595,50 @@ body.sombre .majb b{color:var(--lime)}
 .acc-pts{display:flex;gap:7px}
 .acc-pts i{width:7px;height:7px;border-radius:99px;background:var(--trait);transition:all .25s}
 .acc-pts i.on{width:22px;background:var(--encre)}
+/* écran « revue » de l'accueil (2/12) : petite animation Lire → Écouter → Regarder */
+.acc-demo{width:100%;max-width:330px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.acc-demo .ecr{position:relative;width:100%;height:clamp(140px,28vh,250px);background:#fff;border:1px solid var(--trait);border-radius:18px;overflow:hidden;box-shadow:0 12px 30px -18px rgba(25,21,35,.35)}
+.acc-demo .sc{position:absolute;inset:0;padding:12px 14px;opacity:0;transform:translateX(14px);transition:opacity .45s,transform .45s}
+.acc-demo .sc.on{opacity:1;transform:none}
+.sc-lire{font-family:'Newsreader',Georgia,serif;color:#191523;overflow:hidden}
+.sc-lire .jt{font-size:clamp(18px,3vh,23px);font-weight:600;text-align:center;line-height:1.1}
+.sc-lire .jt i{font-weight:400}
+.sc-lire .jf{border-top:3px double #191523;border-bottom:1px solid #191523;text-align:center;font:600 8.5px var(--mono);padding:3px 0;margin:6px 0 2px;letter-spacing:.04em}
+.sc-lire .js{font:700 9px var(--mono);color:#CE2F4C;margin-top:8px;letter-spacing:.06em}
+.sc-lire .jh{font-size:clamp(13px,2.1vh,15.5px);font-weight:600;line-height:1.2}
+.sc-lire .jj{font-style:italic;font-size:11px;color:var(--gris)}
+.sc-ecouter{display:flex;flex-direction:column;gap:7px}
+.sc-ecouter .ep{display:flex;gap:10px;align-items:center;font-size:12.5px;text-align:left}
+.sc-ecouter .ep small{display:block;color:var(--gris);font-size:11px}
+.sc-ecouter .vg{width:clamp(30px,5vh,38px);height:clamp(30px,5vh,38px);border-radius:9px;display:grid;place-items:center;color:#fff;font-size:15px;flex:none}
+.sc-ecouter .lect{margin-top:auto;display:flex;align-items:center;gap:9px;background:#191523;color:#fff;border-radius:12px;padding:8px 10px}
+.sc-ecouter .pp{font-size:11px;width:24px;height:24px;border-radius:50%;background:var(--lime);color:#191523;display:grid;place-items:center;flex:none}
+.sc-ecouter .aeq{display:flex;gap:2px;align-items:flex-end;height:14px}
+.sc-ecouter .aeq i{width:3px;background:var(--lime);border-radius:2px;animation:eq .8s ease-in-out infinite alternate}
+.sc-ecouter .aeq i:nth-child(2){animation-delay:.2s}.sc-ecouter .aeq i:nth-child(3){animation-delay:.4s}.sc-ecouter .aeq i:nth-child(4){animation-delay:.1s}
+@keyframes eq{from{height:3px}to{height:14px}}
+.sc-ecouter .bar{flex:1;height:4px;background:#3A3350;border-radius:4px;overflow:hidden}
+.sc-ecouter .bar i{display:block;height:100%;width:0;background:#fff}
+.sc-ecouter.on .bar i{animation:rempli 3.2s linear forwards}
+.sc-ecouter .t{font:600 10px var(--mono)}
+@keyframes rempli{to{width:100%}}
+.sc-regarder{display:flex;justify-content:center;padding:10px}
+.sc-regarder .vid{position:relative;height:100%;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,#2B2347,#6D4AFF 45%,#E4572E);background-size:200% 200%;color:#fff;text-align:left}
+.sc-regarder.on .vid{animation:film 3.2s ease-in-out infinite alternate}
+@keyframes film{from{background-position:0 0}to{background-position:100% 100%}}
+.sc-regarder .prog{position:absolute;top:6px;left:6px;right:6px;display:flex;gap:3px}
+.sc-regarder .prog i{flex:1;height:2.5px;background:rgba(255,255,255,.35);border-radius:2px;overflow:hidden;position:relative}
+.sc-regarder .prog i.f::after{content:"";position:absolute;inset:0;width:0;background:#fff}
+.sc-regarder.on .prog i.f::after{animation:rempli 3.2s linear forwards}
+.sc-regarder .med{position:absolute;top:14px;left:8px;font:700 9px var(--texte)}
+.sc-regarder .cap{position:absolute;bottom:22px;left:8px;right:8px;font:700 10.5px var(--texte);line-height:1.2;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.sc-regarder .glisse{position:absolute;bottom:4px;left:0;right:0;text-align:center;font-size:12px;animation:monte2 1s ease-in-out infinite alternate}
+@keyframes monte2{from{transform:translateY(2px)}to{transform:translateY(-3px)}}
+.acc-trois{display:flex;gap:6px;justify-content:center}
+.acc-e:has(.acc-demo) .acc-v{flex-shrink:0}
+@media (max-height:760px){.sc-lire .s2{display:none}.sc-ecouter .ep:nth-child(3){display:none}}
+.acc-trois span{font:600 12px var(--texte);background:#F1EEE6;border-radius:999px;padding:6px 11px;transition:all .3s}
+.acc-trois span.on{background:#191523;color:#fff}
 .acc-btn{width:100%;border:0;border-radius:999px;padding:16px;font-weight:700;font-size:16px;background:var(--encre);color:var(--papier)}
 .acc-btn.go{background:var(--violet);color:#fff}
 .acc-grand{display:flex;flex-direction:column;align-items:center;gap:clamp(12px,3vh,22px);width:100%}
@@ -750,6 +794,30 @@ body.sombre .majb b{color:var(--lime)}
       <p class="acc-t">Derrière chaque hausse, les articles qui l'expliquent. <b>Un clic et tu lis l'article chez le média.</b> Cherche n'importe quel mot, il est coté.</p>
     </section>
     <section class="acc-e">
+      <div class="acc-v"><div class="acc-demo" id="acc-demo">
+        <div class="ecr">
+          <div class="sc sc-lire on">
+            <div class="jt">La Revue <i>de presse</i></div>
+            <div class="jf" id="acc-rv-ed">ÉDITION DU MATIN</div>
+            <div id="acc-rv-1"><div class="js">SAINTELYON</div><div class="jh">Record de participants pour la course nocturne entre Saint-Étienne et Lyon</div><div class="jj">Le Progrès</div></div>
+            <div class="s2" id="acc-rv-2"><div class="js">PRÉSIDENTIELLE</div><div class="jh">La campagne de 2027 est lancée</div><div class="jj">Le Monde</div></div>
+          </div>
+          <div class="sc sc-ecouter">
+            <div class="ep"><span class="vg" style="background:#E4572E">🎙</span><span><b>Le journal de 8 h</b><small>France Inter · 12 min</small></span></div>
+            <div class="ep"><span class="vg" style="background:#2E6BE4">🎙</span><span><b>L'info en 1 minute</b><small>franceinfo · 1 min</small></span></div>
+            <div class="ep"><span class="vg" style="background:#191523">🎙</span><span><b>Actus du jour</b><small>HugoDécrypte · 9 min</small></span></div>
+            <div class="lect"><span class="pp">❚❚</span><span class="aeq"><i></i><i></i><i></i><i></i></span><span class="bar"><i></i></span><span class="t">8 h</span></div>
+          </div>
+          <div class="sc sc-regarder">
+            <div class="vid"><div class="prog"><i class="f"></i><i></i><i></i></div><div class="med">Le Parisien</div><div class="cap">Les Lyonnais triomphent à la SaintéLyon</div><div class="glisse">⌃</div></div>
+          </div>
+        </div>
+        <div class="acc-trois"><span data-s="0" class="on">📰 Lire</span><span data-s="1">🎧 Écouter</span><span data-s="2">📺 Regarder</span></div>
+      </div></div>
+      <h2>Ton journal, <em>matin et soir.</em></h2>
+      <p class="acc-t">À 7 h et à 18 h 30, <b>la revue de presse STRILLO</b> : les sujets du jour à lire, les journaux radio à écouter, les vidéos des médias à regarder.</p>
+    </section>
+    <section class="acc-e">
       <div class="acc-v"><div style="width:100%">
         <div class="acc-club">
           <div class="acc-lig"><span class="r">1</span><span class="a" style="background:#6D4AFF">C</span><span class="p">Camille</span><span class="v">10 412</span></div>
@@ -759,10 +827,10 @@ body.sombre .majb b{color:var(--lime)}
         <div class="acc-plus"><div><b>🔥</b>+50 pts par jour joué</div><div><b>🏅</b>9 badges à gagner</div><div><b>📰</b>des articles à chaque fiche</div></div>
       </div></div>
       <h2>Le mieux informé <em>gagne.</em></h2>
-      <p class="acc-t">Défie tes proches sur l'actu. <b>Pas d'argent, pas de hasard :</b> juste ta lecture de l'info. +50 points chaque jour où tu joues, pendant 30 jours.</p>
+      <p class="acc-t">Défie tes proches sur l'actu. <b>Pas d'argent, pas de hasard :</b> juste ta lecture de l'info. +50 points chaque jour où tu joues.</p>
     </section>
   </div>
-  <div class="acc-bas"><div class="acc-pts" id="acc-pts"><i class="on"></i><i></i><i></i><i></i></div><button type="button" class="acc-btn" id="acc-suivant">Suivant</button></div>
+  <div class="acc-bas"><div class="acc-pts" id="acc-pts"><i class="on"></i><i></i><i></i><i></i><i></i></div><button type="button" class="acc-btn" id="acc-suivant">Suivant</button></div>
  </div>
 </div>
 <div class="app">
@@ -3002,6 +3070,11 @@ function accMaj() {
   $('acc-suivant').classList.toggle('go', fin);
   $('acc-passer').style.visibility = fin ? 'hidden' : 'visible';
   if (i === 2) accTaper();
+  clearInterval(accMaj.demo);
+  if (i === 3) { let k = 0; accMaj.demo = setInterval(() => {   // écran revue : Lire → Écouter → Regarder, toutes les 3,4 s
+    if ($('accueil').hidden) return clearInterval(accMaj.demo);
+    k = (k + 1) % 3; document.querySelectorAll('#acc-demo .sc').forEach((x, j) => x.classList.toggle('on', j === k));
+    document.querySelectorAll('#acc-demo [data-s]').forEach((x, j) => x.classList.toggle('on', j === k)); }, 3400); }
 }
 function accTaper() {
   if (accTape) return;
@@ -3045,6 +3118,14 @@ async function accDonnees() {
     }
     const a = arts[0];
     if (a) $('acc-art').innerHTML = `<b>${esc(a.source || '')}</b> · ${esc(a.titre)} ↗`;
+  } catch (e) {}
+  try {                                                // écran revue : la vraie dernière édition (2 premiers sujets)
+    const l = await revueEditions(); const d = l.length ? await revueLire(l[0]) : null; if (!d) return;
+    const [an, mo, jo] = d.jour.split('-');
+    $('acc-rv-ed').textContent = (d.edition === 'soir' ? 'ÉDITION DU SOIR · ' : 'ÉDITION DU MATIN · ') + new Date(+an, mo - 1, +jo).toLocaleDateString('fr-FR', {weekday: 'short', day: 'numeric', month: 'short'}).toUpperCase();
+    const suj = (d.essentiel || []).concat((d.rubriques || []).flatMap(r => r.sujets)).filter(x => x.articles?.length).slice(0, 2);
+    suj.forEach((x, i) => { const h = x.articles[0];
+      $('acc-rv-' + (i + 1)).innerHTML = `<div class="js">${esc(nom(x.titre))}</div><div class="jh">${esc(h.t)}</div><div class="jj">${esc(nomJ(h.s))}</div>`; });
   } catch (e) {}
 }
 function montrerAccueil() {

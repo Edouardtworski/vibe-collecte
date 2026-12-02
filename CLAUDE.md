@@ -315,11 +315,11 @@ Par quart d'heure (lot) : `d = 0,5^(1/240)` (le poids d'un article est divisé p
 
 ## 5. Fonctionnalités en place (ne pas en perdre)
 
-Écrans de `page/jouer.html` : **accueil** (4 écrans en surimpression `#accueil`, à la première ouverture
+Écrans de `page/jouer.html` : **accueil** (5 écrans en surimpression `#accueil`, à la première ouverture
 sans compte, mémorisé dans le téléphone `strillo-accueil-vu` ; revoir depuis Mon compte ; vrais chiffres du
 moment : mots qui bougent, mot du jour = plus forte hausse 24 h (≥ 3 mentions, non sensible) parmi les **sujets légers**
 (sport, culture, tech, économie) dont aucun article récent ne parle de procès, drame ou violence — décision
-d'Eddy du 30/11 ; sinon exemple fixe SAINTELYON ; sa courbe 48 h, son dernier article ; dernier bouton « Je crée mon compte » → inscription), connexion, marché, recherche, fiche titre, ordre, confirmation,
+d'Eddy du 30/11 ; sinon exemple fixe SAINTELYON ; sa courbe 48 h, son dernier article ; **5 écrans** depuis le 2/12 : 4e écran « Ton journal, matin et soir » (décision d'Eddy) = petite animation qui passe toute seule de 📰 Lire (une de la vraie dernière revue : édition, 2 premiers sujets, titre, journal) à 🎧 Écouter (journaux radio, lecteur) puis 📺 Regarder (vidéo verticale), toutes les 3,4 s, noms des médias sans logo ; dernier bouton « Je crée mon compte » → inscription), connexion, marché, recherche, fiche titre, ordre, confirmation,
 portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche joueur, admin, calcul (règles), réglages.
 
 - **Marché allégé** (2/12, décision d'Eddy après maquette cliquable : un novice était perdu, page chargée) : compte à rebours en petit
