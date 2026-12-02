@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 02/12/2026 (mots auto liés à la justice ou au terrorisme en attente ; groupes de presse comptés comme un seul site ; ajout d'un mot bien visible dans la recherche ; ajout automatique à 6 sites ; revente automatique à une date ; « Ça monte » réservé aux mots vus par ≥ 3 grands médias ; Paris Match, actu.fr et suppléments magazine passés en rang 3 ; achat programmé depuis l'écran d'achat ; Marché allégé + « premier pas » du nouveau joueur ; revue : onglets Lire / Écouter, journaux radio ; FLASH en retard ; bouton La Revue).
+Dernière mise à jour : 02/12/2026 (adresse strillo.fr ; mots auto liés à la justice ou au terrorisme en attente ; groupes de presse comptés comme un seul site ; ajout d'un mot bien visible dans la recherche ; ajout automatique à 6 sites ; revente automatique à une date ; « Ça monte » réservé aux mots vus par ≥ 3 grands médias ; Paris Match, actu.fr et suppléments magazine passés en rang 3 ; achat programmé depuis l'écran d'achat ; Marché allégé + « premier pas » du nouveau joueur ; revue : onglets Lire / Écouter, journaux radio ; FLASH en retard ; bouton La Revue).
 
 ---
 
@@ -59,7 +59,14 @@ presse francophone**, plus un petit effet des ordres des joueurs. Classement à 
 - Bêta familiale en cours (2 joueurs, ~10 attendus). Pas de ligues ni de saisons pendant la bêta.
 
 Adresses :
-- Jeu : https://edouardtworski.github.io/vibe-collecte/jouer.html
+- Jeu : **https://strillo.fr/jouer.html** (2/12 au soir, domaine acheté par Eddy chez OVHcloud, 3 ans payés ; zone DNS OVH : 4 A
+  185.199.108-111.153 + 4 AAAA 2606:50c0:8000-8003::153 + `www` CNAME `edouardtworski.github.io.` ; GitHub Pages → Custom domain
+  `strillo.fr`, « Enforce HTTPS » à cocher quand le certificat est émis). L'ancienne adresse
+  https://edouardtworski.github.io/vibe-collecte/jouer.html redirige vers la nouvelle (les scripts qui relisent les fichiers publiés
+  — `cotes_fichier.py`, `decouverte.py` — gardent l'ancienne adresse et suivent la redirection). Supabase Auth → URL Configuration :
+  Site URL `https://strillo.fr/jouer.html` (était `http://localhost:3000` : les liens « mot de passe oublié » ne marchaient pas),
+  redirections autorisées `https://strillo.fr/**`, `https://www.strillo.fr/**`, ancienne adresse. Changement d'adresse = chaque joueur
+  se reconnecte une fois, réinstalle l'icône et réactive les notifications. strillo.com pris (depuis 2012) ; strillo.net libre (non acheté).
 - Page publique de cote (ancienne, 38 titres d'essai) : https://edouardtworski.github.io/vibe-collecte/
 - Dépôt : https://github.com/Edouardtworski/vibe-collecte (public, compte GitHub `Edouardtworski`)
 - Supabase : projet `strillo`, réf. `kyuryckivpqgoqqwsplv`, offre gratuite. Admin du jeu : edouard.tworski@gmail.com.
