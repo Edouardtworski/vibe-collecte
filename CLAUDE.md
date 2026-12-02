@@ -723,7 +723,8 @@ Après la bêta / à faire :
   des **codes** (aucun e-mail d'élève), élèves affichés par **prénom + initiale du nom** (choix d'Eddy plutôt que des pseudos
   d'animaux ; données de mineurs → minimales et effacées à la fin de la partie, info des parents, à faire valider par un juriste),
   sujets sensibles toujours masqués, chat coupé ou relu par le prof ; proposé (non tranché) : l'élève explique chaque achat et
-  cite sa source, le prof lit les explications. SPME mars 2027 : dates et démarche partenaires pas encore publiées par le CLEMI.
+  cite sa source, le prof lit les explications. **La Revue de presse gardée** pour les élèves (choix d'Eddy : s'informer par les grands
+  médias plutôt que par les réseaux sociaux) : Lire et Écouter, vidéos coupées par défaut et activables par le prof ; idée de « défi du jour » proposé par le prof. SPME mars 2027 : dates et démarche partenaires pas encore publiées par le CLEMI.
 
 Documents de référence (Claude Docs, compte d'Eddy) :
 - Dossier complet : https://claude.ai/artifact/DeVLDi5mEEMRQZpYKYSuTu
