@@ -322,8 +322,8 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
 
 - **Marché allégé** (2/12, décision d'Eddy après maquette cliquable : un novice était perdu, page chargée) : compte à rebours en petit
   à côté du logo (`#m-maj-t` ; la bande `#majb` reste sur les autres écrans) ; carte du portefeuille sur une ligne (`#m-carte` : valeur,
-  % depuis le départ, rang dans la saison sinon au général, série) ; 5 mots (10 sur grand écran ≥ 1040 px) puis « Voir les 10 » / « Voir tous
-  les mots <catégorie> » (`plusLoin`, 40 au plus ; Top/Flop : 6 tuiles, 12 sur grand écran, puis 12 ou 30) ; **fil des ordres déplacé dans
+  % depuis le départ, rang dans la saison sinon au général, série) ; 5 mots (10 sur grand écran ≥ 1040 px) puis « Voir les 10 » / « Voir plus
+  de mots <catégorie> » (`plusLoin`, 40 au plus ; Top/Flop : 6 tuiles, 12 sur grand écran, puis 12 ou 30) ; **fil des ordres déplacé dans
   Classement › « ● En direct »** sous 1040 px (`vDirect`, `#l-fil` ; sur grand écran il reste sur le Marché et l'onglet est caché).
 - **Premier pas** (2/12, même décision) : tant qu'un joueur n'a passé aucun ordre, la carte du portefeuille est remplacée par une carte
   en 3 étapes (`majPas`, `etapePas`, état dans le téléphone `strillo-pas-<id>` : `e1` → `{maj}` → `bravo` → `fini`) :

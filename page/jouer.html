@@ -1789,7 +1789,7 @@ async function vMarche() {
   document.querySelectorAll('#e-marche .mflop').forEach(x => x.hidden = vue !== 'flop');
   const loin = (n, total, base) => {
     if (total <= base) return '';
-    return plusLoin ? 'Voir moins ‹' : categorie === 'tout' ? `Voir les ${Math.min(total, n)} ›` : `Voir tous les mots ${lab.toLowerCase()} ›`;
+    return plusLoin ? 'Voir moins ‹' : categorie === 'tout' ? `Voir les ${Math.min(total, n)} ›` : `Voir plus de mots ${lab.toLowerCase()} ›`;
   };
   {
     const tous = cotes.filter(c => !c.sensible && c.prix != null && (categorie === 'tout' || c.cat === categorie)).sort((a, b) => b.prix - a.prix);
