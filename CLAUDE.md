@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 02/12/2026 (achat programmé depuis l'écran d'achat ; Marché allégé + « premier pas » du nouveau joueur ; revue : onglets Lire / Écouter, journaux radio ; FLASH en retard ; bouton La Revue).
+Dernière mise à jour : 02/12/2026 (« Ça monte » réservé aux mots vus par ≥ 3 grands médias ; Paris Match, actu.fr et suppléments magazine passés en rang 3 ; achat programmé depuis l'écran d'achat ; Marché allégé + « premier pas » du nouveau joueur ; revue : onglets Lire / Écouter, journaux radio ; FLASH en retard ; bouton La Revue).
 
 ---
 
@@ -115,6 +115,9 @@ GitHub Actions rss.yml ── scripts/rss.py ── release « rss » (veille RS
    (`titres.cree_le` > `genere` ; 1/12 : un mot tout juste créé restait introuvable jusqu'au passage suivant ; de plus, le
    mot qu'on vient de coter est ajouté aussitôt à la liste) ; si le
    fichier manque ou a plus de 40 min → lecture de la base par pages (`toutesCotesBase`).
+   Le fichier porte aussi `grands` (2/12) : {mot: [grands médias en 24 h, minute]} pour les mots candidats à « Ça monte »
+   (≥ 3 mentions, en hausse, non sensibles), compté par `pourquoi` comme le FLASH, gardé d'un passage à l'autre (fichier publié
+   relu), jamais comptés d'abord puis plus de 3 h ; 80 appels / 120 s au plus par passage. Sans ce champ, pas de filtre.
    Rafraîchissement de la page (1/12, décision d'Eddy : moins de données envoyées par Supabase, limite gratuite 5 Go/mois) :
    `charger` toutes les 2 min (et à chaque mise à jour des cours), rien en arrière-plan, rechargement au retour après > 1 min ;
    fil des ordres 30 s ; chat 60 s (+ temps réel).
@@ -194,7 +197,7 @@ absent chez GDELT depuis plus de 6 h) ; `0` ancien format, redemandé s'il a moi
 | 17 | `taille.sql` | `taille_base()` (serveur seulement) pour l'alerte « base > 400 Mo » de `sante.py` |
 | 18 | `rapide.sql` | `avancer_titre` (F6 inchangée) : `mentions24h` tenu à jour sans relire 24 h de presse (0 si aucune mention depuis 24 h, sinon ancienne valeur + nouveaux quarts d'heure − quarts d'heure sortis ; recompte complet après un trou > 24 h ou un recalcul) — remplace la version d'`univers.sql` |
 | 19 | `rattacher.sql` | `mots_en_attente` : mots demandés par les joueurs d'abord, champs `joueur` et `proches` ; `admin_rattacher(t, cible)` ; `admin_retirer_attente(t)` |
-| 20 | `qualite.sql` | `rang_media(source)` (1 presse de référence, 2 grands médias et grande presse régionale, 3 autres) ; `pourquoi` et `bandeau` montrent d'abord les articles des 24 h, puis par rang, puis les plus récents (ne change pas les cours) |
+| 20 | `qualite.sql` | `rang_media(source)` (1 presse de référence, 2 grands médias et grande presse régionale, 3 autres ; 2/12, décision d'Eddy : Paris Match, actu.fr et les suppléments magazine `madame.lefigaro.fr`, `tvmag.lefigaro.fr` en rang 3 — rejouer seulement `rang_media`) ; `pourquoi` et `bandeau` montrent d'abord les articles des 24 h, puis par rang, puis les plus récents (ne change pas les cours) |
 | 21 | `suivis.sql` | mots suivis (`suivis`, `suivre`, `alertes_suivis`) ; courbe du portefeuille (`valeurs` : un point par joueur et par heure, `noter_valeurs` appelé par `presse.py`, `ma_courbe`) ; historique reconstitué une fois depuis les ordres et les courbes |
 | — | `recaler.sql` | recalage ponctuel des achats après le recalcul des cours du 1/12 (France seulement) : achats encore détenus, écart > 10 % au cours recalculé de leur heure → prix recalculé, parts recalculées, points investis inchangés ; **non appliqué** : aperçu du 2/12 à 7 h (tous les joueurs perdaient de 300 à 3 500 pts), décision d'Eddy « ne rien faire » ; fonction supprimée de la base — **ne pas appliquer** |
 | 22 | `revue.sql` | table `revues` (une ligne par édition de la revue de presse, `cle` = `AAAA-MM-JJ-matin` / `-soir`, `donnees` jsonb), lisible par tous |
@@ -344,7 +347,9 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
   **FLASH** (1/12, décision d'Eddy : « ça donne beaucoup d'indications aux joueurs » → plus rare et en retard : ≥ +25 % en 1 h,
   ≥ 10 mentions, non sensible, **au moins 3 grands médias en 24 h** (rang 1 ou 2 de `rang_media`, via `pourquoi` ; 2/12, décision d'Eddy après le cas IKEA : lancements de produits relayés par des sites conso ; règle revérifiée au moment de publier ; un FLASH déjà affiché qui ne la passe plus est retiré au passage suivant), repéré par `scripts/flash.py`, publié **30 min plus tard**, **un seul par heure** au plus, table
   `flashs` ; texte « X s'est envolé de +N % en 1 h · il y a 30 min »), top/flop en 6 h ou 24 h avec
-  **catégories** (Tout, Politique, Monde, Société, Économie, Tech, Sport, Culture, Autres), onglets (décision d'Eddy du
+  **catégories** (« Ça monte » et les « Tendances » du grand écran : seulement les mots cités par **au moins 3 grands médias** en 24 h,
+rang 1 ou 2 de `rang_media`, `grandsOk` ; 2/12, décision d'Eddy après GAD ELMALEH, tendance portée par la seule presse people ;
+expliqué dans les règles « En pratique » ; « Ça retombe » inchangé) (Tout, Politique, Monde, Société, Économie, Tech, Sport, Culture, Autres), onglets (décision d'Eddy du
   1/12, comme avant) **« Les + cotés »** (par défaut ; 10 cours les plus hauts, non sensibles, selon la catégorie : rang,
   barre par rapport au 1er, variation 24 h ; phrase sur la période : poids divisé par 2 tous les 2,5 jours ≈ dernière
   semaine) / **Top** (ça monte) / **Flop** (ça retombe) ; pour Top et Flop seulement, choix **6 h / 24 h** (6 h au lieu

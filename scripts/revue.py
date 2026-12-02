@@ -38,15 +38,19 @@ RANG1 = ("lemonde.fr lefigaro.fr liberation.fr la-croix.com lesechos.fr francetv
          "reporterre.net").split()
 RANG2 = ("20minutes.fr leparisien.fr ouest-france.fr bfmtv.com tf1info.fr lci.fr rtl.fr europe1.fr ladepeche.fr sudouest.fr "
          "lavoixdunord.fr leprogres.fr ledauphine.com nicematin.com laprovence.com letelegramme.fr dna.fr estrepublicain.fr "
-         "midilibre.fr lamontagne.fr parismatch.com capital.fr 01net.com futura-sciences.com numerama.com lejdd.fr marianne.net "
+         "midilibre.fr lamontagne.fr capital.fr 01net.com futura-sciences.com numerama.com lejdd.fr marianne.net "
          "valeursactuelles.com huffingtonpost.fr lalsace.fr republicain-lorrain.fr charentelibre.fr larepubliquedespyrenees.fr "
          "lanouvellerepublique.fr corsematin.com varmatin.com courrier-picard.fr paris-normandie.fr lunion.fr "
-         "la1ere.franceinfo.fr actu.fr rmc.bfmtv.com lindependant.fr lejsl.com bienpublic.com lest-eclair.fr "
+         "la1ere.franceinfo.fr rmc.bfmtv.com lindependant.fr lejsl.com bienpublic.com lest-eclair.fr "
          "centrepresseaveyron.fr lyoncapitale.fr ici.fr francebleu.fr").split()
+# 2/12 (décision d'Eddy) : suppléments magazine des grands titres = sites ordinaires (Paris Match et actu.fr aussi, retirés du rang 2)
+RANG3 = "madame.lefigaro.fr tvmag.lefigaro.fr".split()
 
 
 def rang(source):
     d = re.sub(r"^www\.", "", (source or "").lower())
+    if any(d == x or d.endswith("." + x) for x in RANG3):
+        return 3
     for r, liste in ((1, RANG1), (2, RANG2)):
         if any(d == x or d.endswith("." + x) for x in liste):
             return r

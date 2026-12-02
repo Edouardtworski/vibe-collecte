@@ -1266,6 +1266,7 @@ body.sombre .majb b{color:var(--lime)}
         <li><b>Revends quand le soufflé retombe</b> : la mémoire efface la moitié du buzz tous les 2 jours et demi.</li>
         <li><b>Programme tes ordres</b> : une revente automatique (seuil haut ou bas) sur un mot détenu, ou un <b>achat programmé</b> sur n'importe quel mot, à un cours (« s'il descend sous… », « s'il dépasse… ») ou à une date et une heure. L'achat se fait à la première mise à jour des cours où la condition est remplie, au cours de ce moment-là. Les points sont <b>réservés</b> dès la programmation (ils comptent toujours dans ta valeur) ; l'ordre est valable 7 jours au plus et jamais au-delà de la fin du mois : sinon il tombe et les points redeviennent disponibles.</li>
         <li>Les variations affichées (▲ ▼) comparent au cours d'il y a 24 h.</li>
+        <li><b>« Ça monte »</b> et le <b>FLASH</b> ne montrent que des mots dont au moins <b>3 grands médias</b> (presse de référence, grandes radios et télés, grande presse régionale) ont parlé en 24 h : ça écarte les petits buzz et la publicité. Les cours, eux, comptent tous les sites.</li>
       </ul>
     </div>
   </section>
@@ -1379,6 +1380,7 @@ async function toutesCotes() {
     const f = await fetch('cotes.json?' + Math.floor(Date.now() / 60000), {signal: ctl.signal}).then(r => r.ok ? r.json() : null);
     clearTimeout(minuterie);
     if (f && f.cotes && f.cotes.length && Date.now() - new Date(f.genere) < 40 * 60e3) {
+      grands = f.grands || null;
       // + les mots cotés depuis la fabrication du fichier (1/12 : PRISON créé par Eddy restait introuvable jusqu'au passage suivant)
       // (cours.maj = heure du dernier quart d'heure de presse, pas la création : on part de titres.cree_le)
       const [vif, crees] = await Promise.all([sb.from('cotes').select('*').neq('joueurs', 0).limit(1000),
@@ -1392,6 +1394,7 @@ async function toutesCotes() {
       }
     }
   } catch (e) {}
+  grands = null;
   return toutesCotesBase();
 }
 async function toutesCotesBase() {          // l'API renvoie 1 000 lignes au plus : pages lues en même temps
@@ -1592,12 +1595,16 @@ function tuile(c) {
 function brancher(conteneur) { conteneur.querySelectorAll('.tuile[data-t]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.t)); conteneur.querySelectorAll('.ligne[data-t]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.t)); if (typeof brancherInv === 'function') brancherInv(conteneur); }
 function ouvrirTitre(t) { sel = t; plage = 'h24'; try { sessionStorage.setItem('strillo-sel', t); } catch (e) {} aller('titre'); }
 const vari = c => periode === '6h' ? (c.var6h !== undefined ? c.var6h : c.var1h) : c.var24h;   // Top / Flop tendance : 6 h ou 24 h (décision du 1/12)
+// 2/12 (décision d'Eddy après GAD ELMALEH / IKEA) : « Ça monte » = au moins 3 grands médias en 24 h (comptés par cotes_fichier.py) ;
+// sans ce comptage (fichier absent, lecture de la base), pas de filtre
+let grands = null;
+const grandsOk = c => !grands || (grands[c.titre]?.[0] ?? 0) >= 3;
 function tops() {
   const actifs = cotes.filter(c => vari(c) != null && !c.sensible && (categorie === 'tout' || c.cat === categorie));
   return {
     // à variation égale (au point près), les mots les plus cotés passent devant :
     // sans ça, tous les mots dont personne n'a parlé depuis 24 h finissent ex æquo
-    top: actifs.filter(c => (c.mentions24h ?? 0) >= 3 && vari(c) > 0)
+    top: actifs.filter(c => (c.mentions24h ?? 0) >= 3 && vari(c) > 0 && grandsOk(c))
       .sort((a, b) => Math.round(vari(b) * 100) - Math.round(vari(a) * 100) || b.base - a.base),
     flop: actifs.filter(c => c.base > 120 && vari(c) < 0)
       .sort((a, b) => Math.round(vari(a) * 100) - Math.round(vari(b) * 100) || b.base - a.base)
@@ -1630,7 +1637,7 @@ function majPeriode() {
 }
 // ───── 01 · Marché ─────
 function majTendances() {
-  const t = cotes.filter(c => !c.sensible && Number(c.var24h) > 0 && (c.mentions24h ?? 0) >= 3).sort((a, b) => b.var24h - a.var24h).slice(0, 5);
+  const t = cotes.filter(c => !c.sensible && Number(c.var24h) > 0 && (c.mentions24h ?? 0) >= 3 && grandsOk(c)).sort((a, b) => b.var24h - a.var24h).slice(0, 5);
   $('m-tendances').innerHTML = t.length ? 'Tendances : ' + t.map(c => `<button type="button" class="tuile-t" data-tt="${esc(c.titre)}">${esc(nom(c.titre))}</button>`).join('') : '';
   $('m-tendances').querySelectorAll('[data-tt]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.tt));
 }
