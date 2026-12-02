@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 02/12/2026 (adresse strillo.fr ; mots auto liés à la justice ou au terrorisme en attente ; groupes de presse comptés comme un seul site ; ajout d'un mot bien visible dans la recherche ; ajout automatique à 6 sites ; revente automatique à une date ; « Ça monte » réservé aux mots vus par ≥ 3 grands médias ; Paris Match, actu.fr et suppléments magazine passés en rang 3 ; achat programmé depuis l'écran d'achat ; Marché allégé + « premier pas » du nouveau joueur ; revue : onglets Lire / Écouter, journaux radio ; FLASH en retard ; bouton La Revue).
+Dernière mise à jour : 02/12/2026 (version école : décisions et maquette ; adresse strillo.fr ; mots auto liés à la justice ou au terrorisme en attente ; groupes de presse comptés comme un seul site ; ajout d'un mot bien visible dans la recherche ; ajout automatique à 6 sites ; revente automatique à une date ; « Ça monte » réservé aux mots vus par ≥ 3 grands médias ; Paris Match, actu.fr et suppléments magazine passés en rang 3 ; achat programmé depuis l'écran d'achat ; Marché allégé + « premier pas » du nouveau joueur ; revue : onglets Lire / Écouter, journaux radio ; FLASH en retard ; bouton La Revue).
 
 ---
 
@@ -718,7 +718,12 @@ Après la bêta / à faire :
 - dossier partenaire média dès les premiers chiffres de bêta (piste notée le 2/12 : **HugoDécrypte**, audience 15-30 ans) ; juriste avant toute monétisation ;
   dépôt INPI de la marque STRILLO et domaines strillo.fr / strillo.net avant l'ouverture large ;
 - paiement (Stripe) pour l'option portefeuille masqué ; écrans de fin de saison ;
-- version école gratuite (piste Semaine de la presse et des médias, mars 2027).
+- version école gratuite (piste Semaine de la presse et des médias, mars 2027) ; **décisions du 2/12 au soir** (maquette cliquable https://claude.ai/artifact/Xz3yHGdhW2EG2PeZrnGiQa,
+  pas encore construit) : collège **et** lycée, durée **au choix du prof** (1 à 8 semaines), le prof crée la classe et distribue
+  des **codes** (aucun e-mail d'élève), élèves affichés par **prénom + initiale du nom** (choix d'Eddy plutôt que des pseudos
+  d'animaux ; données de mineurs → minimales et effacées à la fin de la partie, info des parents, à faire valider par un juriste),
+  sujets sensibles toujours masqués, chat coupé ou relu par le prof ; proposé (non tranché) : l'élève explique chaque achat et
+  cite sa source, le prof lit les explications. SPME mars 2027 : dates et démarche partenaires pas encore publiées par le CLEMI.
 
 Documents de référence (Claude Docs, compte d'Eddy) :
 - Dossier complet : https://claude.ai/artifact/DeVLDi5mEEMRQZpYKYSuTu
