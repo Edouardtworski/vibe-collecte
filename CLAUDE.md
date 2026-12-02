@@ -691,7 +691,9 @@ Saisons et ligues (décisions d'Eddy du 2/12 ; **saisons construites le 2/12** (
 - **Ligues privées — décisions du 2/12 au soir** (après questions + maquette cliquable https://claude.ai/artifact/EdmN173kLG2w4NHprHYZ3A ;
   pas encore construit) : création + **lien d'invitation WhatsApp** (code), **classement du mois** de la ligue (% de gain),
   **palmarès + titre de champion**, **plusieurs ligues** par joueur ; portefeuille **au choix à la création** : habituel (commun) ou
-  **propre à la ligue** (10 000 pts) ; **cartes bonus/malus dès la 1re version, 5 au choix par mois** (repartent le 1er) — ⚡ Double
+  **propre à la ligue** (10 000 pts ; en rejoignant : **partir de zéro** ou **copier son portefeuille général ramené à 10 000 pts**, mêmes
+  proportions ; ensuite indépendant ; bouton « Recopier mon portefeuille général » **une fois par semaine** ; case « Aussi dans mes
+  ligues » sur l'écran d'achat pour passer le même ordre partout — décision d'Eddy du 2/12, 21 h 20) ; **cartes bonus/malus dès la 1re version, 5 au choix par mois** (repartent le 1er) — ⚡ Double
   (un mot compte double 24 h dans le score de ligue), 🌫️ Brouillard (portefeuille caché 7 j), 🛡️ Bouclier (annule le prochain malus),
   🕵️ Espion (portefeuille d'un ami en direct 24 h), 🧊 Gel (un ami ne peut plus acheter un mot 24 h ; avec le portefeuille habituel :
   achat possible mais **non compté dans le score de ligue**) ; pas de Duel ; les cartes ne changent **que le score de la ligue**
