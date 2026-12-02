@@ -544,7 +544,10 @@ expliqué dans les règles « En pratique » ; « Ça retombe » inchangé) (Tou
   français) absents du jeu, comptés en sites différents (même repérage que `decouverte.py`, sans les noms contenant un mot déjà
   coté) ; puis `scripts/noms_liste.py` : **B1** = ces noms à ≥ 20 sites, nettoyés (formules, siècles, mots courants via
   `wordfreq`) ; **B2** = liste écrite à la main par catégorie (`etudes/noms_connus.txt`), gardée si Google Actualités (30 j)
-  donne ≥ 5 titres de ≥ 3 sites ; « attente » si drame. Résultats `noms.json`, `b1.json`, `b2.json` dans la release `etudes` ;
+  donne ≥ 5 titres de ≥ 3 sites, `forcer` (l'admission habituelle décide de l'attente : le drame des titres Google était trop
+  large, « la mort de… », prénoms) ; B1 écarte aussi faits divers, prénoms, mots seuls < 30 sites, noms contenus dans un mot
+  coté ; `fusion` → `noms_ajout.json` (B2 puis B1). Résultats `noms.json`, `b1.json`, `b2.json`, `noms_ajout.json` dans la release `etudes`
+  (`etudes/b2.json` dans le dépôt ; entrée `refaire` = oui pour tout recalculer) ;
   ne modifie rien. L'ajout se fait ensuite par `mots.yml` (fichier validé par Eddy).
 - Étude ponctuelle : `etude-rss.yml` / `scripts/etude_rss.py` (rapport imprimé dans le journal entre
   `RAPPORT-DEBUT` et `RAPPORT-FIN`).

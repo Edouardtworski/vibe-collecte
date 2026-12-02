@@ -22,7 +22,8 @@ from presse import Supabase, norm                                   # noqa: E402
 
 SEUIL_B1 = 20
 FORMULES = set("il elle vous on ce nous ils hui quelqu un une faut peut est sont etes avez connaissez dites bonjour week au "
-               "qu aujourd rendez trois deux quatre cinq dix cent mille quel quelle voici voila merci adieu".split())
+               "qu aujourd rendez trois deux quatre cinq dix cent mille quel quelle voici voila merci adieu je puis ou jusqu".split())
+GENERIQUES = set("iban rib api drh cio cse dash spring codex kiss saint pere primate scop dsa dnc rse cnc pnf".split())
 ROMAIN = re.compile(r"^(x{0,3})(ix|iv|v?i{0,3})e?$")
 
 
@@ -50,14 +51,28 @@ def deja(sb):
 
 def b1(entree, sortie):
     from wordfreq import zipf_frequency
+    from decouverte import PRENOMS
+    sb = Supabase(os.environ["SUPABASE_URL"], os.environ["SUPABASE_SERVICE_KEY"])
+    exist = set()
+    for t in toutes(sb, "/rest/v1/titres?select=expressions&order=titre"):
+        exist.update(t.get("expressions") or [])
     res, ecart = [], []
     for r in json.load(open(entree, encoding="utf-8")):
         if r["sites"] < SEUIL_B1:
             continue
         toks = r["nom"].split()
         pourquoi = None
-        if any(t in FORMULES for t in toks):
+        nc = " " + r["nom"] + " "
+        if any(t in FORMULES for t in toks) or r["nom"] in GENERIQUES:
             pourquoi = "formule"
+        elif toks[0] in ("affaire", "proces", "mort", "deces", "meurtre"):
+            pourquoi = "fait divers"
+        elif any(nc in e for e in exist):
+            pourquoi = "déjà dans le jeu sous un nom plus long"
+        elif all(t in PRENOMS for t in toks):
+            pourquoi = "prénom(s)"
+        elif len(toks) == 1 and r["sites"] < 30:
+            pourquoi = "mot seul peu cité"
         elif any(ROMAIN.match(t) or re.match(r"^[a-z]?\d+[a-z]?$", t) for t in toks):
             pourquoi = "siècle / code"
         elif len(toks) == 1 and zipf_frequency(toks[0], "fr") >= 3.6:
@@ -73,7 +88,8 @@ def b1(entree, sortie):
         res.append(x)
     json.dump(res, open(sortie, "w", encoding="utf-8"), ensure_ascii=False)
     print(f"B1 : {len(res)} noms gardés ({sum(1 for x in res if 'attente' in x)} en attente), {len(ecart)} écartés")
-    for k in ("formule", "siècle / code", "mot courant", "sigle court peu cité"):
+    for k in ("formule", "fait divers", "déjà dans le jeu sous un nom plus long", "prénom(s)", "mot seul peu cité",
+              "siècle / code", "mot courant", "sigle court peu cité"):
         l = [n for p, n in ecart if p == k]
         print(f"  écartés « {k} » : {len(l)} — ex. {', '.join(l[:25])}")
     print("B1-LISTE")
@@ -116,10 +132,10 @@ def b2(entree, sortie):
         sites = {s for _, s in bons}
         drame = sum(1 for nt, _ in bons if any(d in nt for d in DRAME_JUSTICE)) / len(bons) if bons else 0
         if len(bons) >= 5 and len(sites) >= 3:
-            x = {"nom": nom, "cat": cat, "titres": len(bons), "sites": len(sites), "drame": round(drame, 2)}
-            if drame >= 0.25:
-                x["attente"] = f"Google Actualités : {round(drame * 100)} % des titres parlent de drame ou de justice"
-            res.append(x)
+            # l'admission habituelle (articles de notre base, mots de drame) décide de l'attente : le drame mesuré sur les
+            # titres Google est trop large (« la mort de… », hommages, prénoms courants) — gardé pour information
+            res.append({"nom": nom, "cat": cat, "titres": len(bons), "sites": len(sites), "drame_google": round(drame, 2),
+                        "forcer": True})
         else:
             bilan["peu"].append(f"{nom} ({len(bons)}/{len(sites)})")
         time.sleep(1)
@@ -130,8 +146,25 @@ def b2(entree, sortie):
     print("  trop peu cités :", ", ".join(bilan["peu"]))
     print("B2-LISTE")
     for x in res:
-        print(f"  {x['cat'][:22]:22s} · {x['titres']:3d} titres · {x['sites']:3d} sites · {x['nom']}{'  [attente]' if 'attente' in x else ''}")
+        print(f"  {x['cat'][:22]:22s} · {x['titres']:3d} titres · {x['sites']:3d} sites · {x['nom']}")
+
+
+def fusion(f1, f2, sortie):
+    """B2 d'abord (vérifiés sur Google), puis B1 sans les noms déjà présents (même nom, ou contenu dans un nom de B2)."""
+    l2, l1 = json.load(open(f2, encoding="utf-8")), json.load(open(f1, encoding="utf-8"))
+    pris = {norm(x["nom"]) for x in l2}
+    res = list(l2)
+    for x in l1:
+        n = norm(x["nom"])
+        if n in pris or any(n in p or p in n for p in pris):
+            continue
+        pris.add(n); res.append(x)
+    json.dump(res, open(sortie, "w", encoding="utf-8"), ensure_ascii=False)
+    print(f"Fusion : {len(res)} noms ({len(l2)} de B2, {len(res) - len(l2)} de B1)")
 
 
 if __name__ == "__main__":
-    {"b1": b1, "b2": b2}[sys.argv[1]](sys.argv[2], sys.argv[3])
+    if sys.argv[1] == "fusion":
+        fusion(sys.argv[2], sys.argv[3], sys.argv[4])
+    else:
+        {"b1": b1, "b2": b2}[sys.argv[1]](sys.argv[2], sys.argv[3])

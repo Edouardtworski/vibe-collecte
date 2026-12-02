@@ -1,5 +1,10 @@
 name: STRILLO · Étude noms connus absents du jeu (outil)
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      refaire:
+        description: "oui = refaire l'étude de l'archive et la vérification Google ; non = reprendre noms.json (release etudes) et etudes/b2.json"
+        default: "non"
 permissions:
   contents: write
 jobs:
@@ -9,27 +14,42 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Archive d'un an
+        if: inputs.refaire == 'oui'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release download archive -p "titres-*.tsv.gz" -D archive --clobber
       - name: Étude (noms d'un an de presse)
+        if: inputs.refaire == 'oui'
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: python3 scripts/etude_noms.py archive
+      - name: Reprendre l'étude précédente
+        if: inputs.refaire != 'oui'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download etudes -p noms.json --clobber
+          cp etudes/b2.json b2.json
       - name: B1 (archive nettoyée)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: |
           pip install -q wordfreq
           python3 scripts/noms_liste.py b1 noms.json b1.json
       - name: B2 (liste écrite, vérifiée sur Google Actualités)
+        if: inputs.refaire == 'oui'
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: python3 scripts/noms_liste.py b2 etudes/noms_connus.txt b2.json
+      - name: Fusion (B2 puis B1)
+        run: python3 scripts/noms_liste.py fusion b1.json b2.json noms_ajout.json
       - name: Résultats dans la release « etudes »
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view etudes >/dev/null 2>&1 || gh release create etudes --title "Études (outils)" --notes "Fichiers produits par les études ponctuelles."
-          for f in noms.json b1.json b2.json; do [ -f "$f" ] && gh release upload etudes "$f" --clobber; done
+          for f in noms.json b1.json b2.json noms_ajout.json; do [ -f "$f" ] && gh release upload etudes "$f" --clobber; done

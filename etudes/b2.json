@@ -1,0 +1,3202 @@
+[
+{
+"nom": "Disiz",
+"cat": "Rap et musiques urbaines",
+"titres": 19,
+"sites": 10,
+"drame_google": 0.32,
+"forcer": true
+},
+{
+"nom": "Ninho",
+"cat": "Rap et musiques urbaines",
+"titres": 68,
+"sites": 48,
+"drame_google": 0.38,
+"forcer": true
+},
+{
+"nom": "Orelsan",
+"cat": "Rap et musiques urbaines",
+"titres": 100,
+"sites": 60,
+"drame_google": 0.42,
+"forcer": true
+},
+{
+"nom": "PNL",
+"cat": "Rap et musiques urbaines",
+"titres": 36,
+"sites": 15,
+"drame_google": 0.42,
+"forcer": true
+},
+{
+"nom": "SCH",
+"cat": "Rap et musiques urbaines",
+"titres": 41,
+"sites": 33,
+"drame_google": 0.15,
+"forcer": true
+},
+{
+"nom": "Soprano",
+"cat": "Rap et musiques urbaines",
+"titres": 99,
+"sites": 52,
+"drame_google": 0.54,
+"forcer": true
+},
+{
+"nom": "Niska",
+"cat": "Rap et musiques urbaines",
+"titres": 10,
+"sites": 9,
+"drame_google": 0.4,
+"forcer": true
+},
+{
+"nom": "Gazo",
+"cat": "Rap et musiques urbaines",
+"titres": 12,
+"sites": 9,
+"drame_google": 0.08,
+"forcer": true
+},
+{
+"nom": "Tiakola",
+"cat": "Rap et musiques urbaines",
+"titres": 60,
+"sites": 37,
+"drame_google": 0.47,
+"forcer": true
+},
+{
+"nom": "Hamza",
+"cat": "Rap et musiques urbaines",
+"titres": 54,
+"sites": 31,
+"drame_google": 0.28,
+"forcer": true
+},
+{
+"nom": "Laylow",
+"cat": "Rap et musiques urbaines",
+"titres": 19,
+"sites": 14,
+"drame_google": 0.05,
+"forcer": true
+},
+{
+"nom": "Vald",
+"cat": "Rap et musiques urbaines",
+"titres": 11,
+"sites": 9,
+"drame_google": 0.45,
+"forcer": true
+},
+{
+"nom": "Bigflo et Oli",
+"cat": "Rap et musiques urbaines",
+"titres": 59,
+"sites": 32,
+"drame_google": 0.41,
+"forcer": true
+},
+{
+"nom": "Kaaris",
+"cat": "Rap et musiques urbaines",
+"titres": 5,
+"sites": 4,
+"drame_google": 0.6,
+"forcer": true
+},
+{
+"nom": "Kery James",
+"cat": "Rap et musiques urbaines",
+"titres": 20,
+"sites": 18,
+"drame_google": 0.8,
+"forcer": true
+},
+{
+"nom": "Oxmo Puccino",
+"cat": "Rap et musiques urbaines",
+"titres": 7,
+"sites": 7,
+"drame_google": 0.57,
+"forcer": true
+},
+{
+"nom": "IAM",
+"cat": "Rap et musiques urbaines",
+"titres": 13,
+"sites": 9,
+"drame_google": 0.46,
+"forcer": true
+},
+{
+"nom": "MC Solaar",
+"cat": "Rap et musiques urbaines",
+"titres": 58,
+"sites": 44,
+"drame_google": 0.4,
+"forcer": true
+},
+{
+"nom": "Stromae",
+"cat": "Rap et musiques urbaines",
+"titres": 15,
+"sites": 12,
+"drame_google": 0.4,
+"forcer": true
+},
+{
+"nom": "Dinos",
+"cat": "Rap et musiques urbaines",
+"titres": 7,
+"sites": 7,
+"drame_google": 0.0,
+"forcer": true
+},
+{
+"nom": "Alonzo",
+"cat": "Rap et musiques urbaines",
+"titres": 9,
+"sites": 8,
+"drame_google": 0.44,
+"forcer": true
+},
+{
+"nom": "Leto",
+"cat": "Rap et musiques urbaines",
+"titres": 24,
+"sites": 15,
+"drame_google": 0.17,
+"forcer": true
+},
+{
+"nom": "Zola",
+"cat": "Rap et musiques urbaines",
+"titres": 83,
+"sites": 48,
+"drame_google": 0.51,
+"forcer": true
+},
+{
+"nom": "Koba LaD",
+"cat": "Rap et musiques urbaines",
+"titres": 33,
+"sites": 25,
+"drame_google": 0.3,
+"forcer": true
+},
+{
+"nom": "Josman",
+"cat": "Rap et musiques urbaines",
+"titres": 7,
+"sites": 6,
+"drame_google": 0.29,
+"forcer": true
+},
+{
+"nom": "Gradur",
+"cat": "Rap et musiques urbaines",
+"titres": 8,
+"sites": 7,
+"drame_google": 0.38,
+"forcer": true
+},
+{
+"nom": "Sofiane",
+"cat": "Rap et musiques urbaines",
+"titres": 50,
+"sites": 47,
+"drame_google": 0.42,
+"forcer": true
+},
+{
+"nom": "Youssoupha",
+"cat": "Rap et musiques urbaines",
+"titres": 29,
+"sites": 27,
+"drame_google": 0.48,
+"forcer": true
+},
+{
+"nom": "Médine",
+"cat": "Rap et musiques urbaines",
+"titres": 64,
+"sites": 35,
+"drame_google": 0.41,
+"forcer": true
+},
+{
+"nom": "Black M",
+"cat": "Rap et musiques urbaines",
+"titres": 5,
+"sites": 4,
+"drame_google": 0.8,
+"forcer": true
+},
+{
+"nom": "Tayc",
+"cat": "Rap et musiques urbaines",
+"titres": 30,
+"sites": 21,
+"drame_google": 0.27,
+"forcer": true
+},
+{
+"nom": "Dadju",
+"cat": "Rap et musiques urbaines",
+"titres": 7,
+"sites": 7,
+"drame_google": 0.14,
+"forcer": true
+},
+{
+"nom": "L2B",
+"cat": "Rap et musiques urbaines",
+"titres": 24,
+"sites": 18,
+"drame_google": 0.25,
+"forcer": true
+},
+{
+"nom": "Plk",
+"cat": "Rap et musiques urbaines",
+"titres": 37,
+"sites": 30,
+"drame_google": 0.41,
+"forcer": true
+},
+{
+"nom": "Bigflo",
+"cat": "Rap et musiques urbaines",
+"titres": 93,
+"sites": 54,
+"drame_google": 0.42,
+"forcer": true
+},
+{
+"nom": "Angèle",
+"cat": "Chanson et pop",
+"titres": 98,
+"sites": 61,
+"drame_google": 0.64,
+"forcer": true
+},
+{
+"nom": "Louane",
+"cat": "Chanson et pop",
+"titres": 96,
+"sites": 43,
+"drame_google": 0.47,
+"forcer": true
+},
+{
+"nom": "Christine and the Queens",
+"cat": "Chanson et pop",
+"titres": 16,
+"sites": 14,
+"drame_google": 0.25,
+"forcer": true
+},
+{
+"nom": "Juliette Armanet",
+"cat": "Chanson et pop",
+"titres": 6,
+"sites": 6,
+"drame_google": 0.0,
+"forcer": true
+},
+{
+"nom": "Clara Luciani",
+"cat": "Chanson et pop",
+"titres": 8,
+"sites": 5,
+"drame_google": 0.38,
+"forcer": true
+},
+{
+"nom": "Pomme",
+"cat": "Chanson et pop",
+"titres": 96,
+"sites": 64,
+"drame_google": 0.29,
+"forcer": true
+},
+{
+"nom": "Slimane",
+"cat": "Chanson et pop",
+"titres": 46,
+"sites": 31,
+"drame_google": 0.48,
+"forcer": true
+},
+{
+"nom": "Vitaa",
+"cat": "Chanson et pop",
+"titres": 45,
+"sites": 27,
+"drame_google": 0.38,
+"forcer": true
+},
+{
+"nom": "Amir",
+"cat": "Chanson et pop",
+"titres": 79,
+"sites": 56,
+"drame_google": 0.39,
+"forcer": true
+},
+{
+"nom": "Calogero",
+"cat": "Chanson et pop",
+"titres": 7,
+"sites": 7,
+"drame_google": 0.29,
+"forcer": true
+},
+{
+"nom": "Mylène Farmer",
+"cat": "Chanson et pop",
+"titres": 68,
+"sites": 51,
+"drame_google": 0.28,
+"forcer": true
+},
+{
+"nom": "Francis Cabrel",
+"cat": "Chanson et pop",
+"titres": 35,
+"sites": 24,
+"drame_google": 0.51,
+"forcer": true
+},
+{
+"nom": "Renaud",
+"cat": "Chanson et pop",
+"titres": 99,
+"sites": 59,
+"drame_google": 0.4,
+"forcer": true
+},
+{
+"nom": "Julien Doré",
+"cat": "Chanson et pop",
+"titres": 7,
+"sites": 6,
+"drame_google": 0.29,
+"forcer": true
+},
+{
+"nom": "Benjamin Biolay",
+"cat": "Chanson et pop",
+"titres": 75,
+"sites": 47,
+"drame_google": 0.41,
+"forcer": true
+},
+{
+"nom": "Étienne Daho",
+"cat": "Chanson et pop",
+"titres": 13,
+"sites": 11,
+"drame_google": 0.46,
+"forcer": true
+},
+{
+"nom": "Nolwenn Leroy",
+"cat": "Chanson et pop",
+"titres": 23,
+"sites": 13,
+"drame_google": 0.22,
+"forcer": true
+},
+{
+"nom": "M Pokora",
+"cat": "Chanson et pop",
+"titres": 14,
+"sites": 11,
+"drame_google": 0.36,
+"forcer": true
+},
+{
+"nom": "Lara Fabian",
+"cat": "Chanson et pop",
+"titres": 26,
+"sites": 19,
+"drame_google": 0.58,
+"forcer": true
+},
+{
+"nom": "Garou",
+"cat": "Chanson et pop",
+"titres": 43,
+"sites": 30,
+"drame_google": 0.4,
+"forcer": true
+},
+{
+"nom": "Charles Aznavour",
+"cat": "Chanson et pop",
+"titres": 11,
+"sites": 10,
+"drame_google": 0.73,
+"forcer": true
+},
+{
+"nom": "Édith Piaf",
+"cat": "Chanson et pop",
+"titres": 14,
+"sites": 13,
+"drame_google": 0.36,
+"forcer": true
+},
+{
+"nom": "Jane Birkin",
+"cat": "Chanson et pop",
+"titres": 28,
+"sites": 20,
+"drame_google": 0.57,
+"forcer": true
+},
+{
+"nom": "Jacques Dutronc",
+"cat": "Chanson et pop",
+"titres": 9,
+"sites": 6,
+"drame_google": 0.33,
+"forcer": true
+},
+{
+"nom": "Thomas Dutronc",
+"cat": "Chanson et pop",
+"titres": 28,
+"sites": 19,
+"drame_google": 0.32,
+"forcer": true
+},
+{
+"nom": "Françoise Hardy",
+"cat": "Chanson et pop",
+"titres": 16,
+"sites": 11,
+"drame_google": 0.44,
+"forcer": true
+},
+{
+"nom": "Laeticia Hallyday",
+"cat": "Chanson et pop",
+"titres": 75,
+"sites": 27,
+"drame_google": 0.56,
+"forcer": true
+},
+{
+"nom": "Christophe Maé",
+"cat": "Chanson et pop",
+"titres": 76,
+"sites": 44,
+"drame_google": 0.34,
+"forcer": true
+},
+{
+"nom": "Bénabar",
+"cat": "Chanson et pop",
+"titres": 16,
+"sites": 11,
+"drame_google": 0.69,
+"forcer": true
+},
+{
+"nom": "Grand Corps Malade",
+"cat": "Chanson et pop",
+"titres": 49,
+"sites": 32,
+"drame_google": 0.22,
+"forcer": true
+},
+{
+"nom": "Daft Punk",
+"cat": "Chanson et pop",
+"titres": 41,
+"sites": 36,
+"drame_google": 0.32,
+"forcer": true
+},
+{
+"nom": "David Guetta",
+"cat": "Chanson et pop",
+"titres": 28,
+"sites": 21,
+"drame_google": 0.39,
+"forcer": true
+},
+{
+"nom": "Bob Sinclar",
+"cat": "Chanson et pop",
+"titres": 13,
+"sites": 11,
+"drame_google": 0.15,
+"forcer": true
+},
+{
+"nom": "DJ Snake",
+"cat": "Chanson et pop",
+"titres": 50,
+"sites": 40,
+"drame_google": 0.3,
+"forcer": true
+},
+{
+"nom": "Ben Mazué",
+"cat": "Chanson et pop",
+"titres": 14,
+"sites": 13,
+"drame_google": 0.14,
+"forcer": true
+},
+{
+"nom": "Hoshi",
+"cat": "Chanson et pop",
+"titres": 43,
+"sites": 30,
+"drame_google": 0.19,
+"forcer": true
+},
+{
+"nom": "Suzane",
+"cat": "Chanson et pop",
+"titres": 54,
+"sites": 37,
+"drame_google": 0.37,
+"forcer": true
+},
+{
+"nom": "Pierre Garnier",
+"cat": "Chanson et pop",
+"titres": 70,
+"sites": 41,
+"drame_google": 0.46,
+"forcer": true
+},
+{
+"nom": "Mika",
+"cat": "Chanson et pop",
+"titres": 80,
+"sites": 53,
+"drame_google": 0.38,
+"forcer": true
+},
+{
+"nom": "Adele",
+"cat": "Chanson et pop",
+"titres": 27,
+"sites": 25,
+"drame_google": 0.3,
+"forcer": true
+},
+{
+"nom": "Coldplay",
+"cat": "Chanson et pop",
+"titres": 19,
+"sites": 13,
+"drame_google": 0.37,
+"forcer": true
+},
+{
+"nom": "U2",
+"cat": "Chanson et pop",
+"titres": 100,
+"sites": 63,
+"drame_google": 0.28,
+"forcer": true
+},
+{
+"nom": "Paul McCartney",
+"cat": "Chanson et pop",
+"titres": 40,
+"sites": 37,
+"drame_google": 0.23,
+"forcer": true
+},
+{
+"nom": "Bruce Springsteen",
+"cat": "Chanson et pop",
+"titres": 24,
+"sites": 16,
+"drame_google": 0.54,
+"forcer": true
+},
+{
+"nom": "Elton John",
+"cat": "Chanson et pop",
+"titres": 38,
+"sites": 33,
+"drame_google": 0.34,
+"forcer": true
+},
+{
+"nom": "Drake",
+"cat": "Chanson et pop",
+"titres": 50,
+"sites": 24,
+"drame_google": 0.16,
+"forcer": true
+},
+{
+"nom": "Eminem",
+"cat": "Chanson et pop",
+"titres": 38,
+"sites": 32,
+"drame_google": 0.29,
+"forcer": true
+},
+{
+"nom": "Travis Scott",
+"cat": "Chanson et pop",
+"titres": 60,
+"sites": 41,
+"drame_google": 0.33,
+"forcer": true
+},
+{
+"nom": "The Weeknd",
+"cat": "Chanson et pop",
+"titres": 33,
+"sites": 23,
+"drame_google": 0.15,
+"forcer": true
+},
+{
+"nom": "Bad Bunny",
+"cat": "Chanson et pop",
+"titres": 26,
+"sites": 22,
+"drame_google": 0.31,
+"forcer": true
+},
+{
+"nom": "Sabrina Carpenter",
+"cat": "Chanson et pop",
+"titres": 12,
+"sites": 12,
+"drame_google": 0.08,
+"forcer": true
+},
+{
+"nom": "Olivia Rodrigo",
+"cat": "Chanson et pop",
+"titres": 50,
+"sites": 37,
+"drame_google": 0.34,
+"forcer": true
+},
+{
+"nom": "Metallica",
+"cat": "Chanson et pop",
+"titres": 49,
+"sites": 29,
+"drame_google": 0.53,
+"forcer": true
+},
+{
+"nom": "AC/DC",
+"cat": "Chanson et pop",
+"titres": 19,
+"sites": 12,
+"drame_google": 0.53,
+"forcer": true
+},
+{
+"nom": "Depeche Mode",
+"cat": "Chanson et pop",
+"titres": 21,
+"sites": 18,
+"drame_google": 0.57,
+"forcer": true
+},
+{
+"nom": "Shy'm",
+"cat": "Chanson et pop",
+"titres": 25,
+"sites": 21,
+"drame_google": 0.68,
+"forcer": true
+},
+{
+"nom": "Amel Bent",
+"cat": "Chanson et pop",
+"titres": 17,
+"sites": 14,
+"drame_google": 0.59,
+"forcer": true
+},
+{
+"nom": "Camélia Jordana",
+"cat": "Chanson et pop",
+"titres": 9,
+"sites": 9,
+"drame_google": 0.44,
+"forcer": true
+},
+{
+"nom": "Yseult",
+"cat": "Chanson et pop",
+"titres": 9,
+"sites": 7,
+"drame_google": 0.22,
+"forcer": true
+},
+{
+"nom": "Lou Doillon",
+"cat": "Chanson et pop",
+"titres": 8,
+"sites": 8,
+"drame_google": 0.5,
+"forcer": true
+},
+{
+"nom": "Isabelle Huppert",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 22,
+"sites": 17,
+"drame_google": 0.68,
+"forcer": true
+},
+{
+"nom": "Juliette Binoche",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 7,
+"sites": 7,
+"drame_google": 0.29,
+"forcer": true
+},
+{
+"nom": "Vincent Cassel",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 72,
+"sites": 42,
+"drame_google": 0.4,
+"forcer": true
+},
+{
+"nom": "Tahar Rahim",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 10,
+"sites": 8,
+"drame_google": 0.3,
+"forcer": true
+},
+{
+"nom": "François Civil",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 49,
+"sites": 38,
+"drame_google": 0.14,
+"forcer": true
+},
+{
+"nom": "Valérie Lemercier",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 25,
+"sites": 20,
+"drame_google": 0.64,
+"forcer": true
+},
+{
+"nom": "Jean Reno",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 85,
+"sites": 43,
+"drame_google": 0.4,
+"forcer": true
+},
+{
+"nom": "Christian Clavier",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 22,
+"sites": 17,
+"drame_google": 0.14,
+"forcer": true
+},
+{
+"nom": "Fabrice Luchini",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 60,
+"sites": 36,
+"drame_google": 0.45,
+"forcer": true
+},
+{
+"nom": "Daniel Auteuil",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 14,
+"sites": 13,
+"drame_google": 0.29,
+"forcer": true
+},
+{
+"nom": "Vincent Lindon",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 10,
+"sites": 10,
+"drame_google": 0.4,
+"forcer": true
+},
+{
+"nom": "Benoît Poelvoorde",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 9,
+"sites": 7,
+"drame_google": 0.56,
+"forcer": true
+},
+{
+"nom": "Kad Merad",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 71,
+"sites": 36,
+"drame_google": 0.45,
+"forcer": true
+},
+{
+"nom": "Dany Boon",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 23,
+"sites": 17,
+"drame_google": 0.52,
+"forcer": true
+},
+{
+"nom": "José Garcia",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 13,
+"sites": 13,
+"drame_google": 0.15,
+"forcer": true
+},
+{
+"nom": "Alain Chabat",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 12,
+"sites": 6,
+"drame_google": 0.5,
+"forcer": true
+},
+{
+"nom": "Franck Dubosc",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 16,
+"sites": 9,
+"drame_google": 0.62,
+"forcer": true
+},
+{
+"nom": "Mélanie Laurent",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 28,
+"sites": 25,
+"drame_google": 0.57,
+"forcer": true
+},
+{
+"nom": "Laetitia Casta",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 15,
+"sites": 13,
+"drame_google": 0.33,
+"forcer": true
+},
+{
+"nom": "Emmanuelle Béart",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 23,
+"sites": 13,
+"drame_google": 0.48,
+"forcer": true
+},
+{
+"nom": "Louis de Funès",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 19,
+"sites": 17,
+"drame_google": 0.32,
+"forcer": true
+},
+{
+"nom": "Bérénice Bejo",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 37,
+"sites": 31,
+"drame_google": 0.49,
+"forcer": true
+},
+{
+"nom": "Camille Cottin",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 19,
+"sites": 18,
+"drame_google": 0.37,
+"forcer": true
+},
+{
+"nom": "Swann Arlaud",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 6,
+"sites": 5,
+"drame_google": 1.0,
+"forcer": true
+},
+{
+"nom": "Jonathan Cohen",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 37,
+"sites": 33,
+"drame_google": 0.14,
+"forcer": true
+},
+{
+"nom": "Reda Kateb",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 11,
+"sites": 10,
+"drame_google": 0.45,
+"forcer": true
+},
+{
+"nom": "Roschdy Zem",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 9,
+"sites": 8,
+"drame_google": 0.56,
+"forcer": true
+},
+{
+"nom": "Ahmed Sylla",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 7,
+"sites": 7,
+"drame_google": 0.14,
+"forcer": true
+},
+{
+"nom": "Luc Besson",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 46,
+"sites": 28,
+"drame_google": 0.41,
+"forcer": true
+},
+{
+"nom": "Michel Hazanavicius",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 11,
+"sites": 9,
+"drame_google": 0.55,
+"forcer": true
+},
+{
+"nom": "Cédric Klapisch",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 37,
+"sites": 31,
+"drame_google": 0.27,
+"forcer": true
+},
+{
+"nom": "Mathieu Kassovitz",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 56,
+"sites": 37,
+"drame_google": 0.38,
+"forcer": true
+},
+{
+"nom": "Quentin Tarantino",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 47,
+"sites": 38,
+"drame_google": 0.47,
+"forcer": true
+},
+{
+"nom": "Martin Scorsese",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 12,
+"sites": 11,
+"drame_google": 0.33,
+"forcer": true
+},
+{
+"nom": "Tim Burton",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 25,
+"sites": 23,
+"drame_google": 0.32,
+"forcer": true
+},
+{
+"nom": "Margot Robbie",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 31,
+"sites": 26,
+"drame_google": 0.42,
+"forcer": true
+},
+{
+"nom": "Scarlett Johansson",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 26,
+"sites": 24,
+"drame_google": 0.35,
+"forcer": true
+},
+{
+"nom": "Nicole Kidman",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 44,
+"sites": 37,
+"drame_google": 0.34,
+"forcer": true
+},
+{
+"nom": "Keanu Reeves",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 47,
+"sites": 37,
+"drame_google": 0.17,
+"forcer": true
+},
+{
+"nom": "Robert De Niro",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 59,
+"sites": 46,
+"drame_google": 0.41,
+"forcer": true
+},
+{
+"nom": "Al Pacino",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 14,
+"sites": 11,
+"drame_google": 0.36,
+"forcer": true
+},
+{
+"nom": "Tom Hanks",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 19,
+"sites": 12,
+"drame_google": 0.37,
+"forcer": true
+},
+{
+"nom": "Julia Roberts",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 11,
+"sites": 10,
+"drame_google": 0.45,
+"forcer": true
+},
+{
+"nom": "Jennifer Lawrence",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 42,
+"sites": 30,
+"drame_google": 0.43,
+"forcer": true
+},
+{
+"nom": "Emma Stone",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 10,
+"sites": 6,
+"drame_google": 0.3,
+"forcer": true
+},
+{
+"nom": "Cillian Murphy",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 19,
+"sites": 17,
+"drame_google": 0.26,
+"forcer": true
+},
+{
+"nom": "Florence Pugh",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 39,
+"sites": 32,
+"drame_google": 0.49,
+"forcer": true
+},
+{
+"nom": "Oppenheimer",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 50,
+"sites": 37,
+"drame_google": 0.46,
+"forcer": true
+},
+{
+"nom": "Pixar",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 42,
+"sites": 31,
+"drame_google": 0.29,
+"forcer": true
+},
+{
+"nom": "Canal+",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 33,
+"sites": 17,
+"drame_google": 0.39,
+"forcer": true
+},
+{
+"nom": "Prime Video",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 93,
+"sites": 32,
+"drame_google": 0.25,
+"forcer": true
+},
+{
+"nom": "HBO",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 89,
+"sites": 52,
+"drame_google": 0.31,
+"forcer": true
+},
+{
+"nom": "Mubi",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 7,
+"sites": 7,
+"drame_google": 0.29,
+"forcer": true
+},
+{
+"nom": "Le Comte de Monte-Cristo",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 8,
+"sites": 8,
+"drame_google": 0.5,
+"forcer": true
+},
+{
+"nom": "Kaamelott",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 18,
+"sites": 15,
+"drame_google": 0.44,
+"forcer": true
+},
+{
+"nom": "Intouchables",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 28,
+"sites": 26,
+"drame_google": 0.18,
+"forcer": true
+},
+{
+"nom": "Plus belle la vie",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 83,
+"sites": 19,
+"drame_google": 0.11,
+"forcer": true
+},
+{
+"nom": "Demain nous appartient",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 95,
+"sites": 21,
+"drame_google": 0.21,
+"forcer": true
+},
+{
+"nom": "Ici tout commence",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 100,
+"sites": 10,
+"drame_google": 0.24,
+"forcer": true
+},
+{
+"nom": "Un si grand soleil",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 100,
+"sites": 20,
+"drame_google": 0.26,
+"forcer": true
+},
+{
+"nom": "The Crown",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 10,
+"sites": 10,
+"drame_google": 0.0,
+"forcer": true
+},
+{
+"nom": "Squid Game",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 23,
+"sites": 18,
+"drame_google": 0.43,
+"forcer": true
+},
+{
+"nom": "The Last of Us",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 25,
+"sites": 17,
+"drame_google": 0.28,
+"forcer": true
+},
+{
+"nom": "The Bear",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 9,
+"sites": 9,
+"drame_google": 0.11,
+"forcer": true
+},
+{
+"nom": "Succession",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 98,
+"sites": 64,
+"drame_google": 0.39,
+"forcer": true
+},
+{
+"nom": "Black Mirror",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 7,
+"sites": 7,
+"drame_google": 0.43,
+"forcer": true
+},
+{
+"nom": "La Casa de Papel",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 15,
+"sites": 12,
+"drame_google": 0.53,
+"forcer": true
+},
+{
+"nom": "Dix pour cent",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 8,
+"sites": 5,
+"drame_google": 0.12,
+"forcer": true
+},
+{
+"nom": "HPI",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 16,
+"sites": 13,
+"drame_google": 0.44,
+"forcer": true
+},
+{
+"nom": "Engrenages",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 10,
+"sites": 10,
+"drame_google": 0.6,
+"forcer": true
+},
+{
+"nom": "Florence Foresti",
+"cat": "Humour",
+"titres": 23,
+"sites": 12,
+"drame_google": 0.61,
+"forcer": true
+},
+{
+"nom": "Fary",
+"cat": "Humour",
+"titres": 15,
+"sites": 9,
+"drame_google": 0.53,
+"forcer": true
+},
+{
+"nom": "Haroun",
+"cat": "Humour",
+"titres": 28,
+"sites": 25,
+"drame_google": 0.39,
+"forcer": true
+},
+{
+"nom": "Djamil le Shlag",
+"cat": "Humour",
+"titres": 5,
+"sites": 5,
+"drame_google": 0.4,
+"forcer": true
+},
+{
+"nom": "Elie Semoun",
+"cat": "Humour",
+"titres": 16,
+"sites": 11,
+"drame_google": 0.31,
+"forcer": true
+},
+{
+"nom": "Anne Roumanoff",
+"cat": "Humour",
+"titres": 15,
+"sites": 13,
+"drame_google": 0.73,
+"forcer": true
+},
+{
+"nom": "Michèle Bernier",
+"cat": "Humour",
+"titres": 20,
+"sites": 15,
+"drame_google": 0.5,
+"forcer": true
+},
+{
+"nom": "Laurent Gerra",
+"cat": "Humour",
+"titres": 40,
+"sites": 32,
+"drame_google": 0.57,
+"forcer": true
+},
+{
+"nom": "Nicolas Canteloup",
+"cat": "Humour",
+"titres": 37,
+"sites": 28,
+"drame_google": 0.49,
+"forcer": true
+},
+{
+"nom": "Stéphane Guillon",
+"cat": "Humour",
+"titres": 9,
+"sites": 7,
+"drame_google": 0.56,
+"forcer": true
+},
+{
+"nom": "Guillaume Meurice",
+"cat": "Humour",
+"titres": 8,
+"sites": 8,
+"drame_google": 0.12,
+"forcer": true
+},
+{
+"nom": "Squeezie",
+"cat": "Humour",
+"titres": 48,
+"sites": 35,
+"drame_google": 0.29,
+"forcer": true
+},
+{
+"nom": "Tibo InShape",
+"cat": "Humour",
+"titres": 59,
+"sites": 34,
+"drame_google": 0.25,
+"forcer": true
+},
+{
+"nom": "Inoxtag",
+"cat": "Humour",
+"titres": 43,
+"sites": 33,
+"drame_google": 0.33,
+"forcer": true
+},
+{
+"nom": "Michou",
+"cat": "Humour",
+"titres": 19,
+"sites": 13,
+"drame_google": 0.47,
+"forcer": true
+},
+{
+"nom": "Hugo Décrypte",
+"cat": "Humour",
+"titres": 5,
+"sites": 5,
+"drame_google": 0.6,
+"forcer": true
+},
+{
+"nom": "HugoDécrypte",
+"cat": "Humour",
+"titres": 24,
+"sites": 19,
+"drame_google": 0.33,
+"forcer": true
+},
+{
+"nom": "Kameto",
+"cat": "Humour",
+"titres": 5,
+"sites": 5,
+"drame_google": 0.4,
+"forcer": true
+},
+{
+"nom": "Karmine Corp",
+"cat": "Humour",
+"titres": 57,
+"sites": 13,
+"drame_google": 0.35,
+"forcer": true
+},
+{
+"nom": "EnjoyPhoenix",
+"cat": "Humour",
+"titres": 5,
+"sites": 5,
+"drame_google": 0.4,
+"forcer": true
+},
+{
+"nom": "Sofyan",
+"cat": "Humour",
+"titres": 14,
+"sites": 14,
+"drame_google": 0.21,
+"forcer": true
+},
+{
+"nom": "Booder",
+"cat": "Humour",
+"titres": 17,
+"sites": 13,
+"drame_google": 0.59,
+"forcer": true
+},
+{
+"nom": "Artus",
+"cat": "Humour",
+"titres": 53,
+"sites": 40,
+"drame_google": 0.34,
+"forcer": true
+},
+{
+"nom": "Alex Lutz",
+"cat": "Humour",
+"titres": 21,
+"sites": 14,
+"drame_google": 0.33,
+"forcer": true
+},
+{
+"nom": "Bérengère Krief",
+"cat": "Humour",
+"titres": 6,
+"sites": 6,
+"drame_google": 0.33,
+"forcer": true
+},
+{
+"nom": "Camille Lellouche",
+"cat": "Humour",
+"titres": 67,
+"sites": 36,
+"drame_google": 0.49,
+"forcer": true
+},
+{
+"nom": "Panayotis Pascot",
+"cat": "Humour",
+"titres": 25,
+"sites": 17,
+"drame_google": 0.4,
+"forcer": true
+},
+{
+"nom": "Jean-Pierre Foucault",
+"cat": "Télévision, radio, animateurs",
+"titres": 40,
+"sites": 27,
+"drame_google": 0.53,
+"forcer": true
+},
+{
+"nom": "Thierry Ardisson",
+"cat": "Télévision, radio, animateurs",
+"titres": 38,
+"sites": 20,
+"drame_google": 0.74,
+"forcer": true
+},
+{
+"nom": "Anne-Sophie Lapix",
+"cat": "Télévision, radio, animateurs",
+"titres": 13,
+"sites": 10,
+"drame_google": 0.38,
+"forcer": true
+},
+{
+"nom": "Gilles Bouleau",
+"cat": "Télévision, radio, animateurs",
+"titres": 24,
+"sites": 12,
+"drame_google": 0.42,
+"forcer": true
+},
+{
+"nom": "Anne-Claire Coudray",
+"cat": "Télévision, radio, animateurs",
+"titres": 39,
+"sites": 18,
+"drame_google": 0.36,
+"forcer": true
+},
+{
+"nom": "Karine Ferri",
+"cat": "Télévision, radio, animateurs",
+"titres": 25,
+"sites": 15,
+"drame_google": 0.4,
+"forcer": true
+},
+{
+"nom": "Nikos Aliagas",
+"cat": "Télévision, radio, animateurs",
+"titres": 51,
+"sites": 30,
+"drame_google": 0.45,
+"forcer": true
+},
+{
+"nom": "Patrick Sébastien",
+"cat": "Télévision, radio, animateurs",
+"titres": 57,
+"sites": 37,
+"drame_google": 0.3,
+"forcer": true
+},
+{
+"nom": "Jean-Luc Reichmann",
+"cat": "Télévision, radio, animateurs",
+"titres": 60,
+"sites": 24,
+"drame_google": 0.4,
+"forcer": true
+},
+{
+"nom": "Thierry Lhermitte",
+"cat": "Télévision, radio, animateurs",
+"titres": 53,
+"sites": 32,
+"drame_google": 0.53,
+"forcer": true
+},
+{
+"nom": "Alessandra Sublet",
+"cat": "Télévision, radio, animateurs",
+"titres": 10,
+"sites": 8,
+"drame_google": 0.4,
+"forcer": true
+},
+{
+"nom": "Ophélie Meunier",
+"cat": "Télévision, radio, animateurs",
+"titres": 7,
+"sites": 5,
+"drame_google": 0.29,
+"forcer": true
+},
+{
+"nom": "Bernard de La Villardière",
+"cat": "Télévision, radio, animateurs",
+"titres": 7,
+"sites": 7,
+"drame_google": 0.57,
+"forcer": true
+},
+{
+"nom": "Marc-Olivier Fogiel",
+"cat": "Télévision, radio, animateurs",
+"titres": 28,
+"sites": 6,
+"drame_google": 0.79,
+"forcer": true
+},
+{
+"nom": "Benjamin Duhamel",
+"cat": "Télévision, radio, animateurs",
+"titres": 29,
+"sites": 15,
+"drame_google": 0.28,
+"forcer": true
+},
+{
+"nom": "Hugo Clément",
+"cat": "Télévision, radio, animateurs",
+"titres": 35,
+"sites": 21,
+"drame_google": 0.34,
+"forcer": true
+},
+{
+"nom": "Quotidien",
+"cat": "Télévision, radio, animateurs",
+"titres": 70,
+"sites": 51,
+"drame_google": 0.36,
+"forcer": true
+},
+{
+"nom": "TPMP",
+"cat": "Télévision, radio, animateurs",
+"titres": 9,
+"sites": 8,
+"drame_google": 0.44,
+"forcer": true
+},
+{
+"nom": "Danse avec les stars",
+"cat": "Télévision, radio, animateurs",
+"titres": 65,
+"sites": 41,
+"drame_google": 0.43,
+"forcer": true
+},
+{
+"nom": "Qui veut gagner des millions",
+"cat": "Télévision, radio, animateurs",
+"titres": 8,
+"sites": 8,
+"drame_google": 0.62,
+"forcer": true
+},
+{
+"nom": "Les 12 coups de midi",
+"cat": "Télévision, radio, animateurs",
+"titres": 92,
+"sites": 16,
+"drame_google": 0.3,
+"forcer": true
+},
+{
+"nom": "N'oubliez pas les paroles",
+"cat": "Télévision, radio, animateurs",
+"titres": 98,
+"sites": 20,
+"drame_google": 0.28,
+"forcer": true
+},
+{
+"nom": "Les Marseillais",
+"cat": "Télévision, radio, animateurs",
+"titres": 28,
+"sites": 11,
+"drame_google": 0.32,
+"forcer": true
+},
+{
+"nom": "Les Anges",
+"cat": "Télévision, radio, animateurs",
+"titres": 19,
+"sites": 17,
+"drame_google": 0.32,
+"forcer": true
+},
+{
+"nom": "L'amour est dans le pré",
+"cat": "Télévision, radio, animateurs",
+"titres": 99,
+"sites": 19,
+"drame_google": 0.39,
+"forcer": true
+},
+{
+"nom": "Mariés au premier regard",
+"cat": "Télévision, radio, animateurs",
+"titres": 28,
+"sites": 11,
+"drame_google": 0.5,
+"forcer": true
+},
+{
+"nom": "Zone interdite",
+"cat": "Télévision, radio, animateurs",
+"titres": 29,
+"sites": 19,
+"drame_google": 0.34,
+"forcer": true
+},
+{
+"nom": "Envoyé spécial",
+"cat": "Télévision, radio, animateurs",
+"titres": 58,
+"sites": 40,
+"drame_google": 0.28,
+"forcer": true
+},
+{
+"nom": "Complément d'enquête",
+"cat": "Télévision, radio, animateurs",
+"titres": 51,
+"sites": 23,
+"drame_google": 0.27,
+"forcer": true
+},
+{
+"nom": "Cash Investigation",
+"cat": "Télévision, radio, animateurs",
+"titres": 32,
+"sites": 18,
+"drame_google": 0.09,
+"forcer": true
+},
+{
+"nom": "C à vous",
+"cat": "Télévision, radio, animateurs",
+"titres": 73,
+"sites": 16,
+"drame_google": 1.0,
+"forcer": true
+},
+{
+"nom": "C dans l'air",
+"cat": "Télévision, radio, animateurs",
+"titres": 78,
+"sites": 20,
+"drame_google": 0.31,
+"forcer": true
+},
+{
+"nom": "Les Grosses Têtes",
+"cat": "Télévision, radio, animateurs",
+"titres": 20,
+"sites": 17,
+"drame_google": 0.25,
+"forcer": true
+},
+{
+"nom": "On n'est pas couché",
+"cat": "Télévision, radio, animateurs",
+"titres": 10,
+"sites": 7,
+"drame_google": 0.1,
+"forcer": true
+},
+{
+"nom": "Sylvie Tellier",
+"cat": "Télévision, radio, animateurs",
+"titres": 5,
+"sites": 4,
+"drame_google": 0.0,
+"forcer": true
+},
+{
+"nom": "Cauet",
+"cat": "Télévision, radio, animateurs",
+"titres": 47,
+"sites": 33,
+"drame_google": 0.7,
+"forcer": true
+},
+{
+"nom": "Jordan De Luxe",
+"cat": "Télévision, radio, animateurs",
+"titres": 7,
+"sites": 4,
+"drame_google": 0.29,
+"forcer": true
+},
+{
+"nom": "Valérie Benaïm",
+"cat": "Télévision, radio, animateurs",
+"titres": 10,
+"sites": 10,
+"drame_google": 0.6,
+"forcer": true
+},
+{
+"nom": "Matthieu Delormeau",
+"cat": "Télévision, radio, animateurs",
+"titres": 9,
+"sites": 7,
+"drame_google": 0.44,
+"forcer": true
+},
+{
+"nom": "Benjamin Castaldi",
+"cat": "Télévision, radio, animateurs",
+"titres": 37,
+"sites": 18,
+"drame_google": 0.46,
+"forcer": true
+},
+{
+"nom": "Antoine Griezmann",
+"cat": "Sport (sportifs)",
+"titres": 49,
+"sites": 27,
+"drame_google": 0.2,
+"forcer": true
+},
+{
+"nom": "Olivier Giroud",
+"cat": "Sport (sportifs)",
+"titres": 6,
+"sites": 5,
+"drame_google": 0.33,
+"forcer": true
+},
+{
+"nom": "Hugo Lloris",
+"cat": "Sport (sportifs)",
+"titres": 15,
+"sites": 15,
+"drame_google": 0.4,
+"forcer": true
+},
+{
+"nom": "Mike Maignan",
+"cat": "Sport (sportifs)",
+"titres": 44,
+"sites": 29,
+"drame_google": 0.39,
+"forcer": true
+},
+{
+"nom": "Aurélien Tchouaméni",
+"cat": "Sport (sportifs)",
+"titres": 56,
+"sites": 32,
+"drame_google": 0.2,
+"forcer": true
+},
+{
+"nom": "Eduardo Camavinga",
+"cat": "Sport (sportifs)",
+"titres": 14,
+"sites": 10,
+"drame_google": 0.57,
+"forcer": true
+},
+{
+"nom": "Jules Koundé",
+"cat": "Sport (sportifs)",
+"titres": 49,
+"sites": 28,
+"drame_google": 0.37,
+"forcer": true
+},
+{
+"nom": "Rayan Cherki",
+"cat": "Sport (sportifs)",
+"titres": 90,
+"sites": 25,
+"drame_google": 0.51,
+"forcer": true
+},
+{
+"nom": "Warren Zaïre-Emery",
+"cat": "Sport (sportifs)",
+"titres": 74,
+"sites": 20,
+"drame_google": 0.27,
+"forcer": true
+},
+{
+"nom": "Thierry Henry",
+"cat": "Sport (sportifs)",
+"titres": 49,
+"sites": 32,
+"drame_google": 0.47,
+"forcer": true
+},
+{
+"nom": "Karim Benzema",
+"cat": "Sport (sportifs)",
+"titres": 35,
+"sites": 24,
+"drame_google": 0.49,
+"forcer": true
+},
+{
+"nom": "Paul Pogba",
+"cat": "Sport (sportifs)",
+"titres": 8,
+"sites": 8,
+"drame_google": 0.5,
+"forcer": true
+},
+{
+"nom": "N'Golo Kanté",
+"cat": "Sport (sportifs)",
+"titres": 13,
+"sites": 11,
+"drame_google": 0.62,
+"forcer": true
+},
+{
+"nom": "Jude Bellingham",
+"cat": "Sport (sportifs)",
+"titres": 58,
+"sites": 21,
+"drame_google": 0.34,
+"forcer": true
+},
+{
+"nom": "Vinicius",
+"cat": "Sport (sportifs)",
+"titres": 96,
+"sites": 24,
+"drame_google": 0.34,
+"forcer": true
+},
+{
+"nom": "Mohamed Salah",
+"cat": "Sport (sportifs)",
+"titres": 46,
+"sites": 24,
+"drame_google": 0.37,
+"forcer": true
+},
+{
+"nom": "Carlo Ancelotti",
+"cat": "Sport (sportifs)",
+"titres": 38,
+"sites": 14,
+"drame_google": 0.58,
+"forcer": true
+},
+{
+"nom": "Jürgen Klopp",
+"cat": "Sport (sportifs)",
+"titres": 42,
+"sites": 18,
+"drame_google": 0.36,
+"forcer": true
+},
+{
+"nom": "Romain Ntamack",
+"cat": "Sport (sportifs)",
+"titres": 52,
+"sites": 22,
+"drame_google": 0.44,
+"forcer": true
+},
+{
+"nom": "Thomas Ramos",
+"cat": "Sport (sportifs)",
+"titres": 63,
+"sites": 30,
+"drame_google": 0.24,
+"forcer": true
+},
+{
+"nom": "Grégory Alldritt",
+"cat": "Sport (sportifs)",
+"titres": 33,
+"sites": 17,
+"drame_google": 0.42,
+"forcer": true
+},
+{
+"nom": "Fabien Galthié",
+"cat": "Sport (sportifs)",
+"titres": 86,
+"sites": 28,
+"drame_google": 0.43,
+"forcer": true
+},
+{
+"nom": "Gaël Fickou",
+"cat": "Sport (sportifs)",
+"titres": 13,
+"sites": 6,
+"drame_google": 0.23,
+"forcer": true
+},
+{
+"nom": "Matthieu Jalibert",
+"cat": "Sport (sportifs)",
+"titres": 76,
+"sites": 29,
+"drame_google": 0.37,
+"forcer": true
+},
+{
+"nom": "Damian Penaud",
+"cat": "Sport (sportifs)",
+"titres": 13,
+"sites": 10,
+"drame_google": 0.15,
+"forcer": true
+},
+{
+"nom": "Florent Manaudou",
+"cat": "Sport (sportifs)",
+"titres": 46,
+"sites": 21,
+"drame_google": 0.52,
+"forcer": true
+},
+{
+"nom": "Clarisse Agbégnénou",
+"cat": "Sport (sportifs)",
+"titres": 6,
+"sites": 5,
+"drame_google": 0.33,
+"forcer": true
+},
+{
+"nom": "Tony Parker",
+"cat": "Sport (sportifs)",
+"titres": 44,
+"sites": 31,
+"drame_google": 0.43,
+"forcer": true
+},
+{
+"nom": "Rudy Gobert",
+"cat": "Sport (sportifs)",
+"titres": 48,
+"sites": 12,
+"drame_google": 0.23,
+"forcer": true
+},
+{
+"nom": "Evan Fournier",
+"cat": "Sport (sportifs)",
+"titres": 29,
+"sites": 15,
+"drame_google": 0.17,
+"forcer": true
+},
+{
+"nom": "LeBron James",
+"cat": "Sport (sportifs)",
+"titres": 75,
+"sites": 23,
+"drame_google": 0.28,
+"forcer": true
+},
+{
+"nom": "Stephen Curry",
+"cat": "Sport (sportifs)",
+"titres": 85,
+"sites": 19,
+"drame_google": 0.18,
+"forcer": true
+},
+{
+"nom": "Michael Jordan",
+"cat": "Sport (sportifs)",
+"titres": 25,
+"sites": 18,
+"drame_google": 0.32,
+"forcer": true
+},
+{
+"nom": "Kevin Durant",
+"cat": "Sport (sportifs)",
+"titres": 46,
+"sites": 16,
+"drame_google": 0.33,
+"forcer": true
+},
+{
+"nom": "Giannis Antetokounmpo",
+"cat": "Sport (sportifs)",
+"titres": 72,
+"sites": 11,
+"drame_google": 0.29,
+"forcer": true
+},
+{
+"nom": "Luka Doncic",
+"cat": "Sport (sportifs)",
+"titres": 90,
+"sites": 19,
+"drame_google": 0.29,
+"forcer": true
+},
+{
+"nom": "Julian Alaphilippe",
+"cat": "Sport (sportifs)",
+"titres": 32,
+"sites": 19,
+"drame_google": 0.19,
+"forcer": true
+},
+{
+"nom": "Wout van Aert",
+"cat": "Sport (sportifs)",
+"titres": 41,
+"sites": 21,
+"drame_google": 0.46,
+"forcer": true
+},
+{
+"nom": "Rafael Nadal",
+"cat": "Sport (sportifs)",
+"titres": 95,
+"sites": 42,
+"drame_google": 0.34,
+"forcer": true
+},
+{
+"nom": "Roger Federer",
+"cat": "Sport (sportifs)",
+"titres": 53,
+"sites": 23,
+"drame_google": 0.34,
+"forcer": true
+},
+{
+"nom": "Carlos Alcaraz",
+"cat": "Sport (sportifs)",
+"titres": 87,
+"sites": 23,
+"drame_google": 0.29,
+"forcer": true
+},
+{
+"nom": "Jannik Sinner",
+"cat": "Sport (sportifs)",
+"titres": 80,
+"sites": 23,
+"drame_google": 0.33,
+"forcer": true
+},
+{
+"nom": "Arthur Fils",
+"cat": "Sport (sportifs)",
+"titres": 53,
+"sites": 16,
+"drame_google": 0.25,
+"forcer": true
+},
+{
+"nom": "Ugo Humbert",
+"cat": "Sport (sportifs)",
+"titres": 37,
+"sites": 17,
+"drame_google": 0.3,
+"forcer": true
+},
+{
+"nom": "Gaël Monfils",
+"cat": "Sport (sportifs)",
+"titres": 67,
+"sites": 33,
+"drame_google": 0.33,
+"forcer": true
+},
+{
+"nom": "Richard Gasquet",
+"cat": "Sport (sportifs)",
+"titres": 6,
+"sites": 3,
+"drame_google": 0.67,
+"forcer": true
+},
+{
+"nom": "Iga Swiatek",
+"cat": "Sport (sportifs)",
+"titres": 18,
+"sites": 9,
+"drame_google": 0.28,
+"forcer": true
+},
+{
+"nom": "Aryna Sabalenka",
+"cat": "Sport (sportifs)",
+"titres": 49,
+"sites": 24,
+"drame_google": 0.31,
+"forcer": true
+},
+{
+"nom": "Pierre Gasly",
+"cat": "Sport (sportifs)",
+"titres": 50,
+"sites": 18,
+"drame_google": 0.54,
+"forcer": true
+},
+{
+"nom": "Esteban Ocon",
+"cat": "Sport (sportifs)",
+"titres": 82,
+"sites": 47,
+"drame_google": 0.28,
+"forcer": true
+},
+{
+"nom": "Isack Hadjar",
+"cat": "Sport (sportifs)",
+"titres": 87,
+"sites": 34,
+"drame_google": 0.28,
+"forcer": true
+},
+{
+"nom": "Lando Norris",
+"cat": "Sport (sportifs)",
+"titres": 56,
+"sites": 30,
+"drame_google": 0.3,
+"forcer": true
+},
+{
+"nom": "Fernando Alonso",
+"cat": "Sport (sportifs)",
+"titres": 54,
+"sites": 30,
+"drame_google": 0.26,
+"forcer": true
+},
+{
+"nom": "Sébastien Loeb",
+"cat": "Sport (sportifs)",
+"titres": 65,
+"sites": 36,
+"drame_google": 0.34,
+"forcer": true
+},
+{
+"nom": "Fabio Quartararo",
+"cat": "Sport (sportifs)",
+"titres": 59,
+"sites": 19,
+"drame_google": 0.19,
+"forcer": true
+},
+{
+"nom": "Johann Zarco",
+"cat": "Sport (sportifs)",
+"titres": 61,
+"sites": 14,
+"drame_google": 0.33,
+"forcer": true
+},
+{
+"nom": "Usain Bolt",
+"cat": "Sport (sportifs)",
+"titres": 9,
+"sites": 9,
+"drame_google": 0.22,
+"forcer": true
+},
+{
+"nom": "Martin Fourcade",
+"cat": "Sport (sportifs)",
+"titres": 27,
+"sites": 15,
+"drame_google": 0.33,
+"forcer": true
+},
+{
+"nom": "Quentin Fillon Maillet",
+"cat": "Sport (sportifs)",
+"titres": 37,
+"sites": 21,
+"drame_google": 0.24,
+"forcer": true
+},
+{
+"nom": "Justine Braisaz-Bouchet",
+"cat": "Sport (sportifs)",
+"titres": 73,
+"sites": 23,
+"drame_google": 0.4,
+"forcer": true
+},
+{
+"nom": "Lou Jeanmonnot",
+"cat": "Sport (sportifs)",
+"titres": 70,
+"sites": 22,
+"drame_google": 0.36,
+"forcer": true
+},
+{
+"nom": "Nikola Karabatic",
+"cat": "Sport (sportifs)",
+"titres": 17,
+"sites": 12,
+"drame_google": 0.35,
+"forcer": true
+},
+{
+"nom": "Estelle Nze Minko",
+"cat": "Sport (sportifs)",
+"titres": 9,
+"sites": 6,
+"drame_google": 0.22,
+"forcer": true
+},
+{
+"nom": "Cédric Doumbè",
+"cat": "Sport (sportifs)",
+"titres": 25,
+"sites": 20,
+"drame_google": 0.68,
+"forcer": true
+},
+{
+"nom": "Ciryl Gane",
+"cat": "Sport (sportifs)",
+"titres": 82,
+"sites": 23,
+"drame_google": 0.61,
+"forcer": true
+},
+{
+"nom": "Francis Ngannou",
+"cat": "Sport (sportifs)",
+"titres": 12,
+"sites": 8,
+"drame_google": 0.17,
+"forcer": true
+},
+{
+"nom": "Tony Yoka",
+"cat": "Sport (sportifs)",
+"titres": 36,
+"sites": 16,
+"drame_google": 0.36,
+"forcer": true
+},
+{
+"nom": "Mike Tyson",
+"cat": "Sport (sportifs)",
+"titres": 16,
+"sites": 16,
+"drame_google": 0.38,
+"forcer": true
+},
+{
+"nom": "Conor McGregor",
+"cat": "Sport (sportifs)",
+"titres": 38,
+"sites": 16,
+"drame_google": 0.61,
+"forcer": true
+},
+{
+"nom": "François D'Haene",
+"cat": "Sport (sportifs)",
+"titres": 10,
+"sites": 4,
+"drame_google": 0.6,
+"forcer": true
+},
+{
+"nom": "Mathieu Blanchard",
+"cat": "Sport (sportifs)",
+"titres": 18,
+"sites": 6,
+"drame_google": 0.22,
+"forcer": true
+},
+{
+"nom": "Kauli Vaast",
+"cat": "Sport (sportifs)",
+"titres": 5,
+"sites": 3,
+"drame_google": 0.0,
+"forcer": true
+},
+{
+"nom": "Alain Prost",
+"cat": "Sport (sportifs)",
+"titres": 41,
+"sites": 6,
+"drame_google": 0.68,
+"forcer": true
+},
+{
+"nom": "Yannick Noah",
+"cat": "Sport (sportifs)",
+"titres": 36,
+"sites": 22,
+"drame_google": 0.47,
+"forcer": true
+},
+{
+"nom": "Marion Bartoli",
+"cat": "Sport (sportifs)",
+"titres": 9,
+"sites": 5,
+"drame_google": 0.22,
+"forcer": true
+},
+{
+"nom": "Bixente Lizarazu",
+"cat": "Sport (sportifs)",
+"titres": 28,
+"sites": 17,
+"drame_google": 0.18,
+"forcer": true
+},
+{
+"nom": "Christophe Dugarry",
+"cat": "Sport (sportifs)",
+"titres": 31,
+"sites": 14,
+"drame_google": 0.26,
+"forcer": true
+},
+{
+"nom": "Laurent Blanc",
+"cat": "Sport (sportifs)",
+"titres": 14,
+"sites": 10,
+"drame_google": 0.36,
+"forcer": true
+},
+{
+"nom": "Arsène Wenger",
+"cat": "Sport (sportifs)",
+"titres": 39,
+"sites": 26,
+"drame_google": 0.77,
+"forcer": true
+},
+{
+"nom": "Raymond Domenech",
+"cat": "Sport (sportifs)",
+"titres": 20,
+"sites": 15,
+"drame_google": 0.2,
+"forcer": true
+},
+{
+"nom": "Daniel Riolo",
+"cat": "Sport (sportifs)",
+"titres": 54,
+"sites": 19,
+"drame_google": 0.46,
+"forcer": true
+},
+{
+"nom": "Jérôme Rothen",
+"cat": "Sport (sportifs)",
+"titres": 20,
+"sites": 8,
+"drame_google": 0.55,
+"forcer": true
+},
+{
+"nom": "Stade brestois",
+"cat": "Sport (clubs, compétitions)",
+"titres": 72,
+"sites": 21,
+"drame_google": 0.32,
+"forcer": true
+},
+{
+"nom": "Manchester City",
+"cat": "Sport (clubs, compétitions)",
+"titres": 94,
+"sites": 30,
+"drame_google": 0.47,
+"forcer": true
+},
+{
+"nom": "Juventus",
+"cat": "Sport (clubs, compétitions)",
+"titres": 97,
+"sites": 20,
+"drame_google": 0.56,
+"forcer": true
+},
+{
+"nom": "Euro 2028",
+"cat": "Sport (clubs, compétitions)",
+"titres": 51,
+"sites": 36,
+"drame_google": 0.2,
+"forcer": true
+},
+{
+"nom": "Stade Rochelais",
+"cat": "Sport (clubs, compétitions)",
+"titres": 25,
+"sites": 11,
+"drame_google": 0.64,
+"forcer": true
+},
+{
+"nom": "Racing 92",
+"cat": "Sport (clubs, compétitions)",
+"titres": 90,
+"sites": 26,
+"drame_google": 0.38,
+"forcer": true
+},
+{
+"nom": "Stade Français",
+"cat": "Sport (clubs, compétitions)",
+"titres": 87,
+"sites": 29,
+"drame_google": 0.33,
+"forcer": true
+},
+{
+"nom": "ASM Clermont",
+"cat": "Sport (clubs, compétitions)",
+"titres": 83,
+"sites": 15,
+"drame_google": 0.37,
+"forcer": true
+},
+{
+"nom": "Top 14",
+"cat": "Sport (clubs, compétitions)",
+"titres": 62,
+"sites": 17,
+"drame_google": 0.39,
+"forcer": true
+},
+{
+"nom": "Tournoi des Six Nations",
+"cat": "Sport (clubs, compétitions)",
+"titres": 19,
+"sites": 13,
+"drame_google": 0.26,
+"forcer": true
+},
+{
+"nom": "Champions Cup",
+"cat": "Sport (clubs, compétitions)",
+"titres": 19,
+"sites": 9,
+"drame_google": 0.16,
+"forcer": true
+},
+{
+"nom": "Euroleague",
+"cat": "Sport (clubs, compétitions)",
+"titres": 96,
+"sites": 15,
+"drame_google": 0.19,
+"forcer": true
+},
+{
+"nom": "Asvel",
+"cat": "Sport (clubs, compétitions)",
+"titres": 67,
+"sites": 27,
+"drame_google": 0.45,
+"forcer": true
+},
+{
+"nom": "Paris Basketball",
+"cat": "Sport (clubs, compétitions)",
+"titres": 52,
+"sites": 17,
+"drame_google": 0.33,
+"forcer": true
+},
+{
+"nom": "Wimbledon",
+"cat": "Sport (clubs, compétitions)",
+"titres": 29,
+"sites": 21,
+"drame_google": 0.45,
+"forcer": true
+},
+{
+"nom": "Formule 1",
+"cat": "Sport (clubs, compétitions)",
+"titres": 72,
+"sites": 33,
+"drame_google": 0.32,
+"forcer": true
+},
+{
+"nom": "Vendée Globe",
+"cat": "Sport (clubs, compétitions)",
+"titres": 47,
+"sites": 22,
+"drame_google": 0.17,
+"forcer": true
+},
+{
+"nom": "Coupe de l'America",
+"cat": "Sport (clubs, compétitions)",
+"titres": 17,
+"sites": 13,
+"drame_google": 0.53,
+"forcer": true
+},
+{
+"nom": "Jeux olympiques",
+"cat": "Sport (clubs, compétitions)",
+"titres": 79,
+"sites": 46,
+"drame_google": 0.29,
+"forcer": true
+},
+{
+"nom": "NFL",
+"cat": "Sport (clubs, compétitions)",
+"titres": 94,
+"sites": 26,
+"drame_google": 0.2,
+"forcer": true
+},
+{
+"nom": "Rodolphe Saadé",
+"cat": "Marques, entreprises, tech",
+"titres": 18,
+"sites": 17,
+"drame_google": 0.5,
+"forcer": true
+},
+{
+"nom": "Patrick Drahi",
+"cat": "Marques, entreprises, tech",
+"titres": 5,
+"sites": 4,
+"drame_google": 0.6,
+"forcer": true
+},
+{
+"nom": "Louis Vuitton",
+"cat": "Marques, entreprises, tech",
+"titres": 94,
+"sites": 55,
+"drame_google": 0.24,
+"forcer": true
+},
+{
+"nom": "Gucci",
+"cat": "Marques, entreprises, tech",
+"titres": 39,
+"sites": 29,
+"drame_google": 0.26,
+"forcer": true
+},
+{
+"nom": "Dacia",
+"cat": "Marques, entreprises, tech",
+"titres": 98,
+"sites": 43,
+"drame_google": 0.38,
+"forcer": true
+},
+{
+"nom": "Alpine",
+"cat": "Marques, entreprises, tech",
+"titres": 95,
+"sites": 47,
+"drame_google": 0.37,
+"forcer": true
+},
+{
+"nom": "Ouigo",
+"cat": "Marques, entreprises, tech",
+"titres": 28,
+"sites": 19,
+"drame_google": 0.21,
+"forcer": true
+},
+{
+"nom": "Aldi",
+"cat": "Marques, entreprises, tech",
+"titres": 75,
+"sites": 48,
+"drame_google": 0.48,
+"forcer": true
+},
+{
+"nom": "Système U",
+"cat": "Marques, entreprises, tech",
+"titres": 11,
+"sites": 8,
+"drame_google": 0.45,
+"forcer": true
+},
+{
+"nom": "Monoprix",
+"cat": "Marques, entreprises, tech",
+"titres": 71,
+"sites": 51,
+"drame_google": 0.34,
+"forcer": true
+},
+{
+"nom": "Fnac",
+"cat": "Marques, entreprises, tech",
+"titres": 82,
+"sites": 43,
+"drame_google": 0.5,
+"forcer": true
+},
+{
+"nom": "Darty",
+"cat": "Marques, entreprises, tech",
+"titres": 99,
+"sites": 46,
+"drame_google": 0.36,
+"forcer": true
+},
+{
+"nom": "Boulanger",
+"cat": "Marques, entreprises, tech",
+"titres": 96,
+"sites": 43,
+"drame_google": 0.55,
+"forcer": true
+},
+{
+"nom": "Zara",
+"cat": "Marques, entreprises, tech",
+"titres": 57,
+"sites": 38,
+"drame_google": 0.51,
+"forcer": true
+},
+{
+"nom": "H&M",
+"cat": "Marques, entreprises, tech",
+"titres": 58,
+"sites": 30,
+"drame_google": 0.29,
+"forcer": true
+},
+{
+"nom": "Primark",
+"cat": "Marques, entreprises, tech",
+"titres": 56,
+"sites": 40,
+"drame_google": 0.38,
+"forcer": true
+},
+{
+"nom": "Le Bon Coin",
+"cat": "Marques, entreprises, tech",
+"titres": 11,
+"sites": 10,
+"drame_google": 0.36,
+"forcer": true
+},
+{
+"nom": "Blablacar",
+"cat": "Marques, entreprises, tech",
+"titres": 20,
+"sites": 18,
+"drame_google": 0.15,
+"forcer": true
+},
+{
+"nom": "Booking",
+"cat": "Marques, entreprises, tech",
+"titres": 85,
+"sites": 58,
+"drame_google": 0.34,
+"forcer": true
+},
+{
+"nom": "Deezer",
+"cat": "Marques, entreprises, tech",
+"titres": 65,
+"sites": 39,
+"drame_google": 0.37,
+"forcer": true
+},
+{
+"nom": "Twitch",
+"cat": "Marques, entreprises, tech",
+"titres": 89,
+"sites": 62,
+"drame_google": 0.15,
+"forcer": true
+},
+{
+"nom": "Discord",
+"cat": "Marques, entreprises, tech",
+"titres": 49,
+"sites": 45,
+"drame_google": 0.33,
+"forcer": true
+},
+{
+"nom": "Fortnite",
+"cat": "Marques, entreprises, tech",
+"titres": 99,
+"sites": 43,
+"drame_google": 0.19,
+"forcer": true
+},
+{
+"nom": "Minecraft",
+"cat": "Marques, entreprises, tech",
+"titres": 97,
+"sites": 50,
+"drame_google": 0.19,
+"forcer": true
+},
+{
+"nom": "EA Sports FC",
+"cat": "Marques, entreprises, tech",
+"titres": 45,
+"sites": 29,
+"drame_google": 0.44,
+"forcer": true
+},
+{
+"nom": "McDonald's",
+"cat": "Marques, entreprises, tech",
+"titres": 82,
+"sites": 51,
+"drame_google": 0.32,
+"forcer": true
+},
+{
+"nom": "KFC",
+"cat": "Marques, entreprises, tech",
+"titres": 78,
+"sites": 54,
+"drame_google": 0.4,
+"forcer": true
+},
+{
+"nom": "Starbucks",
+"cat": "Marques, entreprises, tech",
+"titres": 35,
+"sites": 26,
+"drame_google": 0.34,
+"forcer": true
+},
+{
+"nom": "Coca-Cola",
+"cat": "Marques, entreprises, tech",
+"titres": 90,
+"sites": 66,
+"drame_google": 0.22,
+"forcer": true
+},
+{
+"nom": "Pepsi",
+"cat": "Marques, entreprises, tech",
+"titres": 12,
+"sites": 12,
+"drame_google": 0.25,
+"forcer": true
+},
+{
+"nom": "Saint-Gobain",
+"cat": "Marques, entreprises, tech",
+"titres": 50,
+"sites": 24,
+"drame_google": 0.16,
+"forcer": true
+},
+{
+"nom": "Bpifrance",
+"cat": "Marques, entreprises, tech",
+"titres": 36,
+"sites": 21,
+"drame_google": 0.19,
+"forcer": true
+},
+{
+"nom": "Ethereum",
+"cat": "Marques, entreprises, tech",
+"titres": 98,
+"sites": 20,
+"drame_google": 0.43,
+"forcer": true
+},
+{
+"nom": "Ledger",
+"cat": "Marques, entreprises, tech",
+"titres": 61,
+"sites": 30,
+"drame_google": 0.23,
+"forcer": true
+},
+{
+"nom": "Tether",
+"cat": "Marques, entreprises, tech",
+"titres": 20,
+"sites": 11,
+"drame_google": 0.3,
+"forcer": true
+},
+{
+"nom": "Michel Houellebecq",
+"cat": "Livres, idées, culture",
+"titres": 42,
+"sites": 36,
+"drame_google": 0.69,
+"forcer": true
+},
+{
+"nom": "Joël Dicker",
+"cat": "Livres, idées, culture",
+"titres": 6,
+"sites": 5,
+"drame_google": 0.33,
+"forcer": true
+},
+{
+"nom": "Marc Levy",
+"cat": "Livres, idées, culture",
+"titres": 26,
+"sites": 19,
+"drame_google": 0.77,
+"forcer": true
+},
+{
+"nom": "Virginie Despentes",
+"cat": "Livres, idées, culture",
+"titres": 6,
+"sites": 6,
+"drame_google": 0.5,
+"forcer": true
+},
+{
+"nom": "Annie Ernaux",
+"cat": "Livres, idées, culture",
+"titres": 12,
+"sites": 12,
+"drame_google": 0.33,
+"forcer": true
+},
+{
+"nom": "Leïla Slimani",
+"cat": "Livres, idées, culture",
+"titres": 18,
+"sites": 16,
+"drame_google": 0.33,
+"forcer": true
+},
+{
+"nom": "Jean-Christophe Grangé",
+"cat": "Livres, idées, culture",
+"titres": 5,
+"sites": 5,
+"drame_google": 0.4,
+"forcer": true
+},
+{
+"nom": "Riad Sattouf",
+"cat": "Livres, idées, culture",
+"titres": 13,
+"sites": 11,
+"drame_google": 0.08,
+"forcer": true
+},
+{
+"nom": "Joann Sfar",
+"cat": "Livres, idées, culture",
+"titres": 6,
+"sites": 5,
+"drame_google": 0.17,
+"forcer": true
+},
+{
+"nom": "Goscinny",
+"cat": "Livres, idées, culture",
+"titres": 17,
+"sites": 17,
+"drame_google": 0.35,
+"forcer": true
+},
+{
+"nom": "Spirou",
+"cat": "Livres, idées, culture",
+"titres": 29,
+"sites": 15,
+"drame_google": 0.38,
+"forcer": true
+},
+{
+"nom": "Naruto",
+"cat": "Livres, idées, culture",
+"titres": 41,
+"sites": 31,
+"drame_google": 0.34,
+"forcer": true
+},
+{
+"nom": "J.K. Rowling",
+"cat": "Livres, idées, culture",
+"titres": 9,
+"sites": 7,
+"drame_google": 0.78,
+"forcer": true
+},
+{
+"nom": "Stephen King",
+"cat": "Livres, idées, culture",
+"titres": 46,
+"sites": 24,
+"drame_google": 0.33,
+"forcer": true
+},
+{
+"nom": "Prix Renaudot",
+"cat": "Livres, idées, culture",
+"titres": 73,
+"sites": 54,
+"drame_google": 0.41,
+"forcer": true
+},
+{
+"nom": "Musée d'Orsay",
+"cat": "Livres, idées, culture",
+"titres": 38,
+"sites": 30,
+"drame_google": 0.29,
+"forcer": true
+},
+{
+"nom": "Centre Pompidou",
+"cat": "Livres, idées, culture",
+"titres": 62,
+"sites": 52,
+"drame_google": 0.45,
+"forcer": true
+},
+{
+"nom": "Puy du Fou",
+"cat": "Livres, idées, culture",
+"titres": 52,
+"sites": 31,
+"drame_google": 0.35,
+"forcer": true
+},
+{
+"nom": "Fête de la musique",
+"cat": "Livres, idées, culture",
+"titres": 18,
+"sites": 14,
+"drame_google": 0.5,
+"forcer": true
+},
+{
+"nom": "Les Vieilles Charrues",
+"cat": "Livres, idées, culture",
+"titres": 8,
+"sites": 7,
+"drame_google": 0.38,
+"forcer": true
+},
+{
+"nom": "We Love Green",
+"cat": "Livres, idées, culture",
+"titres": 16,
+"sites": 16,
+"drame_google": 0.31,
+"forcer": true
+},
+{
+"nom": "Victoires de la musique",
+"cat": "Livres, idées, culture",
+"titres": 9,
+"sites": 7,
+"drame_google": 0.78,
+"forcer": true
+},
+{
+"nom": "Yann Arthus-Bertrand",
+"cat": "Personnalités publiques diverses",
+"titres": 14,
+"sites": 13,
+"drame_google": 0.43,
+"forcer": true
+},
+{
+"nom": "Cédric Villani",
+"cat": "Personnalités publiques diverses",
+"titres": 5,
+"sites": 3,
+"drame_google": 0.0,
+"forcer": true
+},
+{
+"nom": "Boris Cyrulnik",
+"cat": "Personnalités publiques diverses",
+"titres": 5,
+"sites": 5,
+"drame_google": 1.0,
+"forcer": true
+},
+{
+"nom": "Kamala Harris",
+"cat": "Personnalités publiques diverses",
+"titres": 19,
+"sites": 19,
+"drame_google": 0.63,
+"forcer": true
+},
+{
+"nom": "Kim Kardashian",
+"cat": "Personnalités publiques diverses",
+"titres": 79,
+"sites": 54,
+"drame_google": 0.37,
+"forcer": true
+},
+{
+"nom": "Kylie Jenner",
+"cat": "Personnalités publiques diverses",
+"titres": 35,
+"sites": 28,
+"drame_google": 0.17,
+"forcer": true
+},
+{
+"nom": "Paris Hilton",
+"cat": "Personnalités publiques diverses",
+"titres": 10,
+"sites": 10,
+"drame_google": 0.6,
+"forcer": true
+},
+{
+"nom": "Albert de Monaco",
+"cat": "Personnalités publiques diverses",
+"titres": 38,
+"sites": 12,
+"drame_google": 0.45,
+"forcer": true
+},
+{
+"nom": "Charlene de Monaco",
+"cat": "Personnalités publiques diverses",
+"titres": 60,
+"sites": 10,
+"drame_google": 0.43,
+"forcer": true
+}
+]
