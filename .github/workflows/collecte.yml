@@ -47,6 +47,13 @@ jobs:
         run: |
           python3 scripts/cours.py
           cp page/* site/
+      - name: Saisons mensuelles (clôture le 1er du mois, remise à 10 000 pts)
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python3 scripts/saisons.py
       - name: Envoyer la presse au jeu et recalculer les cours (Supabase)
         env:
           GH_TOKEN: ${{ github.token }}

@@ -182,6 +182,37 @@ figure svg{display:block;width:100%;height:auto}
 .joueur.moi .up{color:var(--up2)} .joueur.moi .down{color:var(--down2)}
 .joueur.tete1:not(.moi) .av{background:var(--lime);color:#191523}
 
+/* Saisons (2/12) */
+.l-ong{display:flex;gap:6px;margin:4px 0 12px}
+.l-ong button{flex:1;border:1px solid var(--trait);background:var(--blanc);border-radius:999px;padding:8px 0;font:inherit;font-size:13px;font-weight:600;color:var(--encre)}
+.l-ong button[aria-selected="true"]{background:#191523;color:#fff;border-color:#191523}
+.sa-fin{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sa-fin .g{font-family:var(--titre);font-weight:800;font-size:24px;margin-top:2px}
+.sa-barre{height:5px;background:rgba(255,255,255,.18);border-radius:5px;margin-top:8px;overflow:hidden}.sa-barre i{display:block;height:100%;background:var(--lime)}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:18px 0 10px}
+.podium .pm{text-align:center;width:31%;max-width:110px;background:none;border:0;font:inherit;color:inherit;padding:0}
+.podium .av{margin:0 auto 4px;width:44px;height:44px}
+.podium .ps{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.podium .pc{font-family:var(--mono);font-size:11px}
+.podium .socle{margin-top:6px;border-radius:10px 10px 0 0;font-family:var(--titre);font-weight:800;color:#fff;display:grid;place-items:center;font-size:18px}
+.mq-or .av,.av.mq-or{box-shadow:0 0 0 2.5px #E8B22A}.mq-argent .av,.av.mq-argent{box-shadow:0 0 0 2.5px #A9AFBA}
+.mq-bronze .av,.av.mq-bronze{box-shadow:0 0 0 2.5px #C98A52}.mq-top10 .av,.av.mq-top10{box-shadow:0 0 0 2.5px #6D4AFF}
+.moi-av.mq-or{box-shadow:0 0 0 3px #E8B22A!important}.moi-av.mq-argent{box-shadow:0 0 0 3px #A9AFBA!important}.moi-av.mq-bronze{box-shadow:0 0 0 3px #C98A52!important}.moi-av.mq-top10{box-shadow:0 0 0 3px #6D4AFF!important}
+.mq-or .pj{color:#B8860B}.mq-argent .pj{color:#7B8494}.mq-bronze .pj{color:#A8693A}
+.joueur.moi.mq-or .pj{color:#F5D77A}.joueur.moi.mq-argent .pj{color:#D5D9E0}.joueur.moi.mq-bronze .pj{color:#E2A878}
+.t-pro{display:inline-block;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:700;margin-top:6px;background:#EFEAFF;color:var(--violet)}
+.t-pro.or{background:linear-gradient(90deg,#E8B22A,#F5D77A);color:#3a2a00}.t-pro.argent{background:#E4E7EC;color:#3d4450}.t-pro.bronze{background:#F1DCC8;color:#6b3f17}
+.vitrine{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.vitrine div{background:var(--blanc);border:1px solid var(--trait);border-radius:12px;padding:8px 4px;text-align:center;font-size:11px;line-height:1.35}
+.vitrine div b{display:block;font-size:26px;line-height:1.2}
+.pal-m{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--gris);margin:16px 4px 4px}
+.pal-l{display:flex;gap:6px;align-items:baseline;font-size:13.5px;padding:5px 4px;flex-wrap:wrap}
+.bilan{position:fixed;inset:0;z-index:90;background:#191523;color:#F1EEF8;overflow-y:auto;display:flex;justify-content:center;padding:calc(24px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}
+.bilan .in{width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px}
+.bilan .tr{font-size:72px;text-align:center;margin-top:12px}
+.bilan .kv{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #3a3448;font-size:14px}.bilan .kv:last-child{border:0}
+.bilan .bloc{background:#231E30;border:0;color:#F1EEF8}
+
 /* Choix 1 h / 24 h */
 .cats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:10px 0 2px;padding-bottom:2px}
 .cats::-webkit-scrollbar{display:none}
@@ -916,13 +947,15 @@ body.sombre .majb b{color:var(--lime)}
       <div><div style="font-family:var(--titre);font-weight:800;font-size:24px">Classement</div><div class="sous" id="l-info"></div></div>
       <span class="puce">BÊTA</span>
     </div>
+    <div class="l-ong" role="tablist" aria-label="Classements"><button type="button" role="tab" data-lv="saison">Saison</button><button type="button" role="tab" data-lv="general">Général</button><button type="button" role="tab" data-lv="palmares">Palmarès</button></div>
+    <div id="l-vue"></div>
     <div class="liste" id="l-liste" style="gap:7px"></div>
     <button type="button" id="l-inviter" style="margin-top:14px;width:100%;border:1.5px dashed var(--violet);background:transparent;border-radius:16px;padding:12px 16px;display:flex;align-items:center;gap:12px;text-align:left">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6D4AFF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="8" r="3.4"/><path d="M4 19.5c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M18.5 7.5v6"/><path d="M15.5 10.5h6"/></svg>
       <span style="flex:1 1 auto;font-size:13px;color:var(--gris)">Faire venir la famille</span>
       <span style="font-weight:700;font-size:13px;color:var(--violet)">Copier le lien</span>
     </button>
-    <p style="font-size:12px;color:var(--gris);padding:14px 4px 0;line-height:1.5">Classement sur la valeur totale : points disponibles + ce que tu détiens, au prix auquel tu pourrais le revendre. Touche un joueur pour voir son portefeuille.</p>
+    <p id="l-note" style="font-size:12px;color:var(--gris);padding:14px 4px 0;line-height:1.5">Classement sur la valeur totale : points disponibles + ce que tu détiens, au prix auquel tu pourrais le revendre. Touche un joueur pour voir son portefeuille.</p>
     <div class="l-fiche" id="l-fiche"></div>
   </section>
 
@@ -936,6 +969,7 @@ body.sombre .majb b{color:var(--lime)}
       <div class="moi-av" id="k-av" style="width:76px;height:76px;font-size:24px;border-width:3px"></div>
       <div style="flex:1 1 auto;min-width:0">
         <div class="nom" id="k-pseudo" style="font-family:var(--titre);font-weight:800;font-size:22px"></div>
+        <div id="k-titre"></div>
         <div class="sous" id="k-depuis"></div>
         <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
           <label class="btn violet petit" for="k-photo" style="cursor:pointer">Changer la photo</label>
@@ -951,6 +985,10 @@ body.sombre .majb b{color:var(--lime)}
     <div class="bloc" id="k-admin" hidden>
       <h3>ADMINISTRATION</h3>
       <a href="#admin" class="btn violet petit" style="text-decoration:none;display:inline-flex">Mots en attente et tableau de bord</a>
+    </div>
+    <div class="bloc">
+      <h3>MES TROPHÉES</h3>
+      <div class="vitrine" id="k-troph"></div>
     </div>
     <div class="bloc">
       <h3>MES BADGES</h3>
@@ -1015,6 +1053,7 @@ body.sombre .majb b{color:var(--lime)}
       <div style="min-width:0">
         <div class="nom" id="jo-pseudo" style="font-family:var(--titre);font-weight:800;font-size:22px;color:#F1EEF8"></div>
         <div id="jo-info" style="font-family:var(--mono);font-size:11px;color:var(--gris2);margin-top:4px"></div>
+        <div id="jo-titre"></div>
       </div>
       <div style="margin-left:auto;text-align:right"><div class="gros" id="jo-total" style="font-size:24px"></div><div id="jo-perf" style="font-family:var(--mono);font-size:12px;font-weight:600"></div></div>
     </div>
@@ -1083,6 +1122,12 @@ body.sombre .majb b{color:var(--lime)}
     <div class="bloc">
       <h3>3 · LE PLANCHER</h3>
       <p style="margin:0;font-size:14px;line-height:1.6">Un mot ne vaut <b>jamais moins de 100</b> tant qu'il est dans l'actu. S'il disparaît de la presse plus de 3 jours, le plancher s'use de 1 % par jour, sans jamais descendre sous 50. Quand le mot revient dans l'actu, le plancher remonte de 5 points par article : pas de bond d'un coup.</p>
+    </div>
+    <div class="bloc">
+      <h3>4 · LES SAISONS</h3>
+      <p style="margin:0;font-size:14px;line-height:1.6"><b>Une saison = un mois.</b> Tous les joueurs y participent automatiquement ; pour être classé, il suffit d'avoir passé <b>au moins un ordre</b> dans le mois. Le 1er du mois, la saison se termine : les positions sont revendues au dernier cours et <b>tout le monde repart à 10 000 pts</b>. Les points de série gagnés pendant le mois comptent.</p>
+      <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Saison 0 (décembre 2026)</b> : saison d'essai, classée sur le <b>% de gain depuis le 1er décembre</b>, en gardant son portefeuille ; tout le monde repart à 10 000 pts le 1er janvier.</p>
+      <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Trophées</b> (gardés à vie) : 🥇 1er, 🥈 2e, 🥉 3e, 🏅 top 10, 🎖️ top 50. Pendant tout le mois suivant : titre sous le pseudo, pseudo et cadre photo dorés, argentés ou bronze pour le podium, cadre violet pour le top 10. Aucun lot de valeur.</p>
     </div>
     <div class="bloc">
       <h3>EN PRATIQUE</h3>
@@ -1250,6 +1295,8 @@ async function charger() {
   histo = {}; mini = {};
   if (ecranCourant() !== 'ordre' || !afficher.dernier) afficher();       // ne pas effacer un montant en cours de saisie
   majFlash(); verifierGong(); pointerJour();
+  chargerDistinctions().then(() => { if (ecranCourant() === 'ligue') vLigue(); });
+  verifierBilan();
 }
 
 // ───── Série de jours joués (bonus versé une fois par jour) ─────
@@ -2251,16 +2298,97 @@ async function courbePosition(t) {
   $('p-axes').innerHTML = et.map((d, i) => `<span>${i === 2 ? 'maint.' : d.toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'})}</span>`).join('') + '<span style="color:#6D4AFF">● tes achats</span>';
 }
 
-// ───── 04 · Ligue ─────
+// ───── 04 · Classement : saison du mois, général, palmarès (saisons mensuelles, 2/12, décisions d'Eddy) ─────
+const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const PALIERS = {or: ['🥇', 'Champion'], argent: ['🥈', 'Vice-champion'], bronze: ['🥉', '3e'], top10: ['🏅', 'Top 10'], top50: ['🎖️', 'Top 50']};
+const moisDe = sid => MOIS[Number(String(sid).slice(5, 7)) - 1] || '';
+const deMois = sid => { const m = moisDe(sid); return (/^[aeiouyéèh]/i.test(m) ? "d'" : 'de ') + m; };
+const titrePalier = (p, sid) => p && PALIERS[p] ? `${PALIERS[p][0]} ${PALIERS[p][1]} ${deMois(sid)}` : '';
+let distinc = {}, lVue = (() => { try { return localStorage.getItem('strillo-lvue') || 'saison'; } catch (e) { return 'saison'; } })();
+async function chargerDistinctions() {
+  const r = await sb.rpc('distinctions'); if (r.error) return;
+  distinc = {}; (r.data || []).forEach(x => distinc[x.jid] = x);
+}
+const mq = jid => distinc[jid] ? ' mq-' + distinc[jid].palier : '';
+const tPro = jid => { const d = distinc[jid]; return d ? `<span class="t-pro ${d.palier}">${esc(titrePalier(d.palier, d.saison))}</span>` : ''; };
 function vLigue() {
+  document.querySelectorAll('[data-lv]').forEach(b => b.setAttribute('aria-selected', b.dataset.lv === lVue));
+  const gen = lVue === 'general';
+  $('l-liste').hidden = !gen; $('l-note').hidden = !gen; $('l-vue').hidden = gen;
+  if (gen) vGeneral(); else if (lVue === 'palmares') vPalmares(); else vSaison();
+}
+document.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => { lVue = b.dataset.lv; try { localStorage.setItem('strillo-lvue', lVue); } catch (e) {} vLigue(); });
+function vGeneral() {
   $('l-info').textContent = `${classement.length} joueur${classement.length > 1 ? 's' : ''} · tout le monde joue ensemble`;
   const premier = classement[0]?.total ?? 0;
   $('l-liste').innerHTML = classement.map((x, i) => {
     const m = x.pseudo === moi.pseudo, v = x.total / DEPART - 1;
     const sous = m ? (i === 0 ? 'en tête du classement' : `à ${fmt(premier - x.total)} pts de la 1re place`) : (v === 0 ? 'pas encore de mouvement' : '');
-    return `<button type="button" data-j="${esc(x.jid)}" style="width:100%;text-align:left;font:inherit" class="joueur${m ? ' moi' : ''}${i === 0 ? ' tete1' : ''}"><div class="rg">${i + 1}</div><div class="av">${avatar(x.avatar, x.pseudo)}</div><div style="flex:1 1 auto;min-width:0"><div class="nom" style="font-size:14.5px">${esc(x.pseudo)}${m ? ' — toi' : ''}</div><div class="sous">${sous}</div></div><div style="text-align:right"><div style="font-family:var(--mono);font-weight:600;font-size:14px">${fmt(x.total)}</div><div class="${v === 0 ? '' : cls(v)}" style="font-family:var(--mono);font-size:10px">${v === 0 ? '— stable' : pct(v)}</div></div></button>`;
+    return `<button type="button" data-j="${esc(x.jid)}" style="width:100%;text-align:left;font:inherit" class="joueur${m ? ' moi' : ''}${i === 0 ? ' tete1' : ''}${mq(x.jid)}"><div class="rg">${i + 1}</div><div class="av">${avatar(x.avatar, x.pseudo)}</div><div style="flex:1 1 auto;min-width:0"><div class="nom pj" style="font-size:14.5px">${esc(x.pseudo)}${distinc[x.jid]?.palier === 'or' ? ' 👑' : ''}${m ? ' — toi' : ''}</div><div class="sous">${sous}</div></div><div style="text-align:right"><div style="font-family:var(--mono);font-weight:600;font-size:14px">${fmt(x.total)}</div><div class="${v === 0 ? '' : cls(v)}" style="font-family:var(--mono);font-size:10px">${v === 0 ? '— stable' : pct(v)}</div></div></button>`;
   }).join('');
 }
+async function vSaison() {
+  const z = $('l-vue');
+  const [s, c] = await Promise.all([sb.from('saisons').select('id, numero, debut, fin, mode, cloturee').order('debut', {ascending: false}), sb.rpc('classement_saison')]);
+  if (s.error || c.error) { z.innerHTML = '<div class="vide">Les saisons arrivent bientôt.</div>'; $('l-info').textContent = ''; return; }
+  const now = Date.now(), sa = (s.data || []).find(x => !x.cloturee && new Date(x.debut) <= now);
+  if (!sa) { z.innerHTML = '<div class="vide">Pas de saison en cours.</div>'; return; }
+  const l = c.data || [], d0 = new Date(sa.debut).getTime(), d1 = new Date(sa.fin).getTime(), reste = Math.max(0, d1 - now);
+  const jr = Math.floor(reste / 864e5), hr = Math.floor(reste % 864e5 / 36e5), mn = Math.floor(reste % 36e5 / 6e4);
+  $('l-info').textContent = `Saison ${sa.numero} · ${moisDe(sa.id)} · ${l.length} joueur${l.length > 1 ? 's' : ''} classé${l.length > 1 ? 's' : ''}`;
+  const regle = sa.mode === 'gain'
+    ? `Saison d'essai : classement sur le % de gain depuis le 1er ${moisDe(sa.id)}, en gardant ton portefeuille. Tout le monde repart à 10 000 pts le 1er ${MOIS[(MOIS.indexOf(moisDe(sa.id)) + 1) % 12]}.`
+    : 'Tout le monde est reparti à 10 000 pts le 1er. Le classement compare la valeur de chacun à ces 10 000 pts.';
+  const socle = {1: ['#E8B22A', 70], 2: ['#A9AFBA', 50], 3: ['#C98A52', 36]};
+  const top = l.slice(0, 3), ordre = [top[1], top[0], top[2]].filter(Boolean);
+  const podium = top.length ? `<div class="podium">${ordre.map(x => `<button type="button" class="pm${mq(x.jid)}" data-j="${esc(x.jid)}"><div class="av">${avatar(x.avatar, x.pseudo)}</div><div class="ps pj">${esc(x.pseudo)}</div><div class="pc ${cls(Number(x.pct))}">${pct(Number(x.pct))}</div><div class="socle" style="height:${socle[x.rang]?.[1] || 30}px;background:${socle[x.rang]?.[0] || '#ccc'}">${x.rang}</div></button>`).join('')}</div>` : '';
+  const moiDans = l.some(x => x.jid === moi.id);
+  z.innerHTML = `<div class="carte-noire"><div class="sa-fin"><div><div class="etiq">SAISON ${sa.numero} · ${moisDe(sa.id).toUpperCase()} · FIN DANS</div><div class="g">${jr} j ${String(hr).padStart(2, '0')} h ${String(mn).padStart(2, '0')}</div></div><div style="font-size:34px">🏆</div></div><div class="sa-barre"><i style="width:${Math.min(100, Math.round((now - d0) / (d1 - d0) * 100))}%"></i></div></div>
+    <p style="font-size:12.5px;color:var(--gris);padding:10px 4px 0;line-height:1.5;margin:0">${esc(regle)} Au moins 1 ordre dans le mois pour être classé.</p>
+    ${podium}
+    ${moiDans ? '' : '<div class="bloc" style="text-align:center;font-size:13.5px">Passe au moins un ordre ce mois-ci pour entrer au classement de la saison.</div>'}
+    <div class="liste" style="gap:7px">${l.map(x => { const m = x.jid === moi.id;
+      return `<button type="button" data-j="${esc(x.jid)}" style="width:100%;text-align:left;font:inherit" class="joueur${m ? ' moi' : ''}${mq(x.jid)}"><div class="rg">${x.rang}</div><div class="av">${avatar(x.avatar, x.pseudo)}</div><div style="flex:1 1 auto;min-width:0"><div class="nom pj" style="font-size:14.5px">${esc(x.pseudo)}${distinc[x.jid]?.palier === 'or' ? ' 👑' : ''}${m ? ' — toi' : ''}</div><div class="sous">${fmt(x.valeur)} pts</div></div><div style="text-align:right"><div class="${cls(Number(x.pct))}" style="font-family:var(--mono);font-weight:600;font-size:14px">${pct(Number(x.pct))}</div><div style="font-family:var(--mono);font-size:10px;color:var(--gris)">${x.rang <= 50 ? PALIERS[palierDe(x.rang)][0] : ''}</div></div></button>`; }).join('')}</div>`;
+}
+const palierDe = r => r === 1 ? 'or' : r === 2 ? 'argent' : r === 3 ? 'bronze' : r <= 10 ? 'top10' : 'top50';
+async function vPalmares() {
+  const z = $('l-vue'); $('l-info').textContent = 'Les champions de chaque mois';
+  const s = await sb.from('saisons').select('id, numero, palmares').eq('cloturee', true).order('debut', {ascending: false});
+  const l = s.data || [];
+  if (!l.length) { z.innerHTML = '<div class="vide">Le premier palmarès sera publié le 1er janvier, à la fin de la saison 0.</div>'; return; }
+  z.innerHTML = l.map(x => { const p = x.palmares || {}, pod = p.podium || [];
+    return `<div class="pal-m">${moisDe(x.id).toUpperCase()} ${x.id.slice(0, 4)} · SAISON ${x.numero} · ${p.nb || 0} JOUEURS</div>` + pod.map(y => `<div class="pal-l">${PALIERS[palierDe(y.rang)][0]} <b>${esc(y.pseudo)}</b> <span class="${cls(Number(y.pct))}">${pct(Number(y.pct))}</span>${y.rang === 1 && y.mot ? ` · grâce à <b>${esc(nom(y.mot))}</b>` : ''}</div>`).join(''); }).join('');
+}
+// bilan de la saison terminée, à la première ouverture après la clôture
+async function verifierBilan() {
+  if (verifierBilan.fait || !moi) return; verifierBilan.fait = true;
+  const s = await sb.from('saisons').select('id, numero, palmares').eq('cloturee', true).order('debut', {ascending: false}).limit(1);
+  const sa = s.data?.[0]; if (!sa) return;
+  let vu = null; try { vu = localStorage.getItem('strillo-bilan'); } catch (e) {}
+  if (vu === sa.id) return;
+  const [r, nx] = await Promise.all([sb.from('resultats').select('*').eq('saison', sa.id).eq('joueur', moi.id).maybeSingle(),
+    sb.from('saisons').select('id, mode').gt('debut', '1900-01-01').eq('cloturee', false).order('debut').limit(1)]);
+  const x = r.data, suivante = nx.data?.[0], champion = (sa.palmares?.podium || [])[0];
+  const f = document.createElement('div'); f.className = 'bilan'; f.setAttribute('role', 'dialog'); f.setAttribute('aria-label', 'Bilan de la saison');
+  f.innerHTML = `<div class="in"><div class="etiq" style="color:#cfc9dc">SAISON ${sa.numero} · ${moisDe(sa.id).toUpperCase()} · TERMINÉE</div>
+    <div class="tr">${x?.palier ? PALIERS[x.palier][0] : '🏁'}</div>
+    <div style="text-align:center;font-family:var(--titre);font-weight:800;font-size:26px">${x ? `${x.rang}${x.rang === 1 ? 'er' : 'e'} sur ${x.nb} joueur${x.nb > 1 ? 's' : ''}` : 'Saison terminée'}</div>
+    <div style="text-align:center;color:#cfc9dc;font-size:14px">${x?.palier ? 'Tu gagnes le titre « ' + esc(titrePalier(x.palier, sa.id).replace(/^\S+\s/, '')) + ' »' : x ? 'Pas de trophée cette fois.' : 'Tu n\'as pas passé d\'ordre pendant la saison.'}${champion ? `<br>Champion : <b>${esc(champion.pseudo)}</b> ${pct(Number(champion.pct))}` : ''}</div>
+    ${x ? `<div class="bloc"><div class="kv"><span>Valeur finale</span><b>${fmt(x.valeur)} pts</b></div><div class="kv"><span>Gain de la saison</span><b class="${cls(Number(x.pct))}">${pct(Number(x.pct))}</b></div>${x.mot ? `<div class="kv"><span>Meilleure position</span><b>${esc(nom(x.mot))} ${pct(Number(x.mot_pct))}</b></div>` : ''}</div>` : ''}
+    ${x?.palier && x.palier !== 'top50' ? `<div class="bloc" style="background:#2E3A12;font-size:13.5px;line-height:1.45">🎁 <b>Avantage débloqué</b> pour tout le mois : ${x.palier === 'top10' ? 'cadre photo violet' : 'pseudo et cadre photo ' + {or: 'dorés, couronne 👑 au classement', argent: 'argentés', bronze: 'couleur bronze'}[x.palier]} et ton titre sous ton pseudo.</div>` : ''}
+    <button type="button" class="btn" data-ok style="background:var(--lime);color:#191523;font-weight:800">${suivante?.mode === 'remise' ? 'Démarrer ' + moisDe(suivante.id) + ' avec 10 000 pts' : 'Continuer'}</button>
+    <button type="button" class="btn contour" data-part style="color:#fff;border-color:#4a4458">Partager mon résultat</button></div>`;
+  document.body.appendChild(f);
+  const fermer = () => { try { localStorage.setItem('strillo-bilan', sa.id); } catch (e) {} f.remove(); };
+  f.querySelector('[data-ok]').onclick = fermer;
+  f.querySelector('[data-part]').onclick = async () => {
+    const t = x ? `STRILLO · saison de ${moisDe(sa.id)} : ${x.rang}${x.rang === 1 ? 'er' : 'e'} sur ${x.nb}, ${pct(Number(x.pct))} ${x.palier ? PALIERS[x.palier][0] : ''} ${location.origin + location.pathname}` : location.origin + location.pathname;
+    try { await navigator.clipboard.writeText(t); dire('Résultat copié : colle-le dans WhatsApp.'); } catch (e) { dire(t); }
+  };
+}
+const vitrine = l => { const t = (l || []).filter(x => x.palier);
+  return t.length ? t.map(x => `<div><b>${PALIERS[x.palier][0]}</b>${esc(moisDe(x.saison))} ${String(x.saison).slice(0, 4)}<br>${x.rang}${x.rang === 1 ? 'er' : 'e'} / ${x.nb}</div>`).join('')
+    : '<div style="grid-column:1/-1;border:0;background:none;color:var(--gris);font-size:13px;text-align:left">Pas encore de trophée : la saison 0 se termine le 31 décembre.</div>'; };
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-j]'); if (!b) return;
   joueurVu = b.dataset.j;
@@ -2290,6 +2418,8 @@ async function vJoueur() {
   if (r.error) { $('jo-corps').innerHTML = `<div class="vide" style="margin-top:12px">${esc(r.error.message)}</div>`; return; }
   const f = r.data, v = f.total / DEPART - 1, rang = classement.findIndex(x => x.jid === joueurVu) + 1;
   $('jo-av').innerHTML = avatar(f.avatar, f.pseudo); $('jo-pseudo').textContent = f.pseudo;
+  $('jo-titre').innerHTML = tPro(joueurVu); $('jo-av').className = 'moi-av' + mq(joueurVu);
+  sb.rpc('trophees', {j: joueurVu}).then(r => { const t = (r.data || []).filter(x => x.palier); if (!r.error && t.length && ecranCourant() === 'joueur') $('jo-corps').insertAdjacentHTML('afterbegin', `<div class="rub">SES TROPHÉES</div><div class="vitrine">${vitrine(t)}</div>`); });
   $('jo-info').textContent = `${rang ? rang + (rang === 1 ? 'er' : 'e') + ' au classement · ' : ''}${f.ordres} ordre${f.ordres > 1 ? 's' : ''} · depuis le ${new Date(f.cree_le).toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'})}`;
   $('jo-total').textContent = fmt(f.total); $('jo-perf').textContent = pct(v); $('jo-perf').style.color = v >= 0 ? 'var(--lime)' : 'var(--down2)';
   if (f.masque && joueurVu !== moi.id) {
@@ -2509,6 +2639,8 @@ async function vCompte() {
   majNotif();
   $('k-av').innerHTML = avatar(moi.avatar, moi.pseudo); $('k-sans-photo').hidden = !moi.avatar;
   $('k-pseudo').textContent = moi.pseudo || ''; $('k-nouveau').value = moi.pseudo || '';
+  $('k-titre').innerHTML = tPro(moi.id); $('k-av').className = 'moi-av' + mq(moi.id);
+  sb.rpc('trophees', {j: null}).then(r => { if (!r.error) $('k-troph').innerHTML = vitrine(r.data); });
   $('k-depuis').textContent = moi.cree_le ? 'joue depuis le ' + new Date(moi.cree_le).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'}) : '';
   const u = (await sb.auth.getUser()).data.user; $('k-email').textContent = u?.email || '';
   const rang = classement.findIndex(x => x.pseudo === moi.pseudo) + 1;

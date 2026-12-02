@@ -101,6 +101,7 @@ GitHub Actions rss.yml ── scripts/rss.py ── release « rss » (veille RS
    Supabase : ils sont envoyés, puis **tous les mots** sont marqués `a_recalculer` et recalculés sur 31 jours, 40 par
    passage) + recalcul des cours (par paquets de 20 mots) + `nettoyer_presse()`
    + pré-remplissage des mots de `depart.json` pas encore cotés.
+3 bis. `saisons.py` (continue-on-error) : clôt toute saison finie et pas encore clôturée (`cloturer_saison`, § 5 Saisons).
 4 ter. `flash.py` (continue-on-error) : FLASH repéré puis publié 30 min plus tard, un par heure au plus (§ 5).
 5 quinquies. `radio.py site/radio.json` et `videos.py site/videos.json` (continue-on-error) : journaux radio de l'onglet
    « 🎧 Écouter » et vidéos courtes des médias de « 📺 Regarder » (§ 5).
@@ -197,6 +198,7 @@ absent chez GDELT depuis plus de 6 h) ; `0` ancien format, redemandé s'il a moi
 | — | `recaler.sql` | recalage ponctuel des achats après le recalcul des cours du 1/12 (France seulement) : achats encore détenus, écart > 10 % au cours recalculé de leur heure → prix recalculé, parts recalculées, points investis inchangés ; **non appliqué** : aperçu du 2/12 à 7 h (tous les joueurs perdaient de 300 à 3 500 pts), décision d'Eddy « ne rien faire » ; fonction supprimée de la base — **ne pas appliquer** |
 | 22 | `revue.sql` | table `revues` (une ligne par édition de la revue de presse, `cle` = `AAAA-MM-JJ-matin` / `-soir`, `donnees` jsonb), lisible par tous |
 | 23 | `flash.sql` | table `flashs` (mot repéré, var1h, `detecte_le`, `publie_le`), lisible quand publié |
+| 24 | `saisons.sql` | saisons mensuelles : tables `saisons` (id `AAAA-MM`, numero, debut, fin heure de Paris, mode `gain`/`remise`, `cloturee`, `palmares` jsonb) et `resultats` (rang, nb, pct, valeur, depart, palier, meilleure position) ; `saison_courante`, `palier(rang)`, `distinctions()` (paliers de la dernière saison clôturée = avantages du mois), `_calcul_saison` (classés = ≥ 1 ordre dans la saison ; départ = 10 000, ou en mode `gain` la 1re valeur horaire du mois), `classement_saison(s)`, `trophees(j)`, `cloturer_saison(s)` (serveur : résultats, paliers, palmarès, saison suivante créée, **remise à 10 000** si la suivante est en mode `remise` : `ordres_auto` et `positions` vidés, `solde` = 10 000) ; saisons insérées : `2026-12` (n° 0, `gain`), `2027-01` (n° 1, `remise`) |
 | 10 | `familles.sql` | familles de mots (`variantes`, `familles`), synonymes admin (`admin_mot`, `admin_synonymes`), `recalculer_titre` ; contient une mise à jour ponctuelle des mots existants (rejouable sans effet : seuls les mots qui changent sont touchés) |
 | — | `reprise_trou.sql` | correction ponctuelle **faite** le 30/11 — ne jamais rejouer |
 | — | `reprise_ordres.sql` | ordres passés pendant le trou de presse recalculés au prix corrigé, **fait** le 30/11 — ne jamais rejouer |
@@ -370,6 +372,18 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
   Lecture du **fichier original depuis le serveur de la radio**, sans montage ni publicité autour, nom de la radio + lien
   « chez la radio ↗ » (comme une appli de podcasts ; une radio qui demande le retrait → on retire). **Lecteur** fixe au-dessus
   de la barre du bas (`#lecteur`, `ecouter`), qui reste pendant la navigation ; écran verrouillé via `mediaSession`.
+- **Saisons mensuelles** (2/12, décisions d'Eddy, `saisons.sql`, `scripts/saisons.py`) : Classement → onglets **Saison** (par
+  défaut, mémorisé `strillo-lvue` ; compte à rebours, règle de la saison, podium, liste en % de gain ; message si on n'a pas encore
+  d'ordre dans le mois) / **Général** (valeur totale, l'ancien classement) / **Palmarès** (podium de chaque saison clôturée, mot du
+  champion). Paliers : 🥇 1er, 🥈 2e, 🥉 3e, 🏅 top 10, 🎖️ top 50 ; **trophées à vie** (vitrine « MES TROPHÉES » dans Mon compte,
+  « SES TROPHÉES » sur la fiche joueur, `trophees`) ; **avantages pendant le mois suivant** (`distinctions`) : titre sous le pseudo
+  (`.t-pro`), pseudo et cadre photo or / argent / bronze, couronne 👑 au classement pour le champion, cadre violet pour le top 10
+  (classes `mq-*`, classement, compte, fiche ; pas encore dans le fil des ordres ni le chat). **Bilan** plein écran à la première
+  ouverture après une clôture (`verifierBilan`, mémorisé `strillo-bilan`) : rang, gain, meilleure position, trophée, avantage,
+  « Démarrer <mois> avec 10 000 pts », partage. Saison 0 = décembre 2026 (% de gain depuis le 1er décembre, portefeuilles gardés) ;
+  dès janvier 2027, remise à 10 000 le 1er. Règles expliquées dans « Comment sont calculés les cours » (section 4). Portefeuille
+  masqué déjà offert à tous pendant la bêta (avantage du champion sans effet pour l'instant).
+  Point ouvert : la série de jours reste plafonnée à 30 jours payés **sur la vie** du joueur (pas remise à zéro chaque mois).
 - **Mots suivis** (1/12, décision d'Eddy) : étoile ☆/★ sur la fiche (`#t-suivre`), case « 🔔 Me prévenir quand ce mot bouge
   de ±10 % en 1 h » ; rubrique « MOTS SUIVIS ★ » dans le Portefeuille (`vSuivis`) ; 100 au plus ; notification par
   `alertes.py` (`alertes_suivis`, pas pour un mot détenu, déjà couvert).
@@ -603,7 +617,7 @@ Décisions d'Eddy du 2/12 après la 2e série d'avis (synthèse dans les documen
 5. bonus joueurs : **gardé à ±10 %**, à revoir à la hausse s'il y a beaucoup de joueurs (il se dilue avec le nombre de joueurs actifs) ;
 6. plafond par mot : **non, rien ne change** ; 7. avocat : **plus tard** ; 8. **pas de gel** des nouveautés.
 
-Saisons et ligues (décisions d'Eddy du 2/12, **pas encore construit**) :
+Saisons et ligues (décisions d'Eddy du 2/12 ; **saisons construites le 2/12** (§ 5), ligues pas encore) :
 - **Saison officielle = un mois calendaire**, tous les joueurs ; **remise à 10 000 pts le 1er de chaque mois** (positions
   revendues automatiquement au cours du dernier jour, podium figé dans un palmarès ; reventes auto tombent avec les positions,
   mots suivis et badges restent). **1re saison : 1er janvier 2027** (décembre = essai).
@@ -614,6 +628,8 @@ Saisons et ligues (décisions d'Eddy du 2/12, **pas encore construit**) :
 - **Ligues privées : A puis B.** A = même jeu, même portefeuille, même mois : classement filtré entre amis + chat de ligue
   (code d'invitation). B (plus tard) = ligues à thème avec portefeuille, durée (1 à 8 semaines) et règles propres.
 - Ordre : saison d'abord, ligues A ensuite.
+- Trophées par paliers (1er, top 3, top 10, top 50) ; **1 ordre minimum** pour être classé ; saison automatique (aucune inscription) ;
+  **saison 0 = décembre 2026** classée sur le % de gain depuis le 1er décembre (décisions du 2/12, 8 h 50).
 
 Après la bêta / à faire :
 - historique RSS sur 31 jours par les plans de sites (sitemaps), puis recalcul (section 6) ;
