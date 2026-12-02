@@ -206,6 +206,7 @@ absent chez GDELT depuis plus de 6 h) ; `0` ancien format, redemandé s'il a moi
 | 25 | `serie.sql` | `pointer()` sans plafond : +50 pts par jour joué, tout le temps (remplace la version de `correctifs.sql`) |
 | 26 | `achats.sql` | **achats programmés** (2/12) : table `achats_prog` (mode `cours` sens `sous`/`dessus` + seuil, ou `moment` + `quand` ; `expire` = 7 jours au plus et fin de la saison en cours ; statut `attente`/`fait`/`annule`/`expire`/`echec`) ; `reserve_achats(uid)` ; `investir_pour(uid, t, montant)` (même corps que `investir` de `correctifs.sql`, **à garder identique**) ; **`investir` redéfini** (refuse de dépenser les points réservés) ; `programmer_achat`, `annuler_achat` (joueur) ; `executer_achats_prog()` (serveur, appelé par `alertes.py`) |
 | 10 | `familles.sql` | familles de mots (`variantes`, `familles`), synonymes admin (`admin_mot`, `admin_synonymes`), `recalculer_titre` ; contient une mise à jour ponctuelle des mots existants (rejouable sans effet : seuls les mots qui changent sont touchés) |
+| — | `lieux.sql` | correction ponctuelle **faite** le 2/12 (lieux sortis de la liste noire et de la file d'attente, cotés en sensible) — ne pas rejouer |
 | — | `reprise_trou.sql` | correction ponctuelle **faite** le 30/11 — ne jamais rejouer |
 | — | `reprise_ordres.sql` | ordres passés pendant le trou de presse recalculés au prix corrigé, **fait** le 30/11 — ne jamais rejouer |
 
@@ -302,6 +303,10 @@ Par quart d'heure (lot) : `d = 0,5^(1/240)` (le poids d'un article est divisé p
   mis en cause dans une affaire de viols, avait été coté automatiquement ; retiré + liste noire ; É U, C B, S P, T N
   retirés). `mots_drame` complété le même jour (pluriels : viols, pédocriminels, meurtres, agressions ; inceste…).
 - Mots **sensibles** exclus du FLASH, du top/flop, du gong, du bandeau et des notifications.
+- **Lieux jamais en liste noire** (2/12, décision d'Eddy) : une ville, une région ou un pays est un sujet, pas une personne ; un lieu
+  lié à un drame est coté en **sensible** (`lieux.sql`, correction ponctuelle : Bétharram et Tumbler Ridge retirés de la liste
+  noire et cotés en sensible ; 24 lieux de la file d'attente — Bavière, Mazan, Dnipro, Nicaragua… — cotés en sensible).
+  En validation (Admin), un lieu en attente se valide ; ne jamais le refuser (le refus met en liste noire).
 
 ### 4.5 Série de jours et badges
 - +50 pts par jour joué, **sans plafond** depuis le 2/12 (décision d'Eddy : « on garde les points quotidiens tout le long » ; `serie.sql` remplace `pointer()` de `correctifs.sql`, qui plafonnait à 30 jours payés sur la vie).
