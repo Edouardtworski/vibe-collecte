@@ -66,6 +66,11 @@ body.sombre .bande{background:#0F0C17;border-bottom:1px solid var(--trait2)}
 .ligne:hover,.ligne:focus-visible{border-color:var(--violet)}
 .ligne .g{flex:1 1 auto;min-width:0}
 .nom{display:block;font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t-defil{overflow:hidden;white-space:nowrap;text-overflow:clip!important}
+.t-defil span{display:inline-block}
+.t-defil span.defile{animation:defile-nom var(--duree,6s) ease-in-out infinite alternate}
+@keyframes defile-nom{0%,15%{transform:translateX(0)}85%,100%{transform:translateX(var(--dx))}}
+@media (prefers-reduced-motion:reduce){.t-defil{white-space:normal}.t-defil span.defile{animation:none}}
 .sous{display:block;font-family:var(--mono);font-size:10.5px;color:var(--gris)}
 .perf{font-family:var(--mono);font-weight:600;font-size:13px;text-align:right;white-space:nowrap;min-width:72px}
 .up{color:var(--up)}.down{color:var(--down)}
