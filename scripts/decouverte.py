@@ -295,6 +295,18 @@ def liste(sb, chemin):
             etat, t = coter(sb, nom, m.get("forcer", False), m.get("drame", 0) >= 0.25 and m.get("forcer", False), m.get("attente"))
         except Exception as e:                        # un mot qui échoue n'arrête pas les autres
             etat, t = "erreur", str(e)[:120]
+        if etat == "attente" and t and m.get("public"):
+            # 2/12 : nom public déjà vérifié (≥ 20 sites sur l'année, ou Google Actualités) : la règle « personne privée
+            # possible » (peu d'articles ces 30 derniers jours) ne s'applique pas ; l'attente pour drame reste
+            try:
+                mo = (sb.appel("GET", "/rest/v1/titres?select=motif&titre=eq." + urllib.parse.quote(t)) or [{}])[0].get("motif") or ""
+                if mo.startswith(("Personne privée", "Aucun article")):
+                    sb.appel("PATCH", "/rest/v1/titres?titre=eq." + urllib.parse.quote(t), {"statut": "actif", "motif": None},
+                             prefer="return=minimal")
+                    sb.appel("POST", "/rest/v1/rpc/avancer_titre", {"t": t})
+                    etat = "actif"
+            except Exception as e:
+                print(f"  {t} : réouverture impossible ({str(e)[:80]})")
         bilan[etat] += 1
         if etat in ("actif", "attente") and t:      # ajout en masse : pas dans la liste Admin des nouveautés (1/12)
             try:

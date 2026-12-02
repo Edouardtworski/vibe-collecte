@@ -549,6 +549,9 @@ expliqué dans les règles « En pratique » ; « Ça retombe » inchangé) (Tou
   coté ; `fusion` → `noms_ajout.json` (B2 puis B1). Résultats `noms.json`, `b1.json`, `b2.json`, `noms_ajout.json` dans la release `etudes`
   (`etudes/b2.json` dans le dépôt ; entrée `refaire` = oui pour tout recalculer) ;
   ne modifie rien. L'ajout se fait ensuite par `mots.yml` (fichier validé par Eddy).
+  **Ajout fait le 2/12 au soir** (décision d'Eddy) : `mots.yml` avec `etudes/noms_ajout.json` (1 617 noms : 400 B2 + 1 217 B1).
+  Champ `public` (dans `decouverte.py liste`) : un nom en attente pour « Personne privée possible » ou « Aucun article » est
+  rouvert (nom public déjà vérifié) ; l'attente pour drame reste.
 - Étude ponctuelle : `etude-rss.yml` / `scripts/etude_rss.py` (rapport imprimé dans le journal entre
   `RAPPORT-DEBUT` et `RAPPORT-FIN`).
 - Recoupement mesuré le 30/11 : GDELT ne captait que ~16 % des titres des grands médias → bascule avancée.

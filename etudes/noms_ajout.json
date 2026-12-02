@@ -1,0 +1,11120 @@
+[
+{
+"nom": "Disiz",
+"cat": "Rap et musiques urbaines",
+"titres": 19,
+"sites": 10,
+"drame_google": 0.32,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Ninho",
+"cat": "Rap et musiques urbaines",
+"titres": 68,
+"sites": 48,
+"drame_google": 0.38,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Orelsan",
+"cat": "Rap et musiques urbaines",
+"titres": 100,
+"sites": 60,
+"drame_google": 0.42,
+"forcer": true,
+"public": true
+},
+{
+"nom": "PNL",
+"cat": "Rap et musiques urbaines",
+"titres": 36,
+"sites": 15,
+"drame_google": 0.42,
+"forcer": true,
+"public": true
+},
+{
+"nom": "SCH",
+"cat": "Rap et musiques urbaines",
+"titres": 41,
+"sites": 33,
+"drame_google": 0.15,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Soprano",
+"cat": "Rap et musiques urbaines",
+"titres": 99,
+"sites": 52,
+"drame_google": 0.54,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Niska",
+"cat": "Rap et musiques urbaines",
+"titres": 10,
+"sites": 9,
+"drame_google": 0.4,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Gazo",
+"cat": "Rap et musiques urbaines",
+"titres": 12,
+"sites": 9,
+"drame_google": 0.08,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Tiakola",
+"cat": "Rap et musiques urbaines",
+"titres": 60,
+"sites": 37,
+"drame_google": 0.47,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Hamza",
+"cat": "Rap et musiques urbaines",
+"titres": 54,
+"sites": 31,
+"drame_google": 0.28,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Laylow",
+"cat": "Rap et musiques urbaines",
+"titres": 19,
+"sites": 14,
+"drame_google": 0.05,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Vald",
+"cat": "Rap et musiques urbaines",
+"titres": 11,
+"sites": 9,
+"drame_google": 0.45,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Bigflo et Oli",
+"cat": "Rap et musiques urbaines",
+"titres": 59,
+"sites": 32,
+"drame_google": 0.41,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Kaaris",
+"cat": "Rap et musiques urbaines",
+"titres": 5,
+"sites": 4,
+"drame_google": 0.6,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Kery James",
+"cat": "Rap et musiques urbaines",
+"titres": 20,
+"sites": 18,
+"drame_google": 0.8,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Oxmo Puccino",
+"cat": "Rap et musiques urbaines",
+"titres": 7,
+"sites": 7,
+"drame_google": 0.57,
+"forcer": true,
+"public": true
+},
+{
+"nom": "IAM",
+"cat": "Rap et musiques urbaines",
+"titres": 13,
+"sites": 9,
+"drame_google": 0.46,
+"forcer": true,
+"public": true
+},
+{
+"nom": "MC Solaar",
+"cat": "Rap et musiques urbaines",
+"titres": 58,
+"sites": 44,
+"drame_google": 0.4,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Stromae",
+"cat": "Rap et musiques urbaines",
+"titres": 15,
+"sites": 12,
+"drame_google": 0.4,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Dinos",
+"cat": "Rap et musiques urbaines",
+"titres": 7,
+"sites": 7,
+"drame_google": 0.0,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Alonzo",
+"cat": "Rap et musiques urbaines",
+"titres": 9,
+"sites": 8,
+"drame_google": 0.44,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Leto",
+"cat": "Rap et musiques urbaines",
+"titres": 24,
+"sites": 15,
+"drame_google": 0.17,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Zola",
+"cat": "Rap et musiques urbaines",
+"titres": 83,
+"sites": 48,
+"drame_google": 0.51,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Koba LaD",
+"cat": "Rap et musiques urbaines",
+"titres": 33,
+"sites": 25,
+"drame_google": 0.3,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Josman",
+"cat": "Rap et musiques urbaines",
+"titres": 7,
+"sites": 6,
+"drame_google": 0.29,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Gradur",
+"cat": "Rap et musiques urbaines",
+"titres": 8,
+"sites": 7,
+"drame_google": 0.38,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Sofiane",
+"cat": "Rap et musiques urbaines",
+"titres": 50,
+"sites": 47,
+"drame_google": 0.42,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Youssoupha",
+"cat": "Rap et musiques urbaines",
+"titres": 29,
+"sites": 27,
+"drame_google": 0.48,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Médine",
+"cat": "Rap et musiques urbaines",
+"titres": 64,
+"sites": 35,
+"drame_google": 0.41,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Black M",
+"cat": "Rap et musiques urbaines",
+"titres": 5,
+"sites": 4,
+"drame_google": 0.8,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Tayc",
+"cat": "Rap et musiques urbaines",
+"titres": 30,
+"sites": 21,
+"drame_google": 0.27,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Dadju",
+"cat": "Rap et musiques urbaines",
+"titres": 7,
+"sites": 7,
+"drame_google": 0.14,
+"forcer": true,
+"public": true
+},
+{
+"nom": "L2B",
+"cat": "Rap et musiques urbaines",
+"titres": 24,
+"sites": 18,
+"drame_google": 0.25,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Plk",
+"cat": "Rap et musiques urbaines",
+"titres": 37,
+"sites": 30,
+"drame_google": 0.41,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Bigflo",
+"cat": "Rap et musiques urbaines",
+"titres": 93,
+"sites": 54,
+"drame_google": 0.42,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Angèle",
+"cat": "Chanson et pop",
+"titres": 98,
+"sites": 61,
+"drame_google": 0.64,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Louane",
+"cat": "Chanson et pop",
+"titres": 96,
+"sites": 43,
+"drame_google": 0.47,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Christine and the Queens",
+"cat": "Chanson et pop",
+"titres": 16,
+"sites": 14,
+"drame_google": 0.25,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Juliette Armanet",
+"cat": "Chanson et pop",
+"titres": 6,
+"sites": 6,
+"drame_google": 0.0,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Clara Luciani",
+"cat": "Chanson et pop",
+"titres": 8,
+"sites": 5,
+"drame_google": 0.38,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Pomme",
+"cat": "Chanson et pop",
+"titres": 96,
+"sites": 64,
+"drame_google": 0.29,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Slimane",
+"cat": "Chanson et pop",
+"titres": 46,
+"sites": 31,
+"drame_google": 0.48,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Vitaa",
+"cat": "Chanson et pop",
+"titres": 45,
+"sites": 27,
+"drame_google": 0.38,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Amir",
+"cat": "Chanson et pop",
+"titres": 79,
+"sites": 56,
+"drame_google": 0.39,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Calogero",
+"cat": "Chanson et pop",
+"titres": 7,
+"sites": 7,
+"drame_google": 0.29,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Mylène Farmer",
+"cat": "Chanson et pop",
+"titres": 68,
+"sites": 51,
+"drame_google": 0.28,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Francis Cabrel",
+"cat": "Chanson et pop",
+"titres": 35,
+"sites": 24,
+"drame_google": 0.51,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Renaud",
+"cat": "Chanson et pop",
+"titres": 99,
+"sites": 59,
+"drame_google": 0.4,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Julien Doré",
+"cat": "Chanson et pop",
+"titres": 7,
+"sites": 6,
+"drame_google": 0.29,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Benjamin Biolay",
+"cat": "Chanson et pop",
+"titres": 75,
+"sites": 47,
+"drame_google": 0.41,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Étienne Daho",
+"cat": "Chanson et pop",
+"titres": 13,
+"sites": 11,
+"drame_google": 0.46,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Nolwenn Leroy",
+"cat": "Chanson et pop",
+"titres": 23,
+"sites": 13,
+"drame_google": 0.22,
+"forcer": true,
+"public": true
+},
+{
+"nom": "M Pokora",
+"cat": "Chanson et pop",
+"titres": 14,
+"sites": 11,
+"drame_google": 0.36,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Lara Fabian",
+"cat": "Chanson et pop",
+"titres": 26,
+"sites": 19,
+"drame_google": 0.58,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Garou",
+"cat": "Chanson et pop",
+"titres": 43,
+"sites": 30,
+"drame_google": 0.4,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Charles Aznavour",
+"cat": "Chanson et pop",
+"titres": 11,
+"sites": 10,
+"drame_google": 0.73,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Édith Piaf",
+"cat": "Chanson et pop",
+"titres": 14,
+"sites": 13,
+"drame_google": 0.36,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Jane Birkin",
+"cat": "Chanson et pop",
+"titres": 28,
+"sites": 20,
+"drame_google": 0.57,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Jacques Dutronc",
+"cat": "Chanson et pop",
+"titres": 9,
+"sites": 6,
+"drame_google": 0.33,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Thomas Dutronc",
+"cat": "Chanson et pop",
+"titres": 28,
+"sites": 19,
+"drame_google": 0.32,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Françoise Hardy",
+"cat": "Chanson et pop",
+"titres": 16,
+"sites": 11,
+"drame_google": 0.44,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Laeticia Hallyday",
+"cat": "Chanson et pop",
+"titres": 75,
+"sites": 27,
+"drame_google": 0.56,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Christophe Maé",
+"cat": "Chanson et pop",
+"titres": 76,
+"sites": 44,
+"drame_google": 0.34,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Bénabar",
+"cat": "Chanson et pop",
+"titres": 16,
+"sites": 11,
+"drame_google": 0.69,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Grand Corps Malade",
+"cat": "Chanson et pop",
+"titres": 49,
+"sites": 32,
+"drame_google": 0.22,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Daft Punk",
+"cat": "Chanson et pop",
+"titres": 41,
+"sites": 36,
+"drame_google": 0.32,
+"forcer": true,
+"public": true
+},
+{
+"nom": "David Guetta",
+"cat": "Chanson et pop",
+"titres": 28,
+"sites": 21,
+"drame_google": 0.39,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Bob Sinclar",
+"cat": "Chanson et pop",
+"titres": 13,
+"sites": 11,
+"drame_google": 0.15,
+"forcer": true,
+"public": true
+},
+{
+"nom": "DJ Snake",
+"cat": "Chanson et pop",
+"titres": 50,
+"sites": 40,
+"drame_google": 0.3,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Ben Mazué",
+"cat": "Chanson et pop",
+"titres": 14,
+"sites": 13,
+"drame_google": 0.14,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Hoshi",
+"cat": "Chanson et pop",
+"titres": 43,
+"sites": 30,
+"drame_google": 0.19,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Suzane",
+"cat": "Chanson et pop",
+"titres": 54,
+"sites": 37,
+"drame_google": 0.37,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Pierre Garnier",
+"cat": "Chanson et pop",
+"titres": 70,
+"sites": 41,
+"drame_google": 0.46,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Mika",
+"cat": "Chanson et pop",
+"titres": 80,
+"sites": 53,
+"drame_google": 0.38,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Adele",
+"cat": "Chanson et pop",
+"titres": 27,
+"sites": 25,
+"drame_google": 0.3,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Coldplay",
+"cat": "Chanson et pop",
+"titres": 19,
+"sites": 13,
+"drame_google": 0.37,
+"forcer": true,
+"public": true
+},
+{
+"nom": "U2",
+"cat": "Chanson et pop",
+"titres": 100,
+"sites": 63,
+"drame_google": 0.28,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Paul McCartney",
+"cat": "Chanson et pop",
+"titres": 40,
+"sites": 37,
+"drame_google": 0.23,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Bruce Springsteen",
+"cat": "Chanson et pop",
+"titres": 24,
+"sites": 16,
+"drame_google": 0.54,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Elton John",
+"cat": "Chanson et pop",
+"titres": 38,
+"sites": 33,
+"drame_google": 0.34,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Drake",
+"cat": "Chanson et pop",
+"titres": 50,
+"sites": 24,
+"drame_google": 0.16,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Eminem",
+"cat": "Chanson et pop",
+"titres": 38,
+"sites": 32,
+"drame_google": 0.29,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Travis Scott",
+"cat": "Chanson et pop",
+"titres": 60,
+"sites": 41,
+"drame_google": 0.33,
+"forcer": true,
+"public": true
+},
+{
+"nom": "The Weeknd",
+"cat": "Chanson et pop",
+"titres": 33,
+"sites": 23,
+"drame_google": 0.15,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Bad Bunny",
+"cat": "Chanson et pop",
+"titres": 26,
+"sites": 22,
+"drame_google": 0.31,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Sabrina Carpenter",
+"cat": "Chanson et pop",
+"titres": 12,
+"sites": 12,
+"drame_google": 0.08,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Olivia Rodrigo",
+"cat": "Chanson et pop",
+"titres": 50,
+"sites": 37,
+"drame_google": 0.34,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Metallica",
+"cat": "Chanson et pop",
+"titres": 49,
+"sites": 29,
+"drame_google": 0.53,
+"forcer": true,
+"public": true
+},
+{
+"nom": "AC/DC",
+"cat": "Chanson et pop",
+"titres": 19,
+"sites": 12,
+"drame_google": 0.53,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Depeche Mode",
+"cat": "Chanson et pop",
+"titres": 21,
+"sites": 18,
+"drame_google": 0.57,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Shy'm",
+"cat": "Chanson et pop",
+"titres": 25,
+"sites": 21,
+"drame_google": 0.68,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Amel Bent",
+"cat": "Chanson et pop",
+"titres": 17,
+"sites": 14,
+"drame_google": 0.59,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Camélia Jordana",
+"cat": "Chanson et pop",
+"titres": 9,
+"sites": 9,
+"drame_google": 0.44,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Yseult",
+"cat": "Chanson et pop",
+"titres": 9,
+"sites": 7,
+"drame_google": 0.22,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Lou Doillon",
+"cat": "Chanson et pop",
+"titres": 8,
+"sites": 8,
+"drame_google": 0.5,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Isabelle Huppert",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 22,
+"sites": 17,
+"drame_google": 0.68,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Juliette Binoche",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 7,
+"sites": 7,
+"drame_google": 0.29,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Vincent Cassel",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 72,
+"sites": 42,
+"drame_google": 0.4,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Tahar Rahim",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 10,
+"sites": 8,
+"drame_google": 0.3,
+"forcer": true,
+"public": true
+},
+{
+"nom": "François Civil",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 49,
+"sites": 38,
+"drame_google": 0.14,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Valérie Lemercier",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 25,
+"sites": 20,
+"drame_google": 0.64,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Jean Reno",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 85,
+"sites": 43,
+"drame_google": 0.4,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Christian Clavier",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 22,
+"sites": 17,
+"drame_google": 0.14,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Fabrice Luchini",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 60,
+"sites": 36,
+"drame_google": 0.45,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Daniel Auteuil",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 14,
+"sites": 13,
+"drame_google": 0.29,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Vincent Lindon",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 10,
+"sites": 10,
+"drame_google": 0.4,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Benoît Poelvoorde",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 9,
+"sites": 7,
+"drame_google": 0.56,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Kad Merad",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 71,
+"sites": 36,
+"drame_google": 0.45,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Dany Boon",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 23,
+"sites": 17,
+"drame_google": 0.52,
+"forcer": true,
+"public": true
+},
+{
+"nom": "José Garcia",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 13,
+"sites": 13,
+"drame_google": 0.15,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Alain Chabat",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 12,
+"sites": 6,
+"drame_google": 0.5,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Franck Dubosc",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 16,
+"sites": 9,
+"drame_google": 0.62,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Mélanie Laurent",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 28,
+"sites": 25,
+"drame_google": 0.57,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Laetitia Casta",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 15,
+"sites": 13,
+"drame_google": 0.33,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Emmanuelle Béart",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 23,
+"sites": 13,
+"drame_google": 0.48,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Louis de Funès",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 19,
+"sites": 17,
+"drame_google": 0.32,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Bérénice Bejo",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 37,
+"sites": 31,
+"drame_google": 0.49,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Camille Cottin",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 19,
+"sites": 18,
+"drame_google": 0.37,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Swann Arlaud",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 6,
+"sites": 5,
+"drame_google": 1.0,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Jonathan Cohen",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 37,
+"sites": 33,
+"drame_google": 0.14,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Reda Kateb",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 11,
+"sites": 10,
+"drame_google": 0.45,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Roschdy Zem",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 9,
+"sites": 8,
+"drame_google": 0.56,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Ahmed Sylla",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 7,
+"sites": 7,
+"drame_google": 0.14,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Luc Besson",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 46,
+"sites": 28,
+"drame_google": 0.41,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Michel Hazanavicius",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 11,
+"sites": 9,
+"drame_google": 0.55,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Cédric Klapisch",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 37,
+"sites": 31,
+"drame_google": 0.27,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Mathieu Kassovitz",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 56,
+"sites": 37,
+"drame_google": 0.38,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Quentin Tarantino",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 47,
+"sites": 38,
+"drame_google": 0.47,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Martin Scorsese",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 12,
+"sites": 11,
+"drame_google": 0.33,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Tim Burton",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 25,
+"sites": 23,
+"drame_google": 0.32,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Margot Robbie",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 31,
+"sites": 26,
+"drame_google": 0.42,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Scarlett Johansson",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 26,
+"sites": 24,
+"drame_google": 0.35,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Nicole Kidman",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 44,
+"sites": 37,
+"drame_google": 0.34,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Keanu Reeves",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 47,
+"sites": 37,
+"drame_google": 0.17,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Robert De Niro",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 59,
+"sites": 46,
+"drame_google": 0.41,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Al Pacino",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 14,
+"sites": 11,
+"drame_google": 0.36,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Tom Hanks",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 19,
+"sites": 12,
+"drame_google": 0.37,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Julia Roberts",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 11,
+"sites": 10,
+"drame_google": 0.45,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Jennifer Lawrence",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 42,
+"sites": 30,
+"drame_google": 0.43,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Emma Stone",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 10,
+"sites": 6,
+"drame_google": 0.3,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Cillian Murphy",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 19,
+"sites": 17,
+"drame_google": 0.26,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Florence Pugh",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 39,
+"sites": 32,
+"drame_google": 0.49,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Oppenheimer",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 50,
+"sites": 37,
+"drame_google": 0.46,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Pixar",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 42,
+"sites": 31,
+"drame_google": 0.29,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Canal+",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 33,
+"sites": 17,
+"drame_google": 0.39,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Prime Video",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 93,
+"sites": 32,
+"drame_google": 0.25,
+"forcer": true,
+"public": true
+},
+{
+"nom": "HBO",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 89,
+"sites": 52,
+"drame_google": 0.31,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Mubi",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 7,
+"sites": 7,
+"drame_google": 0.29,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Le Comte de Monte-Cristo",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 8,
+"sites": 8,
+"drame_google": 0.5,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Kaamelott",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 18,
+"sites": 15,
+"drame_google": 0.44,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Intouchables",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 28,
+"sites": 26,
+"drame_google": 0.18,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Plus belle la vie",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 83,
+"sites": 19,
+"drame_google": 0.11,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Demain nous appartient",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 95,
+"sites": 21,
+"drame_google": 0.21,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Ici tout commence",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 100,
+"sites": 10,
+"drame_google": 0.24,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Un si grand soleil",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 100,
+"sites": 20,
+"drame_google": 0.26,
+"forcer": true,
+"public": true
+},
+{
+"nom": "The Crown",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 10,
+"sites": 10,
+"drame_google": 0.0,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Squid Game",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 23,
+"sites": 18,
+"drame_google": 0.43,
+"forcer": true,
+"public": true
+},
+{
+"nom": "The Last of Us",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 25,
+"sites": 17,
+"drame_google": 0.28,
+"forcer": true,
+"public": true
+},
+{
+"nom": "The Bear",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 9,
+"sites": 9,
+"drame_google": 0.11,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Succession",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 98,
+"sites": 64,
+"drame_google": 0.39,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Black Mirror",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 7,
+"sites": 7,
+"drame_google": 0.43,
+"forcer": true,
+"public": true
+},
+{
+"nom": "La Casa de Papel",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 15,
+"sites": 12,
+"drame_google": 0.53,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Dix pour cent",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 8,
+"sites": 5,
+"drame_google": 0.12,
+"forcer": true,
+"public": true
+},
+{
+"nom": "HPI",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 16,
+"sites": 13,
+"drame_google": 0.44,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Engrenages",
+"cat": "Cinéma et séries (acteurs, actrices, réalisateurs)",
+"titres": 10,
+"sites": 10,
+"drame_google": 0.6,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Florence Foresti",
+"cat": "Humour",
+"titres": 23,
+"sites": 12,
+"drame_google": 0.61,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Fary",
+"cat": "Humour",
+"titres": 15,
+"sites": 9,
+"drame_google": 0.53,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Haroun",
+"cat": "Humour",
+"titres": 28,
+"sites": 25,
+"drame_google": 0.39,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Djamil le Shlag",
+"cat": "Humour",
+"titres": 5,
+"sites": 5,
+"drame_google": 0.4,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Elie Semoun",
+"cat": "Humour",
+"titres": 16,
+"sites": 11,
+"drame_google": 0.31,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Anne Roumanoff",
+"cat": "Humour",
+"titres": 15,
+"sites": 13,
+"drame_google": 0.73,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Michèle Bernier",
+"cat": "Humour",
+"titres": 20,
+"sites": 15,
+"drame_google": 0.5,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Laurent Gerra",
+"cat": "Humour",
+"titres": 40,
+"sites": 32,
+"drame_google": 0.57,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Nicolas Canteloup",
+"cat": "Humour",
+"titres": 37,
+"sites": 28,
+"drame_google": 0.49,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Stéphane Guillon",
+"cat": "Humour",
+"titres": 9,
+"sites": 7,
+"drame_google": 0.56,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Guillaume Meurice",
+"cat": "Humour",
+"titres": 8,
+"sites": 8,
+"drame_google": 0.12,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Squeezie",
+"cat": "Humour",
+"titres": 48,
+"sites": 35,
+"drame_google": 0.29,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Tibo InShape",
+"cat": "Humour",
+"titres": 59,
+"sites": 34,
+"drame_google": 0.25,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Inoxtag",
+"cat": "Humour",
+"titres": 43,
+"sites": 33,
+"drame_google": 0.33,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Michou",
+"cat": "Humour",
+"titres": 19,
+"sites": 13,
+"drame_google": 0.47,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Hugo Décrypte",
+"cat": "Humour",
+"titres": 5,
+"sites": 5,
+"drame_google": 0.6,
+"forcer": true,
+"public": true
+},
+{
+"nom": "HugoDécrypte",
+"cat": "Humour",
+"titres": 24,
+"sites": 19,
+"drame_google": 0.33,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Kameto",
+"cat": "Humour",
+"titres": 5,
+"sites": 5,
+"drame_google": 0.4,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Karmine Corp",
+"cat": "Humour",
+"titres": 57,
+"sites": 13,
+"drame_google": 0.35,
+"forcer": true,
+"public": true
+},
+{
+"nom": "EnjoyPhoenix",
+"cat": "Humour",
+"titres": 5,
+"sites": 5,
+"drame_google": 0.4,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Sofyan",
+"cat": "Humour",
+"titres": 14,
+"sites": 14,
+"drame_google": 0.21,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Booder",
+"cat": "Humour",
+"titres": 17,
+"sites": 13,
+"drame_google": 0.59,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Artus",
+"cat": "Humour",
+"titres": 53,
+"sites": 40,
+"drame_google": 0.34,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Alex Lutz",
+"cat": "Humour",
+"titres": 21,
+"sites": 14,
+"drame_google": 0.33,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Bérengère Krief",
+"cat": "Humour",
+"titres": 6,
+"sites": 6,
+"drame_google": 0.33,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Camille Lellouche",
+"cat": "Humour",
+"titres": 67,
+"sites": 36,
+"drame_google": 0.49,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Panayotis Pascot",
+"cat": "Humour",
+"titres": 25,
+"sites": 17,
+"drame_google": 0.4,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Jean-Pierre Foucault",
+"cat": "Télévision, radio, animateurs",
+"titres": 40,
+"sites": 27,
+"drame_google": 0.53,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Thierry Ardisson",
+"cat": "Télévision, radio, animateurs",
+"titres": 38,
+"sites": 20,
+"drame_google": 0.74,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Anne-Sophie Lapix",
+"cat": "Télévision, radio, animateurs",
+"titres": 13,
+"sites": 10,
+"drame_google": 0.38,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Gilles Bouleau",
+"cat": "Télévision, radio, animateurs",
+"titres": 24,
+"sites": 12,
+"drame_google": 0.42,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Anne-Claire Coudray",
+"cat": "Télévision, radio, animateurs",
+"titres": 39,
+"sites": 18,
+"drame_google": 0.36,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Karine Ferri",
+"cat": "Télévision, radio, animateurs",
+"titres": 25,
+"sites": 15,
+"drame_google": 0.4,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Nikos Aliagas",
+"cat": "Télévision, radio, animateurs",
+"titres": 51,
+"sites": 30,
+"drame_google": 0.45,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Patrick Sébastien",
+"cat": "Télévision, radio, animateurs",
+"titres": 57,
+"sites": 37,
+"drame_google": 0.3,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Jean-Luc Reichmann",
+"cat": "Télévision, radio, animateurs",
+"titres": 60,
+"sites": 24,
+"drame_google": 0.4,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Thierry Lhermitte",
+"cat": "Télévision, radio, animateurs",
+"titres": 53,
+"sites": 32,
+"drame_google": 0.53,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Alessandra Sublet",
+"cat": "Télévision, radio, animateurs",
+"titres": 10,
+"sites": 8,
+"drame_google": 0.4,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Ophélie Meunier",
+"cat": "Télévision, radio, animateurs",
+"titres": 7,
+"sites": 5,
+"drame_google": 0.29,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Bernard de La Villardière",
+"cat": "Télévision, radio, animateurs",
+"titres": 7,
+"sites": 7,
+"drame_google": 0.57,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Marc-Olivier Fogiel",
+"cat": "Télévision, radio, animateurs",
+"titres": 28,
+"sites": 6,
+"drame_google": 0.79,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Benjamin Duhamel",
+"cat": "Télévision, radio, animateurs",
+"titres": 29,
+"sites": 15,
+"drame_google": 0.28,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Hugo Clément",
+"cat": "Télévision, radio, animateurs",
+"titres": 35,
+"sites": 21,
+"drame_google": 0.34,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Quotidien",
+"cat": "Télévision, radio, animateurs",
+"titres": 70,
+"sites": 51,
+"drame_google": 0.36,
+"forcer": true,
+"public": true
+},
+{
+"nom": "TPMP",
+"cat": "Télévision, radio, animateurs",
+"titres": 9,
+"sites": 8,
+"drame_google": 0.44,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Danse avec les stars",
+"cat": "Télévision, radio, animateurs",
+"titres": 65,
+"sites": 41,
+"drame_google": 0.43,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Qui veut gagner des millions",
+"cat": "Télévision, radio, animateurs",
+"titres": 8,
+"sites": 8,
+"drame_google": 0.62,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Les 12 coups de midi",
+"cat": "Télévision, radio, animateurs",
+"titres": 92,
+"sites": 16,
+"drame_google": 0.3,
+"forcer": true,
+"public": true
+},
+{
+"nom": "N'oubliez pas les paroles",
+"cat": "Télévision, radio, animateurs",
+"titres": 98,
+"sites": 20,
+"drame_google": 0.28,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Les Marseillais",
+"cat": "Télévision, radio, animateurs",
+"titres": 28,
+"sites": 11,
+"drame_google": 0.32,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Les Anges",
+"cat": "Télévision, radio, animateurs",
+"titres": 19,
+"sites": 17,
+"drame_google": 0.32,
+"forcer": true,
+"public": true
+},
+{
+"nom": "L'amour est dans le pré",
+"cat": "Télévision, radio, animateurs",
+"titres": 99,
+"sites": 19,
+"drame_google": 0.39,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Mariés au premier regard",
+"cat": "Télévision, radio, animateurs",
+"titres": 28,
+"sites": 11,
+"drame_google": 0.5,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Zone interdite",
+"cat": "Télévision, radio, animateurs",
+"titres": 29,
+"sites": 19,
+"drame_google": 0.34,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Envoyé spécial",
+"cat": "Télévision, radio, animateurs",
+"titres": 58,
+"sites": 40,
+"drame_google": 0.28,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Complément d'enquête",
+"cat": "Télévision, radio, animateurs",
+"titres": 51,
+"sites": 23,
+"drame_google": 0.27,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Cash Investigation",
+"cat": "Télévision, radio, animateurs",
+"titres": 32,
+"sites": 18,
+"drame_google": 0.09,
+"forcer": true,
+"public": true
+},
+{
+"nom": "C à vous",
+"cat": "Télévision, radio, animateurs",
+"titres": 73,
+"sites": 16,
+"drame_google": 1.0,
+"forcer": true,
+"public": true
+},
+{
+"nom": "C dans l'air",
+"cat": "Télévision, radio, animateurs",
+"titres": 78,
+"sites": 20,
+"drame_google": 0.31,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Les Grosses Têtes",
+"cat": "Télévision, radio, animateurs",
+"titres": 20,
+"sites": 17,
+"drame_google": 0.25,
+"forcer": true,
+"public": true
+},
+{
+"nom": "On n'est pas couché",
+"cat": "Télévision, radio, animateurs",
+"titres": 10,
+"sites": 7,
+"drame_google": 0.1,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Sylvie Tellier",
+"cat": "Télévision, radio, animateurs",
+"titres": 5,
+"sites": 4,
+"drame_google": 0.0,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Cauet",
+"cat": "Télévision, radio, animateurs",
+"titres": 47,
+"sites": 33,
+"drame_google": 0.7,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Jordan De Luxe",
+"cat": "Télévision, radio, animateurs",
+"titres": 7,
+"sites": 4,
+"drame_google": 0.29,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Valérie Benaïm",
+"cat": "Télévision, radio, animateurs",
+"titres": 10,
+"sites": 10,
+"drame_google": 0.6,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Matthieu Delormeau",
+"cat": "Télévision, radio, animateurs",
+"titres": 9,
+"sites": 7,
+"drame_google": 0.44,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Benjamin Castaldi",
+"cat": "Télévision, radio, animateurs",
+"titres": 37,
+"sites": 18,
+"drame_google": 0.46,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Antoine Griezmann",
+"cat": "Sport (sportifs)",
+"titres": 49,
+"sites": 27,
+"drame_google": 0.2,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Olivier Giroud",
+"cat": "Sport (sportifs)",
+"titres": 6,
+"sites": 5,
+"drame_google": 0.33,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Hugo Lloris",
+"cat": "Sport (sportifs)",
+"titres": 15,
+"sites": 15,
+"drame_google": 0.4,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Mike Maignan",
+"cat": "Sport (sportifs)",
+"titres": 44,
+"sites": 29,
+"drame_google": 0.39,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Aurélien Tchouaméni",
+"cat": "Sport (sportifs)",
+"titres": 56,
+"sites": 32,
+"drame_google": 0.2,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Eduardo Camavinga",
+"cat": "Sport (sportifs)",
+"titres": 14,
+"sites": 10,
+"drame_google": 0.57,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Jules Koundé",
+"cat": "Sport (sportifs)",
+"titres": 49,
+"sites": 28,
+"drame_google": 0.37,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Rayan Cherki",
+"cat": "Sport (sportifs)",
+"titres": 90,
+"sites": 25,
+"drame_google": 0.51,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Warren Zaïre-Emery",
+"cat": "Sport (sportifs)",
+"titres": 74,
+"sites": 20,
+"drame_google": 0.27,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Thierry Henry",
+"cat": "Sport (sportifs)",
+"titres": 49,
+"sites": 32,
+"drame_google": 0.47,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Karim Benzema",
+"cat": "Sport (sportifs)",
+"titres": 35,
+"sites": 24,
+"drame_google": 0.49,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Paul Pogba",
+"cat": "Sport (sportifs)",
+"titres": 8,
+"sites": 8,
+"drame_google": 0.5,
+"forcer": true,
+"public": true
+},
+{
+"nom": "N'Golo Kanté",
+"cat": "Sport (sportifs)",
+"titres": 13,
+"sites": 11,
+"drame_google": 0.62,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Jude Bellingham",
+"cat": "Sport (sportifs)",
+"titres": 58,
+"sites": 21,
+"drame_google": 0.34,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Vinicius",
+"cat": "Sport (sportifs)",
+"titres": 96,
+"sites": 24,
+"drame_google": 0.34,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Mohamed Salah",
+"cat": "Sport (sportifs)",
+"titres": 46,
+"sites": 24,
+"drame_google": 0.37,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Carlo Ancelotti",
+"cat": "Sport (sportifs)",
+"titres": 38,
+"sites": 14,
+"drame_google": 0.58,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Jürgen Klopp",
+"cat": "Sport (sportifs)",
+"titres": 42,
+"sites": 18,
+"drame_google": 0.36,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Romain Ntamack",
+"cat": "Sport (sportifs)",
+"titres": 52,
+"sites": 22,
+"drame_google": 0.44,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Thomas Ramos",
+"cat": "Sport (sportifs)",
+"titres": 63,
+"sites": 30,
+"drame_google": 0.24,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Grégory Alldritt",
+"cat": "Sport (sportifs)",
+"titres": 33,
+"sites": 17,
+"drame_google": 0.42,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Fabien Galthié",
+"cat": "Sport (sportifs)",
+"titres": 86,
+"sites": 28,
+"drame_google": 0.43,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Gaël Fickou",
+"cat": "Sport (sportifs)",
+"titres": 13,
+"sites": 6,
+"drame_google": 0.23,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Matthieu Jalibert",
+"cat": "Sport (sportifs)",
+"titres": 76,
+"sites": 29,
+"drame_google": 0.37,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Damian Penaud",
+"cat": "Sport (sportifs)",
+"titres": 13,
+"sites": 10,
+"drame_google": 0.15,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Florent Manaudou",
+"cat": "Sport (sportifs)",
+"titres": 46,
+"sites": 21,
+"drame_google": 0.52,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Clarisse Agbégnénou",
+"cat": "Sport (sportifs)",
+"titres": 6,
+"sites": 5,
+"drame_google": 0.33,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Tony Parker",
+"cat": "Sport (sportifs)",
+"titres": 44,
+"sites": 31,
+"drame_google": 0.43,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Rudy Gobert",
+"cat": "Sport (sportifs)",
+"titres": 48,
+"sites": 12,
+"drame_google": 0.23,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Evan Fournier",
+"cat": "Sport (sportifs)",
+"titres": 29,
+"sites": 15,
+"drame_google": 0.17,
+"forcer": true,
+"public": true
+},
+{
+"nom": "LeBron James",
+"cat": "Sport (sportifs)",
+"titres": 75,
+"sites": 23,
+"drame_google": 0.28,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Stephen Curry",
+"cat": "Sport (sportifs)",
+"titres": 85,
+"sites": 19,
+"drame_google": 0.18,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Michael Jordan",
+"cat": "Sport (sportifs)",
+"titres": 25,
+"sites": 18,
+"drame_google": 0.32,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Kevin Durant",
+"cat": "Sport (sportifs)",
+"titres": 46,
+"sites": 16,
+"drame_google": 0.33,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Giannis Antetokounmpo",
+"cat": "Sport (sportifs)",
+"titres": 72,
+"sites": 11,
+"drame_google": 0.29,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Luka Doncic",
+"cat": "Sport (sportifs)",
+"titres": 90,
+"sites": 19,
+"drame_google": 0.29,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Julian Alaphilippe",
+"cat": "Sport (sportifs)",
+"titres": 32,
+"sites": 19,
+"drame_google": 0.19,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Wout van Aert",
+"cat": "Sport (sportifs)",
+"titres": 41,
+"sites": 21,
+"drame_google": 0.46,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Rafael Nadal",
+"cat": "Sport (sportifs)",
+"titres": 95,
+"sites": 42,
+"drame_google": 0.34,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Roger Federer",
+"cat": "Sport (sportifs)",
+"titres": 53,
+"sites": 23,
+"drame_google": 0.34,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Carlos Alcaraz",
+"cat": "Sport (sportifs)",
+"titres": 87,
+"sites": 23,
+"drame_google": 0.29,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Jannik Sinner",
+"cat": "Sport (sportifs)",
+"titres": 80,
+"sites": 23,
+"drame_google": 0.33,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Arthur Fils",
+"cat": "Sport (sportifs)",
+"titres": 53,
+"sites": 16,
+"drame_google": 0.25,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Ugo Humbert",
+"cat": "Sport (sportifs)",
+"titres": 37,
+"sites": 17,
+"drame_google": 0.3,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Gaël Monfils",
+"cat": "Sport (sportifs)",
+"titres": 67,
+"sites": 33,
+"drame_google": 0.33,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Richard Gasquet",
+"cat": "Sport (sportifs)",
+"titres": 6,
+"sites": 3,
+"drame_google": 0.67,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Iga Swiatek",
+"cat": "Sport (sportifs)",
+"titres": 18,
+"sites": 9,
+"drame_google": 0.28,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Aryna Sabalenka",
+"cat": "Sport (sportifs)",
+"titres": 49,
+"sites": 24,
+"drame_google": 0.31,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Pierre Gasly",
+"cat": "Sport (sportifs)",
+"titres": 50,
+"sites": 18,
+"drame_google": 0.54,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Esteban Ocon",
+"cat": "Sport (sportifs)",
+"titres": 82,
+"sites": 47,
+"drame_google": 0.28,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Isack Hadjar",
+"cat": "Sport (sportifs)",
+"titres": 87,
+"sites": 34,
+"drame_google": 0.28,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Lando Norris",
+"cat": "Sport (sportifs)",
+"titres": 56,
+"sites": 30,
+"drame_google": 0.3,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Fernando Alonso",
+"cat": "Sport (sportifs)",
+"titres": 54,
+"sites": 30,
+"drame_google": 0.26,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Sébastien Loeb",
+"cat": "Sport (sportifs)",
+"titres": 65,
+"sites": 36,
+"drame_google": 0.34,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Fabio Quartararo",
+"cat": "Sport (sportifs)",
+"titres": 59,
+"sites": 19,
+"drame_google": 0.19,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Johann Zarco",
+"cat": "Sport (sportifs)",
+"titres": 61,
+"sites": 14,
+"drame_google": 0.33,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Usain Bolt",
+"cat": "Sport (sportifs)",
+"titres": 9,
+"sites": 9,
+"drame_google": 0.22,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Martin Fourcade",
+"cat": "Sport (sportifs)",
+"titres": 27,
+"sites": 15,
+"drame_google": 0.33,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Quentin Fillon Maillet",
+"cat": "Sport (sportifs)",
+"titres": 37,
+"sites": 21,
+"drame_google": 0.24,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Justine Braisaz-Bouchet",
+"cat": "Sport (sportifs)",
+"titres": 73,
+"sites": 23,
+"drame_google": 0.4,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Lou Jeanmonnot",
+"cat": "Sport (sportifs)",
+"titres": 70,
+"sites": 22,
+"drame_google": 0.36,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Nikola Karabatic",
+"cat": "Sport (sportifs)",
+"titres": 17,
+"sites": 12,
+"drame_google": 0.35,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Estelle Nze Minko",
+"cat": "Sport (sportifs)",
+"titres": 9,
+"sites": 6,
+"drame_google": 0.22,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Cédric Doumbè",
+"cat": "Sport (sportifs)",
+"titres": 25,
+"sites": 20,
+"drame_google": 0.68,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Ciryl Gane",
+"cat": "Sport (sportifs)",
+"titres": 82,
+"sites": 23,
+"drame_google": 0.61,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Francis Ngannou",
+"cat": "Sport (sportifs)",
+"titres": 12,
+"sites": 8,
+"drame_google": 0.17,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Tony Yoka",
+"cat": "Sport (sportifs)",
+"titres": 36,
+"sites": 16,
+"drame_google": 0.36,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Mike Tyson",
+"cat": "Sport (sportifs)",
+"titres": 16,
+"sites": 16,
+"drame_google": 0.38,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Conor McGregor",
+"cat": "Sport (sportifs)",
+"titres": 38,
+"sites": 16,
+"drame_google": 0.61,
+"forcer": true,
+"public": true
+},
+{
+"nom": "François D'Haene",
+"cat": "Sport (sportifs)",
+"titres": 10,
+"sites": 4,
+"drame_google": 0.6,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Mathieu Blanchard",
+"cat": "Sport (sportifs)",
+"titres": 18,
+"sites": 6,
+"drame_google": 0.22,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Kauli Vaast",
+"cat": "Sport (sportifs)",
+"titres": 5,
+"sites": 3,
+"drame_google": 0.0,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Alain Prost",
+"cat": "Sport (sportifs)",
+"titres": 41,
+"sites": 6,
+"drame_google": 0.68,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Yannick Noah",
+"cat": "Sport (sportifs)",
+"titres": 36,
+"sites": 22,
+"drame_google": 0.47,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Marion Bartoli",
+"cat": "Sport (sportifs)",
+"titres": 9,
+"sites": 5,
+"drame_google": 0.22,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Bixente Lizarazu",
+"cat": "Sport (sportifs)",
+"titres": 28,
+"sites": 17,
+"drame_google": 0.18,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Christophe Dugarry",
+"cat": "Sport (sportifs)",
+"titres": 31,
+"sites": 14,
+"drame_google": 0.26,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Laurent Blanc",
+"cat": "Sport (sportifs)",
+"titres": 14,
+"sites": 10,
+"drame_google": 0.36,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Arsène Wenger",
+"cat": "Sport (sportifs)",
+"titres": 39,
+"sites": 26,
+"drame_google": 0.77,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Raymond Domenech",
+"cat": "Sport (sportifs)",
+"titres": 20,
+"sites": 15,
+"drame_google": 0.2,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Daniel Riolo",
+"cat": "Sport (sportifs)",
+"titres": 54,
+"sites": 19,
+"drame_google": 0.46,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Jérôme Rothen",
+"cat": "Sport (sportifs)",
+"titres": 20,
+"sites": 8,
+"drame_google": 0.55,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Stade brestois",
+"cat": "Sport (clubs, compétitions)",
+"titres": 72,
+"sites": 21,
+"drame_google": 0.32,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Manchester City",
+"cat": "Sport (clubs, compétitions)",
+"titres": 94,
+"sites": 30,
+"drame_google": 0.47,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Juventus",
+"cat": "Sport (clubs, compétitions)",
+"titres": 97,
+"sites": 20,
+"drame_google": 0.56,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Euro 2028",
+"cat": "Sport (clubs, compétitions)",
+"titres": 51,
+"sites": 36,
+"drame_google": 0.2,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Stade Rochelais",
+"cat": "Sport (clubs, compétitions)",
+"titres": 25,
+"sites": 11,
+"drame_google": 0.64,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Racing 92",
+"cat": "Sport (clubs, compétitions)",
+"titres": 90,
+"sites": 26,
+"drame_google": 0.38,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Stade Français",
+"cat": "Sport (clubs, compétitions)",
+"titres": 87,
+"sites": 29,
+"drame_google": 0.33,
+"forcer": true,
+"public": true
+},
+{
+"nom": "ASM Clermont",
+"cat": "Sport (clubs, compétitions)",
+"titres": 83,
+"sites": 15,
+"drame_google": 0.37,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Top 14",
+"cat": "Sport (clubs, compétitions)",
+"titres": 62,
+"sites": 17,
+"drame_google": 0.39,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Tournoi des Six Nations",
+"cat": "Sport (clubs, compétitions)",
+"titres": 19,
+"sites": 13,
+"drame_google": 0.26,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Champions Cup",
+"cat": "Sport (clubs, compétitions)",
+"titres": 19,
+"sites": 9,
+"drame_google": 0.16,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Euroleague",
+"cat": "Sport (clubs, compétitions)",
+"titres": 96,
+"sites": 15,
+"drame_google": 0.19,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Asvel",
+"cat": "Sport (clubs, compétitions)",
+"titres": 67,
+"sites": 27,
+"drame_google": 0.45,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Paris Basketball",
+"cat": "Sport (clubs, compétitions)",
+"titres": 52,
+"sites": 17,
+"drame_google": 0.33,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Wimbledon",
+"cat": "Sport (clubs, compétitions)",
+"titres": 29,
+"sites": 21,
+"drame_google": 0.45,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Formule 1",
+"cat": "Sport (clubs, compétitions)",
+"titres": 72,
+"sites": 33,
+"drame_google": 0.32,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Vendée Globe",
+"cat": "Sport (clubs, compétitions)",
+"titres": 47,
+"sites": 22,
+"drame_google": 0.17,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Coupe de l'America",
+"cat": "Sport (clubs, compétitions)",
+"titres": 17,
+"sites": 13,
+"drame_google": 0.53,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Jeux olympiques",
+"cat": "Sport (clubs, compétitions)",
+"titres": 79,
+"sites": 46,
+"drame_google": 0.29,
+"forcer": true,
+"public": true
+},
+{
+"nom": "NFL",
+"cat": "Sport (clubs, compétitions)",
+"titres": 94,
+"sites": 26,
+"drame_google": 0.2,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Rodolphe Saadé",
+"cat": "Marques, entreprises, tech",
+"titres": 18,
+"sites": 17,
+"drame_google": 0.5,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Patrick Drahi",
+"cat": "Marques, entreprises, tech",
+"titres": 5,
+"sites": 4,
+"drame_google": 0.6,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Louis Vuitton",
+"cat": "Marques, entreprises, tech",
+"titres": 94,
+"sites": 55,
+"drame_google": 0.24,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Gucci",
+"cat": "Marques, entreprises, tech",
+"titres": 39,
+"sites": 29,
+"drame_google": 0.26,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Dacia",
+"cat": "Marques, entreprises, tech",
+"titres": 98,
+"sites": 43,
+"drame_google": 0.38,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Alpine",
+"cat": "Marques, entreprises, tech",
+"titres": 95,
+"sites": 47,
+"drame_google": 0.37,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Ouigo",
+"cat": "Marques, entreprises, tech",
+"titres": 28,
+"sites": 19,
+"drame_google": 0.21,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Aldi",
+"cat": "Marques, entreprises, tech",
+"titres": 75,
+"sites": 48,
+"drame_google": 0.48,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Système U",
+"cat": "Marques, entreprises, tech",
+"titres": 11,
+"sites": 8,
+"drame_google": 0.45,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Monoprix",
+"cat": "Marques, entreprises, tech",
+"titres": 71,
+"sites": 51,
+"drame_google": 0.34,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Fnac",
+"cat": "Marques, entreprises, tech",
+"titres": 82,
+"sites": 43,
+"drame_google": 0.5,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Darty",
+"cat": "Marques, entreprises, tech",
+"titres": 99,
+"sites": 46,
+"drame_google": 0.36,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Boulanger",
+"cat": "Marques, entreprises, tech",
+"titres": 96,
+"sites": 43,
+"drame_google": 0.55,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Zara",
+"cat": "Marques, entreprises, tech",
+"titres": 57,
+"sites": 38,
+"drame_google": 0.51,
+"forcer": true,
+"public": true
+},
+{
+"nom": "H&M",
+"cat": "Marques, entreprises, tech",
+"titres": 58,
+"sites": 30,
+"drame_google": 0.29,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Primark",
+"cat": "Marques, entreprises, tech",
+"titres": 56,
+"sites": 40,
+"drame_google": 0.38,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Le Bon Coin",
+"cat": "Marques, entreprises, tech",
+"titres": 11,
+"sites": 10,
+"drame_google": 0.36,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Blablacar",
+"cat": "Marques, entreprises, tech",
+"titres": 20,
+"sites": 18,
+"drame_google": 0.15,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Booking",
+"cat": "Marques, entreprises, tech",
+"titres": 85,
+"sites": 58,
+"drame_google": 0.34,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Deezer",
+"cat": "Marques, entreprises, tech",
+"titres": 65,
+"sites": 39,
+"drame_google": 0.37,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Twitch",
+"cat": "Marques, entreprises, tech",
+"titres": 89,
+"sites": 62,
+"drame_google": 0.15,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Discord",
+"cat": "Marques, entreprises, tech",
+"titres": 49,
+"sites": 45,
+"drame_google": 0.33,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Fortnite",
+"cat": "Marques, entreprises, tech",
+"titres": 99,
+"sites": 43,
+"drame_google": 0.19,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Minecraft",
+"cat": "Marques, entreprises, tech",
+"titres": 97,
+"sites": 50,
+"drame_google": 0.19,
+"forcer": true,
+"public": true
+},
+{
+"nom": "EA Sports FC",
+"cat": "Marques, entreprises, tech",
+"titres": 45,
+"sites": 29,
+"drame_google": 0.44,
+"forcer": true,
+"public": true
+},
+{
+"nom": "McDonald's",
+"cat": "Marques, entreprises, tech",
+"titres": 82,
+"sites": 51,
+"drame_google": 0.32,
+"forcer": true,
+"public": true
+},
+{
+"nom": "KFC",
+"cat": "Marques, entreprises, tech",
+"titres": 78,
+"sites": 54,
+"drame_google": 0.4,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Starbucks",
+"cat": "Marques, entreprises, tech",
+"titres": 35,
+"sites": 26,
+"drame_google": 0.34,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Coca-Cola",
+"cat": "Marques, entreprises, tech",
+"titres": 90,
+"sites": 66,
+"drame_google": 0.22,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Pepsi",
+"cat": "Marques, entreprises, tech",
+"titres": 12,
+"sites": 12,
+"drame_google": 0.25,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Saint-Gobain",
+"cat": "Marques, entreprises, tech",
+"titres": 50,
+"sites": 24,
+"drame_google": 0.16,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Bpifrance",
+"cat": "Marques, entreprises, tech",
+"titres": 36,
+"sites": 21,
+"drame_google": 0.19,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Ethereum",
+"cat": "Marques, entreprises, tech",
+"titres": 98,
+"sites": 20,
+"drame_google": 0.43,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Ledger",
+"cat": "Marques, entreprises, tech",
+"titres": 61,
+"sites": 30,
+"drame_google": 0.23,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Tether",
+"cat": "Marques, entreprises, tech",
+"titres": 20,
+"sites": 11,
+"drame_google": 0.3,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Michel Houellebecq",
+"cat": "Livres, idées, culture",
+"titres": 42,
+"sites": 36,
+"drame_google": 0.69,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Joël Dicker",
+"cat": "Livres, idées, culture",
+"titres": 6,
+"sites": 5,
+"drame_google": 0.33,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Marc Levy",
+"cat": "Livres, idées, culture",
+"titres": 26,
+"sites": 19,
+"drame_google": 0.77,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Virginie Despentes",
+"cat": "Livres, idées, culture",
+"titres": 6,
+"sites": 6,
+"drame_google": 0.5,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Annie Ernaux",
+"cat": "Livres, idées, culture",
+"titres": 12,
+"sites": 12,
+"drame_google": 0.33,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Leïla Slimani",
+"cat": "Livres, idées, culture",
+"titres": 18,
+"sites": 16,
+"drame_google": 0.33,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Jean-Christophe Grangé",
+"cat": "Livres, idées, culture",
+"titres": 5,
+"sites": 5,
+"drame_google": 0.4,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Riad Sattouf",
+"cat": "Livres, idées, culture",
+"titres": 13,
+"sites": 11,
+"drame_google": 0.08,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Joann Sfar",
+"cat": "Livres, idées, culture",
+"titres": 6,
+"sites": 5,
+"drame_google": 0.17,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Goscinny",
+"cat": "Livres, idées, culture",
+"titres": 17,
+"sites": 17,
+"drame_google": 0.35,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Spirou",
+"cat": "Livres, idées, culture",
+"titres": 29,
+"sites": 15,
+"drame_google": 0.38,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Naruto",
+"cat": "Livres, idées, culture",
+"titres": 41,
+"sites": 31,
+"drame_google": 0.34,
+"forcer": true,
+"public": true
+},
+{
+"nom": "J.K. Rowling",
+"cat": "Livres, idées, culture",
+"titres": 9,
+"sites": 7,
+"drame_google": 0.78,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Stephen King",
+"cat": "Livres, idées, culture",
+"titres": 46,
+"sites": 24,
+"drame_google": 0.33,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Prix Renaudot",
+"cat": "Livres, idées, culture",
+"titres": 73,
+"sites": 54,
+"drame_google": 0.41,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Musée d'Orsay",
+"cat": "Livres, idées, culture",
+"titres": 38,
+"sites": 30,
+"drame_google": 0.29,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Centre Pompidou",
+"cat": "Livres, idées, culture",
+"titres": 62,
+"sites": 52,
+"drame_google": 0.45,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Puy du Fou",
+"cat": "Livres, idées, culture",
+"titres": 52,
+"sites": 31,
+"drame_google": 0.35,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Fête de la musique",
+"cat": "Livres, idées, culture",
+"titres": 18,
+"sites": 14,
+"drame_google": 0.5,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Les Vieilles Charrues",
+"cat": "Livres, idées, culture",
+"titres": 8,
+"sites": 7,
+"drame_google": 0.38,
+"forcer": true,
+"public": true
+},
+{
+"nom": "We Love Green",
+"cat": "Livres, idées, culture",
+"titres": 16,
+"sites": 16,
+"drame_google": 0.31,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Victoires de la musique",
+"cat": "Livres, idées, culture",
+"titres": 9,
+"sites": 7,
+"drame_google": 0.78,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Yann Arthus-Bertrand",
+"cat": "Personnalités publiques diverses",
+"titres": 14,
+"sites": 13,
+"drame_google": 0.43,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Cédric Villani",
+"cat": "Personnalités publiques diverses",
+"titres": 5,
+"sites": 3,
+"drame_google": 0.0,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Boris Cyrulnik",
+"cat": "Personnalités publiques diverses",
+"titres": 5,
+"sites": 5,
+"drame_google": 1.0,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Kamala Harris",
+"cat": "Personnalités publiques diverses",
+"titres": 19,
+"sites": 19,
+"drame_google": 0.63,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Kim Kardashian",
+"cat": "Personnalités publiques diverses",
+"titres": 79,
+"sites": 54,
+"drame_google": 0.37,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Kylie Jenner",
+"cat": "Personnalités publiques diverses",
+"titres": 35,
+"sites": 28,
+"drame_google": 0.17,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Paris Hilton",
+"cat": "Personnalités publiques diverses",
+"titres": 10,
+"sites": 10,
+"drame_google": 0.6,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Albert de Monaco",
+"cat": "Personnalités publiques diverses",
+"titres": 38,
+"sites": 12,
+"drame_google": 0.45,
+"forcer": true,
+"public": true
+},
+{
+"nom": "Charlene de Monaco",
+"cat": "Personnalités publiques diverses",
+"titres": 60,
+"sites": 10,
+"drame_google": 0.43,
+"forcer": true,
+"public": true
+},
+{
+"nom": "odyssee",
+"sites": 108,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "lego",
+"sites": 96,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "trappes",
+"sites": 86,
+"drame": 0.75,
+"attente": "Souvent cité avec des mots de justice ou de drame (75 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "vtc",
+"sites": 80,
+"drame": 0.24,
+"public": true
+},
+{
+"nom": "linkedin",
+"sites": 77,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "catherine ringer",
+"sites": 74,
+"drame": 0.3,
+"attente": "Souvent cité avec des mots de justice ou de drame (30 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "obesite",
+"sites": 73,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "amerique du nord",
+"sites": 72,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "outlook",
+"sites": 71,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "loana",
+"sites": 71,
+"drame": 0.55,
+"attente": "Souvent cité avec des mots de justice ou de drame (55 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "tdah",
+"sites": 70,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "tpe",
+"sites": 69,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "saint martin",
+"sites": 68,
+"drame": 0.1,
+"public": true
+},
+{
+"nom": "urssaf",
+"sites": 68,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "quentin deranque",
+"sites": 68,
+"drame": 0.49,
+"attente": "Souvent cité avec des mots de justice ou de drame (49 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "metoo",
+"sites": 67,
+"drame": 0.16,
+"public": true
+},
+{
+"nom": "onlyfans",
+"sites": 66,
+"drame": 0.14,
+"public": true
+},
+{
+"nom": "himalaya",
+"sites": 66,
+"drame": 0.27,
+"public": true
+},
+{
+"nom": "nutri score",
+"sites": 64,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "confederation",
+"sites": 63,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "cnn",
+"sites": 63,
+"drame": 0.2,
+"public": true
+},
+{
+"nom": "nils",
+"sites": 63,
+"drame": 0.08,
+"public": true
+},
+{
+"nom": "dolly parton",
+"sites": 63,
+"drame": 0.35,
+"attente": "Souvent cité avec des mots de justice ou de drame (35 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "titanic",
+"sites": 62,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "gign",
+"sites": 61,
+"drame": 0.26,
+"public": true
+},
+{
+"nom": "thrones",
+"sites": 61,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "rob reiner",
+"sites": 61,
+"drame": 0.8,
+"attente": "Souvent cité avec des mots de justice ou de drame (80 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "rita mitsouko",
+"sites": 61,
+"drame": 0.57,
+"attente": "Souvent cité avec des mots de justice ou de drame (57 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "irm",
+"sites": 59,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "beatles",
+"sites": 59,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "tibet",
+"sites": 59,
+"drame": 0.27,
+"public": true
+},
+{
+"nom": "star trek",
+"sites": 59,
+"drame": 0.21,
+"public": true
+},
+{
+"nom": "dpe",
+"sites": 58,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "shell",
+"sites": 58,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "bataclan",
+"sites": 58,
+"drame": 0.34,
+"attente": "Souvent cité avec des mots de justice ou de drame (34 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "troie",
+"sites": 58,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "dgse",
+"sites": 58,
+"drame": 0.05,
+"public": true
+},
+{
+"nom": "bruno le maire",
+"sites": 58,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "montenegro",
+"sites": 58,
+"drame": 0.06,
+"public": true
+},
+{
+"nom": "saint jacques",
+"sites": 57,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "sophie binet",
+"sites": 57,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "sardaigne",
+"sites": 57,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "ibiza",
+"sites": 57,
+"drame": 0.17,
+"public": true
+},
+{
+"nom": "kazakhstan",
+"sites": 56,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "el mencho",
+"sites": 56,
+"drame": 0.63,
+"attente": "Souvent cité avec des mots de justice ou de drame (63 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "wikipedia",
+"sites": 55,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "wero",
+"sites": 55,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "marion marechal",
+"sites": 55,
+"drame": 0.07,
+"public": true
+},
+{
+"nom": "friends",
+"sites": 55,
+"drame": 0.32,
+"attente": "Souvent cité avec des mots de justice ou de drame (32 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "buffy",
+"sites": 55,
+"drame": 0.4,
+"attente": "Souvent cité avec des mots de justice ou de drame (40 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "indochine",
+"sites": 54,
+"drame": 0.19,
+"public": true
+},
+{
+"nom": "breaking bad",
+"sites": 54,
+"drame": 0.52,
+"attente": "Souvent cité avec des mots de justice ou de drame (52 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "jurassic park",
+"sites": 54,
+"drame": 0.36,
+"attente": "Souvent cité avec des mots de justice ou de drame (36 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "nemesis",
+"sites": 54,
+"drame": 0.29,
+"public": true
+},
+{
+"nom": "cezanne",
+"sites": 54,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "jeune garde",
+"sites": 54,
+"drame": 0.44,
+"attente": "Souvent cité avec des mots de justice ou de drame (44 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "aubervilliers",
+"sites": 53,
+"drame": 0.26,
+"public": true
+},
+{
+"nom": "lamborghini",
+"sites": 53,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "arc de triomphe",
+"sites": 53,
+"drame": 0.12,
+"public": true
+},
+{
+"nom": "gafam",
+"sites": 53,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "olympia",
+"sites": 53,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "transavia",
+"sites": 53,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "montmartre",
+"sites": 53,
+"drame": 0.1,
+"public": true
+},
+{
+"nom": "judith godreche",
+"sites": 53,
+"drame": 0.13,
+"public": true
+},
+{
+"nom": "bobigny",
+"sites": 53,
+"drame": 0.28,
+"public": true
+},
+{
+"nom": "isabelle mergault",
+"sites": 53,
+"drame": 0.46,
+"attente": "Souvent cité avec des mots de justice ou de drame (46 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "creteil",
+"sites": 52,
+"drame": 0.09,
+"public": true
+},
+{
+"nom": "roi soleil",
+"sites": 52,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "shoah",
+"sites": 52,
+"drame": 0.15,
+"public": true
+},
+{
+"nom": "softbank",
+"sites": 52,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "moliere",
+"sites": 52,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "mastercard",
+"sites": 52,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "oxfam",
+"sites": 52,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "fjord",
+"sites": 52,
+"drame": 0.09,
+"public": true
+},
+{
+"nom": "rolls royce",
+"sites": 51,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "cracovie",
+"sites": 51,
+"drame": 0.51,
+"attente": "Souvent cité avec des mots de justice ou de drame (51 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "bruno salomone",
+"sites": 50,
+"drame": 0.49,
+"attente": "Souvent cité avec des mots de justice ou de drame (49 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "slovaquie",
+"sites": 50,
+"drame": 0.09,
+"public": true
+},
+{
+"nom": "volotea",
+"sites": 50,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "ansm",
+"sites": 50,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "far west",
+"sites": 50,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "roissy",
+"sites": 50,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "altice",
+"sites": 50,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "reddit",
+"sites": 50,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "the pitt",
+"sites": 50,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "francois fillon",
+"sites": 50,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "marjane satrapi",
+"sites": 50,
+"drame": 0.47,
+"attente": "Souvent cité avec des mots de justice ou de drame (47 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "kiabi",
+"sites": 49,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "antiquite",
+"sites": 49,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "orsec",
+"sites": 49,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "polymarket",
+"sites": 49,
+"drame": 0.06,
+"public": true
+},
+{
+"nom": "saint jean",
+"sites": 49,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "club med",
+"sites": 49,
+"drame": 0.05,
+"public": true
+},
+{
+"nom": "ademe",
+"sites": 49,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "coluche",
+"sites": 49,
+"drame": 0.25,
+"public": true
+},
+{
+"nom": "martin parr",
+"sites": 49,
+"drame": 0.41,
+"attente": "Souvent cité avec des mots de justice ou de drame (41 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "kaboul",
+"sites": 49,
+"drame": 0.43,
+"attente": "Souvent cité avec des mots de justice ou de drame (43 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "vivaldi",
+"sites": 49,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "alain orsoni",
+"sites": 49,
+"drame": 0.85,
+"attente": "Souvent cité avec des mots de justice ou de drame (85 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "frontex",
+"sites": 49,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "jean moulin",
+"sites": 48,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "compostelle",
+"sites": 48,
+"drame": 0.05,
+"public": true
+},
+{
+"nom": "waymo",
+"sites": 48,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "auschwitz",
+"sites": 48,
+"drame": 0.26,
+"public": true
+},
+{
+"nom": "ase",
+"sites": 48,
+"drame": 0.16,
+"public": true
+},
+{
+"nom": "kadhafi",
+"sites": 48,
+"drame": 0.54,
+"attente": "Souvent cité avec des mots de justice ou de drame (54 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "naval group",
+"sites": 47,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "mango",
+"sites": 47,
+"drame": 0.42,
+"attente": "Souvent cité avec des mots de justice ou de drame (42 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "udr",
+"sites": 47,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "pmu",
+"sites": 47,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "crepol",
+"sites": 47,
+"drame": 0.87,
+"attente": "Souvent cité avec des mots de justice ou de drame (87 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "amnesty international",
+"sites": 47,
+"drame": 0.12,
+"public": true
+},
+{
+"nom": "nutella",
+"sites": 47,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "beauvau",
+"sites": 47,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "alibaba",
+"sites": 47,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "montparnasse",
+"sites": 47,
+"drame": 0.08,
+"public": true
+},
+{
+"nom": "laurent voulzy",
+"sites": 47,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "charlie dalin",
+"sites": 47,
+"drame": 0.27,
+"public": true
+},
+{
+"nom": "brand new day",
+"sites": 47,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "dgccrf",
+"sites": 47,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "tom holland",
+"sites": 47,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "nuremberg",
+"sites": 46,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "ifop",
+"sites": 46,
+"drame": 0.05,
+"public": true
+},
+{
+"nom": "nokia",
+"sites": 46,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "concarneau",
+"sites": 46,
+"drame": 0.11,
+"public": true
+},
+{
+"nom": "fukushima",
+"sites": 46,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "bhv marais",
+"sites": 46,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "hawai",
+"sites": 46,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "valentino",
+"sites": 46,
+"drame": 0.38,
+"attente": "Souvent cité avec des mots de justice ou de drame (38 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "maldives",
+"sites": 46,
+"drame": 0.25,
+"public": true
+},
+{
+"nom": "parc des princes",
+"sites": 46,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "david hockney",
+"sites": 46,
+"drame": 0.39,
+"attente": "Souvent cité avec des mots de justice ou de drame (39 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "arnaud denis",
+"sites": 46,
+"drame": 0.39,
+"attente": "Souvent cité avec des mots de justice ou de drame (39 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "lewy",
+"sites": 46,
+"drame": 0.49,
+"attente": "Souvent cité avec des mots de justice ou de drame (49 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "doliprane",
+"sites": 46,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "sos racisme",
+"sites": 45,
+"drame": 0.18,
+"public": true
+},
+{
+"nom": "grand palais",
+"sites": 45,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "arthrose",
+"sites": 45,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "ilan halimi",
+"sites": 45,
+"drame": 0.26,
+"public": true
+},
+{
+"nom": "lea drucker",
+"sites": 45,
+"drame": 0.1,
+"public": true
+},
+{
+"nom": "eric dane",
+"sites": 45,
+"drame": 0.44,
+"attente": "Souvent cité avec des mots de justice ou de drame (44 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "cese",
+"sites": 45,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "europol",
+"sites": 45,
+"drame": 0.17,
+"public": true
+},
+{
+"nom": "sao paulo",
+"sites": 45,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "karim bouamrane",
+"sites": 45,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "nathalie saint cricq",
+"sites": 45,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "chambord",
+"sites": 45,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "falcon",
+"sites": 45,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "curtis",
+"sites": 45,
+"drame": 0.73,
+"attente": "Souvent cité avec des mots de justice ou de drame (73 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "tourette",
+"sites": 44,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "petain",
+"sites": 44,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "ia claude",
+"sites": 44,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "sacre coeur",
+"sites": 44,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "cpam",
+"sites": 44,
+"drame": 0.09,
+"public": true
+},
+{
+"nom": "havane",
+"sites": 44,
+"drame": 0.08,
+"public": true
+},
+{
+"nom": "michael youn",
+"sites": 44,
+"drame": 0.29,
+"public": true
+},
+{
+"nom": "oleron",
+"sites": 44,
+"drame": 0.14,
+"public": true
+},
+{
+"nom": "camille cerf",
+"sites": 44,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "alexa",
+"sites": 44,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "sarah el hairy",
+"sites": 44,
+"drame": 0.08,
+"public": true
+},
+{
+"nom": "harvey weinstein",
+"sites": 44,
+"drame": 0.7,
+"attente": "Souvent cité avec des mots de justice ou de drame (70 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "kurdistan",
+"sites": 44,
+"drame": 0.37,
+"attente": "Souvent cité avec des mots de justice ou de drame (37 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "patagonie",
+"sites": 44,
+"drame": 0.05,
+"public": true
+},
+{
+"nom": "josiane balasko",
+"sites": 44,
+"drame": 0.15,
+"public": true
+},
+{
+"nom": "paypal",
+"sites": 44,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "axa",
+"sites": 43,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "ovhcloud",
+"sites": 43,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "micron",
+"sites": 43,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "aesh",
+"sites": 43,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "abc",
+"sites": 43,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "pierre moscovici",
+"sites": 43,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "cpe",
+"sites": 43,
+"drame": 0.08,
+"public": true
+},
+{
+"nom": "natalie portman",
+"sites": 43,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "village people",
+"sites": 43,
+"drame": 0.67,
+"attente": "Souvent cité avec des mots de justice ou de drame (67 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "julien clerc",
+"sites": 43,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "banque postale",
+"sites": 43,
+"drame": 0.06,
+"public": true
+},
+{
+"nom": "camille combal",
+"sites": 43,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "saint ouen",
+"sites": 43,
+"drame": 0.21,
+"public": true
+},
+{
+"nom": "nadia fares",
+"sites": 43,
+"drame": 0.57,
+"attente": "Souvent cité avec des mots de justice ou de drame (57 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "kick",
+"sites": 43,
+"drame": 0.68,
+"attente": "Souvent cité avec des mots de justice ou de drame (68 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "jeanbrun",
+"sites": 43,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "persepolis",
+"sites": 43,
+"drame": 0.6,
+"attente": "Souvent cité avec des mots de justice ou de drame (60 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "david amiel",
+"sites": 42,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "veolia",
+"sites": 42,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "terminator",
+"sites": 42,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "giec",
+"sites": 42,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "emmaus",
+"sites": 42,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "sdis",
+"sites": 42,
+"drame": 0.05,
+"public": true
+},
+{
+"nom": "guinness",
+"sites": 42,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "ameriques",
+"sites": 42,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "reform uk",
+"sites": 42,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "bri",
+"sites": 42,
+"drame": 0.11,
+"public": true
+},
+{
+"nom": "moldavie",
+"sites": 42,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "heart",
+"sites": 42,
+"drame": 0.28,
+"public": true
+},
+{
+"nom": "ap hp",
+"sites": 42,
+"drame": 0.17,
+"public": true
+},
+{
+"nom": "minelli",
+"sites": 42,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "hayden panettiere",
+"sites": 42,
+"drame": 0.67,
+"attente": "Souvent cité avec des mots de justice ou de drame (67 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "casimir",
+"sites": 42,
+"drame": 0.82,
+"attente": "Souvent cité avec des mots de justice ou de drame (82 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "sidaction",
+"sites": 41,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "luigi mangione",
+"sites": 41,
+"drame": 0.7,
+"attente": "Souvent cité avec des mots de justice ou de drame (70 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "fleurance",
+"sites": 41,
+"drame": 0.38,
+"attente": "Souvent cité avec des mots de justice ou de drame (38 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "lep",
+"sites": 41,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "cocorico",
+"sites": 41,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "furcy",
+"sites": 41,
+"drame": 0.13,
+"public": true
+},
+{
+"nom": "vendome",
+"sites": 41,
+"drame": 0.06,
+"public": true
+},
+{
+"nom": "dalida",
+"sites": 41,
+"drame": 0.08,
+"public": true
+},
+{
+"nom": "tourcoing",
+"sites": 41,
+"drame": 0.16,
+"public": true
+},
+{
+"nom": "artagnan",
+"sites": 41,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "eddy mitchell",
+"sites": 41,
+"drame": 0.09,
+"public": true
+},
+{
+"nom": "mazan",
+"sites": 41,
+"drame": 0.49,
+"attente": "Souvent cité avec des mots de justice ou de drame (49 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "heineken",
+"sites": 41,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "mao",
+"sites": 41,
+"drame": 0.26,
+"public": true
+},
+{
+"nom": "ikks",
+"sites": 41,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "top gun",
+"sites": 41,
+"drame": 0.23,
+"public": true
+},
+{
+"nom": "lgbtqia",
+"sites": 41,
+"drame": 0.09,
+"public": true
+},
+{
+"nom": "mym",
+"sites": 41,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "dieselgate",
+"sites": 41,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "nicholas brendon",
+"sites": 41,
+"drame": 0.78,
+"attente": "Souvent cité avec des mots de justice ou de drame (78 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "saint joseph",
+"sites": 40,
+"drame": 0.08,
+"public": true
+},
+{
+"nom": "sainte soline",
+"sites": 40,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "inserm",
+"sites": 40,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "san diego",
+"sites": 40,
+"drame": 0.56,
+"attente": "Souvent cité avec des mots de justice ou de drame (56 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "vanuatu",
+"sites": 40,
+"drame": 0.15,
+"public": true
+},
+{
+"nom": "french tech",
+"sites": 40,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "laurent lafitte",
+"sites": 40,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "lfp",
+"sites": 40,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "chantal ladesou",
+"sites": 40,
+"drame": 0.2,
+"public": true
+},
+{
+"nom": "lampedusa",
+"sites": 40,
+"drame": 0.19,
+"public": true
+},
+{
+"nom": "copernicus",
+"sites": 40,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "fr alert",
+"sites": 40,
+"drame": 0.17,
+"public": true
+},
+{
+"nom": "anssi",
+"sites": 40,
+"drame": 0.05,
+"public": true
+},
+{
+"nom": "baule",
+"sites": 40,
+"drame": 0.26,
+"public": true
+},
+{
+"nom": "haut conseil",
+"sites": 40,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "sting",
+"sites": 40,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "trevi",
+"sites": 40,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "loft story",
+"sites": 40,
+"drame": 0.53,
+"attente": "Souvent cité avec des mots de justice ou de drame (53 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "daniel siad",
+"sites": 40,
+"drame": 0.69,
+"attente": "Souvent cité avec des mots de justice ou de drame (69 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "charlotte arnould",
+"sites": 40,
+"drame": 0.94,
+"attente": "Souvent cité avec des mots de justice ou de drame (94 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "mathilde favier",
+"sites": 40,
+"drame": 0.53,
+"attente": "Souvent cité avec des mots de justice ou de drame (53 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "saint louis",
+"sites": 39,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "louis aliot",
+"sites": 39,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "clio",
+"sites": 39,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "duty",
+"sites": 39,
+"drame": 0.12,
+"public": true
+},
+{
+"nom": "pompei",
+"sites": 39,
+"drame": 0.06,
+"public": true
+},
+{
+"nom": "ist",
+"sites": 39,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "lpo",
+"sites": 39,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "macif",
+"sites": 39,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "clair obscur",
+"sites": 39,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "bayer",
+"sites": 39,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "buenos aires",
+"sites": 39,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "tfa",
+"sites": 39,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "pilates",
+"sites": 39,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "urgo",
+"sites": 39,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "star ac",
+"sites": 39,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "dawson",
+"sites": 39,
+"drame": 0.6,
+"attente": "Souvent cité avec des mots de justice ou de drame (60 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "opel",
+"sites": 39,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "camilla",
+"sites": 39,
+"drame": 0.17,
+"public": true
+},
+{
+"nom": "lacoste",
+"sites": 39,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "roblox",
+"sites": 39,
+"drame": 0.15,
+"public": true
+},
+{
+"nom": "hiroshima",
+"sites": 39,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "kendji girac",
+"sites": 39,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "jean philippe tanguy",
+"sites": 39,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "ibm",
+"sites": 39,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "frank gehry",
+"sites": 39,
+"drame": 0.57,
+"attente": "Souvent cité avec des mots de justice ou de drame (57 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "michel cymes",
+"sites": 39,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "naps",
+"sites": 39,
+"drame": 0.9,
+"attente": "Souvent cité avec des mots de justice ou de drame (90 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "pegasus",
+"sites": 39,
+"drame": 0.2,
+"public": true
+},
+{
+"nom": "marie antoinette",
+"sites": 39,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "wwf",
+"sites": 39,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "sauvons",
+"sites": 39,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "mattel",
+"sites": 39,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "courneuve",
+"sites": 39,
+"drame": 0.35,
+"attente": "Souvent cité avec des mots de justice ou de drame (35 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "banksy",
+"sites": 39,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "greta thunberg",
+"sites": 39,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "dany leprince",
+"sites": 39,
+"drame": 0.49,
+"attente": "Souvent cité avec des mots de justice ou de drame (49 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "cindy crawford",
+"sites": 39,
+"drame": 0.72,
+"attente": "Souvent cité avec des mots de justice ou de drame (72 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "istres",
+"sites": 38,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "pea",
+"sites": 38,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "catherine vautrin",
+"sites": 38,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "marie portolano",
+"sites": 38,
+"drame": 0.11,
+"public": true
+},
+{
+"nom": "touquet",
+"sites": 38,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "mh370",
+"sites": 38,
+"drame": 0.65,
+"attente": "Souvent cité avec des mots de justice ou de drame (65 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "namibie",
+"sites": 38,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "majorque",
+"sites": 38,
+"drame": 0.09,
+"public": true
+},
+{
+"nom": "stmicroelectronics",
+"sites": 38,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "andre manoukian",
+"sites": 38,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "the cure",
+"sites": 38,
+"drame": 0.23,
+"public": true
+},
+{
+"nom": "homere",
+"sites": 38,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "infertilite",
+"sites": 38,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "robin des bois",
+"sites": 38,
+"drame": 0.09,
+"public": true
+},
+{
+"nom": "cinematheque",
+"sites": 38,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "russell brand",
+"sites": 38,
+"drame": 0.65,
+"attente": "Souvent cité avec des mots de justice ou de drame (65 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "radio nova",
+"sites": 38,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "ulm",
+"sites": 38,
+"drame": 0.22,
+"public": true
+},
+{
+"nom": "snap",
+"sites": 38,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "agnes lassalle",
+"sites": 38,
+"drame": 0.72,
+"attente": "Souvent cité avec des mots de justice ou de drame (72 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "sam neill",
+"sites": 38,
+"drame": 0.67,
+"attente": "Souvent cité avec des mots de justice ou de drame (67 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "marie paule belle",
+"sites": 38,
+"drame": 0.64,
+"attente": "Souvent cité avec des mots de justice ou de drame (64 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "tupac shakur",
+"sites": 38,
+"drame": 0.97,
+"attente": "Souvent cité avec des mots de justice ou de drame (97 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "shamonda",
+"sites": 38,
+"drame": 0.44,
+"attente": "Souvent cité avec des mots de justice ou de drame (44 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "camargue",
+"sites": 37,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "chantal goya",
+"sites": 37,
+"drame": 0.09,
+"public": true
+},
+{
+"nom": "bruce willis",
+"sites": 37,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "course poursuite",
+"sites": 37,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "merignac",
+"sites": 37,
+"drame": 0.19,
+"public": true
+},
+{
+"nom": "melbourne",
+"sites": 37,
+"drame": 0.06,
+"public": true
+},
+{
+"nom": "riviera",
+"sites": 37,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "alice rufo",
+"sites": 37,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "heroes",
+"sites": 37,
+"drame": 0.7,
+"attente": "Souvent cité avec des mots de justice ou de drame (70 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "excel",
+"sites": 37,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "patrick cohen",
+"sites": 37,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "waze",
+"sites": 37,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "ccas",
+"sites": 37,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "lyme",
+"sites": 37,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "zaporijjia",
+"sites": 37,
+"drame": 0.46,
+"attente": "Souvent cité avec des mots de justice ou de drame (46 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "qualcomm",
+"sites": 37,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "big tech",
+"sites": 37,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "iliad",
+"sites": 37,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "gpl",
+"sites": 37,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "damocles",
+"sites": 37,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "proust",
+"sites": 37,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "linky",
+"sites": 37,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "nicolas cage",
+"sites": 37,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "general motors",
+"sites": 37,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "imax",
+"sites": 37,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "francois villeroy de galhau",
+"sites": 37,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "gerard jugnot",
+"sites": 37,
+"drame": 0.09,
+"public": true
+},
+{
+"nom": "pacs",
+"sites": 37,
+"drame": 0.24,
+"public": true
+},
+{
+"nom": "reine des neiges",
+"sites": 37,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "malaga",
+"sites": 37,
+"drame": 0.1,
+"public": true
+},
+{
+"nom": "eric judor",
+"sites": 37,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "kherson",
+"sites": 37,
+"drame": 0.15,
+"public": true
+},
+{
+"nom": "joybuy",
+"sites": 37,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "eric cantona",
+"sites": 37,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "florian montorio",
+"sites": 37,
+"drame": 0.88,
+"attente": "Souvent cité avec des mots de justice ou de drame (88 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "tony gatlif",
+"sites": 37,
+"drame": 0.64,
+"attente": "Souvent cité avec des mots de justice ou de drame (64 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "sainte marie",
+"sites": 36,
+"drame": 0.08,
+"public": true
+},
+{
+"nom": "petit dejeuner",
+"sites": 36,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "scpi",
+"sites": 36,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "pierre arditi",
+"sites": 36,
+"drame": 0.09,
+"public": true
+},
+{
+"nom": "jamaique",
+"sites": 36,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "laurence boccolini",
+"sites": 36,
+"drame": 0.08,
+"public": true
+},
+{
+"nom": "geely",
+"sites": 36,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "bic",
+"sites": 36,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "igp",
+"sites": 36,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "cendrillon",
+"sites": 36,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "bahamas",
+"sites": 36,
+"drame": 0.16,
+"public": true
+},
+{
+"nom": "prud hommes",
+"sites": 36,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "obelix",
+"sites": 36,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "guyana",
+"sites": 36,
+"drame": 0.19,
+"public": true
+},
+{
+"nom": "welcome",
+"sites": 36,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "dassault aviation",
+"sites": 36,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "taipei",
+"sites": 36,
+"drame": 0.22,
+"public": true
+},
+{
+"nom": "freida mcfadden",
+"sites": 36,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "haut commissariat",
+"sites": 36,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "tara",
+"sites": 36,
+"drame": 0.09,
+"public": true
+},
+{
+"nom": "pat patrouille",
+"sites": 36,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "nicaragua",
+"sites": 36,
+"drame": 0.37,
+"attente": "Souvent cité avec des mots de justice ou de drame (37 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "nespresso",
+"sites": 36,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "jean pormanove",
+"sites": 36,
+"drame": 0.72,
+"attente": "Souvent cité avec des mots de justice ou de drame (72 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "matt damon",
+"sites": 36,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "pio marmai",
+"sites": 36,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "andre santini",
+"sites": 36,
+"drame": 0.51,
+"attente": "Souvent cité avec des mots de justice ou de drame (51 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "porto rico",
+"sites": 36,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "francois patriat",
+"sites": 36,
+"drame": 0.56,
+"attente": "Souvent cité avec des mots de justice ou de drame (56 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "nashville",
+"sites": 36,
+"drame": 0.57,
+"attente": "Souvent cité avec des mots de justice ou de drame (57 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "felix bingui",
+"sites": 36,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "frank michael",
+"sites": 36,
+"drame": 0.6,
+"attente": "Souvent cité avec des mots de justice ou de drame (60 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "austen",
+"sites": 36,
+"drame": 0.06,
+"public": true
+},
+{
+"nom": "pengo bossio wangi",
+"sites": 36,
+"drame": 0.92,
+"attente": "Souvent cité avec des mots de justice ou de drame (92 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "belle epoque",
+"sites": 35,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "airtag",
+"sites": 35,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "chamonix",
+"sites": 35,
+"drame": 0.07,
+"public": true
+},
+{
+"nom": "luna",
+"sites": 35,
+"drame": 0.13,
+"public": true
+},
+{
+"nom": "philippe katerine",
+"sites": 35,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "julien odoul",
+"sites": 35,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "american airlines",
+"sites": 35,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "dracula",
+"sites": 35,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "chery",
+"sites": 35,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "tsmc",
+"sites": 35,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "grand nord",
+"sites": 35,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "patrick stewart",
+"sites": 35,
+"drame": 0.56,
+"attente": "Souvent cité avec des mots de justice ou de drame (56 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "drancy",
+"sites": 35,
+"drame": 0.24,
+"public": true
+},
+{
+"nom": "dorothee",
+"sites": 35,
+"drame": 0.08,
+"public": true
+},
+{
+"nom": "pandore",
+"sites": 35,
+"drame": 0.05,
+"public": true
+},
+{
+"nom": "frankenstein",
+"sites": 35,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "vingt sept",
+"sites": 35,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "michel berger",
+"sites": 35,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "trenitalia",
+"sites": 35,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "sodexo",
+"sites": 35,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "johannesburg",
+"sites": 35,
+"drame": 0.59,
+"attente": "Souvent cité avec des mots de justice ou de drame (59 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "terra nova",
+"sites": 35,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "amy winehouse",
+"sites": 35,
+"drame": 0.07,
+"public": true
+},
+{
+"nom": "elvis presley",
+"sites": 35,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "cpme",
+"sites": 35,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "philippe caubere",
+"sites": 35,
+"drame": 0.62,
+"attente": "Souvent cité avec des mots de justice ou de drame (62 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "braun pivet",
+"sites": 35,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "gerard darmon",
+"sites": 35,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "leman",
+"sites": 35,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "daily mail",
+"sites": 35,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "safine",
+"sites": 35,
+"drame": 0.57,
+"attente": "Souvent cité avec des mots de justice ou de drame (57 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "vierzon",
+"sites": 35,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "christophe ellul",
+"sites": 35,
+"drame": 0.71,
+"attente": "Souvent cité avec des mots de justice ou de drame (71 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "guillaume de tonquedec",
+"sites": 35,
+"drame": 0.14,
+"public": true
+},
+{
+"nom": "choisir ensemble",
+"sites": 35,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "delphine aussaguel",
+"sites": 35,
+"drame": 0.31,
+"attente": "Souvent cité avec des mots de justice ou de drame (31 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "nirmal purja",
+"sites": 35,
+"drame": 0.57,
+"attente": "Souvent cité avec des mots de justice ou de drame (57 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "maricarmen",
+"sites": 35,
+"drame": 0.24,
+"public": true
+},
+{
+"nom": "lgbtq",
+"sites": 34,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "mila",
+"sites": 34,
+"drame": 0.05,
+"public": true
+},
+{
+"nom": "morvan",
+"sites": 34,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "ofb",
+"sites": 34,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "hsbc",
+"sites": 34,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "etf",
+"sites": 34,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "couvre feu",
+"sites": 34,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "broadway",
+"sites": 34,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "dnipro",
+"sites": 34,
+"drame": 0.7,
+"attente": "Souvent cité avec des mots de justice ou de drame (70 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "magellan",
+"sites": 34,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "wagner",
+"sites": 34,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "adobe",
+"sites": 34,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "paca",
+"sites": 34,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "strava",
+"sites": 34,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "vercors",
+"sites": 34,
+"drame": 0.21,
+"public": true
+},
+{
+"nom": "pornhub",
+"sites": 34,
+"drame": 0.07,
+"public": true
+},
+{
+"nom": "amadeus",
+"sites": 34,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "enora malagre",
+"sites": 34,
+"drame": 0.05,
+"public": true
+},
+{
+"nom": "fdsea",
+"sites": 34,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "bucarest",
+"sites": 34,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "ce2",
+"sites": 34,
+"drame": 0.21,
+"public": true
+},
+{
+"nom": "joconde",
+"sites": 34,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "perplexity",
+"sites": 34,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "truth social",
+"sites": 34,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "alizee",
+"sites": 34,
+"drame": 0.06,
+"public": true
+},
+{
+"nom": "rio de janeiro",
+"sites": 34,
+"drame": 0.35,
+"attente": "Souvent cité avec des mots de justice ou de drame (35 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "paradise",
+"sites": 34,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "epr2",
+"sites": 34,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "scandinavie",
+"sites": 34,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "jurgen habermas",
+"sites": 34,
+"drame": 0.63,
+"attente": "Souvent cité avec des mots de justice ou de drame (63 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "baviere",
+"sites": 34,
+"drame": 0.08,
+"public": true
+},
+{
+"nom": "hyrox",
+"sites": 34,
+"drame": 0.33,
+"attente": "Souvent cité avec des mots de justice ou de drame (33 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "okaidi",
+"sites": 34,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "patrick pouyanne",
+"sites": 34,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "malibu",
+"sites": 34,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "harmattan ai",
+"sites": 34,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "bouchara",
+"sites": 34,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "jesse jackson",
+"sites": 34,
+"drame": 0.7,
+"attente": "Souvent cité avec des mots de justice ou de drame (70 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "catherine frot",
+"sites": 34,
+"drame": 0.51,
+"attente": "Souvent cité avec des mots de justice ou de drame (51 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "kavinsky",
+"sites": 34,
+"drame": 0.5,
+"attente": "Souvent cité avec des mots de justice ou de drame (50 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "ratko mladic",
+"sites": 34,
+"drame": 0.72,
+"attente": "Souvent cité avec des mots de justice ou de drame (72 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "plenitude arena",
+"sites": 34,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "beach boys",
+"sites": 34,
+"drame": 0.85,
+"attente": "Souvent cité avec des mots de justice ou de drame (85 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "dominique frot",
+"sites": 34,
+"drame": 0.78,
+"attente": "Souvent cité avec des mots de justice ou de drame (78 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "lilia hassaine",
+"sites": 34,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "noe",
+"sites": 33,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "corsair",
+"sites": 33,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "romane bohringer",
+"sites": 33,
+"drame": 0.08,
+"public": true
+},
+{
+"nom": "lady di",
+"sites": 33,
+"drame": 0.21,
+"public": true
+},
+{
+"nom": "frejus",
+"sites": 33,
+"drame": 0.11,
+"public": true
+},
+{
+"nom": "mercotte",
+"sites": 33,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "ferrero",
+"sites": 33,
+"drame": 0.07,
+"public": true
+},
+{
+"nom": "dga",
+"sites": 33,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "jfk",
+"sites": 33,
+"drame": 0.43,
+"attente": "Souvent cité avec des mots de justice ou de drame (43 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "massy",
+"sites": 33,
+"drame": 0.26,
+"public": true
+},
+{
+"nom": "netto",
+"sites": 33,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "anne frank",
+"sites": 33,
+"drame": 0.64,
+"attente": "Souvent cité avec des mots de justice ou de drame (64 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "pere lachaise",
+"sites": 33,
+"drame": 0.4,
+"attente": "Souvent cité avec des mots de justice ou de drame (40 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "mucem",
+"sites": 33,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "cadillac",
+"sites": 33,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "madrague",
+"sites": 33,
+"drame": 0.25,
+"public": true
+},
+{
+"nom": "babybel",
+"sites": 33,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "sophia aram",
+"sites": 33,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "hugh jackman",
+"sites": 33,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "bpce",
+"sites": 33,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "valerie bonneton",
+"sites": 33,
+"drame": 0.26,
+"public": true
+},
+{
+"nom": "goa",
+"sites": 33,
+"drame": 0.56,
+"attente": "Souvent cité avec des mots de justice ou de drame (56 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "okinawa",
+"sites": 33,
+"drame": 0.38,
+"attente": "Souvent cité avec des mots de justice ou de drame (38 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "saint exupery",
+"sites": 33,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "steve jobs",
+"sites": 33,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "dmla",
+"sites": 33,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "grau du roi",
+"sites": 33,
+"drame": 0.47,
+"attente": "Souvent cité avec des mots de justice ou de drame (47 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "caesar",
+"sites": 33,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "dwayne johnson",
+"sites": 33,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "matthew mcconaughey",
+"sites": 33,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "delphine wespiser",
+"sites": 33,
+"drame": 0.1,
+"public": true
+},
+{
+"nom": "pennsylvanie",
+"sites": 33,
+"drame": 0.33,
+"attente": "Souvent cité avec des mots de justice ou de drame (33 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "knds",
+"sites": 33,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "unss",
+"sites": 33,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "indiana jones",
+"sites": 33,
+"drame": 0.07,
+"public": true
+},
+{
+"nom": "laury thilleman",
+"sites": 33,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "solidays",
+"sites": 33,
+"drame": 0.06,
+"public": true
+},
+{
+"nom": "bondi beach",
+"sites": 33,
+"drame": 0.56,
+"attente": "Souvent cité avec des mots de justice ou de drame (56 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "rocky",
+"sites": 33,
+"drame": 0.2,
+"public": true
+},
+{
+"nom": "roi lion",
+"sites": 33,
+"drame": 0.7,
+"attente": "Souvent cité avec des mots de justice ou de drame (70 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "unitree",
+"sites": 33,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "rolland courbis",
+"sites": 33,
+"drame": 0.4,
+"attente": "Souvent cité avec des mots de justice ou de drame (40 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "claude lelouch",
+"sites": 33,
+"drame": 0.25,
+"public": true
+},
+{
+"nom": "macedoine du nord",
+"sites": 33,
+"drame": 0.11,
+"public": true
+},
+{
+"nom": "karin viard",
+"sites": 33,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "rotterdam",
+"sites": 33,
+"drame": 0.05,
+"public": true
+},
+{
+"nom": "erfan soltani",
+"sites": 33,
+"drame": 0.17,
+"public": true
+},
+{
+"nom": "apocalypse now",
+"sites": 33,
+"drame": 0.78,
+"attente": "Souvent cité avec des mots de justice ou de drame (78 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "fabrice aidan",
+"sites": 33,
+"drame": 0.08,
+"public": true
+},
+{
+"nom": "christophe willem",
+"sites": 33,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "gibert",
+"sites": 33,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "bayern psg",
+"sites": 33,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "duran duran",
+"sites": 33,
+"drame": 0.61,
+"attente": "Souvent cité avec des mots de justice ou de drame (61 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "sonia bellina",
+"sites": 33,
+"drame": 0.69,
+"attente": "Souvent cité avec des mots de justice ou de drame (69 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "cornell",
+"sites": 33,
+"drame": 0.96,
+"attente": "Souvent cité avec des mots de justice ou de drame (96 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "infographie",
+"sites": 32,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "frederic lopez",
+"sites": 32,
+"drame": 0.1,
+"public": true
+},
+{
+"nom": "mick jagger",
+"sites": 32,
+"drame": 0.1,
+"public": true
+},
+{
+"nom": "jane fonda",
+"sites": 32,
+"drame": 0.08,
+"public": true
+},
+{
+"nom": "edenred",
+"sites": 32,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "melanie thierry",
+"sites": 32,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "nordvpn",
+"sites": 32,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "lorie",
+"sites": 32,
+"drame": 0.15,
+"public": true
+},
+{
+"nom": "fame",
+"sites": 32,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "jeremy frerot",
+"sites": 32,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "yellowstone",
+"sites": 32,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "rgpd",
+"sites": 32,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "ohio",
+"sites": 32,
+"drame": 0.14,
+"public": true
+},
+{
+"nom": "sebastien tellier",
+"sites": 32,
+"drame": 0.07,
+"public": true
+},
+{
+"nom": "miki",
+"sites": 32,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "charlotte casiraghi",
+"sites": 32,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "grinch",
+"sites": 32,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "daniel craig",
+"sites": 32,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "aop",
+"sites": 32,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "guet apens",
+"sites": 32,
+"drame": 0.39,
+"attente": "Souvent cité avec des mots de justice ou de drame (39 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "scaleway",
+"sites": 32,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "us navy",
+"sites": 32,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "alain duhamel",
+"sites": 32,
+"drame": 0.06,
+"public": true
+},
+{
+"nom": "justin bieber",
+"sites": 32,
+"drame": 0.11,
+"public": true
+},
+{
+"nom": "glasgow",
+"sites": 32,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "ben affleck",
+"sites": 32,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "george sand",
+"sites": 32,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "lucie castets",
+"sites": 32,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "the drama",
+"sites": 32,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "leonie",
+"sites": 32,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "pinochet",
+"sites": 32,
+"drame": 0.22,
+"public": true
+},
+{
+"nom": "montargis",
+"sites": 32,
+"drame": 0.17,
+"public": true
+},
+{
+"nom": "manon aubry",
+"sites": 32,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "black panther",
+"sites": 32,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "petit prince",
+"sites": 32,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "amelie poulain",
+"sites": 32,
+"drame": 0.5,
+"attente": "Souvent cité avec des mots de justice ou de drame (50 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "aurillac",
+"sites": 32,
+"drame": 0.09,
+"public": true
+},
+{
+"nom": "andrea bescond",
+"sites": 32,
+"drame": 0.25,
+"public": true
+},
+{
+"nom": "arnold schwarzenegger",
+"sites": 32,
+"drame": 0.05,
+"public": true
+},
+{
+"nom": "arsenik",
+"sites": 32,
+"drame": 0.94,
+"attente": "Souvent cité avec des mots de justice ou de drame (94 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "titres restaurant",
+"sites": 32,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "cm1",
+"sites": 32,
+"drame": 0.07,
+"public": true
+},
+{
+"nom": "alex pretti",
+"sites": 32,
+"drame": 0.8,
+"attente": "Souvent cité avec des mots de justice ou de drame (80 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "lionel richie",
+"sites": 32,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "drag race",
+"sites": 32,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "sean penn",
+"sites": 32,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "novaia gazeta",
+"sites": 32,
+"drame": 0.3,
+"attente": "Souvent cité avec des mots de justice ou de drame (30 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "plaza athenee",
+"sites": 32,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "ted turner",
+"sites": 32,
+"drame": 0.89,
+"attente": "Souvent cité avec des mots de justice ou de drame (89 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "times square",
+"sites": 32,
+"drame": 0.6,
+"attente": "Souvent cité avec des mots de justice ou de drame (60 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "gloria steinem",
+"sites": 32,
+"drame": 0.6,
+"attente": "Souvent cité avec des mots de justice ou de drame (60 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "beethoven",
+"sites": 31,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "sebastien chenu",
+"sites": 31,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "benoit magimel",
+"sites": 31,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "saad lamjarred",
+"sites": 31,
+"drame": 0.96,
+"attente": "Souvent cité avec des mots de justice ou de drame (96 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "cea",
+"sites": 31,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "fsu",
+"sites": 31,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "grand rex",
+"sites": 31,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "walmart",
+"sites": 31,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "kansas",
+"sites": 31,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "yann lecun",
+"sites": 31,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "nahel",
+"sites": 31,
+"drame": 0.62,
+"attente": "Souvent cité avec des mots de justice ou de drame (62 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "jarry",
+"sites": 31,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "natasha st pier",
+"sites": 31,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "rolex",
+"sites": 31,
+"drame": 0.07,
+"public": true
+},
+{
+"nom": "cloudflare",
+"sites": 31,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "patrick fiori",
+"sites": 31,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "vierge marie",
+"sites": 31,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "alexandra rosenfeld",
+"sites": 31,
+"drame": 0.06,
+"public": true
+},
+{
+"nom": "tsahal",
+"sites": 31,
+"drame": 0.24,
+"public": true
+},
+{
+"nom": "francis huster",
+"sites": 31,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "benjamin haddad",
+"sites": 31,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "jean messiha",
+"sites": 31,
+"drame": 0.28,
+"public": true
+},
+{
+"nom": "alba",
+"sites": 31,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "sora",
+"sites": 31,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "trocadero",
+"sites": 31,
+"drame": 0.05,
+"public": true
+},
+{
+"nom": "snoop dogg",
+"sites": 31,
+"drame": 0.09,
+"public": true
+},
+{
+"nom": "sam sauvage",
+"sites": 31,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "valeria bruni tedeschi",
+"sites": 31,
+"drame": 0.17,
+"public": true
+},
+{
+"nom": "eti",
+"sites": 31,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "michel portal",
+"sites": 31,
+"drame": 0.65,
+"attente": "Souvent cité avec des mots de justice ou de drame (65 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "selena gomez",
+"sites": 31,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "magali berdah",
+"sites": 31,
+"drame": 0.1,
+"public": true
+},
+{
+"nom": "the wire",
+"sites": 31,
+"drame": 0.85,
+"attente": "Souvent cité avec des mots de justice ou de drame (85 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "eczema",
+"sites": 31,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "lenny kravitz",
+"sites": 31,
+"drame": 0.1,
+"public": true
+},
+{
+"nom": "manus",
+"sites": 31,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "calbo",
+"sites": 31,
+"drame": 0.74,
+"attente": "Souvent cité avec des mots de justice ou de drame (74 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "sacem",
+"sites": 31,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "pikachu",
+"sites": 31,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "benjamin voisin",
+"sites": 31,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "albert dupontel",
+"sites": 31,
+"drame": 0.14,
+"public": true
+},
+{
+"nom": "mussolini",
+"sites": 31,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "petit nicolas",
+"sites": 31,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "steven soderbergh",
+"sites": 31,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "francis heaulme",
+"sites": 31,
+"drame": 0.72,
+"attente": "Souvent cité avec des mots de justice ou de drame (72 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "katmandou",
+"sites": 31,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "remy daillet",
+"sites": 31,
+"drame": 0.53,
+"attente": "Souvent cité avec des mots de justice ou de drame (53 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "esa",
+"sites": 30,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "burundi",
+"sites": 30,
+"drame": 0.09,
+"public": true
+},
+{
+"nom": "bmx",
+"sites": 30,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "salon de provence",
+"sites": 30,
+"drame": 0.08,
+"public": true
+},
+{
+"nom": "frederic beigbeder",
+"sites": 30,
+"drame": 0.06,
+"public": true
+},
+{
+"nom": "bernard henri levy",
+"sites": 30,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "mclaren",
+"sites": 30,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "ipsos",
+"sites": 30,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "twilight",
+"sites": 30,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "tignes",
+"sites": 30,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "furious",
+"sites": 30,
+"drame": 0.06,
+"public": true
+},
+{
+"nom": "bonne mere",
+"sites": 30,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "kourou",
+"sites": 30,
+"drame": 0.09,
+"public": true
+},
+{
+"nom": "saint gaudens",
+"sites": 30,
+"drame": 0.09,
+"public": true
+},
+{
+"nom": "siemens",
+"sites": 30,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "gaudi",
+"sites": 30,
+"drame": 0.07,
+"public": true
+},
+{
+"nom": "ritz",
+"sites": 30,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "manille",
+"sites": 30,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "ebony",
+"sites": 30,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "leapmotor",
+"sites": 30,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "kraken",
+"sites": 30,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "monsanto",
+"sites": 30,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "moha la squale",
+"sites": 30,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "aragon",
+"sites": 30,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "helene segara",
+"sites": 30,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "agatha christie",
+"sites": 30,
+"drame": 0.22,
+"public": true
+},
+{
+"nom": "ile longue",
+"sites": 30,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "discovery",
+"sites": 30,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "dakota johnson",
+"sites": 30,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "blue monday",
+"sites": 30,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "ldds",
+"sites": 30,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "ppe",
+"sites": 30,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "robert guediguian",
+"sites": 30,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "aston martin",
+"sites": 30,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "bondy",
+"sites": 30,
+"drame": 0.36,
+"attente": "Souvent cité avec des mots de justice ou de drame (36 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "nord stream",
+"sites": 30,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "gisele halimi",
+"sites": 30,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "bpco",
+"sites": 30,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "iron maiden",
+"sites": 30,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "moderna",
+"sites": 30,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "michele laroque",
+"sites": 30,
+"drame": 0.05,
+"public": true
+},
+{
+"nom": "saint cloud",
+"sites": 30,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "carplay",
+"sites": 30,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "haut vernet",
+"sites": 30,
+"drame": 0.79,
+"attente": "Souvent cité avec des mots de justice ou de drame (79 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "pontoise",
+"sites": 30,
+"drame": 0.35,
+"attente": "Souvent cité avec des mots de justice ou de drame (35 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "monica bellucci",
+"sites": 30,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "gti",
+"sites": 30,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "pierre lemaitre",
+"sites": 30,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "chloe zhao",
+"sites": 30,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "mazarine pingeot",
+"sites": 30,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "clairefontaine",
+"sites": 30,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "joeystarr",
+"sites": 30,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "benjamin lavernhe",
+"sites": 30,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "stephane sejourne",
+"sites": 30,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "iowa",
+"sites": 30,
+"drame": 0.13,
+"public": true
+},
+{
+"nom": "ted lasso",
+"sites": 30,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "tulsi gabbard",
+"sites": 30,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "dsk",
+"sites": 30,
+"drame": 0.69,
+"attente": "Souvent cité avec des mots de justice ou de drame (69 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "bermudes",
+"sites": 30,
+"drame": 0.08,
+"public": true
+},
+{
+"nom": "catherine davydzenka",
+"sites": 30,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "zz top",
+"sites": 30,
+"drame": 0.78,
+"attente": "Souvent cité avec des mots de justice ou de drame (78 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "christophe leribault",
+"sites": 30,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "asghar farhadi",
+"sites": 30,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "arnaud frion",
+"sites": 30,
+"drame": 0.74,
+"attente": "Souvent cité avec des mots de justice ou de drame (74 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "plaider coupable",
+"sites": 30,
+"drame": 0.08,
+"public": true
+},
+{
+"nom": "teotihuacan",
+"sites": 30,
+"drame": 0.67,
+"attente": "Souvent cité avec des mots de justice ou de drame (67 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "volvic",
+"sites": 30,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "in waves",
+"sites": 30,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "victor willis",
+"sites": 30,
+"drame": 0.88,
+"attente": "Souvent cité avec des mots de justice ou de drame (88 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "saumos",
+"sites": 30,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "presley gerber",
+"sites": 30,
+"drame": 0.87,
+"attente": "Souvent cité avec des mots de justice ou de drame (87 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "prince waly",
+"sites": 30,
+"drame": 0.79,
+"attente": "Souvent cité avec des mots de justice ou de drame (79 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "rj mitte",
+"sites": 30,
+"drame": 0.85,
+"attente": "Souvent cité avec des mots de justice ou de drame (85 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "manu payet",
+"sites": 29,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "stephan eicher",
+"sites": 29,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "saint sulpice",
+"sites": 29,
+"drame": 0.06,
+"public": true
+},
+{
+"nom": "clementine celarie",
+"sites": 29,
+"drame": 0.05,
+"public": true
+},
+{
+"nom": "kate winslet",
+"sites": 29,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "mathieu lefevre",
+"sites": 29,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "compagnie creole",
+"sites": 29,
+"drame": 0.75,
+"attente": "Souvent cité avec des mots de justice ou de drame (75 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "alexis michalik",
+"sites": 29,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "vincent munier",
+"sites": 29,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "nathalie arthaud",
+"sites": 29,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "redouane bougheraba",
+"sites": 29,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "richard gere",
+"sites": 29,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "alain souchon",
+"sites": 29,
+"drame": 0.12,
+"public": true
+},
+{
+"nom": "yoko ono",
+"sites": 29,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "david lynch",
+"sites": 29,
+"drame": 0.06,
+"public": true
+},
+{
+"nom": "alexia laroche joubert",
+"sites": 29,
+"drame": 0.37,
+"attente": "Souvent cité avec des mots de justice ou de drame (37 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "stevie wonder",
+"sites": 29,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "louis garrel",
+"sites": 29,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "sarah michelle gellar",
+"sites": 29,
+"drame": 0.23,
+"public": true
+},
+{
+"nom": "elodie frege",
+"sites": 29,
+"drame": 0.1,
+"public": true
+},
+{
+"nom": "thomas sotto",
+"sites": 29,
+"drame": 0.09,
+"public": true
+},
+{
+"nom": "francois damiens",
+"sites": 29,
+"drame": 0.06,
+"public": true
+},
+{
+"nom": "jacques leveugle",
+"sites": 29,
+"drame": 0.84,
+"attente": "Souvent cité avec des mots de justice ou de drame (84 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "leila shahid",
+"sites": 29,
+"drame": 0.68,
+"attente": "Souvent cité avec des mots de justice ou de drame (68 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "kevin escoffier",
+"sites": 29,
+"drame": 0.92,
+"attente": "Souvent cité avec des mots de justice ou de drame (92 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "journees du patrimoine",
+"sites": 29,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "anicet girardin",
+"sites": 29,
+"drame": 0.87,
+"attente": "Souvent cité avec des mots de justice ou de drame (87 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "jean carroll",
+"sites": 29,
+"drame": 0.56,
+"attente": "Souvent cité avec des mots de justice ou de drame (56 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "guesch patti",
+"sites": 29,
+"drame": 0.84,
+"attente": "Souvent cité avec des mots de justice ou de drame (84 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "vadim ermolaev",
+"sites": 29,
+"drame": 0.15,
+"public": true
+},
+{
+"nom": "nicolas altmayer",
+"sites": 29,
+"drame": 0.65,
+"attente": "Souvent cité avec des mots de justice ou de drame (65 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "yves brunier",
+"sites": 29,
+"drame": 0.93,
+"attente": "Souvent cité avec des mots de justice ou de drame (93 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "vol flydubai",
+"sites": 29,
+"drame": 0.23,
+"public": true
+},
+{
+"nom": "francais henri kagan",
+"sites": 29,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "kpop demon hunters",
+"sites": 28,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "gustavo petro",
+"sites": 28,
+"drame": 0.27,
+"public": true
+},
+{
+"nom": "olivia ruiz",
+"sites": 28,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "christine kelly",
+"sites": 28,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "laure manaudou",
+"sites": 28,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "saint pere",
+"sites": 28,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "jay kelly",
+"sites": 28,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "matthew perry",
+"sites": 28,
+"drame": 0.29,
+"public": true
+},
+{
+"nom": "peter thiel",
+"sites": 28,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "blake lively",
+"sites": 28,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "mireille mathieu",
+"sites": 28,
+"drame": 0.29,
+"public": true
+},
+{
+"nom": "bernard lavilliers",
+"sites": 28,
+"drame": 0.05,
+"public": true
+},
+{
+"nom": "pamela anderson",
+"sites": 28,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "sherlock holmes",
+"sites": 28,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "yael naim",
+"sites": 28,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "kendrick lamar",
+"sites": 28,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "bruno solo",
+"sites": 28,
+"drame": 0.11,
+"public": true
+},
+{
+"nom": "anny duperey",
+"sites": 28,
+"drame": 0.09,
+"public": true
+},
+{
+"nom": "norbert tarayre",
+"sites": 28,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "ramzy bedia",
+"sites": 28,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "mark rutte",
+"sites": 28,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "evelyne leclercq",
+"sites": 28,
+"drame": 0.44,
+"attente": "Souvent cité avec des mots de justice ou de drame (44 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "renee good",
+"sites": 28,
+"drame": 0.79,
+"attente": "Souvent cité avec des mots de justice ou de drame (79 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "phil collins",
+"sites": 28,
+"drame": 0.09,
+"public": true
+},
+{
+"nom": "grateful dead",
+"sites": 28,
+"drame": 0.86,
+"attente": "Souvent cité avec des mots de justice ou de drame (86 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "francois cluzet",
+"sites": 28,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "virginie grimaldi",
+"sites": 28,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "lindsey graham",
+"sites": 28,
+"drame": 0.7,
+"attente": "Souvent cité avec des mots de justice ou de drame (70 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "quentin dupieux",
+"sites": 28,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "sabri essid",
+"sites": 28,
+"drame": 0.07,
+"public": true
+},
+{
+"nom": "maitena biraben",
+"sites": 28,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "natalie harp",
+"sites": 28,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "yannick haenel",
+"sites": 28,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "dodo la saumure",
+"sites": 28,
+"drame": 0.93,
+"attente": "Souvent cité avec des mots de justice ou de drame (93 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "yayoi kusama",
+"sites": 28,
+"drame": 0.7,
+"attente": "Souvent cité avec des mots de justice ou de drame (70 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "candace owens",
+"sites": 27,
+"drame": 0.08,
+"public": true
+},
+{
+"nom": "mont de marsan",
+"sites": 27,
+"drame": 0.05,
+"public": true
+},
+{
+"nom": "charlie kirk",
+"sites": 27,
+"drame": 0.48,
+"attente": "Souvent cité avec des mots de justice ou de drame (48 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "marylise leon",
+"sites": 27,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "charleville mezieres",
+"sites": 27,
+"drame": 0.29,
+"public": true
+},
+{
+"nom": "harley davidson",
+"sites": 27,
+"drame": 0.06,
+"public": true
+},
+{
+"nom": "laurent baffie",
+"sites": 27,
+"drame": 0.21,
+"public": true
+},
+{
+"nom": "cate blanchett",
+"sites": 27,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "ile maurice",
+"sites": 27,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "beaux arts",
+"sites": 27,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "julien lieb",
+"sites": 27,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "fabien lecoeuvre",
+"sites": 27,
+"drame": 0.31,
+"attente": "Souvent cité avec des mots de justice ou de drame (31 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "pierre herme",
+"sites": 27,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "estelle denis",
+"sites": 27,
+"drame": 0.05,
+"public": true
+},
+{
+"nom": "maeva ghennam",
+"sites": 27,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "nicki minaj",
+"sites": 27,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "miles davis",
+"sites": 27,
+"drame": 0.08,
+"public": true
+},
+{
+"nom": "marie ange nardi",
+"sites": 27,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "wim wenders",
+"sites": 27,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "sandrine bonnaire",
+"sites": 27,
+"drame": 0.16,
+"public": true
+},
+{
+"nom": "bradley cooper",
+"sites": 27,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "julien lepers",
+"sites": 27,
+"drame": 0.22,
+"public": true
+},
+{
+"nom": "tatiana schlossberg",
+"sites": 27,
+"drame": 0.83,
+"attente": "Souvent cité avec des mots de justice ou de drame (83 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "ray ban",
+"sites": 27,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "eric lombard",
+"sites": 27,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "vincent dedienne",
+"sites": 27,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "helena noguerra",
+"sites": 27,
+"drame": 0.15,
+"public": true
+},
+{
+"nom": "saint dominique",
+"sites": 27,
+"drame": 0.14,
+"public": true
+},
+{
+"nom": "brendan fraser",
+"sites": 27,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "laurent boyer",
+"sites": 27,
+"drame": 0.08,
+"public": true
+},
+{
+"nom": "central park",
+"sites": 27,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "cedric kahn",
+"sites": 27,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "simon abkarian",
+"sites": 27,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "bertrand grebaut",
+"sites": 27,
+"drame": 0.89,
+"attente": "Souvent cité avec des mots de justice ou de drame (89 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "tete de poubelle",
+"sites": 27,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "abdellatif kechiche",
+"sites": 26,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "pink floyd",
+"sites": 26,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "niels schneider",
+"sites": 26,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "petit palais",
+"sites": 26,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "michel blanc",
+"sites": 26,
+"drame": 0.27,
+"public": true
+},
+{
+"nom": "damien thevenot",
+"sites": 26,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "fabrice eboue",
+"sites": 26,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "jackie chan",
+"sites": 26,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "pavel durov",
+"sites": 26,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "home jacking",
+"sites": 26,
+"drame": 0.2,
+"public": true
+},
+{
+"nom": "hafsia herzi",
+"sites": 26,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "ai overviews",
+"sites": 26,
+"drame": 0.16,
+"public": true
+},
+{
+"nom": "penelope cruz",
+"sites": 26,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "pearl harbor",
+"sites": 26,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "jennifer lopez",
+"sites": 26,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "vide greniers",
+"sites": 26,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "val kilmer",
+"sites": 26,
+"drame": 0.19,
+"public": true
+},
+{
+"nom": "don quichotte",
+"sites": 26,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "wake up dead man",
+"sites": 26,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "fauve hautot",
+"sites": 26,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "yannick alleno",
+"sites": 26,
+"drame": 0.12,
+"public": true
+},
+{
+"nom": "royal navy",
+"sites": 26,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "resident evil",
+"sites": 26,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "pulp fiction",
+"sites": 26,
+"drame": 0.39,
+"attente": "Souvent cité avec des mots de justice ou de drame (39 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "dan elkayam",
+"sites": 26,
+"drame": 0.94,
+"attente": "Souvent cité avec des mots de justice ou de drame (94 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "mohamed amra",
+"sites": 26,
+"drame": 0.55,
+"attente": "Souvent cité avec des mots de justice ou de drame (55 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "michele reiner",
+"sites": 26,
+"drame": 0.84,
+"attente": "Souvent cité avec des mots de justice ou de drame (84 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "jean pascal zadi",
+"sites": 26,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "helene de fougerolles",
+"sites": 26,
+"drame": 0.22,
+"public": true
+},
+{
+"nom": "ethan hawke",
+"sites": 26,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "freddie mercury",
+"sites": 26,
+"drame": 0.14,
+"public": true
+},
+{
+"nom": "bela tarr",
+"sites": 26,
+"drame": 0.72,
+"attente": "Souvent cité avec des mots de justice ou de drame (72 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "mahdieh esfandiari",
+"sites": 26,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "marie therese",
+"sites": 26,
+"drame": 0.07,
+"public": true
+},
+{
+"nom": "salman rushdie",
+"sites": 26,
+"drame": 0.29,
+"public": true
+},
+{
+"nom": "barbra streisand",
+"sites": 26,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "clemence guette",
+"sites": 26,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "mahmoud abbas",
+"sites": 26,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "samuel benchetrit",
+"sites": 26,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "arthur mensch",
+"sites": 26,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "charles bietry",
+"sites": 26,
+"drame": 0.13,
+"public": true
+},
+{
+"nom": "kyan khojandi",
+"sites": 26,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "marc dutroux",
+"sites": 26,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "gerald marie",
+"sites": 26,
+"drame": 0.45,
+"attente": "Souvent cité avec des mots de justice ou de drame (45 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "hubert felix thiefaine",
+"sites": 26,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "frederic pommier",
+"sites": 26,
+"drame": 0.73,
+"attente": "Souvent cité avec des mots de justice ou de drame (73 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "the dog stars",
+"sites": 26,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "claire thoury",
+"sites": 26,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "prisca thevenot",
+"sites": 26,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "christian bujeau",
+"sites": 26,
+"drame": 0.93,
+"attente": "Souvent cité avec des mots de justice ou de drame (93 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "alan greenspan",
+"sites": 26,
+"drame": 0.56,
+"attente": "Souvent cité avec des mots de justice ou de drame (56 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "bryan johnson",
+"sites": 26,
+"drame": 0.07,
+"public": true
+},
+{
+"nom": "yvette roudy",
+"sites": 26,
+"drame": 0.56,
+"attente": "Souvent cité avec des mots de justice ou de drame (56 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "canto due",
+"sites": 25,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "extinction rebellion",
+"sites": 25,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "maisons du monde",
+"sites": 25,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "helene rolles",
+"sites": 25,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "south park",
+"sites": 25,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "medecins du monde",
+"sites": 25,
+"drame": 0.06,
+"public": true
+},
+{
+"nom": "saint barthelemy",
+"sites": 25,
+"drame": 0.06,
+"public": true
+},
+{
+"nom": "jeff panacloc",
+"sites": 25,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "jt de tf1",
+"sites": 25,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "denis podalydes",
+"sites": 25,
+"drame": 0.17,
+"public": true
+},
+{
+"nom": "miley cyrus",
+"sites": 25,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "american express",
+"sites": 25,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "eve gilles",
+"sites": 25,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "claude code",
+"sites": 25,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "didier bourdon",
+"sites": 25,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "adil rami",
+"sites": 25,
+"drame": 0.05,
+"public": true
+},
+{
+"nom": "marine lorphelin",
+"sites": 25,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "guy bevert",
+"sites": 25,
+"drame": 0.96,
+"attente": "Souvent cité avec des mots de justice ou de drame (96 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "vincent cerutti",
+"sites": 25,
+"drame": 0.38,
+"attente": "Souvent cité avec des mots de justice ou de drame (38 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "ben stiller",
+"sites": 25,
+"drame": 0.05,
+"public": true
+},
+{
+"nom": "united airlines",
+"sites": 25,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "yves rocher",
+"sites": 25,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "denis brogniart",
+"sites": 25,
+"drame": 0.06,
+"public": true
+},
+{
+"nom": "ps lfi",
+"sites": 25,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "nick reiner",
+"sites": 25,
+"drame": 0.86,
+"attente": "Souvent cité avec des mots de justice ou de drame (86 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "haute autorite",
+"sites": 25,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "pierre lottin",
+"sites": 25,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "buffalo grill",
+"sites": 25,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "yoon suk yeol",
+"sites": 25,
+"drame": 0.32,
+"attente": "Souvent cité avec des mots de justice ou de drame (32 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "cedric grolet",
+"sites": 25,
+"drame": 0.07,
+"public": true
+},
+{
+"nom": "black out",
+"sites": 25,
+"drame": 0.3,
+"attente": "Souvent cité avec des mots de justice ou de drame (30 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "relais colis",
+"sites": 25,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "claude opus",
+"sites": 25,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "sandrine kiberlain",
+"sites": 25,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "yellow letters",
+"sites": 25,
+"drame": 0.18,
+"public": true
+},
+{
+"nom": "justine vayrac",
+"sites": 25,
+"drame": 0.93,
+"attente": "Souvent cité avec des mots de justice ou de drame (93 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "julien mairesse",
+"sites": 25,
+"drame": 0.93,
+"attente": "Souvent cité avec des mots de justice ou de drame (93 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "dominique besnehard",
+"sites": 25,
+"drame": 0.15,
+"public": true
+},
+{
+"nom": "saint sepulcre",
+"sites": 25,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "fabienne carat",
+"sites": 25,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "joel soudron",
+"sites": 25,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "furet du nord",
+"sites": 25,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "nastassja kinski",
+"sites": 25,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "kaylee hottle",
+"sites": 25,
+"drame": 0.88,
+"attente": "Souvent cité avec des mots de justice ou de drame (88 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "jason arday",
+"sites": 25,
+"drame": 0.74,
+"attente": "Souvent cité avec des mots de justice ou de drame (74 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "francois henri deserable",
+"sites": 25,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "gadjo dilo",
+"sites": 25,
+"drame": 0.96,
+"attente": "Souvent cité avec des mots de justice ou de drame (96 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "japonais kenso soai",
+"sites": 25,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "julie ollivier",
+"sites": 25,
+"drame": 0.9,
+"attente": "Souvent cité avec des mots de justice ou de drame (90 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "jodie foster",
+"sites": 24,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "amanda lear",
+"sites": 24,
+"drame": 0.05,
+"public": true
+},
+{
+"nom": "francois xavier demaison",
+"sites": 24,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "laure calamy",
+"sites": 24,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "francois xavier bellamy",
+"sites": 24,
+"drame": 0.05,
+"public": true
+},
+{
+"nom": "theatre du soleil",
+"sites": 24,
+"drame": 0.1,
+"public": true
+},
+{
+"nom": "casse noisette",
+"sites": 24,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "beverly hills",
+"sites": 24,
+"drame": 0.09,
+"public": true
+},
+{
+"nom": "antoine de caunes",
+"sites": 24,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "puy en velay",
+"sites": 24,
+"drame": 0.07,
+"public": true
+},
+{
+"nom": "tour du pin",
+"sites": 24,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "louis bertignac",
+"sites": 24,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "malakoff humanis",
+"sites": 24,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "philippe aghion",
+"sites": 24,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "amanda seyfried",
+"sites": 24,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "europa park",
+"sites": 24,
+"drame": 0.05,
+"public": true
+},
+{
+"nom": "franz olivier giesbert",
+"sites": 24,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "tom felix",
+"sites": 24,
+"drame": 0.24,
+"public": true
+},
+{
+"nom": "gilbert montagne",
+"sites": 24,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "delphine batho",
+"sites": 24,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "romain duris",
+"sites": 24,
+"drame": 0.22,
+"public": true
+},
+{
+"nom": "bob dylan",
+"sites": 24,
+"drame": 0.06,
+"public": true
+},
+{
+"nom": "anthony hopkins",
+"sites": 24,
+"drame": 0.32,
+"attente": "Souvent cité avec des mots de justice ou de drame (32 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "ryan reynolds",
+"sites": 24,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "arnaud ducret",
+"sites": 24,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "justin baldoni",
+"sites": 24,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "kennedy jr",
+"sites": 24,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "thierry mariani",
+"sites": 24,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "maxime saada",
+"sites": 24,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "haute commissaire",
+"sites": 24,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "philippe tabarot",
+"sites": 24,
+"drame": 0.06,
+"public": true
+},
+{
+"nom": "steve bannon",
+"sites": 24,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "claude berda",
+"sites": 24,
+"drame": 0.96,
+"attente": "Souvent cité avec des mots de justice ou de drame (96 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "chris rea",
+"sites": 24,
+"drame": 0.92,
+"attente": "Souvent cité avec des mots de justice ou de drame (92 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "big bang",
+"sites": 24,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "palavas les flots",
+"sites": 24,
+"drame": 0.33,
+"attente": "Souvent cité avec des mots de justice ou de drame (33 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "pierre bordage",
+"sites": 24,
+"drame": 0.89,
+"attente": "Souvent cité avec des mots de justice ou de drame (89 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "caroline darian",
+"sites": 24,
+"drame": 0.18,
+"public": true
+},
+{
+"nom": "mark ruffalo",
+"sites": 24,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "david foenkinos",
+"sites": 24,
+"drame": 0.05,
+"public": true
+},
+{
+"nom": "francis halle",
+"sites": 24,
+"drame": 0.54,
+"attente": "Souvent cité avec des mots de justice ou de drame (54 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "the mastermind",
+"sites": 24,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "cagnac les mines",
+"sites": 24,
+"drame": 0.13,
+"public": true
+},
+{
+"nom": "godzilla minus zero",
+"sites": 24,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "bastien bouillon",
+"sites": 24,
+"drame": 0.06,
+"public": true
+},
+{
+"nom": "paul mescal",
+"sites": 24,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "jeanfi janssens",
+"sites": 24,
+"drame": 0.07,
+"public": true
+},
+{
+"nom": "stephane blancafort",
+"sites": 24,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "freeze corleone",
+"sites": 24,
+"drame": 0.15,
+"public": true
+},
+{
+"nom": "francais martin ryan",
+"sites": 24,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "petit navire",
+"sites": 24,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "gus van sant",
+"sites": 24,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "jean dominique senard",
+"sites": 24,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "benjamin briere",
+"sites": 24,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "james gray",
+"sites": 24,
+"drame": 0.05,
+"public": true
+},
+{
+"nom": "john lemon",
+"sites": 24,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "claire maurier",
+"sites": 24,
+"drame": 0.79,
+"attente": "Souvent cité avec des mots de justice ou de drame (79 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "the christophers",
+"sites": 24,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "emmanuel maurel",
+"sites": 24,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "stephane brize",
+"sites": 24,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "marina vlady",
+"sites": 24,
+"drame": 0.65,
+"attente": "Souvent cité avec des mots de justice ou de drame (65 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "office depot",
+"sites": 24,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "mike love",
+"sites": 24,
+"drame": 0.88,
+"attente": "Souvent cité avec des mots de justice ou de drame (88 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "jacques legros",
+"sites": 23,
+"drame": 0.07,
+"public": true
+},
+{
+"nom": "apolline de malherbe",
+"sites": 23,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "patrick sabatier",
+"sites": 23,
+"drame": 0.18,
+"public": true
+},
+{
+"nom": "alice taglioni",
+"sites": 23,
+"drame": 0.13,
+"public": true
+},
+{
+"nom": "pierre sage",
+"sites": 23,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "seyne sur mer",
+"sites": 23,
+"drame": 0.21,
+"public": true
+},
+{
+"nom": "tomer sisley",
+"sites": 23,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "woody allen",
+"sites": 23,
+"drame": 0.09,
+"public": true
+},
+{
+"nom": "retractation de takieddine",
+"sites": 23,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "julia vignali",
+"sites": 23,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "carole bouquet",
+"sites": 23,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "valerie masson delmotte",
+"sites": 23,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "malaysia airlines",
+"sites": 23,
+"drame": 0.45,
+"attente": "Souvent cité avec des mots de justice ou de drame (45 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "kristen stewart",
+"sites": 23,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "marianne james",
+"sites": 23,
+"drame": 0.06,
+"public": true
+},
+{
+"nom": "fox news",
+"sites": 23,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "michel sarran",
+"sites": 23,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "alain bauer",
+"sites": 23,
+"drame": 0.07,
+"public": true
+},
+{
+"nom": "moulin rouge",
+"sites": 23,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "bel air",
+"sites": 23,
+"drame": 0.07,
+"public": true
+},
+{
+"nom": "antonio costa",
+"sites": 23,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "banque populaire",
+"sites": 23,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "philippe lellouche",
+"sites": 23,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "neil young",
+"sites": 23,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "jules ferry",
+"sites": 23,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "sarah saldmann",
+"sites": 23,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "mimi marchand",
+"sites": 23,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "russell crowe",
+"sites": 23,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "etienne klein",
+"sites": 23,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "petit bar",
+"sites": 23,
+"drame": 0.07,
+"public": true
+},
+{
+"nom": "bertrand chameroy",
+"sites": 23,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "john galliano",
+"sites": 23,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "alain ducasse",
+"sites": 23,
+"drame": 0.05,
+"public": true
+},
+{
+"nom": "eleonora duse",
+"sites": 23,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "garry kasparov",
+"sites": 23,
+"drame": 0.08,
+"public": true
+},
+{
+"nom": "audrey lamy",
+"sites": 23,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "elodie poux",
+"sites": 23,
+"drame": 0.06,
+"public": true
+},
+{
+"nom": "mickey rourke",
+"sites": 23,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "angela merkel",
+"sites": 23,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "eva schloss",
+"sites": 23,
+"drame": 0.96,
+"attente": "Souvent cité avec des mots de justice ou de drame (96 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "grande librairie",
+"sites": 23,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "ben laden",
+"sites": 23,
+"drame": 0.14,
+"public": true
+},
+{
+"nom": "vincent macaigne",
+"sites": 23,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "claudette colvin",
+"sites": 23,
+"drame": 0.85,
+"attente": "Souvent cité avec des mots de justice ou de drame (85 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "golshifteh farahani",
+"sites": 23,
+"drame": 0.09,
+"public": true
+},
+{
+"nom": "elena nagapetyan",
+"sites": 23,
+"drame": 0.6,
+"attente": "Souvent cité avec des mots de justice ou de drame (60 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "nicolas zepeda",
+"sites": 23,
+"drame": 0.63,
+"attente": "Souvent cité avec des mots de justice ou de drame (63 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "bilal hassani",
+"sites": 23,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "dario amodei",
+"sites": 23,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "monique olivier",
+"sites": 23,
+"drame": 0.67,
+"attente": "Souvent cité avec des mots de justice ou de drame (67 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "caisse des depots",
+"sites": 23,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "ilker catak",
+"sites": 23,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "kylie minogue",
+"sites": 23,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "robert duvall",
+"sites": 23,
+"drame": 0.52,
+"attente": "Souvent cité avec des mots de justice ou de drame (52 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "joseph aoun",
+"sites": 23,
+"drame": 0.07,
+"public": true
+},
+{
+"nom": "marion rousse",
+"sites": 23,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "martin ney",
+"sites": 23,
+"drame": 0.78,
+"attente": "Souvent cité avec des mots de justice ou de drame (78 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "victoire du psg",
+"sites": 23,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "claude fable",
+"sites": 23,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "total eclipse",
+"sites": 23,
+"drame": 0.7,
+"attente": "Souvent cité avec des mots de justice ou de drame (70 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "lindsay clancy",
+"sites": 23,
+"drame": 0.8,
+"attente": "Souvent cité avec des mots de justice ou de drame (80 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "mike hammer",
+"sites": 23,
+"drame": 0.96,
+"attente": "Souvent cité avec des mots de justice ou de drame (96 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "andy taylor",
+"sites": 23,
+"drame": 0.96,
+"attente": "Souvent cité avec des mots de justice ou de drame (96 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "british airways",
+"sites": 22,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "samuel etienne",
+"sites": 22,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "loups garous",
+"sites": 22,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "nano banana",
+"sites": 22,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "francois ier",
+"sites": 22,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "sainte genevieve",
+"sites": 22,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "opera comique",
+"sites": 22,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "saint roch",
+"sites": 22,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "sigourney weaver",
+"sites": 22,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "clint eastwood",
+"sites": 22,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "serge lama",
+"sites": 22,
+"drame": 0.27,
+"public": true
+},
+{
+"nom": "gwyneth paltrow",
+"sites": 22,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "air india",
+"sites": 22,
+"drame": 0.07,
+"public": true
+},
+{
+"nom": "silent hill",
+"sites": 22,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "patrick timsit",
+"sites": 22,
+"drame": 0.06,
+"public": true
+},
+{
+"nom": "go de ram",
+"sites": 22,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "costa brava",
+"sites": 22,
+"drame": 0.06,
+"public": true
+},
+{
+"nom": "seven kingdoms",
+"sites": 22,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "aymeric caron",
+"sites": 22,
+"drame": 0.13,
+"public": true
+},
+{
+"nom": "macha meril",
+"sites": 22,
+"drame": 0.21,
+"public": true
+},
+{
+"nom": "the beauty",
+"sites": 22,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "ryan murphy",
+"sites": 22,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "nature decouvertes",
+"sites": 22,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "michel denisot",
+"sites": 22,
+"drame": 0.15,
+"public": true
+},
+{
+"nom": "dany brillant",
+"sites": 22,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "twin peaks",
+"sites": 22,
+"drame": 0.11,
+"public": true
+},
+{
+"nom": "pierre richard",
+"sites": 22,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "ex miss",
+"sites": 22,
+"drame": 0.06,
+"public": true
+},
+{
+"nom": "frida kahlo",
+"sites": 22,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "benjamin morel",
+"sites": 22,
+"drame": 0.05,
+"public": true
+},
+{
+"nom": "juju fitcats",
+"sites": 22,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "mathieu madenian",
+"sites": 22,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "french touch",
+"sites": 22,
+"drame": 0.22,
+"public": true
+},
+{
+"nom": "palm beach",
+"sites": 22,
+"drame": 0.05,
+"public": true
+},
+{
+"nom": "philippe besson",
+"sites": 22,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "wonder man",
+"sites": 22,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "jessica chastain",
+"sites": 22,
+"drame": 0.05,
+"public": true
+},
+{
+"nom": "rn antoine villedieu",
+"sites": 22,
+"drame": 0.06,
+"public": true
+},
+{
+"nom": "manuel valls",
+"sites": 22,
+"drame": 0.07,
+"public": true
+},
+{
+"nom": "el hacen diarra",
+"sites": 22,
+"drame": 0.94,
+"attente": "Souvent cité avec des mots de justice ou de drame (94 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "send help",
+"sites": 22,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "bertrand meheut",
+"sites": 22,
+"drame": 0.48,
+"attente": "Souvent cité avec des mots de justice ou de drame (48 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "didier raoult",
+"sites": 22,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "francesca albanese",
+"sites": 22,
+"drame": 0.06,
+"public": true
+},
+{
+"nom": "michael mann",
+"sites": 22,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "skoda epiq",
+"sites": 22,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "slip francais",
+"sites": 22,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "antoine reinartz",
+"sites": 22,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "walid bara",
+"sites": 22,
+"drame": 0.6,
+"attente": "Souvent cité avec des mots de justice ou de drame (60 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "eric robic",
+"sites": 22,
+"drame": 0.93,
+"attente": "Souvent cité avec des mots de justice ou de drame (93 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "banquet du canon",
+"sites": 22,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "john malkovich",
+"sites": 22,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "yanis marshall",
+"sites": 22,
+"drame": 0.23,
+"public": true
+},
+{
+"nom": "bonne maman",
+"sites": 22,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "sonia devillers",
+"sites": 22,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "eva marie",
+"sites": 22,
+"drame": 0.86,
+"attente": "Souvent cité avec des mots de justice ou de drame (86 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "true crime community",
+"sites": 22,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "sophie davant",
+"sites": 21,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "macaulay culkin",
+"sites": 21,
+"drame": 0.12,
+"public": true
+},
+{
+"nom": "one ui",
+"sites": 21,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "alexander skarsgard",
+"sites": 21,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "redoine faid",
+"sites": 21,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "hailey bieber",
+"sites": 21,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "meilleure boulangerie",
+"sites": 21,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "joyce jonathan",
+"sites": 21,
+"drame": 0.08,
+"public": true
+},
+{
+"nom": "erik tegner",
+"sites": 21,
+"drame": 0.14,
+"public": true
+},
+{
+"nom": "christian tein",
+"sites": 21,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "smart tv",
+"sites": 21,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "francoise gatel",
+"sites": 21,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "jeu de paume",
+"sites": 21,
+"drame": 0.05,
+"public": true
+},
+{
+"nom": "mory sacko",
+"sites": 21,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "james webb",
+"sites": 21,
+"drame": 0.01,
+"public": true
+},
+{
+"nom": "saint georges",
+"sites": 21,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "saint sebastien",
+"sites": 21,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "saint quentin",
+"sites": 21,
+"drame": 0.07,
+"public": true
+},
+{
+"nom": "ex premier",
+"sites": 21,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "val thorens",
+"sites": 21,
+"drame": 0.12,
+"public": true
+},
+{
+"nom": "jerome bayle",
+"sites": 21,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "tony blair",
+"sites": 21,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "sud africains",
+"sites": 21,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "epic games",
+"sites": 21,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "mickael ettori",
+"sites": 21,
+"drame": 0.13,
+"public": true
+},
+{
+"nom": "the mask",
+"sites": 21,
+"drame": 0.64,
+"attente": "Souvent cité avec des mots de justice ou de drame (64 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "first light",
+"sites": 21,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "ab productions",
+"sites": 21,
+"drame": 0.96,
+"attente": "Souvent cité avec des mots de justice ou de drame (96 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "michael lonsdale",
+"sites": 21,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "force ouvriere",
+"sites": 21,
+"drame": 0.06,
+"public": true
+},
+{
+"nom": "melanie page",
+"sites": 21,
+"drame": 0.1,
+"public": true
+},
+{
+"nom": "georgette lemaire",
+"sites": 21,
+"drame": 0.9,
+"attente": "Souvent cité avec des mots de justice ou de drame (90 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "ex ministre",
+"sites": 21,
+"drame": 0.05,
+"public": true
+},
+{
+"nom": "father mother sister brother",
+"sites": 21,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "los tigres",
+"sites": 21,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "christophe rivenq",
+"sites": 21,
+"drame": 0.24,
+"public": true
+},
+{
+"nom": "laurent mariotte",
+"sites": 21,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "nicolas mayer rossignol",
+"sites": 21,
+"drame": 0.33,
+"attente": "Souvent cité avec des mots de justice ou de drame (33 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "sam raimi",
+"sites": 21,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "renee nicole good",
+"sites": 21,
+"drame": 0.77,
+"attente": "Souvent cité avec des mots de justice ou de drame (77 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "daniel day lewis",
+"sites": 21,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "andre dussollier",
+"sites": 21,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "off february",
+"sites": 21,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "dirty dancing",
+"sites": 21,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "halle berry",
+"sites": 21,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "caroline grandjean",
+"sites": 21,
+"drame": 0.79,
+"attente": "Souvent cité avec des mots de justice ou de drame (79 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "philippe croizon",
+"sites": 21,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "damien sargue",
+"sites": 21,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "madison square garden",
+"sites": 21,
+"drame": 0.1,
+"public": true
+},
+{
+"nom": "olivio gomes",
+"sites": 21,
+"drame": 1.0,
+"attente": "Souvent cité avec des mots de justice ou de drame (100 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "poupette kenza",
+"sites": 21,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "silent friend",
+"sites": 21,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "pierre salvadori",
+"sites": 21,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "bruno cormerais",
+"sites": 21,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "pierre de maere",
+"sites": 21,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "fabien onteniente",
+"sites": 21,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "sophie narme",
+"sites": 21,
+"drame": 1.0,
+"attente": "Souvent cité avec des mots de justice ou de drame (100 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "yann moix",
+"sites": 21,
+"drame": 0.05,
+"public": true
+},
+{
+"nom": "butterfly jam",
+"sites": 21,
+"drame": 0.41,
+"attente": "Souvent cité avec des mots de justice ou de drame (41 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "virginie ledoyen",
+"sites": 21,
+"drame": 0.05,
+"public": true
+},
+{
+"nom": "rachida brakni",
+"sites": 21,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "youssef badr",
+"sites": 21,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "empire state building",
+"sites": 21,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "francoise coquet",
+"sites": 21,
+"drame": 0.73,
+"attente": "Souvent cité avec des mots de justice ou de drame (73 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "cypriane gardin",
+"sites": 21,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "pierce brosnan",
+"sites": 21,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "bruno vandelli",
+"sites": 21,
+"drame": 0.83,
+"attente": "Souvent cité avec des mots de justice ou de drame (83 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "nina metayer",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "garmin forerunner",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "banque alimentaire",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "michelle pfeiffer",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "christophe beaugrand",
+"sites": 20,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "jp morgan",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "the office",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "abou dabi",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "raspberry pi",
+"sites": 20,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "sopra steria",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "secours populaire",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "prisma media",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "rio tinto",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "sharon stone",
+"sites": 20,
+"drame": 0.12,
+"public": true
+},
+{
+"nom": "tgv inoui",
+"sites": 20,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "saint antoine",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "jude law",
+"sites": 20,
+"drame": 0.06,
+"public": true
+},
+{
+"nom": "claudio capeo",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "game one",
+"sites": 20,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "paul watson",
+"sites": 20,
+"drame": 0.17,
+"public": true
+},
+{
+"nom": "air liquide",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "serge blanco",
+"sites": 20,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "once upon",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "karl olive",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "the bride",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "roselyne bachelot",
+"sites": 20,
+"drame": 0.05,
+"public": true
+},
+{
+"nom": "katie holmes",
+"sites": 20,
+"drame": 0.17,
+"public": true
+},
+{
+"nom": "marine leonardi",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "dolce vita",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "jeanne cherhal",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "love me tender",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "vaulx en velin",
+"sites": 20,
+"drame": 0.11,
+"public": true
+},
+{
+"nom": "lou deleuze",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "romy schneider",
+"sites": 20,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "saint emilion",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "thomas piketty",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "laurent mauvignier",
+"sites": 20,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "axel bauer",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "charli xcx",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "alexandre djouhri",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "philippe collin",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "slow horses",
+"sites": 20,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "qr code",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "blu ray",
+"sites": 20,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "charlize theron",
+"sites": 20,
+"drame": 0.05,
+"public": true
+},
+{
+"nom": "fondation du patrimoine",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "ali baba",
+"sites": 20,
+"drame": 0.24,
+"public": true
+},
+{
+"nom": "paul gasnier",
+"sites": 20,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "benjamin millepied",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "arc en ciel",
+"sites": 20,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "laetitia milot",
+"sites": 20,
+"drame": 0.11,
+"public": true
+},
+{
+"nom": "michel fournier",
+"sites": 20,
+"drame": 0.02,
+"public": true
+},
+{
+"nom": "blade runner",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "larry ellison",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "cristina cordula",
+"sites": 20,
+"drame": 0.07,
+"public": true
+},
+{
+"nom": "perry bamonte",
+"sites": 20,
+"drame": 1.0,
+"attente": "Souvent cité avec des mots de justice ou de drame (100 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "sacha distel",
+"sites": 20,
+"drame": 0.59,
+"attente": "Souvent cité avec des mots de justice ou de drame (59 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "machu picchu",
+"sites": 20,
+"drame": 0.64,
+"attente": "Souvent cité avec des mots de justice ou de drame (64 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "bob weir",
+"sites": 20,
+"drame": 0.9,
+"attente": "Souvent cité avec des mots de justice ou de drame (90 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "camille chamoux",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "lisa azuelos",
+"sites": 20,
+"drame": 0.14,
+"public": true
+},
+{
+"nom": "spider noir",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "vimala pons",
+"sites": 20,
+"drame": 0.03,
+"public": true
+},
+{
+"nom": "costa gavras",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "rn lfi",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "michael polansky",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "catherine ceylac",
+"sites": 20,
+"drame": 0.04,
+"public": true
+},
+{
+"nom": "bill cosby",
+"sites": 20,
+"drame": 0.95,
+"attente": "Souvent cité avec des mots de justice ou de drame (95 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "sofia essaidi",
+"sites": 20,
+"drame": 0.08,
+"public": true
+},
+{
+"nom": "anais demoustier",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "geoffroy roux de bezieux",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "jeanne herry",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "thomas jolly",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "dominique farrugia",
+"sites": 20,
+"drame": 0.06,
+"public": true
+},
+{
+"nom": "georg baselitz",
+"sites": 20,
+"drame": 0.86,
+"attente": "Souvent cité avec des mots de justice ou de drame (86 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "jonathan coulom",
+"sites": 20,
+"drame": 0.97,
+"attente": "Souvent cité avec des mots de justice ou de drame (97 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "eva huault",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "el mayo",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "gerald passedat",
+"sites": 20,
+"drame": 0.44,
+"attente": "Souvent cité avec des mots de justice ou de drame (44 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "marc emmanuel dufour",
+"sites": 20,
+"drame": 0.0,
+"public": true
+},
+{
+"nom": "michel dejeneffe",
+"sites": 20,
+"drame": 0.95,
+"attente": "Souvent cité avec des mots de justice ou de drame (95 % des titres sur l'année)",
+"public": true
+},
+{
+"nom": "frank beard",
+"sites": 20,
+"drame": 0.95,
+"attente": "Souvent cité avec des mots de justice ou de drame (95 % des titres sur l'année)",
+"public": true
+}
+]
