@@ -603,6 +603,18 @@ Décisions d'Eddy du 2/12 après la 2e série d'avis (synthèse dans les documen
 5. bonus joueurs : **gardé à ±10 %**, à revoir à la hausse s'il y a beaucoup de joueurs (il se dilue avec le nombre de joueurs actifs) ;
 6. plafond par mot : **non, rien ne change** ; 7. avocat : **plus tard** ; 8. **pas de gel** des nouveautés.
 
+Saisons et ligues (décisions d'Eddy du 2/12, **pas encore construit**) :
+- **Saison officielle = un mois calendaire**, tous les joueurs ; **remise à 10 000 pts le 1er de chaque mois** (positions
+  revendues automatiquement au cours du dernier jour, podium figé dans un palmarès ; reventes auto tombent avec les positions,
+  mots suivis et badges restent). **1re saison : 1er janvier 2027** (décembre = essai).
+- Points de série de jours **comptés dans le mois** en cours (s'ajoutent aux 10 000).
+- Récompenses : **trophée et titre sur le profil** (« Champion de janvier »), **avantages pour le plaisir** (couleur de pseudo,
+  cadre photo, portefeuille masqué offert) ; **lots de partenaires plus tard, seulement après avis d'avocat** (règle « jamais de
+  lot de valeur » maintenue d'ici là).
+- **Ligues privées : A puis B.** A = même jeu, même portefeuille, même mois : classement filtré entre amis + chat de ligue
+  (code d'invitation). B (plus tard) = ligues à thème avec portefeuille, durée (1 à 8 semaines) et règles propres.
+- Ordre : saison d'abord, ligues A ensuite.
+
 Après la bêta / à faire :
 - historique RSS sur 31 jours par les plans de sites (sitemaps), puis recalcul (section 6) ;
 - ligues et saisons (saison officielle de 3 semaines, ligues privées 1–8 semaines), classement par zone ;
