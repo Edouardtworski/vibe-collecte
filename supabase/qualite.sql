@@ -20,11 +20,12 @@ create or replace function public.pourquoi(t text) returns table (titre text, so
 language sql stable security definer set search_path = public as $$
   select d.titre, d.source, d.url, d.lot from (
     -- un article par source au plus (le plus récent de chaque source), sur 3 jours
-    select distinct on (coalesce(p.source, p.titre)) p.titre, p.source, p.url, p.lot
+    -- 2/12 : un seul article par groupe de presse (le même texte sort sur 9 sites EBRA) ; Le Progrès d'abord pour EBRA
+    select distinct on (coalesce(groupe_media(p.source, 'infinity'), p.titre)) p.titre, p.source, p.url, p.lot
     from presse p, titres ti
     where ti.titre = t and p.titre is not null and p.lot > now() - interval '3 days'
       and p.texte like any (array(select '%' || e || '%' from unnest(ti.expressions) e))
-    order by coalesce(p.source, p.titre), p.lot desc
+    order by coalesce(groupe_media(p.source, 'infinity'), p.titre), (p.source ~ 'leprogres') desc, p.lot desc
   ) d
   order by (d.lot > now() - interval '24 hours') desc, rang_media(d.source), d.lot desc
   limit 5

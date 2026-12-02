@@ -1,7 +1,24 @@
 -- STRILLO · calcul des cours plus léger (1/12/2026). À exécuter après taille.sql. Rejouable.
 -- Mêmes règles qu'univers.sql (formule F6 inchangée). Seul changement : « mentions24h » n'est plus recompté en relisant
 -- 24 h de presse à chaque quart d'heure : 0 si aucune mention depuis 24 h, sinon ancienne valeur + entrées − sorties.
+-- 2/12 : un groupe de presse compte comme un seul site (groupe_media), pour les quarts d'heure après la bascule.
 -- Cause : chaque passage de collecte occupait la base ~2 min 20 s ; pendant ce temps, la page mettait 4 à 6 s à répondre.
+
+-- Groupes de presse (2/12/2026, décision d'Eddy, cas EBRA : le même article mot pour mot sur 9 sites du groupe).
+-- Pour les quarts d'heure à partir du 2/12/2026 20 h 30 UTC (21 h 30 à Paris), un groupe compte comme UN seul site par mot
+-- et par quart d'heure. Avant cette heure, rien ne change (les cours déjà acquis ne bougent pas, même lors d'un recalcul).
+create or replace function public.groupe_media(s text, lot timestamptz) returns text
+language sql immutable set search_path = public as $$
+  select case when lot < '2026-12-02 20:30:00+00' then s else coalesce((select case
+    when d ~ '(^|\.)(leprogres\.fr|ledauphine\.com|estrepublicain\.fr|republicain-lorrain\.fr|lejsl\.com|bienpublic\.com|lalsace\.fr|vosgesmatin\.fr|dna\.fr)$' then 'groupe:ebra'
+    when d ~ '(^|\.)(lamontagne\.fr|leberry\.fr|lyonne\.fr|lepopulaire\.fr|larep\.fr|lejdc\.fr|leveil\.fr|lepays\.fr|lajournaldelahauteloire\.fr)$' then 'groupe:centre-france'
+    when d ~ '(^|\.)(sudouest\.fr|charentelibre\.fr|larepubliquedespyrenees\.fr|dordognelibre\.fr)$' then 'groupe:sud-ouest'
+    when d ~ '(^|\.)(ladepeche\.fr|midilibre\.fr|lindependant\.fr|centrepresseaveyron\.fr|nrpyrenees\.fr|petitbleu\.fr)$' then 'groupe:la-depeche'
+    when d ~ '(^|\.)(nicematin\.com|varmatin\.com|corsematin\.com|monacomatin\.mc)$' then 'groupe:nice-matin'
+    when d ~ '(^|\.)(lavoixdunord\.fr|courrier-picard\.fr|lunion\.fr|lardennais\.fr|lest-eclair\.fr|nordlittoral\.fr)$' then 'groupe:rossel'
+    when d ~ '(^|\.)(ouest-france\.fr|lecourrierdelouest\.fr|lemainelibre\.fr|presseocean\.fr)$' then 'groupe:ouest-france'
+    end from (select lower(regexp_replace(coalesce(s, ''), '^www\.', '')) as d) x), s) end
+$$;
 
 create or replace function public.avancer_titre(t text) returns numeric
 language plpgsql security definer set search_path = public, extensions as $$
@@ -29,7 +46,7 @@ begin
     from presse_lots l
     -- une source compte une seule fois par quart d'heure : un site qui déverse 50 vieux articles d'un coup
     -- (GDELT parcourant ses archives) ne fait pas 50 mentions
-    left join (select p.lot, count(distinct coalesce(p.source, p.texte)) as n from presse p
+    left join (select p.lot, count(distinct coalesce(groupe_media(p.source, p.lot), p.texte)) as n from presse p
                where p.lot > depart and p.texte like any (pats) group by p.lot) c on c.lot = l.lot
     where l.lot > depart and l.volume > 0
     order by l.lot
@@ -85,12 +102,12 @@ begin
     if st.dernier_mention is null or st.dernier_mention <= st.dernier_lot - interval '24 hours' then
       m24 := 0;
     elsif avant is not null and ancien_lot is not null and st.dernier_lot - ancien_lot < interval '24 hours' then
-      m24 := avant + ajout - (select count(distinct (p.lot, coalesce(p.source, p.texte)))
+      m24 := avant + ajout - (select count(distinct (p.lot, coalesce(groupe_media(p.source, p.lot), p.texte)))
                               from (select lot, source, texte from presse
                                     where lot > ancien_lot - interval '24 hours' and lot <= st.dernier_lot - interval '24 hours' offset 0) p
                               where p.texte like any (pats));
     else
-      m24 := (select count(distinct (p.lot, coalesce(p.source, p.texte)))
+      m24 := (select count(distinct (p.lot, coalesce(groupe_media(p.source, p.lot), p.texte)))
               from (select lot, source, texte from presse where lot > st.dernier_lot - interval '24 hours' offset 0) p
               where p.texte like any (pats));
     end if;

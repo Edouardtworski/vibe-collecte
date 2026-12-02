@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 02/12/2026 (ajout d'un mot bien visible dans la recherche ; ajout automatique à 6 sites ; revente automatique à une date ; « Ça monte » réservé aux mots vus par ≥ 3 grands médias ; Paris Match, actu.fr et suppléments magazine passés en rang 3 ; achat programmé depuis l'écran d'achat ; Marché allégé + « premier pas » du nouveau joueur ; revue : onglets Lire / Écouter, journaux radio ; FLASH en retard ; bouton La Revue).
+Dernière mise à jour : 02/12/2026 (groupes de presse comptés comme un seul site ; ajout d'un mot bien visible dans la recherche ; ajout automatique à 6 sites ; revente automatique à une date ; « Ça monte » réservé aux mots vus par ≥ 3 grands médias ; Paris Match, actu.fr et suppléments magazine passés en rang 3 ; achat programmé depuis l'écran d'achat ; Marché allégé + « premier pas » du nouveau joueur ; revue : onglets Lire / Écouter, journaux radio ; FLASH en retard ; bouton La Revue).
 
 ---
 
@@ -239,6 +239,11 @@ Par quart d'heure (lot) : `d = 0,5^(1/240)` (le poids d'un article est divisé p
   étrangers (`PAYS` ; outre-mer français gardé) et les sites étrangers en .com/.net/.org (`ETRANGERS` : Afrique, Maghreb,
   Québec, Belgique…). Avec les sites douteux : ~36 % des titres GDELT écartés. Le 1/12, les lignes de ces sites ont été
   effacées de `presse` (31 j), `presse_lots.volume` recompté, et tous les mots marqués `a_recalculer`.
+- **Groupes de presse** (2/12, décision d'Eddy, cas EBRA : même article mot pour mot sur 9 sites) : `groupe_media(source, lot)`
+  (`rapide.sql`) et `sources.groupe` (`rattrapage.py`, même liste `GROUPES`, à garder identiques) — EBRA, Centre France, Sud
+  Ouest, La Dépêche, Nice-Matin, Rossel, Ouest-France : un groupe compte comme **un seul site** par mot et par quart d'heure,
+  **seulement pour les quarts d'heure à partir du 2/12/2026 20 h 30 UTC** (décision d'Eddy : ne pas changer les cours déjà acquis,
+  même lors d'un recalcul). `pourquoi` ne montre qu'un article par groupe (Le Progrès d'abord pour EBRA). Expliqué dans les règles.
 - `mentions24h` = couples (lot, site) distincts sur 24 h. `pourquoi` = 5 articles de 5 sites différents, **presse de référence
   d'abord** (décision d'Eddy du 1/12, `qualite.sql` : 24 h d'abord, puis `rang_media`, puis le plus récent ; idem pour le bandeau).
 - var24h / var1h calculées avec `prix_a` sur les courbes ; **var6h** (table `cours`) par le déclencheur `cours_var6h` (`six.sql`).

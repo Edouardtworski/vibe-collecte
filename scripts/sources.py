@@ -94,3 +94,25 @@ def ecarte(site):
             return False
         s = s.split(".", 1)[1]
     return False
+
+
+# Groupes de presse (2/12/2026, décision d'Eddy) : le même article sort sur tous les sites d'un groupe (EBRA : 9 titres).
+# À partir de BASCULE_GROUPES, un groupe compte comme un seul site par mot et par quart d'heure — même liste que
+# groupe_media (supabase/rapide.sql), à garder identique.
+BASCULE_GROUPES = "20261202203000"
+GROUPES = {'ebra': 'leprogres.fr ledauphine.com estrepublicain.fr republicain-lorrain.fr lejsl.com bienpublic.com lalsace.fr vosgesmatin.fr dna.fr', 'centre-france': 'lamontagne.fr leberry.fr lyonne.fr lepopulaire.fr larep.fr lejdc.fr leveil.fr lepays.fr lajournaldelahauteloire.fr', 'sud-ouest': 'sudouest.fr charentelibre.fr larepubliquedespyrenees.fr dordognelibre.fr', 'la-depeche': 'ladepeche.fr midilibre.fr lindependant.fr centrepresseaveyron.fr nrpyrenees.fr petitbleu.fr', 'nice-matin': 'nicematin.com varmatin.com corsematin.com monacomatin.mc', 'rossel': 'lavoixdunord.fr courrier-picard.fr lunion.fr lardennais.fr lest-eclair.fr nordlittoral.fr', 'ouest-france': 'ouest-france.fr lecourrierdelouest.fr lemainelibre.fr presseocean.fr'}
+_GROUPE = {d: k for k, v in GROUPES.items() for d in v.split()}
+
+
+def groupe(site, lot):
+    """Clé de comptage d'un site dans un quart d'heure (lot au format AAAAMMJJHHMMSS)."""
+    if str(lot) < BASCULE_GROUPES:
+        return site
+    s = (site or "").lower().strip().removeprefix("www.")
+    while s:
+        if s in _GROUPE:
+            return "groupe:" + _GROUPE[s]
+        if "." not in s:
+            return site
+        s = s.split(".", 1)[1]
+    return site

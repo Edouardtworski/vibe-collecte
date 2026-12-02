@@ -35,7 +35,7 @@ from datetime import date, datetime, timedelta, timezone
 sys.path.insert(0, os.path.dirname(__file__))
 from collecte import lire_lot                      # noqa: E402  (même lecture que la collecte)
 from presse import norm, Supabase                  # noqa: E402
-from sources import exclu                          # noqa: E402
+from sources import exclu, groupe                  # noqa: E402
 
 ARCHIVE = "archive"
 RELEASE_ARCHIVE = "archive"
@@ -161,9 +161,10 @@ def rejouer(titres, fichiers):
                     trouves = set()
                     for _, ids in auto.iter(norm(p[3])):
                         trouves.update(ids)
+                    g = groupe(p[1], p[0])       # 2/12 : un groupe de presse = un site
                     for i in trouves:            # une source compte une seule fois par quart d'heure
-                        if (i, p[1]) not in vus_lot:
-                            vus_lot.add((i, p[1])); hits[i] += 1
+                        if (i, g) not in vus_lot:
+                            vus_lot.add((i, g)); hits[i] += 1
         if lot is not None:
             yield lot, vol, hits
 
