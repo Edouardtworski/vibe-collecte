@@ -1125,7 +1125,7 @@ body.sombre .majb b{color:var(--lime)}
     </div>
     <div class="bloc">
       <h3>4 · LES SAISONS</h3>
-      <p style="margin:0;font-size:14px;line-height:1.6"><b>Une saison = un mois.</b> Tous les joueurs y participent automatiquement ; pour être classé, il suffit d'avoir passé <b>au moins un ordre</b> dans le mois. Le 1er du mois, la saison se termine : les positions sont revendues au dernier cours et <b>tout le monde repart à 10 000 pts</b>. Les points de série gagnés pendant le mois comptent.</p>
+      <p style="margin:0;font-size:14px;line-height:1.6"><b>Une saison = un mois.</b> Tous les joueurs y participent automatiquement ; pour être classé, il suffit d'avoir passé <b>au moins un ordre</b> dans le mois. Le 1er du mois, la saison se termine : les positions sont revendues au dernier cours et <b>tout le monde repart à 10 000 pts</b>. Les points de série (+50 pts par jour joué, sans limite) gagnés pendant le mois comptent.</p>
       <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Saison 0 (décembre 2026)</b> : saison d'essai, classée sur le <b>% de gain depuis le 1er décembre</b>, en gardant son portefeuille ; tout le monde repart à 10 000 pts le 1er janvier.</p>
       <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Trophées</b> (gardés à vie) : 🥇 1er, 🥈 2e, 🥉 3e, 🏅 top 10, 🎖️ top 50. Pendant tout le mois suivant : titre sous le pseudo, pseudo et cadre photo dorés, argentés ou bronze pour le podium, cadre violet pour le top 10. Aucun lot de valeur.</p>
     </div>
@@ -1308,7 +1308,7 @@ function pointerJour() {
   sb.rpc('pointer').then(r => {
     if (r.error || !r.data) return;
     moi.serie = r.data.serie; majSerie();
-    if (r.data.bonus) { dire(`🔥 Série de ${r.data.serie} jour${r.data.serie > 1 ? 's' : ''} : +${r.data.bonus} pts (${r.data.jours_payes} jour${r.data.jours_payes > 1 ? 's' : ''} payé${r.data.jours_payes > 1 ? 's' : ''} sur ${r.data.jours_bonus}).`); charger(); }
+    if (r.data.bonus) { dire(`🔥 Série de ${r.data.serie} jour${r.data.serie > 1 ? 's' : ''} : +${r.data.bonus} pts.`); charger(); }
   });
 }
 function majSerie() {

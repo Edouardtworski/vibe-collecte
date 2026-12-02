@@ -199,6 +199,7 @@ absent chez GDELT depuis plus de 6 h) ; `0` ancien format, redemandé s'il a moi
 | 22 | `revue.sql` | table `revues` (une ligne par édition de la revue de presse, `cle` = `AAAA-MM-JJ-matin` / `-soir`, `donnees` jsonb), lisible par tous |
 | 23 | `flash.sql` | table `flashs` (mot repéré, var1h, `detecte_le`, `publie_le`), lisible quand publié |
 | 24 | `saisons.sql` | saisons mensuelles : tables `saisons` (id `AAAA-MM`, numero, debut, fin heure de Paris, mode `gain`/`remise`, `cloturee`, `palmares` jsonb) et `resultats` (rang, nb, pct, valeur, depart, palier, meilleure position) ; `saison_courante`, `palier(rang)`, `distinctions()` (paliers de la dernière saison clôturée = avantages du mois), `_calcul_saison` (classés = ≥ 1 ordre dans la saison ; départ = 10 000, ou en mode `gain` la 1re valeur horaire du mois), `classement_saison(s)`, `trophees(j)`, `cloturer_saison(s)` (serveur : résultats, paliers, palmarès, saison suivante créée, **remise à 10 000** si la suivante est en mode `remise` : `ordres_auto` et `positions` vidés, `solde` = 10 000) ; saisons insérées : `2026-12` (n° 0, `gain`), `2027-01` (n° 1, `remise`) |
+| 25 | `serie.sql` | `pointer()` sans plafond : +50 pts par jour joué, tout le temps (remplace la version de `correctifs.sql`) |
 | 10 | `familles.sql` | familles de mots (`variantes`, `familles`), synonymes admin (`admin_mot`, `admin_synonymes`), `recalculer_titre` ; contient une mise à jour ponctuelle des mots existants (rejouable sans effet : seuls les mots qui changent sont touchés) |
 | — | `reprise_trou.sql` | correction ponctuelle **faite** le 30/11 — ne jamais rejouer |
 | — | `reprise_ordres.sql` | ordres passés pendant le trou de presse recalculés au prix corrigé, **fait** le 30/11 — ne jamais rejouer |
@@ -297,7 +298,7 @@ Par quart d'heure (lot) : `d = 0,5^(1/240)` (le poids d'un article est divisé p
 - Mots **sensibles** exclus du FLASH, du top/flop, du gong, du bandeau et des notifications.
 
 ### 4.5 Série de jours et badges
-- +50 pts par jour joué **consécutif**, sur les 30 premiers jours payés de la vie du joueur (1 500 pts max).
+- +50 pts par jour joué, **sans plafond** depuis le 2/12 (décision d'Eddy : « on garde les points quotidiens tout le long » ; `serie.sql` remplace `pointer()` de `correctifs.sql`, qui plafonnait à 30 jours payés sur la vie).
   Jour manqué : la série repart à 1, les points restent.
 - 9 badges : Baptême, Pionnier, Découvreur, Flair, Gros coup, Sang-froid, Éclectique, Assidu, Cap des 11 000.
 
@@ -383,7 +384,6 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
   « Démarrer <mois> avec 10 000 pts », partage. Saison 0 = décembre 2026 (% de gain depuis le 1er décembre, portefeuilles gardés) ;
   dès janvier 2027, remise à 10 000 le 1er. Règles expliquées dans « Comment sont calculés les cours » (section 4). Portefeuille
   masqué déjà offert à tous pendant la bêta (avantage du champion sans effet pour l'instant).
-  Point ouvert : la série de jours reste plafonnée à 30 jours payés **sur la vie** du joueur (pas remise à zéro chaque mois).
 - **Mots suivis** (1/12, décision d'Eddy) : étoile ☆/★ sur la fiche (`#t-suivre`), case « 🔔 Me prévenir quand ce mot bouge
   de ±10 % en 1 h » ; rubrique « MOTS SUIVIS ★ » dans le Portefeuille (`vSuivis`) ; 100 au plus ; notification par
   `alertes.py` (`alertes_suivis`, pas pour un mot détenu, déjà couvert).
