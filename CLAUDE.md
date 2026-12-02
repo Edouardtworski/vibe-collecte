@@ -688,6 +688,17 @@ Saisons et ligues (décisions d'Eddy du 2/12 ; **saisons construites le 2/12** (
 - **Ligues privées : A puis B.** A = même jeu, même portefeuille, même mois : classement filtré entre amis + chat de ligue
   (code d'invitation). B (plus tard) = ligues à thème avec portefeuille, durée (1 à 8 semaines) et règles propres.
 - Ordre : saison d'abord, ligues A ensuite.
+- **Ligues privées — décisions du 2/12 au soir** (après questions + maquette cliquable https://claude.ai/artifact/EdmN173kLG2w4NHprHYZ3A ;
+  pas encore construit) : création + **lien d'invitation WhatsApp** (code), **classement du mois** de la ligue (% de gain),
+  **palmarès + titre de champion**, **plusieurs ligues** par joueur ; portefeuille **au choix à la création** : habituel (commun) ou
+  **propre à la ligue** (10 000 pts) ; **cartes bonus/malus dès la 1re version, 5 au choix par mois** (repartent le 1er) — ⚡ Double
+  (un mot compte double 24 h dans le score de ligue), 🌫️ Brouillard (portefeuille caché 7 j), 🛡️ Bouclier (annule le prochain malus),
+  🕵️ Espion (portefeuille d'un ami en direct 24 h), 🧊 Gel (un ami ne peut plus acheter un mot 24 h ; avec le portefeuille habituel :
+  achat possible mais **non compté dans le score de ligue**) ; pas de Duel ; les cartes ne changent **que le score de la ligue**
+  (jamais les vrais points, le classement général ni les cours) ; **chat de ligue** (cartes jouées annoncées) ; **coups des amis
+  visibles avec 24 h de retard** (option A : portefeuilles visibles = mots détenus + % de gain, sans montants ; Brouillard cache aussi
+  le différé ; Espion = direct) ; **récap du dimanche soir** (notification) ; **petits titres** hebdo (Le Flair, Le Kamikaze, Le
+  Prudent, La Girouette). Pas de « mot de la semaine ».
 - Trophées par paliers (1er, top 3, top 10, top 50) ; **1 ordre minimum** pour être classé ; saison automatique (aucune inscription) ;
   **saison 0 = décembre 2026** classée sur le % de gain depuis le 1er décembre (décisions du 2/12, 8 h 50).
 
