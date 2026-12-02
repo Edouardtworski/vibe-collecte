@@ -609,3 +609,5 @@ Documents de référence (Claude Docs, compte d'Eddy) :
 - Dossier complet : https://claude.ai/artifact/DeVLDi5mEEMRQZpYKYSuTu
 - Synthèse des 4 audits + décisions : https://claude.ai/artifact/5tpVj1Cjpmt47qW9eAkP8S
 - Étude concurrence (Trendio, Word Street, Evolutio) : https://claude.ai/artifact/GBBKAXFcNYrrxswNUFPLNV
+- Demande d'analyse critique (2e série d'avis, 2/12) : https://claude.ai/artifact/RS4KvzsjAmnYqZb5xd6K7j
+  (dossier complet et synthèse mis à jour le 2/12 ; à tenir à jour après chaque grosse évolution)
