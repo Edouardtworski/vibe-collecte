@@ -950,7 +950,7 @@ body.sombre .majb b{color:var(--lime)}
       <input id="cherche" type="search" autocomplete="off" placeholder="Un nom, un mot…" maxlength="40" enterkeyhint="search">
       <button type="submit" id="b-cherche">Chercher</button>
     </form>
-    <p class="msg" id="r-msg" hidden></p>
+    <div class="msg" id="r-msg" hidden></div>
     <div class="liste" id="r-sugg" style="margin-top:10px"></div>
     <div id="r-tendances">
       <div class="periode" role="group" aria-label="Période des variations" style="margin-top:12px"><button type="button" data-per="6h" aria-pressed="false">6 h</button><button type="button" data-per="24h" aria-pressed="true">24 h</button></div>
@@ -2164,15 +2164,19 @@ function suggestions() {
       let r = n.startsWith(nq) ? 0 : (' ' + n).includes(' ' + nq) ? 1 : n.includes(nq) ? 2 : 9;
       if (r === 9 && nq.length >= 4 && mq.every(w => w.length < 4 || mots.some(x => proche(w, x.slice(0, Math.max(w.length, x.length - 2))) || proche(w, x)))
           && mq.some(w => w.length >= 4)) r = 3;
+      // 2/12 (cas DAVID LISNARD → doublon de LISNARD) : le mot coté est contenu dans la recherche (prénom + nom, titre + nom…)
+      if (r === 9 && n.length >= 4 && mots.every(x => x.length < 3 || mq.some(w => w === x || (x.length >= 5 && proche(w, x))))) r = 1.5;
       if (r < 9) s.push([r, -Number(c.prix || 0), c]);
     }
-    s = s.sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, 6).map(x => x[2]);
-  }
+    s = s.sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, 6);
+    suggestions.proches = s.filter(x => x[0] <= 1.5).map(x => x[2]);
+    s = s.map(x => x[2]);
+  } else suggestions.proches = [];
   const exact = s.some(c => norm(nom(c.titre)).trim() === nq);
   $('r-sugg').innerHTML = s.map(ligneTitre).join('') + (q.length >= 2 && !exact
     ? `<button type="button" class="ligne" id="r-coter" style="background:var(--soft)"><span class="g"><span class="nom" style="color:var(--gris)">＋ Coter « ${esc(q)} » comme nouveau mot</span><span class="sous">${s.length ? 'seulement si ce n’est aucun des mots ci-dessus' : 'aucun mot coté ne ressemble à ta recherche'}</span></span></button>` : '');
   brancher($('r-sugg'));
-  if ($('r-coter')) $('r-coter').onclick = () => $('f-cherche').requestSubmit();
+  if ($('r-coter')) $('r-coter').onclick = () => { suggestions.forcer = true; $('f-cherche').requestSubmit(); };
   $('r-tendances').hidden = q.length >= 2;
 }
 $('cherche').oninput = () => { $('r-msg').hidden = true; suggestions(); };
@@ -2181,10 +2185,20 @@ $('f-cherche').onsubmit = async e => {
   const q = $('cherche').value.trim(); if (q.length < 2) return;
   const exact = cotes.find(c => norm(nom(c.titre)) === norm(q));
   if (exact) { $('cherche').value = ''; return ouvrirTitre(exact.titre); }
+  // un mot coté très proche existe (contenu dans la recherche, ou début du nom) : on le propose avant d'en créer un nouveau
+  const forcer = suggestions.forcer; suggestions.forcer = false; suggestions();
+  const pr = (suggestions.proches || []).filter((c, i, t) => t.findIndex(x => x.titre === c.titre) === i);
+  if (!forcer && pr.length) {
+    $('r-msg').innerHTML = `<b>${pr.map(c => esc(nom(c.titre))).slice(0, 3).join(', ')}</b> ${pr.length > 1 ? 'existent' : 'existe'} déjà. C'est ${pr.length > 1 ? 'l’un d’eux' : 'lui'} ?<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${pr.slice(0, 3).map(c => `<button type="button" class="btn violet petit" data-po="${esc(c.titre)}">Oui, ${esc(nom(c.titre))}</button>`).join('')}<button type="button" class="btn contour petit" id="r-nouveau">Non, coter « ${esc(q)} »</button></div>`;
+    $('r-msg').hidden = false; $('r-msg').style.color = 'var(--encre)';
+    $('r-msg').querySelectorAll('[data-po]').forEach(b => b.onclick = () => { $('cherche').value = ''; $('r-msg').hidden = true; ouvrirTitre(b.dataset.po); });
+    $('r-nouveau').onclick = () => { suggestions.forcer = true; $('r-msg').hidden = true; $('f-cherche').requestSubmit(); };
+    return;
+  }
   $('b-cherche').disabled = true; $('b-cherche').textContent = '…';
   const r = await sb.rpc('coter', {x: q});
   $('b-cherche').disabled = false; $('b-cherche').textContent = 'Chercher';
-  if (r.error) { $('r-msg').textContent = r.error.message; $('r-msg').hidden = false; return; }
+  if (r.error) { $('r-msg').style.color = ''; $('r-msg').textContent = r.error.message; $('r-msg').hidden = false; return; }
   $('cherche').value = '';
   sb.rpc('noter', {p_type: 'recherche', p_titre: r.data.titre});
   if (r.data.attente) { dire(`« ${nom(r.data.titre)} » est en cours de vérification (règles STRILLO sur les drames et les personnes privées). Il sera jouable après validation.`); return; }

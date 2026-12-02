@@ -352,7 +352,7 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
   souple (crée le mot s'il n'existe pas ; message si mot en attente).
 - **Recherche** (1/12, décision d'Eddy) : suggestions pendant la frappe (`suggestions`, dès 2 lettres) classées : début du
   nom, début d'un mot, contenu, puis **faute de frappe proche** (`proche` : distance d'édition ≤ 1, ≤ 2 si ≥ 7 lettres,
-  inversion comptée 1 ; « micael caine » → MICHAEL CAINE) ; 6 au plus, triées par cours ; dernière ligne « ＋ Coter « … »
+  inversion comptée 1 ; « micael caine » → MICHAEL CAINE) ; **mot coté contenu dans la recherche** (2/12, cas DAVID LISNARD créé en doublon de LISNARD, retiré le jour même) : chaque mot du nom coté est retrouvé (ou presque, ≥ 5 lettres) dans la recherche → proposé en tête (« emmanuel macron » → MACRON) ; et en validant une recherche sans nom exact, si un tel mot existe, encadré « X existe déjà. C'est lui ? » [Oui, X] [Non, coter « … »] avant toute création ; 6 au plus, triées par cours ; dernière ligne « ＋ Coter « … »
   comme nouveau mot » (sauf si le nom exact existe).
 - **Brief du matin** : retiré le 1/12 (décision d'Eddy : doublon avec la revue de presse) ; la notification du matin est
   celle de la revue (7 h, avec l'évolution du portefeuille).
