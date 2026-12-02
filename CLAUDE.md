@@ -282,6 +282,9 @@ Par quart d'heure (lot) : `d = 0,5^(1/240)` (le poids d'un article est divisé p
   **Drame, justice, terrorisme** (2/12, cas SALAH ABDESLAM coté automatiquement pendant son procès ; retiré + liste noire) :
   si ≥ 25 % des titres des 24 h qui citent le nom contiennent un mot de `DRAME_AUTO` (drame, justice, terrorisme), le mot part
   **en attente** de validation (motif « Ajout automatique : N % … »).
+  Contrôle du 2/12 au soir sur les ~3 000 mots ajoutés depuis le 30/11 (part des titres de 7 jours avec des mots de justice ou de
+  terrorisme) : retirés + liste noire NIDAL HASAN, ÉMILIE KÖNIG, LUIGI MANGIONE, MOHAMED AMRA, REDOINE FAID, BEN LADEN (aucun
+  détenteur) ; passés en sensible PIERRE PALMADE, HARVEY WEINSTEIN, ALEXANDRE DJOUHRI, RODRIGO DUTERTE.
   Garde-fou technique : 60 mots par passage. Admin → « Mots ajoutés automatiquement · 7 jours » (sans les ajouts en masse,
   `titres.en_masse`, décision d'Eddy du 1/12) : **Retirer** (statut
   `refuse`, sans liste noire ; impossible si un joueur le détient). Liste ponctuelle validée par l'admin :
