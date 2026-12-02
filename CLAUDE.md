@@ -342,7 +342,7 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
   Pendant le parcours : **FLASH masqué**, catégories derrière « Filtrer ▾ » (`#m-filtre`). Un joueur qui a déjà des ordres ne le voit jamais.
 - Marché : bandeau défilant d'actualité (`bandeau`), compte à rebours de la prochaine mise à jour,
   **FLASH** (1/12, décision d'Eddy : « ça donne beaucoup d'indications aux joueurs » → plus rare et en retard : ≥ +25 % en 1 h,
-  ≥ 10 mentions, non sensible, repéré par `scripts/flash.py`, publié **30 min plus tard**, **un seul par heure** au plus, table
+  ≥ 10 mentions, non sensible, **au moins 3 grands médias en 24 h** (rang 1 ou 2 de `rang_media`, via `pourquoi` ; 2/12, décision d'Eddy après le cas IKEA : lancements de produits relayés par des sites conso), repéré par `scripts/flash.py`, publié **30 min plus tard**, **un seul par heure** au plus, table
   `flashs` ; texte « X s'est envolé de +N % en 1 h · il y a 30 min »), top/flop en 6 h ou 24 h avec
   **catégories** (Tout, Politique, Monde, Société, Économie, Tech, Sport, Culture, Autres), onglets (décision d'Eddy du
   1/12, comme avant) **« Les + cotés »** (par défaut ; 10 cours les plus hauts, non sensibles, selon la catégorie : rang,
