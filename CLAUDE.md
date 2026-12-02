@@ -125,7 +125,8 @@ GitHub Actions rss.yml ── scripts/rss.py ── release « rss » (veille RS
 ### 2.4 Santé de la collecte et alertes
 - `presse.py` écrit une ligne `sante` (source `gdelt`) à chaque passage ; `rss.py` une ligne (source `rss`) toutes
   les 15 min (nouveaux articles, flux en panne) et, toutes les heures, le **recoupement** : part des titres RSS
-  (vus depuis plus d'1 h) retrouvés dans les titres GDELT du jour. Le 30/11 : **~16 %** seulement.
+  (vus depuis plus d'1 h) retrouvés dans les titres GDELT **du jour ou de la veille** (2/12 : avec le jour seul, la mesure tombait
+  à 1-2 % chaque matin — GDELT en retard, articles de la veille relus au redémarrage de la veille RSS). Le 30/11 : **~16 %** seulement.
 - `scripts/sante.py` (après chaque collecte + `veille-sante.yml`, GitHub, à :11 et :41, indépendant de cron-job.org)
   alerte l'admin si : base > 400 Mo (`taille_base`, offre gratuite 500 Mo ; 225 Mo le 1/12) ; dernier quart d'heure GDELT > 60 min (critique) ; dernier passage de collecte > 40 min
   (critique) ; < 7 quarts d'heure en 3 h ; veille RSS muette > 40 min ; ≥ 8 flux RSS en panne. Même alerte pas

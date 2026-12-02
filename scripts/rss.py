@@ -17,7 +17,7 @@ import subprocess
 import sys
 import time
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(__file__))
 from etude_rss import items                       # noqa: E402  (lecture RSS / Atom)
@@ -232,14 +232,20 @@ def supabase():
 
 
 def recoupement(jour, lignes):
-    """Part des titres RSS (vus depuis plus d'une heure) que GDELT a aussi captés aujourd'hui."""
-    nom = f"titres-{jour}.tsv.gz"
-    gh("release", "download", "donnees", "-p", nom, "-D", DOSSIER, "--clobber")
-    chemin = os.path.join(DOSSIER, nom)
-    if not os.path.exists(chemin):
+    """Part des titres RSS (vus depuis plus d'une heure) que GDELT a aussi captés, aujourd'hui ou la veille
+    (2/12 : le matin, la mesure du jour seul tombait à 1-2 % : GDELT en retard, et articles de la veille relus
+    au redémarrage de la veille RSS)."""
+    gdelt = set()
+    veille = (datetime.fromisoformat(jour) - timedelta(days=1)).date().isoformat()
+    for j in (veille, jour):
+        nom = f"titres-{j}.tsv.gz"
+        gh("release", "download", "donnees", "-p", nom, "-D", DOSSIER, "--clobber")
+        chemin = os.path.join(DOSSIER, nom)
+        if os.path.exists(chemin):
+            with gzip.open(chemin, "rt", encoding="utf-8") as f:
+                gdelt |= {norm(l.rstrip("\n").split("\t")[3]) for l in f if l.count("\t") >= 3}
+    if not gdelt:
         return None
-    with gzip.open(chemin, "rt", encoding="utf-8") as f:
-        gdelt = {norm(l.rstrip("\n").split("\t")[3]) for l in f if l.count("\t") >= 3}
     limite = (datetime.now(timezone.utc).timestamp() - 3600)
     vieux = [p for p in lignes if datetime.strptime(p[0], "%Y%m%d%H%M%S").replace(tzinfo=timezone.utc).timestamp() < limite]
     if not vieux:
