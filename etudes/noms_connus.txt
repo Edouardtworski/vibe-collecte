@@ -1,0 +1,916 @@
+# Liste de noms connus (2/12/2026, décision d'Eddy, cas DISIZ) — vérifiés sur Google Actualités avant tout ajout.
+# Une catégorie par ligne « ## Nom », puis un nom par ligne.
+## Rap et musiques urbaines
+Disiz
+Jul
+Ninho
+Damso
+Orelsan
+Booba
+Nekfeu
+PNL
+SCH
+Gims
+Soprano
+Aya Nakamura
+Niska
+Gazo
+Tiakola
+Werenoi
+Hamza
+Laylow
+Vald
+Lomepal
+Bigflo et Oli
+Kaaris
+Rohff
+Kery James
+Oxmo Puccino
+IAM
+Akhenaton
+MC Solaar
+Stromae
+Dinos
+Rim'K
+Naps
+Alonzo
+Lacrim
+Heuss l'Enfoiré
+Leto
+Zola
+Koba LaD
+Josman
+Luidji
+Nayra
+Theodora
+Gradur
+Sofiane
+Youssoupha
+Médine
+Sexion d'Assaut
+Black M
+Maître Gims
+Tayc
+Dadju
+Imen Es
+Franglish
+Keblack
+Naza
+L2B
+Favé
+Djadja et Dinaz
+Le Rat Luciano
+Lefa
+Freeze Corleone
+Kalash Criminel
+Ziak
+Plk
+Jok'air
+Rilès
+Bigflo
+## Chanson et pop
+Angèle
+Louane
+Vianney
+Zaz
+Indila
+Christine and the Queens
+Juliette Armanet
+Clara Luciani
+Pomme
+Slimane
+Vitaa
+Amir
+Kendji Girac
+Calogero
+Patrick Bruel
+Johnny Hallyday
+Mylène Farmer
+Francis Cabrel
+Jean-Jacques Goldman
+Renaud
+Florent Pagny
+Julien Doré
+Benjamin Biolay
+Étienne Daho
+Zazie
+Jenifer
+Nolwenn Leroy
+M Pokora
+Matt Pokora
+Lara Fabian
+Céline Dion
+Garou
+Michel Sardou
+Charles Aznavour
+Édith Piaf
+Serge Gainsbourg
+Jane Birkin
+Charlotte Gainsbourg
+Vanessa Paradis
+Indochine
+Noir Désir
+Louise Attaque
+Matmatah
+Les Vieilles Canailles
+Eddy Mitchell
+Jacques Dutronc
+Thomas Dutronc
+Françoise Hardy
+Sylvie Vartan
+David Hallyday
+Laeticia Hallyday
+Christophe Maé
+Bénabar
+Grand Corps Malade
+Gaël Faye
+Fakear
+Daft Punk
+David Guetta
+Bob Sinclar
+Martin Solveig
+DJ Snake
+M83
+Ben Mazué
+Hoshi
+Suzane
+Mentissa
+Pierre Garnier
+Star Academy
+Eurovision
+Marie-Agnès Gillot
+Mika
+Shakira
+Taylor Swift
+Beyoncé
+Rihanna
+Lady Gaga
+Madonna
+Billie Eilish
+Ed Sheeran
+Adele
+Coldplay
+U2
+Rolling Stones
+Paul McCartney
+Bruce Springsteen
+Elton John
+Dua Lipa
+Drake
+Kanye West
+Eminem
+Travis Scott
+The Weeknd
+Bad Bunny
+Sabrina Carpenter
+Olivia Rodrigo
+Harry Styles
+Metallica
+AC/DC
+Oasis
+Radiohead
+Depeche Mode
+Gorillaz
+Rosalía
+Shy'm
+Amel Bent
+Camélia Jordana
+Yseult
+Lou Doillon
+## Cinéma et séries (acteurs, actrices, réalisateurs)
+Omar Sy
+Pierre Niney
+Jean Dujardin
+Gilles Lellouche
+Marion Cotillard
+Léa Seydoux
+Isabelle Huppert
+Catherine Deneuve
+Juliette Binoche
+Vincent Cassel
+Tahar Rahim
+Romain Duris
+François Civil
+Vincent Lacoste
+Adèle Exarchopoulos
+Virginie Efira
+Karin Viard
+Sandrine Kiberlain
+Valérie Lemercier
+Audrey Tautou
+Jean Reno
+Christian Clavier
+Gérard Depardieu
+Fabrice Luchini
+Daniel Auteuil
+Vincent Lindon
+Benoît Poelvoorde
+Kad Merad
+Dany Boon
+José Garcia
+Alain Chabat
+Jamel Debbouze
+Franck Dubosc
+Guillaume Canet
+Mélanie Laurent
+Laetitia Casta
+Sophie Marceau
+Isabelle Adjani
+Emmanuelle Béart
+Alain Delon
+Jean-Paul Belmondo
+Louis de Funès
+Bérénice Bejo
+Camille Cottin
+Ana Girardot
+Noémie Merlant
+Adèle Haenel
+Swann Arlaud
+Raphaël Quenard
+Jonathan Cohen
+Leïla Bekhti
+Reda Kateb
+Roschdy Zem
+Sami Bouajila
+Ahmed Sylla
+Jacques Audiard
+Justine Triet
+Luc Besson
+Michel Hazanavicius
+Céline Sciamma
+Julia Ducournau
+François Ozon
+Cédric Klapisch
+Olivier Nakache
+Éric Toledano
+Mathieu Kassovitz
+Ladj Ly
+Coralie Fargeat
+Quentin Tarantino
+Christopher Nolan
+Steven Spielberg
+Martin Scorsese
+Ridley Scott
+James Cameron
+Denis Villeneuve
+Tim Burton
+Wes Anderson
+Greta Gerwig
+Leonardo DiCaprio
+Brad Pitt
+Tom Cruise
+Johnny Depp
+Angelina Jolie
+Margot Robbie
+Timothée Chalamet
+Zendaya
+Scarlett Johansson
+Meryl Streep
+Nicole Kidman
+Ryan Gosling
+Keanu Reeves
+Robert De Niro
+Al Pacino
+Tom Hanks
+George Clooney
+Julia Roberts
+Jennifer Lawrence
+Emma Stone
+Pedro Pascal
+Cillian Murphy
+Florence Pugh
+Austin Butler
+Barbie
+Oppenheimer
+Dune
+Avatar
+Star Wars
+Marvel
+Pixar
+Disney
+Netflix
+Disney+
+Canal+
+Prime Video
+Apple TV
+HBO
+Mubi
+Le Comte de Monte-Cristo
+Les Trois Mousquetaires
+Astérix
+Kaamelott
+Bienvenue chez les Ch'tis
+Intouchables
+Emily in Paris
+Lupin
+Plus belle la vie
+Demain nous appartient
+Ici tout commence
+Un si grand soleil
+Stranger Things
+The Crown
+Squid Game
+House of the Dragon
+The Last of Us
+The Bear
+Succession
+Black Mirror
+La Casa de Papel
+Dix pour cent
+HPI
+Capitaine Marleau
+Engrenages
+Le Bureau des légendes
+Festival de Cannes
+César
+Oscars
+Golden Globes
+## Humour
+Florence Foresti
+Gad Elmaleh
+Kev Adams
+Blanche Gardin
+Fary
+Inès Reg
+Haroun
+Paul Mirabel
+Djamil le Shlag
+Elie Semoun
+Muriel Robin
+Anne Roumanoff
+Michèle Bernier
+Jérémy Ferrari
+Laurent Gerra
+Nicolas Canteloup
+Stéphane Guillon
+Guillaume Meurice
+Thomas Ngijol
+Fabrice Éboué
+Malik Bentalha
+Norman Thavaud
+Cyprien
+Squeezie
+Mcfly et Carlito
+Natoo
+Tibo InShape
+Inoxtag
+Michou
+Lena Situations
+Amixem
+Joueur du Grenier
+Hugo Décrypte
+HugoDécrypte
+Léna Mahfouf
+Gotaga
+Kameto
+Karmine Corp
+Mister V
+Seb la Frite
+EnjoyPhoenix
+Poisson Fécond
+Jhon Rachid
+Sofyan
+Booder
+Ary Abittan
+Artus
+Alex Lutz
+Bérengère Krief
+Camille Lellouche
+Shirley Souagnon
+Roman Frayssinet
+Panayotis Pascot
+Waly Dia
+## Télévision, radio, animateurs
+Cyril Hanouna
+Nagui
+Jean-Pierre Foucault
+Michel Drucker
+Laurent Ruquier
+Thierry Ardisson
+Karine Le Marchand
+Stéphane Plaza
+Cyril Lignac
+Philippe Etchebest
+Christophe Michalak
+Laurent Delahousse
+Anne-Sophie Lapix
+Gilles Bouleau
+Anne-Claire Coudray
+Léa Salamé
+Yann Barthès
+Élise Lucet
+Karine Ferri
+Nikos Aliagas
+Patrick Sébastien
+Stéphane Bern
+Faustine Bollaert
+Jean-Luc Reichmann
+Julien Lepers
+Thierry Lhermitte
+Alessandra Sublet
+Ophélie Meunier
+Bernard de La Villardière
+Pascal Praud
+Apolline de Malherbe
+Jean-Jacques Bourdin
+Sonia Mabrouk
+Marc-Olivier Fogiel
+Anne Nivat
+Benjamin Duhamel
+Hugo Clément
+Thomas Sotto
+Quotidien
+TPMP
+Touche pas à mon poste
+Koh-Lanta
+The Voice
+Danse avec les stars
+Qui veut gagner des millions
+Pékin Express
+Top Chef
+Le Meilleur Pâtissier
+Les 12 coups de midi
+N'oubliez pas les paroles
+Fort Boyard
+Secret Story
+Les Marseillais
+Les Anges
+L'amour est dans le pré
+Mariés au premier regard
+Zone interdite
+Envoyé spécial
+Complément d'enquête
+Cash Investigation
+C à vous
+C dans l'air
+Les Grosses Têtes
+On n'est pas couché
+Téléthon
+Miss France
+Ève Gilles
+Sylvie Tellier
+Cauet
+Jordan De Luxe
+Valérie Benaïm
+Matthieu Delormeau
+Géraldine Maillet
+Benjamin Castaldi
+Elodie Gossuin
+## Sport (sportifs)
+Kylian Mbappé
+Antoine Griezmann
+Ousmane Dembélé
+Olivier Giroud
+Hugo Lloris
+Mike Maignan
+Aurélien Tchouaméni
+Eduardo Camavinga
+William Saliba
+Jules Koundé
+Theo Hernandez
+Bradley Barcola
+Michael Olise
+Désiré Doué
+Rayan Cherki
+Warren Zaïre-Emery
+Didier Deschamps
+Zinédine Zidane
+Thierry Henry
+Karim Benzema
+Paul Pogba
+N'Golo Kanté
+Franck Ribéry
+Lionel Messi
+Cristiano Ronaldo
+Neymar
+Erling Haaland
+Lamine Yamal
+Jude Bellingham
+Vinicius
+Harry Kane
+Mohamed Salah
+Luis Enrique
+Pep Guardiola
+Carlo Ancelotti
+Jürgen Klopp
+José Mourinho
+Roberto De Zerbi
+Paulo Fonseca
+Antoine Dupont
+Romain Ntamack
+Louis Bielle-Biarrey
+Thomas Ramos
+Grégory Alldritt
+Fabien Galthié
+Gaël Fickou
+Matthieu Jalibert
+Damian Penaud
+Léon Marchand
+Florent Manaudou
+Teddy Riner
+Clarisse Agbégnénou
+Victor Wembanyama
+Tony Parker
+Rudy Gobert
+Evan Fournier
+Nicolas Batum
+LeBron James
+Stephen Curry
+Michael Jordan
+Kevin Durant
+Giannis Antetokounmpo
+Luka Doncic
+Tadej Pogačar
+Jonas Vingegaard
+Remco Evenepoel
+Julian Alaphilippe
+Romain Bardet
+Thibaut Pinot
+Mathieu van der Poel
+Wout van Aert
+Lenny Martinez
+Pauline Ferrand-Prévot
+Novak Djokovic
+Rafael Nadal
+Roger Federer
+Carlos Alcaraz
+Jannik Sinner
+Arthur Fils
+Ugo Humbert
+Gaël Monfils
+Richard Gasquet
+Caroline Garcia
+Iga Swiatek
+Aryna Sabalenka
+Coco Gauff
+Max Verstappen
+Lewis Hamilton
+Charles Leclerc
+Pierre Gasly
+Esteban Ocon
+Isack Hadjar
+Lando Norris
+Oscar Piastri
+Fernando Alonso
+Sébastien Loeb
+Sébastien Ogier
+Fabio Quartararo
+Johann Zarco
+Marc Marquez
+Mondo Duplantis
+Kevin Mayer
+Renaud Lavillenie
+Sasha Zhoya
+Usain Bolt
+Martin Fourcade
+Quentin Fillon Maillet
+Julia Simon
+Justine Braisaz-Bouchet
+Lou Jeanmonnot
+Éric Perrot
+Clément Noël
+Alexis Pinturault
+Cyprien Sarrazin
+Tessa Worley
+Perrine Laffont
+Kevin Rolland
+Nikola Karabatic
+Dika Mem
+Ludovic Fabregas
+Estelle Nze Minko
+Cédric Doumbè
+Ciryl Gane
+Benoît Saint-Denis
+Francis Ngannou
+Tony Yoka
+Mike Tyson
+Conor McGregor
+Kilian Jornet
+François D'Haene
+Mathieu Blanchard
+Armand Duplantis
+Simone Biles
+Mélanie de Jesus dos Santos
+Kauli Vaast
+Jérémy Florès
+Charles Rozoy
+Marie-José Pérec
+Alain Prost
+Yannick Noah
+Amélie Mauresmo
+Marion Bartoli
+Bixente Lizarazu
+Christophe Dugarry
+Laurent Blanc
+Arsène Wenger
+Raymond Domenech
+Pierre Ménès
+Daniel Riolo
+Jérôme Rothen
+## Sport (clubs, compétitions)
+PSG
+Paris Saint-Germain
+OM
+Olympique de Marseille
+OL
+Olympique lyonnais
+LOSC
+AS Monaco
+Stade rennais
+RC Lens
+OGC Nice
+FC Nantes
+Girondins de Bordeaux
+AS Saint-Étienne
+RC Strasbourg
+Stade brestois
+Montpellier HSC
+Toulouse FC
+Paris FC
+FC Barcelone
+Real Madrid
+Manchester City
+Manchester United
+Liverpool
+Arsenal
+Chelsea
+Bayern Munich
+Juventus
+Inter Milan
+AC Milan
+Ligue des champions
+Ligue 1
+Premier League
+Coupe du monde
+Euro 2028
+Coupe de France
+Ballon d'Or
+Stade Toulousain
+Stade Rochelais
+Racing 92
+Stade Français
+RC Toulon
+Union Bordeaux-Bègles
+ASM Clermont
+Top 14
+XV de France
+Tournoi des Six Nations
+Champions Cup
+NBA
+Euroleague
+Asvel
+Paris Basketball
+Roland-Garros
+Wimbledon
+US Open
+Open d'Australie
+Tour de France
+Paris-Roubaix
+Giro
+Vuelta
+Formule 1
+Grand Prix de Monaco
+24 Heures du Mans
+Dakar
+Vendée Globe
+Route du Rhum
+Coupe de l'America
+Jeux olympiques
+Jeux paralympiques
+JO 2030
+Marathon de Paris
+UTMB
+Diagonale des Fous
+SaintéLyon
+Super Bowl
+NFL
+UFC
+## Marques, entreprises, tech
+Apple
+iPhone
+Samsung
+Google
+Microsoft
+Amazon
+Meta
+Facebook
+Instagram
+TikTok
+Snapchat
+YouTube
+WhatsApp
+Twitter
+Bluesky
+OpenAI
+ChatGPT
+Mistral AI
+Anthropic
+Gemini
+Nvidia
+Tesla
+SpaceX
+Starlink
+Elon Musk
+Mark Zuckerberg
+Jeff Bezos
+Sam Altman
+Tim Cook
+Bill Gates
+Xavier Niel
+Bernard Arnault
+Vincent Bolloré
+Rodolphe Saadé
+Patrick Drahi
+SFR
+Bouygues Telecom
+LVMH
+Louis Vuitton
+Dior
+Chanel
+Hermès
+Kering
+Gucci
+L'Oréal
+TotalEnergies
+EDF
+Engie
+Airbus
+Renault
+Peugeot
+Stellantis
+Citroën
+Dacia
+Alpine
+Volkswagen
+BMW
+Mercedes
+Toyota
+BYD
+Ferrari
+Porsche
+SNCF
+TGV
+Ouigo
+RATP
+Air France
+Ryanair
+easyJet
+Carrefour
+Leclerc
+Lidl
+Aldi
+Intermarché
+Auchan
+Système U
+Monoprix
+Picard
+Decathlon
+Fnac
+Darty
+Boulanger
+Ikea
+Leroy Merlin
+Shein
+Temu
+Zara
+H&M
+Primark
+Vinted
+Leboncoin
+Le Bon Coin
+Blablacar
+Doctolib
+Deliveroo
+Uber
+Uber Eats
+Airbnb
+Booking
+Spotify
+Deezer
+Twitch
+Discord
+Ubisoft
+Nintendo
+PlayStation
+Xbox
+Sony
+GTA 6
+Fortnite
+Minecraft
+Pokémon
+League of Legends
+EA Sports FC
+Call of Duty
+McDonald's
+Burger King
+KFC
+Starbucks
+Coca-Cola
+Pepsi
+Nestlé
+Danone
+Lactalis
+Michelin
+Saint-Gobain
+Sanofi
+BNP Paribas
+Société Générale
+Crédit Agricole
+La Poste
+Bpifrance
+Boursorama
+Revolut
+Bitcoin
+Ethereum
+Binance
+Ledger
+Tether
+CAC 40
+Nasdaq
+Wall Street
+BCE
+FMI
+## Livres, idées, culture
+Michel Houellebecq
+Joël Dicker
+Guillaume Musso
+Marc Levy
+Virginie Despentes
+Annie Ernaux
+Amélie Nothomb
+Leïla Slimani
+Kamel Daoud
+Mohamed Mbougar Sarr
+Édouard Louis
+Jean-Christophe Grangé
+Fred Vargas
+Riad Sattouf
+Joann Sfar
+Goscinny
+Uderzo
+Tintin
+Spirou
+One Piece
+Naruto
+Dragon Ball
+Harry Potter
+J.K. Rowling
+Stephen King
+Prix Goncourt
+Prix Renaudot
+Louvre
+Musée d'Orsay
+Centre Pompidou
+Château de Versailles
+Notre-Dame de Paris
+Tour Eiffel
+Mont-Saint-Michel
+Disneyland Paris
+Parc Astérix
+Puy du Fou
+Fête de la musique
+Solidays
+Rock en Seine
+Les Vieilles Charrues
+Hellfest
+We Love Green
+Francofolies
+Victoires de la musique
+NRJ Music Awards
+Accor Arena
+Stade de France
+## Personnalités publiques diverses
+Brigitte Macron
+Carla Bruni
+Julie Gayet
+Thomas Pesquet
+Sophie Adenot
+Mike Horn
+Nicolas Hulot
+Yann Arthus-Bertrand
+Cédric Villani
+Didier Raoult
+Boris Cyrulnik
+Matthieu Ricard
+Christophe André
+Pape Léon XIV
+Léon XIV
+Dalaï-lama
+Greta Thunberg
+Malala
+Barack Obama
+Michelle Obama
+Kamala Harris
+Joe Biden
+Oprah Winfrey
+Kim Kardashian
+Kylie Jenner
+Paris Hilton
+Prince William
+Kate Middleton
+Prince Harry
+Meghan Markle
+Charles III
+Albert de Monaco
+Charlene de Monaco
+Felipe VI

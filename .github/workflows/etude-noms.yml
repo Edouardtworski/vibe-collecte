@@ -1,23 +1,35 @@
 name: STRILLO · Étude noms connus absents du jeu (outil)
 on: workflow_dispatch
 permissions:
-  contents: read
+  contents: write
 jobs:
   e:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - name: Archive d'un an
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release download archive -p "titres-*.tsv.gz" -D archive --clobber
-      - name: Étude
+      - name: Étude (noms d'un an de presse)
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: python3 scripts/etude_noms.py archive
-      - uses: actions/upload-artifact@v4
-        with:
-          name: noms
-          path: noms.json
+      - name: B1 (archive nettoyée)
+        run: |
+          pip install -q wordfreq
+          python3 scripts/noms_liste.py b1 noms.json b1.json
+      - name: B2 (liste écrite, vérifiée sur Google Actualités)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python3 scripts/noms_liste.py b2 etudes/noms_connus.txt b2.json
+      - name: Résultats dans la release « etudes »
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view etudes >/dev/null 2>&1 || gh release create etudes --title "Études (outils)" --notes "Fichiers produits par les études ponctuelles."
+          for f in noms.json b1.json b2.json; do [ -f "$f" ] && gh release upload etudes "$f" --clobber; done
