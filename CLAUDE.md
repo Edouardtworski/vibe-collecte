@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 02/12/2026 (Marché allégé + « premier pas » du nouveau joueur ; revue : onglets Lire / Écouter, journaux radio ; FLASH en retard ; bouton La Revue).
+Dernière mise à jour : 02/12/2026 (achat programmé depuis l'écran d'achat ; Marché allégé + « premier pas » du nouveau joueur ; revue : onglets Lire / Écouter, journaux radio ; FLASH en retard ; bouton La Revue).
 
 ---
 
