@@ -28,7 +28,7 @@ from datetime import datetime, timedelta, timezone
 sys.path.insert(0, os.path.dirname(__file__))
 from presse import Supabase, norm                 # noqa: E402
 
-SITES_MIN = 8
+SITES_MIN = 6           # 2/12 (décision d'Eddy) : 8 → 6 sites en 24 h
 HAUSSE = 2.0
 PAR_PASSAGE = 60
 

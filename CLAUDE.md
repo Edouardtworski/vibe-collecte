@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 02/12/2026 (revente automatique à une date ; « Ça monte » réservé aux mots vus par ≥ 3 grands médias ; Paris Match, actu.fr et suppléments magazine passés en rang 3 ; achat programmé depuis l'écran d'achat ; Marché allégé + « premier pas » du nouveau joueur ; revue : onglets Lire / Écouter, journaux radio ; FLASH en retard ; bouton La Revue).
+Dernière mise à jour : 02/12/2026 (ajout d'un mot bien visible dans la recherche ; ajout automatique à 6 sites ; revente automatique à une date ; « Ça monte » réservé aux mots vus par ≥ 3 grands médias ; Paris Match, actu.fr et suppléments magazine passés en rang 3 ; achat programmé depuis l'écran d'achat ; Marché allégé + « premier pas » du nouveau joueur ; revue : onglets Lire / Écouter, journaux radio ; FLASH en retard ; bouton La Revue).
 
 ---
 
@@ -271,7 +271,7 @@ Par quart d'heure (lot) : `d = 0,5^(1/240)` (le poids d'un article est divisé p
   **Retirer** (1/12) : mot en attente retiré sans liste noire (faute de frappe, doublon ; `admin_retirer_attente`).
 - **Ajout automatique** (décision d'Eddy du 30/11 : « sans limite ») : `scripts/decouverte.py`, chaque heure, lit les titres
   des 24 h (`presse.titre`), repère les noms propres / sigles en capitales (sans prénoms seuls, médias, départements,
-  régions, mots génériques — listes `EXCLUS`, `PRENOMS`), cités par **≥ 8 sites** en 24 h et **≥ 2 ×** leur moyenne de sites
+  régions, mots génériques — listes `EXCLUS`, `PRENOMS`), cités par **≥ 6 sites** en 24 h (8 jusqu'au 2/12 ; décision d'Eddy : plus de noms connus cotés d'office) et **≥ 2 ×** leur moyenne de sites
   par jour des 6 jours d'avant ; `coter_auto` (même admission qu'un mot de joueur, `titres.auto = true`, `cree_par` vide).
   Garde-fou technique : 60 mots par passage. Admin → « Mots ajoutés automatiquement · 7 jours » (sans les ajouts en masse,
   `titres.en_masse`, décision d'Eddy du 1/12) : **Retirer** (statut
@@ -357,8 +357,7 @@ expliqué dans les règles « En pratique » ; « Ça retombe » inchangé) (Tou
   souple (crée le mot s'il n'existe pas ; message si mot en attente).
 - **Recherche** (1/12, décision d'Eddy) : suggestions pendant la frappe (`suggestions`, dès 2 lettres) classées : début du
   nom, début d'un mot, contenu, puis **faute de frappe proche** (`proche` : distance d'édition ≤ 1, ≤ 2 si ≥ 7 lettres,
-  inversion comptée 1 ; « micael caine » → MICHAEL CAINE) ; **mot coté contenu dans la recherche** (2/12, cas DAVID LISNARD créé en doublon de LISNARD, retiré le jour même) : chaque mot du nom coté est retrouvé (ou presque, ≥ 5 lettres) dans la recherche → proposé en tête (« emmanuel macron » → MACRON) ; et en validant une recherche sans nom exact, si un tel mot existe, encadré « X existe déjà. C'est lui ? » [Oui, X] [Non, coter « … »] avant toute création ; 6 au plus, triées par cours ; dernière ligne « ＋ Coter « … »
-  comme nouveau mot » (sauf si le nom exact existe).
+  inversion comptée 1 ; « micael caine » → MICHAEL CAINE) ; **mot coté contenu dans la recherche** (2/12, cas DAVID LISNARD créé en doublon de LISNARD, retiré le jour même) : chaque mot du nom coté est retrouvé (ou presque, ≥ 5 lettres) dans la recherche → proposé en tête (« emmanuel macron » → MACRON) ; et en validant une recherche sans nom exact, si un tel mot existe, encadré « X existe déjà. C'est lui ? » [Oui, X] [Non, coter « … »] avant toute création ; 6 au plus, triées par cours ; en dessous, **carte en pointillés violets** « X n'est pas encore dans le jeu / Ce n'est aucun de ces mots ? · ＋ Coter « … » maintenant · Gratuit et immédiat » (`.r-neuf`, `#r-coter` ; 2/12, cas DISIZ : l'ancienne ligne grise passait inaperçue, on croyait le mot introuvable ; sauf si le nom exact existe).
 - **Brief du matin** : retiré le 1/12 (décision d'Eddy : doublon avec la revue de presse) ; la notification du matin est
   celle de la revue (7 h, avec l'évolution du portefeuille).
 - **Revue de presse** (1/12, décision d'Eddy : « comme les vrais médias, une du matin et une du soir » ; 7 h et 18 h 30) : `scripts/revue.py`

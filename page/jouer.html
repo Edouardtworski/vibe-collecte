@@ -434,6 +434,10 @@ body.avec-lecteur .app{padding-bottom:calc(140px + env(safe-area-inset-bottom,0p
 .auto-m{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .auto-m .ach{border:1px solid var(--trait);background:none;color:var(--gris);border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;font-weight:600}
 .auto-m .ach.on,.auto-q .ach.on{border-color:var(--violet);color:var(--violet);background:rgba(109,74,255,.08)}
+.r-neuf{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;text-align:left;padding:14px 16px;border:2px dashed var(--violet);border-radius:16px;background:rgba(109,74,255,.06);color:var(--encre);font:inherit;cursor:pointer}
+.r-neuf .r-n-t{font-size:14px}
+.r-neuf .r-n-b{font-weight:700;font-size:16px;color:var(--violet)}
+.r-neuf .r-n-s{font-size:12px;color:var(--gris)}
 .auto-q{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .auto-q .ach{border:1px solid var(--trait);background:none;color:var(--gris);border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;font-weight:600}
 .auto-r input{width:72px}
@@ -1234,7 +1238,7 @@ body.sombre .majb b{color:var(--lime)}
       <p style="margin:0;font-size:14px;line-height:1.6">Toutes les 15 minutes, on lit <b>les titres de tous les articles</b> de la presse francophone : ceux des grands médias, relevés en direct sur leurs flux toutes les 5 minutes, et ceux de centaines de sites régionaux et spécialisés (via GDELT). Un même article n'est compté qu'une fois. On compte combien parlent du mot, rapporté au total.</p>
       <div class="eq" style="margin-top:10px"><span>1 titre sur 1 000 parle du mot</span><span>cours 1 000</span><span>5 titres sur 1 000</span><span>cours 5 000</span><span>1 titre sur 100</span><span>cours 10 000</span></div>
       <p style="margin:0;font-size:14px;line-height:1.6"><b>Un mot et sa famille :</b> un titre compte s'il contient le mot ou une variante proche (pluriel, « cryptographie » et « cryptographique »…), sans tenir compte des accents ni des majuscules. Certains mots ont aussi des synonymes ajoutés par l'équipe.</p>
-      <p style="margin:0;font-size:14px;line-height:1.6"><b>De nouveaux mots chaque heure :</b> en plus des mots que vous cherchez, le jeu cote tout seul les noms et sujets qui montent dans la presse (cités par au moins 8 sites en 24 h, deux fois plus que d'habitude). Ils suivent les mêmes règles : pas de victimes, de drames ni de personnes privées.</p>
+      <p style="margin:0;font-size:14px;line-height:1.6"><b>De nouveaux mots chaque heure :</b> en plus des mots que vous cherchez, le jeu cote tout seul les noms et sujets qui montent dans la presse (cités par au moins 6 sites en 24 h, deux fois plus que d'habitude). Ils suivent les mêmes règles : pas de victimes, de drames ni de personnes privées.</p>
       <p style="margin:0;font-size:14px;line-height:1.6"><b>Un mot encore inconnu de nos sources :</b> s'il est mis en attente faute d'articles, le jeu le cherche aussi sur Google Actualités. S'il y trouve de vrais articles récents (au moins 5, de 3 sites différents, hors drames), le mot s'ouvre tout seul et tu es prévenu. Google ne sert qu'à cette vérification, pas au calcul du cours.</p>
       <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>La presse a de la mémoire :</b> un article compte à 100 % quand il sort, à 50 % au bout de 2 jours et demi, à 25 % au bout de 5 jours… Un buzz monte vite et retombe en pente douce, sans faux pics la nuit ni le week-end.</p>
     </div>
@@ -2182,8 +2186,10 @@ function suggestions() {
     s = s.map(x => x[2]);
   } else suggestions.proches = [];
   const exact = s.some(c => norm(nom(c.titre)).trim() === nq);
-  $('r-sugg').innerHTML = s.map(ligneTitre).join('') + (q.length >= 2 && !exact
-    ? `<button type="button" class="ligne" id="r-coter" style="background:var(--soft)"><span class="g"><span class="nom" style="color:var(--gris)">＋ Coter « ${esc(q)} » comme nouveau mot</span><span class="sous">${s.length ? 'seulement si ce n’est aucun des mots ci-dessus' : 'aucun mot coté ne ressemble à ta recherche'}</span></span></button>` : '');
+  // 2/12 (cas DISIZ, décision d'Eddy) : l'ajout d'un mot doit sauter aux yeux, sinon on croit qu'il n'existe pas
+  const ajout = q.length >= 2 && !exact
+    ? `<button type="button" class="r-neuf" id="r-coter"><span class="r-n-t">${s.length ? 'Ce n’est aucun de ces mots ?' : `<b>${esc(q.toUpperCase())}</b> n’est pas encore dans le jeu`}</span><span class="r-n-b">＋ Coter « ${esc(q)} » maintenant</span><span class="r-n-s">Gratuit et immédiat : il entre en bourse tout de suite s’il est dans la presse.</span></button>` : '';
+  $('r-sugg').innerHTML = s.length ? s.map(ligneTitre).join('') + ajout : ajout;
   brancher($('r-sugg'));
   if ($('r-coter')) $('r-coter').onclick = () => { suggestions.forcer = true; $('f-cherche').requestSubmit(); };
   $('r-tendances').hidden = q.length >= 2;
