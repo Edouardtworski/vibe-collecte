@@ -61,6 +61,10 @@ def main():
         return
     prets = sb.appel("GET", "/rest/v1/flashs?select=id,titre&publie_le=is.null&detecte_le=lte." + iso(now - timedelta(minutes=30))
                      + "&detecte_le=gte." + iso(now - timedelta(minutes=90)) + "&order=detecte_le&limit=1") or []
+    if prets and grands_medias(sb, prets[0]["titre"], depuis) < GRANDS:     # revérifié au moment de publier
+        sb.appel("DELETE", f"/rest/v1/flashs?id=eq.{prets[0]['id']}", prefer="return=minimal")
+        print(f"FLASH écarté à la publication : {prets[0]['titre']}")
+        prets = []
     if prets:
         sb.appel("PATCH", f"/rest/v1/flashs?id=eq.{prets[0]['id']}", {"publie_le": now.isoformat()}, prefer="return=minimal")
         print(f"FLASH publié : {prets[0]['titre']}")
