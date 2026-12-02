@@ -433,7 +433,9 @@ body.avec-lecteur .app{padding-bottom:calc(140px + env(safe-area-inset-bottom,0p
 .auto-b{display:flex;align-items:center;gap:12px}
 .auto-m{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .auto-m .ach{border:1px solid var(--trait);background:none;color:var(--gris);border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;font-weight:600}
-.auto-m .ach.on{border-color:var(--violet);color:var(--violet);background:rgba(109,74,255,.08)}
+.auto-m .ach.on,.auto-q .ach.on{border-color:var(--violet);color:var(--violet);background:rgba(109,74,255,.08)}
+.auto-q{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.auto-q .ach{border:1px solid var(--trait);background:none;color:var(--gris);border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;font-weight:600}
 .auto-r input{width:72px}
 .auto-n{font-size:11.5px;color:var(--gris);margin:8px 0 0;line-height:1.45}
 /* Onglets Ordres / Chat */
@@ -1264,7 +1266,7 @@ body.sombre .majb b{color:var(--lime)}
       <ul class="regles" style="padding-left:18px;margin:0">
         <li><b>Achète avant que la presse s'emballe</b> : c'est là que le cours décolle.</li>
         <li><b>Revends quand le soufflé retombe</b> : la mémoire efface la moitié du buzz tous les 2 jours et demi.</li>
-        <li><b>Programme tes ordres</b> : une revente automatique (seuil haut ou bas) sur un mot détenu, ou un <b>achat programmé</b> sur n'importe quel mot, à un cours (« s'il descend sous… », « s'il dépasse… ») ou à une date et une heure. L'achat se fait à la première mise à jour des cours où la condition est remplie, au cours de ce moment-là. Les points sont <b>réservés</b> dès la programmation (ils comptent toujours dans ta valeur) ; l'ordre est valable 7 jours au plus et jamais au-delà de la fin du mois : sinon il tombe et les points redeviennent disponibles.</li>
+        <li><b>Programme tes ordres</b> : une revente automatique sur un mot détenu (seuil haut ou bas, ou à une date et une heure avant la fin du mois), ou un <b>achat programmé</b> sur n'importe quel mot, à un cours (« s'il descend sous… », « s'il dépasse… ») ou à une date et une heure. L'achat se fait à la première mise à jour des cours où la condition est remplie, au cours de ce moment-là. Les points sont <b>réservés</b> dès la programmation (ils comptent toujours dans ta valeur) ; l'ordre est valable 7 jours au plus et jamais au-delà de la fin du mois : sinon il tombe et les points redeviennent disponibles.</li>
         <li>Les variations affichées (▲ ▼) comparent au cours d'il y a 24 h.</li>
         <li><b>« Ça monte »</b> et le <b>FLASH</b> ne montrent que des mots dont au moins <b>3 grands médias</b> (presse de référence, grandes radios et télés, grande presse régionale) ont parlé en 24 h : ça écarte les petits buzz et la publicité. Les cours, eux, comptent tous les sites.</li>
       </ul>
@@ -1414,7 +1416,7 @@ async function charger() {
     sb.from('joueurs').select('pseudo, solde, avatar, cree_le, masque, admin').eq('id', moi.id).maybeSingle(),
     sb.from('ordres').select('titre, sens, montant, prix, cree_le').order('cree_le'),
     sb.from('classement').select('pseudo, total, avatar, jid').order('total', {ascending: false}),
-    sb.from('ordres_auto').select('titre, haut, bas, mode'),
+    sb.from('ordres_auto').select('titre, haut, bas, mode, quand'),
     sb.from('suivis').select('titre, alerte'),
     sb.from('achats_prog').select('id, titre, montant, mode, sens, seuil, quand, expire').eq('statut', 'attente').order('cree_le')
   ]);
@@ -2592,14 +2594,22 @@ function vPorte() {
     const pv = p.valeur / p.investi - 1, o = ouverte === p.titre, achats = ordres.filter(x => x.titre === p.titre && x.sens === 'investir');
     const lots = achats.slice(-6).map(a => { const val = Number(a.montant) * Number(p.prix) / Number(a.prix), r = val / Number(a.montant) - 1;
       return `<div class="lot"><span style="color:var(--gris);min-width:0"><span class="q">${new Date(a.cree_le).toLocaleString('fr-FR', {weekday: 'short', hour: '2-digit', minute: '2-digit'})}</span>investi ${fmt(a.montant)} au cours de ${fmt(a.prix)}</span><span class="${cls(r)}">${fmt(val)} · ${pct(r)}</span></div>`; }).join('');
-    return `<div class="pos${o ? ' ouverte' : ''}"><button type="button" data-p="${esc(p.titre)}" aria-expanded="${o}"><span style="flex:1 1 auto;min-width:0"><span class="nom">${esc(nom(p.titre))}</span><span class="sous">investi ${fmt(p.investi)} pts · ${achats.length} achat${achats.length > 1 ? 's' : ''}${autos.some(a => a.titre === p.titre) ? ' · ⏱ revente auto' : ''}</span></span><span style="text-align:right"><span style="display:block;font-family:var(--mono);font-weight:600;font-size:14px">${fmt(p.valeur)} pts</span><span class="${cls(pv)}" style="display:block;font-family:var(--mono);font-size:11px;font-weight:600">${pct(pv)}</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${o ? '#6D4AFF' : '#6A6477'}" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex:0 0 auto;transform:rotate(${o ? 180 : 0}deg)"><polyline points="6,10 12,16 18,10"/></svg></button>${o ? `<div class="lots"><svg id="p-courbe" viewBox="0 0 342 120" style="touch-action:pan-y" role="img" aria-label="Cours sur 7 jours, avec tes achats" style="display:block;width:100%;height:auto;margin-bottom:2px"></svg><div class="axes" id="p-axes" style="padding:0 2px 6px"></div>${lots}${blocAuto(p)}<button type="button" class="btn contour" style="min-height:38px;font-size:13px;margin-top:4px" data-f="${esc(p.titre)}">Voir la fiche du titre</button><div style="display:flex;gap:8px"><button type="button" class="btn violet" style="min-height:38px;font-size:13px" data-a="${esc(p.titre)}">Renforcer</button><button type="button" class="btn contour" style="min-height:38px;font-size:13px" data-v="${esc(p.titre)}">Vendre</button></div></div>` : ''}</div>`;
+    return `<div class="pos${o ? ' ouverte' : ''}"><button type="button" data-p="${esc(p.titre)}" aria-expanded="${o}"><span style="flex:1 1 auto;min-width:0"><span class="nom">${esc(nom(p.titre))}</span><span class="sous">investi ${fmt(p.investi)} pts · ${achats.length} achat${achats.length > 1 ? 's' : ''}${(a => !a ? '' : a.mode === 'date' ? ' · ⏱ revente ' + esc(quandTxt(a.quand)) : ' · ⏱ revente auto')(autos.find(a => a.titre === p.titre))}</span></span><span style="text-align:right"><span style="display:block;font-family:var(--mono);font-weight:600;font-size:14px">${fmt(p.valeur)} pts</span><span class="${cls(pv)}" style="display:block;font-family:var(--mono);font-size:11px;font-weight:600">${pct(pv)}</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${o ? '#6D4AFF' : '#6A6477'}" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex:0 0 auto;transform:rotate(${o ? 180 : 0}deg)"><polyline points="6,10 12,16 18,10"/></svg></button>${o ? `<div class="lots"><svg id="p-courbe" viewBox="0 0 342 120" style="touch-action:pan-y" role="img" aria-label="Cours sur 7 jours, avec tes achats" style="display:block;width:100%;height:auto;margin-bottom:2px"></svg><div class="axes" id="p-axes" style="padding:0 2px 6px"></div>${lots}${blocAuto(p)}<button type="button" class="btn contour" style="min-height:38px;font-size:13px;margin-top:4px" data-f="${esc(p.titre)}">Voir la fiche du titre</button><div style="display:flex;gap:8px"><button type="button" class="btn violet" style="min-height:38px;font-size:13px" data-a="${esc(p.titre)}">Renforcer</button><button type="button" class="btn contour" style="min-height:38px;font-size:13px" data-v="${esc(p.titre)}">Vendre</button></div></div>` : ''}</div>`;
   }).join('');
   $('p-liste').querySelectorAll('[data-p]').forEach(b => b.onclick = () => { ouverte = ouverte === b.dataset.p ? null : b.dataset.p; vPorte(); });
   $('p-liste').querySelectorAll('[data-f]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.f));
   $('p-liste').querySelectorAll('[data-aok]').forEach(b => b.onclick = async () => {
-    const z = b.closest('.auto'), h = z.querySelector('[data-ah]').value, ba = z.querySelector('[data-ab]').value;
-    const ex = autos.find(x => x.titre === b.dataset.aok);
+    const z = b.closest('.auto'), ex = autos.find(x => x.titre === b.dataset.aok);
     const m = modeAuto[b.dataset.aok] || (ex && ex.mode) || 'pct', k = m === 'pct' ? 100 : 1;
+    if (m === 'date') {          // 2/12 (décision d'Eddy) : revendre à une date et une heure choisies
+      const v = z.querySelector('[data-ad]').value, d = v ? new Date(v) : null;
+      if (!d || isNaN(d) || d < new Date()) return dire('Choisis une date à venir.');
+      const r = await sb.rpc('regler_auto', {t: b.dataset.aok, p_haut: null, p_bas: null, p_mode: 'date', p_quand: d.toISOString()});
+      if (r.error) return dire(r.error.message);
+      delete brouillonAuto[b.dataset.aok];
+      dire(`⏱ Revente programmée : ${quandTxt(d)}.`); return charger();
+    }
+    const h = z.querySelector('[data-ah]').value, ba = z.querySelector('[data-ab]').value;
     const haut = h === '' ? null : Number(h) / k, bas = ba === '' ? null : Number(ba) / k;
     if (haut == null && bas == null) return dire('Indique au moins un seuil.');
     if (m === 'pct' && ((haut != null && !(haut >= 0.01 && haut <= 10)) || (bas != null && !(bas >= 0.01 && bas <= 0.95)))) return dire('Seuils : de 1 à 1 000 % à la hausse, de 1 à 95 % à la baisse.');
@@ -2615,9 +2625,13 @@ function vPorte() {
   $('p-liste').querySelectorAll('[data-aopen]').forEach(b => b.onclick = () => { autoOuvert[b.dataset.aopen] = true; vPorte(); });
   $('p-liste').querySelectorAll('[data-aclose]').forEach(b => b.onclick = () => { delete autoOuvert[b.dataset.aclose]; delete brouillonAuto[b.dataset.aclose]; vPorte(); });
   $('p-liste').querySelectorAll('[data-amode]').forEach(b => b.onclick = () => { modeAuto[b.dataset.at] = b.dataset.amode; delete brouillonAuto[b.dataset.at]; vPorte(); });
-  $('p-liste').querySelectorAll('.auto input').forEach(i => i.oninput = () => {
-    const z = i.closest('.auto'), t = z.querySelector('[data-aok]').dataset.aok;
-    brouillonAuto[t] = {h: z.querySelector('[data-ah]').value, b: z.querySelector('[data-ab]').value};
+  $('p-liste').querySelectorAll('.auto input').forEach(i => i.oninput = i.onchange = () => {
+    const z = i.closest('.auto'), t = z.querySelector('[data-aok]').dataset.aok, d = z.querySelector('[data-ad]');
+    brouillonAuto[t] = d ? {d: d.value} : {h: z.querySelector('[data-ah]').value, b: z.querySelector('[data-ab]').value};
+  });
+  $('p-liste').querySelectorAll('[data-adq]').forEach(b => b.onclick = () => {
+    const z = b.closest('.auto'), t = z.querySelector('[data-aok]').dataset.aok;
+    brouillonAuto[t] = {d: b.dataset.adq}; vPorte();
   });
   if (ouverte && porte.some(p => p.titre === ouverte)) courbePosition(ouverte);
   $('p-liste').querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sel = b.dataset.a; sens = 'achat'; montant = null; aller('ordre'); });
@@ -2629,6 +2643,26 @@ function blocAuto(p) {
   // 1/12 : rien n'est proposé d'office (un « Activer » touché par erreur avec des seuils pré-remplis avait revendu LÉON MARCHAND)
   if (!a && !autoOuvert[p.titre] && !brouillonAuto[p.titre]) return `<button type="button" class="btn contour" style="min-height:38px;font-size:13px;margin-top:4px" data-aopen="${esc(p.titre)}">⏱ Programmer une revente automatique</button>`;
   const m = modeAuto[p.titre] || (a && a.mode) || 'pct', meme = a && (a.mode || 'pct') === m;
+  const ch = (v, t) => `<button type="button" class="ach${m === v ? ' on' : ''}" data-amode="${v}" data-at="${esc(p.titre)}" aria-pressed="${m === v}">${t}</button>`;
+  const modes = `<div class="auto-m">${ch('pct', 'En %')}${ch('cours', 'Cours du mot')}${ch('pts', 'Valeur en pts')}${ch('date', '📅 À une date')}</div>`;
+  const boutons = `<div class="auto-b"><button type="button" class="btn violet petit" data-aok="${esc(p.titre)}">${a ? 'Modifier' : 'Activer'}</button>${a ? `<button type="button" class="lien" data-aoff="${esc(p.titre)}">Désactiver</button>` : `<button type="button" class="lien" data-aclose="${esc(p.titre)}">Annuler</button>`}</div>`;
+  const tete = `<div class="auto-t">REVENTE AUTOMATIQUE${a ? ' · <b>ACTIVE</b>' : ''}</div>`;
+  if (m === 'date') {          // 2/12 : à une date et une heure (avant la fin du mois)
+    const loc = d => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
+    const n = new Date(), fin = new Date(n.getFullYear(), n.getMonth() + 1, 1); fin.setMinutes(-1);
+    const proch = (j, h) => { const d = new Date(); d.setDate(d.getDate() + j); d.setHours(h, 0, 0, 0); return d; };
+    const jour = (k, h) => { const d = new Date(); d.setDate(d.getDate() + ((k - d.getDay() + 7) % 7 || 7)); d.setHours(h, 0, 0, 0); return d; };
+    const tot = new Date(Date.now() + 15 * 6e4), soir = proch(0, 18);
+    const racc = [[soir > tot ? soir : proch(1, 18), soir > tot ? 'Ce soir 18 h' : 'Demain 18 h'], [proch(1, 8), 'Demain 8 h'],
+                  [jour(6, 12), 'Samedi 12 h'], [jour(1, 8), 'Lundi 8 h']].filter(x => x[0] < fin);
+    const br = brouillonAuto[p.titre];
+    const v = br && br.d ? br.d : meme && a.quand ? loc(new Date(a.quand)) : '';
+    return `<div class="auto">${tete}${modes}
+      <div class="auto-q">${racc.map(x => `<button type="button" class="ach${v === loc(x[0]) ? ' on' : ''}" data-adq="${loc(x[0])}">${x[1]}</button>`).join('')}</div>
+      <div class="auto-r"><label>Revendre le <input type="datetime-local" data-ad value="${v}" min="${loc(tot)}" max="${loc(fin)}" aria-label="Date et heure de la revente" style="width:auto"></label></div>
+      ${boutons}
+      <p class="auto-n">Toute la position est revendue à la première mise à jour des cours qui suit (au plus 15 min après), au cours du moment. Avant la fin du mois (${esc(quandTxt(fin))}).</p></div>`;
+  }
   const px = Number(p.prix), val = Number(p.valeur), arr = x => Math.round(x);
   const def = {pct: [20, 15], cours: [arr(px * 1.2), arr(px * 0.85)], pts: [arr(val * 1.2), arr(val * 0.85)]}[m];
   const k = m === 'pct' ? 100 : 1;
@@ -2639,11 +2673,10 @@ function blocAuto(p) {
   const note = {pct: `Par rapport à ce que tu as investi (en ce moment ${pct(pv)}).`,
                 cours: `Cours du mot en ce moment : ${fmt(px)}.`,
                 pts: `Ta position vaut en ce moment ${fmt(val)} pts.`}[m];
-  const ch = (v, t) => `<button type="button" class="ach${m === v ? ' on' : ''}" data-amode="${v}" data-at="${esc(p.titre)}" aria-pressed="${m === v}">${t}</button>`;
-  return `<div class="auto"><div class="auto-t">REVENTE AUTOMATIQUE${a ? ' · <b>ACTIVE</b>' : ''}</div>
-    <div class="auto-m">${ch('pct', 'En %')}${ch('cours', 'Cours du mot')}${ch('pts', 'Valeur en pts')}</div>
+  return `<div class="auto">${tete}
+    ${modes}
     <div class="auto-r"><label>${lib[0]} <input type="number" inputmode="numeric" data-ah min="1" value="${h}" placeholder="ex. ${def[0]}" aria-label="Seuil haut"> ${u}</label><label>${lib[1]} <input type="number" inputmode="numeric" data-ab min="1" value="${b}" placeholder="ex. ${def[1]}" aria-label="Seuil bas"> ${u}</label></div>
-    <div class="auto-b"><button type="button" class="btn violet petit" data-aok="${esc(p.titre)}">${a ? 'Modifier' : 'Activer'}</button>${a ? `<button type="button" class="lien" data-aoff="${esc(p.titre)}">Désactiver</button>` : `<button type="button" class="lien" data-aclose="${esc(p.titre)}">Annuler</button>`}</div>
+    ${boutons}
     <p class="auto-n">${note} Vérifié à chaque mise à jour des cours ; toute la position est revendue au cours du moment. Laisse une case vide pour ne régler qu'un seul seuil.</p></div>`;
 }
 

@@ -159,7 +159,7 @@ def main():
 
     messages = []          # (joueur, titre, titre_notif, texte, tag, page[, type])
     for f in faits:
-        messages.append((f["joueur"], f["titre"], "⏱ Revente automatique",
+        messages.append((f["joueur"], f["titre"], "⏱ Revente programmée faite" if f.get("mode") == "date" else "⏱ Revente automatique",
                          f"{nom(f['titre'])} revendu à {pct(float(f['perf']))} : {int(round(float(f['montant']))):,} pts récupérés.".replace(",", " "),
                          "auto-" + f["titre"], "portefeuille"))
     for a in achats:

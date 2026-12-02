@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 02/12/2026 (« Ça monte » réservé aux mots vus par ≥ 3 grands médias ; Paris Match, actu.fr et suppléments magazine passés en rang 3 ; achat programmé depuis l'écran d'achat ; Marché allégé + « premier pas » du nouveau joueur ; revue : onglets Lire / Écouter, journaux radio ; FLASH en retard ; bouton La Revue).
+Dernière mise à jour : 02/12/2026 (revente automatique à une date ; « Ça monte » réservé aux mots vus par ≥ 3 grands médias ; Paris Match, actu.fr et suppléments magazine passés en rang 3 ; achat programmé depuis l'écran d'achat ; Marché allégé + « premier pas » du nouveau joueur ; revue : onglets Lire / Écouter, journaux radio ; FLASH en retard ; bouton La Revue).
 
 ---
 
@@ -189,7 +189,7 @@ absent chez GDELT depuis plus de 6 h) ; `0` ancien format, redemandé s'il a moi
 | 8 | `pression.sql` | effet joueurs : aller-retour neutre |
 | 9 | `admin.sql` | back-office (joueurs, remarques, modération du chat) + annonce des mots validés |
 | 11 | `sante.sql` | table `sante` (une ligne par passage GDELT, par relevé RSS, par alerte), `admin_sante`, `mes_annonces` étendu aux alertes |
-| 12 | `revente.sql` | revente automatique : colonne `ordres_auto.mode` (`pct` / `cours` / `pts`), `regler_auto(t, haut, bas, mode)`, `executer_ordres_auto` |
+| 12 | `revente.sql` | revente automatique : colonne `ordres_auto.mode` (`pct` / `cours` / `pts` / `date`), colonne `quand` (mode `date`, 2/12 : revendre à la première mise à jour après cette heure, avant la fin de la saison), `regler_auto(t, haut, bas, mode, quand)`, `executer_ordres_auto` (renvoie aussi `mode`) |
 | 13 | `decouverte.sql` | mots ajoutés automatiquement : colonne `titres.auto`, `coter_auto` (serveur), `admin_auto`, `admin_retirer_auto` |
 | 14 | `vitesse.sql` | vue `cotes` : bonus joueurs calculé seulement pour les mots ayant un ordre en 24 h (sinon prix = base) ; `nettoyer_presse` allégé + `menage_heure` (courbes, catégories ; passage de :00 seulement) ; `mots_en_attente(n = 15)` : les 15 plus anciens (champ `total`), la liste entière dépassait le délai de l'API ; `analyser_mot` réécrit (recherche par l'index trigramme expression par expression : ~10 s → 0,2 s pour un mot rare) |
 | 15 | `six.sql` | variation sur 6 h : colonne `cours.var6h`, déclencheur `cours_var6h` (sans toucher `avancer_titre`), vue `cotes` avec `var6h` à la fin |
@@ -445,7 +445,7 @@ expliqué dans les règles « En pratique » ; « Ça retombe » inchangé) (Tou
   du moment ; notification « ⏱ Achat programmé fait / non passé / expiré » (`alertes.py`). Portefeuille → « ⏱ ACHATS PROGRAMMÉS »
   (`vAchatsProg`, bouton Annuler) et « Disponible : X · Réservé : Y ». Expliqué dans les règles (« En pratique »).
 - Ordres : achat et vente sur un même écran (champ libre + montants rapides), revente automatique
-  (seuil haut/bas, au choix **en %** de l'investi, **au cours du mot** ou **en valeur de la position en pts** — décision d'Eddy du 30/11), portefeuille dépliable par achat.
+  (seuil haut/bas, au choix **en %** de l'investi, **au cours du mot** ou **en valeur de la position en pts** — décision d'Eddy du 30/11 ; ou **📅 à une date** — 2/12, décision d'Eddy : raccourcis Ce soir 18 h / Demain 8 h / Samedi 12 h / Lundi 8 h ou date et heure libres, avant la fin du mois, notification « ⏱ Revente programmée faite » ; le Portefeuille affiche « ⏱ revente <date> »), portefeuille dépliable par achat.
 - **Barre du bas** (1/12, décision d'Eddy : toujours visible une fois connecté, écrans d'ordre et de confirmation compris) :
   Marché, Classement, Portefeuille, La Revue (bouton rond noir), Chat, Mon compte (`ECRANS_NAV`).
 - Social : fil des ordres allégé avec réactions ; **chat = bouton « Chat » de la barre du bas** (pastille rouge des
