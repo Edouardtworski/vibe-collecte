@@ -330,8 +330,13 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
   1 · « Choisis des mots qui font l'actu » (10 000 pts à répartir sur autant de mots qu'on veut) avec **3 mots proposés** (`propsPas` :
   hausse 24 h, ≥ 5 mentions, non sensibles, sujets légers d'abord, 3 catégories différentes, sans article de drame ni de justice comme le mot
   du jour de l'accueil ; ligne = titre du meilleur article ; bouton « Investir 500 » → volet `investirVite`) ; 2 · positions prises, points
-  restants, boutons « + MOT » pour en ajouter, compte à rebours de la mise à jour ; 3 · après la mise à jour suivante : ce qu'ont fait les
-  mots + « Voir mon rang dans la saison » → Classement, ce qui termine le parcours (`finirPas`, bandeau « Bravo, tu sais jouer ! »).
+  2 · l'attente occupée (2/12, décision d'Eddy après maquette « A + B + C ») : positions prises, compte à rebours,
+  **A** courbe des 24 h du premier mot (`courbes_mini_json`, les 2 plus fortes hausses en jaune = « la presse en a parlé davantage »),
+  **B** « Pendant ce temps » : 🏆 rang (Classement), 📰 revue, ➕ autre mot, cochés au fur et à mesure (`pasMarquer`, gardés dans l'état),
+  **C** « 🔔 Préviens-moi quand mes mots bougent » (`activerNotifs`, aussi utilisé par Mon compte) → notification « 📈 Tes premiers mots
+  ont bougé » envoyée par `alertes.py` (`premiers_pas` : premier ordre il y a moins de 3 h, abonné, une seule fois, `notifications.type =
+  'premier'`, au premier passage qui suit l'ordre) ; 3 · après la mise à jour suivante : ce qu'ont fait les mots + rappel du principe et
+  des +50 pts par jour, bouton « J'ai compris, je joue ! » qui termine le parcours (`finirPas`, bandeau « Bravo, tu sais jouer ! »).
   Pendant le parcours : **FLASH masqué**, catégories derrière « Filtrer ▾ » (`#m-filtre`). Un joueur qui a déjà des ordres ne le voit jamais.
 - Marché : bandeau défilant d'actualité (`bandeau`), compte à rebours de la prochaine mise à jour,
   **FLASH** (1/12, décision d'Eddy : « ça donne beaucoup d'indications aux joueurs » → plus rare et en retard : ≥ +25 % en 1 h,

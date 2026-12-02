@@ -70,6 +70,17 @@ body.sans-nav .app{padding-bottom:env(safe-area-inset-bottom,0px)}
 .pas .pp-ch button{border:0;background:#3A3350;color:#F1EEF8;font:700 12.5px var(--texte);border-radius:999px;padding:8px 12px}
 .pas .pp-t{font-family:var(--titre);font-weight:800;font-size:26px;font-variant-numeric:tabular-nums}
 .pas .pp-btn{display:block;text-align:center;background:var(--lime);color:#191523;font-weight:700;font-size:14px;border-radius:999px;padding:11px;margin-top:4px}
+.pas .pp-btn{border:0;width:100%;font-family:inherit}
+.pas .pp-c{background:var(--encre2);border-radius:14px;padding:10px 12px;margin-top:2px}
+.pas .pp-c .ct{font-size:12.5px;color:#CFC9DD;margin-bottom:6px;line-height:1.4}
+.pas .pp-c svg{width:100%;height:80px;display:block}
+.pas .pp-c .cl{display:flex;justify-content:space-between;font:500 10px var(--mono);color:var(--gris2)}
+.pas .pp-c .cn{font-size:11px;color:var(--gris2);margin-top:2px}
+.pas .pp-ta{display:flex;align-items:center;gap:10px;width:100%;border:0;background:var(--encre2);color:#F1EEF8;border-radius:12px;padding:11px 12px;margin-bottom:7px;font:600 13.5px var(--texte);text-align:left}
+.pas .pp-ta .ck{width:20px;height:20px;border-radius:50%;border:2px solid #5A5270;display:grid;place-items:center;font-size:12px;flex:none}
+.pas .pp-ta.ok{color:var(--gris2);text-decoration:line-through}
+.pas .pp-ta.ok .ck{background:var(--lime);border-color:var(--lime);color:#191523}
+.pas .pp-nok{background:#2E3A12;border-radius:12px;padding:11px 12px;font-size:13.5px;font-weight:600}
 .pas .pp-aide{font-size:12.5px;color:var(--gris2);margin-top:10px}
 .pas .pp-aide a{color:#F1EEF8;text-decoration:underline}
 @media (max-width:1039px){#e-marche .ftabs,#e-marche #m-fil{display:none}}
@@ -1598,6 +1609,7 @@ async function majPointRevue() {
   p.hidden = !l.length || l[0] <= revueLue() || ecranCourant() === 'revue';
 }
 async function vRevue() {
+  pasMarquer('revue');
   const l = await revueEditions(true);
   if (l.length) { try { localStorage.setItem('strillo-revue-lue', l[0]); } catch (e) {} if ($('revue-nv')) $('revue-nv').hidden = true; }
   if (!l.length) { $('rv-corps').innerHTML = '<p class="rv-fin">La première édition arrive à 7 h (et à 18 h 30).</p>'; $('rv-eds').innerHTML = ''; return; }
@@ -1841,7 +1853,10 @@ function etapePas() {
   let o = {}; try { o = JSON.parse(v); } catch (e) {}
   return o.maj && majCotes() > o.maj ? 3 : 2;
 }
-function finirPas() { if (etapePas() !== 3) return; pasEcrire('bravo'); dire('🎉 Premier pas terminé ! Ton Marché est maintenant complet.'); }
+function finirPas() { pasEcrire('bravo'); dire('🎉 Premier pas terminé ! Ton Marché est maintenant complet.'); if (ecranCourant() === 'marche') vMarche(); }
+// tâches « pendant ce temps » de l'étape 2 (rang vu, revue lue), gardées avec l'état
+function pasObj() { try { const o = JSON.parse(pasLire()); return o && typeof o === 'object' ? o : null; } catch (e) { return null; } }
+function pasMarquer(k) { const o = pasObj(); if (o && etapePas() === 2 && !o[k]) { o[k] = 1; pasEcrire(JSON.stringify(o)); } }
 $('m-bravo-x').onclick = () => { pasEcrire('fini'); $('m-bravo').hidden = true; };
 // 3 mots proposés : en hausse sur 24 h, ≥ 5 mentions, non sensibles, sujets légers d'abord, 3 catégories différentes,
 // sans article de drame ni de justice (même filtre que le mot du jour de l'accueil) ; une ligne = titre de son meilleur article
@@ -1878,20 +1893,50 @@ async function majPas(e) {
       + props.map(p => `<div class="pp-p"><button type="button" class="t" data-pt="${esc(p.c.titre)}"><b>${esc(nom(p.c.titre))}</b> <span class="pp-v" ${coul(p.c.var24h)}>${pct(p.c.var24h)}</span><small>${esc(p.a)}</small></button><button type="button" class="pp-go" data-inv="${esc(p.c.titre)}">Investir 500</button></div>`).join('')
       + `<div class="pp-aide">Ou cherche ton propre mot juste en dessous · <a href="#calcul">Comment ça marche ?</a></div>`;
   } else if (e === 2) {
-    const props = await propsPas();
-    const autres = props.map(p => p.c).concat(cotes.filter(c => !c.sensible && c.prix != null).sort((a, b) => b.prix - a.prix).slice(0, 6))
-      .filter((c, i, t) => !porte.some(p => p.titre === c.titre) && t.findIndex(x => x.titre === c.titre) === i).slice(0, 3);
+    // 2/12 (décision d'Eddy après maquette) : l'attente est occupée — A courbe 24 h du mot, B « pendant ce temps », C notification
+    const o = pasObj() || {}, p0 = porte[0];
+    const tache = (fait, t, attr) => `<button type="button" class="pp-ta${fait ? ' ok' : ''}" ${attr}><span class="ck">${fait ? '✓' : ''}</span>${t}</button>`;
     z.innerHTML = tete + `<h3>C'est investi ! Maintenant, la presse décide.</h3>`
       + porte.map(p => `<div class="pp-pos"><span>${esc(nom(p.titre))}</span><span>${fmt(p.investi)} pts</span></div>`).join('')
-      + `<p style="margin-top:10px">Il te reste <b>${fmt(moi.solde)} pts</b>. Ajoute d'autres mots pour répartir tes chances : si l'un baisse, un autre peut monter.</p>`
-      + (autres.length && moi.solde >= 10 ? `<div class="pp-ch">${autres.map(c => `<button type="button" data-inv="${esc(c.titre)}">+ ${esc(nom(c.titre))}</button>`).join('')}</div>` : '')
-      + `<p>Les cours sont mis à jour <b>toutes les 15 minutes</b>, selon la place du mot dans la presse. Reviens tout à l'heure pour voir s'ils ont bougé.</p><div class="etiq">PROCHAINE MISE À JOUR</div><div class="pp-t" id="pp-t">${$('m-maj-t').textContent}</div>`;
+      + `<div id="pp-c24"></div>`
+      + `<p style="margin-top:10px">${porte.length > 1 ? 'Tes mots bougeront' : 'Ton mot bougera'} à la prochaine mise à jour, dans <b id="pp-t">${$('m-maj-t').textContent}</b>.</p>`
+      + `<div class="etiq" style="margin:4px 0 6px">PENDANT CE TEMPS</div>`
+      + tache(o.rang, '🏆 Va voir ton rang dans la saison', 'data-pp="rang"')
+      + tache(o.revue, '📰 Lis la revue de presse du jour', 'data-pp="revue"')
+      + (moi.solde >= 10 ? tache(porte.length > 1, `➕ Ajoute un autre mot (${fmt(moi.solde)} pts restants)`, 'data-pp="ajout"') : '')
+      + `<div id="pp-notif"></div>`;
+    z.querySelectorAll('[data-pp]').forEach(b => b.onclick = async () => {
+      const k = b.dataset.pp;
+      if (k === 'rang') { lVue = 'saison'; try { localStorage.setItem('strillo-lvue', 'saison'); } catch (er) {} aller('ligue'); }
+      else if (k === 'revue') aller('revue');
+      else { const c = (await propsPas()).map(x => x.c).concat(cotes.filter(c => !c.sensible && c.prix != null).sort((a, b) => b.prix - a.prix).slice(0, 6)).find(c => !porte.some(x => x.titre === c.titre)); if (c) investirVite(c.titre); }
+    });
+    // C : notification à la première mise à jour (alertes.py, type « premier »)
+    const zn = $('pp-notif');
+    if (!pushOk()) zn.innerHTML = ios ? '<p style="font-size:12px;margin:2px 0 0">Sur iPhone, pour être prévenu quand tes mots bougent : ajoute STRILLO à l’écran d’accueil (Partager → « Sur l’écran d’accueil »).</p>' : '';
+    else abonnement().catch(() => null).then(sub => {
+      if (!$('pp-notif')) return;
+      zn.innerHTML = sub ? '<div class="pp-nok">🔔 On te prévient dès que tes mots bougent.</div>'
+        : Notification.permission === 'denied' ? '' : tache(false, '🔔 Préviens-moi quand mes mots bougent', 'id="pp-nb"');
+      if ($('pp-nb')) $('pp-nb').onclick = async () => { await activerNotifs(); vMarche(); };
+    });
+    // A : la courbe des dernières 24 h du premier mot, avec ses plus fortes hausses
+    if (p0) sb.rpc('courbes_mini_json', {ts: [p0.titre], depuis: new Date(Date.now() - 25 * 3600e3).toISOString()}).then(r => {
+      const v = (r.data?.[p0.titre] || []).map(Number).filter(x => x > 0), zc = $('pp-c24');
+      if (!zc || v.length < 4) return;
+      const mn = Math.min(...v), mx = Math.max(...v), rg = mx - mn || 1, up = v.at(-1) >= v[0];
+      const pts = v.map((y, i) => [i / (v.length - 1) * 300, 90 - (y - mn) / rg * 78]);
+      const hausses = v.slice(1).map((y, i) => [y - v[i], i + 1]).filter(h => h[0] > 0).sort((a, b) => b[0] - a[0]).slice(0, 2);
+      zc.innerHTML = `<div class="pp-c"><div class="ct">Voilà comment <b>${esc(nom(p0.titre))}</b> a bougé ces dernières 24 h, au fil des articles :</div>
+        <svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="${up ? 'var(--up2)' : 'var(--down2)'}" stroke-width="2.5" stroke-linejoin="round" points="${pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}"/>${hausses.map(h => `<circle cx="${pts[h[1]][0].toFixed(1)}" cy="${pts[h[1]][1].toFixed(1)}" r="4" fill="#D9F24B"/>`).join('')}</svg>
+        <div class="cl"><span>hier</span><span>maintenant</span></div>${hausses.length ? '<div class="cn"><span style="color:#D9F24B">●</span> = la presse en a parlé davantage</div>' : ''}</div>`;
+    });
   } else {
     const G = porte.reduce((a, p) => a + Number(p.valeur) - Number(p.investi), 0);
     z.innerHTML = tete + `<h3>${Math.abs(G) < 1 ? 'Première mise à jour passée !' : `Tes mots ont bougé : ${G >= 0 ? '+' : '−'}${fmt(Math.abs(G))} pts`}</h3>`
       + porte.map(p => `<div class="pp-pos"><span>${esc(nom(p.titre))}</span><span ${coul(Number(p.valeur) - Number(p.investi))}>${fmt(p.valeur)} pts</span></div>`).join('')
-      + `<p style="margin-top:10px">Ce mois-ci, tout le monde est classé sur son <b>% de gain</b>. Les meilleurs gagnent un trophée et un titre sur leur profil. Va voir où tu en es.</p><a href="#ligue" class="pp-btn" id="pp-rang">🏆 Voir mon rang dans la saison</a>`;
-    $('pp-rang').onclick = () => { lVue = 'saison'; try { localStorage.setItem('strillo-lvue', 'saison'); } catch (er) {} };
+      + `<p style="margin-top:10px">C'est tout le jeu : la presse parle plus d'un mot, il monte ; elle l'oublie, il baisse. Les cours bougent toute la journée, et tu gagnes <b>+50 pts chaque jour où tu joues</b>.</p><button type="button" class="pp-btn" id="pp-fin">🎉 J'ai compris, je joue !</button>`;
+    $('pp-fin').onclick = finirPas;
   }
   z.querySelectorAll('[data-pt]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.pt));
   brancherInv(z);
@@ -2454,7 +2499,7 @@ async function chargerDistinctions() {
 const mq = jid => distinc[jid] ? ' mq-' + distinc[jid].palier : '';
 const tPro = jid => { const d = distinc[jid]; return d ? `<span class="t-pro ${d.palier}">${esc(titrePalier(d.palier, d.saison))}</span>` : ''; };
 function vLigue() {
-  finirPas();
+  pasMarquer('rang');
   if (lVue === 'direct' && M1040.matches) lVue = 'saison';
   document.querySelectorAll('[data-lv]').forEach(b => b.setAttribute('aria-selected', b.dataset.lv === lVue));
   const gen = lVue === 'general';
@@ -2738,19 +2783,25 @@ async function majNotif() {
   info.textContent = Notification.permission === 'denied' ? 'Les notifications sont bloquées pour ce site : autorise-les dans les réglages du navigateur.' : 'Notifications activées sur cet appareil.';
 }
 const b64 = s => { const p = '='.repeat((4 - s.length % 4) % 4), r = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(r, c => c.charCodeAt(0)); };
-$('k-notif').onclick = async () => {
+// abonnement aux notifications (Mon compte, et « Préviens-moi » du premier pas)
+async function activerNotifs() {
   try {
-    const sub = await abonnement();
-    if (sub) { await sb.rpc('desabonner_push', {p_endpoint: sub.endpoint}); await sub.unsubscribe(); dire('Notifications désactivées.'); return majNotif(); }
-    if (await Notification.requestPermission() !== 'granted') return majNotif();
+    if (await Notification.requestPermission() !== 'granted') return false;
     const k = await sb.rpc('cle_push');
-    if (k.error || !k.data) return dire('Les notifications seront disponibles d’ici quelques minutes. Réessaie bientôt.');
+    if (k.error || !k.data) { dire('Les notifications seront disponibles d’ici quelques minutes. Réessaie bientôt.'); return false; }
     const reg = await navigator.serviceWorker.ready;
     const n = await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64(k.data)});
     const j = n.toJSON();
     const r = await sb.rpc('abonner_push', {p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth});
     if (r.error) throw r.error;
-    dire('🔔 Notifications activées !');
+    dire('🔔 Notifications activées !'); return true;
+  } catch (e) { dire('Impossible d’activer les notifications : ' + (e.message || e)); return false; }
+}
+$('k-notif').onclick = async () => {
+  try {
+    const sub = await abonnement();
+    if (sub) { await sb.rpc('desabonner_push', {p_endpoint: sub.endpoint}); await sub.unsubscribe(); dire('Notifications désactivées.'); return majNotif(); }
+    await activerNotifs(); return majNotif();
   } catch (e) { dire('Impossible d’activer les notifications : ' + (e.message || e)); }
   majNotif();
 };

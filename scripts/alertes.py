@@ -111,6 +111,36 @@ def revue_du_jour(sb):
     return out
 
 
+def premiers_pas(sb):
+    """Premier pas (2/12, décision d'Eddy) : au nouveau joueur abonné aux notifications, à la première mise à jour des
+    cours qui suit son tout premier ordre (passé il y a moins de 3 h), une seule fois (type « premier »)."""
+    from datetime import datetime, timedelta, timezone
+    depuis = (datetime.now(timezone.utc) - timedelta(hours=3)).isoformat()
+    recents = {o["joueur"] for o in sb.appel("GET", "/rest/v1/ordres?select=joueur&cree_le=gte." + urllib.parse.quote(depuis)) or []}
+    if not recents:
+        return []
+    abonnes = {a["joueur"] for a in toutes(sb, "/rest/v1/abonnements_push?select=joueur&order=joueur")}
+    out = []
+    for j in sorted(recents & abonnes):
+        premier = sb.appel("GET", f"/rest/v1/ordres?select=cree_le&joueur=eq.{j}&order=cree_le&limit=1") or []
+        if not premier or premier[0]["cree_le"] < depuis:
+            continue                                   # pas un nouveau joueur
+        if sb.appel("GET", f"/rest/v1/notifications?select=id&type=eq.premier&joueur=eq.{j}&limit=1"):
+            continue
+        pos = sb.appel("GET", f"/rest/v1/positions?select=titre,quantite,investi&quantite=gt.0&joueur=eq.{j}") or []
+        g = 0.0
+        for p in pos:
+            c = sb.appel("GET", "/rest/v1/cotes?select=prix&titre=eq." + urllib.parse.quote(p["titre"])) or []
+            if c and c[0].get("prix") is not None:
+                g += float(p["quantite"]) * float(c[0]["prix"]) - float(p["investi"] or 0)
+        n = int(round(abs(g)))
+        texte = ("La première mise à jour est passée : viens voir tes mots." if n < 1 else
+                 f"Tes mots ont bougé : {'+' if g >= 0 else '−'}{n:,} pts ! Touche pour voir.".replace(",", " "))
+        out.append((j, None, "📈 Tes premiers mots ont bougé" if g >= 0 else "📉 Tes premiers mots ont bougé",
+                    texte, "premier", "marche", "premier"))
+    return out
+
+
 def main():
     url, cle = os.environ.get("SUPABASE_URL", ""), os.environ.get("SUPABASE_SERVICE_KEY", "")
     if not url or not cle:
@@ -145,6 +175,10 @@ def main():
         messages.append((a["joueur"], a["titre"], "✅ " + nom(a["titre"]) + " est jouable",
                          f"Le mot que tu as cherché a été validé : tu peux maintenant investir sur {nom(a['titre'])}.",
                          "valide-" + a["titre"], "marche", "valide"))
+    try:
+        messages += premiers_pas(sb)
+    except Exception as e:
+        print("Premier pas en échec :", e)
     try:
         messages += revue_du_jour(sb)
     except Exception as e:                 # la revue ne doit jamais empêcher les autres notifications
