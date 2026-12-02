@@ -52,6 +52,11 @@ def main():
             sb.appel("POST", "/rest/v1/flashs", {"titre": x["titre"], "var1h": x["var1h"]}, prefer="return=minimal")
             print(f"FLASH repéré : {x['titre']} {float(x['var1h']):+.0%}")
             break
+    # FLASH déjà affiché qui ne passe plus la règle des grands médias (2/12, cas IKEA) : retiré aussitôt
+    for f in sb.appel("GET", "/rest/v1/flashs?select=id,titre&publie_le=gt." + iso(now - timedelta(hours=1))) or []:
+        if grands_medias(sb, f["titre"], depuis) < GRANDS:
+            sb.appel("DELETE", f"/rest/v1/flashs?id=eq.{f['id']}", prefer="return=minimal")
+            print(f"FLASH retiré : {f['titre']} (pas assez de grands médias)")
     if sb.appel("GET", "/rest/v1/flashs?select=id&publie_le=gt." + iso(now - timedelta(hours=1))):
         return
     prets = sb.appel("GET", "/rest/v1/flashs?select=id,titre&publie_le=is.null&detecte_le=lte." + iso(now - timedelta(minutes=30))
