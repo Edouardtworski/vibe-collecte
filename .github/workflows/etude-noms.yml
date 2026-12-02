@@ -1,0 +1,23 @@
+name: STRILLO · Étude noms connus absents du jeu (outil)
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Archive d'un an
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download archive -p "titres-*.tsv.gz" -D archive --clobber
+      - name: Étude
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python3 scripts/etude_noms.py archive
+      - uses: actions/upload-artifact@v4
+        with:
+          name: noms
+          path: noms.json

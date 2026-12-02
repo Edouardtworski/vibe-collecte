@@ -540,6 +540,9 @@ expliqué dans les règles « En pratique » ; « Ça retombe » inchangé) (Tou
   rapport dans le journal, ne modifie rien.
 - Étude ponctuelle (2/12) : `etude-videos.yml` / `scripts/etude_videos.py` — vidéos courtes (Shorts) YouTube des médias :
   identifiant de chaîne (nom encodé pour les accents), nombre de vidéos et de Shorts sur 48 h ; rapport dans le journal, ne modifie rien.
+- Étude ponctuelle (2/12, cas DISIZ / JUL) : `etude-noms.yml` / `scripts/etude_noms.py` — noms propres d'un an d'archive (sites
+  français) absents du jeu, comptés en sites différents (même repérage que `decouverte.py`, sans les noms contenant un mot déjà
+  coté) ; rapport dans le journal + artefact `noms.json` ; ne modifie rien. Sert à choisir la liste d'ajout « noms connus ».
 - Étude ponctuelle : `etude-rss.yml` / `scripts/etude_rss.py` (rapport imprimé dans le journal entre
   `RAPPORT-DEBUT` et `RAPPORT-FIN`).
 - Recoupement mesuré le 30/11 : GDELT ne captait que ~16 % des titres des grands médias → bascule avancée.
