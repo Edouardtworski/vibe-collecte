@@ -985,7 +985,6 @@ body.sombre .majb b{color:var(--lime)}
         <div><div class="k">DÉTENTEURS</div><div class="v" id="j-det"></div></div>
       </div>
       <details class="calcul" id="t-calcul"><summary><i class="i" aria-hidden="true">?</i>Comment est calculé ce cours ?</summary><div class="corps" id="t-calcul-corps"></div></details>
-      <button type="button" class="btn contour" id="t-prog" style="width:100%;margin-top:10px">⏱ Programmer un achat</button>
       <div id="t-pos"></div>
       <div id="t-pourquoi"></div>
       <p id="t-info" style="font-size:12px;color:var(--gris);padding:12px 4px 16px;line-height:1.5;margin:0"></p>
@@ -1021,7 +1020,8 @@ body.sombre .majb b{color:var(--lime)}
     </div>
     <p class="msg" id="o-msg" hidden style="color:var(--down2)"></p>
     <div style="flex:1 1 auto;min-height:20px"></div>
-    <div style="padding:14px 0 26px"><button type="button" class="btn" id="o-cta"></button></div>
+    <div style="padding:14px 0 26px"><button type="button" class="btn" id="o-cta"></button>
+      <button type="button" id="o-prog" style="display:block;width:100%;margin-top:10px;padding:13px;border:1.5px solid #4A4458;border-radius:999px;background:transparent;color:#F1EEF8;font:600 14.5px var(--texte)">⏱ Programmer cet achat : à un cours ou à une date</button></div>
   </section>
 
   <!-- 06 · Confirmation -->
@@ -2301,6 +2301,7 @@ $('t-vendre').onclick = () => { sens = 'vente'; montant = null; aller('ordre'); 
 
 // ───── 03 · Ordre ─────
 function vOrdre() {
+  $('o-prog').hidden = sens !== 'achat';
   const c = cotes.find(x => x.titre === sel), p = porte.find(x => x.titre === sel);
   if (sens === 'vente' && !p) sens = 'achat';
   $('o-nom').textContent = nom(c.titre);
@@ -2509,7 +2510,7 @@ function vAchatsProg() {
     dire('Achat programmé annulé : tes points sont de nouveau disponibles.'); charger();
   });
 }
-function programmerAchat(t) {
+function programmerAchat(t, m0) {
   const c = cotes.find(x => x.titre === t); if (!c) return;
   const loc = d => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
   const fin = (() => { const n = new Date(), a = new Date(Date.now() + 7 * 864e5), m = new Date(n.getFullYear(), n.getMonth() + 1, 1); m.setMinutes(-1); return a < m ? a : m; })();
@@ -2519,7 +2520,7 @@ function programmerAchat(t) {
   const soir = proch(0, 18);
   const raccourcis = [[soir > new Date(Date.now() + 15 * 6e4) ? soir : proch(1, 18), soir > new Date(Date.now() + 15 * 6e4) ? 'Ce soir 18 h' : 'Demain 18 h'],
                       [proch(1, 8), 'Demain 8 h'], [samedi, 'Samedi 12 h'], [lundi, 'Lundi 8 h']].filter(x => x[0] < fin);
-  let mode = 'cours', sens = 'sous', seuil = Math.round(c.prix * 0.93), mom = raccourcis.length ? 0 : -1, perso = loc(new Date(Math.min(proch(1, 9), fin - 6e4))), montant = Math.min(500, Math.floor(moi.solde));
+  let mode = 'cours', sens = 'sous', seuil = Math.round(c.prix * 0.93), mom = raccourcis.length ? 0 : -1, perso = loc(new Date(Math.min(proch(1, 9), fin - 6e4))), montant = Math.min(m0 > 0 ? Math.round(m0) : 500, Math.floor(moi.solde));
   const quand = () => mom === -1 ? new Date(perso) : raccourcis[mom][0];
   const fond = document.createElement('div'); fond.className = 'feuille-v';
   const peindre = () => {
@@ -2557,7 +2558,7 @@ function programmerAchat(t) {
   };
   peindre(); document.body.appendChild(fond);
 }
-$('t-prog').onclick = () => { if (sel) programmerAchat(sel); };
+$('o-prog').onclick = () => { if (sel) programmerAchat(sel, montant); };
 
 function vPorte() {
   majActuPorte(); majCourbePorte(); vSuivis();

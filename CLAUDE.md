@@ -432,7 +432,7 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
 - Fiche titre : nom trop long → **défile doucement** d'un bout à l'autre au lieu d'être coupé (`defilerNom`, styles `.t-defil`, 2/12 ; perdus par erreur avec les vidéos puis remis le même jour) ; cours, variation, courbe 24 h / 48 h / 1 S / 1 M / 3 M / 1 AN, cases Presse / Joueurs
   (effet en direct) / Détenteurs, « Comment est calculé ce cours ? », « Dans la presse » (articles
   cliquables vers la source).
-- **Achats programmés** (2/12, décision d'Eddy après maquette) : fiche titre → « ⏱ Programmer un achat » (`programmerAchat`, volet) :
+- **Achats programmés** (2/12, décision d'Eddy après maquette) : écran d'achat (Acheter) → « ⏱ Programmer cet achat : à un cours ou à une date » sous le bouton de confirmation (`#o-prog`, 2/12 : déplacé de la fiche titre à la demande d'Eddy ; reprend le montant saisi ; `programmerAchat`, volet) :
   **🎯 À un cours** (« descend sous » / « dépasse », cours libre ou −10/−5/+5/+10 %) ou **🕐 À un moment** (raccourcis Ce soir 18 h,
   Demain 8 h, Samedi 12 h, Lundi 8 h, ou « 📅 Choisir… » date et heure libres) ; montant 100–2 000 ; **points réservés** dès la programmation
   (disponible = solde − réservé, `moi.reserve` ; la valeur totale les compte toujours) ; 7 jours au plus, jamais après la fin du mois ;
