@@ -26,6 +26,11 @@ def age_min(sb, chemin, champ):
     return (datetime.now(timezone.utc) - t).total_seconds() / 60
 
 
+def age_min_val(le):
+    t = datetime.fromisoformat(le.replace("Z", "+00:00"))
+    return (datetime.now(timezone.utc) - t).total_seconds() / 60
+
+
 def main():
     url, cle = os.environ.get("SUPABASE_URL", ""), os.environ.get("SUPABASE_SERVICE_KEY", "")
     if not url or not cle:
@@ -46,10 +51,18 @@ def main():
     r = age_min(sb, "/rest/v1/sante?select=le&source=eq.rss&order=le.desc&limit=1", "le")
     if r is not None and r > 40:
         alertes.append(("rss-arrete", "attention", f"Veille RSS arrêtée depuis {round(r)} min."))
-    dern = sb.appel("GET", "/rest/v1/sante?select=donnees&source=eq.rss&order=le.desc&limit=1") or []
-    pannes = (dern[0]["donnees"].get("pannes") or []) if dern else []
-    if len(pannes) >= 8:
-        alertes.append(("rss-pannes", "attention", f"Veille RSS : {len(pannes)} flux en panne ({', '.join(pannes[:6])}…)."))
+    # 3/12 (décision d'Eddy) : les pannes passagères (un relevé raté, revenu 5 min après) ne comptent plus ;
+    # alerte seulement pour un média en panne dans TOUS les relevés de la dernière heure (un relevé toutes les 15 min)
+    depuis = datetime.fromtimestamp(datetime.now(timezone.utc).timestamp() - 75 * 60, timezone.utc).isoformat().replace("+", "%2B")
+    rel = sb.appel("GET", f"/rest/v1/sante?select=le,donnees&source=eq.rss&le=gt.{depuis}&order=le.asc") or []
+    rel = [x for x in rel if "pannes" in (x.get("donnees") or {})]
+    if len(rel) >= 4 and age_min_val(rel[0]["le"]) >= 55:
+        durables = set(rel[0]["donnees"]["pannes"] or [])
+        for x in rel[1:]:
+            durables &= set(x["donnees"]["pannes"] or [])
+        if durables:
+            l = sorted(durables)
+            alertes.append(("rss-pannes", "attention", f"Veille RSS : {len(l)} média(s) en panne depuis plus d'une heure ({', '.join(l[:6])}{'…' if len(l) > 6 else ''})."))
 
     try:                                    # offre gratuite Supabase : 500 Mo (alerte à 400 Mo, décision du 1/12)
         taille = sb.appel("POST", "/rest/v1/rpc/taille_base", {})

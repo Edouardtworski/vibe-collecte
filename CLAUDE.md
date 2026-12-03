@@ -148,7 +148,7 @@ GitHub Actions rss.yml ── scripts/rss.py ── release « rss » (veille RS
   à 1-2 % chaque matin — GDELT en retard, articles de la veille relus au redémarrage de la veille RSS). Le 30/11 : **~16 %** seulement.
 - `scripts/sante.py` (après chaque collecte + `veille-sante.yml`, GitHub, à :11 et :41, indépendant de cron-job.org)
   alerte l'admin si : base > 400 Mo (`taille_base`, offre gratuite 500 Mo ; 225 Mo le 1/12) ; dernier quart d'heure GDELT > 60 min (critique) ; dernier passage de collecte > 40 min
-  (critique) ; < 7 quarts d'heure en 3 h ; veille RSS muette > 40 min ; ≥ 8 flux RSS en panne. Même alerte pas
+  (critique) ; < 7 quarts d'heure en 3 h ; veille RSS muette > 40 min ; **un média RSS en panne dans tous les relevés de la dernière heure** (3/12, décision d'Eddy : l'ancienne règle « ≥ 8 flux en panne dans le dernier relevé » sonnait pour des pannes passagères de 5 min). Même alerte pas
   répétée avant 3 h. Envoi : notification téléphone (si activée), bandeau dans le jeu (`mes_annonces`), écran Admin.
 - Écran Admin → « Santé de la collecte » : voyants, barres par heure sur 24 h (GDELT titres / RSS articles),
   flux en panne, recoupement, alertes des 3 derniers jours.
