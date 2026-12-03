@@ -1,7 +1,7 @@
 """Étude ponctuelle (dépôt public : pseudos abrégés, aucun identifiant ni e-mail dans le journal) (3/12) : vérifier le classement de la saison en cours. Lit seulement, n'écrit rien.
 Pour chaque joueur classé : valeur, départ retenu, % de gain, rang, et de quoi recouper (solde, positions,
 1re valeur horaire du mois, jours joués, ordres du mois). Compare avec le classement général."""
-import os, sys, json
+import os, sys, json, urllib.parse
 sys.path.insert(0, os.path.dirname(__file__))
 from presse import Supabase  # noqa: E402
 
@@ -9,17 +9,18 @@ sb = Supabase(os.environ["SUPABASE_URL"], os.environ["SUPABASE_SERVICE_KEY"])
 s = sb.appel("POST", "/rest/v1/rpc/saison_courante", {})
 sa = sb.appel("GET", f"/rest/v1/saisons?id=eq.{s}&select=*")[0]
 print("SAISON", json.dumps(sa, ensure_ascii=False))
+D = urllib.parse.quote(sa["debut"])
 c = sb.appel("POST", "/rest/v1/rpc/_calcul_saison", {"s": s}) or []
 gen = {x.get("jid") or x.get("joueur") or x.get("id"): x for x in (sb.appel("GET", "/rest/v1/classement?select=*") or [])}
 print("RAPPORT-DEBUT")
 for r in sorted(c, key=lambda x: x["rang"]):
     j = r["jid"]
     jo = sb.appel("GET", f"/rest/v1/joueurs?id=eq.{j}&select=solde,cree_le")[0]
-    v1 = sb.appel("GET", f"/rest/v1/valeurs?joueur=eq.{j}&h=gte.{sa['debut']}&order=h&limit=1&select=*")
+    v1 = sb.appel("GET", f"/rest/v1/valeurs?joueur=eq.{j}&h=gte.{D}&order=h&limit=1&select=*")
     vd = sb.appel("GET", f"/rest/v1/valeurs?joueur=eq.{j}&order=h.desc&limit=1&select=*")
-    av = sb.appel("GET", f"/rest/v1/valeurs?joueur=eq.{j}&h=lt.{sa['debut']}&order=h.desc&limit=1&select=*")
+    av = sb.appel("GET", f"/rest/v1/valeurs?joueur=eq.{j}&h=lt.{D}&order=h.desc&limit=1&select=*")
     pres = sb.appel("GET", f"/rest/v1/presences?joueur=eq.{j}&select=*") or []
-    od = sb.appel("GET", f"/rest/v1/ordres?joueur=eq.{j}&cree_le=gte.{sa['debut']}&select=sens,montant,cree_le") or []
+    od = sb.appel("GET", f"/rest/v1/ordres?joueur=eq.{j}&cree_le=gte.{D}&select=sens,montant,cree_le") or []
     pos = sb.appel("GET", f"/rest/v1/positions?joueur=eq.{j}&quantite=gt.0&select=titre,quantite,investi") or []
     ap = sb.appel("GET", f"/rest/v1/achats_prog?joueur=eq.{j}&statut=eq.attente&select=montant") or []
     print(f"#{r['rang']}/{r['nb']} {r['pseudo'][:3]}…: valeur {r['valeur']} / depart {r['depart']} = {float(r['pct'])*100:.2f} %"
