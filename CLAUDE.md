@@ -406,7 +406,7 @@ expliqué dans les règles « En pratique » ; « Ça retombe » inchangé) (Tou
   n'a pas été ouverte, `majPointRevue`, mémorisé `strillo-revue-lue` ; décision d'Eddy : la carte en haut du Marché surchargeait,
   puis l'onglet ressemblait à une rubrique du jeu) → écran `#e-revue` (`vRevue`). **Mise en page de journal** (décision d'Eddy : « plus information que trading,
   plus officielle que jeu ») : police à empattements Newsreader, titre « La Revue de presse », double filet, édition et date,
-  onglets des éditions, sections « À la une » puis rubriques ; par sujet : surtitre rouge (nom du mot, touche → fiche),
+  onglets des éditions (**les 2 dernières seulement**, 3/12, décision d'Eddy : les archives s'accumulaient), sections « À la une » puis rubriques ; par sujet : surtitre rouge (nom du mot, touche → fiche),
   grand titre du meilleur article, journal en italique, « à lire aussi » ; **ni cours, ni variation, ni bouton « + »** ;
   fin d'édition ❦ + partage WhatsApp ; bandeau des cours, compte à rebours et FLASH masqués sur cet écran (`rv-calme`). **Roue ⚙️** (`revueReglages`) : « Sélection STRILLO » (par défaut) ou « Mes journaux » (liste
   `JOURNAUX`, mémorisé dans le téléphone `strillo-journaux`) ; si aucun journal choisi n'en parle → meilleur article d'un

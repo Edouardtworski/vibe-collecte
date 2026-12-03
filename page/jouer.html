@@ -1692,7 +1692,7 @@ async function revueLire(cle) {
 }
 async function revueEditions(forcer) {
   if (!forcer && revueListe && Date.now() - revueListe.le < 10 * 60e3) return revueListe.l;
-  const r = await sb.from('revues').select('cle').order('cle', {ascending: false}).limit(14);
+  const r = await sb.from('revues').select('cle').order('cle', {ascending: false}).limit(2);   // 3/12, décision d'Eddy : les 2 dernières éditions seulement
   revueListe = {l: (r.data || []).map(x => x.cle), le: Date.now()};
   return revueListe.l;
 }
