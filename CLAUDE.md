@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 02/12/2026 (version école : décisions et maquette ; adresse strillo.fr ; mots auto liés à la justice ou au terrorisme en attente ; groupes de presse comptés comme un seul site ; ajout d'un mot bien visible dans la recherche ; ajout automatique à 6 sites ; revente automatique à une date ; « Ça monte » réservé aux mots vus par ≥ 3 grands médias ; Paris Match, actu.fr et suppléments magazine passés en rang 3 ; achat programmé depuis l'écran d'achat ; Marché allégé + « premier pas » du nouveau joueur ; revue : onglets Lire / Écouter, journaux radio ; FLASH en retard ; bouton La Revue).
+Dernière mise à jour : 03/12/2026 (e-mails par Brevo ; version école : décisions et maquette ; adresse strillo.fr ; mots auto liés à la justice ou au terrorisme en attente ; groupes de presse comptés comme un seul site ; ajout d'un mot bien visible dans la recherche ; ajout automatique à 6 sites ; revente automatique à une date ; « Ça monte » réservé aux mots vus par ≥ 3 grands médias ; Paris Match, actu.fr et suppléments magazine passés en rang 3 ; achat programmé depuis l'écran d'achat ; Marché allégé + « premier pas » du nouveau joueur ; revue : onglets Lire / Écouter, journaux radio ; FLASH en retard ; bouton La Revue).
 
 ---
 
@@ -66,7 +66,16 @@ Adresses :
   — `cotes_fichier.py`, `decouverte.py` — gardent l'ancienne adresse et suivent la redirection). Supabase Auth → URL Configuration :
   Site URL `https://strillo.fr/jouer.html` (était `http://localhost:3000` : les liens « mot de passe oublié » ne marchaient pas),
   redirections autorisées `https://strillo.fr/**`, `https://www.strillo.fr/**`, ancienne adresse. Changement d'adresse = chaque joueur
-  se reconnecte une fois, réinstalle l'icône et réactive les notifications. strillo.com pris (depuis 2012) ; strillo.net libre (non acheté).
+  se reconnecte une fois, réinstalle l'icône et réactive les notifications.
+  « Enforce HTTPS » activé par GitHub (3/12).
+- **E-mails du jeu (3/12)** : le facteur gratuit de Supabase n'envoie qu'aux membres de l'équipe Supabase (2/h) → « mot de passe
+  oublié » ne marchait pas pour les joueurs (cas Nath). Envoi par **Brevo** (compte d'Eddy, offre gratuite 300/jour) : domaine
+  strillo.fr authentifié (zone OVH : TXT `brevo-code:…`, CNAME `brevo1._domainkey` / `brevo2._domainkey`, TXT `_dmarc`, SPF avec
+  `include:spf.brevo.com`) ; expéditeur `STRILLO <noreply@strillo.fr>` ; Supabase → Auth → SMTP : `smtp-relay.brevo.com:587`,
+  identifiant `c67f33001@smtp-brevo.com`, clé SMTP « Supabase2 » collée par Eddy (secret, jamais vu par Claude) ; blocage des IP
+  non autorisées **désactivé** pour les clés SMTP (Supabase envoie depuis des IP variables). La clé expire après **90 jours sans
+  envoi** : si les e-mails ne partent plus, regarder d'abord là. Modèle « Reset password » traduit en français. `resetPasswordForEmail`
+  sans `#compte` dans `redirectTo` (le lien ajoute ses propres `#access_token…`). strillo.com pris (depuis 2012) ; strillo.net libre (non acheté).
 - Page publique de cote (ancienne, 38 titres d'essai) : https://edouardtworski.github.io/vibe-collecte/
 - Dépôt : https://github.com/Edouardtworski/vibe-collecte (public, compte GitHub `Edouardtworski`)
 - Supabase : projet `strillo`, réf. `kyuryckivpqgoqqwsplv`, offre gratuite. Admin du jeu : edouard.tworski@gmail.com.

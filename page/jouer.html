@@ -3087,7 +3087,7 @@ $('k-suppr-ok').onclick = async () => {
 $('b-oubli').onclick = async () => {
   const email = $('email').value.trim(); const err = t => { $('m-auth').textContent = t; $('m-auth').hidden = false; };
   if (!email) return err("Tape d'abord ton e-mail, puis touche « Mot de passe oublié ? ».");
-  const r = await sb.auth.resetPasswordForEmail(email, {redirectTo: location.origin + location.pathname + '#compte'});
+  const r = await sb.auth.resetPasswordForEmail(email, {redirectTo: location.origin + location.pathname   // sans #compte : le lien ajoute ses propres #… (PASSWORD_RECOVERY ouvre Mon compte)});
   err(r.error ? traduire(r.error.message) : 'E-mail envoyé : ouvre le lien, puis choisis un nouveau mot de passe dans « Mon compte ».');
 };
 
