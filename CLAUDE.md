@@ -139,7 +139,7 @@ GitHub Actions rss.yml ── scripts/rss.py ── release « rss » (veille RS
    fil des ordres 30 s ; chat 60 s (+ temps réel).
 6. Courbes d'un an des nouveaux mots (continue-on-error) ; à 02 h UTC, `rattrapage.py archiver`.
 7. Relance de la veille RSS si elle ne tourne plus.
-8. Publication GitHub Pages (2 essais).
+8. Publication GitHub Pages (2 essais), **seulement si les scripts de `site/jouer.html` démarrent** (`scripts/verif_page.py`, `node --check` de chaque bloc ; sinon l'ancienne page reste en ligne — 3/12, page cassée 10 min par un commentaire mal placé).
 
 ### 2.4 Santé de la collecte et alertes
 - `presse.py` écrit une ligne `sante` (source `gdelt`) à chaque passage ; `rss.py` une ligne (source `rss`) toutes

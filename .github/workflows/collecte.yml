@@ -148,13 +148,20 @@ jobs:
         run: |
           n=$(gh run list --workflow rss.yml --limit 10 --json status -q '[.[]|select(.status=="in_progress" or .status=="queued" or .status=="waiting")]|length')
           if [ "$n" = "0" ]; then gh workflow run rss.yml --ref main && echo "Veille RSS relancée"; else echo "Veille RSS en marche"; fi
+      # 3/12 : ne jamais publier une page dont les scripts ne démarrent pas (l'ancienne version reste en ligne)
+      - name: Vérifier que la page démarre
+        id: verif
+        continue-on-error: true
+        run: python3 scripts/verif_page.py site/jouer.html
       - name: Préparer la page de cote
+        if: steps.verif.outcome == 'success'
         uses: actions/upload-pages-artifact@v3
         continue-on-error: true
         with:
           path: site
       - name: Publier la page de cote
         id: publication
+        if: steps.verif.outcome == 'success'
         uses: actions/deploy-pages@v4
         continue-on-error: true       # tant que GitHub Pages n'est pas activé, la collecte continue
       # GitHub ne voit parfois pas tout de suite la page qu'on vient d'envoyer : on réessaie après une pause
