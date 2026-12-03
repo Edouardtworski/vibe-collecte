@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 03/12/2026 (e-mails par Brevo ; version école : décisions et maquette ; adresse strillo.fr ; mots auto liés à la justice ou au terrorisme en attente ; groupes de presse comptés comme un seul site ; ajout d'un mot bien visible dans la recherche ; ajout automatique à 6 sites ; revente automatique à une date ; « Ça monte » réservé aux mots vus par ≥ 3 grands médias ; Paris Match, actu.fr et suppléments magazine passés en rang 3 ; achat programmé depuis l'écran d'achat ; Marché allégé + « premier pas » du nouveau joueur ; revue : onglets Lire / Écouter, journaux radio ; FLASH en retard ; bouton La Revue).
+Dernière mise à jour : 03/12/2026 (tuiles Top / Flop vivantes ; Revue limitée à 2 éditions ; e-mails par Brevo ; version école : décisions et maquette ; adresse strillo.fr ; mots auto liés à la justice ou au terrorisme en attente ; groupes de presse comptés comme un seul site ; ajout d'un mot bien visible dans la recherche ; ajout automatique à 6 sites ; revente automatique à une date ; « Ça monte » réservé aux mots vus par ≥ 3 grands médias ; Paris Match, actu.fr et suppléments magazine passés en rang 3 ; achat programmé depuis l'écran d'achat ; Marché allégé + « premier pas » du nouveau joueur ; revue : onglets Lire / Écouter, journaux radio ; FLASH en retard ; bouton La Revue).
 
 ---
 
@@ -385,7 +385,7 @@ expliqué dans les règles « En pratique » ; « Ça retombe » inchangé) (Tou
   1/12, comme avant) **« Les + cotés »** (par défaut ; 10 cours les plus hauts, non sensibles, selon la catégorie : rang,
   barre par rapport au 1er, variation 24 h ; phrase sur la période : poids divisé par 2 tous les 2,5 jours ≈ dernière
   semaine) / **Top** (ça monte) / **Flop** (ça retombe) ; pour Top et Flop seulement, choix **6 h / 24 h** (6 h au lieu
-  de 1 h pour ne pas trop aider ; le FLASH et les alertes téléphone restent sur 1 h) ; mémorisé `strillo-vue` ; recherche
+  de 1 h pour ne pas trop aider ; le FLASH et les alertes téléphone restent sur 1 h) ; **tuiles « vivantes »** (3/12, décision d'Eddy après maquette, variante B : fond vert pâle pour Top / rouge pâle pour Flop, catégorie en petit, mini-courbe des 24 h, `tuileVive`, `spTuile`, courbes chargées une fois par `chargerMini`) ; mémorisé `strillo-vue` ; recherche
   souple (crée le mot s'il n'existe pas ; message si mot en attente).
 - **Recherche** (1/12, décision d'Eddy) : suggestions pendant la frappe (`suggestions`, dès 2 lettres) classées : début du
   nom, début d'un mot, contenu, puis **faute de frappe proche** (`proche` : distance d'édition ≤ 1, ≤ 2 si ≥ 7 lettres,

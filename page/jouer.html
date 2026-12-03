@@ -384,6 +384,11 @@ body.avec-lecteur .app{padding-bottom:calc(140px + env(safe-area-inset-bottom,0p
 .tuile .n{font-weight:700;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tuile .p{font-family:var(--mono);font-weight:600;font-size:12px}
 .tuile .c{font-family:var(--mono);font-size:10px;color:var(--gris)}
+/* 3/12, décision d'Eddy (maquette « B · Vivantes ») : tuiles Top / Flop du Marché avec fond teinté, catégorie et mini-courbe 24 h */
+.mtop .tuile.tv{background:linear-gradient(180deg,#EAF7F0,#fff 75%);border-color:#CDEBDC}
+.mflop .tuile.tv{background:linear-gradient(180deg,#FBECEF,#fff 75%);border-color:#F2D0D7}
+.tuile .k{font-size:10px;color:var(--gris);font-weight:600;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tuile .sp{display:block;width:100%;height:26px;margin:2px 0}
 .tuile.det{border-color:var(--lime);box-shadow:inset 0 0 0 1px var(--lime)}
 /* Flash */
 .flash{display:flex;align-items:center;gap:10px;width:100%;border:0;background:#D9F24B;color:#191523;padding:9px max(16px,env(safe-area-inset-left,0px));font-size:13.5px;text-align:left;cursor:pointer}
@@ -1559,7 +1564,7 @@ async function chargerMini(titres) {
   const manque = titres.filter(t => !mini[t]); if (!manque.length) return;
   const depuis = new Date(Date.now() - 49 * 3600e3).toISOString();
   const r = await sb.rpc('courbes_mini_json', {ts: manque, depuis});
-  if (r.error) return;
+  if (r.error) { manque.forEach(t => mini[t] = mini[t] || []); return; }   // jamais redemander en boucle
   manque.forEach(t => mini[t] = (r.data?.[t] || []).map(Number));
 }
 async function chargerHisto(t) {
@@ -1612,6 +1617,18 @@ function ligneTitre(c) {
 function tuile(c) {
   const detenu = porte.some(p => p.titre === c.titre);
   return `<button type="button" class="tuile${detenu ? ' det' : ''}" data-t="${esc(c.titre)}" title="${esc(nom(c.titre))}"><span class="n">${esc(nom(c.titre))}</span><span class="p ${cls(vari(c))}">${pct(vari(c))}</span><span class="c">${fmt(c.prix)}${vari(c) < 0 && !c.mentions24h ? ' · silence 24 h' : ''}</span></button>`;
+}
+const CAT_NOM = Object.fromEntries(CATS);
+function spTuile(s, v) {
+  s = (s || []).slice(-25);   // les 24 dernières heures (un point par heure)
+  if (s.length < 2) return '<svg class="sp" aria-hidden="true"></svg>';
+  const mn = Math.min(...s), mx = Math.max(...s), r = mx - mn || 1;
+  const pts = s.map((y, i) => (i / (s.length - 1) * 100).toFixed(1) + ',' + (23 - (y - mn) / r * 20).toFixed(1)).join(' ');
+  return `<svg class="sp" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${(v ?? 0) >= 0 ? '#0C8F57' : '#CE2F4C'}" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+function tuileVive(c) {
+  const detenu = porte.some(p => p.titre === c.titre);
+  return `<button type="button" class="tuile tv${detenu ? ' det' : ''}" data-t="${esc(c.titre)}" title="${esc(nom(c.titre))}"><span class="n">${esc(nom(c.titre))}</span><span class="k">${esc(CAT_NOM[c.cat] || 'Autres')}</span><span class="p ${cls(vari(c))}">${pct(vari(c))}</span>${spTuile(mini[c.titre], vari(c))}<span class="c">${fmt(c.prix)}${vari(c) < 0 && !c.mentions24h ? ' · silence 24 h' : ''}</span></button>`;
 }
 function brancher(conteneur) { conteneur.querySelectorAll('.tuile[data-t]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.t)); conteneur.querySelectorAll('.ligne[data-t]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.t)); if (typeof brancherInv === 'function') brancherInv(conteneur); }
 function ouvrirTitre(t) { sel = t; plage = 'h24'; try { sessionStorage.setItem('strillo-sel', t); } catch (e) {} aller('titre'); }
@@ -1930,8 +1947,12 @@ async function vMarche() {
   }
   {
     const base = M1040.matches ? 12 : 6, n = categorie === 'tout' ? 12 : 30, l = vue === 'flop' ? flop : top;
-    $('m-monte').innerHTML = top.slice(0, plusLoin && vue === 'top' ? n : base).map(tuile).join('') || vide();
-    $('m-retombe').innerHTML = flop.slice(0, plusLoin && vue === 'flop' ? n : base).map(tuile).join('') || vide();
+    const lt = top.slice(0, plusLoin && vue === 'top' ? n : base), lf = flop.slice(0, plusLoin && vue === 'flop' ? n : base);
+    $('m-monte').innerHTML = lt.map(tuileVive).join('') || vide();
+    $('m-retombe').innerHTML = lf.map(tuileVive).join('') || vide();
+    // mini-courbes : chargées une fois (mémoire `mini`), puis on redessine les tuiles
+    const manque = (vue === 'flop' ? lf : vue === 'top' ? lt : []).map(c => c.titre).filter(t => !mini[t]);
+    if (manque.length) chargerMini(manque).then(() => { if (ecranCourant() === 'marche') vMarche(); });
     brancher($('m-monte')); brancher($('m-retombe'));
     const t = vue === 'plus' ? '' : loin(n, Math.min(l.length, n), base); $('m-t-loin').textContent = t; $('m-t-loin').hidden = !t;
   }
