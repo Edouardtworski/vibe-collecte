@@ -1,0 +1,36 @@
+"""Étude ponctuelle (dépôt public : pseudos abrégés, aucun identifiant ni e-mail dans le journal) (3/12) : vérifier le classement de la saison en cours. Lit seulement, n'écrit rien.
+Pour chaque joueur classé : valeur, départ retenu, % de gain, rang, et de quoi recouper (solde, positions,
+1re valeur horaire du mois, jours joués, ordres du mois). Compare avec le classement général."""
+import os, sys, json
+sys.path.insert(0, os.path.dirname(__file__))
+from presse import Supabase  # noqa: E402
+
+sb = Supabase(os.environ["SUPABASE_URL"], os.environ["SUPABASE_SERVICE_KEY"])
+s = sb.appel("POST", "/rest/v1/rpc/saison_courante", {})
+sa = sb.appel("GET", f"/rest/v1/saisons?id=eq.{s}&select=*")[0]
+print("SAISON", json.dumps(sa, ensure_ascii=False))
+c = sb.appel("POST", "/rest/v1/rpc/_calcul_saison", {"s": s}) or []
+gen = {x.get("jid") or x.get("joueur") or x.get("id"): x for x in (sb.appel("GET", "/rest/v1/classement?select=*") or [])}
+print("RAPPORT-DEBUT")
+for r in sorted(c, key=lambda x: x["rang"]):
+    j = r["jid"]
+    jo = sb.appel("GET", f"/rest/v1/joueurs?id=eq.{j}&select=solde,cree_le")[0]
+    v1 = sb.appel("GET", f"/rest/v1/valeurs?joueur=eq.{j}&h=gte.{sa['debut']}&order=h&limit=1&select=*")
+    vd = sb.appel("GET", f"/rest/v1/valeurs?joueur=eq.{j}&order=h.desc&limit=1&select=*")
+    av = sb.appel("GET", f"/rest/v1/valeurs?joueur=eq.{j}&h=lt.{sa['debut']}&order=h.desc&limit=1&select=*")
+    pres = sb.appel("GET", f"/rest/v1/presences?joueur=eq.{j}&select=*") or []
+    od = sb.appel("GET", f"/rest/v1/ordres?joueur=eq.{j}&cree_le=gte.{sa['debut']}&select=sens,montant,cree_le") or []
+    pos = sb.appel("GET", f"/rest/v1/positions?joueur=eq.{j}&quantite=gt.0&select=titre,quantite,investi") or []
+    ap = sb.appel("GET", f"/rest/v1/achats_prog?joueur=eq.{j}&statut=eq.attente&select=montant") or []
+    print(f"#{r['rang']}/{r['nb']} {r['pseudo'][:3]}…: valeur {r['valeur']} / depart {r['depart']} = {float(r['pct'])*100:.2f} %"
+          f" | solde {jo['solde']} | inscrit {jo['cree_le'][:16]} | positions {len(pos)} investi {sum(float(p['investi']) for p in pos):.0f}"
+          f" | reserve {sum(float(a['montant']) for a in ap):.0f}")
+    print(f"    1re valeur du mois {(v1[0]['h'], v1[0]['total']) if v1 else None}")
+    print(f"    derniere valeur avant le 1er {(av[0]['h'], av[0]['total']) if av else None}")
+    print(f"    derniere valeur {(vd[0]['h'], vd[0]['total']) if vd else None}")
+    print(f"    presences {len(pres)} dernieres {sorted(str(p.get('jour') or p.get('le') or '') for p in pres)[-6:]}")
+    print(f"    ordres du mois {len(od)} : achats {sum(float(o['montant']) for o in od if o['sens']!='retirer'):.0f}, ventes {sum(float(o['montant']) for o in od if o['sens']=='retirer'):.0f}")
+    g = gen.get(j)
+    print(f"    classement general : total {g.get('total') if g else None}, rang {g.get('rang') if g else None}")
+print("Non classés (aucun ordre ce mois-ci) :", len(gen) - len(c))
+print("RAPPORT-FIN")

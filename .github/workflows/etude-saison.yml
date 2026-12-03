@@ -1,0 +1,14 @@
+name: STRILLO · Vérification du classement de la saison (outil)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/etude_saison.py
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
