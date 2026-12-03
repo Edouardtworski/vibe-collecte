@@ -737,15 +737,13 @@ Après la bêta / à faire :
 
 Documents de référence (Claude Docs, compte d'Eddy) :
 - Dossier complet : https://claude.ai/artifact/DeVLDi5mEEMRQZpYKYSuTu
-- Synthèse des 4 audits + décisions : https://claude.ai/artifact/5tpVj1Cjpmt47qW9eAkP8S
 - Étude concurrence (Trendio, Word Street, Evolutio) : https://claude.ai/artifact/GBBKAXFcNYrrxswNUFPLNV
 - Présentation complète du jeu (version propre, à jour, pour la critique externe, 2/12) : https://claude.ai/artifact/GiUmT3dvFUY8u8k3gEboVk
-- Demande d'analyse critique (2e série d'avis, 2/12) : https://claude.ai/artifact/RS4KvzsjAmnYqZb5xd6K7j
 - **Liste des médias du jeu** (3/12, demande d'Eddy, à garder et mettre à jour) : https://claude.ai/artifact/7mQKXvHDQLLpKtFyWsL4iP —
   onglet RSS = `FLUX` de `scripts/rss.py` (nom, domaine, « via Google » pour `gn:`) ; onglet GDELT = sites français des 7 derniers
   fichiers `titres-*.tsv.gz` (release `donnees`) après `sources.exclu` / `sources.etranger`, classés par nombre d'articles ;
   rang = `rang()` de `revue.py`. À regénérer (même adresse) après un ajout ou un retrait de média, et de temps en temps pour GDELT.
 - Maquettes cliquables : ligues privées https://claude.ai/artifact/EdmN173kLG2w4NHprHYZ3A ; version école
-  https://claude.ai/artifact/Xz3yHGdhW2EG2PeZrnGiQa ; tuiles Top / Flop (3/12, variante B retenue) https://claude.ai/artifact/UVk6fF2sCcWXCAVPg3EZwL.
+  https://claude.ai/artifact/Xz3yHGdhW2EG2PeZrnGiQa.
 - Synthèse de la 2e série d'avis (4 IA, 2/12 ; constat : **aucune sauvegarde de la base sur l'offre gratuite**) : https://claude.ai/artifact/3qRi5TtePyMTrhhge6hbaQ
-  (dossier complet et synthèse mis à jour le 2/12 ; à tenir à jour après chaque grosse évolution)
+  (dossier complet et présentation mis à jour le 3/12 ; synthèse des 1ers audits, demande d'analyse et maquette des tuiles retirées de la liste à la demande d'Eddy ; à tenir à jour après chaque grosse évolution)
