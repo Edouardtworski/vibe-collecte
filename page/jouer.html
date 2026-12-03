@@ -2918,7 +2918,11 @@ async function vSante() {
         <i style="width:42%;height:${Math.round(x.gdelt / mx * 100)}%;background:${x.lots < 4 && x.lots > 0 ? '#E9A23B' : x.lots === 0 ? '#CE2F4C' : '#6D4AFF'};border-radius:2px 2px 0 0;min-height:${x.gdelt ? 2 : 0}px"></i>
         <i style="width:42%;height:${Math.round(x.rss / mx * 100)}%;background:#0C8F57;border-radius:2px 2px 0 0;min-height:${x.rss ? 2 : 0}px"></i></div>
       <span style="font-family:var(--mono);font-size:9px;color:var(--gris)">${h % 3 === 0 ? h + 'h' : ''}</span></div>`; }).join('');
-  const al = (d.alertes || []).map(a => `<div style="font-size:13px;padding:5px 0;border-bottom:1px solid var(--trait)">${a.niveau === 'critique' ? '🔴' : '🟠'} ${esc(a.texte)} <span style="font-family:var(--mono);font-size:10.5px;color:var(--gris)">${esc(ilya(a.le))}</span></div>`).join('');
+  // 3/12 (décision d'Eddy) : alertes des dernières 24 h, les plus anciennes (jusqu'à 3 jours) derrière « Voir plus »
+  const uneAl = a => `<div style="font-size:13px;padding:5px 0;border-bottom:1px solid var(--trait)">${a.niveau === 'critique' ? '🔴' : '🟠'} ${esc(a.texte)} <span style="font-family:var(--mono);font-size:10.5px;color:var(--gris)">${esc(ilya(a.le))}</span></div>`;
+  const tous = d.alertes || [], recentes = tous.filter(a => now - new Date(a.le).getTime() < 24 * 3600e3), vieilles = tous.filter(a => !recentes.includes(a));
+  const al = recentes.map(uneAl).join('') + (vieilles.length ? `<details style="margin-top:6px"><summary style="cursor:pointer;color:var(--violet);font-weight:600;font-size:13px;padding:4px 0">Voir plus (${vieilles.length} alerte${vieilles.length > 1 ? 's' : ''} de 1 à 3 jours)</summary>${vieilles.map(uneAl).join('')}</details>` : '');
+  const alVide = recentes.length ? '' : '<div style="font-size:13px;color:var(--gris)">Aucune alerte ces dernières 24 h.</div>';
   z.innerHTML = `<div class="bloc">
     ${ligne(feu(mL, 35, 60), 'GDELT', `dernier quart d'heure reçu ${duree(mL)} · ${d.gdelt_lots_24h} / 96 quarts d'heure sur 24 h`)}
     ${ligne(feu(mP, 25, 40), 'Collecte (15 min)', `dernier passage ${duree(mP)}`)}
@@ -2927,7 +2931,7 @@ async function vSante() {
     <h3 style="margin:14px 0 6px">PAR HEURE, SUR 24 H</h3>
     <div style="display:flex;gap:2px;align-items:flex-end">${barres}</div>
     <div style="display:flex;gap:14px;font-size:12px;color:var(--gris);margin-top:6px;flex-wrap:wrap"><span><i style="display:inline-block;width:10px;height:10px;background:#6D4AFF;border-radius:2px"></i> GDELT (titres)</span><span><i style="display:inline-block;width:10px;height:10px;background:#0C8F57;border-radius:2px"></i> RSS (articles)</span><span><i style="display:inline-block;width:10px;height:10px;background:#E9A23B;border-radius:2px"></i> heure incomplète</span><span><i style="display:inline-block;width:10px;height:10px;background:#CE2F4C;border-radius:2px"></i> rien reçu</span></div>
-    <h3 style="margin:14px 0 4px">ALERTES (3 DERNIERS JOURS)</h3>${al || '<div style="font-size:13px;color:var(--gris)">Aucune alerte.</div>'}
+    <h3 style="margin:14px 0 4px">ALERTES (24 H)</h3>${alVide}${al}
   </div>`;
 }
 async function vAdminPlus() {

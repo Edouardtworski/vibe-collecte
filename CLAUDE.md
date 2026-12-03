@@ -151,7 +151,7 @@ GitHub Actions rss.yml ── scripts/rss.py ── release « rss » (veille RS
   (critique) ; < 7 quarts d'heure en 3 h ; veille RSS muette > 40 min ; **un média RSS en panne dans tous les relevés de la dernière heure** (3/12, décision d'Eddy : l'ancienne règle « ≥ 8 flux en panne dans le dernier relevé » sonnait pour des pannes passagères de 5 min). Même alerte pas
   répétée avant 3 h. Envoi : notification téléphone (si activée), bandeau dans le jeu (`mes_annonces`), écran Admin.
 - Écran Admin → « Santé de la collecte » : voyants, barres par heure sur 24 h (GDELT titres / RSS articles),
-  flux en panne, recoupement, alertes des 3 derniers jours.
+  flux en panne, recoupement, alertes **des dernières 24 h**, les plus anciennes (jusqu'à 3 jours) derrière « Voir plus » (3/12, décision d'Eddy).
 
 ### 2.3 Secrets et réglages GitHub
 - Secrets : `SUPABASE_URL`, `SUPABASE_SERVICE_KEY` (posés par Eddy).
