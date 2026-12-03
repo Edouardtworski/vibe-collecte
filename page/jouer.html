@@ -1220,6 +1220,11 @@ body.sombre .majb b{color:var(--lime)}
       <form id="ad-syn-f" style="display:flex;gap:8px"><input id="ad-syn-q" placeholder="Un mot coté (ex. RSA-256)" style="flex:1;min-width:0;border:1px solid var(--trait);border-radius:12px;padding:10px 12px;font:inherit"><button type="submit" class="btn violet petit">Ouvrir</button></form>
       <div id="ad-syn-r" style="margin-top:10px"></div>
     </div>
+    <div class="rub">RETIRER UN MOT</div>
+    <div class="bloc">
+      <form id="ad-ret-f" style="display:flex;gap:8px"><input id="ad-ret-q" placeholder="Un mot coté (ex. MACRON)" style="flex:1;min-width:0;border:1px solid var(--trait);border-radius:12px;padding:10px 12px;font:inherit"><button type="submit" class="btn violet petit">Chercher</button></form>
+      <div id="ad-ret-r" style="margin-top:10px"></div>
+    </div>
     <div class="rub">JOUEURS</div>
     <div id="ad-joueurs"></div>
     <div class="rub">REMARQUES DES JOUEURS</div>
@@ -1243,7 +1248,7 @@ body.sombre .majb b{color:var(--lime)}
       <p style="margin:0;font-size:14px;line-height:1.6">Toutes les 15 minutes, on lit <b>les titres de tous les articles</b> de la presse francophone : ceux des grands médias, relevés en direct sur leurs flux toutes les 5 minutes, et ceux de centaines de sites régionaux et spécialisés (via GDELT). Un même article n'est compté qu'une fois, et les journaux d'un même groupe qui publient le même texte (Le Progrès, Le Dauphiné, L'Est Républicain… pour le groupe EBRA) comptent comme un seul. On compte combien parlent du mot, rapporté au total.</p>
       <div class="eq" style="margin-top:10px"><span>1 titre sur 1 000 parle du mot</span><span>cours 1 000</span><span>5 titres sur 1 000</span><span>cours 5 000</span><span>1 titre sur 100</span><span>cours 10 000</span></div>
       <p style="margin:0;font-size:14px;line-height:1.6"><b>Un mot et sa famille :</b> un titre compte s'il contient le mot ou une variante proche (pluriel, « cryptographie » et « cryptographique »…), sans tenir compte des accents ni des majuscules. Certains mots ont aussi des synonymes ajoutés par l'équipe.</p>
-      <p style="margin:0;font-size:14px;line-height:1.6"><b>De nouveaux mots chaque heure :</b> en plus des mots que vous cherchez, le jeu cote tout seul les noms et sujets qui montent dans la presse (cités par au moins 6 sites en 24 h, deux fois plus que d'habitude). Ils suivent les mêmes règles : pas de victimes, de drames ni de personnes privées.</p>
+      <p style="margin:0;font-size:14px;line-height:1.6"><b>De nouveaux mots chaque heure :</b> en plus des mots que vous cherchez, le jeu cote tout seul les noms et sujets qui montent dans la presse (cités par au moins 6 sites en 24 h, deux fois plus que d'habitude). Ils suivent les mêmes règles : pas de victimes, de drames ni de personnes privées. Un mot qui ne respecte pas ces règles peut être retiré du jeu ; si vous le détenez, votre position est revendue au cours du moment et un message vous prévient.</p>
       <p style="margin:0;font-size:14px;line-height:1.6"><b>Un mot encore inconnu de nos sources :</b> s'il est mis en attente faute d'articles, le jeu le cherche aussi sur Google Actualités. S'il y trouve de vrais articles récents (au moins 5, de 3 sites différents, hors drames), le mot s'ouvre tout seul et tu es prévenu. Google ne sert qu'à cette vérification, pas au calcul du cours.</p>
       <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>La presse a de la mémoire :</b> un article compte à 100 % quand il sort, à 50 % au bout de 2 jours et demi, à 25 % au bout de 5 jours… Un buzz monte vite et retombe en pente douce, sans faux pics la nuit ni le week-end.</p>
     </div>
@@ -1454,7 +1459,7 @@ async function charger() {
   moi.solde = Math.max(0, moi.solde); moi.avatar = j.data?.avatar; moi.cree_le = j.data?.cree_le; moi.masque = !!j.data?.masque; moi.admin = !!j.data?.admin;
   $('n-av').innerHTML = avatar(moi.avatar, moi.pseudo);
   brancherChat(); majOngletFil();
-  if (!charger.annonces) { charger.annonces = true; sb.rpc('mes_annonces').then(r => (r.data || []).forEach((a, i) => setTimeout(() => dire((a.type === 'sante' ? '⚠️ ' : '✅ ') + a.texte), 1500 + i * 4200))); }
+  if (!charger.annonces) { charger.annonces = true; sb.rpc('mes_annonces').then(r => (r.data || []).forEach((a, i) => setTimeout(() => dire((a.type === 'sante' ? '⚠️ ' : /^retire/.test(a.type) ? 'ℹ️ ' : '✅ ') + a.texte), 1500 + i * 4200))); }
   moi.valeur = porte.reduce((s, x) => s + Number(x.valeur), 0); moi.total = moi.solde + moi.reserve + moi.valeur;
   histo = {}; mini = {};
   if (ecranCourant() !== 'ordre' || !afficher.dernier) afficher();       // ne pas effacer un montant en cours de saisie
@@ -2901,6 +2906,24 @@ $('ad-syn-f').onsubmit = async e => {
   if (r.error) return dire(r.error.message);
   if (!r.data) { synMot = null; $('ad-syn-r').innerHTML = '<div class="vide">Mot introuvable : il doit d’abord être coté (recherche du jeu).</div>'; return; }
   synMot = r.data; synMot.expressions = synMot.expressions || []; rendreSyn();
+};
+// Retirer n'importe quel mot coté (retrait.sql, 3/12, décision d'Eddy) : aperçu des détenteurs, puis Retirer ou Retirer + liste noire
+$('ad-ret-f').onsubmit = async e => {
+  e.preventDefault(); const q = $('ad-ret-q').value.trim(), z = $('ad-ret-r'); if (!q) return;
+  const r = await sb.rpc('admin_retirer_mot', {q});
+  if (r.error) { z.innerHTML = `<div class="vide">${esc(r.error.message)}</div>`; return; }
+  const d = r.data, deja = d.statut === 'refuse';
+  z.innerHTML = `<div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><b>${esc(nom(d.titre))}</b><span style="font-family:var(--mono);font-size:11px;color:var(--gris)">${deja ? 'DÉJÀ RETIRÉ' : d.statut === 'attente' ? 'EN ATTENTE' : 'COTÉ'}</span></div>
+    <div style="font-size:13px;color:var(--gris);margin:6px 0 10px;line-height:1.5">${d.detenteurs ? `${d.detenteurs} joueur(s) le détiennent (${fmt(d.valeur)} pts) : leurs positions seront revendues au cours du moment et ils recevront un message.` : 'Personne ne le détient.'}${d.achats_prog ? ` ${d.achats_prog} achat(s) programmé(s) annulé(s).` : ''}<br><b>Retirer</b> : le mot disparaît du jeu. <b>Liste noire</b> : en plus, ce mot et tout nom qui le contient ne pourront plus jamais être cotés.</div>
+    ${deja ? '' : `<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn contour petit" data-ret="0">Retirer</button><button type="button" class="btn contour petit" data-ret="1" style="color:var(--down);border-color:var(--down)">Retirer + liste noire</button></div>`}`;
+  z.querySelectorAll('[data-ret]').forEach(b => b.onclick = async () => {
+    if (b.dataset.ok !== '1') { z.querySelectorAll('[data-ret]').forEach(x => { x.dataset.ok = ''; x.textContent = x.dataset.ret === '1' ? 'Retirer + liste noire' : 'Retirer'; }); b.dataset.ok = '1'; b.textContent = 'Confirmer ?'; return; }
+    b.disabled = true;
+    const x = await sb.rpc('admin_retirer_mot', {q: d.titre, noire: b.dataset.ret === '1', confirmer: true});
+    if (x.error) { dire(x.error.message); b.disabled = false; return; }
+    z.innerHTML = `<div class="vide">${esc(nom(d.titre))} retiré${x.data.noire ? ' et mis en liste noire' : ''}${x.data.revendus ? ` · ${x.data.revendus} position(s) revendue(s)` : ''}.</div>`;
+    $('ad-ret-q').value = ''; charger();
+  });
 };
 async function vSante() {
   const z = $('ad-sante'); z.innerHTML = '<div class="vide">Chargement…</div>';

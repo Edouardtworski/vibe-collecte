@@ -192,6 +192,16 @@ def main():
         messages.append((a["joueur"], a["titre"], "✅ " + nom(a["titre"]) + " est jouable",
                          f"Le mot que tu as cherché a été validé : tu peux maintenant investir sur {nom(a['titre'])}.",
                          "valide-" + a["titre"], "marche", "valide"))
+    try:                                   # mots retirés par l'administrateur (retrait.sql, 3/12) : message déjà écrit en base
+        retraits = sb.appel("GET", "/rest/v1/notifications?select=id,joueur,titre,texte&type=eq.retire") or []
+        for n in retraits:
+            messages.append((n["joueur"], n["titre"], "ℹ️ " + nom(n["titre"]) + " retiré du jeu", n["texte"],
+                             "retire-" + n["titre"], "portefeuille", "_deja"))
+        if retraits:
+            sb.appel("PATCH", "/rest/v1/notifications?type=eq.retire&id=in.(" + ",".join(str(n["id"]) for n in retraits) + ")",
+                     {"type": "retire_envoye"}, prefer="return=minimal")
+    except Exception as e:
+        print("Retraits en échec :", e)
     try:
         messages += premiers_pas(sb)
     except Exception as e:
@@ -209,7 +219,8 @@ def main():
         ligne = {"joueur": joueur, "titre": titre, "texte": texte}
         if typ:
             ligne["type"] = typ[0]
-        sb.appel("POST", "/rest/v1/notifications", ligne, prefer="return=minimal")
+        if ligne.get("type") != "_deja":   # « _deja » : la ligne existe déjà en base (retrait d'un mot)
+            sb.appel("POST", "/rest/v1/notifications", ligne, prefer="return=minimal")
         abos = sb.appel("GET", "/rest/v1/abonnements_push?select=endpoint,p256dh,auth&joueur=eq." + joueur) or []
         for ab in abos:
             try:

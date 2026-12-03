@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 03/12/2026 (tuiles Top / Flop vivantes ; Revue limitée à 2 éditions ; e-mails par Brevo ; version école : décisions et maquette ; adresse strillo.fr ; mots auto liés à la justice ou au terrorisme en attente ; groupes de presse comptés comme un seul site ; ajout d'un mot bien visible dans la recherche ; ajout automatique à 6 sites ; revente automatique à une date ; « Ça monte » réservé aux mots vus par ≥ 3 grands médias ; Paris Match, actu.fr et suppléments magazine passés en rang 3 ; achat programmé depuis l'écran d'achat ; Marché allégé + « premier pas » du nouveau joueur ; revue : onglets Lire / Écouter, journaux radio ; FLASH en retard ; bouton La Revue).
+Dernière mise à jour : 03/12/2026 (Admin : retirer n'importe quel mot ; tuiles Top / Flop vivantes ; Revue limitée à 2 éditions ; e-mails par Brevo ; version école : décisions et maquette ; adresse strillo.fr ; mots auto liés à la justice ou au terrorisme en attente ; groupes de presse comptés comme un seul site ; ajout d'un mot bien visible dans la recherche ; ajout automatique à 6 sites ; revente automatique à une date ; « Ça monte » réservé aux mots vus par ≥ 3 grands médias ; Paris Match, actu.fr et suppléments magazine passés en rang 3 ; achat programmé depuis l'écran d'achat ; Marché allégé + « premier pas » du nouveau joueur ; revue : onglets Lire / Écouter, journaux radio ; FLASH en retard ; bouton La Revue).
 
 ---
 
@@ -221,6 +221,7 @@ absent chez GDELT depuis plus de 6 h) ; `0` ancien format, redemandé s'il a moi
 | 24 | `saisons.sql` | saisons mensuelles : tables `saisons` (id `AAAA-MM`, numero, debut, fin heure de Paris, mode `gain`/`remise`, `cloturee`, `palmares` jsonb) et `resultats` (rang, nb, pct, valeur, depart, palier, meilleure position) ; `saison_courante`, `palier(rang)`, `distinctions()` (paliers de la dernière saison clôturée = avantages du mois), `_calcul_saison` (classés = ≥ 1 ordre dans la saison ; départ = 10 000, ou en mode `gain` la 1re valeur horaire du mois), `classement_saison(s)`, `trophees(j)`, `cloturer_saison(s)` (serveur : résultats, paliers, palmarès, saison suivante créée, **remise à 10 000** si la suivante est en mode `remise` : `ordres_auto` et `positions` vidés, `solde` = 10 000) ; saisons insérées : `2026-12` (n° 0, `gain`), `2027-01` (n° 1, `remise`) |
 | 25 | `serie.sql` | `pointer()` sans plafond : +50 pts par jour joué, tout le temps (remplace la version de `correctifs.sql`) |
 | 26 | `achats.sql` | **achats programmés** (2/12) : table `achats_prog` (mode `cours` sens `sous`/`dessus` + seuil, ou `moment` + `quand` ; `expire` = 7 jours au plus et fin de la saison en cours ; statut `attente`/`fait`/`annule`/`expire`/`echec`) ; `reserve_achats(uid)` ; `investir_pour(uid, t, montant)` (même corps que `investir` de `correctifs.sql`, **à garder identique**) ; **`investir` redéfini** (refuse de dépenser les points réservés) ; `programmer_achat`, `annuler_achat` (joueur) ; `executer_achats_prog()` (serveur, appelé par `alertes.py`) |
+| 27 | `retrait.sql` | **retirer n'importe quel mot coté** (3/12, décision d'Eddy) : `admin_retirer_mot(q, noire, confirmer)` — sans `confirmer` = aperçu (détenteurs, valeur, achats programmés) ; avec : positions revendues au cours (`retirer_pour`), message `notifications.type = 'retire'` à chaque détenteur, achats programmés annulés, reventes auto et suivis effacés, `statut = 'refuse'` (expressions gardées) et, si `noire`, expressions en liste noire ; `mes_annonces` étendu à `retire` / `retire_envoye` (remplace la version de `sante.sql`) |
 | 10 | `familles.sql` | familles de mots (`variantes`, `familles`), synonymes admin (`admin_mot`, `admin_synonymes`), `recalculer_titre` ; contient une mise à jour ponctuelle des mots existants (rejouable sans effet : seuls les mots qui changent sont touchés) |
 | — | `lieux.sql` | correction ponctuelle **faite** le 2/12 (lieux sortis de la liste noire et de la file d'attente, cotés en sensible) — ne pas rejouer |
 | — | `reprise_trou.sql` | correction ponctuelle **faite** le 30/11 — ne jamais rejouer |
@@ -493,7 +494,10 @@ expliqué dans les règles « En pratique » ; « Ça retombe » inchangé) (Tou
   1/12 : pas de nouvel onglet) — `decouverte.py google_attente site/google-attente.json` à chaque passage de collecte :
   lu par les machines GitHub, 25 nouveaux mots au plus par passage, chaque mot cherché une seule fois (cache = le fichier
   publié la fois d'avant), aucune requête sur la base au-delà de la liste des mots en attente,
-  **mots ajoutés automatiquement** (7 jours, Retirer),
+  **mots ajoutés automatiquement** (7 jours, Retirer), **« Retirer un mot »** (3/12, n'importe quel mot coté : on le cherche,
+  on voit ses détenteurs, puis « Retirer » ou « Retirer + liste noire », confirmation en 2 appuis ; détenteurs revendus au cours,
+  prévenus par bandeau et notification « ℹ️ X retiré du jeu » envoyée par `alertes.py` qui passe le type à `retire_envoye` ; règle
+  ajoutée dans l'écran des règles),
   tableau de bord (cohortes J1/J7/J30 via `tableau_bord`), **liste des joueurs** (e-mail, inscription, dernière
   visite, jours, ordres, valeur, notifications ; `admin_joueurs`), **remarques des joueurs** (`admin_remarques`),
   **modération du chat** (messages signalés ou masqués : Rétablir / Supprimer ; `admin_moderation`,
