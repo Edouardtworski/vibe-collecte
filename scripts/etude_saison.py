@@ -44,5 +44,19 @@ for r in sorted(c, key=lambda x: x["rang"]):
             print(f"       titre {ti[0]}")
     g = gen.get(j)
     print(f"    classement general : total {g.get('total') if g else None}, rang {g.get('rang') if g else None}")
+# mots qui montent en ce moment (pour repérer les pistes) : actifs, non sensibles, ≥ 5 mentions 24 h
+co, o = [], 0
+while True:
+    page = sb.appel("GET", f"/rest/v1/cotes?select=titre,prix,var1h,var6h,var24h,mentions24h,cat,sensible&mentions24h=gte.5&order=titre&limit=1000&offset={o}") or []
+    co += page; o += 1000
+    if len(page) < 1000: break
+co = [c for c in co if not c.get("sensible") and c.get("var6h") is not None]
+f = lambda x: f"{float(x)*100:+.0f}%" if x is not None else "?"
+print("MONTENT EN 6 H")
+for c in sorted(co, key=lambda c: -float(c["var6h"]))[:20]:
+    print(f"  {c['titre']} [{c['cat']}] cours {float(c['prix']):.0f} | 1h {f(c['var1h'])} 6h {f(c['var6h'])} 24h {f(c['var24h'])} | {c['mentions24h']} mentions")
+print("PETITS COURS QUI DÉCOLLENT (cours < 400, 6 h et 24 h en hausse)")
+for c in sorted([c for c in co if float(c["prix"]) < 400 and float(c["var6h"]) > 0 and float(c["var24h"] or 0) > 0], key=lambda c: -float(c["var24h"]))[:20]:
+    print(f"  {c['titre']} [{c['cat']}] cours {float(c['prix']):.0f} | 1h {f(c['var1h'])} 6h {f(c['var6h'])} 24h {f(c['var24h'])} | {c['mentions24h']} mentions")
 print("Non classés (aucun ordre ce mois-ci) :", len(gen) - len(c))
 print("RAPPORT-FIN")
