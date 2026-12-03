@@ -193,16 +193,31 @@ def automatique(sb):
             continue                                  # déjà très présent : ne monte pas
         # 2/12 (cas SALAH ABDESLAM, coté automatiquement pendant son procès) : un nom souvent cité avec des mots de drame,
         # de justice ou de terrorisme dans les titres des 24 h part en attente de validation au lieu d'être coté
+        # 3/12 (cas CONSEIL DE L'EUROPE, décision d'Eddy) : un titre répété mot pour mot ne compte qu'une fois,
+        # et la règle ne vise que les noms de personnes (une institution, un pays ou un sujet est coté directement ;
+        # l'admission habituelle le met quand même en « sensible » ou en attente s'il est souvent lié à un drame)
         nc = norm(c)
-        ts = [norm(t) for _, _, t in titres if t and nc in norm(t)]
+        ts = {norm(t) for _, _, t in titres if t and nc in norm(t)}
         part = sum(1 for x in ts if any(d in x for d in DRAME_AUTO)) / len(ts) if ts else 0
         motif = f"Ajout automatique : {round(part * 100)} % des titres des 24 h parlent de drame, de justice ou de terrorisme" \
-            if part >= 0.25 else None
+            if part >= 0.25 and personne(c) else None
         etat, t = coter(sb, c, attente=motif)
         if etat in ("actif", "attente"):
             faits += 1
             ajoutes.append(f"{t} ({etat}, {n} sites)")
     print(f"Mots ajoutés automatiquement : {len(ajoutes)}" + ("\n  " + "\n  ".join(ajoutes) if ajoutes else ""))
+
+
+# 3/12 : ressemble à un nom de personne (prénom + nom : « Salah Abdeslam ») ? Pas un mot seul, pas de « de / du / la… »
+# (Conseil de l'Europe, Cour des comptes), pas un mot d'institution ou de lieu.
+PARTICULES = {"de", "du", "des", "la", "le", "les", "l", "d", "et", "en", "au", "aux", "sur", "pour"}
+INSTITUTIONS = {"conseil", "cour", "union", "assemblee", "senat", "ministere", "parti", "federation", "organisation", "comite",
+                "agence", "banque", "tribunal", "commission", "conference", "fondation", "association", "societe", "groupe",
+                "club", "stade", "festival", "prix", "rue", "place", "ile", "mont", "lac", "saint", "sainte", "port", "golfe",
+                "republique", "royaume", "etat", "etats", "nations", "ligue", "coupe", "championnat", "universite", "ecole", "hopital"}
+def personne(c):
+    m = norm(c).split()
+    return 2 <= len(m) <= 3 and not any(x in PARTICULES or x in INSTITUTIONS for x in m)
 
 
 GOOGLE = "https://news.google.com/rss/search?q=%22{q}%22+when:30d&hl=fr&gl=FR&ceid=FR:fr"
