@@ -31,6 +31,17 @@ for r in sorted(c, key=lambda x: x["rang"]):
     print(f"    derniere valeur {(vd[0]['h'], vd[0]['total']) if vd else None}")
     print(f"    presences {len(pres)} dernieres {sorted(str(p.get('jour') or p.get('le') or '') for p in pres)[-6:]}")
     print(f"    ordres du mois {len(od)} : achats {sum(float(o['montant']) for o in od if o['sens']!='retirer'):.0f}, ventes {sum(float(o['montant']) for o in od if o['sens']=='retirer'):.0f}")
+    for ps in pos:                         # positions qui ont plus que triplé : mot, achats, cours
+        t = ps["titre"]; px = sb.appel("POST", "/rest/v1/rpc/prix", {"t": t, "sans": j})
+        val = float(ps["quantite"]) * float(px or 0)
+        if val > 3 * float(ps["investi"] or 1):
+            ach = sb.appel("GET", f"/rest/v1/ordres?joueur=eq.{j}&titre=eq.{urllib.parse.quote(t)}&select=sens,prix,montant,cree_le&order=cree_le") or []
+            co = sb.appel("GET", f"/rest/v1/cours?titre=eq.{urllib.parse.quote(t)}&select=*") or [{}]
+            ti = sb.appel("GET", f"/rest/v1/titres?titre=eq.{urllib.parse.quote(t)}&select=statut,sensible,auto,cree_le,expressions,plancher") or [{}]
+            print(f"    >> {t} : investi {float(ps['investi']):.0f}, vaut {val:.0f} (cours {float(px):.1f})")
+            print(f"       ordres {[(o['sens'], round(float(o['prix']),1), round(float(o['montant'])), o['cree_le'][:16]) for o in ach]}")
+            print(f"       cours {co[0]}")
+            print(f"       titre {ti[0]}")
     g = gen.get(j)
     print(f"    classement general : total {g.get('total') if g else None}, rang {g.get('rang') if g else None}")
 print("Non classés (aucun ordre ce mois-ci) :", len(gen) - len(c))
