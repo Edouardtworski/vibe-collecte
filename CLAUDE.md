@@ -75,7 +75,7 @@ Adresses :
   identifiant `c67f33001@smtp-brevo.com`, clé SMTP « Supabase2 » collée par Eddy (secret, jamais vu par Claude) ; blocage des IP
   non autorisées **désactivé** pour les clés SMTP (Supabase envoie depuis des IP variables). La clé expire après **90 jours sans
   envoi** : si les e-mails ne partent plus, regarder d'abord là. Modèle « Reset password » traduit en français. `resetPasswordForEmail`
-  sans `#compte` dans `redirectTo` (le lien ajoute ses propres `#access_token…`). strillo.com pris (depuis 2012) ; strillo.net libre (non acheté).
+  sans `#compte` dans `redirectTo` (le lien ajoute ses propres `#access_token…`). Le lien de l'e-mail reconnecte le joueur ; à l'arrivée (`PASSWORD_RECOVERY`), écran plein « 🔑 Choisis ton nouveau mot de passe » (`#nmdp`, 2 saisies, « Enregistrer et jouer » → Marché ; 3/12, remarque d'Eddy : « arriver sur Mon compte sans mot de passe » n'était pas clair). strillo.com pris (depuis 2012) ; strillo.net libre (non acheté).
 - Page publique de cote (ancienne, 38 titres d'essai) : https://edouardtworski.github.io/vibe-collecte/
 - Dépôt : https://github.com/Edouardtworski/vibe-collecte (public, compte GitHub `Edouardtworski`)
 - Supabase : projet `strillo`, réf. `kyuryckivpqgoqqwsplv`, offre gratuite. Admin du jeu : edouard.tworski@gmail.com.

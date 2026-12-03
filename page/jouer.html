@@ -1292,6 +1292,20 @@ body.sombre .majb b{color:var(--lime)}
 </div></nav>
 <div id="lecteur" class="lecteur" hidden><button type="button" class="lp" id="lect-p" aria-label="Lecture / pause">❚❚</button><span class="lm"><b id="lect-t"></b><span id="lect-d">0:00</span><span class="lb" id="lect-b"><i id="lect-i"></i></span></span><a class="ll" id="lect-l" href="#" target="_blank" rel="noopener" aria-label="Écouter chez la radio">↗</a><button type="button" class="lx" id="lect-x" aria-label="Fermer le lecteur">✕</button><audio id="lect-a" preload="none"></audio></div>
 <div id="toast" role="status" aria-live="polite" hidden></div>
+<!-- 3/12 : écran « nouveau mot de passe » après le lien de l'e-mail (le lien connecte le joueur pour quelques minutes) -->
+<div id="nmdp" hidden role="dialog" aria-label="Nouveau mot de passe" style="position:fixed;inset:0;z-index:260;background:var(--papier);color:var(--encre);display:flex;align-items:center;justify-content:center;padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))">
+  <div style="width:100%;max-width:380px">
+    <div style="font-size:40px">🔑</div>
+    <h2 style="font-family:var(--titre);font-size:26px;margin:8px 0 6px">Choisis ton nouveau mot de passe</h2>
+    <p class="sous" style="margin:0 0 18px;line-height:1.45">Le lien de l'e-mail t'a reconnecté. Tape ton nouveau mot de passe : tes points et ton portefeuille ne changent pas.</p>
+    <label for="nmdp-1" class="sous" style="font-size:12px">Nouveau mot de passe (6 caractères minimum)</label>
+    <input id="nmdp-1" type="password" autocomplete="new-password" minlength="6" style="width:100%;box-sizing:border-box;margin:4px 0 12px">
+    <label for="nmdp-2" class="sous" style="font-size:12px">Le même, une 2e fois</label>
+    <input id="nmdp-2" type="password" autocomplete="new-password" minlength="6" style="width:100%;box-sizing:border-box;margin:4px 0 6px">
+    <p id="nmdp-err" style="color:#CE2F4C;font-size:13px;min-height:18px;margin:4px 0 8px"></p>
+    <button type="button" class="btn violet" id="nmdp-ok" style="width:100%">Enregistrer et jouer</button>
+  </div>
+</div>
 <div id="gong" role="dialog" aria-label="Résultat de la mise à jour" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -1370,6 +1384,7 @@ $('f-auth').onsubmit = async e => {
 };
 function traduire(m) {
   if (/Invalid login/i.test(m)) return 'E-mail ou mot de passe incorrect.';
+  if (/different from the old/i.test(m)) return 'Choisis un mot de passe différent de l\'ancien.';
   if (/already registered/i.test(m)) return 'Cet e-mail a déjà un compte : connecte-toi.';
   if (/Email not confirmed/i.test(m)) return 'Active ton compte avec le lien reçu par e-mail.';
   if (/rate limit/i.test(m)) return 'Trop d\'essais d\'un coup, réessaie dans quelques minutes.';
@@ -3074,6 +3089,15 @@ $('k-b-mdp').onclick = async () => {
   const r = await sb.auth.updateUser({password: m}); if (r.error) return dire(traduire(r.error.message));
   $('k-mdp').value = ''; dire('Mot de passe changé.');
 };
+$('nmdp-ok').onclick = async () => {
+  const m1 = $('nmdp-1').value, m2 = $('nmdp-2').value, err = t => $('nmdp-err').textContent = t;
+  if (m1.length < 6) return err('6 caractères minimum.');
+  if (m1 !== m2) return err('Les deux mots de passe ne sont pas identiques.');
+  $('nmdp-ok').disabled = true;
+  const r = await sb.auth.updateUser({password: m1}); $('nmdp-ok').disabled = false;
+  if (r.error) return err(traduire(r.error.message));
+  $('nmdp').hidden = true; $('nmdp-1').value = $('nmdp-2').value = ''; location.hash = 'marche'; dire('Mot de passe enregistré. Bon jeu !');
+};
 $('k-b-remarque').onclick = async () => {
   const t = $('k-remarque').value.trim(); if (t.length < 2) return;
   const r = await sb.rpc('envoyer_remarque', {t}); if (r.error) return dire(r.error.message);
@@ -3087,8 +3111,8 @@ $('k-suppr-ok').onclick = async () => {
 $('b-oubli').onclick = async () => {
   const email = $('email').value.trim(); const err = t => { $('m-auth').textContent = t; $('m-auth').hidden = false; };
   if (!email) return err("Tape d'abord ton e-mail, puis touche « Mot de passe oublié ? ».");
-  const r = await sb.auth.resetPasswordForEmail(email, {redirectTo: location.origin + location.pathname   // sans #compte : le lien ajoute ses propres #… (PASSWORD_RECOVERY ouvre Mon compte)});
-  err(r.error ? traduire(r.error.message) : 'E-mail envoyé : ouvre le lien, puis choisis un nouveau mot de passe dans « Mon compte ».');
+  const r = await sb.auth.resetPasswordForEmail(email, {redirectTo: location.origin + location.pathname});   // sans #compte : le lien ajoute ses propres #…
+  err(r.error ? traduire(r.error.message) : 'E-mail envoyé ! Ouvre-le et touche le lien : le jeu s\'ouvre et te demande ton nouveau mot de passe.');
 };
 
 // ───── Décompte jusqu'à la prochaine mise à jour des cours ─────
@@ -3203,10 +3227,13 @@ const C = window.STRILLO_CONFIG || {};
 window.__config = !!(C.url && C.cle && window.supabase);
 if (!window.__config) afficher();
 else {
+  if (/error_code=otp_expired|error=access_denied/.test(location.hash)) {   // lien d'e-mail déjà utilisé ou trop vieux
+    history.replaceState(null, '', location.pathname); setTimeout(() => dire('Ce lien a déjà servi ou a expiré : redemande « Mot de passe oublié ? ».'), 600);
+  }
   sb = window.supabase.createClient(C.url, C.cle);
   bande();
   sb.auth.onAuthStateChange((evt, session) => {
-    if (evt === 'PASSWORD_RECOVERY') { location.hash = 'compte'; setTimeout(() => { dire('Choisis ton nouveau mot de passe.'); $('k-mdp').focus(); }, 800); }
+    if (evt === 'PASSWORD_RECOVERY') { $('nmdp').hidden = false; $('accueil').hidden = true; setTimeout(() => $('nmdp-1').focus(), 300); }
     if (session) {
       if (moi?.id === session.user.id) return;
       clearInterval(minuteur); moi = {id: session.user.id};
