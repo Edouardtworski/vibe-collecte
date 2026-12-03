@@ -378,7 +378,7 @@ portefeuille, classement (`#e-ligue`), **chat** (`#e-chat`), mon compte, fiche j
 - Marché : bandeau défilant d'actualité (`bandeau`), compte à rebours de la prochaine mise à jour,
   **FLASH** (1/12, décision d'Eddy : « ça donne beaucoup d'indications aux joueurs » → plus rare et en retard : ≥ +25 % en 1 h,
   ≥ 10 mentions, non sensible, **au moins 3 grands médias en 24 h** (rang 1 ou 2 de `rang_media`, via `pourquoi` ; 2/12, décision d'Eddy après le cas IKEA : lancements de produits relayés par des sites conso ; règle revérifiée au moment de publier ; un FLASH déjà affiché qui ne la passe plus est retiré au passage suivant), repéré par `scripts/flash.py`, publié **30 min plus tard**, **un seul par heure** au plus, table
-  `flashs` ; texte « X s'est envolé de +N % en 1 h · il y a 30 min »), top/flop en 6 h ou 24 h avec
+  `flashs` ; texte « X s'est envolé de +N % en 1 h · il y a 30 min », sur 2 lignes au plus pour qu'un nom long ne cache pas la suite, 3/12), top/flop en 6 h ou 24 h avec
   **catégories** (« Ça monte » et les « Tendances » du grand écran : seulement les mots cités par **au moins 3 grands médias** en 24 h,
 rang 1 ou 2 de `rang_media`, `grandsOk` ; 2/12, décision d'Eddy après GAD ELMALEH, tendance portée par la seule presse people ;
 expliqué dans les règles « En pratique » ; « Ça retombe » inchangé) (Tout, Politique, Monde, Société, Économie, Tech, Sport, Culture, Autres), onglets (décision d'Eddy du

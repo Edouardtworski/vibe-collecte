@@ -393,7 +393,7 @@ body.avec-lecteur .app{padding-bottom:calc(140px + env(safe-area-inset-bottom,0p
 /* Flash */
 .flash{display:flex;align-items:center;gap:10px;width:100%;border:0;background:#D9F24B;color:#191523;padding:9px max(16px,env(safe-area-inset-left,0px));font-size:13.5px;text-align:left;cursor:pointer}
 .flash .fl-e{font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.12em;background:#191523;color:#D9F24B;border-radius:6px;padding:3px 7px;flex:0 0 auto}
-.flash .fl-t{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flash .fl-t{flex:1 1 auto;min-width:0;overflow:hidden;line-height:1.3;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}   /* 3/12 : sur 2 lignes, un nom long ne cache plus la suite */
 .flash .fl-x{flex:0 0 auto;font-size:18px;line-height:1;padding:2px 6px;opacity:.6}
 @media (prefers-reduced-motion:no-preference){.flash .fl-e{animation:clign 1.4s ease-in-out infinite}}
 @keyframes clign{50%{opacity:.45}}
