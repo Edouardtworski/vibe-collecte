@@ -37,3 +37,25 @@ end $$;
 
 revoke all on function public.ligue_mes_ordres(bigint), public.ma_courbe_ligue(bigint, int) from public, anon;
 grant execute on function public.ligue_mes_ordres(bigint), public.ma_courbe_ligue(bigint, int) to authenticated;
+
+-- Fil des coups des amis sous le classement de la ligue (4/12 au soir, décision d'Eddy : « le direct va en dessous des
+-- classements, ligue par ligue », avec 24 h de retard). Sans montants. Brouillard actif = coups cachés ; Espion actif sur
+-- un ami = ses coups en direct, même sous Brouillard. Mes propres coups ne sont pas dans le fil (je les vois dans mon portefeuille). 7 jours, 40 lignes.
+create or replace function public.ligue_fil(lid bigint) returns json
+language plpgsql stable security definer set search_path = public as $$
+declare uid uuid := auth.uid();
+begin
+  perform _membre(lid);
+  return (select coalesce(json_agg(json_build_object('pseudo', x.pseudo, 'avatar', x.avatar, 't', x.titre, 'sens', x.sens, 'le', x.cree_le, 'direct', x.direct)
+                                   order by x.cree_le desc), '[]'::json)
+    from (select j.pseudo, j.avatar, o.titre, o.sens, o.cree_le, e.direct
+          from ligue_ordres o join joueurs j on j.id = o.joueur
+          cross join lateral (select exists (select 1 from ligue_cartes c where c.ligue = lid and c.joueur = uid and c.carte = 'espion'
+                                               and c.cible = o.joueur and not c.bloquee and now() < c.fin) as direct) e
+          where o.ligue = lid and o.joueur <> uid and o.cree_le >= greatest(_debut_mois(), now() - interval '7 days')
+            and (e.direct or o.cree_le <= now() - interval '24 hours')
+            and (e.direct or not exists (select 1 from ligue_cartes c where c.ligue = lid and c.joueur = o.joueur and c.carte = 'brouillard' and now() < c.fin))
+          order by o.cree_le desc limit 40) x);
+end $$;
+revoke all on function public.ligue_fil(bigint) from public, anon;
+grant execute on function public.ligue_fil(bigint) to authenticated;
