@@ -574,7 +574,9 @@ expliqué dans les règles « En pratique » ; « Ça retombe » inchangé) (Tou
   Paris-Normandie) ou pages de rubrique → Bing gardé en secours seulement, et ses articles de plus de 48 h écartés.
   **Bluesky en plus de Google** (4/12, décision d'Eddy après `etude_sources.py`) : `BSKY` (comptes officiels de Le Point, Sud Ouest,
   La Voix du Nord, La Montagne, La Nouvelle République, Corse-Matin, Le Berry, L'Yonne, Le Populaire — chacun publie chaque article
-  avec son lien), lus à chaque relevé par `relever_bsky` (API publique sans compte, 50 derniers messages, partages exclus, 48 h) :
+  avec son lien), lus à chaque relevé par `relever_bsky` (API publique sans compte, 50 derniers messages, partages exclus, 3 dernières heures —
+  la veille ne recharge que le fichier du jour) ; liens courts (`l.lepoint.fr`, `sur.corsematin.com`) rattachés au site du média par
+  `domaine()` de `presse.py` (`DOMAINES_GN`) :
   titre et adresse de la carte de lien, « - Média » final retiré. Doublons : adresse, titre normalisé, et **début de titre**
   (60 premiers caractères, clé `debut:`) pour les titres presque identiques. Pannes Bluesky dans `bluesky_ko` (ligne `sante` RSS),
   sans compter comme média en panne. Mastodon (comptes abandonnés) et Common Crawl News (2 h 30 à 10 h de retard, aucun de nos

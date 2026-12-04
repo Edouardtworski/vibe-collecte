@@ -225,13 +225,14 @@ BSKY_FIL = "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor={
 
 
 def relever_bsky(m):
-    """Articles publiés par le compte Bluesky du média (48 dernières heures) : titre et adresse de la carte de lien."""
+    """Articles publiés par le compte Bluesky du média (3 dernières heures : la veille ne recharge que le fichier du jour,
+    une fenêtre plus longue ferait revenir des articles d'hier) : titre et adresse de la carte de lien."""
     import json
     try:
         fil = json.loads(lire(BSKY_FIL.format(h=BSKY[m])))
     except Exception as e:
         return m, [], f"Bluesky {BSKY[m]} : {str(e)[:80]}"
-    limite = (datetime.now(timezone.utc) - timedelta(hours=48)).isoformat()
+    limite = (datetime.now(timezone.utc) - timedelta(hours=3)).isoformat()
     its = []
     for x in fil.get("feed", []):
         if x.get("reason"):                       # partage d'un autre compte

@@ -53,6 +53,11 @@ def domaine(url, media=""):
     if h.endswith("news.google.com"):             # média lu via Google Actualités : son vrai site
         from rss import DOMAINES_GN
         return DOMAINES_GN.get(media, media)
+    if media:                                     # 4/12 : liens courts des comptes Bluesky (l.lepoint.fr, sur.corsematin.com)
+        from rss import DOMAINES_GN
+        d = DOMAINES_GN.get(media)
+        if d and h.endswith("." + d):
+            return d
     return h[4:] if h.startswith("www.") else h
 
 
