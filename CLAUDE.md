@@ -353,7 +353,7 @@ Par quart d'heure (lot) : `d = 0,5^(1/240)` (le poids d'un article est divisé p
   **Lieux jamais en attente** (4/12 au soir, décision d'Eddy, cas NEBRASKA en attente pour 88 % de drame) : `lieux_auto.sql` —
   table `lieux` (noms normalisés comme `titres.expressions`), remplie par `lieux.yml` / `scripts/lieux.py` (GeoNames CC BY : villes
   ≥ 20 000 hab., régions et États du monde, départements français, pays ; noms français des pays par babel ; liste écrite à la main ;
-  noms qui sont des mots courants du français écartés par wordfreq, ex. TOURS, ORANGE, sauf pays, régions, départements et villes ≥ 200 000 hab. ; ~49 500 noms le 4/12) ; `admettre` : un lieu n'est jamais mis en
+  noms qui sont des mots courants du français écartés par wordfreq, ex. TOURS, ORANGE, sauf pays, régions, départements et villes ≥ 200 000 hab. (≥ 50 000 en France) ; `PAS_LIEUX` : BATMAN, JUPITER, HOLLYWOOD ; ~49 700 noms le 4/12) ; `admettre` : un lieu n'est jamais mis en
   attente pour drame ni pour « personne privée possible » (seulement « aucun article »), il est coté, en sensible si drame ≥ 25 % ;
   `liberer_lieux()` (appelé à la fin de `lieux.py`) cote en sensible les lieux déjà en attente ; Admin → bouton **« 📍 C'est un lieu »**
   sous chaque mot en attente (`admin_lieu` : expressions ajoutées à `lieux`, retirées de la liste noire, mot coté en sensible).

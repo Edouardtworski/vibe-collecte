@@ -18,6 +18,7 @@ import zipfile
 sys.path.insert(0, os.path.dirname(__file__))
 from presse import Supabase, norm  # noqa: E402
 
+PAS_LIEUX = ["batman", "jupiter", "hollywood"]   # villes homonymes d'un sujet bien plus connu
 GEO = "https://download.geonames.org/export/dump/"
 POP_MIN = 20000
 
@@ -46,7 +47,7 @@ def texte_lignes(nom):
 
 def main():
     noms = set()
-    surs = set()        # pays, régions, départements, grandes villes (≥ 200 000 hab.) : gardés même si mot courant
+    surs = set()        # pays, régions, départements, grandes villes (≥ 200 000 hab., ≥ 50 000 en France) : gardés même si mot courant
 
     def ajouter(x, sur=False):
         n = norm(x or "")
@@ -61,7 +62,7 @@ def main():
         if len(c) < 15 or int(c[14] or 0) < POP_MIN:
             continue
         villes += 1
-        grande = int(c[14] or 0) >= 200000
+        grande = int(c[14] or 0) >= (50000 if c[8] == "FR" else 200000)
         ajouter(c[1], grande); ajouter(c[2], grande)
         if int(c[14] or 0) >= 500000:              # grandes villes : noms dans d'autres langues (dont le français)
             for a in c[3].split(","):
@@ -97,6 +98,7 @@ def main():
     except Exception as e:
         print("wordfreq indisponible :", e); courants = set()
     noms -= courants
+    noms -= {norm(x) for x in PAS_LIEUX}
     print(f"{villes} villes ≥ {POP_MIN} hab. · {len(noms)} noms gardés · {len(courants)} mots courants écartés")
     print("Écartés (extrait) :", ", ".join(sorted(x.strip() for x in courants)[:80]))
     for essai in ("nebraska", "paris", "berlin", "allemagne", "canada", "bordeaux", "amiens", "londres", "californie", "tours", "orange", "batman", "charlotte"):
