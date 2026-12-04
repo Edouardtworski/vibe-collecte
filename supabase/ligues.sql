@@ -347,11 +347,40 @@ begin
   return res::json;
 end $$;
 
+-- « Aussi dans mes ligues », version du 4/12 à 19 h 45 (remarque d'Eddy : le pourcentage était trop compliqué) : le joueur coche
+-- les ligues et choisit le nombre de points pour chacune. montants = {"<id ligue>": points}. Vente : points à revendre (>= valeur
+-- de la position = tout). Une ligue où ce n'est pas possible est sautée, avec la raison.
+create or replace function public.ordres_ligues(t text, p_sens text, montants jsonb) returns json
+language plpgsql security definer set search_path = public as $$
+declare uid uuid := auth.uid(); k text; lid bigint; m numeric; res jsonb := '[]'::jsonb; nomL text; r json; pos record;
+begin
+  for k in select jsonb_object_keys(coalesce(montants, '{}'::jsonb)) loop
+    lid := k::bigint; m := round((montants->>k)::numeric);
+    continue when not exists (select 1 from ligue_membres where ligue = lid and joueur = uid) or coalesce(m, 0) <= 0;
+    nomL := (select nom from ligues where id = lid);
+    begin
+      if p_sens = 'investir' then
+        r := investir_ligue(lid, t, m);
+      else
+        select * into pos from ligue_positions where ligue = lid and joueur = uid and titre = t;
+        if pos is null or pos.quantite <= 0 then res := res || jsonb_build_object('ligue', nomL, 'ok', false, 'msg', 'mot non détenu'); continue; end if;
+        r := retirer_ligue(lid, t, case when m >= pos.quantite * prix(t, uid) - 0.5 then null else m end);
+      end if;
+      res := res || jsonb_build_object('ligue', nomL, 'ok', true, 'montant', (r->>'montant')::numeric);
+    exception when others then
+      res := res || jsonb_build_object('ligue', nomL, 'ok', false, 'msg', sqlerrm);
+    end;
+  end loop;
+  return res::json;
+end $$;
+
 create or replace function public.mes_ligues() returns json
 language sql stable security definer set search_path = public as $$
   select coalesce(json_agg(json_build_object('id', l.id, 'nom', l.nom, 'emo', l.emo, 'theme', l.theme, 'porte', l.porte, 'code', l.code,
     'orga', l.organisateur = auth.uid(), 'solde', m.solde,
     'mots', (select coalesce(json_agg(p.titre), '[]'::json) from ligue_positions p where p.ligue = l.id and p.joueur = auth.uid() and p.quantite > 0),
+    'valeurs', (select coalesce(json_object_agg(p.titre, round(p.quantite * prix(p.titre, auth.uid()))), '{}'::json) from ligue_positions p
+                where p.ligue = l.id and p.joueur = auth.uid() and p.quantite > 0),
     'membres', (select count(*) from ligue_membres x where x.ligue = l.id),
     'non_lus', (select count(*) from ligue_messages g where g.ligue = l.id and g.id > m.lu and g.joueur is distinct from auth.uid()),
     'rang', (select r from (select s.jid, rank() over (order by s.pct desc) r from _scores_ligue(l.id) s where s.classe) z where z.jid = auth.uid()))
@@ -651,7 +680,7 @@ grant execute on function public.creer_ligue(text, text, text, text), public.ape
   public.quitter_ligue(bigint), public.regler_ligue(bigint, text, boolean, uuid), public.mes_ligues(), public.ligue_detail(bigint),
   public.ligue_palmares(bigint), public.investir_ligue(bigint, text, numeric), public.retirer_ligue(bigint, text, numeric),
   public.recopier_ligue(bigint), public.envoyer_ligue(bigint, text), public.messages_ligue(bigint), public.jouer_carte(bigint, text, uuid, text),
-  public.aussi_ligues(text, text, numeric, bigint[]) to authenticated;
+  public.aussi_ligues(text, text, numeric, bigint[]), public.ordres_ligues(text, text, jsonb) to authenticated;
 
 -- 4/12 au soir : plus de ligue au portefeuille habituel (aucune n'existait encore ; rejouable sans effet)
 update public.ligue_membres m set solde = 10000 from public.ligues l
