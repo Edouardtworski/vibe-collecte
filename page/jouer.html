@@ -1310,10 +1310,10 @@ body.sombre .majb b{color:var(--lime)}
     <div class="bloc" id="r-ligues" hidden>
       <h3>LES LIGUES ENTRE AMIS</h3>
       <p style="margin:8px 0 0;font-size:14px;line-height:1.6">Une ligue est un <b>classement privé</b> entre joueurs qui se connaissent. On la crée dans <b>Ligues</b>, on invite par un lien (WhatsApp) ou un code ; on peut être dans plusieurs ligues, 50 joueurs au plus par ligue. Le créateur l'organise (renommer, changer le code, retirer un membre).</p>
-      <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Le portefeuille</b>, choisi à la création : <b>habituel</b> (la ligue compare les % de gain du mois de votre vrai portefeuille, comme la saison officielle) ou <b>propre à la ligue</b> (10 000 pts rien que pour elle, remis à 10 000 le 1er de chaque mois ; en rejoignant, on part de zéro ou on copie son portefeuille général ramené à 10 000 pts ; « Recopier » est possible une fois par semaine). Ce qu'on fait dans un portefeuille de ligue ne change ni les cours, ni le classement général.</p>
-      <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Les ligues à thème</b> (Politique, Monde, Société, Économie, Tech, Sport, Culture) ont toujours leur propre portefeuille et n'acceptent que des mots de leur catégorie. Si un mot change de catégorie, on le garde, mais on ne peut plus en racheter.</p>
+      <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Le portefeuille</b> : chaque joueur a un <b>portefeuille propre à chaque ligue</b>, 10 000 pts rien que pour elle, remis à 10 000 le 1er de chaque mois. En rejoignant, on part de zéro ou on copie son portefeuille général ramené à 10 000 pts (mêmes proportions) ; « Recopier » est possible une fois par semaine. Sur l'écran d'achat et de vente, la case <b>« Aussi dans mes ligues »</b> applique le même ordre aux ligues cochées, <b>en proportion</b> : investir 20 % de tes points disponibles investit 20 % des points disponibles de la ligue ; revendre la moitié d'un mot en revend la moitié dans la ligue. Ce qu'on fait dans un portefeuille de ligue ne change ni les cours, ni le classement général.</p>
+      <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Les ligues à thème</b> (Politique, Monde, Société, Économie, Tech, Sport, Culture) n'acceptent que des mots de leur catégorie. Si un mot change de catégorie, on le garde, mais on ne peut plus en racheter.</p>
       <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Le classement</b> : au mois, sur le % de gain ; au moins 1 ordre dans le mois pour être classé. Le palmarès garde chaque mois. <b>Ce que voient tes amis</b> : tes mots et leur % de gain, avec 24 h de retard, jamais les montants.</p>
-      <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Les cartes</b> : 5 par mois et par ligue. ⚡ <b>Double</b> (un de tes mots compte double 24 h, en gain comme en perte), 🌫️ <b>Brouillard</b> (ton portefeuille caché 7 jours), 🛡️ <b>Bouclier</b> (arrête le prochain Gel ou Espion), 🕵️ <b>Espion</b> (le portefeuille d'un ami en direct 24 h), 🧊 <b>Gel</b> (un ami ne peut plus acheter un mot 24 h ; avec le portefeuille habituel, ses achats de ce mot ne comptent pas dans son score de ligue). Elles ne changent <b>que le score de la ligue</b>, jamais tes vrais points, le classement général ni les cours.</p>
+      <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Les cartes</b> : 5 par mois et par ligue. ⚡ <b>Double</b> (un de tes mots compte double 24 h, en gain comme en perte), 🌫️ <b>Brouillard</b> (ton portefeuille caché 7 jours), 🛡️ <b>Bouclier</b> (arrête le prochain Gel ou Espion), 🕵️ <b>Espion</b> (le portefeuille d'un ami en direct 24 h), 🧊 <b>Gel</b> (un ami ne peut plus acheter un mot 24 h dans la ligue). Elles ne changent <b>que le score de la ligue</b>, jamais tes vrais points, le classement général ni les cours.</p>
       <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Le récap du lundi</b> (vers 8 h) : qui mène, le coup et le flop de la semaine, les cartes jouées, et les petits titres : <b>Le Flair</b> (plus forte progression de la semaine), <b>Le Kamikaze</b> (plus gros ordre), <b>Le Prudent</b> (plus petite variation parmi ceux qui ont joué), <b>La Girouette</b> (le plus d'ordres). Notifications : carte jouée contre toi, ami qui rejoint ta ligue, résultat du mois.</p>
     </div>
     <div class="bloc">
@@ -2454,7 +2454,7 @@ $('o-cta').onclick = async () => {
   $('o-cta').disabled = false;
   if (r.error) { $('o-msg').textContent = r.error.message; $('o-msg').hidden = false; return; }
   annoncerBadges(r.data.badges);
-  if (achat) acheterAussi(sel, r.data.montant);
+  ordreAussi(sel, achat, achat ? (moi.solde > 0 ? r.data.montant / moi.solde : 0) : (p?.valeur > 0 ? Math.min(1, montant / p.valeur) : 0));
   derniere = {achat, titre: sel, montant: r.data.montant, prix: r.data.prix, investi: achat ? null : p.investi * (tout ? 1 : montant / p.valeur), prixAchat: achat ? null : prixMoyen(sel)};
   montant = null; location.hash = 'confirm'; await charger();
 };
@@ -2620,17 +2620,15 @@ function vMesLigues() {
   document.querySelectorAll('[data-lg]').forEach(b => b.onclick = () => ouvrirLigue(Number(b.dataset.lg)));
 }
 function creerLigue() {
-  const c = {nom: '', emo: '🏆', theme: null, porte: 'commun'};
+  const c = {nom: '', emo: '🏆', theme: null, porte: 'ligue'};
   const f = feuille('', true);
   const peindre = () => {
     f.querySelector('.f').innerHTML = `<div class="poi"></div><h4>Nouvelle ligue</h4>
       <div class="lg-lab">NOM</div><input id="lgc-nom" maxlength="30" placeholder="ex. Les copains du lycée" value="${esc(c.nom)}" style="width:100%;box-sizing:border-box">
       <div class="lg-lab">EMBLÈME</div><div class="pu">${['🏆','🏠','💼','⚽','🍻','🎓','🔥','🦁','🎬','🏛️'].map(x => `<button type="button" data-emo="${x}" aria-pressed="${c.emo === x}" style="font-size:18px">${x}</button>`).join('')}</div>
       <div class="lg-lab">THÈME · NE CHANGE PLUS ENSUITE</div><div class="pu">${THEMES_L.map(([k, t]) => `<button type="button" data-th="${k ?? ''}" aria-pressed="${c.theme === k}" style="font-family:var(--texte)">${t}</button>`).join('')}</div>
-      ${c.theme ? `<div class="s" style="margin:8px 0 0">Ligue ${esc(themeMot(c.theme))} : on n'y investit que sur des mots de cette catégorie, avec un portefeuille propre à la ligue.</div>` : ''}
-      <div class="lg-lab">PORTEFEUILLE · NE CHANGE PLUS ENSUITE</div>
-      <button type="button" class="lg-ch" data-po="commun" aria-pressed="${c.porte === 'commun'}" ${c.theme ? 'disabled' : ''}><b>👛 Mon portefeuille habituel</b><span>Le plus simple : la ligue compare vos % de gain du mois.</span></button>
-      <button type="button" class="lg-ch" data-po="ligue" aria-pressed="${c.porte === 'ligue'}"><b>🎯 Un portefeuille propre à la ligue</b><span>10 000 pts rien que pour cette ligue, remis à 10 000 le 1er de chaque mois. Ne touche pas le classement général.</span></button>
+      ${c.theme ? `<div class="s" style="margin:8px 0 0">Ligue ${esc(themeMot(c.theme))} : on n'y investit que sur des mots de cette catégorie.</div>` : ''}
+      <div class="bloc" style="margin-top:12px;font-size:13px;line-height:1.5">🎯 Chaque joueur a <b>un portefeuille propre à la ligue</b> : 10 000 pts, remis à 10 000 le 1er de chaque mois. En entrant, on peut copier son portefeuille général. Ensuite, chaque achat ou vente peut être appliqué aussi à ses ligues (case sur l'écran d'achat).</div>
       <p class="s" id="lgc-err" style="color:var(--down)"></p>
       <button type="button" class="btn violet" id="lgc-ok">Créer la ligue</button>`;
     const n = f.querySelector('#lgc-nom'); n.oninput = () => c.nom = n.value;
@@ -2746,7 +2744,7 @@ const CARTES_L = {double: ['⚡', 'Double', 'Un de tes mots compte double 24 h d
   brouillard: ['🌫️', 'Brouillard', 'Ton portefeuille est caché à la ligue pendant 7 jours.'],
   bouclier: ['🛡️', 'Bouclier', 'Arrête le prochain Gel ou Espion joué contre toi.'],
   espion: ['🕵️', 'Espion', 'Tu vois le portefeuille d\'un ami en direct pendant 24 h, même sous Brouillard.'],
-  gel: ['🧊', 'Gel', 'Un ami ne peut plus acheter un mot pendant 24 h dans la ligue (avec le portefeuille habituel : ses achats de ce mot ne comptent pas dans son score de ligue).']};
+  gel: ['🧊', 'Gel', 'Un ami ne peut plus acheter un mot pendant 24 h dans la ligue.']};
 function lgCartes() {
   const c = lgDet.cartes || {}, reste = Math.max(0, c.reste ?? 0);
   const carte = (k, att) => `<button type="button" class="lg-ch" data-carte="${k}" style="${att ? 'background:#FFF4F4;border-color:#F3C8CF' : ''}" ${reste ? '' : 'disabled'}><b><span style="font-size:22px">${CARTES_L[k][0]}</span> ${CARTES_L[k][1]}</b><span>${CARTES_L[k][2]}</span></button>`;
@@ -2871,23 +2869,30 @@ function reglagesLigue() {
   };
 }
 // écran d'achat : « Aussi dans mes ligues » (ligues à portefeuille propre dont le thème accepte le mot)
+// 4/12 au soir (décision d'Eddy) : achat ET vente, appliqués en proportion aux ligues cochées ; cases retenues (strillo-aussi)
+const aussiCoche = () => { try { return JSON.parse(localStorage.getItem('strillo-aussi') || '{}'); } catch (e) { return {}; } };
 function majAussi() {
   const z = $('o-ligues'); if (!z) return;
-  const c = cotes.find(x => x.titre === sel), ls = ligues.filter(l => l.porte === 'ligue');
-  if (sens !== 'achat' || !ls.length || !c) { z.hidden = true; return; }
+  const c = cotes.find(x => x.titre === sel), achat = sens === 'achat', mem = aussiCoche();
+  if (!ligues.length || !c) { z.hidden = true; return; }
+  const p = porte.find(x => x.titre === sel), part = achat ? (moi.solde > 0 ? montant / moi.solde : 0) : (p?.valeur > 0 ? montant / p.valeur : 0);
+  const ptxt = Math.round(part * 100) + ' %';
   z.hidden = false;
-  z.innerHTML = `<b>Aussi dans mes ligues</b>` + ls.map(l => { const ok = !l.theme || c.cat === l.theme;
-    return ok ? `<label><input type="checkbox" data-al="${l.id}"${majAussi.coche?.[l.id] ? ' checked' : ''}><span>${esc(l.emo)} ${esc(l.nom)} : même montant, pris dans ton portefeuille de ligue</span></label>`
-              : `<div style="margin-top:6px;color:#A49DB5">${esc(l.emo)} ${esc(l.nom)} : non, ${esc(nom(c.titre))} n'est pas un mot ${esc(themeMot(l.theme))}</div>`; }).join('');
-  z.querySelectorAll('[data-al]').forEach(b => b.onchange = () => { majAussi.coche = majAussi.coche || {}; majAussi.coche[b.dataset.al] = b.checked; });
+  z.innerHTML = `<b>Aussi dans mes ligues</b> <span style="color:#A49DB5">· ${achat ? `${ptxt} de tes points dispo, donc ${ptxt} des points dispo de chaque ligue` : `${ptxt} de ta position, donc ${ptxt} de la position dans chaque ligue`}</span>` + ligues.map(l => {
+    const raison = achat ? (l.theme && c.cat !== l.theme ? `${nom(c.titre)} n'est pas un mot ${themeMot(l.theme)}` : '') : (!(l.mots || []).includes(c.titre) ? 'tu n\'y détiens pas ce mot' : '');
+    const m = achat ? Math.floor(part * Number(l.solde || 0)) : null;
+    return !raison ? `<label><input type="checkbox" data-al="${l.id}"${mem[l.id] !== false ? ' checked' : ''}><span>${esc(l.emo)} ${esc(l.nom)}${achat ? ` : ${fmt(m)} pts sur ${fmt(l.solde)} dispo` : ''}</span></label>`
+                   : `<div style="margin-top:6px;color:#A49DB5">${esc(l.emo)} ${esc(l.nom)} : non, ${esc(raison)}</div>`; }).join('');
+  z.querySelectorAll('[data-al]').forEach(b => b.onchange = () => { const m2 = aussiCoche(); m2[b.dataset.al] = b.checked; try { localStorage.setItem('strillo-aussi', JSON.stringify(m2)); } catch (e) {} });
 }
-async function acheterAussi(t, m) {
-  const ids = Object.entries(majAussi.coche || {}).filter(([, v]) => v).map(([k]) => Number(k)); majAussi.coche = {};
-  for (const id of ids) {
-    const l = ligues.find(x => x.id === id); if (!l) continue;
-    const r = await sb.rpc('investir_ligue', {lid: id, t, montant: m});
-    setTimeout(() => dire(r.error ? `${l.nom} : ${r.error.message}` : `✅ Aussi investi dans ${l.nom}.`), 1200);
-  }
+async function ordreAussi(t, achat, part) {
+  const ids = [...document.querySelectorAll('#o-ligues [data-al]')].filter(b => b.checked).map(b => Number(b.dataset.al));
+  if (!ids.length || !(part > 0)) return;
+  const r = await sb.rpc('aussi_ligues', {t, p_sens: achat ? 'investir' : 'retirer', part, lids: ids});
+  if (r.error) return setTimeout(() => dire('Ligues : ' + r.error.message), 1200);
+  const ok = (r.data || []).filter(x => x.ok), ko = (r.data || []).filter(x => !x.ok);
+  setTimeout(() => dire((ok.length ? `✅ Aussi ${achat ? 'investi' : 'revendu'} dans ${ok.map(x => x.ligue).join(', ')}.` : '') + (ko.length ? ' ' + ko.map(x => `${x.ligue} : ${x.msg}`).join(' · ') : '')), 1200);
+  chargerLigues();
 }
 
 // ───── Courbe de la valeur totale (1/12) : un point par heure (table valeurs, ma_courbe) ─────
