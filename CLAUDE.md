@@ -576,7 +576,8 @@ expliqué dans les règles « En pratique » ; « Ça retombe » inchangé) (Tou
   La Voix du Nord, La Montagne, La Nouvelle République, Corse-Matin, Le Berry, L'Yonne, Le Populaire — chacun publie chaque article
   avec son lien), lus à chaque relevé par `relever_bsky` (API publique sans compte, 50 derniers messages, partages exclus, 3 dernières heures —
   la veille ne recharge que le fichier du jour) ; liens courts (`l.lepoint.fr`, `sur.corsematin.com`) rattachés au site du média par
-  `domaine()` de `presse.py` (`DOMAINES_GN`) :
+  `domaine()` de `presse.py` (`DOMAINES_GN`). Mesuré le 4/12 après la mise en route : presque tous ses articles étaient déjà
+  donnés par Google dans la journée (2 nouveaux en 30 min) → surtout une **roue de secours** si Google se tait pour ces médias :
   titre et adresse de la carte de lien, « - Média » final retiré. Doublons : adresse, titre normalisé, et **début de titre**
   (60 premiers caractères, clé `debut:`) pour les titres presque identiques. Pannes Bluesky dans `bluesky_ko` (ligne `sante` RSS),
   sans compter comme média en panne. Mastodon (comptes abandonnés) et Common Crawl News (2 h 30 à 10 h de retard, aucun de nos
