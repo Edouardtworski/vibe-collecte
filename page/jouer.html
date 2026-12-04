@@ -1314,10 +1314,10 @@ body.sombre .majb b{color:var(--lime)}
     <div class="bloc" id="r-ligues" hidden>
       <h3>LES LIGUES ENTRE AMIS</h3>
       <p style="margin:8px 0 0;font-size:14px;line-height:1.6">Une ligue est un <b>classement privé</b> entre joueurs qui se connaissent. On la crée dans <b>Ligues</b>, on invite par un lien (WhatsApp) ou un code ; on peut être dans plusieurs ligues, 50 joueurs au plus par ligue. Le créateur l'organise (renommer, changer le code, retirer un membre).</p>
-      <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Le portefeuille</b> : chaque joueur a un <b>portefeuille propre à chaque ligue</b>, 10 000 pts rien que pour elle, remis à 10 000 le 1er de chaque mois. En rejoignant, on part de 10 000 pts à placer comme on veut. Sur l'écran d'achat et de vente, le bloc <b>« Aussi dans mes ligues »</b> passe le même ordre dans les ligues que tu coches, avec le nombre de points que tu choisis pour chacune (au départ, le même montant, dans la limite de ce que la ligue permet). Ce qu'on fait dans un portefeuille de ligue ne change ni les cours, ni le classement général.</p>
+      <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Le portefeuille</b> : chaque joueur a un <b>portefeuille propre à chaque ligue</b>, 10 000 pts rien que pour elle, à placer comme on veut. <b>La durée</b> se choisit à la création : un week-end (du vendredi 18 h au dimanche 22 h), une semaine, un mois ou une date de fin au choix (8 semaines au plus). On n'investit qu'entre le départ et la fin. À la fin, la ligue s'arrête : tes mots sont revendus au cours du moment, le classement est figé et l'organisateur peut relancer avec le même groupe. Sur l'écran d'achat et de vente, le bloc <b>« Aussi dans mes ligues »</b> passe le même ordre dans les ligues que tu coches, avec le nombre de points que tu choisis pour chacune (au départ, le même montant, dans la limite de ce que la ligue permet). Ce qu'on fait dans un portefeuille de ligue ne change ni les cours, ni le classement général.</p>
       <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Les ligues à thème</b> (Politique, Monde, Société, Économie, Tech, Sport, Culture) n'acceptent que des mots de leur catégorie. Si un mot change de catégorie, on le garde, mais on ne peut plus en racheter.</p>
-      <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Le classement</b> : au mois, sur le % de gain ; au moins 1 ordre dans le mois pour être classé. <b>Ce que voient tes amis</b> : tes mots et leur % de gain, et sous le classement de la ligue tes achats et ventes (« a investi sur… », « a revendu… »), avec 24 h de retard, jamais les montants.</p>
-      <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Les bonus</b> : 5 par mois et par ligue. ⚡ <b>Double</b> (un de tes mots compte double 24 h, en gain comme en perte), 🌫️ <b>Brouillard</b> (ton portefeuille caché 7 jours), 🛡️ <b>Bouclier</b> (arrête le prochain Gel ou Espion), 🕵️ <b>Espion</b> (le portefeuille d'un ami en direct 24 h), 🧊 <b>Gel</b> (un ami ne peut plus acheter un mot 24 h dans la ligue). Elles ne changent <b>que le score de la ligue</b>, jamais tes vrais points, le classement général ni les cours.</p>
+      <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Le classement</b> : sur le % de gain depuis le départ de la ligue ; au moins 1 ordre pour être classé. <b>Ce que voient tes amis</b> : tes mots et leur % de gain, et sous le classement de la ligue tes achats et ventes (« a investi sur… », « a revendu… »), avec 24 h de retard, jamais les montants.</p>
+      <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Les bonus</b> : 5 pour toute la durée de la ligue. ⚡ <b>Double</b> (un de tes mots compte double 24 h, en gain comme en perte), 🌫️ <b>Brouillard</b> (ton portefeuille caché 7 jours), 🛡️ <b>Bouclier</b> (arrête le prochain Gel ou Espion), 🕵️ <b>Espion</b> (le portefeuille d'un ami en direct 24 h), 🧊 <b>Gel</b> (un ami ne peut plus acheter un mot 24 h dans la ligue). Elles ne changent <b>que le score de la ligue</b>, jamais tes vrais points, le classement général ni les cours.</p>
       <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Le récap du lundi</b> (vers 8 h) : qui mène, le coup et le flop de la semaine, les bonus joués, et les petits titres : <b>Le Flair</b> (plus forte progression de la semaine), <b>Le Kamikaze</b> (plus gros ordre), <b>Le Prudent</b> (plus petite variation parmi ceux qui ont joué), <b>La Girouette</b> (le plus d'ordres). Notifications : bonus joué contre toi, ami qui rejoint ta ligue, résultat du mois.</p>
     </div>
     <div class="bloc">
@@ -2603,7 +2603,7 @@ function majCarteLigues() {
   z.innerHTML = liguesOk() && !ligues.length && !ferme ? `<div class="carte-noire" style="background:linear-gradient(135deg,#6D4AFF,#3B1FB8);margin-bottom:10px;position:relative">
     <button type="button" id="lg-cx" aria-label="Fermer" style="position:absolute;top:10px;right:12px;background:none;border:0;color:#DCD4FF;font-size:16px">✕</button>
     <span class="puce">NOUVEAU</span><div style="font-weight:800;font-size:19px;margin-top:8px">👥 Joue l'actu entre amis</div>
-    <div style="font-size:13px;color:#DCD4FF;margin-top:4px;line-height:1.45">Crée ta ligue, invite ta famille ou tes collègues sur WhatsApp, et voyez qui a le meilleur flair ce mois-ci.</div>
+    <div style="font-size:13px;color:#DCD4FF;margin-top:4px;line-height:1.45">Crée ta ligue, invite ta famille ou tes collègues sur WhatsApp, et voyez qui a le meilleur flair : un week-end, une semaine ou un mois.</div>
     <button type="button" class="btn" id="lg-decouvrir" style="background:var(--lime);color:#191523;margin-top:12px;min-height:44px">Découvrir les ligues</button></div>` : '';
   const x = $('lg-cx'); if (x) x.onclick = () => { try { localStorage.setItem('strillo-lg-carte', 'x'); } catch (e) {} majCarteLigues(); };
   const d = $('lg-decouvrir'); if (d) d.onclick = decouvrirLigues;
@@ -2627,36 +2627,73 @@ function decouvrirLigues() {
   peindre();
 }
 // onglet « Ligues » de l'écran Classement : la saison officielle en tête, puis mes ligues
+function etiqL(l) {
+  const e = etatL(l), st = 'display:inline-block;font:700 10.5px var(--mono);letter-spacing:.05em;border-radius:6px;padding:2px 6px;margin-top:4px;';
+  if (e === 'avant') return `<br><span style="${st}background:#FFF1D6;color:#9A6200">COMMENCE ${esc(quandL(l.debut).toUpperCase())}</span>`;
+  if (e === 'fin') return `<br><span style="${st}background:var(--soft,#F1EEE6);color:var(--gris)">TERMINÉE${l.final ? ' · TU AS FINI ' + l.final.rang + (l.final.rang === 1 ? 'ER' : 'E') : ''}</span>`;
+  return l.fin ? `<br><span style="${st}background:#DFF5E9;color:var(--up)">EN COURS · FIN ${esc(quandL(l.fin).toUpperCase())}</span>` : '';
+}
 function vMesLigues() {
   $('l-info').textContent = 'Tes classements entre amis';
   // 4/12 au soir (remarque d'Eddy) : plus de carte « Saison officielle », la bulle « Général » juste au-dessus y mène déjà
   $('l-vue').innerHTML = `
     <div class="lg-lab">MES LIGUES</div>
-    ${ligues.map(l => `<button type="button" class="lg-c" data-lg="${l.id}"><span class="em">${esc(l.emo)}</span><span style="flex:1 1 auto;min-width:0"><b style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(l.nom)}</b><span style="font-size:12.5px;color:var(--gris)">${l.membres} joueur${l.membres > 1 ? 's' : ''} · ${l.theme ? esc(themeMot(l.theme)) + ' · ' : ''}${l.porte === 'commun' ? 'ton portefeuille' : 'portefeuille de ligue'}</span></span>${l.non_lus ? `<span class="lg-pt">${l.non_lus}</span>` : ''}<span class="rg">${l.rang ? l.rang + '<sup>e</sup>' : '—'}</span></button>`).join('') || '<div class="vide">Pas encore de ligue. Crée la tienne et invite tes proches.</div>'}
+    ${ligues.map(l => `<button type="button" class="lg-c" data-lg="${l.id}"><span class="em">${esc(l.emo)}</span><span style="flex:1 1 auto;min-width:0"><b style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(l.nom)}</b><span style="font-size:12.5px;color:var(--gris)">${l.membres} joueur${l.membres > 1 ? 's' : ''} · ${l.theme ? esc(themeMot(l.theme)) + ' · ' : ''}${esc(dureeNom(l.duree) || 'portefeuille de ligue')}</span>${etiqL(l)}</span>${l.non_lus ? `<span class="lg-pt">${l.non_lus}</span>` : ''}<span class="rg">${etatL(l) === 'fin' ? (l.final ? ['', '🥇', '🥈', '🥉'][l.final.rang] || l.final.rang + '<sup>e</sup>' : '🏁') : l.rang ? l.rang + '<sup>e</sup>' : '—'}</span></button>`).join('') || '<div class="vide">Pas encore de ligue. Crée la tienne et invite tes proches.</div>'}
     <button type="button" class="btn violet" id="lg-creer" style="margin-top:6px">＋ Créer une ligue</button>
     <button type="button" class="btn contour" id="lg-rej" style="margin-top:8px">Rejoindre avec un code</button>
-    <p style="font-size:12px;color:var(--gris);padding:12px 4px 0;line-height:1.5;margin:0">Une ligue = un classement du mois entre vous, avec son chat et ses bonus. Règles : Mon compte › Comment sont calculés les cours.</p>`;
+    <p style="font-size:12px;color:var(--gris);padding:12px 4px 0;line-height:1.5;margin:0">Une ligue = un classement entre vous, le temps d'un week-end, d'une semaine ou d'un mois, avec son chat et ses bonus. Règles : Mon compte › Comment sont calculés les cours.</p>`;
   $('lg-creer').onclick = () => creerLigue(); $('lg-rej').onclick = () => rejoindreLigue('');
   document.querySelectorAll('[data-lg]').forEach(b => b.onclick = () => ouvrirLigue(Number(b.dataset.lg)));
 }
+// Durée des ligues (4/12 au soir, décisions d'Eddy après maquette) : week-end, 1 semaine, 1 mois ou date libre ; la ligue s'arrête à la fin
+const DUREES_L = [['weekend', '🏖️', 'Week-end'], ['semaine', '📅', '1 semaine'], ['mois', '🗓️', '1 mois'], ['libre', '✏️', 'Je choisis']];
+const dureeNom = k => (DUREES_L.find(x => x[0] === k) || [, , ''])[2];
+const quandL = d => { const x = new Date(d), h = x.getHours(), m = x.getMinutes();
+  return x.toLocaleDateString('fr-FR', {weekday: 'short', day: 'numeric', month: 'short'}) + ' à ' + h + ' h' + (m ? ' ' + String(m).padStart(2, '0') : ''); };
+const localL = d => { const x = new Date(d - new Date().getTimezoneOffset() * 6e4); return x.toISOString().slice(0, 16); };
+function datesL(k, libre) {            // même calcul que _dates_ligue (ligues3.sql), pour l'affichage avant création
+  const n = new Date(), d = n.getDay() || 7, a22 = (j) => { const x = new Date(n); x.setDate(x.getDate() + j); x.setHours(22, 0, 0, 0); return x; };
+  if (k === 'weekend') {
+    if (d === 5 || d === 6 || (d === 7 && n.getHours() < 21)) return [n, a22(7 - d)];
+    const j = d === 7 ? 5 : 5 - d, dep = new Date(n); dep.setDate(dep.getDate() + j); dep.setHours(18, 0, 0, 0); return [dep, a22(j + 2)];
+  }
+  if (k === 'semaine') return [n, a22(7)];
+  if (k === 'mois') return [n, a22(30)];
+  return [n, libre ? new Date(libre) : null];
+}
+const etatL = l => !l || !l.debut ? 'cours' : l.terminee ? 'fin' : new Date(l.debut) > Date.now() ? 'avant' : 'cours';
+const resteL = d => { const ms = Math.max(0, new Date(d) - Date.now()), j = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+  return j ? `${j} j ${String(h).padStart(2, '0')} h` : h ? `${h} h ${String(m).padStart(2, '0')}` : `${m} min`; };
+function choixDuree(c, f, peindre) {   // bloc « DURÉE » commun à la création et à la relance
+  const [dep, fin] = datesL(c.duree, c.libre);
+  const html = `<div class="lg-lab">DURÉE</div><div class="pu">${DUREES_L.map(([k, i, t]) => `<button type="button" data-du="${k}" aria-pressed="${c.duree === k}" style="font-family:var(--texte)">${i} ${t}</button>`).join('')}</div>
+    ${c.duree === 'libre' ? `<input type="datetime-local" id="lgc-fin" value="${esc(c.libre || '')}" min="${localL(Date.now() + 36e5)}" max="${localL(Date.now() + 56 * 864e5)}" style="width:100%;box-sizing:border-box;margin-top:8px">` : ''}
+    <div class="bloc" style="margin-top:10px;font-size:13px;line-height:1.5">📍 <b>${dep > new Date(Date.now() + 6e4) ? 'Départ ' + esc(quandL(dep)) + ' · ' : 'Départ tout de suite · '}${fin ? 'fin ' + esc(quandL(fin)) : 'choisis la date de fin (8 semaines au plus)'}</b><br>Chacun a 10 000 pts rien que pour la ligue et 5 bonus pour toute la durée. À la fin, la ligue s'arrête et le classement est figé.</div>`;
+  const brancher = () => {
+    f.querySelectorAll('[data-du]').forEach(b => b.onclick = () => { c.duree = b.dataset.du; peindre(); });
+    const i = f.querySelector('#lgc-fin'); if (i) i.onchange = () => { c.libre = i.value; peindre(); };
+  };
+  return [html, brancher, () => c.duree === 'libre' ? (c.libre ? new Date(c.libre).toISOString() : null) : null];
+}
 function creerLigue() {
-  const c = {nom: '', emo: '🏆', theme: null, porte: 'ligue'};
+  const c = {nom: '', emo: '🏆', theme: null, porte: 'ligue', duree: 'weekend', libre: ''};
   const f = feuille('', true);
   const peindre = () => {
+    const [duHtml, duBrancher, duFin] = choixDuree(c, f, peindre);
     f.querySelector('.f').innerHTML = `<div class="poi"></div><h4>Nouvelle ligue</h4>
       <div class="lg-lab">NOM</div><input id="lgc-nom" maxlength="30" placeholder="ex. Les copains du lycée" value="${esc(c.nom)}" style="width:100%;box-sizing:border-box">
       <div class="lg-lab">EMBLÈME</div><div class="pu">${['🏆','🏠','💼','⚽','🍻','🎓','🔥','🦁','🎬','🏛️'].map(x => `<button type="button" data-emo="${x}" aria-pressed="${c.emo === x}" style="font-size:18px">${x}</button>`).join('')}</div>
       <div class="lg-lab">THÈME · NE CHANGE PLUS ENSUITE</div><div class="pu">${THEMES_L.map(([k, t]) => `<button type="button" data-th="${k ?? ''}" aria-pressed="${c.theme === k}" style="font-family:var(--texte)">${t}</button>`).join('')}</div>
       ${c.theme ? `<div class="s" style="margin:8px 0 0">Ligue ${esc(themeMot(c.theme))} : on n'y investit que sur des mots de cette catégorie.</div>` : ''}
-      <div class="bloc" style="margin-top:12px;font-size:13px;line-height:1.5">🎯 Chaque joueur a <b>un portefeuille propre à la ligue</b> : 10 000 pts, remis à 10 000 le 1er de chaque mois. En entrant, tu as 10 000 pts à placer comme tu veux. Ensuite, chaque achat ou vente peut être appliqué aussi à ses ligues (case sur l'écran d'achat).</div>
+      ${duHtml}
       <p class="s" id="lgc-err" style="color:var(--down)"></p>
       <button type="button" class="btn violet" id="lgc-ok">Créer la ligue</button>`;
-    const n = f.querySelector('#lgc-nom'); n.oninput = () => c.nom = n.value;
+    const n = f.querySelector('#lgc-nom'); n.oninput = () => c.nom = n.value; duBrancher();
     f.querySelectorAll('[data-emo]').forEach(b => b.onclick = () => { c.emo = b.dataset.emo; peindre(); });
     f.querySelectorAll('[data-th]').forEach(b => b.onclick = () => { c.theme = b.dataset.th || null; if (c.theme) c.porte = 'ligue'; peindre(); });
     f.querySelectorAll('[data-po]').forEach(b => b.onclick = () => { c.porte = b.dataset.po; peindre(); });
     f.querySelector('#lgc-ok').onclick = async () => {
-      const r = await sb.rpc('creer_ligue', {p_nom: c.nom, p_emo: c.emo, p_theme: c.theme, p_porte: c.porte});
+      const r = await sb.rpc('creer_ligue', {p_nom: c.nom, p_emo: c.emo, p_theme: c.theme, p_porte: 'ligue', p_duree: c.duree, p_fin: duFin()});
       if (r.error) return f.querySelector('#lgc-err').textContent = r.error.message;
       f.remove(); await chargerLigues(); inviterLigue({id: r.data.id, nom: c.nom, emo: c.emo, code: r.data.code});
     };
@@ -2666,7 +2703,7 @@ function creerLigue() {
 const lienLigue = code => `https://strillo.fr/jouer.html?ligue=${code}`;
 const codeLisible = code => String(code).slice(0, 3) + '-' + String(code).slice(3);
 function inviterLigue(l) {
-  const texte = `Rejoins ma ligue « ${l.nom} » sur STRILLO ! On joue l'actu entre nous ce mois-ci 👉 ${lienLigue(l.code)}`;
+  const texte = `Rejoins ma ligue « ${l.nom} » sur STRILLO ! On joue l'actu entre nous 👉 ${lienLigue(l.code)}`;
   const f = feuille(`<h4>${esc(l.emo)} Invite tes amis</h4><div class="s">Ils touchent le lien, créent leur compte s'il le faut, et arrivent dans « ${esc(l.nom)} ».</div>
     <div class="lg-code">${codeLisible(l.code)}</div>
     <a class="btn" style="background:#25D366;color:#fff;text-decoration:none" href="https://wa.me/?text=${encodeURIComponent(texte)}" target="_blank" rel="noopener">Envoyer le lien sur WhatsApp</a>
@@ -2684,7 +2721,7 @@ async function rejoindreLigue(code) {
          <input id="lgr-code" value="${esc(code)}" placeholder="ex. K7Q-42X" style="width:100%;box-sizing:border-box;text-align:center;letter-spacing:.2em;font-family:var(--mono);text-transform:uppercase">
          <p class="s" style="color:var(--down)">${esc(err || '')}</p><button type="button" class="btn violet" id="lgr-ok">Continuer</button>`
       : `<div style="text-align:center"><div style="font-size:44px">${esc(ap.emo)}</div><div class="s" style="margin:0">${esc(ap.organisateur || '')} t'invite dans</div><h4>${esc(ap.nom)}</h4>
-         <div class="s">${ap.membres} joueur${ap.membres > 1 ? 's' : ''}${ap.theme ? ' · thème ' + esc(themeMot(ap.theme)) : ''} · ${ap.porte === 'commun' ? 'ton portefeuille habituel' : 'portefeuille propre à la ligue'}</div></div>
+         <div class="s">${ap.membres} joueur${ap.membres > 1 ? 's' : ''}${ap.theme ? ' · thème ' + esc(themeMot(ap.theme)) : ''} · ${ap.duree ? esc(dureeNom(ap.duree)) : 'portefeuille propre à la ligue'}</div>${ap.fin ? `<div class="s" style="margin-top:4px">${ap.terminee ? '🏁 Terminée : elle repartira si l\'organisateur la relance.' : etatL(ap) === 'avant' ? '⏳ Départ ' + esc(quandL(ap.debut)) + ' · fin ' + esc(quandL(ap.fin)) : '🟢 En cours · fin ' + esc(quandL(ap.fin))}</div>` : ''}</div>
          ${ap.porte === 'ligue' && !ap.deja ? `<div class="bloc" style="margin-top:10px;font-size:13px">🆕 Tu commences avec <b>10 000 pts</b> rien que pour cette ligue, à placer comme tu veux.</div>` : ''}
          <p class="s" style="color:var(--down)">${esc(err || '')}</p>
          <button type="button" class="btn violet" id="lgr-ok">${ap.deja ? 'Ouvrir la ligue' : 'Entrer dans la ligue'}</button>`);
@@ -2721,13 +2758,45 @@ async function vLg() {
   else if (lgVue === 'cartes') lgCartes(); else lgClassement();   // 4/12 au soir (décision d'Eddy) : plus de palmarès dans les ligues
   $('lg-nc').textContent = '· ' + Math.max(0, lgDet.cartes?.reste ?? 0);
 }
+function lgFinie() {
+  const d = lgDet, l = d.ligue, rs = d.resultats || [], moiR = rs.find(x => x.jid === moi.id), top = rs.slice(0, 3), ordre = [top[1], top[0], top[2]].filter(Boolean);
+  const socle = {1: ['var(--lime)', 88], 2: ['#E9E5DA', 64], 3: ['#F1E3D3', 50]};
+  $('lg-vue').innerHTML = `<div class="carte-noire" style="text-align:center"><div class="etiq" style="color:var(--lime)">🏁 TERMINÉE · ${esc((dureeNom(l.duree) || 'ligue').toUpperCase())} DU ${esc(new Date(l.debut).toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'}).toUpperCase())}</div>
+      <div style="font-weight:800;font-size:19px;margin-top:6px">${moiR ? `Tu finis ${moiR.rang}<sup>${moiR.rang === 1 ? 'er' : 'e'}</sup> sur ${moiR.nb} ${['', '👑', '🥈', '🥉'][moiR.rang] || ''}` : 'Tu n\'as pas été classé'}</div>
+      <div style="font-size:12.5px;color:#C9C3D6">${moiR ? pct(Number(moiR.pct)) + ' · ' : ''}${rs[0] ? 'champion : ' + esc(rs[0].pseudo) + ' (' + pct(Number(rs[0].pct)) + ')' : 'personne n\'a été classé'}</div></div>
+    ${top.length ? `<div style="display:flex;align-items:flex-end;gap:8px;margin:12px 0">${ordre.map(x => `<div style="flex:1;text-align:center;border-radius:12px 12px 0 0;padding:8px 4px;font-size:12px;background:${socle[x.rang]?.[0] || '#eee'};height:${socle[x.rang]?.[1] || 40}px;box-sizing:border-box"><b>${esc(x.pseudo)}</b><br>${['', '👑', '🥈', '🥉'][x.rang] || ''} ${pct(Number(x.pct))}</div>`).join('')}</div>` : ''}
+    ${rs.length > 3 ? `<div class="lg-lab">CLASSEMENT FINAL</div><div class="liste" style="gap:7px">${rs.slice(3).map(x => `<div class="joueur${x.jid === moi.id ? ' moi' : ''}"><div class="rg">${x.rang}</div><div class="av">${avatar(x.avatar, x.pseudo)}</div><div style="flex:1 1 auto;min-width:0"><div class="nom pj" style="font-size:14.5px">${esc(x.pseudo)}</div></div><div class="pc ${cls(Number(x.pct))}" style="font-family:var(--mono)">${pct(Number(x.pct))}</div></div>`).join('')}</div>` : ''}
+    ${l.orga ? `<button type="button" class="btn violet" id="lg-rel" style="margin-top:12px">🔁 Relancer une ligue avec le même groupe</button>
+      <p style="font-size:12px;color:var(--gris);padding:8px 4px 0;line-height:1.5;margin:0">Tu choisis une nouvelle durée ; tout le monde repart à 10 000 pts et 5 bonus.</p>`
+      : `<div class="bloc" style="margin-top:12px;font-size:13px">La ligue est terminée. Si l'organisateur la relance, tu seras prévenu et tu repartiras à 10 000 pts.</div>`}`;
+  const b = $('lg-rel'); if (b) b.onclick = () => relancerLigue();
+}
+function relancerLigue() {
+  const c = {duree: lgDet.ligue.duree && lgDet.ligue.duree !== 'libre' ? lgDet.ligue.duree : 'weekend', libre: ''}, f = feuille('', true);
+  const peindre = () => {
+    const [duHtml, duBrancher, duFin] = choixDuree(c, f, peindre);
+    f.querySelector('.f').innerHTML = `<div class="poi"></div><h4>🔁 Relancer « ${esc(lgDet.ligue.nom)} »</h4><div class="s">Même groupe, tout le monde repart à 10 000 pts et 5 bonus. Tes amis sont prévenus.</div>
+      ${duHtml}<p class="s" id="lgc-err" style="color:var(--down)"></p><button type="button" class="btn violet" id="lgr-go">Relancer</button>`;
+    duBrancher();
+    f.querySelector('#lgr-go').onclick = async () => {
+      const r = await sb.rpc('relancer_ligue', {lid: ligueSel, p_duree: c.duree, p_fin: duFin()});
+      if (r.error) return f.querySelector('#lgc-err').textContent = r.error.message;
+      f.remove(); dire('🔁 C\'est reparti !'); await chargerLigues(); vLg();
+    };
+  };
+  peindre();
+}
 function lgClassement() {
   const d = lgDet, l = d.ligue, ms = d.membres, moiL = ms.find(x => x.jid === moi.id), classes = ms.filter(x => x.classe);
-  const fin = d.saison ? new Date(d.saison.fin) : null, jr = fin ? Math.max(0, Math.ceil((fin - Date.now()) / 864e5)) : null;
-  const tete = classes[0];
-  let html = `<div class="carte-noire"><div class="etiq" style="color:var(--lime)">${d.saison ? esc(moisDe(d.saison.id).toUpperCase()) + ' · FIN DANS ' + jr + ' J' : 'CE MOIS-CI'}</div>
-    <div style="font-weight:800;font-size:18px;margin-top:4px">${moiL?.rang ? `Tu es ${moiL.rang}<sup>${moiL.rang === 1 ? 'er' : 'e'}</sup> sur ${classes.length}` : 'Passe un ordre ce mois-ci pour être classé'}</div>
-    <div style="font-size:12.5px;color:#C9C3D6">${moiL?.rang > 1 && tete ? `à ${((Number(tete.pct) - Number(moiL.pct)) * 100).toLocaleString('fr-FR', {maximumFractionDigits: 1})} points de ${esc(tete.pseudo)}` : moiL?.rang === 1 ? 'en tête de la ligue' : ''}</div></div>`;
+  const tete = classes[0], e = etatL(l);
+  if (e === 'fin') return lgFinie();
+  let html = e === 'avant'
+    ? `<div class="carte-noire"><div class="etiq" style="color:var(--lime)">${esc(dureeNom(l.duree).toUpperCase())} · DU ${esc(quandL(l.debut).toUpperCase())} AU ${esc(quandL(l.fin).toUpperCase())}</div>
+       <div style="font-weight:800;font-size:18px;margin-top:4px">Commence dans ${resteL(l.debut)}</div>
+       <div style="font-size:12.5px;color:#C9C3D6">Au départ, tout le monde a 10 000 pts et 5 bonus. Invite tes amis d'ici là (⚙️ › Inviter).</div></div>`
+    : `<div class="carte-noire"><div class="etiq" style="color:var(--lime)">${esc((dureeNom(l.duree) || 'Ligue').toUpperCase())} · FIN DANS ${resteL(l.fin).toUpperCase()}</div>
+    <div style="font-weight:800;font-size:18px;margin-top:4px">${moiL?.rang ? `Tu es ${moiL.rang}<sup>${moiL.rang === 1 ? 'er' : 'e'}</sup> sur ${classes.length}` : 'Passe un ordre pour être classé'}</div>
+    <div style="font-size:12.5px;color:#C9C3D6">${moiL?.rang > 1 && tete ? `à ${((Number(tete.pct) - Number(moiL.pct)) * 100).toLocaleString('fr-FR', {maximumFractionDigits: 1})} points de ${esc(tete.pseudo)} · ` : moiL?.rang === 1 ? 'en tête de la ligue · ' : ''}fin ${esc(quandL(l.fin))}</div></div>`;
   const rc = d.recap && Date.now() - new Date(d.recap.semaine) < 8 * 864e5 ? d.recap.donnees : null;
   if (rc) {
     const pc = v => pct(Number(v));
@@ -2740,9 +2809,9 @@ function lgClassement() {
     const m = d.moi, ps = m.positions || [], val = Number(m.solde) + ps.reduce((a, p) => a + Number(p.valeur), 0), g = val / DEPART - 1;
     html += `<button type="button" class="lg-c" id="lg-porte" style="margin-top:10px"><span class="em">👛</span><span style="flex:1 1 auto;min-width:0"><b style="display:block">Mon portefeuille de ligue</b><span style="font-size:12.5px;color:var(--gris)">${ps.length} mot${ps.length > 1 ? 's' : ''} · ${fmt(m.solde)} pts disponibles</span></span><span style="text-align:right;white-space:nowrap"><span style="display:block;font-family:var(--mono);font-weight:600">${fmt(val)} pts</span><span class="${cls(g)}" style="font-family:var(--mono);font-size:11px">${pct(g)}</span></span></button>`;
   }
-  html += `<div class="lg-lab">CLASSEMENT DU MOIS</div><div class="liste" style="gap:7px">${ms.map(x => { const mm = x.jid === moi.id;
-    return `<button type="button" data-ami="${esc(x.jid)}" style="width:100%;text-align:left;font:inherit" class="joueur${mm ? ' moi' : ''}"><div class="rg">${x.rang ? (x.rang === 1 ? '👑' : x.rang) : '–'}</div><div class="av">${avatar(x.avatar, x.pseudo)}</div><div style="flex:1 1 auto;min-width:0"><div class="nom pj" style="font-size:14.5px">${esc(x.pseudo)}${x.champion ? ' <span class="puce" style="padding:1px 6px;font-size:10px">champion</span>' : ''}${x.titre ? ` <span class="puce" style="padding:1px 6px;font-size:10px">${esc(x.titre)}</span>` : ''} ${(x.effets || []).map(e => CARTES_L[e]?.[0] || '').join('')}${mm ? ' — toi' : ''}</div><div class="sous">${mm ? 'toi' : x.cache ? '🌫️ portefeuille caché' : (x.espion ? '🕵️ ' : '') + ((x.mots || []).slice(0, 3).map(y => esc(nom(y.t))).join(' · ') || (x.classe ? '—' : 'pas encore d\'ordre ce mois-ci'))}</div></div><div class="${x.classe ? cls(Number(x.pct)) : ''}" style="font-family:var(--mono);font-weight:600;font-size:14px">${x.classe ? pct(Number(x.pct)) : '—'}</div></button>`; }).join('')}</div>
-    <p style="font-size:12px;color:var(--gris);padding:12px 4px 0;line-height:1.5;margin:0">Score = % de gain du mois${l.porte === 'ligue' ? ' du portefeuille de ligue (départ 10 000 pts)' : ', comme la saison officielle'}, plus l'effet des bonus. Touche un ami pour voir ses mots (état d'il y a 24 h, sans les montants).</p>`;
+  html += `<div class="lg-lab">CLASSEMENT</div><div class="liste" style="gap:7px">${ms.map(x => { const mm = x.jid === moi.id;
+    return `<button type="button" data-ami="${esc(x.jid)}" style="width:100%;text-align:left;font:inherit" class="joueur${mm ? ' moi' : ''}"><div class="rg">${x.rang ? (x.rang === 1 ? '👑' : x.rang) : '–'}</div><div class="av">${avatar(x.avatar, x.pseudo)}</div><div style="flex:1 1 auto;min-width:0"><div class="nom pj" style="font-size:14.5px">${esc(x.pseudo)}${x.champion ? ' <span class="puce" style="padding:1px 6px;font-size:10px">champion</span>' : ''}${x.titre ? ` <span class="puce" style="padding:1px 6px;font-size:10px">${esc(x.titre)}</span>` : ''} ${(x.effets || []).map(e => CARTES_L[e]?.[0] || '').join('')}${mm ? ' — toi' : ''}</div><div class="sous">${mm ? 'toi' : x.cache ? '🌫️ portefeuille caché' : (x.espion ? '🕵️ ' : '') + ((x.mots || []).slice(0, 3).map(y => esc(nom(y.t))).join(' · ') || (x.classe ? '—' : 'pas encore d\'ordre'))}</div></div><div class="${x.classe ? cls(Number(x.pct)) : ''}" style="font-family:var(--mono);font-weight:600;font-size:14px">${x.classe ? pct(Number(x.pct)) : '—'}</div></button>`; }).join('')}</div>
+    <p style="font-size:12px;color:var(--gris);padding:12px 4px 0;line-height:1.5;margin:0">Score = % de gain du portefeuille de ligue depuis le départ (10 000 pts), plus l'effet des bonus. Touche un ami pour voir ses mots (état d'il y a 24 h, sans les montants).</p>`;
   html += `<div class="lg-lab">CE QU'ONT FAIT TES AMIS · IL Y A 24 H</div><div id="lg-fil"><div class="vide">Chargement…</div></div>`;
   $('lg-vue').innerHTML = html;
   lgFil();
@@ -2767,9 +2836,9 @@ const CARTES_L = {double: ['⚡', 'Double', 'Un de tes mots compte double 24 h d
 function lgCartes() {
   const c = lgDet.cartes || {}, reste = Math.max(0, c.reste ?? 0);
   const carte = (k, att) => `<button type="button" class="lg-ch" data-carte="${k}" style="${att ? 'background:#FFF4F4;border-color:#F3C8CF' : ''}" ${reste ? '' : 'disabled'}><b><span style="font-size:22px">${CARTES_L[k][0]}</span> ${CARTES_L[k][1]}</b><span>${CARTES_L[k][2]}</span></button>`;
-  $('lg-vue').innerHTML = `<div class="bloc"><b>Il te reste ${reste} bonus sur 5 ce mois-ci</b>
+  $('lg-vue').innerHTML = `<div class="bloc"><b>Il te reste ${reste} bonus sur 5 dans cette ligue</b>
       <div style="display:flex;gap:5px;margin:8px 0 4px">${[0, 1, 2, 3, 4].map(i => `<span style="flex:1;height:8px;border-radius:4px;background:${i < reste ? 'var(--violet)' : 'var(--trait)'}"></span>`).join('')}</div>
-      <div class="s" style="font-size:12.5px">À jouer quand tu veux ; elles repartent à 5 le 1er du mois.</div></div>
+      <div class="s" style="font-size:12.5px">À jouer quand tu veux, entre le départ et la fin de la ligue. La ligue relancée en redonne 5.</div></div>
     ${c.bouclier || (c.gels || []).length ? `<div class="bloc" style="margin-top:8px">${c.bouclier ? '🛡️ <b>Bouclier prêt</b><br>' : ''}${(c.gels || []).map(g => `🧊 <b>${esc(nom(g.t))}</b> gelé par ${esc(g.par)} jusqu'à ${new Date(g.fin).toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'})}`).join('<br>')}</div>` : ''}
     <div class="lg-lab">POUR TOI</div>${carte('double')}${carte('brouillard')}${carte('bouclier')}
     <div class="lg-lab">CONTRE UN AMI</div>${carte('espion', 1)}${carte('gel', 1)}
@@ -2808,7 +2877,7 @@ function ficheAmi(jid) {
   const x = lgDet.membres.find(m => m.jid === jid); if (!x) return;
   if (jid === moi.id) return lgDet.ligue.porte === 'commun' ? aller('portefeuille') : null;
   feuille(`<div style="display:flex;align-items:center;gap:10px"><div class="av" style="width:40px;height:40px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#EDE8FF;color:var(--violet);font-weight:700">${avatar(x.avatar, x.pseudo)}</div><h4>${esc(x.pseudo)}</h4></div>
-    <div class="s">${x.classe ? `${pct(Number(x.pct))} ce mois-ci · ${x.rang}${x.rang === 1 ? 'er' : 'e'} de la ligue` : 'Pas encore d\'ordre ce mois-ci'}</div>
+    <div class="s">${x.classe ? `${pct(Number(x.pct))} depuis le départ · ${x.rang}${x.rang === 1 ? 'er' : 'e'} de la ligue` : 'Pas encore d\'ordre dans la ligue'}</div>
     ${x.cache ? `<div class="bloc" style="text-align:center;margin-top:10px"><div style="font-size:34px">🌫️</div><b>Portefeuille caché</b><div class="s">${esc(x.pseudo)} a joué Brouillard. Seul un 🕵️ Espion peut le voir.</div></div>` : `
     <div class="lg-lab">${x.espion ? '🕵️ EN DIRECT (ESPION)' : 'SES MOTS · ÉTAT D\'IL Y A 24 H'}</div>
     <div class="bloc" style="padding:8px 14px">${(x.mots || []).map(y => `<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--trait)"><b>${esc(nom(y.t))}</b><span class="${cls(Number(y.pct))}" style="font-family:var(--mono)">${pct(Number(y.pct))}</span></div>`).join('') || '<div class="s" style="padding:6px 0">Rien à montrer pour l\'instant.</div>'}</div>
@@ -2894,7 +2963,8 @@ function majAussi() {
   z.hidden = false;
   const lignes = ligues.map(l => {
     const plafond = achat ? Math.floor(Number(l.solde || 0)) : Math.round(Number((l.valeurs || {})[c.titre] || 0));
-    const raison = achat ? (l.theme && c.cat !== l.theme ? `${nom(c.titre)} n'est pas un mot ${themeMot(l.theme)}` : plafond < 10 ? 'plus assez de points dans cette ligue' : '')
+    const ferme = etatL(l) === 'fin' ? 'ligue terminée' : etatL(l) === 'avant' ? 'la ligue commence ' + quandL(l.debut) : '';
+    const raison = ferme ? ferme : achat ? (l.theme && c.cat !== l.theme ? `${nom(c.titre)} n'est pas un mot ${themeMot(l.theme)}` : plafond < 10 ? 'plus assez de points dans cette ligue' : '')
                          : (!plafond ? 'tu n\'y détiens pas ce mot' : '');
     if (raison) return `<div style="margin-top:8px;color:#A49DB5">${esc(l.emo)} ${esc(l.nom)} : ${esc(raison)}</div>`;
     const v = aussiMt[l.id] != null ? aussiMt[l.id] : Math.min(montant || 0, plafond);
@@ -2928,7 +2998,7 @@ async function majCourbePorte() {
   dessinerValeur(z, pts.concat([[Date.now(), moi.total]]), moi.total);
 }
 // Courbe de la valeur d'un portefeuille de ligue (4/12 au soir) : reconstituée par ma_courbe_ligue, même dessin
-let courbePvL = 30;
+let courbePvL = 56;
 async function majCourbeLigue(lid, total) {
   const z = $('pl-val'); if (!z) return;
   document.querySelectorAll('#p-lig [data-pv]').forEach(b => { b.setAttribute('aria-pressed', Number(b.dataset.pv) === courbePvL); b.onclick = () => { courbePvL = Number(b.dataset.pv); majCourbeLigue(lid, total); }; });
@@ -3080,27 +3150,27 @@ async function vPorteLigue(id) {
   const moiL = lgDet.membres.find(x => x.jid === moi.id), classes = lgDet.membres.filter(x => x.classe).length;
   z.innerHTML = `<div class="carte-noire">
       <div class="etiq">${esc(l.emo)} ${esc(l.nom.toUpperCase())} · VALEUR TOTALE</div>
-      <div style="display:flex;align-items:baseline;gap:10px;margin-top:4px;flex-wrap:wrap"><div class="gros">${fmt(tot)} pts</div><div style="font-family:var(--mono);font-size:13px;font-weight:600;color:${g >= 0 ? 'var(--lime)' : 'var(--down2)'}">${pct(g)} ce mois-ci</div></div>
+      <div style="display:flex;align-items:baseline;gap:10px;margin-top:4px;flex-wrap:wrap"><div class="gros">${fmt(tot)} pts</div><div style="font-family:var(--mono);font-size:13px;font-weight:600;color:${g >= 0 ? 'var(--lime)' : 'var(--down2)'}">${pct(g)} depuis le départ</div></div>
       <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-family:var(--mono);font-size:11px;color:var(--gris2)">
         <span>En jeu : <span style="color:#F1EEF8">${fmt(jeu)}</span></span><span>Disponible : <span style="color:#F1EEF8">${fmt(m.solde)}</span></span><span>Positions : <span style="color:#F1EEF8">${ps.length}</span></span>
         ${moiL?.rang ? `<span>Rang : <span style="color:#F1EEF8">${moiL.rang}${moiL.rang === 1 ? 'er' : 'e'} / ${classes}</span></span>` : ''}
       </div>
       <svg id="pl-val" viewBox="0 0 320 130" style="display:block;width:100%;height:auto;margin-top:10px" role="img" aria-label="Valeur du portefeuille de ligue dans le temps"></svg>
-      <div class="p-per" role="group" aria-label="Période de la courbe"><button type="button" data-pv="7" aria-pressed="false">7 J</button><button type="button" data-pv="30" aria-pressed="true">CE MOIS-CI</button></div>
+      <div class="p-per" role="group" aria-label="Période de la courbe"><button type="button" data-pv="7" aria-pressed="false">7 J</button><button type="button" data-pv="56" aria-pressed="true">TOUTE LA LIGUE</button></div>
     </div>
-    <div style="display:flex;gap:8px;margin-top:12px"><button type="button" class="btn violet" id="pl-inv" style="min-height:42px;font-size:14px">＋ Investir</button><button type="button" class="btn contour" id="pl-lg" style="min-height:42px;font-size:14px">Voir la ligue ›</button></div>
+    <div style="display:flex;gap:8px;margin-top:12px">${etatL(l) === 'cours' ? '<button type="button" class="btn violet" id="pl-inv" style="min-height:42px;font-size:14px">＋ Investir</button>' : ''}<button type="button" class="btn contour" id="pl-lg" style="min-height:42px;font-size:14px">Voir la ligue ›</button></div>
     <div class="rub">MES POSITIONS</div>
     <div class="liste">${ps.length ? ps.map(p => { const pv = Number(p.investi) ? Number(p.valeur) / Number(p.investi) - 1 : 0, o = ouverte === 'lg:' + p.t, achats = ords.filter(x => x.titre === p.t && x.sens === 'investir'), px = Number(p.q) ? Number(p.valeur) / Number(p.q) : 0;
       const lots = achats.slice(-6).map(a => { const val = Number(a.montant) * px / Number(a.prix), rr = val / Number(a.montant) - 1;
         return `<div class="lot"><span style="color:var(--gris);min-width:0"><span class="q">${new Date(a.cree_le).toLocaleString('fr-FR', {weekday: 'short', hour: '2-digit', minute: '2-digit'})}</span>investi ${fmt(a.montant)} au cours de ${fmt(a.prix)}</span><span class="${cls(rr)}">${fmt(val)} · ${pct(rr)}</span></div>`; }).join('');
-      return `<div class="pos${o ? ' ouverte' : ''}"><button type="button" data-lp="${esc(p.t)}" aria-expanded="${o}"><span style="flex:1 1 auto;min-width:0"><span class="nom">${esc(nom(p.t))}</span><span class="sous">investi ${fmt(p.investi)} pts · ${achats.length} achat${achats.length > 1 ? 's' : ''}</span></span><span style="text-align:right"><span style="display:block;font-family:var(--mono);font-weight:600;font-size:14px">${fmt(p.valeur)} pts</span><span class="${cls(pv)}" style="display:block;font-family:var(--mono);font-size:11px;font-weight:600">${pct(pv)}</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${o ? '#6D4AFF' : '#6A6477'}" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex:0 0 auto;transform:rotate(${o ? 180 : 0}deg)"><polyline points="6,10 12,16 18,10"/></svg></button>${o ? `<div class="lots"><svg id="p-courbe" viewBox="0 0 342 120" style="touch-action:pan-y;display:block;width:100%;height:auto;margin-bottom:2px" role="img" aria-label="Cours sur 7 jours, avec tes achats"></svg><div class="axes" id="p-axes" style="padding:0 2px 6px"></div>${lots}<button type="button" class="btn contour" style="min-height:38px;font-size:13px;margin-top:4px" data-lf="${esc(p.t)}">Voir la fiche du titre</button><div style="display:flex;gap:8px"><button type="button" class="btn violet" style="min-height:38px;font-size:13px" data-la="${esc(p.t)}">Renforcer</button><button type="button" class="btn contour" style="min-height:38px;font-size:13px" data-lv2="${esc(p.t)}">Vendre</button></div></div>` : ''}</div>`; }).join('')
+      return `<div class="pos${o ? ' ouverte' : ''}"><button type="button" data-lp="${esc(p.t)}" aria-expanded="${o}"><span style="flex:1 1 auto;min-width:0"><span class="nom">${esc(nom(p.t))}</span><span class="sous">investi ${fmt(p.investi)} pts · ${achats.length} achat${achats.length > 1 ? 's' : ''}</span></span><span style="text-align:right"><span style="display:block;font-family:var(--mono);font-weight:600;font-size:14px">${fmt(p.valeur)} pts</span><span class="${cls(pv)}" style="display:block;font-family:var(--mono);font-size:11px;font-weight:600">${pct(pv)}</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${o ? '#6D4AFF' : '#6A6477'}" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex:0 0 auto;transform:rotate(${o ? 180 : 0}deg)"><polyline points="6,10 12,16 18,10"/></svg></button>${o ? `<div class="lots"><svg id="p-courbe" viewBox="0 0 342 120" style="touch-action:pan-y;display:block;width:100%;height:auto;margin-bottom:2px" role="img" aria-label="Cours sur 7 jours, avec tes achats"></svg><div class="axes" id="p-axes" style="padding:0 2px 6px"></div>${lots}<button type="button" class="btn contour" style="min-height:38px;font-size:13px;margin-top:4px" data-lf="${esc(p.t)}">Voir la fiche du titre</button>${etatL(l) === 'cours' ? `<div style="display:flex;gap:8px"><button type="button" class="btn violet" style="min-height:38px;font-size:13px" data-la="${esc(p.t)}">Renforcer</button><button type="button" class="btn contour" style="min-height:38px;font-size:13px" data-lv2="${esc(p.t)}">Vendre</button></div>` : ''}</div>` : ''}</div>`; }).join('')
       : '<div class="vide">Aucun mot dans cette ligue pour l\'instant. Touche « Investir » pour placer tes 10 000 pts.</div>'}</div>
-    <p style="font-size:12px;color:var(--gris);padding:10px 4px 0;line-height:1.5;margin:0">Portefeuille propre à la ligue : 10 000 pts au départ, remis à 10 000 le 1er du mois. Ce que tu y fais ne change ni les cours ni ton classement général.</p>`;
+    <p style="font-size:12px;color:var(--gris);padding:10px 4px 0;line-height:1.5;margin:0">Portefeuille propre à la ligue : 10 000 pts au départ, ${etatL(l) === 'fin' ? 'ligue terminée le ' + esc(quandL(l.fin)) + ' (mots revendus au cours de la fin).' : etatL(l) === 'avant' ? 'départ ' + esc(quandL(l.debut)) + ', fin ' + esc(quandL(l.fin)) + '.' : 'fin ' + esc(quandL(l.fin)) + '.'} Ce que tu y fais ne change ni les cours ni ton classement général.</p>`;
   z.querySelectorAll('[data-lp]').forEach(b => b.onclick = () => { ouverte = ouverte === 'lg:' + b.dataset.lp ? null : 'lg:' + b.dataset.lp; vPorteLigue(id); });
   z.querySelectorAll('[data-lf]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.lf));
   z.querySelectorAll('[data-la]').forEach(b => b.onclick = () => ordreLigue(b.dataset.la, 'achat'));
   z.querySelectorAll('[data-lv2]').forEach(b => b.onclick = () => ordreLigue(b.dataset.lv2, 'vente'));
-  $('pl-inv').onclick = () => investirLigue(); $('pl-lg').onclick = () => ouvrirLigue(Number(id));
+  if ($('pl-inv')) $('pl-inv').onclick = () => investirLigue(); $('pl-lg').onclick = () => ouvrirLigue(Number(id));
   majCourbeLigue(Number(id), tot);
   const ov = ps.find(p => ouverte === 'lg:' + p.t); if (ov) courbePosition(ov.t, 'lg:' + ov.t, ords);
 }

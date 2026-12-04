@@ -208,9 +208,15 @@ def main():
         paris = datetime.now(ZoneInfo("Europe/Paris"))
         if paris.weekday() == 0 and paris.hour >= 8:
             print(f"Récaps de ligue : {sb.appel('POST', '/rest/v1/rpc/recap_ligues', {})}")
-        TITRES_LG = {"lg_carte": "🃏 Carte jouée contre toi", "lg_arrivee": "👋 Nouveau dans ta ligue",
-                     "lg_mois": "🏆 Résultat du mois", "lg_recap": "📋 Récap de la semaine"}
-        lg = sb.appel("GET", "/rest/v1/notifications?select=id,joueur,titre,texte,type&type=in.(lg_carte,lg_arrivee,lg_mois,lg_recap)&limit=500") or []
+        try:                               # durée des ligues (ligues3.sql, 4/12 au soir) : départs, rappel 2 h avant, clôtures
+            print(f"Ligues finies : {sb.appel('POST', '/rest/v1/rpc/cloturer_ligues_finies', {})}")
+        except Exception as e:
+            print("Clôture des ligues en échec :", e)
+        TITRES_LG = {"lg_carte": "🎯 Bonus joué contre toi", "lg_arrivee": "👋 Nouveau dans ta ligue",
+                     "lg_mois": "🏆 Résultat du mois", "lg_recap": "📋 Récap de la semaine",
+                     "lg_debut": "🏁 C'est parti", "lg_rappel": "⏰ Plus que 2 h", "lg_fin": "🏆 Ligue terminée",
+                     "lg_relance": "🔁 Ta ligue repart"}
+        lg = sb.appel("GET", "/rest/v1/notifications?select=id,joueur,titre,texte,type&type=in.(" + ",".join(TITRES_LG) + ")&limit=500") or []
         for n in lg:
             messages.append((n["joueur"], n["titre"], TITRES_LG[n["type"]] + " · " + (n["titre"] or ""), n["texte"],
                              n["type"] + "-" + str(n["id"]), "ligue", "_deja"))
