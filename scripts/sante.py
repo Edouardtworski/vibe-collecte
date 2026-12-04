@@ -60,6 +60,14 @@ def main():
         durables = set(rel[0]["donnees"]["pannes"] or [])
         for x in rel[1:]:
             durables &= set(x["donnees"]["pannes"] or [])
+        secours = set(rel[0]["donnees"].get("secours") or [])          # 4/12 : Google Actualités remplacé par Bing
+        for x in rel[1:]:
+            secours &= set(x["donnees"].get("secours") or [])
+        if secours:
+            l = sorted(secours)
+            alertes.append(("rss-secours", "attention", f"Google Actualités ne répond plus depuis plus d'une heure pour {len(l)} média(s) "
+                                                        f"({', '.join(l[:6])}{'…' if len(l) > 6 else ''}) : secours Bing en place, articles "
+                                                        "en retard de quelques heures."))
         if durables:
             l = sorted(durables)
             alertes.append(("rss-pannes", "attention", f"Veille RSS : {len(l)} média(s) en panne depuis plus d'une heure ({', '.join(l[:6])}{'…' if len(l) > 6 else ''})."))

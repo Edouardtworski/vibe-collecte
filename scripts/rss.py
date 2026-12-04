@@ -16,6 +16,7 @@ import re
 import subprocess
 import sys
 import time
+import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
@@ -163,6 +164,10 @@ FLUX = {
 # « gn:domaine » : média qui bloque les machines GitHub → ses titres via la recherche Google Actualités
 # (articles de ce site publiés dans les 2 dernières heures ; le « - Nom du média » final est retiré).
 GN = "https://news.google.com/rss/search?q=site:{d}+when:2h&hl=fr&gl=FR&ceid=FR:fr"
+# 4/12 (décision d'Eddy : moins dépendre d'un seul fournisseur) : si Google Actualités ne répond plus pour un média,
+# secours automatique par Bing Actualités (« bn:domaine », même recherche par site ; le lien Bing contient la vraie adresse
+# de l'article, gardée telle quelle). Testé le 4/12 depuis GitHub : 6 médias sur 7 répondent (pas RTL).
+BN = "https://www.bing.com/news/search?q=site%3A{d}&format=rss&setlang=fr-fr&cc=FR&qft=sortbydate%3d%221%22"
 # domaine de chaque média passant par Google Actualités (le lien pointe vers news.google.com)
 DOMAINES_GN = {m: u[3:] for m, us in FLUX.items() for u in us if u.startswith("gn:")}
 # en-têtes de navigateur : certains médias (Sud Ouest, actu.fr…) refusent les robots déclarés
@@ -177,11 +182,22 @@ def lire(url):
         return r.read()
 
 
+def vraie_adresse(lien):
+    """Lien Bing Actualités (…/apiclick.aspx?…&url=…) → adresse de l'article chez le média."""
+    q = urllib.parse.parse_qs(urllib.parse.urlparse(lien).query)
+    return (q.get("url") or [lien])[0]
+
+
 def relever_media(m):
-    urls = [choisi[m]] if m in choisi else FLUX[m]
+    urls = [choisi[m]] if m in choisi else FLUX[m] + ["bn:" + u[3:] for u in FLUX[m] if u.startswith("gn:")]
     for u in urls:
         try:
-            if u.startswith("gn:"):
+            if u.startswith("bn:"):
+                its = items(lire(BN.format(d=u[3:])))
+                for it in its:
+                    if it.get("lien"):
+                        it["lien"] = vraie_adresse(it["lien"])
+            elif u.startswith("gn:"):
                 its = items(lire(GN.format(d=u[3:])))
                 for it in its:
                     it["titre"] = re.sub(r"\s+-\s+[^-]{2,60}$", "", it["titre"]).strip()
@@ -297,7 +313,8 @@ def main():
             modifies.clear()
             if sb:                                   # santé, toutes les 15 min (recoupement GDELT toutes les heures)
                 try:
-                    d = {"nouveaux": depuis_sante, "articles_jour": len(lignes[jour]), "pannes": [m for m in FLUX if m not in choisi]}
+                    d = {"nouveaux": depuis_sante, "articles_jour": len(lignes[jour]), "pannes": [m for m in FLUX if m not in choisi],
+                         "secours": [m for m, u in choisi.items() if u.startswith("bn:")]}
                     if tour % (DEPOT_TOUS * 4) == 0:
                         rc = recoupement(jour, lignes[jour])
                         if rc:

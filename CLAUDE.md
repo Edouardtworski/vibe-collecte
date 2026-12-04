@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 04/12/2026 (entretien automatique de la base et prévision de place ; Admin : retirer n'importe quel mot ; tuiles Top / Flop vivantes ; Revue limitée à 2 éditions ; e-mails par Brevo ; version école : décisions et maquette ; adresse strillo.fr ; mots auto liés à la justice ou au terrorisme en attente ; groupes de presse comptés comme un seul site ; ajout d'un mot bien visible dans la recherche ; ajout automatique à 6 sites ; revente automatique à une date ; « Ça monte » réservé aux mots vus par ≥ 3 grands médias ; Paris Match, actu.fr et suppléments magazine passés en rang 3 ; achat programmé depuis l'écran d'achat ; Marché allégé + « premier pas » du nouveau joueur ; revue : onglets Lire / Écouter, journaux radio ; FLASH en retard ; bouton La Revue).
+Dernière mise à jour : 04/12/2026 (secours Bing pour les médias lus via Google ; veille RSS dans l'historique d'un an ; entretien automatique de la base et prévision de place ; Admin : retirer n'importe quel mot ; tuiles Top / Flop vivantes ; Revue limitée à 2 éditions ; e-mails par Brevo ; version école : décisions et maquette ; adresse strillo.fr ; mots auto liés à la justice ou au terrorisme en attente ; groupes de presse comptés comme un seul site ; ajout d'un mot bien visible dans la recherche ; ajout automatique à 6 sites ; revente automatique à une date ; « Ça monte » réservé aux mots vus par ≥ 3 grands médias ; Paris Match, actu.fr et suppléments magazine passés en rang 3 ; achat programmé depuis l'écran d'achat ; Marché allégé + « premier pas » du nouveau joueur ; revue : onglets Lire / Écouter, journaux radio ; FLASH en retard ; bouton La Revue).
 
 ---
 
@@ -349,7 +349,10 @@ Par quart d'heure (lot) : `d = 0,5^(1/240)` (le poids d'un article est divisé p
 ### 4.6 Courbes
 - Point horaire écrit par `avancer_titre` ; `compacter_courbes` passe les mois de plus de 31 jours à un
   point par jour (par semaine pour les mots dormants) et efface au-delà d'un an.
-- Un an d'historique rejoué depuis l'archive (`rattrapage.py courbes`) ; `completer_courbes` ne remplace
+- Un an d'historique rejoué depuis l'archive (`rattrapage.py courbes`) — **avec la veille RSS** depuis le 4/12 (décision d'Eddy) :
+  fichiers `rss-*.tsv.gz` et `rss-histo-*.tsv.gz` de la release `rss` (jamais effacés, donc l'année se remplit au fil du temps),
+  rangés comme dans le jeu (`moment_rss`, seulement aux quarts d'heure publiés par GDELT, un même titre + site compté une fois
+  sur 48 h, `charger_rss_annee`) ; `completer_courbes` ne remplace
   jamais un point déjà présent ; `titres.rattrape` marque les mots faits.
 
 ---
@@ -554,6 +557,12 @@ expliqué dans les règles « En pratique » ; « Ça retombe » inchangé) (Tou
   GitHub (Les Échos, Le Point, RTL, La Voix du Nord, Le Télégramme, La Provence ; Sud Ouest en secours) passent par
   la **recherche Google Actualités** (`gn:domaine` dans `FLUX`, articles du site des 2 dernières heures, « - Média »
   final retiré) ; `presse.py` rattache ces articles à leur vrai site (`DOMAINES_GN`).
+  **Secours Bing Actualités** (4/12, décision d'Eddy : moins dépendre d'un seul fournisseur) : pour chaque média `gn:`, si
+  Google ne répond plus, `relever_media` essaie `bn:domaine` (`BN`, recherche par site triée par date ; le lien Bing contient la
+  vraie adresse de l'article, extraite par `vraie_adresse`, donc le site est retrouvé normalement). Testé le 4/12 depuis GitHub :
+  6 médias sur 7 (pas RTL) ; articles Bing en retard de quelques heures (rangés à leur heure de publication, `moment_rss`).
+  La ligne `sante` RSS porte `secours` (médias passés sur Bing) ; `sante.py` alerte si un média y reste plus d'une heure.
+  Adresses directes retestées le 4/12 : toujours refusées (403/404) depuis GitHub.
 - Konbini : bloque les machines (403), non ajouté.
 - **Historique RSS** (`histo.yml`, lancé à la main, groupe de concurrence `collecte`) : `scripts/histo_rss.py
   extraire DEBUT FIN` relit les **plans de site** de Le Monde, Le Figaro, franceinfo, La Croix, La Dépêche, BFMTV,
