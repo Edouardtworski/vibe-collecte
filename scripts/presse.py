@@ -299,7 +299,27 @@ def main():
     # ménage : léger à chaque passage ; courbes et catégories une fois par heure (lourd avec ~2 000 mots).
     # Une erreur ici ne doit jamais empêcher la ligne de santé ni la suite.
     try:
-        sb.appel("POST", "/rest/v1/rpc/nettoyer_presse", {}, essais=1)
+        # 4/12 : nettoyer_presse (5 000 lignes d'un coup) dépasse le délai depuis que l'index de recherche n'a plus de liste
+        # d'attente (index_presse.sql : chaque ligne modifiée est rangée tout de suite) → même ménage, par petits paquets
+        t_m = time.time()
+        vieux = urllib.parse.quote((datetime.now(timezone.utc) - timedelta(days=31)).isoformat())
+        sept = urllib.parse.quote((datetime.now(timezone.utc) - timedelta(days=7)).isoformat())
+        n_eff = n_vid = 0
+        for _ in range(3):                       # articles de plus de 31 jours : effacés
+            ids = [x["id"] for x in sb.appel("GET", f"/rest/v1/presse?select=id&lot=lt.{vieux}&limit=1000", essais=1) or []]
+            if not ids:
+                break
+            sb.appel("DELETE", "/rest/v1/presse?id=in.(" + ",".join(map(str, ids)) + ")", prefer="return=minimal", essais=1)
+            n_eff += len(ids)
+        sb.appel("DELETE", f"/rest/v1/presse_lots?lot=lt.{vieux}", prefer="return=minimal", essais=1)
+        for _ in range(4):                       # titres et adresses de plus de 7 jours : vidés (le texte normalisé reste)
+            ids = [x["id"] for x in sb.appel("GET", f"/rest/v1/presse?select=id&lot=lt.{sept}&titre=not.is.null&limit=250", essais=1) or []]
+            if not ids or time.time() - t_m > 60:
+                break
+            sb.appel("PATCH", "/rest/v1/presse?id=in.(" + ",".join(map(str, ids)) + ")", {"titre": None, "url": None},
+                     prefer="return=minimal", essais=1)
+            n_vid += len(ids)
+        print(f"Ménage : {n_eff} vieux articles effacés, {n_vid} titres vidés en {time.time() - t_m:.0f} s")
         if datetime.now(timezone.utc).minute < 15:
             sb.appel("POST", "/rest/v1/rpc/menage_heure", {}, essais=1)
     except Exception as e:

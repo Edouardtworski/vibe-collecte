@@ -710,6 +710,10 @@ expliqué dans les règles « En pratique » ; « Ça retombe » inchangé) (Tou
   l'API dépassé), « handballeuse » 1,7 s. Cause : la « liste d'attente » de l'index trigramme (`fastupdate`), relue en entier à
   chaque recherche, et `presse` non nettoyée depuis le 2/12 (24 000 lignes mortes). Page : message clair (`traduire`). **Corrigé le
   4/12 à 13 h** (`index_presse.sql` : `fastupdate = off`, liste vidée, puis `vacuum (analyze) presse`) : « handballs » 0,2 s.
+  Effet de bord (4/12, 15 h → 17 h) : `nettoyer_presse` (5 000 lignes modifiées d'un coup) dépassait le délai à chaque passage,
+  chaque ligne modifiée étant désormais rangée tout de suite dans l'index → `presse.py` fait le même ménage par petits paquets
+  par l'API (3 × 1 000 articles de plus de 31 jours effacés, 4 × 250 titres de plus de 7 jours vidés, 60 s au plus) ; la fonction
+  `nettoyer_presse` n'est plus appelée.
   Même jour : les suggestions proposaient 49.3, A-40, WI-FI, AP HP, F-35 pour « handball » (noms cotés sans aucun mot de 3 lettres
   ou plus : tout « correspondait ») → il faut au moins un mot de ≥ 3 lettres.
 - **Historique d'un an manquant** (4/12, cas TÉLÉTHON : courbe « 1 AN » commençant au 30 octobre, +9 463 % affichés) :
