@@ -127,9 +127,38 @@ def lire_titres_presse(dossiers):
     return [fichiers[k] for k in sorted(fichiers)]
 
 
-def rejouer(titres, fichiers):
-    """Rejoue F6 pour chaque titre ; renvoie {titre: {heure_utc: prix}} (dernier prix de chaque heure)."""
+def charger_rss_annee(dossier, depuis):
+    """Veille RSS (rss-AAAA-MM-JJ) et plans de site (rss-histo-AAAA-MM-JJ) de la release « rss » :
+    {lot: [(titre normalisé, site)]}, à la même heure que dans le jeu (moment_rss, presse.py). 4/12 (décision d'Eddy)."""
+    from presse import domaine, lot_de, moment_rss
+    par_lot = defaultdict(list)
+    for c in sorted(glob.glob(os.path.join(dossier, "rss-*.tsv.gz"))):
+        jour = os.path.basename(c)[-17:-7]
+        if jour < depuis:
+            continue
+        histo = "rss-histo-" in c
+        with gzip.open(c, "rt", encoding="utf-8") as f:
+            for ligne in f:
+                p = ligne.rstrip("\n").split("\t")
+                if len(p) < 5 or not p[0].isdigit() or not p[4].strip():
+                    continue
+                try:
+                    t = datetime.strptime(p[0], "%Y%m%d%H%M%S").replace(tzinfo=timezone.utc) if histo else moment_rss(p[0], p[1])
+                except ValueError:
+                    continue
+                site = domaine(p[3], p[2]) or p[2]
+                if exclu(site):
+                    continue
+                par_lot[lot_de(t)].append((norm(p[4]), site))
+    return par_lot
+
+
+def rejouer(titres, fichiers, rss=None):
+    """Rejoue F6 pour chaque titre ; renvoie {titre: {heure_utc: prix}} (dernier prix de chaque heure).
+    rss : articles de la veille RSS par quart d'heure (charger_rss_annee), ajoutés comme dans presse.py :
+    seulement aux quarts d'heure publiés par GDELT, un même (titre, site) une seule fois sur 48 h."""
     import ahocorasick
+    rss = rss or {}
     par_expr = defaultdict(set)
     for i, t in enumerate(titres):
         for e in t["expressions"]:
@@ -144,6 +173,31 @@ def rejouer(titres, fichiers):
     dern = [None] * n_t
     debut = None
     pts = [dict() for _ in range(n_t)]
+    vus48 = {}                                   # (titre normalisé, site) -> heure du lot où il a été compté
+
+    def compter(texte, site, lot, hits, vus_lot):
+        g = groupe(site, lot)                    # 2/12 : un groupe de presse = un site
+        trouves = set()
+        for _, ids in auto.iter(texte):
+            trouves.update(ids)
+        for i in trouves:                        # une source compte une seule fois par quart d'heure
+            if (i, g) not in vus_lot:
+                vus_lot.add((i, g)); hits[i] += 1
+
+    def finir(lot, vol, hits, vus_lot):
+        if rss.get(lot):
+            t = datetime.strptime(lot, "%Y%m%d%H%M%S")
+            for texte, site in rss[lot]:
+                k = (texte, site)
+                if k in vus48 and t - vus48[k] < timedelta(hours=48):
+                    continue
+                vus48[k] = t; vol += 1
+                compter(texte, site, lot, hits, vus_lot)
+        if len(vus48) > 400000:                  # ménage : on oublie ce qui a plus de 48 h
+            t = datetime.strptime(lot, "%Y%m%d%H%M%S")
+            for k in [k for k, x in vus48.items() if t - x > timedelta(hours=48)]:
+                del vus48[k]
+        return lot, vol, hits
 
     def lots():
         lot, vol, hits, vus_lot = None, 0, None, set()
@@ -155,18 +209,15 @@ def rejouer(titres, fichiers):
                         continue
                     if p[0] != lot:
                         if lot is not None:
-                            yield lot, vol, hits
+                            yield finir(lot, vol, hits, vus_lot)
                         lot, vol, hits, vus_lot = p[0], 0, defaultdict(int), set()
                     vol += 1
-                    trouves = set()
-                    for _, ids in auto.iter(norm(p[3])):
-                        trouves.update(ids)
-                    g = groupe(p[1], p[0])       # 2/12 : un groupe de presse = un site
-                    for i in trouves:            # une source compte une seule fois par quart d'heure
-                        if (i, g) not in vus_lot:
-                            vus_lot.add((i, g)); hits[i] += 1
+                    texte = norm(p[3])
+                    if rss:
+                        vus48[(texte, p[1])] = datetime.strptime(p[0], "%Y%m%d%H%M%S")
+                    compter(texte, p[1], p[0], hits, vus_lot)
         if lot is not None:
-            yield lot, vol, hits
+            yield finir(lot, vol, hits, vus_lot)
 
     for lot, vol, hits in lots():
         t = datetime.strptime(lot, "%Y%m%d%H%M%S").replace(tzinfo=timezone.utc)
@@ -210,8 +261,13 @@ def courbes(mode):
     un_an = (date.today() - timedelta(days=366)).isoformat()
     fichiers = [c for c in fichiers if os.path.basename(c)[7:17] >= un_an]
     print(f"{len(fichiers)} jours de presse à rejouer")
+    # 4/12 (décision d'Eddy) : la veille RSS et les plans de site entrent aussi dans l'année, comme dans le jeu
+    os.makedirs("rss_annee", exist_ok=True)
+    gh("release", "download", "rss", "-p", "rss-*.tsv.gz", "-D", "rss_annee", "--clobber", check=False)
+    rss = charger_rss_annee("rss_annee", un_an)
+    print(f"Veille RSS : {sum(len(x) for x in rss.values())} articles sur {len(rss)} quarts d'heure")
     t0 = time.time()
-    res, debut = rejouer(titres, fichiers)
+    res, debut = rejouer(titres, fichiers, rss)
     print(f"Formule rejouée en {time.time() - t0:.0f} s depuis {debut}")
 
     # envoi : les points déjà présents dans Supabase gardent la priorité (completer_courbes)
