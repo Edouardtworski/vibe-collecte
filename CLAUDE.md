@@ -811,6 +811,11 @@ Après la bêta / à faire :
 - historique RSS sur 31 jours par les plans de sites (sitemaps), puis recalcul (section 6) ;
 - ligues et saisons (saison officielle de 3 semaines, ligues privées 1–8 semaines), classement par zone ;
 - chat général mieux modéré, puis un chat par ligue ;
+- **Durée des ligues — décisions du 4/12 au soir** (pas encore construit ; maquette cliquable https://claude.ai/artifact/LMVm1dDWVDuygX2vDwuZXS,
+  en attente de l'avis d'Eddy) : durée choisie à la création parmi **Week-end, 1 semaine, 1 mois, date libre** (8 semaines au plus) ;
+  **à la fin, la ligue s'arrête** (classement figé, champion ; l'organisateur peut relancer avec le même groupe et une nouvelle durée) ;
+  **toujours 5 bonus** par ligue, quelle que soit la durée. Proposé dans la maquette (à confirmer) : week-end créé du lundi au jeudi =
+  départ vendredi 18 h, fin dimanche 22 h ; on n'investit qu'à partir du départ ; rappel « plus que 2 h » et notification de fin.
 - **idée d'Eddy à garder en tête (4/12 au soir, rien de décidé)** : un mode de ligue **« mot exclusif »** où chaque mot ne peut être
   détenu que par **un seul joueur** de la ligue (premier arrivé, à la manière d'un « draft ») ; possible **option payante** de ligue
   (à trancher plus tard) ;
