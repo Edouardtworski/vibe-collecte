@@ -780,9 +780,13 @@ Saisons et ligues (décisions d'Eddy du 2/12 ; **saisons construites le 2/12** (
   notifications, règles) : découverte par une carte « Nouveau » en haut du Marché puis 3 écrans (tant qu'on n'est dans aucune ligue) ;
   le créateur est **organisateur** (renommer, retirer un membre, changer le code ; s'il part, le plus ancien membre prend sa place),
   50 joueurs au plus, chacun peut quitter ; **récap le lundi vers 8 h** (au lieu du dimanche soir) ; notifications : carte jouée contre
-  soi, ami qui rejoint, résultat du mois. En attente : emplacement (A onglet « Mes ligues » + rappel sur le Marché, B onglet seul,
-  C bouton « Ligues » dans la barre du bas) ; Eddy pense **retirer le chat général** et ne garder que les chats de ligue. Rien en ligne
-  avant validation des maquettes ; ensuite d'abord visible pour l'admin seul.
+  soi, ami qui rejoint, résultat du mois. **Emplacement : variante C** (« Classement » devient « Ligues » dans la barre du bas, la
+  saison officielle en tête de liste, général et palmarès dedans). **Chat général retiré** (décision d'Eddy du 4/12) : seuls les chats
+  de ligue restent (à faire avec la construction des ligues, pas avant). **Ligues à thème** : à la création, thème « toute l'actu » ou
+  une catégorie (Politique, Monde, Société, Économie, Tech, Sport, Culture) ; une ligue à thème a **toujours un portefeuille propre**
+  et on n'y achète que des mots de la catégorie (`titres.cat`) ; un mot qui change de catégorie reste détenu mais ne se rachète plus ;
+  « copier mon portefeuille général » ne reprend que les mots du thème. Rien en ligne avant validation des maquettes ; ensuite
+  d'abord visible pour l'admin seul.
 - Trophées par paliers (1er, top 3, top 10, top 50) ; **1 ordre minimum** pour être classé ; saison automatique (aucune inscription) ;
   **saison 0 = décembre 2026** classée sur le % de gain depuis le 1er décembre (décisions du 2/12, 8 h 50).
 
