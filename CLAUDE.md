@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 04/12/2026 (Bluesky en plus de Google pour 9 journaux ; cours tenus par la RSS si GDELT se tait ; secours Bing pour les médias lus via Google ; veille RSS dans l'historique d'un an ; entretien automatique de la base et prévision de place ; Admin : retirer n'importe quel mot ; tuiles Top / Flop vivantes ; Revue limitée à 2 éditions ; e-mails par Brevo ; version école : décisions et maquette ; adresse strillo.fr ; mots auto liés à la justice ou au terrorisme en attente ; groupes de presse comptés comme un seul site ; ajout d'un mot bien visible dans la recherche ; ajout automatique à 6 sites ; revente automatique à une date ; « Ça monte » réservé aux mots vus par ≥ 3 grands médias ; Paris Match, actu.fr et suppléments magazine passés en rang 3 ; achat programmé depuis l'écran d'achat ; Marché allégé + « premier pas » du nouveau joueur ; revue : onglets Lire / Écouter, journaux radio ; FLASH en retard ; bouton La Revue).
+Dernière mise à jour : 04/12/2026 (ligues : décisions du 4/12 et maquette v3 ; Bluesky en plus de Google pour 9 journaux ; cours tenus par la RSS si GDELT se tait ; secours Bing pour les médias lus via Google ; veille RSS dans l'historique d'un an ; entretien automatique de la base et prévision de place ; Admin : retirer n'importe quel mot ; tuiles Top / Flop vivantes ; Revue limitée à 2 éditions ; e-mails par Brevo ; version école : décisions et maquette ; adresse strillo.fr ; mots auto liés à la justice ou au terrorisme en attente ; groupes de presse comptés comme un seul site ; ajout d'un mot bien visible dans la recherche ; ajout automatique à 6 sites ; revente automatique à une date ; « Ça monte » réservé aux mots vus par ≥ 3 grands médias ; Paris Match, actu.fr et suppléments magazine passés en rang 3 ; achat programmé depuis l'écran d'achat ; Marché allégé + « premier pas » du nouveau joueur ; revue : onglets Lire / Écouter, journaux radio ; FLASH en retard ; bouton La Revue).
 
 ---
 
@@ -776,6 +776,13 @@ Saisons et ligues (décisions d'Eddy du 2/12 ; **saisons construites le 2/12** (
   visibles avec 24 h de retard** (option A : portefeuilles visibles = mots détenus + % de gain, sans montants ; Brouillard cache aussi
   le différé ; Espion = direct) ; **récap du dimanche soir** (notification) ; **petits titres** hebdo (Le Flair, Le Kamikaze, Le
   Prudent, La Girouette). Pas de « mot de la semaine ».
+- **Ligues — décisions du 4/12** (maquette v3, même adresse, parcours 0 à 7 : découvrir, créer, rejoindre, la ligue, investir,
+  notifications, règles) : découverte par une carte « Nouveau » en haut du Marché puis 3 écrans (tant qu'on n'est dans aucune ligue) ;
+  le créateur est **organisateur** (renommer, retirer un membre, changer le code ; s'il part, le plus ancien membre prend sa place),
+  50 joueurs au plus, chacun peut quitter ; **récap le lundi vers 8 h** (au lieu du dimanche soir) ; notifications : carte jouée contre
+  soi, ami qui rejoint, résultat du mois. En attente : emplacement (A onglet « Mes ligues » + rappel sur le Marché, B onglet seul,
+  C bouton « Ligues » dans la barre du bas) ; Eddy pense **retirer le chat général** et ne garder que les chats de ligue. Rien en ligne
+  avant validation des maquettes ; ensuite d'abord visible pour l'admin seul.
 - Trophées par paliers (1er, top 3, top 10, top 50) ; **1 ordre minimum** pour être classé ; saison automatique (aucune inscription) ;
   **saison 0 = décembre 2026** classée sur le % de gain depuis le 1er décembre (décisions du 2/12, 8 h 50).
 
