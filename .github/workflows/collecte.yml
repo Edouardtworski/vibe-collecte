@@ -148,6 +148,16 @@ jobs:
         run: |
           n=$(gh run list --workflow rss.yml --limit 10 --json status -q '[.[]|select(.status=="in_progress" or .status=="queued" or .status=="waiting")]|length')
           if [ "$n" = "0" ]; then gh workflow run rss.yml --ref main && echo "Veille RSS relancée"; else echo "Veille RSS en marche"; fi
+      # 4/12 : le planning GitHub saute parfois la sauvegarde de la nuit (3/12) → relancée si la dernière réussie a plus de 26 h
+      - name: Sauvegarde de la nuit faite
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          d=$(gh run list --workflow sauvegarde.yml --limit 20 --json conclusion,createdAt -q '[.[]|select(.conclusion=="success")][0].createdAt // "1970-01-01T00:00:00Z"')
+          n=$(gh run list --workflow sauvegarde.yml --limit 5 --json status -q '[.[]|select(.status=="in_progress" or .status=="queued" or .status=="waiting")]|length')
+          age=$(( ( $(date +%s) - $(date -d "$d" +%s) ) / 3600 ))
+          if [ "$age" -ge 26 ] && [ "$n" = "0" ]; then gh workflow run sauvegarde.yml --ref main && echo "Sauvegarde relancée ($age h)"; else echo "Sauvegarde : dernière il y a $age h"; fi
       # 3/12 : ne jamais publier une page dont les scripts ne démarrent pas (l'ancienne version reste en ligne)
       - name: Vérifier que la page démarre
         id: verif
