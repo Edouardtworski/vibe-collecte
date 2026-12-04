@@ -1,0 +1,14 @@
+name: STRILLO · Reprise de l'historique d'un an manquant (correction ponctuelle)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/reprise_courbes.py
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}

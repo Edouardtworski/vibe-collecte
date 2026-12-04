@@ -689,6 +689,11 @@ expliqué dans les règles « En pratique » ; « Ça retombe » inchangé) (Tou
   l'index (`gin_clean_pending_list('presse_recherche')`, `vacuum presse`).
   Même jour : les suggestions proposaient 49.3, A-40, WI-FI, AP HP, F-35 pour « handball » (noms cotés sans aucun mot de 3 lettres
   ou plus : tout « correspondait ») → il faut au moins un mot de ≥ 3 lettres.
+- **Historique d'un an manquant** (4/12, cas TÉLÉTHON : courbe « 1 AN » commençant au 30 octobre, +9 463 % affichés) :
+  117 mots créés le 29/11 (MACRON, LE PEN, LIDL…) étaient marqués `rattrape = true` sans avoir reçu l'année d'archive
+  (repéré par `etude-courbe.yml`). Correction `reprise-courbes.yml` / `scripts/reprise_courbes.py` (rejouable, ne touche que les
+  mots actifs sans aucun mois avant octobre 2026) : mois d'octobre au plancher effacé (sinon `completer_courbes` ne le complète
+  pas : il ne remplace que les mois à un point par heure), `rattrape = false` → la collecte refait leur année, 40 par passage.
 - **404 de GDELT mis en cache** (30/11, cause réelle du trou du 29-30/11) : `data.gdeltproject.org` est un cache
   Google qui garde jusqu'à 1 h un 404 obtenu avant la publication d'un fichier (un paramètre `?t=` n'y change rien).
   → `collecte.py` télécharge par l'API de stockage Google (`storage.googleapis.com/download/storage/v1/b/
