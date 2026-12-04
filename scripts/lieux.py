@@ -46,11 +46,14 @@ def texte_lignes(nom):
 
 def main():
     noms = set()
+    surs = set()        # pays, régions, départements, grandes villes (≥ 200 000 hab.) : gardés même si mot courant
 
-    def ajouter(x):
+    def ajouter(x, sur=False):
         n = norm(x or "")
         if len(n.strip()) >= 3:
             noms.add(n)
+            if sur:
+                surs.add(n)
 
     villes = 0
     for l in zip_lignes("cities15000.zip", "cities15000.txt"):
@@ -58,45 +61,45 @@ def main():
         if len(c) < 15 or int(c[14] or 0) < POP_MIN:
             continue
         villes += 1
-        ajouter(c[1]); ajouter(c[2])
+        grande = int(c[14] or 0) >= 200000
+        ajouter(c[1], grande); ajouter(c[2], grande)
         if int(c[14] or 0) >= 500000:              # grandes villes : noms dans d'autres langues (dont le français)
             for a in c[3].split(","):
                 if a and all(ord(ch) < 0x250 for ch in a):
-                    ajouter(a)
+                    ajouter(a, True)
     for l in texte_lignes("admin1CodesASCII.txt"):  # régions, États, provinces du monde
         c = l.split("\t")
         if len(c) >= 3:
-            ajouter(c[1]); ajouter(c[2])
+            ajouter(c[1], True); ajouter(c[2], True)
     for l in texte_lignes("admin2Codes.txt"):       # départements français seulement
         c = l.split("\t")
         if len(c) >= 3 and c[0].startswith("FR."):
-            ajouter(c[1]); ajouter(c[2])
+            ajouter(c[1], True); ajouter(c[2], True)
     for l in texte_lignes("countryInfo.txt"):
         if not l.startswith("#"):
             c = l.split("\t")
             if len(c) > 4:
-                ajouter(c[4])
+                ajouter(c[4], True)
     try:
         from babel import Locale
         for nom in Locale("fr").territories.values():
-            ajouter(nom)
+            ajouter(nom, True)
     except Exception as e:
         print("babel indisponible :", e)
     for x in FRANCAIS.replace("\n", " ").split(";"):
-        ajouter(x.strip())
+        ajouter(x.strip(), True)
 
-    # mots courants du français écartés (sauf noms écrits à la main ci-dessus)
-    a_la_main = {norm(x.strip()) for x in FRANCAIS.replace("\n", " ").split(";")}
+    # mots courants du français écartés, sauf pays, régions, départements, villes ≥ 200 000 hab. et noms écrits à la main
     try:
         from wordfreq import zipf_frequency
-        courants = {n for n in noms if n not in a_la_main and len(n.split()) == 1
+        courants = {n for n in noms if n not in surs and len(n.split()) == 1
                     and zipf_frequency(n.strip(), "fr") >= 3.8}
     except Exception as e:
         print("wordfreq indisponible :", e); courants = set()
     noms -= courants
     print(f"{villes} villes ≥ {POP_MIN} hab. · {len(noms)} noms gardés · {len(courants)} mots courants écartés")
     print("Écartés (extrait) :", ", ".join(sorted(x.strip() for x in courants)[:80]))
-    for essai in ("nebraska", "mazan", "tumbler ridge", "paris", "londres", "californie", "tours", "orange"):
+    for essai in ("nebraska", "paris", "berlin", "allemagne", "canada", "bordeaux", "amiens", "londres", "californie", "tours", "orange", "batman", "charlotte"):
         print(f"  {essai} : {'oui' if norm(essai) in noms else 'non'}")
 
     sb = Supabase(os.environ["SUPABASE_URL"].rstrip("/"), os.environ["SUPABASE_SERVICE_KEY"])
