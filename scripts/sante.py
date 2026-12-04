@@ -41,6 +41,13 @@ def main():
     a = age_min(sb, "/rest/v1/presse_lots?select=lot&order=lot.desc&limit=1", "lot")
     if a is not None and a > 60:
         alertes.append(("gdelt-retard", "critique", f"GDELT : aucun nouvel article depuis {a / 60:.1f} h. Les cours ne bougent plus."))
+    try:                                  # 4/12 : GDELT muet, cours tenus par la seule veille RSS (presse.py)
+        g = (sb.appel("GET", "/rest/v1/sante?select=donnees&source=eq.gdelt&order=le.desc&limit=1") or [{}])[0].get("donnees") or {}
+        if (g.get("gdelt_age_min") or 0) > 60:
+            alertes.append(("gdelt-muet", "attention", f"GDELT ne publie plus depuis {g['gdelt_age_min'] / 60:.1f} h : les cours avancent "
+                                                       "avec la seule veille RSS (secours). GDELT sera rattrapé à son retour."))
+    except Exception as e:
+        print("état GDELT illisible :", e)
     p = age_min(sb, "/rest/v1/sante?select=le&source=eq.gdelt&order=le.desc&limit=1", "le")
     if p is not None and p > 40:
         alertes.append(("collecte-arretee", "critique", f"La collecte ne tourne plus depuis {round(p)} min (cron-job.org ou GitHub)."))

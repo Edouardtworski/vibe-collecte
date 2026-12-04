@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 04/12/2026 (secours Bing pour les médias lus via Google ; veille RSS dans l'historique d'un an ; entretien automatique de la base et prévision de place ; Admin : retirer n'importe quel mot ; tuiles Top / Flop vivantes ; Revue limitée à 2 éditions ; e-mails par Brevo ; version école : décisions et maquette ; adresse strillo.fr ; mots auto liés à la justice ou au terrorisme en attente ; groupes de presse comptés comme un seul site ; ajout d'un mot bien visible dans la recherche ; ajout automatique à 6 sites ; revente automatique à une date ; « Ça monte » réservé aux mots vus par ≥ 3 grands médias ; Paris Match, actu.fr et suppléments magazine passés en rang 3 ; achat programmé depuis l'écran d'achat ; Marché allégé + « premier pas » du nouveau joueur ; revue : onglets Lire / Écouter, journaux radio ; FLASH en retard ; bouton La Revue).
+Dernière mise à jour : 04/12/2026 (cours tenus par la RSS si GDELT se tait ; secours Bing pour les médias lus via Google ; veille RSS dans l'historique d'un an ; entretien automatique de la base et prévision de place ; Admin : retirer n'importe quel mot ; tuiles Top / Flop vivantes ; Revue limitée à 2 éditions ; e-mails par Brevo ; version école : décisions et maquette ; adresse strillo.fr ; mots auto liés à la justice ou au terrorisme en attente ; groupes de presse comptés comme un seul site ; ajout d'un mot bien visible dans la recherche ; ajout automatique à 6 sites ; revente automatique à une date ; « Ça monte » réservé aux mots vus par ≥ 3 grands médias ; Paris Match, actu.fr et suppléments magazine passés en rang 3 ; achat programmé depuis l'écran d'achat ; Marché allégé + « premier pas » du nouveau joueur ; revue : onglets Lire / Écouter, journaux radio ; FLASH en retard ; bouton La Revue).
 
 ---
 
@@ -527,6 +527,12 @@ expliqué dans les règles « En pratique » ; « Ça retombe » inchangé) (Tou
   Site = domaine de l'adresse (comme GDELT). **Doublons** : un même couple (titre normalisé, site) n'est compté
   qu'une fois sur 48 h, quelle que soit la source (requête sur `presse` des 48 h). Les reprises d'une dépêche
   par des sites différents comptent toujours (décision « dépêches reprises : inchangées »).
+- **Secours sans GDELT** (4/12, décision d'Eddy : « continuer avec la RSS seule ») : si GDELT n'a rien publié depuis plus
+  d'une heure (`age_gdelt`, dernier lot plein de `lots.csv`), `presse.py` envoie les quarts d'heure terminés depuis 20 min avec
+  la seule veille RSS (96 au plus par passage) ; ils sont notés dans la ligne `sante` GDELT (`secours`). Quand GDELT les publie,
+  ils repartent comme des lots en retard (titres du quart d'heure effacés puis renvoyés GDELT + RSS, doublons retirés, tous les
+  mots recalculés) et sont notés `fusionnes`. `gdelt_age_min` dans la ligne de santé ; `sante.py` alerte (« GDELT ne publie
+  plus… ») au-delà d'une heure. Avant, les cours se figeaient pendant une panne de GDELT (cas du 29-30/11).
 - **Heure retenue d'un article RSS** (`moment_rss`) : heure de relevé, sauf s'il a été relevé plus de 30 min après sa
   publication (nouveau média, redémarrage de la veille, flux qui rattrape) → heure de publication. Évite les faux
   pics du « déversement » (incident du 30/11 : 1 500 articles d'un coup à l'ajout de 31 médias). Ces articles d'un

@@ -164,6 +164,33 @@ def main():
     en_retard = sorted(l for l in pleins if borne < l < depuis_cle and l not in presents) if depuis else []
     if en_retard:
         print(f"Lots en retard à rattraper : {len(en_retard)} ({en_retard[0]} … {en_retard[-1]})")
+    # 4/12 (décision d'Eddy) : SECOURS SANS GDELT. Si GDELT n'a rien publié depuis plus d'une heure, les quarts d'heure
+    # terminés depuis 20 min partent avec la seule veille RSS (les cours continuent de bouger). Ces quarts d'heure sont notés
+    # dans la ligne de santé (« secours ») ; quand GDELT les publie enfin, ils repartent comme des lots en retard : leurs
+    # titres RSS sont effacés puis renvoyés avec ceux de GDELT (doublons retirés), et tous les mots sont recalculés.
+    maintenant = datetime.now(timezone.utc)
+    dernier_gdelt = max(pleins) if pleins else None
+    age_gdelt = round((maintenant - datetime.strptime(dernier_gdelt, "%Y%m%d%H%M%S").replace(tzinfo=timezone.utc))
+                      .total_seconds() / 60) if dernier_gdelt else None
+    en_secours = set()
+    try:
+        trois_j = urllib.parse.quote((maintenant - timedelta(days=3)).isoformat())
+        notes = sb.appel("GET", f"/rest/v1/sante?select=donnees&source=eq.gdelt&le=gt.{trois_j}") or []
+        en_secours = set().union(*[set(n["donnees"].get("secours") or []) for n in notes]) \
+            - set().union(*[set(n["donnees"].get("fusionnes") or []) for n in notes])
+    except Exception as e:
+        print(f"Quarts d'heure de secours illisibles : {e}")
+    fusion = sorted(l for l in en_secours if l in pleins and l > borne)
+    if fusion:
+        print(f"GDELT est revenu : {len(fusion)} quart(s) d'heure de secours complétés ({fusion[0]} … {fusion[-1]})")
+        en_retard = sorted(set(en_retard) | set(fusion))
+    secours_neufs = []
+    if depuis and age_gdelt is not None and age_gdelt > 60:
+        q = datetime.strptime(max([depuis_cle] + sorted(lots_connus)[-1:]), "%Y%m%d%H%M%S").replace(tzinfo=timezone.utc) + timedelta(minutes=15)
+        while q + timedelta(minutes=35) <= maintenant and len(secours_neufs) < 96:
+            secours_neufs.append(q.strftime("%Y%m%d%H%M%S")); q += timedelta(minutes=15)
+        lots_connus |= set(secours_neufs)
+        print(f"GDELT muet depuis {age_gdelt} min : {len(secours_neufs)} quart(s) d'heure envoyés avec la seule veille RSS")
     retard = set(en_retard)
     premier_jour = min([depuis_cle] + en_retard)[:8]
 
@@ -286,7 +313,9 @@ def main():
     try:
         sb.appel("POST", "/rest/v1/sante", {"source": "gdelt", "donnees": {
             "lots_envoyes": len(nouveaux), "titres": n_lignes, "dernier_lot": iso(nouveaux[-1]) if nouveaux else depuis,
-            "duree_s": round(time.time() - t0)}}, prefer="return=minimal")
+            "duree_s": round(time.time() - t0), "gdelt_age_min": age_gdelt,
+            "secours": [l for l in secours_neufs if l in textes], "fusionnes": [l for l in fusion if l in textes]}},
+            prefer="return=minimal")
         sb.appel("POST", "/rest/v1/rpc/nettoyer_sante", {})
     except Exception as e:
         print(f"Santé non enregistrée : {e}")
