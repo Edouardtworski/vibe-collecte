@@ -16,6 +16,7 @@ Secrets requis : SUPABASE_URL, SUPABASE_SERVICE_KEY.
 import base64
 import json
 import os
+import re
 import sys
 import urllib.parse
 from datetime import datetime
@@ -65,6 +66,14 @@ def toutes(sb, chemin):
         if len(page) < 1000:
             return res
         k += 1000
+
+
+def monnaie(x):
+    """Textes des notifications : « 250 pts » → « 250 Ⓢ », « points » → « strilli » (décision d'Eddy du 4/12 au soir)."""
+    if not x:
+        return x
+    x = re.sub(r"(\d) pts\b", r"\1 Ⓢ", str(x))
+    return re.sub(r"\bpoints\b", "strilli", x)
 
 
 def revue_du_jour(sb):
@@ -239,6 +248,7 @@ def main():
     from pywebpush import webpush, WebPushException
     envoyees = 0
     for joueur, titre, t, texte, tag, page, *typ in messages:
+        t, texte = monnaie(t), monnaie(texte)   # 4/12 au soir : la monnaie du jeu = les strilli (Ⓢ)
         ligne = {"joueur": joueur, "titre": titre, "texte": texte}
         if typ:
             ligne["type"] = typ[0]

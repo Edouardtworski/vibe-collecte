@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 04/12/2026 (ligues entre amis — portefeuille de ligue en onglet du Portefeuille, même écran d'ordre et même présentation que le général, classement en 3 bulles et fil des amis à 24 h, « cartes » renommées « bonus », plus de palmarès dans les ligues, plus de copie du portefeuille général, durée au choix (week-end, semaine, mois, date libre), étapes 1 et 2 — cartes, récap du lundi, notifications —, visibles pour l'admin et 2 testeurs ; Bluesky en plus de Google pour 9 journaux ; cours tenus par la RSS si GDELT se tait ; secours Bing pour les médias lus via Google ; veille RSS dans l'historique d'un an ; entretien automatique de la base et prévision de place ; Admin : retirer n'importe quel mot ; tuiles Top / Flop vivantes ; Revue limitée à 2 éditions ; e-mails par Brevo ; version école : décisions et maquette ; adresse strillo.fr ; mots auto liés à la justice ou au terrorisme en attente ; groupes de presse comptés comme un seul site ; ajout d'un mot bien visible dans la recherche ; ajout automatique à 6 sites ; revente automatique à une date ; « Ça monte » réservé aux mots vus par ≥ 3 grands médias ; Paris Match, actu.fr et suppléments magazine passés en rang 3 ; achat programmé depuis l'écran d'achat ; Marché allégé + « premier pas » du nouveau joueur ; revue : onglets Lire / Écouter, journaux radio ; FLASH en retard ; bouton La Revue).
+Dernière mise à jour : 04/12/2026 (monnaie du jeu = les strilli Ⓢ ; ligues entre amis — portefeuille de ligue en onglet du Portefeuille, même écran d'ordre et même présentation que le général, classement en 3 bulles et fil des amis à 24 h, « cartes » renommées « bonus », plus de palmarès dans les ligues, plus de copie du portefeuille général, durée au choix (week-end, semaine, mois, date libre), étapes 1 et 2 — cartes, récap du lundi, notifications —, visibles pour l'admin et 2 testeurs ; Bluesky en plus de Google pour 9 journaux ; cours tenus par la RSS si GDELT se tait ; secours Bing pour les médias lus via Google ; veille RSS dans l'historique d'un an ; entretien automatique de la base et prévision de place ; Admin : retirer n'importe quel mot ; tuiles Top / Flop vivantes ; Revue limitée à 2 éditions ; e-mails par Brevo ; version école : décisions et maquette ; adresse strillo.fr ; mots auto liés à la justice ou au terrorisme en attente ; groupes de presse comptés comme un seul site ; ajout d'un mot bien visible dans la recherche ; ajout automatique à 6 sites ; revente automatique à une date ; « Ça monte » réservé aux mots vus par ≥ 3 grands médias ; Paris Match, actu.fr et suppléments magazine passés en rang 3 ; achat programmé depuis l'écran d'achat ; Marché allégé + « premier pas » du nouveau joueur ; revue : onglets Lire / Écouter, journaux radio ; FLASH en retard ; bouton La Revue).
 
 ---
 
@@ -33,7 +33,11 @@ Dernière mise à jour : 04/12/2026 (ligues entre amis — portefeuille de ligue
 - On **investit** des points ; le joueur a un **pseudo** (jamais « nom de trader ») ; jamais « mise », « miser », « pari », « parier », « cote » au sens pari.
 - Pas de « parts », pas de « frais », pas de « trader » / « trading ».
 - Les titres s'affichent **sans le signe $** (il existe en base : `$MACRON` ; l'écran montre `MACRON`).
-- Points jamais achetables ni revendables ; jamais de lot de valeur aux gagnants.
+- **La monnaie du jeu s'appelle les « strilli », symbole Ⓢ** (4/12 au soir, décision d'Eddy ; de l'italien *strillo* = cri, *strilloni* =
+  crieurs de journaux). À l'écran : « 10 000 Ⓢ » après un nombre, « strilli » dans les phrases (invariable : « tes strilli ») ; jamais
+  « pts » ni « points » pour la monnaie (« points » reste pour les points de pourcentage). Les textes venus de la base (erreurs,
+  notifications, annonces) sont convertis par `monnaie()` (page : `dire`, écran d'ordre ; `alertes.py` avant chaque envoi).
+- Strilli jamais achetables ni revendables ; jamais de lot de valeur aux gagnants.
 - Neutralité : pas de score de tonalité (positif/négatif) ; on cote l'attention médiatique.
 - Baseline : « Ne suivez plus l'actualité. Jouez-la. »
 
