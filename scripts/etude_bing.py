@@ -6,10 +6,11 @@ sys.path.insert(0, os.path.dirname(__file__))
 from rss import FLUX, BN, lire, items, vraie_adresse   # noqa: E402
 from presse import norm                                  # noqa: E402
 
+SEUL = os.environ.get("BSKY_SEUL")
 G24 = "https://news.google.com/rss/search?q=site:{d}+when:1d&hl=fr&gl=FR&ceid=FR:fr"
 print("RAPPORT-DEBUT")
 tot_b = tot_nouv = 0
-for m, us in FLUX.items():
+for m, us in ({} if SEUL else FLUX).items():
     for u in us:
         if not u.startswith("gn:"):
             continue
@@ -40,7 +41,11 @@ for m in BSKY:
     _, its, err = relever_bsky(m)
     if err:
         print(f"{m:26} KO {err}"); continue
-    g = items(lire(GN.format(d=[u for u in FLUX[m] if u.startswith('gn:')][0][3:])))
+    try:
+        g = items(lire(GN.format(d=[u for u in FLUX[m] if u.startswith('gn:')][0][3:])))
+    except Exception as e:
+        g = []; print(f"   Google KO {e}")
+    time.sleep(2)
     gt = {norm(re.sub(r"\s+-\s+[^-]{2,60}$", "", i["titre"])) for i in g}
     gd = {x.strip()[:60] for x in gt if len(x.strip()) >= 40}
     deja = sum(1 for i in its if norm(i["titre"]) in gt or norm(i["titre"]).strip()[:60] in gd)

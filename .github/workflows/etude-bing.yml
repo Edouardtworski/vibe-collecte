@@ -1,5 +1,11 @@
 name: STRILLO · Étude Bing contre Google Actualités (outil)
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      bsky_seul:
+        description: "oui = seulement le contrôle Bluesky"
+        required: false
+        default: ""
 permissions:
   contents: read
 jobs:
@@ -8,3 +14,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/etude_bing.py
+        env:
+          BSKY_SEUL: ${{ github.event.inputs.bsky_seul }}
