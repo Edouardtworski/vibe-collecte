@@ -1,13 +1,19 @@
-Femme Actuelle | https://www.femmeactuelle.fr/feeds/rss
-Femme Actuelle | https://www.femmeactuelle.fr/rss
-Femme Actuelle | https://feed.prismamediadigital.com/v1/fac/rss
-Ça m'intéresse | https://www.caminteresse.fr/feeds/rss
-Ça m'intéresse | https://feed.prismamediadigital.com/v1/cam/rss
-GEO | https://www.geo.fr/feeds/rss
-GEO | https://feed.prismamediadigital.com/v1/geo/rss
-Science & Vie | https://www.science-et-vie.com/feed
-Science & Vie | https://www.science-et-vie.com/rss.xml
-L'Internaute | https://www.linternaute.com/rss/
-L'Internaute | https://www.linternaute.com/actualite/rss/
-Journal des Femmes | https://www.journaldesfemmes.fr/rss/
-Journal des Femmes | https://www.journaldesfemmes.fr/people/rss/
+# 4/12 : secours de Google Actualités (Bing Actualités) et adresses directes à retester
+Les Échos (Bing) | https://www.bing.com/news/search?q=site%3Alesechos.fr&format=rss&setlang=fr-fr&cc=FR
+Le Point (Bing) | https://www.bing.com/news/search?q=site%3Alepoint.fr&format=rss&setlang=fr-fr&cc=FR
+RTL (Bing) | https://www.bing.com/news/search?q=site%3Artl.fr&format=rss&setlang=fr-fr&cc=FR
+La Voix du Nord (Bing) | https://www.bing.com/news/search?q=site%3Alavoixdunord.fr&format=rss&setlang=fr-fr&cc=FR
+Le Télégramme (Bing) | https://www.bing.com/news/search?q=site%3Aletelegramme.fr&format=rss&setlang=fr-fr&cc=FR
+La Provence (Bing) | https://www.bing.com/news/search?q=site%3Alaprovence.com&format=rss&setlang=fr-fr&cc=FR
+La Montagne (Bing) | https://www.bing.com/news/search?q=site%3Alamontagne.fr&format=rss&setlang=fr-fr&cc=FR
+Les Échos (direct) | https://services.lesechos.fr/rss/les-echos-une.xml
+Les Échos (syndication) | https://syndication.lesechos.fr/rss/rss_une.xml
+Le Point (direct) | https://www.lepoint.fr/rss.xml
+Le Point (24h) | https://www.lepoint.fr/24h-infos/rss.xml
+RTL (direct) | https://www.rtl.fr/actu/rss
+La Voix du Nord (direct) | https://www.lavoixdunord.fr/rss.xml
+Le Télégramme (direct) | https://www.letelegramme.fr/rss.xml
+La Provence (direct) | https://www.laprovence.com/rss/une.xml
+La Montagne (direct) | https://www.lamontagne.fr/rss.xml
+Les Inrocks (direct) | https://www.lesinrocks.com/feed/
+Google (témoin) | https://news.google.com/rss/search?q=site:lepoint.fr+when:2h&hl=fr&gl=FR&ceid=FR:fr
