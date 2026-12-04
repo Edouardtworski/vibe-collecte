@@ -222,6 +222,7 @@ absent chez GDELT depuis plus de 6 h) ; `0` ancien format, redemandé s'il a moi
 | 25 | `serie.sql` | `pointer()` sans plafond : +50 pts par jour joué, tout le temps (remplace la version de `correctifs.sql`) |
 | 26 | `achats.sql` | **achats programmés** (2/12) : table `achats_prog` (mode `cours` sens `sous`/`dessus` + seuil, ou `moment` + `quand` ; `expire` = 7 jours au plus et fin de la saison en cours ; statut `attente`/`fait`/`annule`/`expire`/`echec`) ; `reserve_achats(uid)` ; `investir_pour(uid, t, montant)` (même corps que `investir` de `correctifs.sql`, **à garder identique**) ; **`investir` redéfini** (refuse de dépenser les points réservés) ; `programmer_achat`, `annuler_achat` (joueur) ; `executer_achats_prog()` (serveur, appelé par `alertes.py`) |
 | 27 | `retrait.sql` | **retirer n'importe quel mot coté** (3/12, décision d'Eddy) : `admin_retirer_mot(q, noire, confirmer)` — sans `confirmer` = aperçu (détenteurs, valeur, achats programmés) ; avec : positions revendues au cours (`retirer_pour`), message `notifications.type = 'retire'` à chaque détenteur, achats programmés annulés, reventes auto et suivis effacés, `statut = 'refuse'` (expressions gardées) et, si `noire`, expressions en liste noire ; `mes_annonces` étendu à `retire` / `retire_envoye` (remplace la version de `sante.sql`) |
+| 28 | `index_presse.sql` | index trigramme de `presse` sans liste d'attente (`fastupdate = off`, 4/12, cas HANDBALL) ; `vacuum (analyze) presse` à lancer à part |
 | 10 | `familles.sql` | familles de mots (`variantes`, `familles`), synonymes admin (`admin_mot`, `admin_synonymes`), `recalculer_titre` ; contient une mise à jour ponctuelle des mots existants (rejouable sans effet : seuls les mots qui changent sont touchés) |
 | — | `lieux.sql` | correction ponctuelle **faite** le 2/12 (lieux sortis de la liste noire et de la file d'attente, cotés en sensible) — ne pas rejouer |
 | — | `reprise_trou.sql` | correction ponctuelle **faite** le 30/11 — ne jamais rejouer |
@@ -683,10 +684,9 @@ expliqué dans les règles « En pratique » ; « Ça retombe » inchangé) (Tou
   depuis le tableau de bord (accord d'Eddy).
 - **Coter un mot trop long à répondre** (4/12, cas HANDBALL : « canceling statement due to statement timeout ») : `coter` cherche
   aussi la variante « handballs » (`familles`) ; mesuré par `etude-coter.yml` : « handball » 1,4 s, « handballs » > 9 s (délai de
-  l'API dépassé), « handballeuse » 1,7 s — certaines formes rares passent par l'index trigramme et deviennent très lentes (table
-  `presse` ~316 000 lignes). Page : message clair (`traduire`). **Correction en base à faire** (PC d'Eddy) : mesurer avec
-  `explain analyze`, puis piste `alter function coter set enable_bitmapscan = off` (lecture complète ~1 s) et/ou nettoyage de
-  l'index (`gin_clean_pending_list('presse_recherche')`, `vacuum presse`).
+  l'API dépassé), « handballeuse » 1,7 s. Cause : la « liste d'attente » de l'index trigramme (`fastupdate`), relue en entier à
+  chaque recherche, et `presse` non nettoyée depuis le 2/12 (24 000 lignes mortes). Page : message clair (`traduire`). **Corrigé le
+  4/12 à 13 h** (`index_presse.sql` : `fastupdate = off`, liste vidée, puis `vacuum (analyze) presse`) : « handballs » 0,2 s.
   Même jour : les suggestions proposaient 49.3, A-40, WI-FI, AP HP, F-35 pour « handball » (noms cotés sans aucun mot de 3 lettres
   ou plus : tout « correspondait ») → il faut au moins un mot de ≥ 3 lettres.
 - **Historique d'un an manquant** (4/12, cas TÉLÉTHON : courbe « 1 AN » commençant au 30 octobre, +9 463 % affichés) :
