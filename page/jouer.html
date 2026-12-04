@@ -2585,7 +2585,7 @@ async function chargerLigues() {
   ligues = r.error ? [] : (r.data || []); moi.ligAcces = !ac.error && ac.data === true;
   const ok = liguesOk();
   const a = document.querySelector('nav.onglets a[data-o="ligue"]');
-  if (a) a.lastChild.textContent = ok ? 'Ligues' : 'Classement';
+  if (a) a.lastChild.textContent = 'Classement';   // 4/12 au soir (décision d'Eddy) : on garde « Classement » dans la barre du bas, plus clair que « Ligues »
   document.querySelectorAll('.n-chat').forEach(x => x.hidden = ok);          // 4/12 : pas de chat général avec les ligues, seulement les chats de ligue
   let pt = document.getElementById('lg-nav-pt');
   const nl = ligues.reduce((s, l) => s + Number(l.non_lus || 0), 0);

@@ -454,7 +454,7 @@ expliqué dans les règles « En pratique » ; « Ça retombe » inchangé) (Tou
   dès janvier 2027, remise à 10 000 le 1er. Règles expliquées dans « Comment sont calculés les cours » (section 4). Portefeuille
   masqué déjà offert à tous pendant la bêta (avantage du champion sans effet pour l'instant).
 - **Ligues entre amis — étape 1** (4/12, décisions d'Eddy, maquette v4 ; **visibles seulement pour l'admin et pour les membres
-  d'une ligue**, `liguesOk`) : « Classement » devient « Ligues » dans la barre du bas, onglet **Ligues** en tête du Classement (`vMesLigues` :
+  d'une ligue**, `liguesOk`) : la barre du bas garde « Classement » (elle affichait « Ligues » jusqu'au 4/12 au soir, décision d'Eddy : plus clair), onglet **Ligues** en tête du Classement (`vMesLigues` :
   mes ligues, Créer / Rejoindre ; la carte « Saison officielle » a été retirée le 4/12 au soir, la bulle « Général » y mène) ; carte « Nouveau » en haut du Marché pour l'admin sans ligue (`#m-ligues`,
   fermable, `strillo-lg-carte`) + 3 écrans (`decouvrirLigues`) ; création en volet (`creerLigue` : nom, emblème, thème ; **toujours un
   portefeuille propre à la ligue**, décision d'Eddy du 4/12 au soir) ; invitation (`inviterLigue` : code, lien `https://strillo.fr/jouer.html?ligue=CODE`, WhatsApp,
