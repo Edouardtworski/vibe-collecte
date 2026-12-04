@@ -71,6 +71,46 @@ def main():
     except Exception as e:
         print("taille de la base illisible :", e)
 
+    # 4/12 (cas HANDBALL) : vitesse d'une recherche rare dans la presse (normal < 0,5 s ; le délai de l'API est de 8 s)
+    import time
+    t0 = time.time()
+    try:
+        sb.appel("GET", "/rest/v1/presse?select=id&texte=like.*%20zqxwvy%20*&limit=1", essais=1)
+        lente = time.time() - t0
+    except Exception:
+        lente = time.time() - t0
+    print(f"Recherche test : {lente:.1f} s")
+    if lente > 3:
+        alertes.append(("base-lente", "attention", f"La base répond lentement : une recherche dans la presse a pris {lente:.0f} s "
+                                                   "(normal : moins d'une seconde). Coter un mot peut échouer."))
+    # 4/12 : une ligne « base » par jour (taille, grosses tables, ménage) et prévision de la place restante
+    try:
+        hier = datetime.fromtimestamp(datetime.now(timezone.utc).timestamp() - 20 * 3600, timezone.utc).isoformat().replace("+", "%2B")
+        if not sb.appel("GET", f"/rest/v1/sante?select=id&source=eq.base&le=gt.{hier}&limit=1"):
+            etat = sb.appel("POST", "/rest/v1/rpc/etat_base", {}) or {}
+            taille = int(etat.get("taille") or 0)
+            vieux = sb.appel("GET", "/rest/v1/sante?select=le,donnees&source=eq.base&order=le.asc&limit=1") or []
+            par_jour = jours = None
+            if vieux:
+                j = age_min_val(vieux[0]["le"]) / 1440
+                if j >= 1:
+                    par_jour = (taille - int(vieux[0]["donnees"].get("taille") or taille)) / j
+                    if par_jour > 0:
+                        jours = round((450 * 1024 * 1024 - taille) / par_jour)
+            d = {"taille": taille, "tables": etat.get("tables"), "lente": round(lente, 2), "par_jour": par_jour, "jours": jours}
+            sb.appel("POST", "/rest/v1/sante", {"source": "base", "donnees": d}, prefer="return=minimal")
+            print(f"Base : {taille / 1048576:.0f} Mo, {('+%.1f Mo/jour' % (par_jour / 1048576)) if par_jour else 'croissance inconnue'}, "
+                  f"{('pleine dans ~%d jours' % jours) if jours else ''}")
+            if jours is not None and jours < 30:
+                alertes.append(("base-croissance", "attention", f"Base : {taille / 1048576:.0f} Mo ; au rythme actuel elle atteindra "
+                                                                f"450 Mo (offre gratuite 500 Mo) dans environ {jours} jours."))
+            for t in etat.get("tables") or []:
+                if t["nom"] == "presse" and (t.get("perimees") or 0) > 60000:
+                    alertes.append(("presse-menage", "attention", f"Table presse : {t['perimees']} lignes périmées, ménage automatique "
+                                                                  "en retard (la base risque de ralentir)."))
+    except Exception as e:
+        print("état de la base illisible :", e)
+
     # pas deux fois la même alerte en 3 h
     recentes = sb.appel("GET", "/rest/v1/sante?select=donnees&source=eq.alerte&le=gt."
                         + datetime.fromtimestamp(datetime.now(timezone.utc).timestamp() - 3 * 3600, timezone.utc).isoformat().replace("+", "%2B")) or []

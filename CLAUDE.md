@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 03/12/2026 (Admin : retirer n'importe quel mot ; tuiles Top / Flop vivantes ; Revue limitée à 2 éditions ; e-mails par Brevo ; version école : décisions et maquette ; adresse strillo.fr ; mots auto liés à la justice ou au terrorisme en attente ; groupes de presse comptés comme un seul site ; ajout d'un mot bien visible dans la recherche ; ajout automatique à 6 sites ; revente automatique à une date ; « Ça monte » réservé aux mots vus par ≥ 3 grands médias ; Paris Match, actu.fr et suppléments magazine passés en rang 3 ; achat programmé depuis l'écran d'achat ; Marché allégé + « premier pas » du nouveau joueur ; revue : onglets Lire / Écouter, journaux radio ; FLASH en retard ; bouton La Revue).
+Dernière mise à jour : 04/12/2026 (entretien automatique de la base et prévision de place ; Admin : retirer n'importe quel mot ; tuiles Top / Flop vivantes ; Revue limitée à 2 éditions ; e-mails par Brevo ; version école : décisions et maquette ; adresse strillo.fr ; mots auto liés à la justice ou au terrorisme en attente ; groupes de presse comptés comme un seul site ; ajout d'un mot bien visible dans la recherche ; ajout automatique à 6 sites ; revente automatique à une date ; « Ça monte » réservé aux mots vus par ≥ 3 grands médias ; Paris Match, actu.fr et suppléments magazine passés en rang 3 ; achat programmé depuis l'écran d'achat ; Marché allégé + « premier pas » du nouveau joueur ; revue : onglets Lire / Écouter, journaux radio ; FLASH en retard ; bouton La Revue).
 
 ---
 
@@ -148,10 +148,13 @@ GitHub Actions rss.yml ── scripts/rss.py ── release « rss » (veille RS
   à 1-2 % chaque matin — GDELT en retard, articles de la veille relus au redémarrage de la veille RSS). Le 30/11 : **~16 %** seulement.
 - `scripts/sante.py` (après chaque collecte + `veille-sante.yml`, GitHub, à :11 et :41, indépendant de cron-job.org)
   alerte l'admin si : base > 400 Mo (`taille_base`, offre gratuite 500 Mo ; 225 Mo le 1/12) ; dernier quart d'heure GDELT > 60 min (critique) ; dernier passage de collecte > 40 min
-  (critique) ; < 7 quarts d'heure en 3 h ; veille RSS muette > 40 min ; **un média RSS en panne dans tous les relevés de la dernière heure** (3/12, décision d'Eddy : l'ancienne règle « ≥ 8 flux en panne dans le dernier relevé » sonnait pour des pannes passagères de 5 min). Même alerte pas
+  (critique) ; < 7 quarts d'heure en 3 h ; veille RSS muette > 40 min ; **un média RSS en panne dans tous les relevés de la dernière heure** (3/12, décision d'Eddy : l'ancienne règle « ≥ 8 flux en panne dans le dernier relevé » sonnait pour des pannes passagères de 5 min). **Base lente** (4/12) : chaque contrôle chronomètre une recherche
+  rare dans `presse` ; alerte au-delà de 3 s (normal < 0,5 s). **Place** (4/12) : une fois par jour, ligne `base` dans `sante` (taille,
+  grosses tables, lignes périmées, dernier ménage, vitesse) et prévision : croissance par jour depuis la plus ancienne ligne `base`
+  (14 jours gardés), alerte si 450 Mo seront atteints dans moins de 30 jours ; alerte si `presse` a plus de 60 000 lignes périmées. Même alerte pas
   répétée avant 3 h. Envoi : notification téléphone (si activée), bandeau dans le jeu (`mes_annonces`), écran Admin.
 - Écran Admin → « Santé de la collecte » : voyants, barres par heure sur 24 h (GDELT titres / RSS articles),
-  flux en panne, recoupement, alertes **des dernières 24 h**, les plus anciennes (jusqu'à 3 jours) derrière « Voir plus » (3/12, décision d'Eddy).
+  flux en panne, recoupement, **base de données** (taille, Mo par jour, jours restants, recherche test, ménage de la presse ; 4/12), alertes **des dernières 24 h**, les plus anciennes (jusqu'à 3 jours) derrière « Voir plus » (3/12, décision d'Eddy).
 
 ### 2.3 Secrets et réglages GitHub
 - Secrets : `SUPABASE_URL`, `SUPABASE_SERVICE_KEY` (posés par Eddy).
@@ -223,6 +226,7 @@ absent chez GDELT depuis plus de 6 h) ; `0` ancien format, redemandé s'il a moi
 | 26 | `achats.sql` | **achats programmés** (2/12) : table `achats_prog` (mode `cours` sens `sous`/`dessus` + seuil, ou `moment` + `quand` ; `expire` = 7 jours au plus et fin de la saison en cours ; statut `attente`/`fait`/`annule`/`expire`/`echec`) ; `reserve_achats(uid)` ; `investir_pour(uid, t, montant)` (même corps que `investir` de `correctifs.sql`, **à garder identique**) ; **`investir` redéfini** (refuse de dépenser les points réservés) ; `programmer_achat`, `annuler_achat` (joueur) ; `executer_achats_prog()` (serveur, appelé par `alertes.py`) |
 | 27 | `retrait.sql` | **retirer n'importe quel mot coté** (3/12, décision d'Eddy) : `admin_retirer_mot(q, noire, confirmer)` — sans `confirmer` = aperçu (détenteurs, valeur, achats programmés) ; avec : positions revendues au cours (`retirer_pour`), message `notifications.type = 'retire'` à chaque détenteur, achats programmés annulés, reventes auto et suivis effacés, `statut = 'refuse'` (expressions gardées) et, si `noire`, expressions en liste noire ; `mes_annonces` étendu à `retire` / `retire_envoye` (remplace la version de `sante.sql`) |
 | 28 | `index_presse.sql` | index trigramme de `presse` sans liste d'attente (`fastupdate = off`, 4/12, cas HANDBALL) ; `vacuum (analyze) presse` à lancer à part |
+| 29 | `entretien.sql` | **entretien automatique** (4/12) : ménage automatique plus fréquent (`autovacuum_*_scale_factor` 0,02 sur `presse`, 0,05 sur `titres`, `cours`, `courbes`) ; source `base` dans `sante` ; `etat_base()` (serveur : taille, 8 plus grosses tables, lignes périmées, dernier ménage) ; `admin_sante` renvoie aussi la dernière ligne `base` (remplace la version de `sante.sql`) |
 | 10 | `familles.sql` | familles de mots (`variantes`, `familles`), synonymes admin (`admin_mot`, `admin_synonymes`), `recalculer_titre` ; contient une mise à jour ponctuelle des mots existants (rejouable sans effet : seuls les mots qui changent sont touchés) |
 | — | `lieux.sql` | correction ponctuelle **faite** le 2/12 (lieux sortis de la liste noire et de la file d'attente, cotés en sensible) — ne pas rejouer |
 | — | `reprise_trou.sql` | correction ponctuelle **faite** le 30/11 — ne jamais rejouer |

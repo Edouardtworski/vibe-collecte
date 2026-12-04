@@ -2952,6 +2952,8 @@ async function vSante() {
     ${ligne(feu(mL, 35, 60), 'GDELT', `dernier quart d'heure reçu ${duree(mL)} · ${d.gdelt_lots_24h} / 96 quarts d'heure sur 24 h`)}
     ${ligne(feu(mP, 25, 40), 'Collecte (15 min)', `dernier passage ${duree(mP)}`)}
     ${ligne(feu(mR, 25, 40), 'Veille RSS', `dernier relevé ${duree(mR)} · ${pannes.length ? pannes.length + ' flux en panne : ' + esc(pannes.join(', ')) : 'tous les flux répondent'}`)}
+    ${d.base ? (() => { const b = d.base.d || {}, mo = x => Math.round(x / 1048576), pr = (b.tables || []).find(t => t.nom === 'presse') || {};
+        return ligne(b.lente > 3 || (b.jours != null && b.jours < 30) ? '🟠' : '🟢', 'Base de données', `${mo(b.taille)} Mo sur 500${b.par_jour ? ` · +${(b.par_jour / 1048576).toFixed(1).replace('.', ',')} Mo/jour` : ''}${b.jours ? ` · pleine dans ~${b.jours} jours` : ''} · recherche test ${String(b.lente).replace('.', ',')} s · presse : ${(pr.perimees || 0).toLocaleString('fr-FR')} lignes périmées, ménage ${pr.menage ? esc(ilya(pr.menage)) : 'inconnu'} (relevé ${esc(ilya(d.base.le))})`); })() : ''}
     ${rc ? ligne('📊', 'Ce que GDELT rate', `sur ${rc.rss} articles des grands médias (RSS), GDELT n'en a capté que ${rc.trouves}, soit ${rc.pct} %`) : ''}
     <h3 style="margin:14px 0 6px">PAR HEURE, SUR 24 H</h3>
     <div style="display:flex;gap:2px;align-items:flex-end">${barres}</div>
