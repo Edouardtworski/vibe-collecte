@@ -1292,6 +1292,7 @@ body.sombre .majb b{color:var(--lime)}
       <p style="margin:0;font-size:14px;line-height:1.6"><b>Un mot et sa famille :</b> un titre compte s'il contient le mot ou une variante proche (pluriel, « cryptographie » et « cryptographique »…), sans tenir compte des accents ni des majuscules. Certains mots ont aussi des synonymes ajoutés par l'équipe.</p>
       <p style="margin:0;font-size:14px;line-height:1.6"><b>De nouveaux mots chaque heure :</b> en plus des mots que vous cherchez, le jeu cote tout seul les noms et sujets qui montent dans la presse (cités par au moins 6 sites en 24 h, deux fois plus que d'habitude). Ils suivent les mêmes règles : pas de victimes, de drames ni de personnes privées. Un mot qui ne respecte pas ces règles peut être retiré du jeu ; si vous le détenez, votre position est revendue au cours du moment et un message vous prévient.</p>
       <p style="margin:0;font-size:14px;line-height:1.6"><b>Un mot encore inconnu de nos sources :</b> s'il est mis en attente faute d'articles, le jeu le cherche aussi sur Google Actualités. S'il y trouve de vrais articles récents (au moins 5, de 3 sites différents, hors drames), le mot s'ouvre tout seul et tu es prévenu. Google ne sert qu'à cette vérification, pas au calcul du cours.</p>
+      <p style="margin:0;font-size:14px;line-height:1.6"><b>Les lieux se jouent toujours :</b> un pays, une région ou une ville est un sujet, pas une personne. Même lié à un drame, il reste jouable, mais il n'est jamais mis en avant (ni FLASH, ni « Ça monte », ni bandeau, ni notification).</p>
       <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>La presse a de la mémoire :</b> un article compte à 100 % quand il sort, à 50 % au bout de 2 jours et demi, à 25 % au bout de 5 jours… Un buzz monte vite et retombe en pente douce, sans faux pics la nuit ni le week-end.</p>
     </div>
     <div class="bloc">
@@ -3590,7 +3591,7 @@ async function vAdmin() {
       <div style="font-size:12px;color:var(--gris)">${m.stats.articles} article(s) sur 30 jours · ${Math.round(m.stats.drame * 100)} % sur un drame · ${m.stats.sources} source(s) sur 7 jours</div>
       ${(m.exemples || []).length ? `<ul style="font-size:12.5px;margin:6px 0;padding-left:18px">${m.exemples.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
       <div class="g-att" data-g="${esc(m.titre)}" style="margin-top:6px;font-size:12.5px"></div>
-      <div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="btn violet petit" data-ok="${esc(m.titre)}">Valider</button><button type="button" class="btn contour petit" data-non="${esc(m.titre)}">Refuser (liste noire)</button><button type="button" class="btn contour petit" data-retirer="${esc(m.titre)}">Retirer</button></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"><button type="button" class="btn violet petit" data-ok="${esc(m.titre)}">Valider</button><button type="button" class="btn contour petit" data-lieu="${esc(m.titre)}">📍 C'est un lieu</button><button type="button" class="btn contour petit" data-non="${esc(m.titre)}">Refuser (liste noire)</button><button type="button" class="btn contour petit" data-retirer="${esc(m.titre)}">Retirer</button></div>
       <div style="margin-top:8px;font-size:12.5px"><span style="color:var(--gris)">Ou rattacher à un mot déjà coté :</span>
         ${(m.proches || []).map(p => `<button type="button" class="btn contour petit" style="margin:4px 4px 0 0" data-ratt="${esc(m.titre)}" data-cible="${esc(p)}">→ ${esc(nom(p))}</button>`).join('')}
         <div style="display:flex;gap:6px;margin-top:6px"><input style="flex:1;min-width:0;border:1px solid var(--trait);border-radius:12px;padding:9px 12px;font:inherit;font-size:13px" list="ad-liste-mots" placeholder="Autre mot coté…" data-ratt-champ="${esc(m.titre)}"><button type="button" class="btn violet petit" data-ratt-ok="${esc(m.titre)}">Rattacher</button></div></div>
@@ -3618,6 +3619,10 @@ async function vAdmin() {
     const v = $('ad-attente').querySelector(`[data-ratt-champ="${CSS.escape(b.dataset.rattOk)}"]`).value.trim().toUpperCase();
     const c = cotes.find(x => nom(x.titre).toUpperCase() === v);
     rattacher(b.dataset.rattOk, c && c.titre);
+  });
+  $('ad-attente').querySelectorAll('[data-lieu]').forEach(b => b.onclick = async () => {
+    const r = await sb.rpc('admin_lieu', {t: b.dataset.lieu});
+    dire(r.error ? r.error.message : 'Lieu coté en « sensible » : jouable, jamais mis en avant. Ce nom ne passera plus en attente.'); vAdmin(); if (!r.error) charger();
   });
   $('ad-attente').querySelectorAll('[data-ok],[data-non]').forEach(b => b.onclick = async () => {
     const ok = !!b.dataset.ok, r = await sb.rpc('valider_mot', {t: b.dataset.ok || b.dataset.non, ok});

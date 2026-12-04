@@ -1,0 +1,15 @@
+name: STRILLO · Liste des lieux (pays, régions, villes)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lieux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install babel wordfreq
+      - run: python3 scripts/lieux.py
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
