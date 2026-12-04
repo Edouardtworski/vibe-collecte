@@ -244,6 +244,24 @@ figure svg{display:block;width:100%;height:auto}
 
 /* Saisons (2/12) */
 .l-ong{display:flex;gap:6px;margin:4px 0 12px}
+/* ligues entre amis (4/12) */
+.lg-c{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;background:var(--blanc);border:1px solid var(--trait);border-radius:18px;padding:12px 14px;margin-bottom:8px}
+.lg-c .em{width:44px;height:44px;border-radius:14px;background:var(--soft,#F1EEE6);display:grid;place-items:center;font-size:22px;flex:0 0 auto}
+.lg-c.off{background:#191523;color:#F1EEF8;border:0}.lg-c.off .em{background:#2E2840}
+.lg-c .rg{font-family:var(--mono);font-weight:600;font-size:18px;text-align:right}
+.lg-pt{background:#CE2F4C;color:#fff;font:700 11px var(--texte);border-radius:999px;padding:1px 7px}
+.lg-lab{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--violet);margin:16px 2px 8px}
+.lg-ch{border:1.5px solid var(--trait);border-radius:16px;padding:11px 12px;margin-bottom:8px;background:var(--blanc);text-align:left;width:100%;font:inherit;color:inherit}
+.lg-ch[aria-pressed=true]{border-color:var(--violet);background:rgba(109,74,255,.07)}
+.lg-ch b{display:block}.lg-ch span{font-size:12.5px;color:var(--gris)}
+.lg-ch:disabled{opacity:.4}
+.lg-msg{max-width:80%;padding:8px 12px;border-radius:16px;margin:5px 0;font-size:14.5px;line-height:1.35;background:var(--blanc);border:1px solid var(--trait);word-wrap:break-word}
+.lg-msg.m{background:var(--violet);color:#fff;border-color:var(--violet);margin-left:auto}
+.lg-msg small{display:block;font-size:11px;opacity:.7;font-weight:700}
+.lg-sys{text-align:center;font-size:12.5px;color:var(--gris);margin:8px 0;background:var(--soft,#F1EEE6);border-radius:10px;padding:6px}
+.lg-code{font:700 24px var(--mono);letter-spacing:.2em;text-align:center;background:#F1EEE6;border-radius:14px;padding:12px;margin:6px 0}
+.lg-aussi{margin-top:14px;border:1.5px solid #4A4458;border-radius:16px;padding:12px 14px;color:#F1EEF8;font-size:13.5px}
+.lg-aussi label{display:flex;gap:10px;align-items:flex-start;margin-top:6px}.lg-aussi input{width:20px;height:20px;accent-color:#6D4AFF;flex:0 0 auto;margin-top:1px}
 .l-ong button{flex:1;border:1px solid var(--trait);background:var(--blanc);border-radius:999px;padding:8px 0;font:inherit;font-size:13px;font-weight:600;color:var(--encre)}
 .l-ong button[aria-selected="true"]{background:#191523;color:#fff;border-color:#191523}
 .sa-fin{display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -887,6 +905,7 @@ body.sombre .majb b{color:var(--lime)}
     <div class="z-carte">
       <div class="m-bravo" id="m-bravo" hidden>🎉 <span><b>Bravo, tu sais jouer !</b> Investis sur d'autres mots, et reviens chaque jour : +50 pts par jour joué.</span><button type="button" id="m-bravo-x" aria-label="Fermer">✕</button></div>
       <div class="pas" id="m-debut" hidden></div>
+      <div id="m-ligues"></div>
       <a href="#portefeuille" class="carte-noire m-compact" id="m-carte">
         <div><div class="etiq">MON PORTEFEUILLE</div><div class="gros" id="m-total">—</div></div>
         <div class="m-c-d"><div id="m-perf"></div><div id="m-rang"></div><div id="m-serie" style="color:#D9F24B"></div></div>
@@ -1025,6 +1044,7 @@ body.sombre .majb b{color:var(--lime)}
       <div id="o-sous" style="font-family:var(--mono);font-size:11px;color:var(--gris2);margin-top:10px"></div>
     </div>
     <div class="boite recap" style="margin-top:14px;padding:16px 20px" id="o-recap"></div>
+    <div class="lg-aussi" id="o-ligues" hidden></div>
     <div style="margin:14px 4px 0;display:flex;gap:10px;align-items:flex-start">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D9F24B" stroke-width="2" stroke-linecap="round" style="flex:0 0 auto;margin-top:1px" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><circle cx="12" cy="16.5" r="0.6" fill="#D9F24B"/></svg>
       <p id="o-pedago" style="margin:0;font-size:12.5px;line-height:1.5;color:var(--gris2)"></p>
@@ -1098,6 +1118,18 @@ body.sombre .majb b{color:var(--lime)}
     </button>
     <p id="l-note" style="font-size:12px;color:var(--gris);padding:14px 4px 0;line-height:1.5">Classement sur la valeur totale : points disponibles + ce que tu détiens, au prix auquel tu pourrais le revendre. Touche un joueur pour voir son portefeuille.</p>
     <div class="l-fiche" id="l-fiche"></div>
+  </section>
+
+  <!-- Ligues entre amis (4/12) : une ligue -->
+  <section class="ecran pad" id="e-lg" hidden>
+    <div class="tete" style="justify-content:flex-start;gap:10px">
+      <a href="#ligue" class="retour" aria-label="Retour aux ligues"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><polyline points="14,5 7,12 14,19"/></svg></a>
+      <span id="lg-emo" style="font-size:26px"></span>
+      <div style="flex:1 1 auto;min-width:0"><div id="lg-nom" style="font-family:var(--titre);font-weight:800;font-size:21px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></div><div class="sous" id="lg-info"></div></div>
+      <button type="button" class="retour" id="lg-reg" aria-label="Réglages de la ligue">⚙️</button>
+    </div>
+    <div class="l-ong" role="tablist" aria-label="Ligue"><button type="button" role="tab" data-lgv="classement">Classement</button><button type="button" role="tab" data-lgv="chat">Chat <span class="lg-pt" id="lg-nl" hidden></span></button><button type="button" role="tab" data-lgv="palmares">Palmarès</button></div>
+    <div id="lg-vue"></div>
   </section>
 
   <!-- 11 · Mon compte -->
@@ -1275,6 +1307,13 @@ body.sombre .majb b{color:var(--lime)}
       <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Saison 0 (décembre 2026)</b> : saison d'essai, classée sur le <b>% de gain depuis le 1er décembre</b>, en gardant son portefeuille ; tout le monde repart à 10 000 pts le 1er janvier.</p>
       <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Trophées</b> (gardés à vie) : 🥇 1er, 🥈 2e, 🥉 3e, 🏅 top 10, 🎖️ top 50. Pendant tout le mois suivant : titre sous le pseudo, pseudo et cadre photo dorés, argentés ou bronze pour le podium, cadre violet pour le top 10. Aucun lot de valeur.</p>
     </div>
+    <div class="bloc" id="r-ligues" hidden>
+      <h3>LES LIGUES ENTRE AMIS</h3>
+      <p style="margin:8px 0 0;font-size:14px;line-height:1.6">Une ligue est un <b>classement privé</b> entre joueurs qui se connaissent. On la crée dans <b>Ligues</b>, on invite par un lien (WhatsApp) ou un code ; on peut être dans plusieurs ligues, 50 joueurs au plus par ligue. Le créateur l'organise (renommer, changer le code, retirer un membre).</p>
+      <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Le portefeuille</b>, choisi à la création : <b>habituel</b> (la ligue compare les % de gain du mois de votre vrai portefeuille, comme la saison officielle) ou <b>propre à la ligue</b> (10 000 pts rien que pour elle, remis à 10 000 le 1er de chaque mois ; en rejoignant, on part de zéro ou on copie son portefeuille général ramené à 10 000 pts ; « Recopier » est possible une fois par semaine). Ce qu'on fait dans un portefeuille de ligue ne change ni les cours, ni le classement général.</p>
+      <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Les ligues à thème</b> (Politique, Monde, Société, Économie, Tech, Sport, Culture) ont toujours leur propre portefeuille et n'acceptent que des mots de leur catégorie. Si un mot change de catégorie, on le garde, mais on ne peut plus en racheter.</p>
+      <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Le classement</b> : au mois, sur le % de gain ; au moins 1 ordre dans le mois pour être classé. Le palmarès garde chaque mois. <b>Ce que voient tes amis</b> : tes mots et leur % de gain, avec 24 h de retard, jamais les montants.</p>
+    </div>
     <div class="bloc">
       <h3>EN PRATIQUE</h3>
       <ul class="regles" style="padding-left:18px;margin:0">
@@ -1330,7 +1369,7 @@ const nom = t => String(t).replace(/^\$/, '');          // le $ reste dans la ba
 const norm = s => ' ' + s.toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
 const DEPART = 10000;
 const ECRANS_SOMBRES = ['connexion', 'ordre', 'confirm', 'config'];
-const ECRANS_NAV = ['marche', 'revue', 'ordre', 'confirm', 'chat', 'recherche', 'titre', 'portefeuille', 'ligue', 'compte', 'calcul', 'joueur', 'admin'];
+const ECRANS_NAV = ['marche', 'revue', 'ordre', 'confirm', 'chat', 'recherche', 'titre', 'portefeuille', 'ligue', 'lg', 'compte', 'calcul', 'joueur', 'admin'];
 
 let periode = '24h', categorie = 'tout', vue = 'plus';
 try { categorie = localStorage.getItem('strillo-cat') || 'tout'; } catch (e) {}
@@ -1361,7 +1400,7 @@ function afficher() {
   document.body.classList.toggle('sombre', ECRANS_SOMBRES.includes(e));
   const nav = !!moi && ECRANS_NAV.includes(e);
   $('nav').hidden = !nav; document.body.classList.toggle('sans-nav', !nav);
-  const onglet = e === 'recherche' || e === 'titre' || e === 'ordre' || e === 'confirm' ? 'marche' : e === 'joueur' ? 'ligue' : e === 'calcul' || e === 'admin' ? 'compte' : e;
+  const onglet = e === 'recherche' || e === 'titre' || e === 'ordre' || e === 'confirm' ? 'marche' : e === 'joueur' || e === 'lg' ? 'ligue' : e === 'calcul' || e === 'admin' ? 'compte' : e;
   document.querySelectorAll('nav.onglets a').forEach(a => a.setAttribute('aria-current', a.dataset.o === onglet ? 'page' : 'false'));
   $('bande').hidden = !moi; $('majb').hidden = !moi || e === 'marche';   // Marché : petit compte à rebours à côté du logo (2/12) if (moi) requestAnimationFrame(ajusterBande);
   document.body.classList.toggle('rv-calme', e === 'revue');   // revue : pas de bandeau des cours ni de FLASH (ton journal)
@@ -1369,7 +1408,7 @@ function afficher() {
   if (afficher.dernier !== e) window.scrollTo(0, 0);
   afficher.dernier = e;
   if (moi) { document.body.classList.toggle('avec-cote', LARGE.matches && ECRANS_COTE.includes(e)); majOngletFil(); majLigueLarge(e); }
-  ({marche: vMarche, revue: vRevue, chat: chargerChat, recherche: vRecherche, titre: vTitre, ordre: vOrdre, confirm: vConfirm, portefeuille: vPorte, ligue: vLigue, compte: vCompte, joueur: vJoueur, admin: vAdmin}[e] || (() => {}))();
+  ({marche: vMarche, revue: vRevue, chat: chargerChat, recherche: vRecherche, titre: vTitre, ordre: vOrdre, confirm: vConfirm, portefeuille: vPorte, ligue: vLigue, lg: vLg, compte: vCompte, joueur: vJoueur, admin: vAdmin}[e] || (() => {}))();
 }
 
 // ───── Connexion ─────
@@ -1466,7 +1505,7 @@ async function charger() {
   if (ecranCourant() !== 'ordre' || !afficher.dernier) afficher();       // ne pas effacer un montant en cours de saisie
   majFlash(); verifierGong(); pointerJour();
   chargerDistinctions().then(() => { if (ecranCourant() === 'ligue') vLigue(); });
-  verifierBilan();
+  verifierBilan(); chargerLigues();
 }
 
 // ───── Série de jours joués (bonus versé une fois par jour) ─────
@@ -1922,7 +1961,7 @@ function revueReglages() {
 const M1040 = matchMedia('(min-width:1040px)');
 let plusLoin = false, filtreOuvert = false, saisonRang = null;
 async function vMarche() {
-  majTendances(); majPointRevue();
+  majTendances(); majPointRevue(); majCarteLigues();
   const ep = etapePas(); majPas(ep);
   $('m-total').textContent = fmt(moi.total) + ' pts';
   const g = moi.total / DEPART - 1; $('m-perf').textContent = pct(g); $('m-perf').style.color = g >= 0 ? 'var(--lime)' : 'var(--down2)';
@@ -2400,6 +2439,7 @@ function majOrdre() {
   const cta = $('o-cta'); cta.className = 'btn ' + (achat ? 'violet' : 'lime');
   cta.textContent = (achat ? "Confirmer l'achat · " : 'Confirmer la vente · ') + fmt(montant) + ' pts';
   cta.disabled = montant < 10;
+  majAussi();
 }
 $('o-montant').oninput = () => majOrdre();
 $('o-a').onclick = () => { sens = 'achat'; montant = null; vOrdre(); };
@@ -2412,6 +2452,7 @@ $('o-cta').onclick = async () => {
   $('o-cta').disabled = false;
   if (r.error) { $('o-msg').textContent = r.error.message; $('o-msg').hidden = false; return; }
   annoncerBadges(r.data.badges);
+  if (achat) acheterAussi(sel, r.data.montant);
   derniere = {achat, titre: sel, montant: r.data.montant, prix: r.data.prix, investi: achat ? null : p.investi * (tout ? 1 : montant / p.valeur), prixAchat: achat ? null : prixMoyen(sel)};
   montant = null; location.hash = 'confirm'; await charger();
 };
@@ -2505,6 +2546,289 @@ function investirVite(t) {
   };
   fond.onclick = e => { if (e.target === fond) fond.remove(); };
   peindre(); document.body.appendChild(fond);
+}
+
+// ───── Ligues entre amis (4/12, maquette v4) — étape 1 : visibles pour l'admin et pour les membres d'une ligue ─────
+// création (thème, portefeuille), invitation par lien ?ligue=CODE, classement du mois, portefeuilles des amis en différé,
+// portefeuille de ligue, chat de ligue, palmarès. Étape 2 : cartes bonus/malus, récap du lundi, notifications.
+let ligues = [], ligueSel = null, lgVue = 'classement', lgDet = null, lgMinute = null;
+const THEMES_L = [[null, '🌍 Toute l’actu'], ['politique', '🏛️ Politique'], ['monde', '🌐 Monde'], ['société', '👥 Société'], ['entreprises', '💶 Économie'], ['tech', '💻 Tech'], ['sport', '⚽ Sport'], ['culture', '🎬 Culture']];
+const themeNom = th => (THEMES_L.find(x => x[0] === th) || [null, ''])[1];
+const liguesOk = () => !!moi && (moi.admin || ligues.length > 0);
+try { const q = new URLSearchParams(location.search).get('ligue'); if (q) { sessionStorage.setItem('strillo-ligue-code', q); history.replaceState(null, '', location.pathname + location.hash); } } catch (e) {}
+async function chargerLigues() {
+  const r = await sb.rpc('mes_ligues');
+  ligues = r.error ? [] : (r.data || []);
+  const ok = liguesOk();
+  const a = document.querySelector('nav.onglets a[data-o="ligue"]');
+  if (a) a.lastChild.textContent = ok ? 'Ligues' : 'Classement';
+  document.querySelectorAll('.n-chat').forEach(x => x.hidden = ok);          // 4/12 : pas de chat général avec les ligues, seulement les chats de ligue
+  let pt = document.getElementById('lg-nav-pt');
+  const nl = ligues.reduce((s, l) => s + Number(l.non_lus || 0), 0);
+  if (a && !pt) { pt = document.createElement('span'); pt.id = 'lg-nav-pt'; pt.className = 'n-pas'; a.prepend(pt); }
+  if (pt) { pt.hidden = !nl; pt.textContent = nl > 9 ? '9+' : nl; }
+  $('r-ligues').hidden = !ok;
+  majCarteLigues();
+  let code = null; try { code = sessionStorage.getItem('strillo-ligue-code'); } catch (e) {}
+  if (code) { try { sessionStorage.removeItem('strillo-ligue-code'); } catch (e) {} rejoindreLigue(code); }
+}
+function majCarteLigues() {
+  const z = $('m-ligues'); if (!z) return;
+  let ferme = false; try { ferme = localStorage.getItem('strillo-lg-carte') === 'x'; } catch (e) {}
+  z.innerHTML = moi?.admin && !ligues.length && !ferme ? `<div class="carte-noire" style="background:linear-gradient(135deg,#6D4AFF,#3B1FB8);margin-bottom:10px;position:relative">
+    <button type="button" id="lg-cx" aria-label="Fermer" style="position:absolute;top:10px;right:12px;background:none;border:0;color:#DCD4FF;font-size:16px">✕</button>
+    <span class="puce">NOUVEAU</span><div style="font-weight:800;font-size:19px;margin-top:8px">👥 Joue l'actu entre amis</div>
+    <div style="font-size:13px;color:#DCD4FF;margin-top:4px;line-height:1.45">Crée ta ligue, invite ta famille ou tes collègues sur WhatsApp, et voyez qui a le meilleur flair ce mois-ci.</div>
+    <button type="button" class="btn" id="lg-decouvrir" style="background:var(--lime);color:#191523;margin-top:12px;min-height:44px">Découvrir les ligues</button></div>` : '';
+  const x = $('lg-cx'); if (x) x.onclick = () => { try { localStorage.setItem('strillo-lg-carte', 'x'); } catch (e) {} majCarteLigues(); };
+  const d = $('lg-decouvrir'); if (d) d.onclick = decouvrirLigues;
+}
+function feuille(html, large) {
+  const f = document.createElement('div'); f.className = 'feuille-v';
+  f.innerHTML = `<div class="f${large ? ' pa' : ''}" role="dialog"><div class="poi"></div>${html}</div>`;
+  f.onclick = e => { if (e.target === f) f.remove(); };
+  document.body.appendChild(f); return f;
+}
+function decouvrirLigues() {
+  const S = [['👥', 'Ton cercle, ton classement', "Une ligue, c'est un classement rien qu'entre vous : famille, amis, collègues. Le jeu reste le même, les mots et les cours aussi."],
+             ['📅', 'Un mois, un champion', "Chaque mois, le meilleur % de gain de la ligue est sacré champion, et le palmarès garde tout."],
+             ['🎯', 'Ton portefeuille, ou un portefeuille de ligue', "Comparez vos vrais portefeuilles, ou repartez à 10 000 pts rien que pour la ligue, sur toute l'actu ou un seul thème (Sport, Culture, Politique…)."]];
+  let i = 0; const f = feuille('');
+  const peindre = () => { const [g, t, p] = S[i], der = i === S.length - 1;
+    f.querySelector('.f').innerHTML = `<div class="poi"></div><div style="text-align:center;padding:10px 4px 0"><div style="font-size:56px">${g}</div><h4 style="margin:10px 0 6px">${t}</h4><div class="s" style="font-size:14px;line-height:1.5">${p}</div>
+      <div style="display:flex;gap:6px;justify-content:center;margin:14px 0">${S.map((_, k) => `<span style="width:${k === i ? 22 : 8}px;height:8px;border-radius:4px;background:${k === i ? 'var(--violet)' : 'var(--trait)'}"></span>`).join('')}</div></div>
+      ${der ? `<button type="button" class="btn violet" data-a="creer">Créer ma ligue</button><button type="button" class="btn contour" data-a="code" style="margin-top:8px">J'ai reçu un code</button>` : `<button type="button" class="btn violet" data-a="suite">Suivant</button>`}`;
+    f.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { const a = b.dataset.a; if (a === 'suite') { i++; peindre(); } else { f.remove(); a === 'creer' ? creerLigue() : rejoindreLigue(''); } }); };
+  peindre();
+}
+// onglet « Ligues » de l'écran Classement : la saison officielle en tête, puis mes ligues
+function vMesLigues() {
+  $('l-info').textContent = 'Ta saison et tes classements entre amis';
+  const sr = saisonRang;
+  $('l-vue').innerHTML = `<button type="button" class="lg-c off" id="lg-off"><span class="em">🌍</span><span style="flex:1 1 auto;min-width:0"><b style="display:block">Saison officielle · ${esc(moisDe(new Date().toISOString().slice(0, 7)))}</b><span style="font-size:12.5px;color:#C9C3D6">tous les joueurs · général et palmarès dedans</span></span><span class="rg">${sr?.rang ? sr.rang + '<sup>e</sup>' : '—'}</span></button>
+    <div class="lg-lab">MES LIGUES</div>
+    ${ligues.map(l => `<button type="button" class="lg-c" data-lg="${l.id}"><span class="em">${esc(l.emo)}</span><span style="flex:1 1 auto;min-width:0"><b style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(l.nom)}</b><span style="font-size:12.5px;color:var(--gris)">${l.membres} joueur${l.membres > 1 ? 's' : ''} · ${l.theme ? esc(themeNom(l.theme).slice(3)) + ' · ' : ''}${l.porte === 'commun' ? 'ton portefeuille' : 'portefeuille de ligue'}</span></span>${l.non_lus ? `<span class="lg-pt">${l.non_lus}</span>` : ''}<span class="rg">${l.rang ? l.rang + '<sup>e</sup>' : '—'}</span></button>`).join('') || '<div class="vide">Pas encore de ligue. Crée la tienne et invite tes proches.</div>'}
+    <button type="button" class="btn violet" id="lg-creer" style="margin-top:6px">＋ Créer une ligue</button>
+    <button type="button" class="btn contour" id="lg-rej" style="margin-top:8px">Rejoindre avec un code</button>
+    <p style="font-size:12px;color:var(--gris);padding:12px 4px 0;line-height:1.5;margin:0">Une ligue = un classement du mois entre vous, avec son chat et son palmarès. Règles : Mon compte › Comment sont calculés les cours.</p>`;
+  $('lg-off').onclick = () => { lVue = 'saison'; vLigue(); };
+  $('lg-creer').onclick = () => creerLigue(); $('lg-rej').onclick = () => rejoindreLigue('');
+  document.querySelectorAll('[data-lg]').forEach(b => b.onclick = () => ouvrirLigue(Number(b.dataset.lg)));
+}
+function creerLigue() {
+  const c = {nom: '', emo: '🏆', theme: null, porte: 'commun'};
+  const f = feuille('', true);
+  const peindre = () => {
+    f.querySelector('.f').innerHTML = `<div class="poi"></div><h4>Nouvelle ligue</h4>
+      <div class="lg-lab">NOM</div><input id="lgc-nom" maxlength="30" placeholder="ex. Les copains du lycée" value="${esc(c.nom)}" style="width:100%;box-sizing:border-box">
+      <div class="lg-lab">EMBLÈME</div><div class="pu">${['🏆','🏠','💼','⚽','🍻','🎓','🔥','🦁','🎬','🏛️'].map(x => `<button type="button" data-emo="${x}" aria-pressed="${c.emo === x}" style="font-size:18px">${x}</button>`).join('')}</div>
+      <div class="lg-lab">THÈME · NE CHANGE PLUS ENSUITE</div><div class="pu">${THEMES_L.map(([k, t]) => `<button type="button" data-th="${k ?? ''}" aria-pressed="${c.theme === k}" style="font-family:var(--texte)">${t}</button>`).join('')}</div>
+      ${c.theme ? `<div class="s" style="margin:8px 0 0">Ligue ${esc(themeNom(c.theme).slice(3))} : on n'y investit que sur des mots de cette catégorie, avec un portefeuille propre à la ligue.</div>` : ''}
+      <div class="lg-lab">PORTEFEUILLE · NE CHANGE PLUS ENSUITE</div>
+      <button type="button" class="lg-ch" data-po="commun" aria-pressed="${c.porte === 'commun'}" ${c.theme ? 'disabled' : ''}><b>👛 Mon portefeuille habituel</b><span>Le plus simple : la ligue compare vos % de gain du mois.</span></button>
+      <button type="button" class="lg-ch" data-po="ligue" aria-pressed="${c.porte === 'ligue'}"><b>🎯 Un portefeuille propre à la ligue</b><span>10 000 pts rien que pour cette ligue, remis à 10 000 le 1er de chaque mois. Ne touche pas le classement général.</span></button>
+      <p class="s" id="lgc-err" style="color:var(--down)"></p>
+      <button type="button" class="btn violet" id="lgc-ok">Créer la ligue</button>`;
+    const n = f.querySelector('#lgc-nom'); n.oninput = () => c.nom = n.value;
+    f.querySelectorAll('[data-emo]').forEach(b => b.onclick = () => { c.emo = b.dataset.emo; peindre(); });
+    f.querySelectorAll('[data-th]').forEach(b => b.onclick = () => { c.theme = b.dataset.th || null; if (c.theme) c.porte = 'ligue'; peindre(); });
+    f.querySelectorAll('[data-po]').forEach(b => b.onclick = () => { c.porte = b.dataset.po; peindre(); });
+    f.querySelector('#lgc-ok').onclick = async () => {
+      const r = await sb.rpc('creer_ligue', {p_nom: c.nom, p_emo: c.emo, p_theme: c.theme, p_porte: c.porte});
+      if (r.error) return f.querySelector('#lgc-err').textContent = r.error.message;
+      f.remove(); await chargerLigues(); inviterLigue({id: r.data.id, nom: c.nom, emo: c.emo, code: r.data.code});
+    };
+  };
+  peindre();
+}
+const lienLigue = code => `https://strillo.fr/jouer.html?ligue=${code}`;
+const codeLisible = code => String(code).slice(0, 3) + '-' + String(code).slice(3);
+function inviterLigue(l) {
+  const texte = `Rejoins ma ligue « ${l.nom} » sur STRILLO ! On joue l'actu entre nous ce mois-ci 👉 ${lienLigue(l.code)}`;
+  const f = feuille(`<h4>${esc(l.emo)} Invite tes amis</h4><div class="s">Ils touchent le lien, créent leur compte s'il le faut, et arrivent dans « ${esc(l.nom)} ».</div>
+    <div class="lg-code">${codeLisible(l.code)}</div>
+    <a class="btn" style="background:#25D366;color:#fff;text-decoration:none" href="https://wa.me/?text=${encodeURIComponent(texte)}" target="_blank" rel="noopener">Envoyer le lien sur WhatsApp</a>
+    <button type="button" class="btn contour" id="lgi-cop" style="margin-top:8px">Copier le lien</button>
+    <button type="button" class="lien" id="lgi-ok" style="display:block;margin:6px auto 0">Voir la ligue</button>`);
+  f.querySelector('#lgi-cop').onclick = async () => { try { await navigator.clipboard.writeText(texte); dire('Lien copié : colle-le dans un message.'); } catch (e) { dire(lienLigue(l.code)); } };
+  f.querySelector('#lgi-ok').onclick = () => { f.remove(); ouvrirLigue(l.id); };
+}
+async function rejoindreLigue(code) {
+  const f = feuille('');
+  let ap = null, copie = true;
+  const peindre = (err) => {
+    f.querySelector('.f').innerHTML = `<div class="poi"></div>` + (!ap
+      ? `<h4>Rejoindre une ligue</h4><div class="s">Tape le code reçu (le plus souvent, il suffit de toucher le lien reçu sur WhatsApp).</div>
+         <input id="lgr-code" value="${esc(code)}" placeholder="ex. K7Q-42X" style="width:100%;box-sizing:border-box;text-align:center;letter-spacing:.2em;font-family:var(--mono);text-transform:uppercase">
+         <p class="s" style="color:var(--down)">${esc(err || '')}</p><button type="button" class="btn violet" id="lgr-ok">Continuer</button>`
+      : `<div style="text-align:center"><div style="font-size:44px">${esc(ap.emo)}</div><div class="s" style="margin:0">${esc(ap.organisateur || '')} t'invite dans</div><h4>${esc(ap.nom)}</h4>
+         <div class="s">${ap.membres} joueur${ap.membres > 1 ? 's' : ''}${ap.theme ? ' · thème ' + esc(themeNom(ap.theme).slice(3)) : ''} · ${ap.porte === 'commun' ? 'ton portefeuille habituel' : 'portefeuille propre à la ligue'}</div></div>
+         ${ap.porte === 'ligue' && !ap.deja ? `<div class="lg-lab">COMMENT TU COMMENCES ?</div>
+           <button type="button" class="lg-ch" data-cp="1" aria-pressed="${copie}"><b>📋 Copier mon portefeuille général</b><span>Mêmes mots${ap.theme ? ' (du thème seulement)' : ''}, mêmes proportions, ramenés à 10 000 pts. Ensuite, les deux vivent leur vie.</span></button>
+           <button type="button" class="lg-ch" data-cp="0" aria-pressed="${!copie}"><b>🆕 Partir de zéro</b><span>10 000 pts à placer comme tu veux.</span></button>` : ''}
+         <p class="s" style="color:var(--down)">${esc(err || '')}</p>
+         <button type="button" class="btn violet" id="lgr-ok">${ap.deja ? 'Ouvrir la ligue' : 'Entrer dans la ligue'}</button>`);
+    f.querySelectorAll('[data-cp]').forEach(b => b.onclick = () => { copie = b.dataset.cp === '1'; peindre(); });
+    f.querySelector('#lgr-ok').onclick = async () => {
+      if (!ap) {
+        code = f.querySelector('#lgr-code').value;
+        const r = await sb.rpc('apercu_ligue', {p_code: code});
+        if (r.error || !r.data) return peindre('Code inconnu : vérifie-le auprès de ton ami.');
+        ap = r.data; return peindre();
+      }
+      if (ap.deja) { f.remove(); return ouvrirLigue(ap.id); }
+      const r = await sb.rpc('rejoindre_ligue', {p_code: code, p_copie: copie});
+      if (r.error) return peindre(r.error.message);
+      f.remove(); await chargerLigues(); dire(`👋 Bienvenue dans ${ap.nom} !`); ouvrirLigue(r.data);
+    };
+  };
+  if (code) { const r = await sb.rpc('apercu_ligue', {p_code: code}); if (!r.error && r.data) ap = r.data; }
+  peindre(code && !ap ? 'Ce lien d\'invitation ne marche plus : demande un nouveau code.' : '');
+}
+function ouvrirLigue(id) { ligueSel = id; lgVue = 'classement'; lgDet = null; aller('lg'); }
+document.querySelectorAll('[data-lgv]').forEach(b => b.onclick = () => { lgVue = b.dataset.lgv; vLg(); });
+async function vLg() {
+  if (!ligueSel) return aller('ligue');
+  document.querySelectorAll('[data-lgv]').forEach(b => b.setAttribute('aria-selected', b.dataset.lgv === lgVue));
+  const r = await sb.rpc('ligue_detail', {lid: ligueSel});
+  if (r.error) { $('lg-vue').innerHTML = `<div class="vide">${esc(r.error.message)}</div>`; return; }
+  lgDet = r.data; const l = lgDet.ligue, info = ligues.find(x => x.id === l.id);
+  $('lg-emo').textContent = l.emo; $('lg-nom').textContent = l.nom;
+  $('lg-info').textContent = `${lgDet.membres.length} joueur${lgDet.membres.length > 1 ? 's' : ''}${l.theme ? ' · ' + themeNom(l.theme).slice(3) : ''} · ${l.porte === 'commun' ? 'portefeuille habituel' : 'portefeuille de ligue'}`;
+  $('lg-nl').hidden = !info?.non_lus || lgVue === 'chat'; $('lg-nl').textContent = info?.non_lus || '';
+  $('lg-reg').onclick = () => reglagesLigue();
+  clearInterval(lgMinute);
+  if (lgVue === 'chat') { lgChat(); lgMinute = setInterval(() => { if (ecranCourant() === 'lg' && lgVue === 'chat' && !document.hidden) lgChat(true); }, 20000); }
+  else if (lgVue === 'palmares') lgPalmares(); else lgClassement();
+}
+function lgClassement() {
+  const d = lgDet, l = d.ligue, ms = d.membres, moiL = ms.find(x => x.jid === moi.id), classes = ms.filter(x => x.classe);
+  const fin = d.saison ? new Date(d.saison.fin) : null, jr = fin ? Math.max(0, Math.ceil((fin - Date.now()) / 864e5)) : null;
+  const tete = classes[0];
+  let html = `<div class="carte-noire"><div class="etiq" style="color:var(--lime)">${d.saison ? esc(moisDe(d.saison.id).toUpperCase()) + ' · FIN DANS ' + jr + ' J' : 'CE MOIS-CI'}</div>
+    <div style="font-weight:800;font-size:18px;margin-top:4px">${moiL?.rang ? `Tu es ${moiL.rang}<sup>${moiL.rang === 1 ? 'er' : 'e'}</sup> sur ${classes.length}` : 'Passe un ordre ce mois-ci pour être classé'}</div>
+    <div style="font-size:12.5px;color:#C9C3D6">${moiL?.rang > 1 && tete ? `à ${((Number(tete.pct) - Number(moiL.pct)) * 100).toLocaleString('fr-FR', {maximumFractionDigits: 1})} points de ${esc(tete.pseudo)}` : moiL?.rang === 1 ? 'en tête de la ligue' : ''}</div></div>`;
+  if (l.porte === 'ligue') {
+    const m = d.moi, val = Number(m.solde) + m.positions.reduce((s, p) => s + Number(p.valeur), 0);
+    html += `<div class="lg-lab">MON PORTEFEUILLE DE LIGUE · ${fmt(val)} PTS</div><div class="bloc" style="padding:10px 14px">
+      ${m.positions.map(p => { const g = Number(p.investi) ? Number(p.valeur) / Number(p.investi) - 1 : 0;
+        return `<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--trait)"><b style="flex:1 1 auto;min-width:0">${esc(nom(p.t))}</b><span style="font-family:var(--mono);font-size:13px">${fmt(p.valeur)}</span><span class="${cls(g)}" style="font-family:var(--mono);font-size:12px;width:62px;text-align:right">${pct(g)}</span><button type="button" class="lien" data-rv="${esc(p.t)}" style="padding:4px 6px;font-size:12.5px">revendre</button></div>`; }).join('') || '<div class="s" style="padding:6px 0">Aucun mot pour l\'instant.</div>'}
+      <div class="s" style="margin:8px 0 0">Disponible : ${fmt(m.solde)} pts</div></div>
+      <button type="button" class="btn violet" id="lg-inv" style="margin-top:8px">＋ Investir dans cette ligue</button>
+      <button type="button" class="btn contour" id="lg-cop" style="margin-top:8px">📋 Recopier mon portefeuille général</button>`;
+  }
+  html += `<div class="lg-lab">CLASSEMENT DU MOIS</div><div class="liste" style="gap:7px">${ms.map(x => { const mm = x.jid === moi.id;
+    return `<button type="button" data-ami="${esc(x.jid)}" style="width:100%;text-align:left;font:inherit" class="joueur${mm ? ' moi' : ''}"><div class="rg">${x.rang ? (x.rang === 1 ? '👑' : x.rang) : '–'}</div><div class="av">${avatar(x.avatar, x.pseudo)}</div><div style="flex:1 1 auto;min-width:0"><div class="nom pj" style="font-size:14.5px">${esc(x.pseudo)}${x.champion ? ' <span class="puce" style="padding:1px 6px;font-size:10px">champion</span>' : ''}${mm ? ' — toi' : ''}</div><div class="sous">${mm ? 'toi' : (x.mots || []).slice(0, 3).map(y => esc(nom(y.t))).join(' · ') || (x.classe ? '—' : 'pas encore d\'ordre ce mois-ci')}</div></div><div class="${x.classe ? cls(Number(x.pct)) : ''}" style="font-family:var(--mono);font-weight:600;font-size:14px">${x.classe ? pct(Number(x.pct)) : '—'}</div></button>`; }).join('')}</div>
+    <p style="font-size:12px;color:var(--gris);padding:12px 4px 0;line-height:1.5;margin:0">Score = % de gain du mois${l.porte === 'ligue' ? ' du portefeuille de ligue (départ 10 000 pts)' : ', comme la saison officielle'}. Touche un ami pour voir ses mots (état d'il y a 24 h, sans les montants).</p>`;
+  $('lg-vue').innerHTML = html;
+  document.querySelectorAll('[data-ami]').forEach(b => b.onclick = () => ficheAmi(b.dataset.ami));
+  document.querySelectorAll('[data-rv]').forEach(b => b.onclick = () => revendreLigue(b.dataset.rv));
+  const inv = $('lg-inv'); if (inv) inv.onclick = () => investirLigue();
+  const cop = $('lg-cop'); if (cop) cop.onclick = () => {
+    const f = feuille(`<h4>📋 Recopier mon portefeuille général</h4><div class="s">Ton portefeuille de ligue est revendu, puis remplacé par une copie de ton portefeuille général${lgDet.ligue.theme ? ' (mots du thème seulement)' : ''}, ramenée à sa valeur actuelle. Une fois par semaine au plus.</div><button type="button" class="btn violet" id="lgk">Recopier</button>`);
+    f.querySelector('#lgk').onclick = async () => { const r = await sb.rpc('recopier_ligue', {lid: ligueSel}); f.remove(); if (r.error) return dire(r.error.message); dire('📋 Portefeuille recopié.'); vLg(); };
+  };
+}
+function ficheAmi(jid) {
+  const x = lgDet.membres.find(m => m.jid === jid); if (!x) return;
+  if (jid === moi.id) return lgDet.ligue.porte === 'commun' ? aller('portefeuille') : null;
+  feuille(`<div style="display:flex;align-items:center;gap:10px"><div class="av" style="width:40px;height:40px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#EDE8FF;color:var(--violet);font-weight:700">${avatar(x.avatar, x.pseudo)}</div><h4>${esc(x.pseudo)}</h4></div>
+    <div class="s">${x.classe ? `${pct(Number(x.pct))} ce mois-ci · ${x.rang}${x.rang === 1 ? 'er' : 'e'} de la ligue` : 'Pas encore d\'ordre ce mois-ci'}</div>
+    <div class="lg-lab">SES MOTS · ÉTAT D'IL Y A 24 H</div>
+    <div class="bloc" style="padding:8px 14px">${(x.mots || []).map(y => `<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--trait)"><b>${esc(nom(y.t))}</b><span class="${cls(Number(y.pct))}" style="font-family:var(--mono)">${pct(Number(y.pct))}</span></div>`).join('') || '<div class="s" style="padding:6px 0">Rien à montrer pour l\'instant.</div>'}</div>
+    <div class="s" style="margin-top:10px">On voit ses mots et leur % de gain avec 24 h de retard, jamais les montants : on sait qui avait vu juste, trop tard pour copier.</div>`);
+}
+function investirLigue(t0) {
+  const l = lgDet.ligue, dispo = Math.floor(Number(lgDet.moi.solde));
+  let t = t0 || null, montant = Math.min(500, dispo);
+  const f = feuille('', true);
+  const peindre = () => {
+    const q = norm(f.querySelector('#lgv-q')?.value || '');
+    const props = cotes.filter(c => !c.sensible && c.prix != null && (!l.theme || c.cat === l.theme) && (q.trim() ? norm(nom(c.titre)).includes(' ' + q.trim()) : true)).sort((a, b) => b.prix - a.prix).slice(0, 8);
+    f.querySelector('.f').innerHTML = `<div class="poi"></div><h4>Investir dans ${esc(l.nom)}</h4><div class="s">Disponible : ${fmt(dispo)} pts${l.theme ? ' · mots ' + esc(themeNom(l.theme).slice(3)) + ' seulement' : ''}</div>
+      ${t ? `<div class="bloc" style="display:flex;justify-content:space-between;align-items:center"><b>${esc(nom(t))}</b><button type="button" class="lien" id="lgv-chg" style="padding:0">changer</button></div>
+        <div class="pu" style="margin-top:10px">${[100, 500, 1000, 2000].filter(v => v <= dispo).map(v => `<button type="button" data-m="${v}" aria-pressed="${v === montant}">${fmt(v)}</button>`).join('')}<button type="button" data-m="${dispo}" aria-pressed="${montant === dispo}">Tout</button></div>
+        <button type="button" class="btn violet" id="lgv-ok" style="margin-top:12px" ${montant < 10 ? 'disabled' : ''}>Investir ${fmt(montant)} pts</button>`
+      : `<input id="lgv-q" placeholder="Chercher un mot…" value="${esc(f.querySelector('#lgv-q')?.value || '')}" style="width:100%;box-sizing:border-box">
+        <div style="margin-top:8px">${props.map(c => `<button type="button" class="lg-ch" data-t="${esc(c.titre)}" style="display:flex;justify-content:space-between;padding:9px 12px"><b style="display:inline">${esc(nom(c.titre))}</b><span style="font-family:var(--mono)">${fmt(c.prix)} · <span class="${cls(c.var24h)}">${pct(c.var24h)}</span></span></button>`).join('') || '<div class="s">Aucun mot trouvé.</div>'}</div>`}`;
+    const i = f.querySelector('#lgv-q'); if (i) { i.oninput = () => { const v = i.value, pos = i.selectionStart; peindre(); const j = f.querySelector('#lgv-q'); j.value = v; j.focus(); j.setSelectionRange(pos, pos); }; }
+    f.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { t = b.dataset.t; peindre(); });
+    f.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { montant = Number(b.dataset.m); peindre(); });
+    const c = f.querySelector('#lgv-chg'); if (c) c.onclick = () => { t = null; peindre(); };
+    const ok = f.querySelector('#lgv-ok'); if (ok) ok.onclick = async () => {
+      ok.disabled = true; const r = await sb.rpc('investir_ligue', {lid: l.id, t, montant}); f.remove();
+      if (r.error) return dire(r.error.message); dire(`✅ ${fmt(montant)} pts investis sur ${nom(t)} dans ${l.nom}.`); vLg();
+    };
+  };
+  peindre();
+}
+function revendreLigue(t) {
+  const p = lgDet.moi.positions.find(x => x.t === t); if (!p) return;
+  const f = feuille(`<h4>Revendre ${esc(nom(t))}</h4><div class="s">Dans ${esc(lgDet.ligue.nom)} · la position vaut ${fmt(p.valeur)} pts</div>
+    <div class="pu">${[['25 %', .25], ['50 %', .5], ['Tout', 1]].map(([a, k]) => `<button type="button" data-k="${k}">${a}</button>`).join('')}</div>`);
+  f.querySelectorAll('[data-k]').forEach(b => b.onclick = async () => {
+    const k = Number(b.dataset.k); const r = await sb.rpc('retirer_ligue', {lid: ligueSel, t, montant: k === 1 ? null : Math.round(p.valeur * k)});
+    f.remove(); if (r.error) return dire(r.error.message); dire(`${fmt(r.data.montant)} pts récupérés dans ${lgDet.ligue.nom}.`); vLg();
+  });
+}
+async function lgChat(silence) {
+  const r = await sb.rpc('messages_ligue', {lid: ligueSel}); if (r.error) return;
+  const z = $('lg-vue'), saisie = $('lgm-t')?.value || '';
+  z.innerHTML = `<div id="lgm-fil">${(r.data || []).map(m => m.pseudo == null ? `<div class="lg-sys">${esc(m.texte)}</div>` : `<div class="lg-msg${m.moi ? ' m' : ''}">${m.moi ? '' : `<small>${esc(m.pseudo)}</small>`}${esc(m.texte)}</div>`).join('') || '<div class="vide">Écris le premier message de la ligue.</div>'}</div>
+    <form id="lgm-f" style="display:flex;gap:8px;margin-top:12px"><input id="lgm-t" maxlength="500" placeholder="Écris à la ligue…" style="flex:1 1 auto;min-width:0" autocomplete="off"><button type="submit" class="btn violet" style="width:auto;min-height:44px">➤</button></form>
+    <p style="font-size:12px;color:var(--gris);padding:10px 4px 0;line-height:1.5;margin:0">Seuls les membres de la ligue lisent ce chat. Les gros mots sont masqués.</p>`;
+  $('lgm-t').value = saisie;
+  $('lgm-f').onsubmit = async e => { e.preventDefault(); const t = $('lgm-t').value.trim(); if (!t) return;
+    const s = await sb.rpc('envoyer_ligue', {lid: ligueSel, t}); if (s.error) return dire(s.error.message); $('lgm-t').value = ''; lgChat(); };
+  if (!silence) window.scrollTo(0, document.body.scrollHeight);
+  const l = ligues.find(x => x.id === ligueSel); if (l && l.non_lus) { l.non_lus = 0; chargerLigues(); }
+}
+async function lgPalmares() {
+  const r = await sb.rpc('ligue_palmares', {lid: ligueSel});
+  const l = r.data || [];
+  $('lg-vue').innerHTML = l.length ? l.map(x => `<div class="pal-m">${esc(moisDe(x.saison).toUpperCase())} ${x.saison.slice(0, 4)} · ${x.podium[0]?.nb || 0} JOUEURS</div>` + x.podium.map(y => `<div class="pal-l">${['👑', '🥈', '🥉'][y.rang - 1] || ''} <b>${esc(y.pseudo)}</b> <span class="${cls(Number(y.pct))}">${pct(Number(y.pct))}</span></div>`).join('')).join('')
+    : '<div class="vide">Le premier palmarès de la ligue sera publié à la fin du mois.</div>';
+}
+function reglagesLigue() {
+  const l = lgDet.ligue;
+  const f = feuille(`<h4>${esc(l.emo)} ${esc(l.nom)}</h4><div class="s">${l.theme ? 'Thème ' + esc(themeNom(l.theme).slice(3)) + ' · ' : ''}${l.porte === 'commun' ? 'portefeuille habituel' : 'portefeuille propre à la ligue'}</div>
+    <div class="lg-code">${codeLisible(l.code)}</div>
+    <button type="button" class="btn" id="lgs-inv" style="background:#25D366;color:#fff">Inviter sur WhatsApp</button>
+    ${l.orga ? `<div class="lg-lab">ORGANISATEUR</div>
+      <div style="display:flex;gap:6px"><input id="lgs-nom" maxlength="30" value="${esc(l.nom)}" style="flex:1 1 auto;min-width:0"><button type="button" class="btn contour" id="lgs-ren" style="width:auto;min-height:44px">Renommer</button></div>
+      <button type="button" class="btn contour" id="lgs-code" style="margin-top:8px">Changer le code (l'ancien lien ne marche plus)</button>
+      ${lgDet.membres.filter(x => x.jid !== moi.id).map(x => `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0"><span>${esc(x.pseudo)}</span><button type="button" class="lien" data-ret="${esc(x.jid)}" style="padding:4px">retirer</button></div>`).join('')}` : ''}
+    <div class="lg-lab">TOI</div><button type="button" class="btn contour" id="lgs-q" style="color:var(--down);border-color:var(--down)">Quitter la ligue</button>
+    <div class="s" style="margin-top:8px">Quitter ne touche pas tes vrais points.${l.porte === 'ligue' ? ' Ton portefeuille de ligue est effacé.' : ''}</div>`, true);
+  f.querySelector('#lgs-inv').onclick = () => { f.remove(); inviterLigue(l); };
+  const reg = async (o, msg) => { const r = await sb.rpc('regler_ligue', Object.assign({lid: l.id, p_nom: null, p_code: false, p_retirer: null}, o)); f.remove(); if (r.error) return dire(r.error.message); dire(msg); await chargerLigues(); vLg(); };
+  const ren = f.querySelector('#lgs-ren'); if (ren) ren.onclick = () => reg({p_nom: f.querySelector('#lgs-nom').value}, 'Ligue renommée.');
+  const cd = f.querySelector('#lgs-code'); if (cd) cd.onclick = () => reg({p_code: true}, 'Nouveau code créé.');
+  f.querySelectorAll('[data-ret]').forEach(b => b.onclick = () => { if (b.dataset.ok) return reg({p_retirer: b.dataset.ret}, 'Membre retiré.'); b.dataset.ok = 1; b.textContent = 'confirmer ?'; });
+  const q = f.querySelector('#lgs-q'); q.onclick = async () => {
+    if (!q.dataset.ok) { q.dataset.ok = 1; q.textContent = 'Toucher encore pour quitter'; return; }
+    const r = await sb.rpc('quitter_ligue', {lid: l.id}); f.remove(); if (r.error) return dire(r.error.message);
+    dire('Tu as quitté la ligue.'); await chargerLigues(); lVue = 'ligues'; aller('ligue');
+  };
+}
+// écran d'achat : « Aussi dans mes ligues » (ligues à portefeuille propre dont le thème accepte le mot)
+function majAussi() {
+  const z = $('o-ligues'); if (!z) return;
+  const c = cotes.find(x => x.titre === sel), ls = ligues.filter(l => l.porte === 'ligue');
+  if (sens !== 'achat' || !ls.length || !c) { z.hidden = true; return; }
+  z.hidden = false;
+  z.innerHTML = `<b>Aussi dans mes ligues</b>` + ls.map(l => { const ok = !l.theme || c.cat === l.theme;
+    return ok ? `<label><input type="checkbox" data-al="${l.id}"${majAussi.coche?.[l.id] ? ' checked' : ''}><span>${esc(l.emo)} ${esc(l.nom)} : même montant, pris dans ton portefeuille de ligue</span></label>`
+              : `<div style="margin-top:6px;color:#A49DB5">${esc(l.emo)} ${esc(l.nom)} : non, ${esc(nom(c.titre))} n'est pas un mot ${esc(themeNom(l.theme).slice(3))}</div>`; }).join('');
+  z.querySelectorAll('[data-al]').forEach(b => b.onchange = () => { majAussi.coche = majAussi.coche || {}; majAussi.coche[b.dataset.al] = b.checked; });
+}
+async function acheterAussi(t, m) {
+  const ids = Object.entries(majAussi.coche || {}).filter(([, v]) => v).map(([k]) => Number(k)); majAussi.coche = {};
+  for (const id of ids) {
+    const l = ligues.find(x => x.id === id); if (!l) continue;
+    const r = await sb.rpc('investir_ligue', {lid: id, t, montant: m});
+    setTimeout(() => dire(r.error ? `${l.nom} : ${r.error.message}` : `✅ Aussi investi dans ${l.nom}.`), 1200);
+  }
 }
 
 // ───── Courbe de la valeur totale (1/12) : un point par heure (table valeurs, ma_courbe) ─────
@@ -2754,6 +3078,17 @@ const mq = jid => distinc[jid] ? ' mq-' + distinc[jid].palier : '';
 const tPro = jid => { const d = distinc[jid]; return d ? `<span class="t-pro ${d.palier}">${esc(titrePalier(d.palier, d.saison))}</span>` : ''; };
 function vLigue() {
   pasMarquer('rang');
+  const ong = document.querySelector('.l-ong[aria-label="Classements"]');
+  let bl = ong.querySelector('[data-lv="ligues"]');
+  if (liguesOk() && !bl) { bl = document.createElement('button'); bl.type = 'button'; bl.setAttribute('role', 'tab'); bl.dataset.lv = 'ligues'; bl.textContent = 'Ligues';
+    bl.onclick = () => { lVue = 'ligues'; try { localStorage.setItem('strillo-lvue', lVue); } catch (e) {} vLigue(); }; ong.prepend(bl);
+    if (!vLigue.init) { vLigue.init = true; let v = null; try { v = localStorage.getItem('strillo-lvue'); } catch (e) {} if (!v || v === 'saison') lVue = 'ligues'; } }
+  if (bl) bl.hidden = !liguesOk();
+  if (lVue === 'ligues' && !liguesOk()) lVue = 'saison';
+  if (lVue === 'ligues') {
+    document.querySelectorAll('[data-lv]').forEach(b => b.setAttribute('aria-selected', b.dataset.lv === lVue));
+    $('l-liste').hidden = true; $('l-note').hidden = true; $('l-vue').hidden = false; return vMesLigues();
+  }
   if (lVue === 'direct' && M1040.matches) lVue = 'saison';
   document.querySelectorAll('[data-lv]').forEach(b => b.setAttribute('aria-selected', b.dataset.lv === lVue));
   const gen = lVue === 'general';

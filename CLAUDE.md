@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 04/12/2026 (ligues : décisions du 4/12 et maquette v3 ; Bluesky en plus de Google pour 9 journaux ; cours tenus par la RSS si GDELT se tait ; secours Bing pour les médias lus via Google ; veille RSS dans l'historique d'un an ; entretien automatique de la base et prévision de place ; Admin : retirer n'importe quel mot ; tuiles Top / Flop vivantes ; Revue limitée à 2 éditions ; e-mails par Brevo ; version école : décisions et maquette ; adresse strillo.fr ; mots auto liés à la justice ou au terrorisme en attente ; groupes de presse comptés comme un seul site ; ajout d'un mot bien visible dans la recherche ; ajout automatique à 6 sites ; revente automatique à une date ; « Ça monte » réservé aux mots vus par ≥ 3 grands médias ; Paris Match, actu.fr et suppléments magazine passés en rang 3 ; achat programmé depuis l'écran d'achat ; Marché allégé + « premier pas » du nouveau joueur ; revue : onglets Lire / Écouter, journaux radio ; FLASH en retard ; bouton La Revue).
+Dernière mise à jour : 04/12/2026 (ligues entre amis, étape 1, visibles pour l'admin ; Bluesky en plus de Google pour 9 journaux ; cours tenus par la RSS si GDELT se tait ; secours Bing pour les médias lus via Google ; veille RSS dans l'historique d'un an ; entretien automatique de la base et prévision de place ; Admin : retirer n'importe quel mot ; tuiles Top / Flop vivantes ; Revue limitée à 2 éditions ; e-mails par Brevo ; version école : décisions et maquette ; adresse strillo.fr ; mots auto liés à la justice ou au terrorisme en attente ; groupes de presse comptés comme un seul site ; ajout d'un mot bien visible dans la recherche ; ajout automatique à 6 sites ; revente automatique à une date ; « Ça monte » réservé aux mots vus par ≥ 3 grands médias ; Paris Match, actu.fr et suppléments magazine passés en rang 3 ; achat programmé depuis l'écran d'achat ; Marché allégé + « premier pas » du nouveau joueur ; revue : onglets Lire / Écouter, journaux radio ; FLASH en retard ; bouton La Revue).
 
 ---
 
@@ -117,7 +117,7 @@ GitHub Actions rss.yml ── scripts/rss.py ── release « rss » (veille RS
    Supabase : ils sont envoyés, puis **tous les mots** sont marqués `a_recalculer` et recalculés sur 31 jours, 40 par
    passage) + recalcul des cours (par paquets de 20 mots) + `nettoyer_presse()`
    + pré-remplissage des mots de `depart.json` pas encore cotés.
-3 bis. `saisons.py` (continue-on-error) : clôt toute saison finie et pas encore clôturée (`cloturer_saison`, § 5 Saisons).
+3 bis. `saisons.py` (continue-on-error) : clôt toute saison finie et pas encore clôturée (`cloturer_ligues` puis `cloturer_saison`, § 5 Saisons).
 4 ter. `flash.py` (continue-on-error) : FLASH repéré puis publié 30 min plus tard, un par heure au plus (§ 5).
 5 quinquies. `radio.py site/radio.json` et `videos.py site/videos.json` (continue-on-error) : journaux radio de l'onglet
    « 🎧 Écouter » et vidéos courtes des médias de « 📺 Regarder » (§ 5).
@@ -227,6 +227,7 @@ absent chez GDELT depuis plus de 6 h) ; `0` ancien format, redemandé s'il a moi
 | 27 | `retrait.sql` | **retirer n'importe quel mot coté** (3/12, décision d'Eddy) : `admin_retirer_mot(q, noire, confirmer)` — sans `confirmer` = aperçu (détenteurs, valeur, achats programmés) ; avec : positions revendues au cours (`retirer_pour`), message `notifications.type = 'retire'` à chaque détenteur, achats programmés annulés, reventes auto et suivis effacés, `statut = 'refuse'` (expressions gardées) et, si `noire`, expressions en liste noire ; `mes_annonces` étendu à `retire` / `retire_envoye` (remplace la version de `sante.sql`) |
 | 28 | `index_presse.sql` | index trigramme de `presse` sans liste d'attente (`fastupdate = off`, 4/12, cas HANDBALL) ; `vacuum (analyze) presse` à lancer à part |
 | 29 | `entretien.sql` | **entretien automatique** (4/12) : ménage automatique plus fréquent (`autovacuum_*_scale_factor` 0,02 sur `presse`, 0,05 sur `titres`, `cours`, `courbes`) ; source `base` dans `sante` ; `etat_base()` (serveur : taille, 8 plus grosses tables, lignes périmées, dernier ménage) ; `admin_sante` renvoie aussi la dernière ligne `base` (remplace la version de `sante.sql`) |
+| 30 | `ligues.sql` | **ligues entre amis, étape 1** (4/12) : tables `ligues` (nom, emo, `theme` = clé de `titres.cat` ou null, `porte` `commun`/`ligue`, `code`, `organisateur`), `ligue_membres` (solde du portefeuille de ligue, `copie_le`, `lu`), `ligue_positions`, `ligue_ordres`, `ligue_messages` (joueur null = message du jeu), `ligue_resultats` (palmarès) ; aucune table lisible directement ; `creer_ligue`, `apercu_ligue(code)`, `rejoindre_ligue(code, copie)`, `quitter_ligue`, `regler_ligue` (organisateur), `mes_ligues`, `ligue_detail` (classement du mois via `_scores_ligue(lid, saison)` : commun = `_calcul_saison`, ligue = valeur / 10 000 ; mots des amis il y a 24 h via `_mots_differes`), `ligue_palmares`, `investir_ligue` / `retirer_ligue` (au `prix(t, joueur)`, sans effet sur les cours ni la pression), `recopier_ligue` (7 jours), `envoyer_ligue` / `messages_ligue`, `cloturer_ligues(s)` (serveur, appelé par `saisons.py` **avant** `cloturer_saison` : palmarès puis portefeuilles de ligue remis à 10 000) |
 | 10 | `familles.sql` | familles de mots (`variantes`, `familles`), synonymes admin (`admin_mot`, `admin_synonymes`), `recalculer_titre` ; contient une mise à jour ponctuelle des mots existants (rejouable sans effet : seuls les mots qui changent sont touchés) |
 | — | `lieux.sql` | correction ponctuelle **faite** le 2/12 (lieux sortis de la liste noire et de la file d'attente, cotés en sensible) — ne pas rejouer |
 | — | `reprise_trou.sql` | correction ponctuelle **faite** le 30/11 — ne jamais rejouer |
@@ -450,6 +451,18 @@ expliqué dans les règles « En pratique » ; « Ça retombe » inchangé) (Tou
   « Démarrer <mois> avec 10 000 pts », partage. Saison 0 = décembre 2026 (% de gain depuis le 1er décembre, portefeuilles gardés) ;
   dès janvier 2027, remise à 10 000 le 1er. Règles expliquées dans « Comment sont calculés les cours » (section 4). Portefeuille
   masqué déjà offert à tous pendant la bêta (avantage du champion sans effet pour l'instant).
+- **Ligues entre amis — étape 1** (4/12, décisions d'Eddy, maquette v4 ; **visibles seulement pour l'admin et pour les membres
+  d'une ligue**, `liguesOk`) : « Classement » devient « Ligues » dans la barre du bas, onglet **Ligues** en tête du Classement (`vMesLigues` :
+  saison officielle puis mes ligues, Créer / Rejoindre) ; carte « Nouveau » en haut du Marché pour l'admin sans ligue (`#m-ligues`,
+  fermable, `strillo-lg-carte`) + 3 écrans (`decouvrirLigues`) ; création en volet (`creerLigue` : nom, emblème, thème, portefeuille ;
+  thème ⇒ portefeuille de ligue) ; invitation (`inviterLigue` : code, lien `https://strillo.fr/jouer.html?ligue=CODE`, WhatsApp,
+  copier) ; lien ouvert → code gardé (`strillo-ligue-code`) jusqu'à la connexion, puis volet `rejoindreLigue` (choix copier / zéro
+  pour un portefeuille de ligue) ; écran `#e-lg` (`vLg`) : Classement (carte du mois, portefeuille de ligue avec revendre / investir /
+  recopier, membres → `ficheAmi` = mots d'il y a 24 h sans montants), Chat (`lgChat`, relu toutes les 20 s), Palmarès ; ⚙️
+  `reglagesLigue` (code, inviter, renommer, nouveau code, retirer un membre, quitter en 2 appuis) ; écran d'achat : case
+  « Aussi dans mes ligues » (`#o-ligues`, `majAussi`, `acheterAussi`) ; règles : bloc « Les ligues entre amis » (`#r-ligues`, visible
+  avec les ligues) ; **chat général masqué** (bouton Chat) pour ces joueurs. Étape 2 à faire : cartes bonus/malus, récap du lundi 8 h,
+  notifications (carte jouée, arrivée, résultat du mois), petits titres, ouverture à tous.
 - **Mots suivis** (1/12, décision d'Eddy) : étoile ☆/★ sur la fiche (`#t-suivre`), case « 🔔 Me prévenir quand ce mot bouge
   de ±10 % en 1 h » ; rubrique « MOTS SUIVIS ★ » dans le Portefeuille (`vSuivis`) ; 100 au plus ; notification par
   `alertes.py` (`alertes_suivis`, pas pour un mot détenu, déjà couvert).
@@ -785,8 +798,8 @@ Saisons et ligues (décisions d'Eddy du 2/12 ; **saisons construites le 2/12** (
   de ligue restent (à faire avec la construction des ligues, pas avant). **Ligues à thème** : à la création, thème « toute l'actu » ou
   une catégorie (Politique, Monde, Société, Économie, Tech, Sport, Culture) ; une ligue à thème a **toujours un portefeuille propre**
   et on n'y achète que des mots de la catégorie (`titres.cat`) ; un mot qui change de catégorie reste détenu mais ne se rachète plus ;
-  « copier mon portefeuille général » ne reprend que les mots du thème. Rien en ligne avant validation des maquettes ; ensuite
-  d'abord visible pour l'admin seul.
+  « copier mon portefeuille général » ne reprend que les mots du thème. **Étape 1 construite le 4/12 au soir**, visible pour l'admin
+  seul (et les joueurs qu'il invite) — § 5.
 - Trophées par paliers (1er, top 3, top 10, top 50) ; **1 ordre minimum** pour être classé ; saison automatique (aucune inscription) ;
   **saison 0 = décembre 2026** classée sur le % de gain depuis le 1er décembre (décisions du 2/12, 8 h 50).
 

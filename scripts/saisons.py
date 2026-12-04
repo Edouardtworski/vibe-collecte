@@ -20,6 +20,10 @@ def main():
     sb = Supabase(url, cle)
     now = datetime.now(timezone.utc).isoformat().replace("+", "%2B")
     for s in sb.appel("GET", f"/rest/v1/saisons?select=id&cloturee=is.false&fin=lte.{now}&order=debut") or []:
+        try:                                       # 4/12 : palmarès des ligues d'abord (elles lisent la saison encore ouverte)
+            print(f"Ligues clôturées : {sb.appel('POST', '/rest/v1/rpc/cloturer_ligues', {'s': s['id']})}")
+        except Exception as e:
+            print(f"Ligues non clôturées : {e}")
         r = sb.appel("POST", "/rest/v1/rpc/cloturer_saison", {"s": s["id"]})
         print(f"Saison {s['id']} clôturée : {r}")
 
