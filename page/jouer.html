@@ -2413,47 +2413,64 @@ function courbe() {
   const etiq = [0, .25, .5, .75, 1].map(f => s[Math.round(f * (s.length - 1))].h);
   $('t-axes').innerHTML = etiq.map((d, i) => `<span>${i === 4 ? 'maint.' : n <= 48 ? d.getHours() + ' h' : d.toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'})}</span>`).join('');
 }
-$('t-acheter').onclick = () => { sens = 'achat'; montant = null; aller('ordre'); };
-$('t-vendre').onclick = () => { sens = 'vente'; montant = null; aller('ordre'); };
+$('t-acheter').onclick = () => { ordreLig = null; sens = 'achat'; montant = null; aller('ordre'); };
+$('t-vendre').onclick = () => { ordreLig = null; sens = 'vente'; montant = null; aller('ordre'); };
 
 // ───── 03 · Ordre ─────
+// 4/12 au soir (remarque d'Eddy) : les ordres d'un portefeuille de ligue passent par le même écran que le portefeuille général
+let ordreLig = null;
+function ordreLigue(t, s) { ordreLig = ligueSel; sel = t; sens = s; montant = null; aller('ordre'); }
+function oPos() {
+  if (!ordreLig) return porte.find(x => x.titre === sel);
+  const q = (lgDet?.moi?.positions || []).find(x => x.t === sel); return q ? {titre: q.t, valeur: Number(q.valeur), investi: Number(q.investi)} : null;
+}
+const oSolde = () => ordreLig ? Number(lgDet?.moi?.solde || 0) : moi.solde;
 function vOrdre() {
-  $('o-prog').hidden = sens !== 'achat';
-  const c = cotes.find(x => x.titre === sel), p = porte.find(x => x.titre === sel);
+  if (ordreLig && (!lgDet || lgDet.ligue.id !== ordreLig)) ordreLig = null;
+  $('o-prog').hidden = sens !== 'achat' || !!ordreLig;
+  const c = cotes.find(x => x.titre === sel), p = oPos();
   if (sens === 'vente' && !p) sens = 'achat';
-  $('o-nom').textContent = nom(c.titre);
+  $('o-nom').innerHTML = esc(nom(c.titre)) + (ordreLig ? `<div style="font:600 12px var(--mono);color:var(--violet);margin-top:2px">${esc(lgDet.ligue.emo)} ${esc(lgDet.ligue.nom.toUpperCase())}</div>` : '');
   $('o-cours').innerHTML = `${fmt(c.prix)} <span class="${cls(c.var24h)}" style="font-weight:600">${pct(c.var24h)}</span>`;
   $('o-a').setAttribute('aria-pressed', sens === 'achat'); $('o-v').setAttribute('aria-pressed', sens === 'vente'); $('o-v').disabled = !p;
-  if (montant == null) montant = sens === 'achat' ? Math.min(1000, Math.floor(moi.solde)) : Math.round(p.valeur / 2);
+  if (montant == null) montant = sens === 'achat' ? Math.min(1000, Math.floor(oSolde())) : Math.round(p.valeur / 2);
   $('o-montant').value = montant; $('o-msg').hidden = true;
   majOrdre();
 }
 function majOrdre() {
-  const p = porte.find(x => x.titre === sel), achat = sens === 'achat';
-  const plafond = achat ? Math.floor(moi.solde) : Math.round(p?.valeur ?? 0);
+  const p = oPos(), achat = sens === 'achat', solde = oSolde();
+  const plafond = achat ? Math.floor(solde) : Math.round(p?.valeur ?? 0);
   montant = Math.max(0, Math.min(Math.round(Number($('o-montant').value) || 0), plafond));
   const ch = achat ? [['250', 250], ['1 000', 1000], ['2 500', 2500], ['MAX', plafond]] : [['25 %', p.valeur * .25], ['50 %', p.valeur * .5], ['75 %', p.valeur * .75], ['TOUT', p.valeur]];
   $('o-racc').innerHTML = ch.map(([l, v]) => { const x = Math.round(Math.min(v, plafond)); return `<button type="button" data-v="${x}" aria-pressed="${x === montant}">${l}</button>`; }).join('');
   $('o-racc').querySelectorAll('button').forEach(b => b.onclick = () => { $('o-montant').value = b.dataset.v; majOrdre(); });
   $('o-lib').textContent = achat ? 'MONTANT À INVESTIR' : 'MONTANT À REVENDRE';
-  $('o-sous').textContent = achat ? `Disponible : ${fmt(moi.solde)} pts` : `Ta position vaut ${fmt(p.valeur)} pts (investi ${fmt(p.investi)})`;
+  $('o-sous').textContent = achat ? `Disponible : ${fmt(solde)} pts${ordreLig ? ' dans la ligue' : ''}` : `Ta position vaut ${fmt(p.valeur)} pts (investi ${fmt(p.investi)})`;
   const part = !achat && p.valeur > 0 ? montant / p.valeur : 0, gain = !achat ? montant - p.investi * part : 0;
   $('o-recap').innerHTML = achat
-    ? `<div><span>Ta position après achat</span><span>investi ${fmt((p ? Number(p.investi) : 0) + montant)} au total</span></div><div><span>Solde après achat</span><span>${fmt(moi.solde - montant)} pts</span></div>`
+    ? `<div><span>Ta position après achat</span><span>investi ${fmt((p ? Number(p.investi) : 0) + montant)} au total</span></div><div><span>Solde après achat</span><span>${fmt(solde - montant)} pts</span></div>`
     : `<div><span>Dont gain réalisé</span><span class="${cls(gain)}">${gain >= 0 ? '+ ' : '− '}${fmt(Math.abs(gain))} pts</span></div><div><span>Reste en position</span><span>${fmt(p.valeur - montant)} pts</span></div>`;
   $('o-pedago').textContent = achat ? "Le cours suit la place du titre dans la presse. Un buzz retombe toujours : revendre au bon moment fait partie du jeu." : "Vendre encaisse ta plus-value au cours actuel. Tu peux vendre en plusieurs fois pour sécuriser sans tout lâcher.";
   const cta = $('o-cta'); cta.className = 'btn ' + (achat ? 'violet' : 'lime');
   cta.textContent = (achat ? "Confirmer l'achat · " : 'Confirmer la vente · ') + fmt(montant) + ' pts';
   cta.disabled = montant < 10;
-  majAussi();
+  if (ordreLig) $('o-ligues').hidden = true; else majAussi();
 }
 $('o-montant').oninput = () => majOrdre();
 $('o-a').onclick = () => { sens = 'achat'; montant = null; vOrdre(); };
 $('o-v').onclick = () => { sens = 'vente'; montant = null; vOrdre(); };
 $('o-cta').onclick = async () => {
-  const p = porte.find(x => x.titre === sel), achat = sens === 'achat';
+  const p = oPos(), achat = sens === 'achat';
   const tout = !achat && montant >= Math.round(p.valeur) - 1;
   $('o-cta').disabled = true;
+  if (ordreLig) {
+    const l = lgDet.ligue, r = achat ? await sb.rpc('investir_ligue', {lid: l.id, t: sel, montant}) : await sb.rpc('retirer_ligue', {lid: l.id, t: sel, montant: tout ? null : montant});
+    $('o-cta').disabled = false;
+    if (r.error) { $('o-msg').textContent = r.error.message; $('o-msg').hidden = false; return; }
+    dire(achat ? `✅ ${fmt(montant)} pts investis sur ${nom(sel)} dans ${l.nom}.` : `${fmt(r.data?.montant ?? montant)} pts récupérés dans ${l.nom}.`);
+    porteVue = String(l.id); try { sessionStorage.setItem('strillo-pvue', porteVue); } catch (e) {}
+    montant = null; ordreLig = null; location.hash = 'portefeuille'; chargerLigues(); return;
+  }
   const r = achat ? await sb.rpc('investir', {t: sel, montant}) : await sb.rpc('retirer', {t: sel, montant: tout ? null : montant});
   $('o-cta').disabled = false;
   if (r.error) { $('o-msg').textContent = r.error.message; $('o-msg').hidden = false; return; }
@@ -2795,6 +2812,7 @@ function ficheAmi(jid) {
     <div class="s" style="margin-top:10px">On voit ses mots et leur % de gain avec 24 h de retard (en direct avec un Espion), jamais les montants : on sait qui avait vu juste, trop tard pour copier.</div>`}`);
 }
 function investirLigue(t0) {
+  if (t0) return ordreLigue(t0, 'achat');
   const l = lgDet.ligue, dispo = Math.floor(Number(lgDet.moi.solde));
   let t = t0 || null, montant = Math.min(500, dispo);
   const f = feuille('', true);
@@ -2808,7 +2826,7 @@ function investirLigue(t0) {
       : `<input id="lgv-q" placeholder="Chercher un mot…" value="${esc(f.querySelector('#lgv-q')?.value || '')}" style="width:100%;box-sizing:border-box">
         <div style="margin-top:8px">${props.map(c => `<button type="button" class="lg-ch" data-t="${esc(c.titre)}" style="display:flex;justify-content:space-between;padding:9px 12px"><b style="display:inline">${esc(nom(c.titre))}</b><span style="font-family:var(--mono)">${fmt(c.prix)} · <span class="${cls(c.var24h)}">${pct(c.var24h)}</span></span></button>`).join('') || '<div class="s">Aucun mot trouvé.</div>'}</div>`}`;
     const i = f.querySelector('#lgv-q'); if (i) { i.oninput = () => { const v = i.value, pos = i.selectionStart; peindre(); const j = f.querySelector('#lgv-q'); j.value = v; j.focus(); j.setSelectionRange(pos, pos); }; }
-    f.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { t = b.dataset.t; peindre(); });
+    f.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { f.remove(); ordreLigue(b.dataset.t, 'achat'); });
     f.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { montant = Number(b.dataset.m); peindre(); });
     const c = f.querySelector('#lgv-chg'); if (c) c.onclick = () => { t = null; peindre(); };
     const ok = f.querySelector('#lgv-ok'); if (ok) ok.onclick = async () => {
@@ -2818,15 +2836,7 @@ function investirLigue(t0) {
   };
   peindre();
 }
-function revendreLigue(t) {
-  const p = lgDet.moi.positions.find(x => x.t === t); if (!p) return;
-  const f = feuille(`<h4>Revendre ${esc(nom(t))}</h4><div class="s">Dans ${esc(lgDet.ligue.nom)} · la position vaut ${fmt(p.valeur)} pts</div>
-    <div class="pu">${[['25 %', .25], ['50 %', .5], ['Tout', 1]].map(([a, k]) => `<button type="button" data-k="${k}">${a}</button>`).join('')}</div>`);
-  f.querySelectorAll('[data-k]').forEach(b => b.onclick = async () => {
-    const k = Number(b.dataset.k); const r = await sb.rpc('retirer_ligue', {lid: ligueSel, t, montant: k === 1 ? null : Math.round(p.valeur * k)});
-    f.remove(); if (r.error) return dire(r.error.message); dire(`${fmt(r.data.montant)} pts récupérés dans ${lgDet.ligue.nom}.`); rafraichirLg();
-  });
-}
+function revendreLigue(t) { ordreLigue(t, 'vente'); }
 async function lgChat(silence) {
   const r = await sb.rpc('messages_ligue', {lid: ligueSel}); if (r.error) return;
   const z = $('lg-vue'), saisie = $('lgm-t')?.value || '';
@@ -2908,11 +2918,22 @@ async function ordreAussi(t, achat) {
 // ───── Courbe de la valeur totale (1/12) : un point par heure (table valeurs, ma_courbe) ─────
 async function majCourbePorte() {
   const z = $('p-val'); if (!z) return;
-  document.querySelectorAll('[data-pv]').forEach(b => { b.setAttribute('aria-pressed', Number(b.dataset.pv) === courbePv); b.onclick = () => { courbePv = Number(b.dataset.pv); majCourbePorte(); }; });
+  document.querySelectorAll('#p-gen [data-pv]').forEach(b => { b.setAttribute('aria-pressed', Number(b.dataset.pv) === courbePv); b.onclick = () => { courbePv = Number(b.dataset.pv); majCourbePorte(); }; });
   const k = courbePv, c = courbeCache[k];
   let pts = c && Date.now() - c.le < 120e3 ? c.p : null;
   if (!pts) { const r = await sb.rpc('ma_courbe', {jours: k}); pts = (r.data || []).map(([t, v]) => [t * 1000, Number(v)]); courbeCache[k] = {p: pts, le: Date.now()}; }
-  pts = pts.concat([[Date.now(), moi.total]]);
+  dessinerValeur(z, pts.concat([[Date.now(), moi.total]]), moi.total);
+}
+// Courbe de la valeur d'un portefeuille de ligue (4/12 au soir) : reconstituée par ma_courbe_ligue, même dessin
+let courbePvL = 30;
+async function majCourbeLigue(lid, total) {
+  const z = $('pl-val'); if (!z) return;
+  document.querySelectorAll('#p-lig [data-pv]').forEach(b => { b.setAttribute('aria-pressed', Number(b.dataset.pv) === courbePvL); b.onclick = () => { courbePvL = Number(b.dataset.pv); majCourbeLigue(lid, total); }; });
+  const r = await sb.rpc('ma_courbe_ligue', {lid, jours: courbePvL}); if (!$('pl-val')) return;
+  const pts = (r.data || []).map(([t, v]) => [t * 1000, Number(v)]);
+  dessinerValeur(z, (pts.length ? pts : [[Date.now() - 3600e3, total]]).concat([[Date.now(), total]]), total);
+}
+function dessinerValeur(z, pts, total) {
   if (pts.length < 2) { z.innerHTML = ''; return; }
   // axe vertical gradué + curseur au doigt ou à la souris (1/12, demande d'Eddy)
   const W = 320, H = 130, L = 44, R = 6, T = 8, B = 16, x0 = pts[0][0], x1 = pts[pts.length - 1][0], vs = pts.map(p => p[1]).concat([DEPART]);
@@ -2928,7 +2949,7 @@ async function majCourbePorte() {
     <text x="${W - R}" y="${(Y(DEPART) - 4).toFixed(1)}" text-anchor="end" ${mono}>départ 10 000</text>
     <path d="${d} L${X(x1).toFixed(1)} ${H - B} L${X(x0).toFixed(1)} ${H - B}Z" fill="rgba(217,242,75,.12)"/>
     <path d="${d}" fill="none" stroke="#D9F24B" stroke-width="2.2" stroke-linejoin="round"/>
-    <circle cx="${X(x1).toFixed(1)}" cy="${Y(moi.total).toFixed(1)}" r="4" fill="#D9F24B"/>
+    <circle cx="${X(x1).toFixed(1)}" cy="${Y(total).toFixed(1)}" r="4" fill="#D9F24B"/>
     <text x="${L}" y="${H - 3}" ${mono}>${date(x0)}</text>
     <text x="${W - R}" y="${H - 3}" text-anchor="end" ${mono}>maintenant</text>
     <g class="survol" visibility="hidden"><line y1="${T}" y2="${H - B}" stroke="#F1EEF8" stroke-width="1" stroke-dasharray="3 3"/><circle r="5" fill="#D9F24B" stroke="#191523" stroke-width="2"/></g>
@@ -3042,35 +3063,44 @@ function ongletsPorte() {
     z.querySelectorAll('[data-pg]').forEach(b => b.onclick = () => { porteVue = b.dataset.pg; try { sessionStorage.setItem('strillo-pvue', porteVue); } catch (e) {} vPorte(); });
   }
   $('p-gen').hidden = porteVue !== 'general'; $('p-lig').hidden = porteVue === 'general';
+  if (porteVue !== 'general') $('p-liste').innerHTML = '';   // une seule courbe de position (#p-courbe) à la fois
   return porteVue === 'general';
 }
 async function vPorteLigue(id) {
-  const r = await sb.rpc('ligue_detail', {lid: Number(id)});
+  const [r, ro] = await Promise.all([sb.rpc('ligue_detail', {lid: Number(id)}), sb.rpc('ligue_mes_ordres', {lid: Number(id)})]);
   const z = $('p-lig');
   if (r.error) { z.innerHTML = `<div class="vide">${esc(r.error.message)}</div>`; return; }
+  if (porteVue !== String(id)) return;
   ligueSel = Number(id); lgDet = r.data;
+  const ords = (ro.data || []).map(o => ({titre: o.titre, sens: o.sens, prix: o.prix, montant: o.montant, cree_le: o.cree_le}));
   const l = lgDet.ligue, m = lgDet.moi, ps = m.positions || [], jeu = ps.reduce((a, p) => a + Number(p.valeur), 0), tot = Number(m.solde) + jeu, g = tot / DEPART - 1;
   const moiL = lgDet.membres.find(x => x.jid === moi.id), classes = lgDet.membres.filter(x => x.classe).length;
   z.innerHTML = `<div class="carte-noire">
-      <div class="etiq">${esc(l.emo)} ${esc(l.nom.toUpperCase())} · VALEUR</div>
+      <div class="etiq">${esc(l.emo)} ${esc(l.nom.toUpperCase())} · VALEUR TOTALE</div>
       <div style="display:flex;align-items:baseline;gap:10px;margin-top:4px;flex-wrap:wrap"><div class="gros">${fmt(tot)} pts</div><div style="font-family:var(--mono);font-size:13px;font-weight:600;color:${g >= 0 ? 'var(--lime)' : 'var(--down2)'}">${pct(g)} ce mois-ci</div></div>
       <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-family:var(--mono);font-size:11px;color:var(--gris2)">
         <span>En jeu : <span style="color:#F1EEF8">${fmt(jeu)}</span></span><span>Disponible : <span style="color:#F1EEF8">${fmt(m.solde)}</span></span><span>Positions : <span style="color:#F1EEF8">${ps.length}</span></span>
         ${moiL?.rang ? `<span>Rang : <span style="color:#F1EEF8">${moiL.rang}${moiL.rang === 1 ? 'er' : 'e'} / ${classes}</span></span>` : ''}
       </div>
-      <div style="display:flex;gap:8px;margin-top:12px"><button type="button" class="btn" id="pl-inv" style="background:var(--violet);color:#fff;min-height:40px;font-size:14px">＋ Investir</button><button type="button" class="btn" id="pl-lg" style="background:transparent;border:1.5px solid #4A4458;color:#F1EEF8;min-height:40px;font-size:14px">Voir la ligue ›</button></div>
+      <svg id="pl-val" viewBox="0 0 320 130" style="display:block;width:100%;height:auto;margin-top:10px" role="img" aria-label="Valeur du portefeuille de ligue dans le temps"></svg>
+      <div class="p-per" role="group" aria-label="Période de la courbe"><button type="button" data-pv="7" aria-pressed="false">7 J</button><button type="button" data-pv="30" aria-pressed="true">CE MOIS-CI</button></div>
     </div>
-    <div class="rub">MES POSITIONS DANS LA LIGUE</div>
-    <div class="liste">${ps.length ? ps.map(p => { const pv = Number(p.investi) ? Number(p.valeur) / Number(p.investi) - 1 : 0, o = ouverte === 'lg:' + p.t;
-      return `<div class="pos${o ? ' ouverte' : ''}"><button type="button" data-lp="${esc(p.t)}" aria-expanded="${o}"><span style="flex:1 1 auto;min-width:0"><span class="nom">${esc(nom(p.t))}</span><span class="sous">investi ${fmt(p.investi)} pts</span></span><span style="text-align:right"><span style="display:block;font-family:var(--mono);font-weight:600;font-size:14px">${fmt(p.valeur)} pts</span><span class="${cls(pv)}" style="display:block;font-family:var(--mono);font-size:11px;font-weight:600">${pct(pv)}</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${o ? '#6D4AFF' : '#6A6477'}" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex:0 0 auto;transform:rotate(${o ? 180 : 0}deg)"><polyline points="6,10 12,16 18,10"/></svg></button>${o ? `<div class="lots"><button type="button" class="btn contour" style="min-height:38px;font-size:13px;margin-top:4px" data-lf="${esc(p.t)}">Voir la fiche du titre</button><div style="display:flex;gap:8px"><button type="button" class="btn violet" style="min-height:38px;font-size:13px" data-la="${esc(p.t)}">Renforcer</button><button type="button" class="btn contour" style="min-height:38px;font-size:13px" data-lv2="${esc(p.t)}">Vendre</button></div></div>` : ''}</div>`; }).join('')
+    <div style="display:flex;gap:8px;margin-top:12px"><button type="button" class="btn violet" id="pl-inv" style="min-height:42px;font-size:14px">＋ Investir</button><button type="button" class="btn contour" id="pl-lg" style="min-height:42px;font-size:14px">Voir la ligue ›</button></div>
+    <div class="rub">MES POSITIONS</div>
+    <div class="liste">${ps.length ? ps.map(p => { const pv = Number(p.investi) ? Number(p.valeur) / Number(p.investi) - 1 : 0, o = ouverte === 'lg:' + p.t, achats = ords.filter(x => x.titre === p.t && x.sens === 'investir'), px = Number(p.q) ? Number(p.valeur) / Number(p.q) : 0;
+      const lots = achats.slice(-6).map(a => { const val = Number(a.montant) * px / Number(a.prix), rr = val / Number(a.montant) - 1;
+        return `<div class="lot"><span style="color:var(--gris);min-width:0"><span class="q">${new Date(a.cree_le).toLocaleString('fr-FR', {weekday: 'short', hour: '2-digit', minute: '2-digit'})}</span>investi ${fmt(a.montant)} au cours de ${fmt(a.prix)}</span><span class="${cls(rr)}">${fmt(val)} · ${pct(rr)}</span></div>`; }).join('');
+      return `<div class="pos${o ? ' ouverte' : ''}"><button type="button" data-lp="${esc(p.t)}" aria-expanded="${o}"><span style="flex:1 1 auto;min-width:0"><span class="nom">${esc(nom(p.t))}</span><span class="sous">investi ${fmt(p.investi)} pts · ${achats.length} achat${achats.length > 1 ? 's' : ''}</span></span><span style="text-align:right"><span style="display:block;font-family:var(--mono);font-weight:600;font-size:14px">${fmt(p.valeur)} pts</span><span class="${cls(pv)}" style="display:block;font-family:var(--mono);font-size:11px;font-weight:600">${pct(pv)}</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${o ? '#6D4AFF' : '#6A6477'}" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex:0 0 auto;transform:rotate(${o ? 180 : 0}deg)"><polyline points="6,10 12,16 18,10"/></svg></button>${o ? `<div class="lots"><svg id="p-courbe" viewBox="0 0 342 120" style="touch-action:pan-y;display:block;width:100%;height:auto;margin-bottom:2px" role="img" aria-label="Cours sur 7 jours, avec tes achats"></svg><div class="axes" id="p-axes" style="padding:0 2px 6px"></div>${lots}<button type="button" class="btn contour" style="min-height:38px;font-size:13px;margin-top:4px" data-lf="${esc(p.t)}">Voir la fiche du titre</button><div style="display:flex;gap:8px"><button type="button" class="btn violet" style="min-height:38px;font-size:13px" data-la="${esc(p.t)}">Renforcer</button><button type="button" class="btn contour" style="min-height:38px;font-size:13px" data-lv2="${esc(p.t)}">Vendre</button></div></div>` : ''}</div>`; }).join('')
       : '<div class="vide">Aucun mot dans cette ligue pour l\'instant. Investis, ou recopie ton portefeuille général.</div>'}</div>
     <button type="button" class="btn contour" id="pl-cop" style="margin-top:12px">📋 Recopier mon portefeuille général</button>
     <p style="font-size:12px;color:var(--gris);padding:10px 4px 0;line-height:1.5;margin:0">Portefeuille propre à la ligue : 10 000 pts au départ, remis à 10 000 le 1er du mois. Ce que tu y fais ne change ni les cours ni ton classement général.</p>`;
   z.querySelectorAll('[data-lp]').forEach(b => b.onclick = () => { ouverte = ouverte === 'lg:' + b.dataset.lp ? null : 'lg:' + b.dataset.lp; vPorteLigue(id); });
   z.querySelectorAll('[data-lf]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.lf));
-  z.querySelectorAll('[data-la]').forEach(b => b.onclick = () => investirLigue(b.dataset.la));
-  z.querySelectorAll('[data-lv2]').forEach(b => b.onclick = () => revendreLigue(b.dataset.lv2));
+  z.querySelectorAll('[data-la]').forEach(b => b.onclick = () => ordreLigue(b.dataset.la, 'achat'));
+  z.querySelectorAll('[data-lv2]').forEach(b => b.onclick = () => ordreLigue(b.dataset.lv2, 'vente'));
   $('pl-inv').onclick = () => investirLigue(); $('pl-lg').onclick = () => ouvrirLigue(Number(id)); $('pl-cop').onclick = () => recopierLigue();
+  majCourbeLigue(Number(id), tot);
+  const ov = ps.find(p => ouverte === 'lg:' + p.t); if (ov) courbePosition(ov.t, 'lg:' + ov.t, ords);
 }
 function rafraichirLg() { if (ecranCourant() === 'portefeuille') vPorte(); else vLg(); chargerLigues(); }
 function vPorte() {
@@ -3125,8 +3155,8 @@ function vPorte() {
     brouillonAuto[t] = {d: b.dataset.adq}; vPorte();
   });
   if (ouverte && porte.some(p => p.titre === ouverte)) courbePosition(ouverte);
-  $('p-liste').querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sel = b.dataset.a; sens = 'achat'; montant = null; aller('ordre'); });
-  $('p-liste').querySelectorAll('[data-v]').forEach(b => b.onclick = () => { sel = b.dataset.v; sens = 'vente'; montant = null; aller('ordre'); });
+  $('p-liste').querySelectorAll('[data-a]').forEach(b => b.onclick = () => { ordreLig = null; sel = b.dataset.a; sens = 'achat'; montant = null; aller('ordre'); });
+  $('p-liste').querySelectorAll('[data-v]').forEach(b => b.onclick = () => { ordreLig = null; sel = b.dataset.v; sens = 'vente'; montant = null; aller('ordre'); });
 }
 
 function blocAuto(p) {
@@ -3171,11 +3201,11 @@ function blocAuto(p) {
     <p class="auto-n">${note} Vérifié à chaque mise à jour des cours ; toute la position est revendue au cours du moment. Laisse une case vide pour ne régler qu'un seul seuil.</p></div>`;
 }
 
-async function courbePosition(t) {
-  const h = await chargerHisto(t); if (ouverte !== t || !$('p-courbe')) return;
+async function courbePosition(t, cle = t, ords = ordres) {
+  const h = await chargerHisto(t); if (ouverte !== cle || !$('p-courbe')) return;
   const s = depuisN(h, 168);
   if (s.length < 2) { $('p-courbe').innerHTML = '<text x="171" y="58" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#6A6477">historique en cours de constitution</text>'; return; }
-  const marqueurs = ordres.filter(o => o.titre === t && o.sens === 'investir').map(o => ({t: new Date(o.cree_le), p: Number(o.prix)}));
+  const marqueurs = ords.filter(o => o.titre === t && o.sens === 'investir').map(o => ({t: new Date(o.cree_le), p: Number(o.prix)}));
   graphe($('p-courbe'), s, {H: 120, marqueurs});
   const et = [0, .5, 1].map(f => s[Math.round(f * (s.length - 1))].h);
   $('p-axes').innerHTML = et.map((d, i) => `<span>${i === 2 ? 'maint.' : d.toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'})}</span>`).join('') + '<span style="color:#6D4AFF">● tes achats</span>';
