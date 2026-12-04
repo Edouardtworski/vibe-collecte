@@ -574,6 +574,7 @@ expliqué dans les règles « En pratique » ; « Ça retombe » inchangé) (Tou
 - Étude ponctuelle (1/12) : `etude-radio.yml` / `scripts/etude_radio.py` — journaux radio publiés en podcast (annuaire Apple
   Podcasts France) : heure de mise en ligne, durée, hébergeur ; entrées `recherches` (séparées par ;), `auteur` (filtre) et `flux` (flux à vérifier directement) ;
   rapport dans le journal, ne modifie rien.
+- Étude ponctuelle (4/12, cas TÉLÉTHON : courbe « 1 AN » commençant au 30 octobre) : `etude-courbe.yml` / `scripts/etude_courbe.py` — lignes de courbes d'un mot, et nombre de mots actifs sans historique avant octobre 2026 ; ne modifie rien.
 - Étude ponctuelle (4/12, cas HANDBALL : « canceling statement due to statement timeout » en cotant) : `etude-coter.yml` / `scripts/etude_coter.py` — temps des lectures faites par `coter` (compte des articles, `analyser_mot`, taille de `presse`) ; ne modifie rien.
 - Étude ponctuelle (3/12) : `etude-saison.yml` / `scripts/etude_saison.py` — vérifie le classement de la saison en cours (`_calcul_saison`) : valeur, départ retenu, % de gain, 1re valeur horaire du mois, jours joués, ordres du mois, rang au général ; pseudos abrégés (journal public) ; ne modifie rien.
 - Étude ponctuelle (2/12) : `etude-videos.yml` / `scripts/etude_videos.py` — vidéos courtes (Shorts) YouTube des médias :

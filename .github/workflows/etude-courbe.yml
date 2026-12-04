@@ -1,0 +1,20 @@
+name: STRILLO · Vérification de l'historique des courbes (outil)
+on:
+  workflow_dispatch:
+    inputs:
+      mot:
+        description: "Mot à examiner (avec le $, ex. $TÉLÉTHON)"
+        required: false
+        default: "$TÉLÉTHON"
+permissions:
+  contents: read
+jobs:
+  e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/etude_courbe.py
+        env:
+          MOT: ${{ github.event.inputs.mot }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
