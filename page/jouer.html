@@ -1314,7 +1314,7 @@ body.sombre .majb b{color:var(--lime)}
     <div class="bloc" id="r-ligues" hidden>
       <h3>LES LIGUES ENTRE AMIS</h3>
       <p style="margin:8px 0 0;font-size:14px;line-height:1.6">Une ligue est un <b>classement privé</b> entre joueurs qui se connaissent. On la crée dans <b>Ligues</b>, on invite par un lien (WhatsApp) ou un code ; on peut être dans plusieurs ligues, 50 joueurs au plus par ligue. Le créateur l'organise (renommer, changer le code, retirer un membre).</p>
-      <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Le portefeuille</b> : chaque joueur a un <b>portefeuille propre à chaque ligue</b>, 10 000 pts rien que pour elle, remis à 10 000 le 1er de chaque mois. En rejoignant, on part de zéro ou on copie son portefeuille général ramené à 10 000 pts (mêmes proportions) ; « Recopier » est possible une fois par semaine. Sur l'écran d'achat et de vente, le bloc <b>« Aussi dans mes ligues »</b> passe le même ordre dans les ligues que tu coches, avec le nombre de points que tu choisis pour chacune (au départ, le même montant, dans la limite de ce que la ligue permet). Ce qu'on fait dans un portefeuille de ligue ne change ni les cours, ni le classement général.</p>
+      <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Le portefeuille</b> : chaque joueur a un <b>portefeuille propre à chaque ligue</b>, 10 000 pts rien que pour elle, remis à 10 000 le 1er de chaque mois. En rejoignant, on part de 10 000 pts à placer comme on veut. Sur l'écran d'achat et de vente, le bloc <b>« Aussi dans mes ligues »</b> passe le même ordre dans les ligues que tu coches, avec le nombre de points que tu choisis pour chacune (au départ, le même montant, dans la limite de ce que la ligue permet). Ce qu'on fait dans un portefeuille de ligue ne change ni les cours, ni le classement général.</p>
       <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Les ligues à thème</b> (Politique, Monde, Société, Économie, Tech, Sport, Culture) n'acceptent que des mots de leur catégorie. Si un mot change de catégorie, on le garde, mais on ne peut plus en racheter.</p>
       <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Le classement</b> : au mois, sur le % de gain ; au moins 1 ordre dans le mois pour être classé. <b>Ce que voient tes amis</b> : tes mots et leur % de gain, et sous le classement de la ligue tes achats et ventes (« a investi sur… », « a revendu… »), avec 24 h de retard, jamais les montants.</p>
       <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Les bonus</b> : 5 par mois et par ligue. ⚡ <b>Double</b> (un de tes mots compte double 24 h, en gain comme en perte), 🌫️ <b>Brouillard</b> (ton portefeuille caché 7 jours), 🛡️ <b>Bouclier</b> (arrête le prochain Gel ou Espion), 🕵️ <b>Espion</b> (le portefeuille d'un ami en direct 24 h), 🧊 <b>Gel</b> (un ami ne peut plus acheter un mot 24 h dans la ligue). Elles ne changent <b>que le score de la ligue</b>, jamais tes vrais points, le classement général ni les cours.</p>
@@ -2648,7 +2648,7 @@ function creerLigue() {
       <div class="lg-lab">EMBLÈME</div><div class="pu">${['🏆','🏠','💼','⚽','🍻','🎓','🔥','🦁','🎬','🏛️'].map(x => `<button type="button" data-emo="${x}" aria-pressed="${c.emo === x}" style="font-size:18px">${x}</button>`).join('')}</div>
       <div class="lg-lab">THÈME · NE CHANGE PLUS ENSUITE</div><div class="pu">${THEMES_L.map(([k, t]) => `<button type="button" data-th="${k ?? ''}" aria-pressed="${c.theme === k}" style="font-family:var(--texte)">${t}</button>`).join('')}</div>
       ${c.theme ? `<div class="s" style="margin:8px 0 0">Ligue ${esc(themeMot(c.theme))} : on n'y investit que sur des mots de cette catégorie.</div>` : ''}
-      <div class="bloc" style="margin-top:12px;font-size:13px;line-height:1.5">🎯 Chaque joueur a <b>un portefeuille propre à la ligue</b> : 10 000 pts, remis à 10 000 le 1er de chaque mois. En entrant, on peut copier son portefeuille général. Ensuite, chaque achat ou vente peut être appliqué aussi à ses ligues (case sur l'écran d'achat).</div>
+      <div class="bloc" style="margin-top:12px;font-size:13px;line-height:1.5">🎯 Chaque joueur a <b>un portefeuille propre à la ligue</b> : 10 000 pts, remis à 10 000 le 1er de chaque mois. En entrant, tu as 10 000 pts à placer comme tu veux. Ensuite, chaque achat ou vente peut être appliqué aussi à ses ligues (case sur l'écran d'achat).</div>
       <p class="s" id="lgc-err" style="color:var(--down)"></p>
       <button type="button" class="btn violet" id="lgc-ok">Créer la ligue</button>`;
     const n = f.querySelector('#lgc-nom'); n.oninput = () => c.nom = n.value;
@@ -2677,7 +2677,7 @@ function inviterLigue(l) {
 }
 async function rejoindreLigue(code) {
   const f = feuille('');
-  let ap = null, copie = true;
+  let ap = null;   // 4/12 au soir (décision d'Eddy) : plus de copie du portefeuille général, on part toujours de 10 000 pts
   const peindre = (err) => {
     f.querySelector('.f').innerHTML = `<div class="poi"></div>` + (!ap
       ? `<h4>Rejoindre une ligue</h4><div class="s">Tape le code reçu (le plus souvent, il suffit de toucher le lien reçu sur WhatsApp).</div>
@@ -2685,12 +2685,9 @@ async function rejoindreLigue(code) {
          <p class="s" style="color:var(--down)">${esc(err || '')}</p><button type="button" class="btn violet" id="lgr-ok">Continuer</button>`
       : `<div style="text-align:center"><div style="font-size:44px">${esc(ap.emo)}</div><div class="s" style="margin:0">${esc(ap.organisateur || '')} t'invite dans</div><h4>${esc(ap.nom)}</h4>
          <div class="s">${ap.membres} joueur${ap.membres > 1 ? 's' : ''}${ap.theme ? ' · thème ' + esc(themeMot(ap.theme)) : ''} · ${ap.porte === 'commun' ? 'ton portefeuille habituel' : 'portefeuille propre à la ligue'}</div></div>
-         ${ap.porte === 'ligue' && !ap.deja ? `<div class="lg-lab">COMMENT TU COMMENCES ?</div>
-           <button type="button" class="lg-ch" data-cp="1" aria-pressed="${copie}"><b>📋 Copier mon portefeuille général</b><span>Mêmes mots${ap.theme ? ' (du thème seulement)' : ''}, mêmes proportions, ramenés à 10 000 pts. Ensuite, les deux vivent leur vie.</span></button>
-           <button type="button" class="lg-ch" data-cp="0" aria-pressed="${!copie}"><b>🆕 Partir de zéro</b><span>10 000 pts à placer comme tu veux.</span></button>` : ''}
+         ${ap.porte === 'ligue' && !ap.deja ? `<div class="bloc" style="margin-top:10px;font-size:13px">🆕 Tu commences avec <b>10 000 pts</b> rien que pour cette ligue, à placer comme tu veux.</div>` : ''}
          <p class="s" style="color:var(--down)">${esc(err || '')}</p>
          <button type="button" class="btn violet" id="lgr-ok">${ap.deja ? 'Ouvrir la ligue' : 'Entrer dans la ligue'}</button>`);
-    f.querySelectorAll('[data-cp]').forEach(b => b.onclick = () => { copie = b.dataset.cp === '1'; peindre(); });
     f.querySelector('#lgr-ok').onclick = async () => {
       if (!ap) {
         code = f.querySelector('#lgr-code').value;
@@ -2699,7 +2696,7 @@ async function rejoindreLigue(code) {
         ap = r.data; return peindre();
       }
       if (ap.deja) { f.remove(); return ouvrirLigue(ap.id); }
-      const r = await sb.rpc('rejoindre_ligue', {p_code: code, p_copie: copie});
+      const r = await sb.rpc('rejoindre_ligue', {p_code: code, p_copie: false});
       if (r.error) return peindre(r.error.message);
       f.remove(); await chargerLigues(); dire(`👋 Bienvenue dans ${ap.nom} !`); ouvrirLigue(r.data);
     };
@@ -2806,10 +2803,6 @@ function jouerCarte(k) {
     };
   };
   peindre();
-}
-function recopierLigue() {
-  const f = feuille(`<h4>📋 Recopier mon portefeuille général</h4><div class="s">Ton portefeuille de ligue est revendu, puis remplacé par une copie de ton portefeuille général${lgDet.ligue.theme ? ' (mots du thème seulement)' : ''}, ramenée à sa valeur actuelle. Une fois par semaine au plus.</div><button type="button" class="btn violet" id="lgk">Recopier</button>`);
-  f.querySelector('#lgk').onclick = async () => { const r = await sb.rpc('recopier_ligue', {lid: ligueSel}); f.remove(); if (r.error) return dire(r.error.message); dire('📋 Portefeuille recopié.'); rafraichirLg(); };
 }
 function ficheAmi(jid) {
   const x = lgDet.membres.find(m => m.jid === jid); if (!x) return;
@@ -3101,14 +3094,13 @@ async function vPorteLigue(id) {
       const lots = achats.slice(-6).map(a => { const val = Number(a.montant) * px / Number(a.prix), rr = val / Number(a.montant) - 1;
         return `<div class="lot"><span style="color:var(--gris);min-width:0"><span class="q">${new Date(a.cree_le).toLocaleString('fr-FR', {weekday: 'short', hour: '2-digit', minute: '2-digit'})}</span>investi ${fmt(a.montant)} au cours de ${fmt(a.prix)}</span><span class="${cls(rr)}">${fmt(val)} · ${pct(rr)}</span></div>`; }).join('');
       return `<div class="pos${o ? ' ouverte' : ''}"><button type="button" data-lp="${esc(p.t)}" aria-expanded="${o}"><span style="flex:1 1 auto;min-width:0"><span class="nom">${esc(nom(p.t))}</span><span class="sous">investi ${fmt(p.investi)} pts · ${achats.length} achat${achats.length > 1 ? 's' : ''}</span></span><span style="text-align:right"><span style="display:block;font-family:var(--mono);font-weight:600;font-size:14px">${fmt(p.valeur)} pts</span><span class="${cls(pv)}" style="display:block;font-family:var(--mono);font-size:11px;font-weight:600">${pct(pv)}</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${o ? '#6D4AFF' : '#6A6477'}" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex:0 0 auto;transform:rotate(${o ? 180 : 0}deg)"><polyline points="6,10 12,16 18,10"/></svg></button>${o ? `<div class="lots"><svg id="p-courbe" viewBox="0 0 342 120" style="touch-action:pan-y;display:block;width:100%;height:auto;margin-bottom:2px" role="img" aria-label="Cours sur 7 jours, avec tes achats"></svg><div class="axes" id="p-axes" style="padding:0 2px 6px"></div>${lots}<button type="button" class="btn contour" style="min-height:38px;font-size:13px;margin-top:4px" data-lf="${esc(p.t)}">Voir la fiche du titre</button><div style="display:flex;gap:8px"><button type="button" class="btn violet" style="min-height:38px;font-size:13px" data-la="${esc(p.t)}">Renforcer</button><button type="button" class="btn contour" style="min-height:38px;font-size:13px" data-lv2="${esc(p.t)}">Vendre</button></div></div>` : ''}</div>`; }).join('')
-      : '<div class="vide">Aucun mot dans cette ligue pour l\'instant. Investis, ou recopie ton portefeuille général.</div>'}</div>
-    <button type="button" class="btn contour" id="pl-cop" style="margin-top:12px">📋 Recopier mon portefeuille général</button>
+      : '<div class="vide">Aucun mot dans cette ligue pour l\'instant. Touche « Investir » pour placer tes 10 000 pts.</div>'}</div>
     <p style="font-size:12px;color:var(--gris);padding:10px 4px 0;line-height:1.5;margin:0">Portefeuille propre à la ligue : 10 000 pts au départ, remis à 10 000 le 1er du mois. Ce que tu y fais ne change ni les cours ni ton classement général.</p>`;
   z.querySelectorAll('[data-lp]').forEach(b => b.onclick = () => { ouverte = ouverte === 'lg:' + b.dataset.lp ? null : 'lg:' + b.dataset.lp; vPorteLigue(id); });
   z.querySelectorAll('[data-lf]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.lf));
   z.querySelectorAll('[data-la]').forEach(b => b.onclick = () => ordreLigue(b.dataset.la, 'achat'));
   z.querySelectorAll('[data-lv2]').forEach(b => b.onclick = () => ordreLigue(b.dataset.lv2, 'vente'));
-  $('pl-inv').onclick = () => investirLigue(); $('pl-lg').onclick = () => ouvrirLigue(Number(id)); $('pl-cop').onclick = () => recopierLigue();
+  $('pl-inv').onclick = () => investirLigue(); $('pl-lg').onclick = () => ouvrirLigue(Number(id));
   majCourbeLigue(Number(id), tot);
   const ov = ps.find(p => ouverte === 'lg:' + p.t); if (ov) courbePosition(ov.t, 'lg:' + ov.t, ords);
 }
