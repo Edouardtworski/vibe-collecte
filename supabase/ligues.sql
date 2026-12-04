@@ -8,7 +8,11 @@
 --     classé = au moins 1 ordre dans le mois ; palmarès figé à la fin du mois (cloturer_ligues, appelé par saisons.py) ;
 --   · ce que voient les amis : mots détenus et leur % de gain, état d'il y a 24 h, jamais les montants ;
 --   · chat de ligue (mêmes filtres que le chat général).
---   Étape 2 (plus tard) : cartes bonus/malus, récap du lundi, notifications.
+--   · étape 2 (même jour) : 5 cartes par mois et par ligue (⚡ Double, 🌫️ Brouillard, 🛡️ Bouclier, 🕵️ Espion, 🧊 Gel), qui ne changent
+--     que le score de la ligue ; récap de la semaine le lundi vers 8 h avec petits titres (recap_ligues, appelé par alertes.py) ;
+--     notifications : carte jouée contre soi, ami qui rejoint, résultat du mois, récap (notifications.type lg_*) ;
+--   · accès pendant l'essai : admin, testeurs choisis par Eddy (table ligues_testeurs, e-mails ajoutés à la main dans l'éditeur,
+--     jamais dans ce fichier public), et tout membre d'une ligue (invité par lien).
 -- Toutes les tables passent par des fonctions (aucun accès direct depuis la page).
 
 create table if not exists public.ligues (
@@ -68,6 +72,31 @@ create table if not exists public.ligue_resultats (
   pct    numeric not null,
   primary key (ligue, saison, joueur)
 );
+create table if not exists public.ligue_cartes (
+  id      bigint generated always as identity primary key,
+  ligue   bigint not null references public.ligues(id) on delete cascade,
+  joueur  uuid not null references public.joueurs(id) on delete cascade,
+  carte   text not null check (carte in ('double', 'brouillard', 'bouclier', 'espion', 'gel')),
+  cible   uuid references public.joueurs(id) on delete cascade,
+  titre   text,
+  q       numeric,                                   -- Double : quantité détenue au moment de jouer
+  px0     numeric,                                   -- Double : cours au moment de jouer
+  debut   timestamptz not null default now(),
+  fin     timestamptz,                               -- Bouclier : null tant qu'il n'a pas servi
+  bloquee boolean not null default false             -- carte arrêtée par un Bouclier
+);
+create index if not exists ligue_cartes_l on public.ligue_cartes (ligue, debut);
+create table if not exists public.ligue_recaps (
+  ligue   bigint not null references public.ligues(id) on delete cascade,
+  semaine date not null,
+  donnees jsonb not null,
+  primary key (ligue, semaine)
+);
+create table if not exists public.ligues_testeurs (email text primary key);
+alter table public.ligue_cartes enable row level security;
+alter table public.ligue_recaps enable row level security;
+alter table public.ligues_testeurs enable row level security;
+revoke all on public.ligue_cartes, public.ligue_recaps, public.ligues_testeurs from anon, authenticated;
 alter table public.ligues enable row level security;
 alter table public.ligue_membres enable row level security;
 alter table public.ligue_positions enable row level security;
@@ -82,6 +111,15 @@ create or replace function public._debut_mois() returns timestamptz
 language sql stable security definer set search_path = public as $$
   select coalesce((select debut from saisons where id = saison_courante()), date_trunc('month', now() at time zone 'Europe/Paris') at time zone 'Europe/Paris')
 $$;
+
+-- les ligues sont-elles ouvertes à ce joueur ? (essai : admin, testeurs, membres)
+create or replace function public.ligues_acces() returns boolean
+language sql stable security definer set search_path = public as $$
+  select coalesce((select admin from joueurs where id = auth.uid()), false)
+      or exists (select 1 from ligues_testeurs t join auth.users u on lower(u.email) = lower(t.email) where u.id = auth.uid())
+      or exists (select 1 from ligue_membres where joueur = auth.uid())
+$$;
+grant execute on function public.ligues_acces() to authenticated;
 
 create or replace function public._membre(lid bigint) returns void
 language plpgsql stable security definer set search_path = public as $$
@@ -132,6 +170,7 @@ returns json language plpgsql security definer set search_path = public as $$
 declare uid uuid := auth.uid(); n text := btrim(coalesce(p_nom, '')); lid bigint; c text;
 begin
   if uid is null then raise exception 'Connecte-toi pour créer une ligue.'; end if;
+  if not ligues_acces() then raise exception 'Les ligues arrivent bientôt.'; end if;
   if char_length(n) < 2 or char_length(n) > 30 then raise exception 'Le nom doit faire entre 2 et 30 caractères.'; end if;
   if p_theme is not null and p_theme not in ('politique', 'monde', 'société', 'entreprises', 'tech', 'sport', 'culture') then
     raise exception 'Thème inconnu.';
@@ -169,6 +208,10 @@ begin
   insert into ligue_membres (ligue, joueur, solde) values (l.id, uid, case when l.porte = 'ligue' then 10000 else 0 end);
   if l.porte = 'ligue' and p_copie then perform _copier_general(l.id, uid, 10000); end if;
   insert into ligue_messages (ligue, texte) values (l.id, '👋 ' || (select pseudo from joueurs where id = uid) || ' a rejoint la ligue');
+  insert into notifications (joueur, titre, texte, type)
+    select m.joueur, l.nom, (select pseudo from joueurs where id = uid) || ' a rejoint ' || l.nom || '. La ligue compte maintenant '
+           || (select count(*) from ligue_membres x where x.ligue = l.id) || ' joueurs.', 'lg_arrivee'
+    from ligue_membres m where m.ligue = l.id and m.joueur <> uid;
   return l.id;
 end $$;
 
@@ -207,7 +250,23 @@ begin
   return (select json_build_object('nom', nom, 'code', code) from ligues where id = lid);
 end $$;
 
--- valeur et % de gain du mois de chaque membre d'une ligue
+-- effet des cartes sur le score de ligue d'un joueur, en points (jamais sur ses vrais points)
+--   ⚡ Double : la variation de son mot pendant 24 h compte une 2e fois ; 🧊 Gel (portefeuille habituel) : ses achats du mot gelé
+--   pendant les 24 h ne comptent pas (leur gain ou leur perte est retiré du score de ligue)
+create or replace function public._bonus_cartes(lid bigint, j uuid, sid text default null) returns numeric
+language sql stable security definer set search_path = public as $$
+  with sa as (select debut, fin from saisons where id = coalesce(sid, saison_courante()))
+  select coalesce((select sum(c.q * (case when now() < c.fin then prix(c.titre, j) else coalesce(prix_a(c.titre, c.fin), prix(c.titre, j)) end - c.px0))
+                   from ligue_cartes c, sa where c.ligue = lid and c.joueur = j and c.carte = 'double' and not c.bloquee
+                     and c.debut >= sa.debut and c.debut < sa.fin), 0)
+       - coalesce((select sum(o.quantite * (prix(o.titre, j) - o.prix))
+                   from ligue_cartes c join ligues l on l.id = c.ligue and l.porte = 'commun'
+                   join ordres o on o.joueur = j and o.titre = c.titre and o.sens = 'investir' and o.cree_le between c.debut and c.fin, sa
+                   where c.ligue = lid and c.cible = j and c.carte = 'gel' and not c.bloquee and c.debut >= sa.debut and c.debut < sa.fin), 0)
+$$;
+revoke all on function public._bonus_cartes(bigint, uuid, text) from public, anon, authenticated;
+
+-- valeur et % de gain du mois de chaque membre d'une ligue (cartes comprises)
 drop function if exists public._scores_ligue(bigint);
 create or replace function public._scores_ligue(lid bigint, sid text default null)
 returns table (jid uuid, valeur numeric, depart numeric, pct numeric, classe boolean)
@@ -218,8 +277,8 @@ begin
   select * into l from ligues where id = lid;
   if l.porte = 'commun' then
     return query
-      select m.joueur, c.valeur, c.depart, c.pct, c.jid is not null
-      from ligue_membres m left join _calcul_saison(sa) c on c.jid = m.joueur
+      select m.joueur, round(c.valeur + b.x), c.depart, round((c.valeur + b.x) / nullif(c.depart, 0) - 1, 4), c.jid is not null
+      from ligue_membres m left join _calcul_saison(sa) c on c.jid = m.joueur, lateral (select _bonus_cartes(lid, m.joueur, sa) as x) b
       where m.ligue = lid;
   else
     return query
@@ -227,23 +286,25 @@ begin
              exists (select 1 from ligue_ordres o where o.ligue = lid and o.joueur = m.joueur and o.cree_le >= d0)
       from ligue_membres m,
            lateral (select round(m.solde + coalesce((select sum(p.quantite * prix(p.titre, m.joueur)) from ligue_positions p
-                                                    where p.ligue = lid and p.joueur = m.joueur and p.quantite > 0), 0)) as val) v
+                                                    where p.ligue = lid and p.joueur = m.joueur and p.quantite > 0), 0)
+                                 + _bonus_cartes(lid, m.joueur, sa)) as val) v
       where m.ligue = lid;
   end if;
 end $$;
 revoke all on function public._scores_ligue(bigint, text) from public, anon, authenticated;
 
 -- mots d'un membre tels qu'ils étaient il y a 24 h, avec leur % de gain au cours d'aujourd'hui (jamais les montants)
-create or replace function public._mots_differes(lid bigint, j uuid) returns json
+drop function if exists public._mots_differes(bigint, uuid);
+create or replace function public._mots_differes(lid bigint, j uuid, retard interval default interval '24 hours') returns json
 language sql stable security definer set search_path = public as $$
   with l as (select porte from ligues where id = lid),
   o as (
     select titre, sens, quantite, montant from ordres, l
-     where l.porte = 'commun' and joueur = j and cree_le < now() - interval '24 hours'
+     where l.porte = 'commun' and joueur = j and cree_le <= now() - retard
        and cree_le >= coalesce((select max(debut) from saisons where mode = 'remise' and debut <= now()), '-infinity')
     union all
     select titre, sens, quantite, montant from ligue_ordres, l
-     where l.porte = 'ligue' and ligue = lid and joueur = j and cree_le < now() - interval '24 hours'
+     where l.porte = 'ligue' and ligue = lid and joueur = j and cree_le <= now() - retard
        and cree_le >= _debut_mois()
   ),
   g as (
@@ -254,7 +315,7 @@ language sql stable security definer set search_path = public as $$
   select coalesce(json_agg(json_build_object('t', titre, 'pct', round(prix(titre, j) / pm - 1, 4)) order by q * prix(titre, j) desc), '[]'::json)
   from (select * from g where q > 0.0001 and pm > 0 order by q * prix(titre, j) desc limit 8) x
 $$;
-revoke all on function public._mots_differes(bigint, uuid) from public, anon, authenticated;
+revoke all on function public._mots_differes(bigint, uuid, interval) from public, anon, authenticated;
 
 create or replace function public.mes_ligues() returns json
 language sql stable security definer set search_path = public as $$
@@ -281,10 +342,28 @@ begin
                    'valeur', sc.valeur, 'pct', sc.pct, 'classe', sc.classe, 'rang', z.rang,
                    'champion', (select true from ligue_resultats r2 where r2.ligue = lid and r2.joueur = j.id and r2.rang = 1
                                   and r2.saison = (select max(saison) from ligue_resultats r3 where r3.ligue = lid)),
-                   'mots', case when j.id = uid then null else _mots_differes(lid, j.id) end)
+                   'effets', (select coalesce(json_agg(distinct c.carte), '[]'::json) from ligue_cartes c where c.ligue = lid and not c.bloquee
+                                and now() < c.fin and ((c.joueur = j.id and c.carte in ('double', 'brouillard')) or (c.cible = j.id and c.carte = 'gel'))),
+                   'titre', (select r2.donnees->'titres'->>(j.id::text) from ligue_recaps r2 where r2.ligue = lid order by r2.semaine desc limit 1),
+                   'espion', exists (select 1 from ligue_cartes c where c.ligue = lid and c.joueur = uid and c.cible = j.id and c.carte = 'espion'
+                                       and not c.bloquee and now() < c.fin),
+                   'cache', j.id <> uid and exists (select 1 from ligue_cartes c where c.ligue = lid and c.joueur = j.id and c.carte = 'brouillard' and now() < c.fin)
+                            and not exists (select 1 from ligue_cartes c where c.ligue = lid and c.joueur = uid and c.cible = j.id and c.carte = 'espion'
+                                              and not c.bloquee and now() < c.fin),
+                   'mots', case when j.id = uid then null
+                                when exists (select 1 from ligue_cartes c where c.ligue = lid and c.joueur = uid and c.cible = j.id and c.carte = 'espion'
+                                               and not c.bloquee and now() < c.fin) then _mots_differes(lid, j.id, interval '0')
+                                when exists (select 1 from ligue_cartes c where c.ligue = lid and c.joueur = j.id and c.carte = 'brouillard' and now() < c.fin) then null
+                                else _mots_differes(lid, j.id) end)
                    order by sc.classe desc, sc.pct desc nulls last, j.pseudo), '[]'::json)
                  from _scores_ligue(lid) sc join joueurs j on j.id = sc.jid
                  left join (select x.jid, rank() over (order by x.pct desc) as rang from _scores_ligue(lid) x where x.classe) z on z.jid = sc.jid),
+    'recap', (select json_build_object('semaine', semaine, 'donnees', donnees) from ligue_recaps where ligue = lid order by semaine desc limit 1),
+    'cartes', json_build_object(
+       'reste', 5 - (select count(*) from ligue_cartes c where c.ligue = lid and c.joueur = uid and c.debut >= _debut_mois()),
+       'bouclier', exists (select 1 from ligue_cartes c where c.ligue = lid and c.joueur = uid and c.carte = 'bouclier' and c.fin is null),
+       'gels', (select coalesce(json_agg(json_build_object('t', c.titre, 'fin', c.fin, 'par', (select pseudo from joueurs where id = c.joueur))), '[]'::json)
+                from ligue_cartes c where c.ligue = lid and c.cible = uid and c.carte = 'gel' and not c.bloquee and now() < c.fin)),
     'moi', (select json_build_object('solde', m.solde, 'copie_le', m.copie_le,
               'positions', (select coalesce(json_agg(json_build_object('t', p.titre, 'q', p.quantite, 'investi', p.investi,
                               'valeur', round(p.quantite * prix(p.titre, uid))) order by p.quantite * prix(p.titre, uid) desc), '[]'::json)
@@ -314,6 +393,10 @@ begin
   if not exists (select 1 from titres where titre = t and statut = 'actif') then raise exception 'Ce mot n''est pas disponible.'; end if;
   if l.theme is not null and (select cat from titres where titre = t) is distinct from l.theme then
     raise exception 'Ce mot ne fait pas partie du thème de la ligue.';
+  end if;
+  if exists (select 1 from ligue_cartes c where c.ligue = lid and c.cible = uid and c.carte = 'gel' and c.titre = t and not c.bloquee and now() < c.fin) then
+    raise exception '🧊 Ce mot est gelé pour toi dans cette ligue jusqu''à %.', to_char((select max(fin) from ligue_cartes c where c.ligue = lid and c.cible = uid
+      and c.carte = 'gel' and c.titre = t) at time zone 'Europe/Paris', 'DD/MM à HH24"h"MI');
   end if;
   montant := round(montant);
   if montant is null or montant < 10 then raise exception 'Minimum : 10 points'; end if;
@@ -418,14 +501,122 @@ begin
     insert into ligue_messages (ligue, texte)
       select l.id, '🏆 Fin du mois : ' || j.pseudo || ' est champion·ne de la ligue !' from ligue_resultats r join joueurs j on j.id = r.joueur
       where r.ligue = l.id and r.saison = s and r.rang = 1 limit 1;
+    insert into notifications (joueur, titre, texte, type)
+      select r.joueur, (select nom from ligues where id = l.id),
+             case when r.rang = 1 then '👑 Champion·ne du mois dans ' || (select nom from ligues where id = l.id) || ' avec ' || replace(to_char(r.pct * 100, 'FMSG990D0'), '.', ',') || ' % !'
+                  else 'Tu termines ' || r.rang || 'e sur ' || r.nb || ' dans ' || (select nom from ligues where id = l.id) || ' (' || replace(to_char(r.pct * 100, 'FMSG990D0'), '.', ',') || ' %).' end,
+             'lg_mois'
+      from ligue_resultats r where r.ligue = l.id and r.saison = s;
     n := n + 1;
   end loop;
   return n;
 end $$;
 revoke all on function public.cloturer_ligues(text) from public, anon, authenticated;
 
+-- jouer une carte (5 par mois et par ligue). Pour Double : t = un mot détenu (dans la ligue ou le portefeuille habituel) ;
+-- Gel : cible + t ; Espion : cible ; Brouillard, Bouclier : rien. Bouclier : arrête le prochain Gel ou Espion joué contre soi.
+create or replace function public.jouer_carte(lid bigint, p_carte text, p_cible uuid default null, t text default null) returns json
+language plpgsql security definer set search_path = public as $$
+declare uid uuid := auth.uid(); l record; moi_ text; cible_ text; q numeric; bouc bigint; bloque boolean := false; txt text; fin_ timestamptz;
+begin
+  perform _membre(lid);
+  select * into l from ligues where id = lid;
+  if p_carte not in ('double', 'brouillard', 'bouclier', 'espion', 'gel') then raise exception 'Carte inconnue.'; end if;
+  if (select count(*) from ligue_cartes where ligue = lid and joueur = uid and debut >= _debut_mois()) >= 5 then
+    raise exception 'Tu as déjà joué tes 5 cartes ce mois-ci : elles reviennent le 1er.';
+  end if;
+  moi_ := (select pseudo from joueurs where id = uid);
+  if p_carte in ('espion', 'gel') then
+    if p_cible is null or p_cible = uid or not exists (select 1 from ligue_membres where ligue = lid and joueur = p_cible) then raise exception 'Choisis un ami de la ligue.'; end if;
+    cible_ := (select pseudo from joueurs where id = p_cible);
+    select id into bouc from ligue_cartes where ligue = lid and joueur = p_cible and carte = 'bouclier' and fin is null order by debut limit 1;
+    if bouc is not null then update ligue_cartes set fin = now() where id = bouc; bloque := true; end if;
+  end if;
+  if p_carte = 'gel' and (t is null or not exists (select 1 from titres where titre = t and statut = 'actif')) then raise exception 'Choisis un mot à geler.'; end if;
+  if p_carte = 'double' then
+    q := case when l.porte = 'ligue' then (select quantite from ligue_positions where ligue = lid and joueur = uid and titre = t)
+              else (select quantite from positions where joueur = uid and titre = t) end;
+    if coalesce(q, 0) <= 0 then raise exception 'Choisis un mot que tu détiens.'; end if;
+  end if;
+  if p_carte = 'bouclier' and exists (select 1 from ligue_cartes where ligue = lid and joueur = uid and carte = 'bouclier' and fin is null) then
+    raise exception 'Ton bouclier est déjà prêt.';
+  end if;
+  fin_ := case p_carte when 'brouillard' then now() + interval '7 days' when 'bouclier' then null else now() + interval '24 hours' end;
+  insert into ligue_cartes (ligue, joueur, carte, cible, titre, q, px0, fin, bloquee)
+    values (lid, uid, p_carte, p_cible, t, q, case when p_carte = 'double' then prix(t, uid) end, fin_, bloque);
+  txt := case p_carte
+    when 'double' then '⚡ ' || moi_ || ' a doublé ' || replace(t, '$', '') || ' pour 24 h'
+    when 'brouillard' then '🌫️ ' || moi_ || ' a caché son portefeuille pour 7 jours'
+    when 'espion' then '🕵️ ' || moi_ || ' espionne ' || cible_ || ' pendant 24 h'
+    when 'gel' then '🧊 ' || moi_ || ' a gelé ' || replace(t, '$', '') || ' pour ' || cible_ || ' pendant 24 h'
+    else null end;
+  if bloque then txt := '🛡️ Le bouclier de ' || cible_ || ' a arrêté la carte de ' || moi_ || ' !'; end if;
+  if txt is not null then insert into ligue_messages (ligue, texte) values (lid, txt); end if;
+  if p_carte in ('espion', 'gel') then
+    insert into notifications (joueur, titre, texte, type) values (p_cible, l.nom,
+      case when bloque then '🛡️ Ton bouclier a arrêté ' || case p_carte when 'gel' then 'le Gel' else 'l''Espion' end || ' de ' || moi_ || '.'
+           when p_carte = 'gel' then '🧊 ' || moi_ || ' t''a gelé ' || replace(t, '$', '') || ' pendant 24 h dans ' || l.nom || '. Riposte ?'
+           else '🕵️ ' || moi_ || ' voit ton portefeuille en direct pendant 24 h dans ' || l.nom || '.' end, 'lg_carte');
+  end if;
+  return json_build_object('bloquee', bloque);
+end $$;
+
+-- récap de la semaine (serveur, le lundi vers 8 h, par alertes.py) : en tête, coup et flop de la semaine, cartes jouées, petits titres
+--   Le Flair = plus forte progression de la semaine ; Le Kamikaze = plus gros ordre de la semaine ; Le Prudent = plus petite variation
+--   parmi ceux qui ont joué ; La Girouette = le plus d'ordres. Une seule fois par semaine (ligue_recaps).
+create or replace function public.recap_ligues() returns integer
+language plpgsql security definer set search_path = public as $$
+declare l record; sem date := (date_trunc('week', now() at time zone 'Europe/Paris'))::date; d0 timestamptz := now() - interval '7 days';
+        av jsonb; sc jsonb; ti jsonb; tete record; flair record; flop record; kami record; prud record; giro record; n integer := 0;
+begin
+  for l in select * from ligues where not exists (select 1 from ligue_recaps r where r.ligue = ligues.id and r.semaine = sem) loop
+    if (select count(*) from ligue_membres where ligue = l.id) < 2 then continue; end if;
+    av := coalesce((select donnees->'pct' from ligue_recaps where ligue = l.id order by semaine desc limit 1), '{}'::jsonb);
+    sc := (select coalesce(jsonb_object_agg(jid::text, pct), '{}'::jsonb) from _scores_ligue(l.id) where classe);
+    create temp table if not exists _r (jid uuid, pseudo text, pct numeric, evol numeric, nb int, gros numeric) on commit drop;
+    truncate _r;
+    insert into _r select s.jid, j.pseudo, s.pct, s.pct - coalesce((av->>(s.jid::text))::numeric, 0),
+      (select count(*) from ordres o where l.porte = 'commun' and o.joueur = s.jid and o.cree_le >= d0)
+        + (select count(*) from ligue_ordres o where l.porte = 'ligue' and o.ligue = l.id and o.joueur = s.jid and o.cree_le >= d0),
+      greatest((select max(montant) from ordres o where l.porte = 'commun' and o.joueur = s.jid and o.cree_le >= d0 and o.sens = 'investir'),
+               (select max(montant) from ligue_ordres o where l.porte = 'ligue' and o.ligue = l.id and o.joueur = s.jid and o.cree_le >= d0 and o.sens = 'investir'))
+      from _scores_ligue(l.id) s join joueurs j on j.id = s.jid where s.classe;
+    if not exists (select 1 from _r) then continue; end if;
+    select * into tete from _r order by pct desc limit 1;
+    select * into flair from _r order by evol desc limit 1;
+    select * into flop from _r order by evol asc limit 1;
+    select * into kami from _r where gros is not null order by gros desc limit 1;
+    select * into prud from _r where nb > 0 order by abs(evol) asc limit 1;
+    select * into giro from _r where nb > 0 order by nb desc limit 1;
+    ti := jsonb_strip_nulls(jsonb_build_object());
+    if flair.jid is not null and flair.evol > 0 then ti := ti || jsonb_build_object(flair.jid::text, 'Le Flair'); end if;
+    if kami.jid is not null and not ti ? kami.jid::text then ti := ti || jsonb_build_object(kami.jid::text, 'Le Kamikaze'); end if;
+    if prud.jid is not null and not ti ? prud.jid::text then ti := ti || jsonb_build_object(prud.jid::text, 'Le Prudent'); end if;
+    if giro.jid is not null and giro.nb >= 3 and not ti ? giro.jid::text then ti := ti || jsonb_build_object(giro.jid::text, 'La Girouette'); end if;
+    insert into ligue_recaps (ligue, semaine, donnees) values (l.id, sem, jsonb_build_object(
+      'pct', sc, 'titres', ti,
+      'tete', jsonb_build_object('pseudo', tete.pseudo, 'pct', tete.pct),
+      'flair', case when flair.evol > 0 then jsonb_build_object('pseudo', flair.pseudo, 'evol', flair.evol) end,
+      'flop', case when flop.evol < 0 then jsonb_build_object('pseudo', flop.pseudo, 'evol', flop.evol) end,
+      'noms', (select jsonb_object_agg(jid::text, pseudo) from _r),
+      'cartes', (select coalesce(jsonb_agg(jsonb_build_object('c', c.carte, 'par', (select pseudo from joueurs where id = c.joueur),
+                   'sur', (select pseudo from joueurs where id = c.cible), 't', replace(c.titre, '$', ''))), '[]'::jsonb)
+                 from ligue_cartes c where c.ligue = l.id and c.debut >= d0 and c.carte <> 'bouclier')));
+    insert into ligue_messages (ligue, texte) values (l.id, '📋 Récap de la semaine : ' || tete.pseudo || ' mène'
+      || coalesce(', coup de la semaine pour ' || case when flair.evol > 0 then flair.pseudo end, '') || '.');
+    insert into notifications (joueur, titre, texte, type)
+      select m.joueur, l.nom, '🏆 ' || l.nom || ' · ta semaine : ' || tete.pseudo || ' mène'
+             || coalesce(', ' || case when flair.evol > 0 then flair.pseudo || ' a eu le meilleur flair' end, '')
+             || coalesce('. Ton titre : ' || (ti->>(m.joueur::text)), '') || '.', 'lg_recap'
+      from ligue_membres m where m.ligue = l.id;
+    n := n + 1;
+  end loop;
+  return n;
+end $$;
+revoke all on function public.recap_ligues() from public, anon, authenticated;
+
 revoke all on function public._debut_mois(), public._membre(bigint), public._code_ligue() from public, anon, authenticated;
 grant execute on function public.creer_ligue(text, text, text, text), public.apercu_ligue(text), public.rejoindre_ligue(text, boolean),
   public.quitter_ligue(bigint), public.regler_ligue(bigint, text, boolean, uuid), public.mes_ligues(), public.ligue_detail(bigint),
   public.ligue_palmares(bigint), public.investir_ligue(bigint, text, numeric), public.retirer_ligue(bigint, text, numeric),
-  public.recopier_ligue(bigint), public.envoyer_ligue(bigint, text), public.messages_ligue(bigint) to authenticated;
+  public.recopier_ligue(bigint), public.envoyer_ligue(bigint, text), public.messages_ligue(bigint), public.jouer_carte(bigint, text, uuid, text) to authenticated;

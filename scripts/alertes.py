@@ -18,6 +18,8 @@ import json
 import os
 import sys
 import urllib.parse
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(__file__))
 from presse import Supabase                       # noqa: E402
@@ -202,6 +204,21 @@ def main():
                      {"type": "retire_envoye"}, prefer="return=minimal")
     except Exception as e:
         print("Retraits en échec :", e)
+    try:                                   # ligues entre amis (ligues.sql, 4/12) : récap du lundi 8 h, puis messages écrits en base
+        paris = datetime.now(ZoneInfo("Europe/Paris"))
+        if paris.weekday() == 0 and paris.hour >= 8:
+            print(f"Récaps de ligue : {sb.appel('POST', '/rest/v1/rpc/recap_ligues', {})}")
+        TITRES_LG = {"lg_carte": "🃏 Carte jouée contre toi", "lg_arrivee": "👋 Nouveau dans ta ligue",
+                     "lg_mois": "🏆 Résultat du mois", "lg_recap": "📋 Récap de la semaine"}
+        lg = sb.appel("GET", "/rest/v1/notifications?select=id,joueur,titre,texte,type&type=in.(lg_carte,lg_arrivee,lg_mois,lg_recap)&limit=500") or []
+        for n in lg:
+            messages.append((n["joueur"], n["titre"], TITRES_LG[n["type"]] + " · " + (n["titre"] or ""), n["texte"],
+                             n["type"] + "-" + str(n["id"]), "ligue", "_deja"))
+        if lg:
+            sb.appel("PATCH", "/rest/v1/notifications?id=in.(" + ",".join(str(n["id"]) for n in lg) + ")",
+                     {"type": "lg_envoye"}, prefer="return=minimal")
+    except Exception as e:
+        print("Ligues en échec :", e)
     try:
         messages += premiers_pas(sb)
     except Exception as e:
