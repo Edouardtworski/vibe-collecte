@@ -811,6 +811,9 @@ Après la bêta / à faire :
 - historique RSS sur 31 jours par les plans de sites (sitemaps), puis recalcul (section 6) ;
 - ligues et saisons (saison officielle de 3 semaines, ligues privées 1–8 semaines), classement par zone ;
 - chat général mieux modéré, puis un chat par ligue ;
+- **idée d'Eddy à garder en tête (4/12 au soir, rien de décidé)** : un mode de ligue **« mot exclusif »** où chaque mot ne peut être
+  détenu que par **un seul joueur** de la ligue (premier arrivé, à la manière d'un « draft ») ; possible **option payante** de ligue
+  (à trancher plus tard) ;
 - dossier partenaire média dès les premiers chiffres de bêta (piste notée le 2/12 : **HugoDécrypte**, audience 15-30 ans) ; juriste avant toute monétisation ;
   dépôt INPI de la marque STRILLO et domaines strillo.fr / strillo.net avant l'ouverture large ;
 - paiement (Stripe) pour l'option portefeuille masqué ; écrans de fin de saison ;
