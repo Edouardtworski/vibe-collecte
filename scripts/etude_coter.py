@@ -24,8 +24,8 @@ def compte(chemin, mode="exact"):
 print("RAPPORT-DEBUT")
 chrono("presse : lignes (estimation)", lambda: compte("/rest/v1/presse?select=id", "planned"))
 chrono("presse_lots : lignes", lambda: compte("/rest/v1/presse_lots?select=lot"))
-chrono(f"articles contenant « {MOT} »", lambda: compte(f"/rest/v1/presse?select=id&texte=like.*%20{MOT}%20*"))
-chrono(f"articles contenant « {MOT}s »", lambda: compte(f"/rest/v1/presse?select=id&texte=like.*%20{MOT}s%20*"))
+for w in [MOT, MOT + "s", "saintelyon", "zzqqxyz", "macron", "handballeuse"]:
+    chrono(f"articles contenant « {w} »", lambda w=w: compte(f"/rest/v1/presse?select=id&texte=like.*%20{w}%20*"))
 chrono(f"titre existant pour « {MOT} »", lambda: sb.appel("GET", f"/rest/v1/titres?select=titre,statut,motif&expressions=cs.%7B%22%20{MOT}%20%22%7D"))
 for t in ["$PSG", "$FOOTBALL", "$RUGBY"]:
     chrono(f"analyser_mot({t})", lambda t=t: sb.appel("POST", "/rest/v1/rpc/analyser_mot", {"t": t}))
