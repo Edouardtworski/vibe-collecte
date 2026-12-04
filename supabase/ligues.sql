@@ -581,9 +581,9 @@ declare uid uuid := auth.uid(); l record; moi_ text; cible_ text; q numeric; bou
 begin
   perform _membre(lid);
   select * into l from ligues where id = lid;
-  if p_carte not in ('double', 'brouillard', 'bouclier', 'espion', 'gel') then raise exception 'Carte inconnue.'; end if;
+  if p_carte not in ('double', 'brouillard', 'bouclier', 'espion', 'gel') then raise exception 'Bonus inconnu.'; end if;
   if (select count(*) from ligue_cartes where ligue = lid and joueur = uid and debut >= _debut_mois()) >= 5 then
-    raise exception 'Tu as déjà joué tes 5 cartes ce mois-ci : elles reviennent le 1er.';
+    raise exception 'Tu as déjà joué tes 5 bonus ce mois-ci : ils reviennent le 1er.';
   end if;
   moi_ := (select pseudo from joueurs where id = uid);
   if p_carte in ('espion', 'gel') then
@@ -610,7 +610,7 @@ begin
     when 'espion' then '🕵️ ' || moi_ || ' espionne ' || cible_ || ' pendant 24 h'
     when 'gel' then '🧊 ' || moi_ || ' a gelé ' || replace(t, '$', '') || ' pour ' || cible_ || ' pendant 24 h'
     else null end;
-  if bloque then txt := '🛡️ Le bouclier de ' || cible_ || ' a arrêté la carte de ' || moi_ || ' !'; end if;
+  if bloque then txt := '🛡️ Le bouclier de ' || cible_ || ' a arrêté le bonus de ' || moi_ || ' !'; end if;
   if txt is not null then insert into ligue_messages (ligue, texte) values (lid, txt); end if;
   if p_carte in ('espion', 'gel') then
     insert into notifications (joueur, titre, texte, type) values (p_cible, l.nom,
