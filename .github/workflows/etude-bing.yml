@@ -1,0 +1,10 @@
+name: STRILLO · Étude Bing contre Google Actualités (outil)
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/etude_bing.py
