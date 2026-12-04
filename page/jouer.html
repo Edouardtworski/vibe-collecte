@@ -2628,15 +2628,14 @@ function decouvrirLigues() {
 }
 // onglet « Ligues » de l'écran Classement : la saison officielle en tête, puis mes ligues
 function vMesLigues() {
-  $('l-info').textContent = 'Ta saison et tes classements entre amis';
-  const sr = saisonRang;
-  $('l-vue').innerHTML = `<button type="button" class="lg-c off" id="lg-off"><span class="em">🌍</span><span style="flex:1 1 auto;min-width:0"><b style="display:block">Saison officielle · ${esc(moisDe(new Date().toISOString().slice(0, 7)))}</b><span style="font-size:12.5px;color:#C9C3D6">tous les joueurs · général et palmarès dedans</span></span><span class="rg">${sr?.rang ? sr.rang + '<sup>e</sup>' : '—'}</span></button>
+  $('l-info').textContent = 'Tes classements entre amis';
+  // 4/12 au soir (remarque d'Eddy) : plus de carte « Saison officielle », la bulle « Général » juste au-dessus y mène déjà
+  $('l-vue').innerHTML = `
     <div class="lg-lab">MES LIGUES</div>
     ${ligues.map(l => `<button type="button" class="lg-c" data-lg="${l.id}"><span class="em">${esc(l.emo)}</span><span style="flex:1 1 auto;min-width:0"><b style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(l.nom)}</b><span style="font-size:12.5px;color:var(--gris)">${l.membres} joueur${l.membres > 1 ? 's' : ''} · ${l.theme ? esc(themeMot(l.theme)) + ' · ' : ''}${l.porte === 'commun' ? 'ton portefeuille' : 'portefeuille de ligue'}</span></span>${l.non_lus ? `<span class="lg-pt">${l.non_lus}</span>` : ''}<span class="rg">${l.rang ? l.rang + '<sup>e</sup>' : '—'}</span></button>`).join('') || '<div class="vide">Pas encore de ligue. Crée la tienne et invite tes proches.</div>'}
     <button type="button" class="btn violet" id="lg-creer" style="margin-top:6px">＋ Créer une ligue</button>
     <button type="button" class="btn contour" id="lg-rej" style="margin-top:8px">Rejoindre avec un code</button>
     <p style="font-size:12px;color:var(--gris);padding:12px 4px 0;line-height:1.5;margin:0">Une ligue = un classement du mois entre vous, avec son chat et son palmarès. Règles : Mon compte › Comment sont calculés les cours.</p>`;
-  $('lg-off').onclick = () => { lVue = 'saison'; vLigue(); };
   $('lg-creer').onclick = () => creerLigue(); $('lg-rej').onclick = () => rejoindreLigue('');
   document.querySelectorAll('[data-lg]').forEach(b => b.onclick = () => ouvrirLigue(Number(b.dataset.lg)));
 }
