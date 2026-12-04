@@ -214,6 +214,39 @@ def relever_media(m):
     return m, [], err
 
 
+# 4/12 (décision d'Eddy : « en plus de Google ») : comptes Bluesky officiels qui publient chaque article avec son lien
+# (mesurés par etude_sources.py : Le Point 51 articles en 24 h contre 30 par Google, Sud Ouest 71, Corse-Matin 47…).
+# Lus en plus de Google ; doublons retirés par l'adresse de l'article et par le titre (même début de titre).
+BSKY = {"Le Point": "lepoint.fr", "Sud Ouest": "sudouest.fr", "La Voix du Nord": "lavoixdunord.fr",
+        "La Montagne": "lamontagne-fr.bsky.social", "La Nouvelle République": "lanouvellerepublique.fr",
+        "Corse-Matin": "corse-matin.bsky.social", "Le Berry républicain": "le-berry.bsky.social",
+        "L'Yonne républicaine": "lyonnerepublicaine.bsky.social", "Le Populaire du Centre": "le-popu.bsky.social"}
+BSKY_FIL = "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor={h}&limit=50&filter=posts_no_replies"
+
+
+def relever_bsky(m):
+    """Articles publiés par le compte Bluesky du média (48 dernières heures) : titre et adresse de la carte de lien."""
+    import json
+    try:
+        fil = json.loads(lire(BSKY_FIL.format(h=BSKY[m])))
+    except Exception as e:
+        return m, [], f"Bluesky {BSKY[m]} : {str(e)[:80]}"
+    limite = (datetime.now(timezone.utc) - timedelta(hours=48)).isoformat()
+    its = []
+    for x in fil.get("feed", []):
+        if x.get("reason"):                       # partage d'un autre compte
+            continue
+        post = x.get("post", {})
+        emb = post.get("embed") or {}
+        ext = emb.get("external") or (emb.get("media") or {}).get("external") or {}
+        quand = (post.get("record") or {}).get("createdAt", "")
+        if not ext.get("uri") or not ext.get("title") or quand < limite:
+            continue
+        titre = re.sub(r"\s+[-|–]\s+[^-|–]{2,40}$", "", ext["title"]).strip()   # « … - Le Point », « … | Sud Ouest »
+        its.append({"titre": re.sub(r"\s+", " ", titre), "lien": ext["uri"].split("?")[0], "pub": quand.replace("Z", "+00:00")})
+    return m, its, None
+
+
 def gh(*a, check=False):
     return subprocess.run(["gh", *a], capture_output=True, text=True, check=check)
 
@@ -234,6 +267,8 @@ def charger(jour, lignes, vus):
                 if len(p) == 5:
                     lignes[jour].append(p)
                     vus.add(p[3]); vus.add(norm(p[4]))
+                    if len(norm(p[4]).strip()) >= 40:
+                        vus.add("debut:" + norm(p[4]).strip()[:60])
 
 
 def deposer(jour, lignes):
@@ -288,16 +323,21 @@ def main():
         maintenant = datetime.now(timezone.utc)
         jour, vu = maintenant.date().isoformat(), maintenant.strftime("%Y%m%d%H%M%S")
         charger(jour, lignes, vus)
-        nouveaux, pannes = 0, []
+        nouveaux, pannes, bsky_ko = 0, [], []
         with cf.ThreadPoolExecutor(8) as ex:
-            for m, its, err in ex.map(relever_media, FLUX):
+            releves = list(ex.map(relever_media, FLUX)) + [("bsky:" + m, its, err) for m, its, err in ex.map(relever_bsky, BSKY)]
+            for m, its, err in releves:
                 if err:
-                    pannes.append(err)
+                    (bsky_ko if m.startswith("bsky:") else pannes).append(err)
+                m = m[5:] if m.startswith("bsky:") else m
                 for it in its:
                     n = norm(it["titre"])
-                    if len(n.strip()) < 8 or n in vus or (it["lien"] and it["lien"] in vus):
+                    debut = "debut:" + n.strip()[:60] if len(n.strip()) >= 40 else None   # 4/12 : titres presque identiques
+                    if len(n.strip()) < 8 or n in vus or (it["lien"] and it["lien"] in vus) or (debut and debut in vus):
                         continue
                     vus.add(n)
+                    if debut:
+                        vus.add(debut)
                     if it["lien"]:
                         vus.add(it["lien"])
                     lignes[jour].append([vu, it["pub"] or "", m, it["lien"].replace("\t", " "), it["titre"].replace("\t", " ")])
@@ -317,7 +357,8 @@ def main():
             if sb:                                   # santé, toutes les 15 min (recoupement GDELT toutes les heures)
                 try:
                     d = {"nouveaux": depuis_sante, "articles_jour": len(lignes[jour]), "pannes": [m for m in FLUX if m not in choisi],
-                         "secours": [m for m, u in choisi.items() if u.startswith("bn:")]}
+                         "secours": [m for m, u in choisi.items() if u.startswith("bn:")],
+                         "bluesky_ko": [e.split(" : ")[0] for e in bsky_ko]}
                     if tour % (DEPOT_TOUS * 4) == 0:
                         rc = recoupement(jour, lignes[jour])
                         if rc:

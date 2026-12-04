@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 04/12/2026 (cours tenus par la RSS si GDELT se tait ; secours Bing pour les médias lus via Google ; veille RSS dans l'historique d'un an ; entretien automatique de la base et prévision de place ; Admin : retirer n'importe quel mot ; tuiles Top / Flop vivantes ; Revue limitée à 2 éditions ; e-mails par Brevo ; version école : décisions et maquette ; adresse strillo.fr ; mots auto liés à la justice ou au terrorisme en attente ; groupes de presse comptés comme un seul site ; ajout d'un mot bien visible dans la recherche ; ajout automatique à 6 sites ; revente automatique à une date ; « Ça monte » réservé aux mots vus par ≥ 3 grands médias ; Paris Match, actu.fr et suppléments magazine passés en rang 3 ; achat programmé depuis l'écran d'achat ; Marché allégé + « premier pas » du nouveau joueur ; revue : onglets Lire / Écouter, journaux radio ; FLASH en retard ; bouton La Revue).
+Dernière mise à jour : 04/12/2026 (Bluesky en plus de Google pour 9 journaux ; cours tenus par la RSS si GDELT se tait ; secours Bing pour les médias lus via Google ; veille RSS dans l'historique d'un an ; entretien automatique de la base et prévision de place ; Admin : retirer n'importe quel mot ; tuiles Top / Flop vivantes ; Revue limitée à 2 éditions ; e-mails par Brevo ; version école : décisions et maquette ; adresse strillo.fr ; mots auto liés à la justice ou au terrorisme en attente ; groupes de presse comptés comme un seul site ; ajout d'un mot bien visible dans la recherche ; ajout automatique à 6 sites ; revente automatique à une date ; « Ça monte » réservé aux mots vus par ≥ 3 grands médias ; Paris Match, actu.fr et suppléments magazine passés en rang 3 ; achat programmé depuis l'écran d'achat ; Marché allégé + « premier pas » du nouveau joueur ; revue : onglets Lire / Écouter, journaux radio ; FLASH en retard ; bouton La Revue).
 
 ---
 
@@ -572,6 +572,14 @@ expliqué dans les règles « En pratique » ; « Ça retombe » inchangé) (Tou
   Bing **en plus** de Google (question d'Eddy du 4/12) : mesuré par `etude_bing.py` — sur 326 articles Bing, presque tous déjà
   donnés par Google (Google sur 2 h ne sature pas, 100 résultats au plus) ; le reste = articles anciens (jusqu'à 2018 pour
   Paris-Normandie) ou pages de rubrique → Bing gardé en secours seulement, et ses articles de plus de 48 h écartés.
+  **Bluesky en plus de Google** (4/12, décision d'Eddy après `etude_sources.py`) : `BSKY` (comptes officiels de Le Point, Sud Ouest,
+  La Voix du Nord, La Montagne, La Nouvelle République, Corse-Matin, Le Berry, L'Yonne, Le Populaire — chacun publie chaque article
+  avec son lien), lus à chaque relevé par `relever_bsky` (API publique sans compte, 50 derniers messages, partages exclus, 48 h) :
+  titre et adresse de la carte de lien, « - Média » final retiré. Doublons : adresse, titre normalisé, et **début de titre**
+  (60 premiers caractères, clé `debut:`) pour les titres presque identiques. Pannes Bluesky dans `bluesky_ko` (ligne `sante` RSS),
+  sans compter comme média en panne. Mastodon (comptes abandonnés) et Common Crawl News (2 h 30 à 10 h de retard, aucun de nos
+  médias dans un fichier de 40 000 pages) écartés ; offres gratuites des agrégateurs (NewsData.io 2 000 articles/jour avec 12 h
+  de retard, GNews, NewsAPI.org, Webz.io…) trop limitées ou en retard pour le direct.
 - Konbini : bloque les machines (403), non ajouté.
 - **Historique RSS** (`histo.yml`, lancé à la main, groupe de concurrence `collecte`) : `scripts/histo_rss.py
   extraire DEBUT FIN` relit les **plans de site** de Le Monde, Le Figaro, franceinfo, La Croix, La Dépêche, BFMTV,

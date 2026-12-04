@@ -32,3 +32,19 @@ for m, us in FLUX.items():
         time.sleep(1)
 print(f"TOTAL Bing {tot_b}, absents de Google {tot_nouv}")
 print("RAPPORT-FIN")
+
+# 4/12 : contrôle de la lecture Bluesky (relever_bsky) et des doublons avec Google
+from rss import BSKY, relever_bsky, GN   # noqa: E402
+print("RAPPORT-DEBUT")
+for m in BSKY:
+    _, its, err = relever_bsky(m)
+    if err:
+        print(f"{m:26} KO {err}"); continue
+    g = items(lire(GN.format(d=[u for u in FLUX[m] if u.startswith('gn:')][0][3:])))
+    gt = {norm(re.sub(r"\s+-\s+[^-]{2,60}$", "", i["titre"])) for i in g}
+    gd = {x.strip()[:60] for x in gt if len(x.strip()) >= 40}
+    deja = sum(1 for i in its if norm(i["titre"]) in gt or norm(i["titre"]).strip()[:60] in gd)
+    print(f"{m:26} Bluesky 48 h : {len(its):3} · Google 2 h : {len(g):3} · Bluesky déjà vus par Google (2 h) : {deja}")
+    for i in its[:2]:
+        print(f"      {i['pub'][:16]}  {i['titre'][:80]}  {i['lien'][:70]}")
+print("RAPPORT-FIN")
