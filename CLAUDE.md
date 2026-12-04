@@ -680,6 +680,14 @@ expliqué dans les règles « En pratique » ; « Ça retombe » inchangé) (Tou
   d'envoi n'arrête plus les autres notifications.
 - **Base « Unhealthy »** (1/12, 21 h 44 → 21 h 55, heure de Paris) : plus aucune réponse, sans cause trouvée → projet redémarré
   depuis le tableau de bord (accord d'Eddy).
+- **Coter un mot trop long à répondre** (4/12, cas HANDBALL : « canceling statement due to statement timeout ») : `coter` cherche
+  aussi la variante « handballs » (`familles`) ; mesuré par `etude-coter.yml` : « handball » 1,4 s, « handballs » > 9 s (délai de
+  l'API dépassé), « handballeuse » 1,7 s — certaines formes rares passent par l'index trigramme et deviennent très lentes (table
+  `presse` ~316 000 lignes). Page : message clair (`traduire`). **Correction en base à faire** (PC d'Eddy) : mesurer avec
+  `explain analyze`, puis piste `alter function coter set enable_bitmapscan = off` (lecture complète ~1 s) et/ou nettoyage de
+  l'index (`gin_clean_pending_list('presse_recherche')`, `vacuum presse`).
+  Même jour : les suggestions proposaient 49.3, A-40, WI-FI, AP HP, F-35 pour « handball » (noms cotés sans aucun mot de 3 lettres
+  ou plus : tout « correspondait ») → il faut au moins un mot de ≥ 3 lettres.
 - **404 de GDELT mis en cache** (30/11, cause réelle du trou du 29-30/11) : `data.gdeltproject.org` est un cache
   Google qui garde jusqu'à 1 h un 404 obtenu avant la publication d'un fichier (un paramètre `?t=` n'y change rien).
   → `collecte.py` télécharge par l'API de stockage Google (`storage.googleapis.com/download/storage/v1/b/
