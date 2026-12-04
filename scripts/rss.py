@@ -194,6 +194,9 @@ def relever_media(m):
         try:
             if u.startswith("bn:"):
                 its = items(lire(BN.format(d=u[3:])))
+                # 4/12 (etude_bing.py) : Bing renvoie parfois de très vieux articles (2018, 2022) → seulement ceux de 48 h
+                limite = (datetime.now(timezone.utc) - timedelta(hours=48)).isoformat()
+                its = [it for it in its if it.get("pub") and it["pub"] >= limite]
                 for it in its:
                     if it.get("lien"):
                         it["lien"] = vraie_adresse(it["lien"])

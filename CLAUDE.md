@@ -569,6 +569,9 @@ expliqué dans les règles « En pratique » ; « Ça retombe » inchangé) (Tou
   6 médias sur 7 (pas RTL) ; articles Bing en retard de quelques heures (rangés à leur heure de publication, `moment_rss`).
   La ligne `sante` RSS porte `secours` (médias passés sur Bing) ; `sante.py` alerte si un média y reste plus d'une heure.
   Adresses directes retestées le 4/12 : toujours refusées (403/404) depuis GitHub.
+  Bing **en plus** de Google (question d'Eddy du 4/12) : mesuré par `etude_bing.py` — sur 326 articles Bing, presque tous déjà
+  donnés par Google (Google sur 2 h ne sature pas, 100 résultats au plus) ; le reste = articles anciens (jusqu'à 2018 pour
+  Paris-Normandie) ou pages de rubrique → Bing gardé en secours seulement, et ses articles de plus de 48 h écartés.
 - Konbini : bloque les machines (403), non ajouté.
 - **Historique RSS** (`histo.yml`, lancé à la main, groupe de concurrence `collecte`) : `scripts/histo_rss.py
   extraire DEBUT FIN` relit les **plans de site** de Le Monde, Le Figaro, franceinfo, La Croix, La Dépêche, BFMTV,
