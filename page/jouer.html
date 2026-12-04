@@ -780,6 +780,8 @@ body.sombre .majb b{color:var(--lime)}
   .m-grille{grid-template-areas:"cherche cherche cherche" "carte tops cote" "fil tops cote"}
   .z-cote{grid-row:2 / span 2}
 }
+/* 4/12 au soir (décision d'Eddy) : logo des strilli = petit S rond aux couleurs du jeu (remplace le caractère Ⓢ à l'affichage) */
+.sx{display:inline-grid;place-items:center;width:1.05em;height:1.05em;border-radius:50%;background:var(--lime);color:#191523;font:800 .72em/1 var(--titre,system-ui);vertical-align:.02em;margin-left:.05em;letter-spacing:0;box-shadow:inset 0 0 0 .08em rgba(25,21,35,.25);flex:0 0 auto}
 </style>
 </head>
 <body class="sans-nav">
@@ -1392,6 +1394,23 @@ let sb, moi = null, cotes = [], porte = [], ordres = [], classement = [], sel = 
 try { sel = sessionStorage.getItem('strillo-sel'); } catch (e) {}
 
 // 4/12 au soir (décision d'Eddy) : la monnaie du jeu s'appelle les strilli, symbole Ⓢ ; les textes venus du serveur sont convertis à l'affichage
+// Le caractère Ⓢ est remplacé à l'affichage par le logo rond (.sx), partout dans la page, même dans les textes ajoutés plus tard
+(function logoStrilli() {
+  const conv = n => {
+    if (n.nodeType === 3) {
+      if (!n.nodeValue.includes('Ⓢ') || !n.parentNode || /^(SCRIPT|STYLE|TEXTAREA|OPTION|TITLE)$/.test(n.parentNode.nodeName)) return;
+      const f = document.createDocumentFragment();
+      n.nodeValue.split('Ⓢ').forEach((t, i) => { if (i) { const s = document.createElement('span'); s.className = 'sx'; s.textContent = 'S'; s.setAttribute('aria-label', 'strilli'); f.appendChild(s); } if (t) f.appendChild(document.createTextNode(t)); });
+      n.parentNode.replaceChild(f, n);
+    } else if (n.nodeType === 1 && !/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.nodeName) && n.textContent.includes('Ⓢ')) {
+      const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT), l = []; while (w.nextNode()) if (w.currentNode.nodeValue.includes('Ⓢ')) l.push(w.currentNode);
+      l.forEach(conv);
+    }
+  };
+  const go = () => { conv(document.body); new MutationObserver(ms => ms.forEach(m => { if (m.type === 'characterData') conv(m.target); else m.addedNodes.forEach(conv); }))
+    .observe(document.body, {childList: true, subtree: true, characterData: true}); };
+  if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
+})();
 const monnaie = t => String(t ?? '').replace(/(\d) pts\b/g, '$1 Ⓢ').replace(/\bpoints\b/g, 'strilli').replace(/\bPoints\b/g, 'Strilli');
 function dire(t) { t = monnaie(t); const m = $('toast'); m.textContent = t; m.hidden = false; clearTimeout(dire.t); dire.t = setTimeout(() => m.hidden = true, 4000); }
 

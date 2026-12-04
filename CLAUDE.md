@@ -37,6 +37,8 @@ Dernière mise à jour : 04/12/2026 (monnaie du jeu = les strilli Ⓢ ; ligues e
   crieurs de journaux). À l'écran : « 10 000 Ⓢ » après un nombre, « strilli » dans les phrases (invariable : « tes strilli ») ; jamais
   « pts » ni « points » pour la monnaie (« points » reste pour les points de pourcentage). Les textes venus de la base (erreurs,
   notifications, annonces) sont convertis par `monnaie()` (page : `dire`, écran d'ordre ; `alertes.py` avant chaque envoi).
+  Dans la page, le caractère Ⓢ est remplacé à l'affichage par un **petit S rond vert-jaune** (`.sx`, `logoStrilli` : observe la page
+  et remplace chaque Ⓢ, même dans les textes ajoutés plus tard) ; les notifications téléphone gardent le caractère Ⓢ.
 - Strilli jamais achetables ni revendables ; jamais de lot de valeur aux gagnants.
 - Neutralité : pas de score de tonalité (positif/négatif) ; on cote l'attention médiatique.
 - Baseline : « Ne suivez plus l'actualité. Jouez-la. »
