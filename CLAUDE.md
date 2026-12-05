@@ -734,8 +734,9 @@ expliqué dans les règles « En pratique » ; « Ça retombe » inchangé) (Tou
   vues, ordinateur + mobile, pages techniques écartées ; heure retenue = début de l'heure des consultations).
 - **Historique** (5/12, accord d'Eddy) : `tendances-histo.yml` (à la main, entrée `jours`) → `tendances.py histo 30` = Wikipédia FR heure
   par heure sur 30 jours (même période que la presse en base) ; `noter_tendances` garde la plus ancienne apparition (`least`).
-  Reddit : seulement les posts les plus populaires (API, une fois l'appli acceptée) ; Google Trends : courbe d'un mot précis, au moment
-  de l'analyse ; YouTube : aucun historique.
+  `tendances.py histo google` (même workflow, entrée `jours` = `google`) = liste « Tendances du moment » de Google Trends sur
+  **7 jours** avec l'heure de départ de chaque tendance (point d'accès interne `batchexecute` `i0OFE` de trends.google.com, non
+  documenté : peut changer). Reddit : seulement les posts les plus populaires (API, une fois l'appli acceptée) ; YouTube : aucun historique.
 - Stockage : table `tendances` (§ 3.3, n° 40), première apparition de chaque sujet par source ; `tendances_releves` pour suivre
   les pannes de chaque source.
 - **À faire vers le 22-26/12** : analyse — pour chaque sujet, première apparition sur chaque source, puis dans les articles collectés

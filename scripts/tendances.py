@@ -11,6 +11,7 @@ Ne lit ni n'écrit aucune table du jeu. Rien n'est affiché dans le jeu.
 
 Usage : python3 scripts/tendances.py [MINUTES]  (boucle pendant MINUTES, 0 = un seul relevé)
         python3 scripts/tendances.py histo JOURS  (historique horaire de Wikipédia FR, lancé à la main)
+        python3 scripts/tendances.py histo google (tendances Google Trends des 7 derniers jours, avec leur heure de départ)
 """
 import gzip
 import urllib.error
@@ -233,6 +234,54 @@ def releve(sb, wiki_faites):
         noter(sb, "wikipedia", lignes, err)
 
 
+def tendances_google_7j(heures=168):
+    """Liste « Tendances du moment » de Google Trends sur les dernières heures (168 = 7 jours), avec l'heure de départ de
+    chaque tendance. Point d'accès interne de la page trends.google.com/trending (non documenté : peut changer)."""
+    corps = urllib.parse.urlencode({"f.req": json.dumps([[["i0OFE", json.dumps([None, None, "FR", 0, "fr", heures, 1]), None, "generic"]]])}).encode()
+    req = urllib.request.Request("https://trends.google.com/_/TrendsUi/data/batchexecute?hl=fr", data=corps, method="POST",
+                                 headers={"User-Agent": UA, "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        brut = r.read().decode("utf-8", "replace")
+    for ligne in brut.splitlines():
+        if '"i0OFE"' in ligne and "wrb.fr" in ligne:
+            bloc = json.loads(ligne)
+            for x in bloc:
+                if isinstance(x, list) and len(x) > 2 and x[1] == "i0OFE" and x[2]:
+                    return json.loads(x[2]), brut
+    return None, brut
+
+
+def histo_google(sb):
+    try:
+        donnees, brut = tendances_google_7j()
+    except Exception as e:
+        print("Google Trends 7 jours : échec :", e); return
+    if not donnees:
+        print("Réponse inattendue :", brut[:1500]); return
+    liste = donnees[1] if len(donnees) > 1 and isinstance(donnees[1], list) else []
+    print(f"{len(liste)} tendances reçues ; exemple brut : {json.dumps(liste[0], ensure_ascii=False)[:700] if liste else '—'}")
+
+    def champ(t, i):
+        return t[i] if isinstance(t, list) and len(t) > i else None
+    lignes = []
+    for i, t in enumerate(liste):
+        mot = nettoie(champ(t, 0))
+        debut, fin = champ(t, 3), champ(t, 4)
+        debut = debut[0] if isinstance(debut, list) and debut else None
+        fin = fin[0] if isinstance(fin, list) and fin else None
+        if not mot or not debut:
+            continue
+        vu = datetime.fromtimestamp(int(debut), timezone.utc).isoformat()
+        assoc = champ(t, 9)
+        lignes.append({"sujet": mot, "cle": norm(mot), "rang": i + 1, "vu": vu,
+                       "info": {"volume": champ(t, 6), "hausse": champ(t, 8), "debut": vu,
+                                "fin": datetime.fromtimestamp(int(fin), timezone.utc).isoformat() if fin else None,
+                                "proches": assoc[:10] if isinstance(assoc, list) else None, "histo": True}})
+    for k in range(0, len(lignes), 200):
+        noter(sb, "google", lignes[k:k + 200], None)
+    print(f"Historique Google Trends : {len(lignes)} tendances sur 7 jours enregistrées.")
+
+
 def histo_wikipedia(sb, jours):
     """Rejoue l'historique horaire de Wikipédia FR sur N jours (du plus ancien au plus récent)."""
     maint = datetime.now(timezone.utc).replace(minute=0, second=0, microsecond=0, tzinfo=None)
@@ -253,6 +302,8 @@ def histo_wikipedia(sb, jours):
 def main():
     if len(sys.argv) > 2 and sys.argv[1] == "histo":
         url, cle = os.environ.get("SUPABASE_URL", ""), os.environ.get("SUPABASE_SERVICE_KEY", "")
+        if sys.argv[2] == "google":
+            return histo_google(Supabase(url, cle))
         return histo_wikipedia(Supabase(url, cle), int(sys.argv[2]))
     minutes = float(sys.argv[1]) if len(sys.argv) > 1 else 0
     url, cle = os.environ.get("SUPABASE_URL", ""), os.environ.get("SUPABASE_SERVICE_KEY", "")
