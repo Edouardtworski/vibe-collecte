@@ -744,7 +744,8 @@ expliqué dans les règles « En pratique » ; « Ça retombe » inchangé) (Tou
   non documentés ; pauses de 8-10 s, arrêt si Google refuse 6 fois de suite) → table `tendances_courbes` (source, titre, heure, valeur).
   Attention pour l'analyse : chaque tranche de 7 jours est remise sur 0-100 par Google, les valeurs ne se comparent qu'à l'intérieur
   d'une tranche (le moment où la courbe démarre reste juste). Testé le 5/12 sur 3 mots : marche (l'accueil répond 429, sans gêne) ;
-  lancé la nuit du 5 au 6/12 sur les 250 mots les plus cités, 30 jours (~5 h). Reddit : seulement les posts les plus populaires (API, une fois l'appli acceptée) ; YouTube : aucun historique.
+  lancé la nuit du 5 au 6/12 sur les 250 mots les plus cités, 30 jours (~5 h), puis (demande d'Eddy : 400 mots) les rangs 251 à 400
+  à la suite (`mots` = « 150 30 250 » : nombre, jours, décalage ; même groupe de concurrence, donc l'un après l'autre). Reddit : seulement les posts les plus populaires (API, une fois l'appli acceptée) ; YouTube : aucun historique.
 - Stockage : table `tendances` (§ 3.3, n° 40), première apparition de chaque sujet par source ; `tendances_releves` pour suivre
   les pannes de chaque source.
 - **À faire vers le 22-26/12** : analyse — pour chaque sujet, première apparition sur chaque source, puis dans les articles collectés

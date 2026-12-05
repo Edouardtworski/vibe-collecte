@@ -12,7 +12,7 @@ Ne lit ni n'écrit aucune table du jeu. Rien n'est affiché dans le jeu.
 Usage : python3 scripts/tendances.py [MINUTES]  (boucle pendant MINUTES, 0 = un seul relevé)
         python3 scripts/tendances.py histo JOURS  (historique horaire de Wikipédia FR, lancé à la main)
         python3 scripts/tendances.py histo google (tendances Google Trends des 7 derniers jours, avec leur heure de départ)
-        python3 scripts/tendances.py histo courbes NB JOURS (courbe de recherche Google heure par heure des NB mots cotés les plus cités)
+        python3 scripts/tendances.py histo courbes NB JOURS [DÉCALAGE] (courbe de recherche Google heure par heure des NB mots cotés les plus cités)
 """
 import gzip
 import urllib.error
@@ -303,7 +303,7 @@ def histo_google(sb):
 
 
 # ───── Google Trends : courbe de recherche heure par heure des mots déjà cotés (5/12, demande d'Eddy) ─────
-def google_courbes(sb, nb, jours):
+def google_courbes(sb, nb, jours, decalage=0):
     """Pour les `nb` mots cotés les plus cités, intérêt de recherche Google en France heure par heure sur `jours` jours
     (par tranches de 7 jours : Google ne donne l'heure par heure que sur 7 jours au plus par demande).
     Points d'accès de la page Explorer (non documentés) : explore → jeton → widgetdata/multiline."""
@@ -319,7 +319,7 @@ def google_courbes(sb, nb, jours):
         get("https://trends.google.com/trends/explore?geo=FR&hl=fr")      # cookie NID
     except Exception as e:
         print("Accueil Google Trends :", e)
-    mots = sb.appel("GET", f"/rest/v1/cotes?select=titre,mentions24h&sensible=eq.false&order=mentions24h.desc&limit={nb}") or []
+    mots = sb.appel("GET", f"/rest/v1/cotes?select=titre,mentions24h&sensible=eq.false&order=mentions24h.desc&limit={nb}&offset={decalage}") or []
     print(f"{len(mots)} mots à interroger, {jours} jours chacun", flush=True)
     maint = datetime.now(timezone.utc).replace(minute=0, second=0, microsecond=0, tzinfo=None)
     tranches, h = [], maint - timedelta(days=jours)
@@ -386,7 +386,7 @@ def main():
         url, cle = os.environ.get("SUPABASE_URL", ""), os.environ.get("SUPABASE_SERVICE_KEY", "")
         if sys.argv[2] == "courbes":                     # histo courbes NB JOURS
             return google_courbes(Supabase(url, cle), int(sys.argv[3]) if len(sys.argv) > 3 else 300,
-                                  int(sys.argv[4]) if len(sys.argv) > 4 else 30)
+                                  int(sys.argv[4]) if len(sys.argv) > 4 else 30, int(sys.argv[5]) if len(sys.argv) > 5 else 0)
         if sys.argv[2] == "google":
             return histo_google(Supabase(url, cle))
         return histo_wikipedia(Supabase(url, cle), int(sys.argv[2]))
