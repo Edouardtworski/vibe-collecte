@@ -736,7 +736,8 @@ expliqué dans les règles « En pratique » ; « Ça retombe » inchangé) (Tou
   par heure sur 30 jours (même période que la presse en base) ; `noter_tendances` garde la plus ancienne apparition (`least`).
   `tendances.py histo google` (même workflow, entrée `jours` = `google`) = liste « Tendances du moment » de Google Trends sur
   **7 jours** avec l'heure de départ de chaque tendance (point d'accès interne `batchexecute` `i0OFE` de trends.google.com, plusieurs variantes de requête essayées, non
-  documenté : peut changer). Reddit : seulement les posts les plus populaires (API, une fois l'appli acceptée) ; YouTube : aucun historique.
+  documenté) : **refusé le 5/12 depuis les machines GitHub** (réponse « erreur 7 » pour 7 jours, 48 h et 24 h) — l'historique Google
+  n'est donc pas disponible ; seul le relevé en direct (flux RSS) marche. Reddit : seulement les posts les plus populaires (API, une fois l'appli acceptée) ; YouTube : aucun historique.
 - Stockage : table `tendances` (§ 3.3, n° 40), première apparition de chaque sujet par source ; `tendances_releves` pour suivre
   les pannes de chaque source.
 - **À faire vers le 22-26/12** : analyse — pour chaque sujet, première apparition sur chaque source, puis dans les articles collectés
