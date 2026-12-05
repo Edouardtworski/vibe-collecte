@@ -269,6 +269,7 @@ figure svg{display:block;width:100%;height:auto}
 .lg-msg{max-width:80%;padding:8px 12px;border-radius:16px;margin:5px 0;font-size:14.5px;line-height:1.35;background:var(--blanc);border:1px solid var(--trait);word-wrap:break-word}
 .lg-msg.m{background:var(--violet);color:#fff;border-color:var(--violet);margin-left:auto}
 .lg-msg small{display:block;font-size:11px;opacity:.7;font-weight:700}
+.lg-msg .h{display:block;text-align:right;font-size:10.5px;opacity:.6;margin-top:2px;font-family:var(--mono)}
 .lg-sys{text-align:center;font-size:12.5px;color:var(--gris);margin:8px 0;background:var(--soft,#F1EEE6);border-radius:10px;padding:6px}
 .lg-code{font:700 24px var(--mono);letter-spacing:.2em;text-align:center;background:#F1EEE6;border-radius:14px;padding:12px;margin:6px 0}
 .lg-aussi{margin-top:14px;border:1.5px solid #4A4458;border-radius:16px;padding:12px 14px;color:#F1EEF8;font-size:13.5px}
@@ -2311,7 +2312,7 @@ async function chargerChat() {
     const mien = c.jid === moi.id;
     const act = mien || moi.admin ? `<button type="button" class="cm-act" data-sup="${c.id}">supprimer</button>`
               : c.signale ? '<span class="cm-act" style="text-decoration:none">signalé</span>' : `<button type="button" class="cm-act" data-sig="${c.id}">signaler</button>`;
-    return `<div class="cmsg${mien ? ' moi' : ''}"><span class="av">${avatar(c.avatar, c.pseudo)}</span><div class="cm-corps"><div class="cm-tete"><b>${esc(mien ? 'Toi' : c.pseudo)}</b><span class="q">${ilya(c.cree_le).replace('il y a ', '')}</span>${act}</div><div class="cm-txt">${esc(c.texte)}</div></div></div>`;
+    return `<div class="cmsg${mien ? ' moi' : ''}"><span class="av">${avatar(c.avatar, c.pseudo)}</span><div class="cm-corps"><div class="cm-tete"><b>${esc(mien ? 'Toi' : c.pseudo)}</b><span class="q">${heureMsg(c.cree_le)}</span>${act}</div><div class="cm-txt">${esc(c.texte)}</div></div></div>`;
   }).join('') || '<div class="vide">Personne n’a encore écrit. Lance la discussion !</div>';
   if (enBas || chatVisible()) z.scrollTop = z.scrollHeight;
   if (chatVisible() && !document.hidden) vuChat(); else majPastille();
@@ -3047,10 +3048,18 @@ function investirLigue(t0) {
   peindre();
 }
 function revendreLigue(t) { ordreLigue(t, 'vente'); }
+// 5/12, demande d'Eddy : messages horodatés (aujourd'hui « 14:32 », hier « hier 14:32 », avant « mer. 3 déc. 14:32 »)
+function heureMsg(d) {
+  const t = new Date(d); if (isNaN(t)) return '';
+  const h = t.toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'}), j = new Date(); j.setHours(0, 0, 0, 0);
+  if (t >= j) return h;
+  if (t >= j - 864e5) return 'hier ' + h;
+  return t.toLocaleDateString('fr-FR', {weekday: 'short', day: 'numeric', month: 'short'}) + ' ' + h;
+}
 async function lgChat(silence) {
   const r = await sb.rpc('messages_ligue', {lid: ligueSel}); if (r.error) return;
   const z = $('lg-vue'), saisie = $('lgm-t')?.value || '';
-  z.innerHTML = `<div id="lgm-fil">${(r.data || []).map(m => m.pseudo == null ? `<div class="lg-sys">${esc(m.texte)}</div>` : `<div class="lg-msg${m.moi ? ' m' : ''}">${m.moi ? '' : `<small>${esc(m.pseudo)}</small>`}${esc(m.texte)}</div>`).join('') || '<div class="vide">Écris le premier message de la ligue.</div>'}</div>
+  z.innerHTML = `<div id="lgm-fil">${(r.data || []).map(m => m.pseudo == null ? `<div class="lg-sys">${esc(m.texte)} · ${heureMsg(m.le)}</div>` : `<div class="lg-msg${m.moi ? ' m' : ''}">${m.moi ? '' : `<small>${esc(m.pseudo)}</small>`}${esc(m.texte)}<span class="h">${heureMsg(m.le)}</span></div>`).join('') || '<div class="vide">Écris le premier message de la ligue.</div>'}</div>
     <form id="lgm-f" style="display:flex;gap:8px;margin-top:12px"><input id="lgm-t" maxlength="500" placeholder="Écris à la ligue…" style="flex:1 1 auto;min-width:0" autocomplete="off"><button type="submit" class="btn violet" style="width:auto;min-height:44px">➤</button></form>
     <p style="font-size:12px;color:var(--gris);padding:10px 4px 0;line-height:1.5;margin:0">Seuls les membres de la ligue lisent ce chat. Les gros mots sont masqués.</p>`;
   $('lgm-t').value = saisie;
