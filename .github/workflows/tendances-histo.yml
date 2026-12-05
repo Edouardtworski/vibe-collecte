@@ -7,6 +7,9 @@ on:
       jours:
         description: Nombre de jours à rejouer (Wikipédia), ou « google » pour les tendances Google des 7 derniers jours
         default: '30'
+      mots:
+        description: Courbes Google des mots cotés (jours = « courbes ») : nombre de mots, puis nombre de jours
+        default: '300 30'
 
 permissions:
   contents: read
@@ -25,4 +28,4 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-        run: python3 scripts/tendances.py histo ${{ inputs.jours }}
+        run: python3 scripts/tendances.py histo ${{ inputs.jours }} ${{ inputs.jours == 'courbes' && inputs.mots || '' }}

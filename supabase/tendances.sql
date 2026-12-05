@@ -29,6 +29,16 @@ create table if not exists public.tendances_releves (
 );
 alter table public.tendances_releves enable row level security;
 
+-- courbes d'intérêt par mot coté (Google Trends : 0 à 100, relatif à chaque mot ; une valeur par heure)
+create table if not exists public.tendances_courbes (
+  source  text not null,
+  titre   text not null,                         -- mot STRILLO (ex. $MACRON)
+  heure   timestamptz not null,
+  valeur  integer not null,
+  primary key (source, titre, heure)
+);
+alter table public.tendances_courbes enable row level security;
+
 -- serveur : enregistre un relevé (lignes = [{sujet, cle, rang, info, vu}])
 create or replace function public.noter_tendances(p_source text, lignes jsonb, p_erreur text default null) returns integer
 language plpgsql security definer set search_path = public as $$
