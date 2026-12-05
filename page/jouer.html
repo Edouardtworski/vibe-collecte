@@ -42,6 +42,7 @@ body.sans-nav .app{padding-bottom:env(safe-area-inset-bottom,0px)}
 .majb{width:100%}
 /* Marché allégé + premier pas (2/12, décision d'Eddy) */
 .tete .m-d{display:flex;align-items:center;gap:8px}
+.legal-lien{font-size:12px;line-height:1.5;color:var(--gris2);text-align:center;margin:10px 0 0}.legal-lien a{color:inherit;text-decoration:underline}
 .m-maj{font-family:var(--mono);font-size:10.5px;color:var(--gris2);white-space:nowrap}
 .m-maj b{font-weight:600;color:var(--gris);font-variant-numeric:tabular-nums}
 .carte-noire.m-compact{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 18px}
@@ -909,6 +910,7 @@ body.sans-chat .z-chat-c,body.sans-chat .cote-g{display:none!important}
         <p class="msg" id="m-auth" hidden style="text-align:center;color:var(--down2)"></p>
         <button type="button" class="lien" id="b-bascule-auth">Pas encore de compte ? Créer le mien</button>
         <button type="button" class="lien" id="b-oubli" style="font-size:13px;padding-top:0">Mot de passe oublié ?</button>
+        <p class="legal-lien">En jouant, tu acceptes les <a href="legal.html#conditions">conditions d'utilisation</a> et la <a href="legal.html#confidentialite">politique de confidentialité</a>. Jeu gratuit, sans argent réel. <a href="legal.html#mentions">Mentions légales</a></p>
       </form>
     </div>
   </section>
@@ -1236,6 +1238,7 @@ body.sans-chat .z-chat-c,body.sans-chat .cote-g{display:none!important}
     <div style="display:flex;flex-direction:column;align-items:center;gap:2px;padding:16px 0 10px">
       <button type="button" class="lien" id="b-deco" style="color:var(--encre);font-weight:600">Se déconnecter</button>
       <button type="button" class="lien" id="k-suppr" style="color:var(--down);font-size:13px">Supprimer mon compte</button>
+      <p class="legal-lien"><a href="legal.html#mentions">Mentions légales</a> · <a href="legal.html#confidentialite">Confidentialité</a> · <a href="legal.html#conditions">Conditions d'utilisation</a></p>
       <div id="k-suppr-conf" hidden style="text-align:center;font-size:13px;color:var(--down);padding:4px 8px 10px">Ton compte, tes positions et tes ordres seront effacés définitivement.<br><button type="button" class="btn petit" id="k-suppr-ok" style="background:var(--down);color:#fff;margin:10px auto 0">Oui, supprimer définitivement</button></div>
     </div>
   </section>
