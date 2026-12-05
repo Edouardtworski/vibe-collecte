@@ -741,7 +741,10 @@ expliqué dans les règles « En pratique » ; « Ça retombe » inchangé) (Tou
   **Courbes Google des mots cotés** (5/12, demande d'Eddy) : `tendances.py histo courbes NB JOURS` (même workflow `tendances-histo.yml`, `jours` = `courbes`,
   `mots` = « 300 30 ») = pour les NB mots cotés non sensibles les plus cités, intérêt de recherche Google en France heure par heure
   (0 à 100, relatif à chaque mot), par tranches de 7 jours (points d'accès `explore` + `widgetdata/multiline` de la page Explorer,
-  non documentés ; pauses de 8-10 s, arrêt si Google refuse 6 fois de suite) → table `tendances_courbes` (source, titre, heure, valeur). Reddit : seulement les posts les plus populaires (API, une fois l'appli acceptée) ; YouTube : aucun historique.
+  non documentés ; pauses de 8-10 s, arrêt si Google refuse 6 fois de suite) → table `tendances_courbes` (source, titre, heure, valeur).
+  Attention pour l'analyse : chaque tranche de 7 jours est remise sur 0-100 par Google, les valeurs ne se comparent qu'à l'intérieur
+  d'une tranche (le moment où la courbe démarre reste juste). Testé le 5/12 sur 3 mots : marche (l'accueil répond 429, sans gêne) ;
+  lancé la nuit du 5 au 6/12 sur les 250 mots les plus cités, 30 jours (~5 h). Reddit : seulement les posts les plus populaires (API, une fois l'appli acceptée) ; YouTube : aucun historique.
 - Stockage : table `tendances` (§ 3.3, n° 40), première apparition de chaque sujet par source ; `tendances_releves` pour suivre
   les pannes de chaque source.
 - **À faire vers le 22-26/12** : analyse — pour chaque sujet, première apparition sur chaque source, puis dans les articles collectés
