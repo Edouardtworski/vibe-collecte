@@ -47,21 +47,24 @@ end $$;
 revoke all on function public._votes_cat(text) from public, anon, authenticated;
 
 -- serveur (presse.py, la nuit) : revoit n mots, renvoie les changements
-create or replace function public.reclasser_lot(n int default 5) returns json
+create or replace function public.reclasser_lot(n int default 3) returns json
 language plpgsql security definer set search_path = public as $$
-declare r record; v record; ancien numeric; faits jsonb := '[]'::jsonb; vus int := 0;
+declare r record; x record; t_cat text; t_pts numeric; tot numeric; ancien numeric; faits jsonb := '[]'::jsonb; vus int := 0;
 begin
   for r in select titre, cat from titres where statut = 'actif'
            order by cat_revu nulls first, cree_le limit greatest(1, least(n, 50)) loop
     vus := vus + 1;
-    select * into v from _votes_cat(r.titre) limit 1;                         -- la catégorie en tête
-    select coalesce(sum(x.pts), 0) into ancien from _votes_cat(r.titre) x where x.cat = r.cat;
+    t_cat := null; t_pts := 0; tot := 0; ancien := 0;
+    for x in select * from _votes_cat(r.titre) loop                          -- un seul calcul par mot
+      if t_cat is null then t_cat := x.cat; t_pts := x.pts; tot := x.total; end if;
+      if x.cat = r.cat then ancien := x.pts; end if;
+    end loop;
     update titres set cat_revu = now() where titre = r.titre;
-    if v.cat is not null and v.cat <> 'actu' and v.cat is distinct from r.cat and v.pts >= 6 and v.pts >= 0.6 * v.total
-       and (r.cat = 'actu' or ancien <= 0.2 * v.total) then
-      update titres set cat = v.cat where titre = r.titre;
-      update cours  set cat = v.cat where titre = r.titre;
-      faits := faits || jsonb_build_object('titre', r.titre, 'avant', r.cat, 'apres', v.cat, 'pts', v.pts, 'total', v.total);
+    if t_cat is not null and t_cat <> 'actu' and t_cat is distinct from r.cat and t_pts >= 6 and t_pts >= 0.6 * tot
+       and (r.cat = 'actu' or ancien <= 0.2 * tot) then
+      update titres set cat = t_cat where titre = r.titre;
+      update cours  set cat = t_cat where titre = r.titre;
+      faits := faits || jsonb_build_object('titre', r.titre, 'avant', r.cat, 'apres', t_cat, 'pts', t_pts, 'total', tot);
     end if;
   end loop;
   return json_build_object('vus', vus, 'changes', faits);
