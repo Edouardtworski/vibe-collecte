@@ -120,7 +120,7 @@ GitHub Actions tendances.yml ── scripts/tendances.py ── table `tendances
 ### 2.2 Étapes de `collecte.yml` (dans l'ordre)
 1. Checkout + branche `amorce` (historique du PC, utilisée une seule fois au tout premier passage).
 2. `collecte.py` : quarts d'heure manquants sur 30 jours, 60 max par passage.
-3. `cours.py` : calcule `site/cours.json` pour l'ancienne page publique, copie `page/*` dans `site/`.
+3. `cours.py` : calcule `site/cours.json` pour l'ancienne page publique, copie `page/*` dans `site/` (téléchargement des titres essayé 3 fois : un raté passager de GitHub faisait échouer tout le passage et envoyait un e-mail d'échec à Eddy, 5/12).
 4. `presse.py` : envoi à Supabase (y compris les **lots arrivés en retard**, plus anciens que le dernier lot de
    Supabase : ils sont envoyés, puis **tous les mots** sont marqués `a_recalculer` et recalculés sur 31 jours, 40 par
    passage) + recalcul des cours (par paquets de 20 mots) + **ménage de nuit** (5/12, décision d'Eddy : entre 1 h et 2 h UTC = 2 h-3 h à Paris,

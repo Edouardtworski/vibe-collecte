@@ -18,6 +18,7 @@ import json
 import os
 import re
 import subprocess
+import time
 import unicodedata
 import urllib.error
 import urllib.request
@@ -39,8 +40,15 @@ def norm(s):
 
 def recuperer():
     os.makedirs(DATA, exist_ok=True)
-    subprocess.run(["gh", "release", "download", RELEASE, "-D", DATA, "--clobber",
-                    "-p", "lots.csv", "-p", "titres-*.tsv.gz"], check=True)
+    # 5/12 : un raté passager de GitHub faisait échouer tout le passage (et envoyer un e-mail d'échec) → 3 essais
+    for essai in range(3):
+        r = subprocess.run(["gh", "release", "download", RELEASE, "-D", DATA, "--clobber",
+                            "-p", "lots.csv", "-p", "titres-*.tsv.gz"])
+        if r.returncode == 0:
+            return
+        print(f"Téléchargement des titres raté (essai {essai + 1}), nouvel essai dans {10 * (essai + 1)} s", flush=True)
+        time.sleep(10 * (essai + 1))
+    raise SystemExit("Téléchargement des titres impossible après 3 essais")
 
 
 def pousser_supabase(sortie):
