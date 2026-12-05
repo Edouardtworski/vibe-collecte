@@ -2805,7 +2805,7 @@ async function vLg() {
   if (r.error) { $('lg-vue').innerHTML = `<div class="vide">${esc(r.error.message)}</div>`; return; }
   lgDet = r.data; const l = lgDet.ligue, info = ligues.find(x => x.id === l.id);
   $('lg-emo').textContent = l.emo; $('lg-nom').textContent = l.nom;
-  $('lg-info').textContent = `${lgDet.membres.length} joueur${lgDet.membres.length > 1 ? 's' : ''}${l.theme ? ' · ' + themeMot(l.theme) : ''} · ${l.porte === 'commun' ? 'portefeuille habituel' : 'portefeuille de ligue'}`;
+  $('lg-info').textContent = `${lgDet.membres.length} joueur${lgDet.membres.length > 1 ? 's' : ''}${l.theme ? ' · ' + themeMot(l.theme) : ''} · ${{avant: 'commence dans ' + resteL(l.debut), fin: 'terminée'}[etatL(l)] || (dureeNom(l.duree) ? dureeNom(l.duree).toLowerCase() + ' · ' : '') + 'fin dans ' + resteL(l.fin)}`;   // 5/12 : la durée ici, plus de bulle noire
   $('lg-nl').hidden = !info?.non_lus || lgVue === 'chat'; $('lg-nl').textContent = info?.non_lus || '';
   $('lg-reg').onclick = () => reglagesLigue();
   clearInterval(lgMinute);
@@ -2849,9 +2849,7 @@ function lgClassement() {
     ? `<div class="carte-noire"><div class="etiq" style="color:var(--lime)">${esc(dureeNom(l.duree).toUpperCase())} · DU ${esc(quandL(l.debut).toUpperCase())} AU ${esc(quandL(l.fin).toUpperCase())}</div>
        <div style="font-weight:800;font-size:18px;margin-top:4px">Commence dans ${resteL(l.debut)}</div>
        <div style="font-size:12.5px;color:#C9C3D6">Au départ, tout le monde a 10 000 Ⓢ et 5 bonus. Invite tes amis d'ici là (⚙️ › Inviter).</div></div>`
-    : `<div class="carte-noire"><div class="etiq" style="color:var(--lime)">${esc((dureeNom(l.duree) || 'Ligue').toUpperCase())} · FIN DANS ${resteL(l.fin).toUpperCase()}</div>
-    <div style="font-weight:800;font-size:18px;margin-top:4px">${moiL?.rang ? `Tu es ${moiL.rang}<sup>${moiL.rang === 1 ? 'er' : 'e'}</sup> sur ${classes.length}` : 'Passe un ordre pour être classé'}</div>
-    <div style="font-size:12.5px;color:#C9C3D6">${moiL?.rang > 1 && tete ? `à ${((Number(tete.pct) - Number(moiL.pct)) * 100).toLocaleString('fr-FR', {maximumFractionDigits: 1})} points de ${esc(tete.pseudo)} · ` : moiL?.rang === 1 ? 'en tête de la ligue · ' : ''}fin ${esc(quandL(l.fin))}</div></div>`;
+    : '';   // 5/12, décision d'Eddy : la bulle noire « Tu es 1er sur N » répétait le classement juste en dessous
   const rc = d.recap && Date.now() - new Date(d.recap.semaine) < 8 * 864e5 ? d.recap.donnees : null;
   if (rc) {
     const pc = v => pct(Number(v));
