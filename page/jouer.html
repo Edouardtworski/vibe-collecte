@@ -928,6 +928,7 @@ body.sans-chat .z-chat-c,body.sans-chat .cote-g{display:none!important}
       <div class="m-bravo" id="m-bravo" hidden>🎉 <span><b>Bravo, tu sais jouer !</b> Investis sur d'autres mots, et reviens chaque jour : +50 Ⓢ par jour joué.</span><button type="button" id="m-bravo-x" aria-label="Fermer">✕</button></div>
       <div class="pas" id="m-debut" hidden></div>
       <div id="m-ligues"></div>
+      <div id="m-notif"></div>
       <a href="#portefeuille" class="carte-noire m-compact" id="m-carte">
         <div><div class="etiq">MON PORTEFEUILLE</div><div class="gros" id="m-total">—</div></div>
         <div class="m-c-d"><div id="m-perf"></div><div id="m-rang"></div><div id="m-serie" style="color:#D9F24B"></div></div>
@@ -2721,6 +2722,39 @@ function majCarteLigues() {
     <button type="button" class="btn" id="lg-decouvrir" style="background:var(--lime);color:#191523;margin-top:12px;min-height:44px">Découvrir les ligues</button></div>` : '';
   const x = $('lg-cx'); if (x) x.onclick = () => { try { localStorage.setItem('strillo-lg-carte', 'x'); } catch (e) {} majCarteLigues(); };
   const d = $('lg-decouvrir'); if (d) d.onclick = decouvrirLigues;
+  majCarteNotif();
+}
+// 5/12 (demande d'Eddy) : carte « Active les notifications » sur le Marché, tant que ce téléphone n'est pas abonné
+let notifResync = false;
+async function majCarteNotif() {
+  const z = $('m-notif'); if (!z || !moi) return;
+  let plusTard = 0; try { plusTard = +localStorage.getItem('strillo-notif-plus-tard') || 0; } catch (e) {}
+  const pas = $('m-debut') && !$('m-debut').hidden;
+  const autonome = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  let montrer = !pas && Date.now() - plusTard > 3 * 86400000, iosInstaller = false;
+  if (montrer) {
+    if (!pushOk()) { montrer = ios && !autonome; iosInstaller = montrer; }
+    else if (Notification.permission === 'denied') montrer = false;
+    else {
+      const sub = await abonnement().catch(() => null);
+      if (sub) {
+        montrer = false;
+        if (!notifResync) {                      // le téléphone est abonné : on le redit au serveur (abonnements perdus au passage à strillo.fr)
+          notifResync = true; const j = sub.toJSON();
+          if (Notification.permission === 'granted') sb.rpc('abonner_push', {p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth}).then(() => {}, () => {});
+        }
+      }
+    }
+  }
+  z.innerHTML = montrer ? `<div style="margin-bottom:10px;background:var(--blanc);border:1.5px solid var(--violet);border-radius:18px;padding:14px 16px;color:var(--encre)">
+    <div style="font-weight:800;font-size:16px">🔔 Ne rate rien de ton jeu</div>
+    <div style="font-size:13px;color:var(--gris);margin-top:4px;line-height:1.45">${iosInstaller
+      ? 'Sur iPhone, les notifications marchent seulement depuis l’icône : touche Partager ⬆️ puis « Sur l’écran d’accueil », ouvre STRILLO depuis l’icône, et ce bouton apparaîtra ici.'
+      : 'Sois prévenu quand tes mots bougent fort, quand la revue du matin est prête et quand tes amis jouent dans tes ligues.'}</div>
+    <div style="display:flex;gap:8px;margin-top:10px">${iosInstaller ? '' : '<button type="button" class="btn violet" id="nt-ok" style="flex:1;min-height:44px;font-size:15px">Activer les notifications</button>'}
+      <button type="button" class="btn contour" id="nt-non" style="${iosInstaller ? '' : 'width:auto;'}min-height:44px;font-size:15px">Plus tard</button></div></div>` : '';
+  const ok = $('nt-ok'); if (ok) ok.onclick = async () => { if (await activerNotifs()) z.innerHTML = ''; else majCarteNotif(); };
+  const non = $('nt-non'); if (non) non.onclick = () => { try { localStorage.setItem('strillo-notif-plus-tard', String(Date.now())); } catch (e) {} z.innerHTML = ''; };
 }
 function feuille(html, large) {
   const f = document.createElement('div'); f.className = 'feuille-v';
