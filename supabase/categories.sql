@@ -2,12 +2,15 @@
 -- Avant : la catégorie d'un mot était devinée une seule fois, à sa création (seuls les « Autres » récents étaient revus).
 -- Maintenant : chaque nuit (2 h-3 h, heure de Paris), presse.py appelle reclasser_lot() par petits paquets (3 min au plus
 -- par passage) ; chaque mot est revu à tour de rôle (le plus anciennement revu d'abord) avec les articles du mois, et sa
--- catégorie ne change que si le résultat est net : au moins 6 points et la moitié des points, et différent de « Autres ».
--- Même calcul que deviner_cat (univers.sql), seuils plus stricts. Ne touche ni aux cours ni au calcul.
+-- catégorie ne change que si l'ancienne est clairement fausse : la nouvelle a au moins 6 points et 60 % des points,
+-- l'ancienne 20 % au plus, et la nouvelle n'est pas « Autres » (5/12 : un premier essai à 50 % passait SARKOZY de
+-- politique à société à cause de son procès ; remis en politique). Même calcul que deviner_cat (univers.sql), sur les 200
+-- articles les plus récents (500 dans deviner_cat) pour aller plus vite. Ne touche ni aux cours ni au calcul.
 
 alter table public.titres add column if not exists cat_revu timestamptz;
 
 -- les votes de deviner_cat (univers.sql), rendus avec leurs points
+drop function if exists public._votes_cat(text);
 create or replace function public._votes_cat(t text)
 returns table (cat text, pts bigint, total bigint)
 language plpgsql stable security definer set search_path = public as $$
@@ -21,7 +24,7 @@ begin
   return query
   with art as (
     select row_number() over () as id, p.texte, p.url from (
-      select texte, url from presse where texte like any (pats) order by lot desc limit 500) p
+      select texte, url from presse where texte like any (pats) order by lot desc limit 200) p
   ), votes as (
     select r.cat, 2 as pts from art a cross join lateral (
       select rb.cat from regexp_split_to_table(
@@ -39,21 +42,23 @@ begin
     union all
     select bonus, 50 where bonus is not null
   )
-  select v.cat, sum(v.pts)::bigint, (sum(sum(v.pts)) over ())::bigint from votes v group by v.cat order by 2 desc limit 1;
+  select v.cat, sum(v.pts)::bigint, (sum(sum(v.pts)) over ())::bigint from votes v group by v.cat order by 2 desc;
 end $$;
 revoke all on function public._votes_cat(text) from public, anon, authenticated;
 
 -- serveur (presse.py, la nuit) : revoit n mots, renvoie les changements
-create or replace function public.reclasser_lot(n int default 15) returns json
+create or replace function public.reclasser_lot(n int default 5) returns json
 language plpgsql security definer set search_path = public as $$
-declare r record; v record; faits jsonb := '[]'::jsonb; vus int := 0;
+declare r record; v record; ancien numeric; faits jsonb := '[]'::jsonb; vus int := 0;
 begin
   for r in select titre, cat from titres where statut = 'actif'
            order by cat_revu nulls first, cree_le limit greatest(1, least(n, 50)) loop
     vus := vus + 1;
-    select * into v from _votes_cat(r.titre);
+    select * into v from _votes_cat(r.titre) limit 1;                         -- la catégorie en tête
+    select coalesce(sum(x.pts), 0) into ancien from _votes_cat(r.titre) x where x.cat = r.cat;
     update titres set cat_revu = now() where titre = r.titre;
-    if v.cat is not null and v.cat <> 'actu' and v.cat is distinct from r.cat and v.pts >= 6 and v.pts >= 0.5 * v.total then
+    if v.cat is not null and v.cat <> 'actu' and v.cat is distinct from r.cat and v.pts >= 6 and v.pts >= 0.6 * v.total
+       and (r.cat = 'actu' or ancien <= 0.2 * v.total) then
       update titres set cat = v.cat where titre = r.titre;
       update cours  set cat = v.cat where titre = r.titre;
       faits := faits || jsonb_build_object('titre', r.titre, 'avant', r.cat, 'apres', v.cat, 'pts', v.pts, 'total', v.total);
@@ -84,5 +89,7 @@ on conflict (mot) do update set cat = excluded.cat;
 -- correction ponctuelle (5/12) : AMBRE (gagnante de la Star Academy) en culture
 update public.titres set cat = 'culture', cat_revu = now() where titre = '$AMBRE';
 update public.cours  set cat = 'culture' where titre = '$AMBRE';
+update public.titres set cat = 'politique' where titre = '$SARKOZY';   -- premier essai du 5/12, annulé
+update public.cours  set cat = 'politique' where titre = '$SARKOZY';
 
-select 'categories-ok' as jeton, (select cat from public.titres where titre = '$AMBRE') as ambre;
+select 'categories-ok' as jeton, (select cat from public.titres where titre = '$AMBRE') as ambre, (select cat from public.titres where titre = '$SARKOZY') as sarkozy;
