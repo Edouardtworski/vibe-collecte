@@ -1273,6 +1273,8 @@ body.sombre .majb b{color:var(--lime)}
     <div id="ad-auto"></div>
     <div class="rub">TABLEAU DE BORD</div>
     <div id="ad-chiffres"></div>
+    <div class="rub">LIGUES</div>
+    <div id="ad-ligues"></div>
     <div class="rub">SYNONYMES D'UN MOT</div>
     <div class="bloc" id="ad-syn">
       <form id="ad-syn-f" style="display:flex;gap:8px"><input id="ad-syn-q" placeholder="Un mot coté (ex. RSA-256)" style="flex:1;min-width:0;border:1px solid var(--trait);border-radius:12px;padding:10px 12px;font:inherit"><button type="submit" class="btn violet petit">Ouvrir</button></form>
@@ -3590,8 +3592,28 @@ async function vSante() {
     <h3 style="margin:14px 0 4px">ALERTES (24 H)</h3>${alVide}${al}
   </div>`;
 }
+// 5/12, demande d'Eddy : chiffres et liste des ligues (jamais le texte des chats de ligue, seulement leur nombre)
+async function vAdminLigues() {
+  const z = $('ad-ligues'), r = await sb.rpc('admin_ligues');
+  if (r.error) { z.innerHTML = `<div class="vide">${esc(r.error.message)}</div>`; return; }
+  const d = r.data, jour = x => x ? new Date(x).toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'}) : '—';
+  const DU = {weekend: 'week-end', semaine: '1 semaine', mois: '1 mois', libre: 'libre'};
+  const tuile = (v, l) => `<div><div style="font-family:var(--titre);font-weight:800;font-size:28px;line-height:1">${v ?? 0}</div><div style="font-size:12px;color:var(--gris);margin-top:4px">${l}</div></div>`;
+  const etat = l => l.terminee ? '🏁 terminée' : l.debut && new Date(l.debut) > Date.now() ? '⏳ commence ' + jour(l.debut) : '● en cours · fin ' + jour(l.fin);
+  const th = 'style="text-align:left;color:var(--gris);font-weight:600;padding:4px 6px;font-size:11px;font-family:var(--mono)"', td = 'style="padding:6px;border-top:1px solid var(--trait);vertical-align:top"';
+  z.innerHTML = `<div class="stats" style="margin-bottom:10px">${tuile(d.en_cours, 'ligues en cours')}${tuile(d.a_venir, 'à venir')}${tuile(d.terminees, 'terminées')}${tuile(d.joueurs, 'joueurs dans une ligue')}</div>
+    <div class="stats" style="margin-bottom:10px">${tuile(d.ordres_7j, 'ordres de ligue · 7 j')}${tuile(d.bonus_7j, 'bonus joués · 7 j')}${tuile(d.messages_7j, 'messages de chat · 7 j')}</div>
+    <div class="bloc" style="font-size:13px;line-height:1.6">Durées choisies : ${Object.entries(d.par_duree || {}).map(([k, v]) => `${esc(DU[k] || k)} <b>${v}</b>`).join(' · ') || '—'}<br>
+      Bonus joués depuis le début : ${Object.entries(d.bonus || {}).map(([k, v]) => `${esc(CARTES_L[k] ? CARTES_L[k][0] + ' ' + CARTES_L[k][1] : k)} <b>${v}</b>`).join(' · ') || 'aucun'}</div>
+    ${(d.liste || []).length ? `<div class="bloc" style="overflow-x:auto;margin-top:10px"><table style="width:100%;font-size:12.5px;border-collapse:collapse">
+      <tr><th ${th}>LIGUE</th><th ${th}>ÉTAT</th><th ${th}>MEMBRES</th><th ${th}>ORDRES</th><th ${th}>BONUS</th><th ${th}>MESSAGES</th><th ${th}>DERNIÈRE ACTIVITÉ</th></tr>
+      ${d.liste.map(l => `<tr><td ${td}>${esc(l.emo)} <b>${esc(l.nom)}</b><br><span style="color:var(--gris);font-size:11.5px">par ${esc(l.orga || '—')} · ${esc(DU[l.duree] || '1 mois')}${l.theme ? ' · ' + esc(themeMot(l.theme)) : ''}${l.manche > 1 ? ' · manche ' + l.manche : ''}</span></td>
+        <td ${td}>${etat(l)}</td><td ${td}>${l.membres} <span style="color:var(--gris)">(${l.actifs_ligue} actifs)</span></td><td ${td}>${l.ordres}</td><td ${td}>${l.bonus}</td><td ${td}>${l.messages}</td><td ${td}>${jour(l.actif)}</td></tr>`).join('')}</table></div>`
+      : '<div class="vide">Aucune ligue pour l\'instant.</div>'}
+    <p style="font-size:12px;color:var(--gris);margin:6px 4px 0">Les chats de ligue restent privés : seul leur nombre de messages est affiché.</p>`;
+}
 async function vAdminPlus() {
-  vSante();
+  vSante(); vAdminLigues();
   const [j, r, m] = await Promise.all([sb.rpc('admin_joueurs'), sb.rpc('admin_remarques'), sb.rpc('admin_moderation')]);
   const jour = d => d ? new Date(d).toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'}) : '—';
   const th = 'style="text-align:left;color:var(--gris);font-weight:600;padding:4px 6px;font-size:11px;font-family:var(--mono)"', td = 'style="padding:6px;border-top:1px solid var(--trait)"';
