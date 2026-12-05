@@ -330,6 +330,20 @@ def main():
               n_vid += len(ids)
           print(f"Ménage : {n_eff} vieux articles effacés, {n_vid} titres vidés en {time.time() - t_m:.0f} s")
           sb.appel("POST", "/rest/v1/rpc/menage_nuit", {}, essais=1)   # courbes de plus d'un mois : un point par jour
+      if nuit:
+          # 5/12 (demande d'Eddy, cas AMBRE) : catégories revues la nuit, à tour de rôle, par paquets de 15 mots,
+          # 150 s au plus par passage (categories.sql : ne change que si le résultat est net)
+          t_c, n_c, chg = time.time(), 0, []
+          while time.time() - t_c < 150:
+              try:
+                  r = sb.appel("POST", "/rest/v1/rpc/reclasser_lot", {"n": 15}, essais=1) or {}
+              except Exception as e:
+                  print(f"Catégories : {e}"); break
+              n_c += r.get("vus", 0); chg += r.get("changes", [])
+              if not r.get("vus"):
+                  break
+          print(f"Catégories revues : {n_c} mots, {len(chg)} changés en {time.time() - t_c:.0f} s"
+                + "".join(f"\n  {c['titre']} : {c['avant']} → {c['apres']}" for c in chg[:40]))
       if datetime.now(timezone.utc).minute < 15:
           sb.appel("POST", "/rest/v1/rpc/menage_heure", {}, essais=1)
     except Exception as e:
