@@ -39,6 +39,7 @@ begin
     insert into tendances (source, sujet, cle, premier, dernier, rang, info)
       values (p_source, left(x->>'sujet', 300), left(x->>'cle', 300), v, v, (x->>'rang')::int, x->'info')
     on conflict (source, cle) do update set
+      premier = least(tendances.premier, excluded.premier),      -- historique rejoué dans le désordre : on garde la plus ancienne
       dernier = greatest(tendances.dernier, excluded.dernier), vus = tendances.vus + 1,
       rang = least(tendances.rang, excluded.rang), info = coalesce(excluded.info, tendances.info)
     returning (xmax = 0) into ins;

@@ -1,0 +1,28 @@
+name: STRILLO · Veille tendances · historique Wikipédia (à la main)
+
+# Rejoue l'historique horaire de Wikipédia FR (50 pages les plus vues par heure) dans la table `tendances`.
+on:
+  workflow_dispatch:
+    inputs:
+      jours:
+        description: Nombre de jours à rejouer
+        default: '30'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tendances-histo
+  cancel-in-progress: false
+
+jobs:
+  histo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rejouer l'historique
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python3 scripts/tendances.py histo ${{ inputs.jours }}

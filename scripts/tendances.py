@@ -10,6 +10,7 @@ Chaque sujet garde l'heure de sa première apparition (Wikipédia : le début de
 Ne lit ni n'écrit aucune table du jeu. Rien n'est affiché dans le jeu.
 
 Usage : python3 scripts/tendances.py [MINUTES]  (boucle pendant MINUTES, 0 = un seul relevé)
+        python3 scripts/tendances.py histo JOURS  (historique horaire de Wikipédia FR, lancé à la main)
 """
 import gzip
 import urllib.error
@@ -232,7 +233,27 @@ def releve(sb, wiki_faites):
         noter(sb, "wikipedia", lignes, err)
 
 
+def histo_wikipedia(sb, jours):
+    """Rejoue l'historique horaire de Wikipédia FR sur N jours (du plus ancien au plus récent)."""
+    maint = datetime.now(timezone.utc).replace(minute=0, second=0, microsecond=0, tzinfo=None)
+    h, n = maint - timedelta(days=jours), 0
+    while h < maint - timedelta(hours=1):
+        t0 = time.time()
+        lignes, err = wikipedia(h)
+        if lignes is None:
+            print(f"{h:%Y-%m-%d %H} h : pas publié", flush=True)
+        else:
+            noter(sb, "wikipedia", lignes, err); n += 1
+            print(f"  ↳ {h:%Y-%m-%d %H} h ({time.time() - t0:.0f} s)", flush=True)
+        h += timedelta(hours=1)
+        time.sleep(2)
+    print(f"Historique Wikipédia : {n} heures rejouées.")
+
+
 def main():
+    if len(sys.argv) > 2 and sys.argv[1] == "histo":
+        url, cle = os.environ.get("SUPABASE_URL", ""), os.environ.get("SUPABASE_SERVICE_KEY", "")
+        return histo_wikipedia(Supabase(url, cle), int(sys.argv[2]))
     minutes = float(sys.argv[1]) if len(sys.argv) > 1 else 0
     url, cle = os.environ.get("SUPABASE_URL", ""), os.environ.get("SUPABASE_SERVICE_KEY", "")
     if not url or not cle:
