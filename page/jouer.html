@@ -2174,6 +2174,7 @@ async function majPas(e) {
   const z = $('m-debut');
   $('m-carte').hidden = !!e; z.hidden = !e; $('m-filtre').hidden = !e;
   $('m-bravo').hidden = pasLire() !== 'bravo';
+  majCarteLigues();
   if (!e) return;
   const tete = `<div class="pp-b">${[1, 2, 3].map(k => `<i class="${k <= e ? 'on' : ''}"></i>`).join('')}</div><div class="etiq pp-e">TON PREMIER PAS · ${e} / 3</div>`;
   const coul = v => `style="color:${v >= 0 ? 'var(--up2)' : 'var(--down2)'}"`;
@@ -2693,7 +2694,7 @@ let ligues = [], ligueSel = null, lgVue = 'classement', lgDet = null, lgMinute =
 const THEMES_L = [[null, '🌍 Toute l’actu'], ['politique', '🏛️ Politique'], ['monde', '🌐 Monde'], ['société', '👥 Société'], ['entreprises', '💶 Économie'], ['tech', '💻 Tech'], ['sport', '⚽ Sport'], ['culture', '🎬 Culture']];
 const themeNom = th => (THEMES_L.find(x => x[0] === th) || [null, ''])[1];
 const themeMot = th => themeNom(th).split(' ').slice(1).join(' ');
-const liguesOk = () => !!moi && (moi.admin || moi.ligAcces || ligues.length > 0);
+const liguesOk = () => !!moi;   // 5/12 (décision d'Eddy) : ligues ouvertes à tous
 try { const q = new URLSearchParams(location.search).get('ligue'); if (q) { sessionStorage.setItem('strillo-ligue-code', q); history.replaceState(null, '', location.pathname + location.hash); } } catch (e) {}
 async function chargerLigues() {
   const [r, ac] = await Promise.all([sb.rpc('mes_ligues'), sb.rpc('ligues_acces')]);
@@ -2715,7 +2716,8 @@ async function chargerLigues() {
 function majCarteLigues() {
   const z = $('m-ligues'); if (!z) return;
   let ferme = false; try { ferme = localStorage.getItem('strillo-lg-carte') === 'x'; } catch (e) {}
-  z.innerHTML = liguesOk() && !ligues.length && !ferme ? `<div class="carte-noire" style="background:linear-gradient(135deg,#6D4AFF,#3B1FB8);margin-bottom:10px;position:relative">
+  const pas = $('m-debut') && !$('m-debut').hidden;   // pas pendant le « premier pas » d'un nouveau joueur
+  z.innerHTML = liguesOk() && !ligues.length && !ferme && !pas ? `<div class="carte-noire" style="background:linear-gradient(135deg,#6D4AFF,#3B1FB8);margin-bottom:10px;position:relative">
     <button type="button" id="lg-cx" aria-label="Fermer" style="position:absolute;top:10px;right:12px;background:none;border:0;color:#DCD4FF;font-size:16px">✕</button>
     <span class="puce">NOUVEAU</span><div style="font-weight:800;font-size:19px;margin-top:8px">👥 Joue l'actu entre amis</div>
     <div style="font-size:13px;color:#DCD4FF;margin-top:4px;line-height:1.45">Crée ta ligue, invite ta famille ou tes collègues sur WhatsApp, et voyez qui a le meilleur flair : un week-end, une semaine ou un mois.</div>
