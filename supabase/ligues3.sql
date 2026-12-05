@@ -263,6 +263,7 @@ begin
     'membres', (select coalesce(json_agg(json_build_object('jid', j.id, 'pseudo', j.pseudo, 'avatar', j.avatar,
                    'valeur', sc.valeur, 'pct', sc.pct, 'classe', sc.classe, 'rang', z.rang,
                    'champion', false,
+                   'nb_mots', (select count(*) from ligue_positions p where p.ligue = lid and p.joueur = j.id and p.quantite > 0),   -- 5/12 : en direct
                    'effets', (select coalesce(json_agg(distinct c.carte), '[]'::json) from ligue_cartes c where c.ligue = lid and not c.bloquee
                                 and now() < c.fin and ((c.joueur = j.id and c.carte in ('double', 'brouillard')) or (c.cible = j.id and c.carte = 'gel'))),
                    'titre', (select r2.donnees->'titres'->>(j.id::text) from ligue_recaps r2 where r2.ligue = lid order by r2.semaine desc limit 1),
