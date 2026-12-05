@@ -727,7 +727,9 @@ expliqué dans les règles « En pratique » ; « Ça retombe » inchangé) (Tou
   groupe de concurrence `tendances`) → `scripts/tendances.py` : relevé à :01, :16, :31, :46 de **Google Trends** (flux RSS
   `trends.google.com/trending/rss?geo=FR` : recherches tendance, volume approximatif), **YouTube** (API YouTube Data
   `videos?chart=mostPopular&regionCode=FR`, 50 vidéos ; **secret `YOUTUBE_API_KEY` à poser par Eddy** — sans lui, YouTube est
-  sauté), **Reddit** (`r/france` et `r/popular?geo_filter=FR` en `.json`, secours flux RSS ; messages épinglés écartés) et, chaque
+  sauté), **Reddit** (`r/france` et `r/popular?geo_filter=FR` ; messages épinglés écartés ; les pages publiques `.json` et RSS sont
+  **refusées aux machines GitHub** (403 « Blocked », 5/12) → API officielle `oauth.reddit.com` dès que les secrets **`REDDIT_ID` /
+  `REDDIT_SECRET`** (appli Reddit de type « script », à créer par Eddy) sont posés) et, chaque
   heure, **Wikipédia FR** (fichiers horaires publics `dumps.wikimedia.org/other/pageviews/…`, publiés ~1 h après : 50 pages les plus
   vues, ordinateur + mobile, pages techniques écartées ; heure retenue = début de l'heure des consultations).
 - Stockage : table `tendances` (§ 3.3, n° 40), première apparition de chaque sujet par source ; `tendances_releves` pour suivre

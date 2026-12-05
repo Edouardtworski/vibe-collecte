@@ -92,19 +92,49 @@ def youtube():
 
 
 # ───── Reddit ─────
+# Reddit refuse les pages publiques aux machines GitHub (403 « Blocked », vu le 5/12). Avec une appli Reddit
+# (secrets REDDIT_ID et REDDIT_SECRET), on passe par l'API officielle (oauth.reddit.com), acceptée depuis ces machines.
+_jeton = {"v": None, "fin": 0}
+
+
+def jeton_reddit():
+    rid, sec = os.environ.get("REDDIT_ID", ""), os.environ.get("REDDIT_SECRET", "")
+    if not rid or not sec:
+        return None
+    if _jeton["v"] and time.time() < _jeton["fin"] - 120:
+        return _jeton["v"]
+    import base64
+    req = urllib.request.Request("https://www.reddit.com/api/v1/access_token", data=b"grant_type=client_credentials",
+                                 headers={"User-Agent": UA_REDDIT, "Authorization": "Basic " + base64.b64encode(f"{rid}:{sec}".encode()).decode(),
+                                          "Content-Type": "application/x-www-form-urlencoded"}, method="POST")
+    with urllib.request.urlopen(req, timeout=30) as r:
+        d = json.loads(r.read())
+    _jeton["v"], _jeton["fin"] = d.get("access_token"), time.time() + int(d.get("expires_in", 3600))
+    return _jeton["v"]
+
+
+def lire_reddit(chemin):
+    jt = jeton_reddit()
+    if jt:
+        req = urllib.request.Request("https://oauth.reddit.com" + chemin, headers={"User-Agent": UA_REDDIT, "Authorization": "bearer " + jt})
+        with urllib.request.urlopen(req, timeout=40) as r:
+            return r.read()
+    return lire("https://www.reddit.com" + chemin.replace("/hot?", "/hot.json?"), UA_REDDIT)
+
+
 def reddit():
     lignes, erreurs, vus = [], [], set()
-    for nom, url in (("r/france", "https://www.reddit.com/r/france/hot.json?limit=50&raw_json=1"),
-                     ("populaire FR", "https://www.reddit.com/r/popular/hot.json?geo_filter=FR&limit=50&raw_json=1")):
+    for nom, url in (("r/france", "/r/france/hot?limit=50&raw_json=1"),
+                     ("populaire FR", "/r/popular/hot?geo_filter=FR&limit=50&raw_json=1")):
         try:
-            d = json.loads(lire(url, UA_REDDIT))
+            d = json.loads(lire_reddit(url))
             postes = [c.get("data", {}) for c in d.get("data", {}).get("children", [])]
             postes = [{"titre": p.get("title"), "sub": p.get("subreddit_name_prefixed"), "score": p.get("score"),
                        "comm": p.get("num_comments"), "lien": "https://www.reddit.com" + (p.get("permalink") or ""),
                        "epingle": p.get("stickied")} for p in postes]
         except Exception as e:
             try:                                          # secours : flux Atom public
-                flux = url.replace("hot.json?", "hot/.rss?")
+                flux = "https://old.reddit.com" + url.replace("/hot?", "/hot/.rss?")
                 racine = ET.fromstring(lire(flux, UA_REDDIT))
                 postes = []
                 for en in racine.iter():
