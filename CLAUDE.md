@@ -320,6 +320,11 @@ Par quart d'heure (lot) : `d = 0,5^(1/240)` (le poids d'un article est divisé p
   expression contient l'autre, ou saisie libre) : son expression devient synonyme du mot coté (recalcul seulement si elle
   apporte des articles), le mot en attente passe en `refuse` sans liste noire (`admin_rattacher`).
   **Retirer** (1/12) : mot en attente retiré sans liste noire (faute de frappe, doublon ; `admin_retirer_attente`).
+  **Doublons de mots cotés** (5/12, demande d'Eddy) : recherche dans toute la base (un mot de plusieurs mots contenant un mot coté
+  seul, même expression sur deux mots, même nom aux accents, espaces et tirets près) → 4 vrais doublons, sans détenteur, fusionnés
+  (`admin_retirer_mot` sans liste noire sur le doublon, ses expressions vidées, puis `admin_synonymes` sur le mot gardé) :
+  F16 → F-16, HUGO DÉCRYPTE → HUGODÉCRYPTE, LE BON COIN → LEBONCOIN, FRANCK TAPIRO → TAPIRO. Laissés à part (décision d'Eddy) :
+  LAGARDE / CHRISTINE LAGARDE, BUFFET / WARREN BUFFET, ALIBABA / ALI BABA (sujets différents).
 - **Ajout automatique** (décision d'Eddy du 30/11 : « sans limite ») : `scripts/decouverte.py`, chaque heure, lit les titres
   des 24 h (`presse.titre`), repère les noms propres / sigles en capitales (sans prénoms seuls, médias, départements,
   régions, mots génériques — listes `EXCLUS`, `PRENOMS`), cités par **≥ 6 sites** en 24 h (8 jusqu'au 2/12 ; décision d'Eddy : plus de noms connus cotés d'office) et **≥ 2 ×** leur moyenne de sites
