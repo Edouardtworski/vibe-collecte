@@ -236,19 +236,38 @@ def releve(sb, wiki_faites):
 
 def tendances_google_7j(heures=168):
     """Liste « Tendances du moment » de Google Trends sur les dernières heures (168 = 7 jours), avec l'heure de départ de
-    chaque tendance. Point d'accès interne de la page trends.google.com/trending (non documenté : peut changer)."""
-    corps = urllib.parse.urlencode({"f.req": json.dumps([[["i0OFE", json.dumps([None, None, "FR", 0, "fr", heures, 1]), None, "generic"]]])}).encode()
-    req = urllib.request.Request("https://trends.google.com/_/TrendsUi/data/batchexecute?hl=fr", data=corps, method="POST",
-                                 headers={"User-Agent": UA, "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        brut = r.read().decode("utf-8", "replace")
-    for ligne in brut.splitlines():
-        if '"i0OFE"' in ligne and "wrb.fr" in ligne:
-            bloc = json.loads(ligne)
+    chaque tendance. Point d'accès interne de la page trends.google.com/trending (non documenté : peut changer).
+    Plusieurs variantes de la requête sont essayées ; la première qui répond est gardée."""
+    variantes = []
+    for h in (heures, 48, 24):
+        for lang in ("fr", "fr-FR", "en-US"):
+            for qs in ("?rpcids=i0OFE&source-path=%2Ftrending&hl=fr&rt=c", "?hl=fr"):
+                variantes.append((h, lang, qs))
+    dernier = ""
+    for h, lang, qs in variantes:
+        corps = urllib.parse.urlencode({"f.req": json.dumps([[["i0OFE", json.dumps([None, None, "FR", 0, lang, h, 1]), None, "generic"]]])}).encode()
+        req = urllib.request.Request("https://trends.google.com/_/TrendsUi/data/batchexecute" + qs, data=corps, method="POST",
+                                     headers={"User-Agent": UA, "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                brut = r.read().decode("utf-8", "replace")
+        except Exception as e:
+            dernier = str(e); print(f"  variante {h} h / {lang} / {qs[:20]} : {e}"); continue
+        dernier = brut[:300]
+        for ligne in brut.splitlines():
+            if '"i0OFE"' not in ligne or "wrb.fr" not in ligne:
+                continue
+            try:
+                bloc = json.loads(ligne)
+            except Exception:
+                continue
             for x in bloc:
                 if isinstance(x, list) and len(x) > 2 and x[1] == "i0OFE" and x[2]:
+                    print(f"  variante retenue : {h} h / {lang} / {qs}")
                     return json.loads(x[2]), brut
-    return None, brut
+        print(f"  variante {h} h / {lang} / {qs[:20]} : {brut.strip()[-160:]}")
+        time.sleep(2)
+    return None, dernier
 
 
 def histo_google(sb):
