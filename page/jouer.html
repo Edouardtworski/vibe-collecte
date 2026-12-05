@@ -136,6 +136,10 @@ body.sombre .btn.contour{border-color:var(--trait2);color:#F1EEF8}
 .pinv{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--violet);color:#fff;display:inline-grid;place-items:center;font-weight:700;font-size:18px;line-height:1;cursor:pointer}
 .feuille-v{position:fixed;inset:0;background:rgba(25,21,35,.45);z-index:60;display:flex;align-items:flex-end;justify-content:center}
 .feuille-v .f{background:var(--papier);color:var(--encre);border-radius:22px 22px 0 0;padding:14px 18px calc(18px + env(safe-area-inset-bottom,0px));width:100%;max-width:480px}
+.feuille-v.haut{z-index:95}
+.rs-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 4px}
+.rs-g a,.rs-g button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 4px;border-radius:14px;border:1px solid var(--trait);background:var(--papier);color:var(--encre);font:600 12.5px var(--corps,inherit);text-decoration:none;cursor:pointer}
+.rs-g .ic{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font:800 17px/1 var(--titre,inherit)}
 .feuille-v .poi{width:40px;height:4px;border-radius:9px;background:var(--trait);margin:0 auto 10px}
 .feuille-v h4{margin:0;font-family:var(--titre);font-size:21px}
 .feuille-v .s{font-size:12.5px;color:var(--gris);margin:2px 0 12px}
@@ -1840,12 +1844,10 @@ async function vRevue() {
        <p class="rv-note">Sujets choisis par la place qu'ils prennent dans la presse française, jamais par leur ton. Presse de référence d'abord. Touchez le nom d'un sujet pour suivre son cours sur STRILLO.</p>`;
   $('rv-corps').querySelectorAll('[data-t]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.t));
   $('rv-part').onclick = async () => {
-    sb.rpc('noter', {p_type: 'partage', p_titre: null});
     const sujets = (d.essentiel || []).concat((d.rubriques || []).flatMap(r => r.sujets)).slice(0, 3);
     const t = `📰 La revue STRILLO du ${d.edition === 'soir' ? 'soir' : 'matin'}\n` + sujets.map((s, i) => `${i + 1}. ${nom(s.titre)} : ${(s.articles[0] || {}).t || ''}`).join('\n')
-      + `\nL'actu en 1 minute : ${location.origin + location.pathname}#revue`;
-    if (navigator.share) { try { await navigator.share({text: t}); } catch (e) {} return; }
-    try { await navigator.clipboard.writeText(t); dire('Texte copié : colle-le dans WhatsApp.'); } catch (e) { dire(t); }
+      + `\nL'actu en 1 minute :`;
+    partager(t, location.origin + location.pathname + '#revue', 'Partager la revue');
   };
 }
 // ───── Journaux radio (1/12, décision d'Eddy : onglet « 🎧 Écouter », variante 1) : site/radio.json (scripts/radio.py) ─────
@@ -2532,11 +2534,9 @@ function vConfirm() {
   $('c-nom').textContent = n; $('c-sign').textContent = `@${moi.pseudo} · bêta · ${d.achat ? 'je le sens venir' : "je l'avais vu venir"}`;
 }
 $('c-partager').onclick = async () => {
-  sb.rpc('noter', {p_type: 'partage', p_titre: derniere?.titre || null});
   const d = derniere, lien = location.origin + location.pathname;
-  const t = d.achat ? `J'investis sur ${nom(d.titre)} sur STRILLO 📈 ${lien}` : `${nom(d.titre)} : ${$('c-detail').textContent} (${$('c-perf').textContent}) sur STRILLO 📈 ${lien}`;
-  if (navigator.share) { try { await navigator.share({text: t}); } catch (e) {} return; }
-  try { await navigator.clipboard.writeText(t); dire('Texte copié : colle-le dans WhatsApp.'); } catch (e) { dire(t); }
+  const t = d.achat ? `J'investis sur ${nom(d.titre)} sur STRILLO 📈 Je le sens venir. #STRILLO` : `${nom(d.titre)} : ${$('c-detail').textContent} (${$('c-perf').textContent}) sur STRILLO 📈 #STRILLO`;
+  partager(monnaie(t), lien, 'Partager mon coup');
 };
 
 // ───── 05 · Portefeuille ─────
@@ -2640,6 +2640,30 @@ function feuille(html, large) {
   f.onclick = e => { if (e.target === f) f.remove(); };
   document.body.appendChild(f); return f;
 }
+// 5/12, décision d'Eddy : partager sur les réseaux sociaux (X en tête), pas seulement WhatsApp. Liens de partage publics de chaque
+// réseau (rien n'est publié sans que le joueur valide dans l'appli du réseau) ; Instagram n'a pas de lien de partage → « Autres applis ».
+function partager(texte, lien, titre) {
+  sb.rpc('noter', {p_type: 'partage', p_titre: null});
+  const tout = texte + ' ' + lien, e = encodeURIComponent;
+  const premiere = texte.split('\n')[0];
+  const pourX = (premiere.length > 250 ? premiere.slice(0, 247) + '…' : premiere) + ' ' + lien;
+  const R = [['X', '𝕏', '#000', `https://x.com/intent/post?text=${e(pourX)}`],
+             ['WhatsApp', 'W', '#25D366', `https://wa.me/?text=${e(tout)}`],
+             ['Facebook', 'f', '#1877F2', `https://www.facebook.com/sharer/sharer.php?u=${e(lien)}&quote=${e(texte)}`],
+             ['Bluesky', '🦋', '#1185FE', `https://bsky.app/intent/compose?text=${e(pourX)}`],
+             ['Threads', '@', '#000', `https://www.threads.net/intent/post?text=${e(pourX)}`],
+             ['LinkedIn', 'in', '#0A66C2', `https://www.linkedin.com/sharing/share-offsite/?url=${e(lien)}`]];
+  const f = feuille(`<h4>${esc(titre || 'Partager')}</h4><div class="s" style="white-space:pre-line">${esc(tout)}</div>
+    <div class="rs-g">${R.map(([n, i, c, u]) => `<a href="${u}" target="_blank" rel="noopener" data-rs="${n}"><span class="ic" style="background:${c}">${i}</span>${n}</a>`).join('')}
+      <button type="button" data-rs-cop><span class="ic" style="background:#6B6478">⧉</span>Copier</button>
+      ${navigator.share ? `<button type="button" data-rs-plus><span class="ic" style="background:#191523">⋯</span>Autres applis</button>` : ''}</div>
+    <div style="font-size:12px;color:var(--gris);text-align:center">Pour Instagram ou TikTok : « Copier », puis colle le texte dans ta story.</div>`);
+  f.classList.add('haut');
+  f.querySelectorAll('[data-rs]').forEach(a => a.addEventListener('click', () => { sb.rpc('noter', {p_type: 'partage_reseau', p_titre: a.dataset.rs}); setTimeout(() => f.remove(), 300); }));
+  f.querySelector('[data-rs-cop]').onclick = async () => { try { await navigator.clipboard.writeText(tout); dire('Texte copié.'); } catch (x) { dire(tout); } f.remove(); };
+  const plus = f.querySelector('[data-rs-plus]');
+  if (plus) plus.onclick = async () => { f.remove(); try { await navigator.share({text: texte, url: lien}); } catch (x) {} };
+}
 function decouvrirLigues() {
   const S = [['👥', 'Ton cercle, ton classement', "Une ligue, c'est un classement rien qu'entre vous : famille, amis, collègues. Le jeu reste le même, les mots et les cours aussi."],
              ['📅', 'Un mois, un champion', "Chaque mois, le meilleur % de gain de la ligue est sacré champion, et le palmarès garde tout."],
@@ -2734,9 +2758,11 @@ function inviterLigue(l) {
     <div class="lg-code">${codeLisible(l.code)}</div>
     <a class="btn" style="background:#25D366;color:#fff;text-decoration:none" href="https://wa.me/?text=${encodeURIComponent(texte)}" target="_blank" rel="noopener">Envoyer le lien sur WhatsApp</a>
     <button type="button" class="btn contour" id="lgi-cop" style="margin-top:8px">Copier le lien</button>
+    <button type="button" class="btn contour" id="lgi-rs" style="margin-top:8px">Autres réseaux (X, Facebook…)</button>
     <button type="button" class="lien" id="lgi-ok" style="display:block;margin:6px auto 0">Voir la ligue</button>`);
   f.querySelector('#lgi-cop').onclick = async () => { try { await navigator.clipboard.writeText(texte); dire('Lien copié : colle-le dans un message.'); } catch (e) { dire(lienLigue(l.code)); } };
   f.querySelector('#lgi-ok').onclick = () => { f.remove(); ouvrirLigue(l.id); };
+  f.querySelector('#lgi-rs').onclick = () => { f.remove(); partager(`Rejoins ma ligue « ${l.nom} » sur STRILLO ! On joue l'actu entre nous 👉`, lienLigue(l.code), 'Inviter dans ma ligue'); };
 }
 async function rejoindreLigue(code) {
   const f = feuille('');
@@ -3421,8 +3447,8 @@ async function verifierBilan() {
   const fermer = () => { try { localStorage.setItem('strillo-bilan', sa.id); } catch (e) {} f.remove(); };
   f.querySelector('[data-ok]').onclick = fermer;
   f.querySelector('[data-part]').onclick = async () => {
-    const t = x ? `STRILLO · saison de ${moisDe(sa.id)} : ${x.rang}${x.rang === 1 ? 'er' : 'e'} sur ${x.nb}, ${pct(Number(x.pct))} ${x.palier ? PALIERS[x.palier][0] : ''} ${location.origin + location.pathname}` : location.origin + location.pathname;
-    try { await navigator.clipboard.writeText(t); dire('Résultat copié : colle-le dans WhatsApp.'); } catch (e) { dire(t); }
+    const t = x ? `STRILLO · saison de ${moisDe(sa.id)} : ${x.rang}${x.rang === 1 ? 'er' : 'e'} sur ${x.nb}, ${pct(Number(x.pct))} ${x.palier ? PALIERS[x.palier][0] : ''} #STRILLO` : 'Je joue l\'actu sur STRILLO #STRILLO';
+    partager(t, location.origin + location.pathname, 'Partager mon résultat');
   };
 }
 const vitrine = l => { const t = (l || []).filter(x => x.palier);
@@ -3445,8 +3471,7 @@ function majLigueLarge(e) {
 }
 let joueurVu = null;
 $('l-inviter').onclick = async () => {
-  const lien = location.origin + location.pathname;
-  try { await navigator.clipboard.writeText(`Viens jouer avec moi sur STRILLO, la bourse de l'actualité : ${lien}`); dire('Lien copié : colle-le dans le groupe WhatsApp de la famille.'); } catch (e) { dire(lien); }
+  partager("Viens jouer avec moi sur STRILLO : ne suivez plus l'actualité, jouez-la.", location.origin + location.pathname, 'Inviter des amis');
 };
 
 // ───── Fiche d'un joueur ─────
