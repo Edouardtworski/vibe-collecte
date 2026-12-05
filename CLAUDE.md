@@ -887,7 +887,7 @@ Après la bêta / à faire :
 Documents de référence (Claude Docs, compte d'Eddy) :
 - **Mis à jour chaque jour vers 9 h 30** (5/12, demande d'Eddy) par la tâche programmée « Mise à jour des documents STRILLO » (session à part, lit ce fichier et les commits des dernières 26 h) : présentation complète, dossier complet, liste des médias si besoin.
 - Dossier complet : https://claude.ai/artifact/DeVLDi5mEEMRQZpYKYSuTu
-- Étude concurrence (Trendio, Word Street, Evolutio) : https://claude.ai/artifact/GBBKAXFcNYrrxswNUFPLNV
+- Étude concurrence (Trendio, Word Street, Evolutio, 30/11) et synthèse de la 2e série d'avis (2/12) : **supprimées le 5/12** à la demande d'Eddy (contenu repris dans le dossier complet).
 - Présentation complète du jeu (version propre, à jour, pour la critique externe, 2/12) : https://claude.ai/artifact/GiUmT3dvFUY8u8k3gEboVk
 - **Liste des médias du jeu** (3/12, demande d'Eddy, à garder et mettre à jour) : https://claude.ai/artifact/7mQKXvHDQLLpKtFyWsL4iP —
   onglet RSS = `FLUX` de `scripts/rss.py` (nom, domaine, « via Google » pour `gn:`) ; onglet GDELT = sites français des 7 derniers
@@ -898,5 +898,3 @@ Documents de référence (Claude Docs, compte d'Eddy) :
   (ligue privée payante pour les salariés, après les ligues entre amis ; prix indicatifs 290 € / 690 € par mois).
 - Maquettes cliquables : ligues privées https://claude.ai/artifact/EdmN173kLG2w4NHprHYZ3A ; version école
   https://claude.ai/artifact/Xz3yHGdhW2EG2PeZrnGiQa.
-- Synthèse de la 2e série d'avis (4 IA, 2/12 ; constat : **aucune sauvegarde de la base sur l'offre gratuite**) : https://claude.ai/artifact/3qRi5TtePyMTrhhge6hbaQ
-  (dossier complet et présentation mis à jour le 3/12 ; synthèse des 1ers audits, demande d'analyse et maquette des tuiles retirées de la liste à la demande d'Eddy ; à tenir à jour après chaque grosse évolution)
