@@ -19,8 +19,11 @@
 <meta name="theme-color" content="#191523">
 <meta name="apple-mobile-web-app-title" content="STRILLO">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://kyuryckivpqgoqqwsplv.supabase.co">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800;12..96,900&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800;12..96,900&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&display=swap">
 <style>
 :root{--papier:#FAF8F3;--encre:#191523;--encre2:#241E33;--trait:#E2DED2;--trait2:#37304A;--gris:#6A6477;--gris2:#A49DB5;--violet:#6D4AFF;--lime:#D9F24B;--up:#0C8F57;--up2:#3FD68F;--down:#CE2F4C;--down2:#FF6D85;--blanc:#FFFFFF;--soft:#F1EEE6;
 --titre:'Bricolage Grotesque',system-ui,sans-serif;--texte:'Instrument Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;color-scheme:light}
@@ -137,6 +140,7 @@ body.sombre .btn.contour{border-color:var(--trait2);color:#F1EEF8}
 .feuille-v{position:fixed;inset:0;background:rgba(25,21,35,.45);z-index:60;display:flex;align-items:flex-end;justify-content:center}
 .feuille-v .f{background:var(--papier);color:var(--encre);border-radius:22px 22px 0 0;padding:14px 18px calc(18px + env(safe-area-inset-bottom,0px));width:100%;max-width:480px}
 .feuille-v.haut{z-index:95}
+.hors{position:fixed;left:0;right:0;top:calc(8px + env(safe-area-inset-top,0px));margin:0 auto;width:max-content;max-width:calc(100% - 24px);z-index:80;background:#CE2F4C;color:#fff;border-radius:12px;padding:8px 14px;font-size:13px;font-weight:600;box-shadow:0 6px 24px rgba(0,0,0,.2)}
 .maj-v{position:fixed;left:0;right:0;margin:0 auto;width:max-content;white-space:nowrap;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;align-items:center;gap:10px;background:#191523;color:#F1EEF8;border-radius:14px;padding:9px 10px 9px 14px;font-size:13.5px;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100% - 24px)}
 .maj-v button{border:0;border-radius:10px;background:var(--lime);color:#191523;font-weight:800;padding:7px 11px;cursor:pointer}
 .maj-v .x{background:none;color:#cfc9dc;padding:4px 6px}
@@ -1275,6 +1279,8 @@ body.sombre .majb b{color:var(--lime)}
     <div id="ad-chiffres"></div>
     <div class="rub">LIGUES</div>
     <div id="ad-ligues"></div>
+    <div class="rub">VITESSE CHEZ LES JOUEURS · 7 JOURS</div>
+    <div id="ad-perf"></div>
     <div class="rub">SYNONYMES D'UN MOT</div>
     <div class="bloc" id="ad-syn">
       <form id="ad-syn-f" style="display:flex;gap:8px"><input id="ad-syn-q" placeholder="Un mot coté (ex. RSA-256)" style="flex:1;min-width:0;border:1px solid var(--trait);border-radius:12px;padding:10px 12px;font:inherit"><button type="submit" class="btn violet petit">Ouvrir</button></form>
@@ -1555,11 +1561,37 @@ async function charger() {
   brancherChat(); majOngletFil();
   if (!charger.annonces) { charger.annonces = true; sb.rpc('mes_annonces').then(r => (r.data || []).forEach((a, i) => setTimeout(() => dire((a.type === 'sante' ? '⚠️ ' : /^retire/.test(a.type) ? 'ℹ️ ' : '✅ ') + a.texte), 1500 + i * 4200))); }
   moi.valeur = porte.reduce((s, x) => s + Number(x.valeur), 0); moi.total = moi.solde + moi.reserve + moi.valeur;
-  histo = {}; mini = {};
-  if (ecranCourant() !== 'ordre' || !afficher.dernier) afficher();       // ne pas effacer un montant en cours de saisie
+  if (majCotes() !== charger.majVue) { histo = {}; mini = {}; pqCache = {}; charger.majVue = majCotes(); }   // 5/12 : seulement à chaque nouvelle mise à jour des cours
+  if (ecranCourant() !== 'ordre' || !afficher.dernier) afficher();
+  sauverInstantane(); mesurer('perf_maj');       // ne pas effacer un montant en cours de saisie
   majFlash(); verifierGong(); pointerJour();
   chargerDistinctions().then(() => { if (ecranCourant() === 'ligue') vLigue(); });
   verifierBilan(); chargerLigues();
+}
+
+// ───── 5/12 (demande d'Eddy : rapidité) : photo du jeu gardée dans le téléphone, montrée tout de suite à l'ouverture ─────
+const CLE_PHOTO = id => 'strillo-photo-' + id;
+function sauverInstantane() {
+  if (!moi?.id || !cotes.length) return;
+  const m = {pseudo: moi.pseudo, solde: moi.solde, reserve: moi.reserve, avatar: moi.avatar, cree_le: moi.cree_le, masque: moi.masque, admin: moi.admin, valeur: moi.valeur, total: moi.total, serie: moi.serie, ligAcces: moi.ligAcces};
+  try { localStorage.setItem(CLE_PHOTO(moi.id), JSON.stringify({t: Date.now(), m, cotes, porte, ordres, classement, autos, suivis, achatsProg, grands, ligues})); }
+  catch (e) { try { localStorage.removeItem(CLE_PHOTO(moi.id)); } catch (x) {} }
+}
+function restaurerInstantane() {
+  let d = null; try { d = JSON.parse(localStorage.getItem(CLE_PHOTO(moi.id)) || 'null'); } catch (e) {}
+  if (!d || !d.cotes?.length || Date.now() - d.t > 3 * 864e5) return false;
+  Object.assign(moi, d.m); cotes = d.cotes; porte = d.porte || []; ordres = d.ordres || []; classement = d.classement || [];
+  autos = d.autos || []; suivis = d.suivis || []; achatsProg = d.achatsProg || []; grands = d.grands || null; ligues = d.ligues || [];
+  try { $('n-av').innerHTML = avatar(moi.avatar, moi.pseudo); } catch (e) {}
+  afficher(); mesurer('perf_ouv', 'photo'); return true;
+}
+// ───── 5/12 : temps réels mesurés chez les joueurs (écran Admin → « Vitesse chez les joueurs ») ─────
+const mesures = {};
+function mesurer(type, extra, ms) {
+  if (mesures[type] && !ms) return; mesures[type] = true;
+  const v = Math.round(ms ?? performance.now())   // depuis le début du chargement de la page, net = navigator.connection?.effectiveType || '';
+  if (type === 'perf_maj' && !mesures.perf_ouv) mesurer('perf_ouv', 'reseau');
+  try { sb.rpc('noter', {p_type: type, p_titre: [v, extra || '', net].join('|')}); } catch (e) {}
 }
 
 // ───── Série de jours joués (bonus versé une fois par jour) ─────
@@ -1668,10 +1700,34 @@ async function chargerMini(titres) {
 }
 async function chargerHisto(t) {
   if (histo[t]) return histo[t];
-  const depuis = new Date(Date.now() - 366 * 86400e3).toISOString();
+  if (chargerHisto.encours?.[t]) return chargerHisto.encours[t];
+  const p = (async () => {
+  const depuis = new Date(Date.now() - 366 * 86400e3).toISOString(), a = performance.now();
   const r = await sb.rpc('courbe_json', {t, depuis});
+  if (!r.error) mesurer('perf_courbe', '', performance.now() - a);
   histo[t] = r.error ? [] : (r.data || []).map(([e, p]) => ({h: new Date(e * 1000), p: Number(p)})).filter(x => !isNaN(x.h) && x.p > 0);
-  return histo[t];
+  if (r.error) delete histo[t];
+  return histo[t] || [];
+  })();
+  (chargerHisto.encours ||= {})[t] = p;
+  try { return await p; } finally { delete chargerHisto.encours[t]; }
+}
+// 5/12 : courbes et articles des mots visibles chargés en arrière-plan (6 au plus, l'un après l'autre)
+let fileAvance = [], avanceEnCours = false;
+function precharger(titres) {
+  if (navigator.connection?.saveData || document.hidden) return;
+  for (const t of titres) if (t && !histo[t] && !fileAvance.includes(t)) fileAvance.push(t);
+  fileAvance = fileAvance.slice(0, 6);
+  if (avanceEnCours) return; avanceEnCours = true;
+  (async () => {
+    while (fileAvance.length) {
+      const t = fileAvance.shift();
+      if (!histo[t]) await chargerHisto(t);
+      if (!pqCache[t]) { const r = await sb.rpc('pourquoi', {t}); if (!r.error) pqCache[t] = r; }
+      await new Promise(r => setTimeout(r, 250));
+    }
+    avanceEnCours = false;
+  })();
 }
 // vitesse constante (~80 pixels par seconde), mesurée seulement quand le bandeau est visible
 function ajusterBande() {
@@ -2054,6 +2110,7 @@ async function vMarche() {
     const t = vue === 'plus' ? '' : loin(n, Math.min(l.length, n), base); $('m-t-loin').textContent = t; $('m-t-loin').hidden = !t;
   }
   if (M1040.matches) fil();
+  setTimeout(() => precharger([...(vue === 'flop' ? flop : vue === 'top' ? top : cotes.filter(c => !c.sensible && (categorie === 'tout' || c.cat === categorie)).sort((a, b) => b.prix - a.prix)).slice(0, 4).map(c => c.titre), ...porte.slice(0, 2).map(x => x.titre)]), 1200);
 }
 $('m-plus-loin').onclick = $('m-t-loin').onclick = () => { plusLoin = !plusLoin; vMarche(); };
 $('m-filtre').onclick = () => { filtreOuvert = !filtreOuvert; vMarche(); };
@@ -2362,9 +2419,11 @@ $('f-cherche').onsubmit = async e => {
 // ───── 02 · Fiche titre ─────
 const MEDIAS = {'lemonde.fr': 'Le Monde', 'lefigaro.fr': 'Le Figaro', 'franceinfo.fr': 'franceinfo', 'francetvinfo.fr': 'franceinfo', 'liberation.fr': 'Libération', 'leparisien.fr': 'Le Parisien', 'lequipe.fr': "L'Équipe", 'lesechos.fr': 'Les Échos', '20minutes.fr': '20 Minutes', 'ouest-france.fr': 'Ouest-France', 'bfmtv.com': 'BFMTV', 'rmc.bfmtv.com': 'RMC', 'lexpress.fr': "L'Express", 'lepoint.fr': 'Le Point', 'rtl.fr': 'RTL', 'europe1.fr': 'Europe 1', 'tf1info.fr': 'TF1 Info', 'lci.fr': 'LCI', 'nouvelobs.com': "L'Obs", 'courrierinternational.com': 'Courrier international', 'boursorama.com': 'Boursorama', 'ladepeche.fr': 'La Dépêche', 'laprovence.com': 'La Provence', 'rtbf.be': 'RTBF', 'lalibre.be': 'La Libre', 'lesoir.be': 'Le Soir', 'rts.ch': 'RTS', 'radio-canada.ca': 'Radio-Canada', 'ledevoir.com': 'Le Devoir'};
 const media = d => MEDIAS[String(d).replace(/^www\./, '')] || String(d).replace(/^www\./, '');
+let pqCache = {};
 async function pourquoi(c) {
   $('t-pourquoi').innerHTML = '';
-  const r = await sb.rpc('pourquoi', {t: c.titre});
+  const r = pqCache[c.titre] || await sb.rpc('pourquoi', {t: c.titre});
+  if (!r.error) pqCache[c.titre] = r;
   if (r.error || sel !== c.titre || !r.data.length) return;
   const titre = (c.var24h ?? 0) > 0.02 ? 'POURQUOI ÇA MONTE' : (c.var24h ?? 0) < -0.02 ? 'POURQUOI ÇA RETOMBE' : 'DANS LA PRESSE';
   $('t-pourquoi').innerHTML = `<div class="rub${(c.var24h ?? 0) < -0.02 ? ' rouge' : ''}">${titre}</div><div class="liste" style="gap:6px">` + r.data.map(a => `<a class="article" href="${esc(a.url)}" target="_blank" rel="noopener"><b>${esc(media(a.source))}</b> · ${esc(a.titre)} ↗<span>${new Date(a.lot).toLocaleString('fr-FR', {weekday: 'short', hour: '2-digit', minute: '2-digit'})}</span></a>`).join('') + '</div>';
@@ -2517,13 +2576,23 @@ $('o-cta').onclick = async () => {
     porteVue = String(l.id); try { sessionStorage.setItem('strillo-pvue', porteVue); } catch (e) {}
     montant = null; ordreLig = null; location.hash = 'portefeuille'; chargerLigues(); return;
   }
-  const r = achat ? await sb.rpc('investir', {t: sel, montant}) : await sb.rpc('retirer', {t: sel, montant: tout ? null : montant});
+  // 5/12 (demande d'Eddy : rapidité) : l'écran de confirmation s'affiche tout de suite avec le cours affiché,
+  // puis les chiffres exacts arrivent de la base ; en cas de refus, retour à l'écran d'ordre avec le message
+  const t = sel, m = montant, aussi = lireAussi(), c = cotes.find(x => x.titre === t);
+  const investi = achat ? null : p.investi * (tout ? 1 : m / p.valeur);
+  derniere = {achat, titre: t, montant: m, prix: c?.prix, investi, prixAchat: achat ? null : prixMoyen(t), attente: true};
+  montant = null; location.hash = 'confirm';
+  const r = achat ? await sb.rpc('investir', {t, montant: m}) : await sb.rpc('retirer', {t, montant: tout ? null : m});
   $('o-cta').disabled = false;
-  if (r.error) { $('o-msg').textContent = monnaie(r.error.message); $('o-msg').hidden = false; return; }
+  if (r.error) {
+    derniere = null; sel = t; sens = achat ? 'achat' : 'vente'; montant = m; location.hash = 'ordre';
+    setTimeout(() => { $('o-msg').textContent = monnaie(r.error.message); $('o-msg').hidden = false; }, 80); return;
+  }
   annoncerBadges(r.data.badges);
-  ordreAussi(sel, achat);
-  derniere = {achat, titre: sel, montant: r.data.montant, prix: r.data.prix, investi: achat ? null : p.investi * (tout ? 1 : montant / p.valeur), prixAchat: achat ? null : prixMoyen(sel)};
-  montant = null; location.hash = 'confirm'; await charger();
+  ordreAussi(t, achat, aussi);
+  derniere = {achat, titre: t, montant: r.data.montant, prix: r.data.prix, investi, prixAchat: achat ? null : prixMoyen(t)};
+  if (ecranCourant() === 'confirm') vConfirm();
+  await charger();
 };
 function prixMoyen(t) {
   const a = ordres.filter(o => o.titre === t && o.sens === 'investir');
@@ -2549,7 +2618,8 @@ function vConfirm() {
     $('c-detail').textContent = d.prixAchat ? `acheté à ${fmt(d.prixAchat)} → revendu à ${fmt(d.prix)}` : `revendu à ${fmt(d.prix)}`;
     $('c-perf').textContent = pct(v); $('c-perf').style.color = v >= 0 ? '#0C8F57' : '#CE2F4C';
   }
-  $('c-nom').textContent = n; $('c-sign').textContent = `@${moi.pseudo} · bêta · ${d.achat ? 'je le sens venir' : "je l'avais vu venir"}`;
+  $('c-nom').textContent = n; $('c-sign').textContent = d.attente ? '⏳ enregistrement…' : `@${moi.pseudo} · bêta · ${d.achat ? 'je le sens venir' : "je l'avais vu venir"}`;
+  $('c-partager').disabled = !!d.attente;
 }
 $('c-partager').onclick = async () => {
   const d = derniere, lien = location.origin + location.pathname;
@@ -3044,10 +3114,13 @@ function majAussi() {
   z.querySelectorAll('[data-al]').forEach(b => b.onchange = () => { const m2 = aussiCoche(); m2[b.dataset.al] = b.checked; try { localStorage.setItem('strillo-aussi', JSON.stringify(m2)); } catch (e) {} });
   z.querySelectorAll('[data-am]').forEach(b => b.oninput = () => { aussiMt[b.dataset.am] = Math.max(0, Math.round(Number(b.value) || 0)); });
 }
-async function ordreAussi(t, achat) {
+function lireAussi() {
   const montants = {};
   document.querySelectorAll('#o-ligues [data-al]').forEach(b => { if (!b.checked) return; const i = document.querySelector(`#o-ligues [data-am="${b.dataset.al}"]`); const m = Math.round(Number(i?.value) || 0); if (m >= 10) montants[b.dataset.al] = m; });
   aussiMt = {}; aussiCle = '';
+  return montants;
+}
+async function ordreAussi(t, achat, montants = lireAussi()) {
   if (!Object.keys(montants).length) return;
   const r = await sb.rpc('ordres_ligues', {t, p_sens: achat ? 'investir' : 'retirer', montants});
   if (r.error) return setTimeout(() => dire('Ligues : ' + r.error.message), 1200);
@@ -3612,8 +3685,26 @@ async function vAdminLigues() {
       : '<div class="vide">Aucune ligue pour l\'instant.</div>'}
     <p style="font-size:12px;color:var(--gris);margin:6px 4px 0">Les chats de ligue restent privés : seul leur nombre de messages est affiché.</p>`;
 }
+// 5/12 (demande d'Eddy : rapidité) : temps mesurés sur les téléphones des joueurs (médiane = la moitié des fois plus vite)
+async function vAdminPerf() {
+  const z = $('ad-perf'), r = await sb.rpc('admin_perf');
+  if (r.error) { z.innerHTML = `<div class="vide">${esc(r.error.message)}</div>`; return; }
+  const NOMS = {perf_ouv_photo: ['📱 Ouverture (photo du téléphone)', 'jeu affiché tout de suite, avant le réseau'],
+                perf_ouv_reseau: ['🌐 Ouverture (sans photo)', 'première visite ou photo trop vieille'],
+                perf_maj: ['🔄 Données fraîches', 'cours et portefeuille à jour'], perf_courbe: ['📈 Une courbe d\'un an', 'fiche d\'un mot, hors préchargement']};
+  const s = ms => ms == null ? '—' : ms < 1000 ? Math.round(ms) + ' ms' : (ms / 1000).toLocaleString('fr-FR', {maximumFractionDigits: 1}) + ' s';
+  const coul = ms => ms == null ? 'var(--gris)' : ms < 1500 ? 'var(--up)' : ms < 4000 ? '#B7791F' : 'var(--down)';
+  const l = r.data.mesures || [];
+  z.innerHTML = l.length ? `<div class="bloc" style="overflow-x:auto"><table style="width:100%;font-size:12.5px;border-collapse:collapse">
+      <tr style="text-align:left;color:var(--gris);font-size:11px;font-family:var(--mono)"><th>MESURE</th><th>MÉDIANE</th><th>9 FOIS SUR 10</th><th>24 H</th><th>FOIS</th></tr>
+      ${l.map(x => `<tr><td style="padding:6px 4px;border-top:1px solid var(--trait)"><b>${esc((NOMS[x.k] || [x.k])[0])}</b><br><span style="color:var(--gris);font-size:11px">${esc((NOMS[x.k] || ['', ''])[1])}</span></td>
+        <td style="border-top:1px solid var(--trait);color:${coul(x.med)};font-weight:700">${s(x.med)}</td><td style="border-top:1px solid var(--trait)">${s(x.p90)}</td>
+        <td style="border-top:1px solid var(--trait)">${s(x.med24)}</td><td style="border-top:1px solid var(--trait)">${x.n} <span style="color:var(--gris)">(${x.joueurs} j.)</span></td></tr>`).join('')}</table></div>
+    <p style="font-size:12px;color:var(--gris);margin:6px 4px 0">Réseaux : ${Object.entries(r.data.reseaux || {}).map(([k, v]) => `${esc(k)} ${v}`).join(' · ')}. Vert < 1,5 s · orange < 4 s · rouge au-delà.</p>`
+    : '<div class="vide">Pas encore de mesure : elles arrivent à chaque ouverture du jeu.</div>';
+}
 async function vAdminPlus() {
-  vSante(); vAdminLigues();
+  vSante(); vAdminLigues(); vAdminPerf();
   const [j, r, m] = await Promise.all([sb.rpc('admin_joueurs'), sb.rpc('admin_remarques'), sb.rpc('admin_moderation')]);
   const jour = d => d ? new Date(d).toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'}) : '—';
   const th = 'style="text-align:left;color:var(--gris);font-weight:600;padding:4px 6px;font-size:11px;font-family:var(--mono)"', td = 'style="padding:6px;border-top:1px solid var(--trait)"';
@@ -3853,15 +3944,24 @@ async function verifierVersion(auRetour) {
   try { const r = await fetch('version.txt?t=' + Date.now(), {cache: 'no-store'}); if (r.ok) v = (await r.text()).trim(); } catch (e) { return; }
   if (!/^[0-9a-f]{6,}$/.test(v) || v === VERSION) return;
   const radio = $('lect-a') && !$('lect-a').paused;
-  if (auRetour && !radio) { location.reload(); return; }
+  if (auRetour && !radio) { rechargerNeuf(); return; }
   versionVue = true;
   const b = document.createElement('div'); b.className = 'maj-v';
   b.innerHTML = `<span>✨ Nouvelle version du jeu</span><button type="button">Mettre à jour</button><button type="button" class="x" aria-label="Plus tard">✕</button>`;
-  b.querySelector('button').onclick = () => location.reload();
+  b.querySelector('button').onclick = () => rechargerNeuf();
   b.querySelector('.x').onclick = () => b.remove();
   document.body.appendChild(b);
 }
 setInterval(() => { if (!document.hidden) verifierVersion(false); }, 120e3);
+setTimeout(() => verifierVersion(true), 1500);   // 5/12 : l'appli s'ouvre depuis la copie du téléphone → vérifier tout de suite
+// la copie gardée par le téléphone (sw.js) est remplacée par la nouvelle version avant de recharger
+async function rechargerNeuf() {
+  try {
+    const r = await fetch(location.pathname + '?v=' + Date.now(), {cache: 'no-store'});
+    if (r.ok && 'caches' in window) await (await caches.open('strillo-page')).put(new Request(location.origin + location.pathname), r);
+  } catch (e) {}
+  location.reload();
+}
 
 // ───── Accueil : 4 écrans à la première ouverture ─────
 // Vu une fois (mémorisé sur le téléphone) ; « Revoir la présentation » dans Mon compte.
@@ -3949,6 +4049,27 @@ $('acc-suivant').onclick = () => { const p = $('acc-piste'); if (accCour < p.chi
 $('acc-passer').onclick = () => { const p = $('acc-piste'); p.scrollTo({left: (p.children.length - 1) * p.clientWidth, behavior: 'smooth'}); };
 $('k-revoir').onclick = e => { e.preventDefault(); montrerAccueil(); };
 
+// ───── 5/12 (demande d'Eddy : fiabilité) : lectures réessayées, bandeau « Hors connexion » ─────
+// Seules les lectures sont réessayées (jamais un ordre : il pourrait être passé deux fois).
+const LECTURES = /\/rpc\/(courbe_json|courbes_mini_json|pourquoi|bandeau|mon_portefeuille|mes_ligues|ligue_detail|ligue_fil|ligue_mes_ordres|ma_courbe|ma_courbe_ligue|classement_saison|distinctions|trophees|mes_annonces|ligues_acces|messages_ligue|admin_(?:joueurs|remarques|moderation|sante|ligues|auto|perf)|mots_en_attente|tableau_bord)\b/;
+function horsLigne(oui) {
+  let b = $('hors'); if (!oui) { if (b) b.hidden = true; return; }
+  if (!b) { b = document.createElement('div'); b.id = 'hors'; b.className = 'hors'; b.textContent = '📡 Pas de connexion · l\'appli réessaie toute seule'; document.body.appendChild(b); }
+  b.hidden = false;
+}
+window.addEventListener('offline', () => horsLigne(true));
+window.addEventListener('online', () => { horsLigne(false); if (moi) charger(); });
+async function fetchSur(url, opts = {}) {
+  const lecture = !opts.method || opts.method === 'GET' || opts.method === 'HEAD' || LECTURES.test(String(url));
+  for (let i = 0; ; i++) {
+    try { const r = await fetch(url, opts); horsLigne(false); return r; }
+    catch (e) {
+      if (!lecture || i >= 2 || opts.signal?.aborted) { if (!navigator.onLine || e instanceof TypeError) horsLigne(true); throw e; }
+      await new Promise(r => setTimeout(r, i ? 2000 : 700));
+    }
+  }
+}
+
 // ───── Démarrage ─────
 const C = window.STRILLO_CONFIG || {};
 window.__config = !!(C.url && C.cle && window.supabase);
@@ -3957,15 +4078,16 @@ else {
   if (/error_code=otp_expired|error=access_denied/.test(location.hash)) {   // lien d'e-mail déjà utilisé ou trop vieux
     history.replaceState(null, '', location.pathname); setTimeout(() => dire('Ce lien a déjà servi ou a expiré : redemande « Mot de passe oublié ? ».'), 600);
   }
-  sb = window.supabase.createClient(C.url, C.cle);
+  sb = window.supabase.createClient(C.url, C.cle, {global: {fetch: fetchSur}});
   bande();
   sb.auth.onAuthStateChange((evt, session) => {
     if (evt === 'PASSWORD_RECOVERY') { $('nmdp').hidden = false; $('accueil').hidden = true; setTimeout(() => $('nmdp-1').focus(), 300); }
     if (session) {
       if (moi?.id === session.user.id) return;
       clearInterval(minuteur); moi = {id: session.user.id};
+      try { restaurerInstantane(); } catch (e) {}
       charger(); minuteur = setInterval(() => { if (!document.hidden) charger(); }, 120000);   // 1/12 : 2 min (au lieu de 1), rien si l'appli est en arrière-plan
-    } else { clearInterval(minuteur); moi = null; cotes = []; modeAuth(false); afficher(); if (!accVu()) montrerAccueil(); }
+    } else { clearInterval(minuteur); if (moi?.id) try { localStorage.removeItem(CLE_PHOTO(moi.id)); } catch (e) {} moi = null; cotes = []; modeAuth(false); afficher(); if (!accVu()) montrerAccueil(); }
   });
 }
 </script>
