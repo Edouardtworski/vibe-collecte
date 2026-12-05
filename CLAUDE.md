@@ -885,6 +885,7 @@ Après la bêta / à faire :
   médias plutôt que par les réseaux sociaux) : Lire et Écouter, vidéos coupées par défaut et activables par le prof ; idée de « défi du jour » proposé par le prof. SPME mars 2027 : dates et démarche partenaires pas encore publiées par le CLEMI.
 
 Documents de référence (Claude Docs, compte d'Eddy) :
+- **Mis à jour chaque jour vers 9 h 30** (5/12, demande d'Eddy) par la tâche programmée « Mise à jour des documents STRILLO » (session à part, lit ce fichier et les commits des dernières 26 h) : présentation complète, dossier complet, liste des médias si besoin.
 - Dossier complet : https://claude.ai/artifact/DeVLDi5mEEMRQZpYKYSuTu
 - Étude concurrence (Trendio, Word Street, Evolutio) : https://claude.ai/artifact/GBBKAXFcNYrrxswNUFPLNV
 - Présentation complète du jeu (version propre, à jour, pour la critique externe, 2/12) : https://claude.ai/artifact/GiUmT3dvFUY8u8k3gEboVk
