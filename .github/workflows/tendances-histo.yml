@@ -8,7 +8,7 @@ on:
         description: Nombre de jours à rejouer (Wikipédia), ou « google » pour les tendances Google des 7 derniers jours
         default: '30'
       mots:
-        description: Courbes Google des mots cotés (jours = « courbes ») : nombre de mots, puis nombre de jours
+        description: 'Courbes Google des mots cotés (jours = courbes) : nombre de mots, puis nombre de jours'
         default: '300 30'
 
 permissions:

@@ -738,7 +738,7 @@ expliqué dans les règles « En pratique » ; « Ça retombe » inchangé) (Tou
   **7 jours** avec l'heure de départ de chaque tendance (point d'accès interne `batchexecute` `i0OFE` de trends.google.com, plusieurs variantes de requête essayées, non
   documenté) : **refusé le 5/12 depuis les machines GitHub** (réponse « erreur 7 » pour 7 jours, 48 h et 24 h) — l'historique Google
   n'est donc pas disponible ; seul le relevé en direct (flux RSS) marche.
-  **Courbes Google des mots cotés** (5/12, demande d'Eddy) : `tendances.py histo courbes NB JOURS` (même workflow, `jours` = `courbes`,
+  **Courbes Google des mots cotés** (5/12, demande d'Eddy) : `tendances.py histo courbes NB JOURS` (même workflow `tendances-histo.yml`, `jours` = `courbes`,
   `mots` = « 300 30 ») = pour les NB mots cotés non sensibles les plus cités, intérêt de recherche Google en France heure par heure
   (0 à 100, relatif à chaque mot), par tranches de 7 jours (points d'accès `explore` + `widgetdata/multiline` de la page Explorer,
   non documentés ; pauses de 8-10 s, arrêt si Google refuse 6 fois de suite) → table `tendances_courbes` (source, titre, heure, valeur). Reddit : seulement les posts les plus populaires (API, une fois l'appli acceptée) ; YouTube : aucun historique.
