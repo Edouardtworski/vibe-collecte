@@ -733,6 +733,7 @@ body.sombre .majb b{color:var(--lime)}
 
 /* ───── Très grand écran (≥ 1320 px) : chat au centre, « À la une » et emplacements pub sur les côtés ───── */
 .z-cote,.z-chat-c{display:none}
+body.sans-chat .z-chat-c,body.sans-chat .cote-g{display:none!important}
 @media (min-width:1040px){ .flash{padding-left:max(16px,calc((100% - var(--larg,1180px)) / 2 + 16px))} }
 @media (min-width:1320px){
   body{--larg:1520px}
@@ -1449,6 +1450,7 @@ function afficher() {
   if (moi && (e === 'titre' || e === 'ordre') && !cotes.find(c => c.titre === sel)) e = 'marche';
   if (moi && e === 'confirm' && !derniere) e = 'marche';
   if (moi && e === 'connexion') e = 'marche';
+  if (moi && e === 'chat' && liguesOk()) e = 'marche';   // 5/12 : plus de chat général
   document.querySelectorAll('.ecran').forEach(s => s.hidden = s.id !== 'e-' + e);
   document.body.classList.toggle('sombre', ECRANS_SOMBRES.includes(e));
   const nav = !!moi && ECRANS_NAV.includes(e);
@@ -1460,7 +1462,8 @@ function afficher() {
   document.querySelector('meta[name=theme-color]').content = ECRANS_SOMBRES.includes(e) ? '#191523' : '#FAF8F3';
   if (afficher.dernier !== e) window.scrollTo(0, 0);
   afficher.dernier = e;
-  if (moi) { document.body.classList.toggle('avec-cote', LARGE.matches && ECRANS_COTE.includes(e)); majOngletFil(); majLigueLarge(e); }
+  if (moi) { document.body.classList.toggle('avec-cote', LARGE.matches && ECRANS_COTE.includes(e) && !liguesOk());
+    document.body.classList.toggle('sans-chat', liguesOk()); majOngletFil(); majLigueLarge(e); }
   ({marche: vMarche, revue: vRevue, chat: chargerChat, recherche: vRecherche, titre: vTitre, ordre: vOrdre, confirm: vConfirm, portefeuille: vPorte, ligue: vLigue, lg: vLg, compte: vCompte, joueur: vJoueur, admin: vAdmin}[e] || (() => {}))();
 }
 
@@ -2264,6 +2267,7 @@ const LARGE = matchMedia('(min-width:1320px)');
 const ECRANS_COTE = ['recherche', 'titre', 'portefeuille', 'ligue', 'joueur'];   // colonne de droite (chat + pub) sur très grand écran
 function cibleChat() {
   const e = afficher.dernier;
+  if (liguesOk()) return null;   // 5/12 (décision d'Eddy) : plus de chat général, sur téléphone comme sur ordinateur
   if (e === 'chat') return $('chat-place');
   if (!LARGE.matches) return null;
   return e === 'marche' ? $('z-chat-c') : ECRANS_COTE.includes(e) ? $('cg-chat') : null;
@@ -2276,6 +2280,7 @@ function majOngletFil() {
     document.querySelectorAll('[data-ft]').forEach(b => b.setAttribute('aria-selected', b.dataset.ft === 'ordres'));
     $('m-fil').hidden = false; ch.hidden = false;
   } else {
+    if (liguesOk()) ongletFil = 'ordres';
     if (ch.parentElement !== $('m-fil').parentElement) $('m-fil').after(ch);
     document.querySelectorAll('[data-ft]').forEach(b => b.setAttribute('aria-selected', b.dataset.ft === ongletFil));
     $('m-fil').hidden = ongletFil !== 'ordres'; ch.hidden = ongletFil !== 'chat';
@@ -2297,7 +2302,7 @@ function majPastille() {
   $('chat-nb').hidden = !n; $('chat-nb').textContent = n > 9 ? '9+' : n;
 }
 async function chargerChat() {
-  if (!moi) return;
+  if (!moi || liguesOk()) return;
   const r = await sb.rpc('chat', {n: 80}); if (r.error) return;
   chatMsgs = r.data;
   const z = $('chat-msgs'), enBas = z.scrollHeight - z.scrollTop - z.clientHeight < 40;
