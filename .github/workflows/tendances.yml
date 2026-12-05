@@ -1,0 +1,35 @@
+name: STRILLO · Veille tendances (essai, toutes les 15 min)
+
+# Module d'essai séparé du jeu (5/12/2026) : Google Trends, YouTube, Reddit toutes les 15 min, Wikipédia FR chaque heure.
+# Tourne près de 6 h d'affilée puis se relance ; le planning horaire le relance aussi s'il s'est arrêté
+# (un seul passage à la fois, un seul en attente).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: tendances
+  cancel-in-progress: false
+
+jobs:
+  veille:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@v4
+      - name: Relever les tendances toutes les 15 minutes
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python3 scripts/tendances.py 340
+      - name: Se relancer
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run tendances.yml --ref main

@@ -2,7 +2,7 @@
 
 Fichier de référence unique. **À lire en entier avant toute modification.** À tenir à jour dans le
 même commit que chaque changement de fonctionnement (règle, formule, flux, tâche, réglage).
-Dernière mise à jour : 05/12/2026 (**ligues ouvertes à tous** ; revente auto et achats programmés dans les ligues ; pages légales (mentions, confidentialité, conditions) ; nombre de mots au classement Général ; carte « Active les notifications » sur le Marché ; fausses pubs retirées ; chat général retiré aussi sur ordinateur ; nombre de mots au classement de ligue ; messages de chat horodatés ; ménage de la base la nuit, 2 h-3 h ; rapidité : copie de l'appli et photo du jeu dans le téléphone, ordres immédiats, fiches préchargées, réessais, vitesse mesurée ; « Ça monte » à 2 grands médias ; Admin : section Ligues ; présentation : les ligues entre amis ; ligue : plus de bulle noire, durée sous le nom ; mise à jour de l'appli sans la fermer ; partage sur X et les autres réseaux ; lieux jamais en attente : liste automatique + bouton Admin « C'est un lieu » ; monnaie du jeu = les strilli Ⓢ ; ligues entre amis — portefeuille de ligue en onglet du Portefeuille, même écran d'ordre et même présentation que le général, classement en 3 bulles et fil des amis à 24 h, « cartes » renommées « bonus », plus de palmarès dans les ligues, plus de copie du portefeuille général, durée au choix (week-end, semaine, mois, date libre), étapes 1 et 2 — cartes, récap du lundi, notifications —, visibles pour l'admin et 2 testeurs ; Bluesky en plus de Google pour 9 journaux ; cours tenus par la RSS si GDELT se tait ; secours Bing pour les médias lus via Google ; veille RSS dans l'historique d'un an ; entretien automatique de la base et prévision de place ; Admin : retirer n'importe quel mot ; tuiles Top / Flop vivantes ; Revue limitée à 2 éditions ; e-mails par Brevo ; version école : décisions et maquette ; adresse strillo.fr ; mots auto liés à la justice ou au terrorisme en attente ; groupes de presse comptés comme un seul site ; ajout d'un mot bien visible dans la recherche ; ajout automatique à 6 sites ; revente automatique à une date ; « Ça monte » réservé aux mots vus par ≥ 3 grands médias ; Paris Match, actu.fr et suppléments magazine passés en rang 3 ; achat programmé depuis l'écran d'achat ; Marché allégé + « premier pas » du nouveau joueur ; revue : onglets Lire / Écouter, journaux radio ; FLASH en retard ; bouton La Revue).
+Dernière mise à jour : 05/12/2026 (**ligues ouvertes à tous** ; veille tendances en essai (Google Trends, YouTube, Reddit, Wikipédia) ; revente auto et achats programmés dans les ligues ; pages légales (mentions, confidentialité, conditions) ; nombre de mots au classement Général ; carte « Active les notifications » sur le Marché ; fausses pubs retirées ; chat général retiré aussi sur ordinateur ; nombre de mots au classement de ligue ; messages de chat horodatés ; ménage de la base la nuit, 2 h-3 h ; rapidité : copie de l'appli et photo du jeu dans le téléphone, ordres immédiats, fiches préchargées, réessais, vitesse mesurée ; « Ça monte » à 2 grands médias ; Admin : section Ligues ; présentation : les ligues entre amis ; ligue : plus de bulle noire, durée sous le nom ; mise à jour de l'appli sans la fermer ; partage sur X et les autres réseaux ; lieux jamais en attente : liste automatique + bouton Admin « C'est un lieu » ; monnaie du jeu = les strilli Ⓢ ; ligues entre amis — portefeuille de ligue en onglet du Portefeuille, même écran d'ordre et même présentation que le général, classement en 3 bulles et fil des amis à 24 h, « cartes » renommées « bonus », plus de palmarès dans les ligues, plus de copie du portefeuille général, durée au choix (week-end, semaine, mois, date libre), étapes 1 et 2 — cartes, récap du lundi, notifications —, visibles pour l'admin et 2 testeurs ; Bluesky en plus de Google pour 9 journaux ; cours tenus par la RSS si GDELT se tait ; secours Bing pour les médias lus via Google ; veille RSS dans l'historique d'un an ; entretien automatique de la base et prévision de place ; Admin : retirer n'importe quel mot ; tuiles Top / Flop vivantes ; Revue limitée à 2 éditions ; e-mails par Brevo ; version école : décisions et maquette ; adresse strillo.fr ; mots auto liés à la justice ou au terrorisme en attente ; groupes de presse comptés comme un seul site ; ajout d'un mot bien visible dans la recherche ; ajout automatique à 6 sites ; revente automatique à une date ; « Ça monte » réservé aux mots vus par ≥ 3 grands médias ; Paris Match, actu.fr et suppléments magazine passés en rang 3 ; achat programmé depuis l'écran d'achat ; Marché allégé + « premier pas » du nouveau joueur ; revue : onglets Lire / Écouter, journaux radio ; FLASH en retard ; bouton La Revue).
 
 ---
 
@@ -106,6 +106,7 @@ Supabase (PostgreSQL + Auth + Realtime + Storage)  ◄──  page/jouer.html (a
 En parallèle :
 GitHub Actions rss.yml ── scripts/rss.py ── release « rss » (veille RSS des grands médias, toutes les 5 min)
    └─ lue par presse.py : les articles RSS entrent dans les cours avec ceux de GDELT (sans doublons)
+GitHub Actions tendances.yml ── scripts/tendances.py ── table `tendances` (essai, séparé du jeu, § 6 bis)
 ```
 
 ### 2.1 Déclenchement
@@ -246,6 +247,7 @@ absent chez GDELT depuis plus de 6 h) ; `0` ancien format, redemandé s'il a moi
 | 37 | `ouverture_ligues.sql` | `ligues_acces()` = tout joueur connecté (5/12, ligues ouvertes à tous, décision d'Eddy ; remplace la version de `ligues.sql` ; `ligues_testeurs` ne sert plus) |
 | 38 | `classement_mots.sql` | `classement_saison` renvoie aussi `nb_mots` (mots détenus en ce moment ; caché si portefeuille masqué, sauf pour soi ; vide pour une saison clôturée) — remplace la version de `saisons.sql` (fonction supprimée puis recréée) (5/12) |
 | 39 | `ligues_auto.sql` | **revente auto et achats programmés dans les ligues** (5/12, demande d'Eddy) : tables `ligue_ordres_auto` (mêmes modes que `ordres_auto` : `pct` / `cours` / `pts` / `date`, date avant la fin de la ligue) et `ligue_achats_prog` (comme `achats_prog`, + `ligue` ; `expire` = 7 jours après le départ ou maintenant, jamais après la fin de la ligue) ; `reserve_ligue(lid, uid)` ; `investir_ligue` / `retirer_ligue` redéfinis (corps déplacé dans `_investir_ligue_pour` / `_retirer_ligue_pour`, **à rejouer après `ligues3.sql`** ; l'achat refuse les strilli réservés) ; `regler_auto_ligue`, `programmer_achat_ligue`, `annuler_achat_ligue`, `ligue_autos(lid)` (page) ; `executer_ligues_auto()` (serveur, `alertes.py`) : rien avant le départ ni après la fin, messages `notifications.type = 'lg_auto'` envoyés comme les autres messages de ligue |
+| 40 | `tendances.sql` | **veille tendances** (5/12, essai séparé du jeu, § 6 bis) : tables `tendances` (une ligne par source et sujet : `cle` normalisée comme `presse.texte`, `premier`, `dernier`, `vus`, meilleur `rang`, `info` jsonb) et `tendances_releves` (un relevé par source : nombre, nouveaux, erreur), lisibles par le serveur seulement ; `noter_tendances(source, lignes, erreur)` (serveur) |
 | 10 | `familles.sql` | familles de mots (`variantes`, `familles`), synonymes admin (`admin_mot`, `admin_synonymes`), `recalculer_titre` ; contient une mise à jour ponctuelle des mots existants (rejouable sans effet : seuls les mots qui changent sont touchés) |
 | — | `lieux.sql` | correction ponctuelle **faite** le 2/12 (lieux sortis de la liste noire et de la file d'attente, cotés en sensible) — ne pas rejouer |
 | — | `reprise_trou.sql` | correction ponctuelle **faite** le 30/11 — ne jamais rejouer |
@@ -716,6 +718,23 @@ expliqué dans les règles « En pratique » ; « Ça retombe » inchangé) (Tou
 - Étude ponctuelle : `etude-rss.yml` / `scripts/etude_rss.py` (rapport imprimé dans le journal entre
   `RAPPORT-DEBUT` et `RAPPORT-FIN`).
 - Recoupement mesuré le 30/11 : GDELT ne captait que ~16 % des titres des grands médias → bascule avancée.
+
+## 6 bis. Veille tendances — essai séparé du jeu (5/12/2026, demande d'Eddy)
+
+- But : mesurer si les **tendances des réseaux** arrivent avant la presse et avant les cours STRILLO. Rien n'est affiché dans le jeu,
+  aucune table du jeu n'est lue ni écrite.
+- `tendances.yml` (tourne ~340 min puis se relance ; planning GitHub à :17 chaque heure pour le relancer s'il s'est arrêté ;
+  groupe de concurrence `tendances`) → `scripts/tendances.py` : relevé à :01, :16, :31, :46 de **Google Trends** (flux RSS
+  `trends.google.com/trending/rss?geo=FR` : recherches tendance, volume approximatif), **YouTube** (API YouTube Data
+  `videos?chart=mostPopular&regionCode=FR`, 50 vidéos ; **secret `YOUTUBE_API_KEY` à poser par Eddy** — sans lui, YouTube est
+  sauté), **Reddit** (`r/france` et `r/popular?geo_filter=FR` en `.json`, secours flux RSS ; messages épinglés écartés) et, chaque
+  heure, **Wikipédia FR** (fichiers horaires publics `dumps.wikimedia.org/other/pageviews/…`, publiés ~1 h après : 50 pages les plus
+  vues, ordinateur + mobile, pages techniques écartées ; heure retenue = début de l'heure des consultations).
+- Stockage : table `tendances` (§ 3.3, n° 40), première apparition de chaque sujet par source ; `tendances_releves` pour suivre
+  les pannes de chaque source.
+- **À faire vers le 22-26/12** : analyse — pour chaque sujet, première apparition sur chaque source, puis dans les articles collectés
+  (`presse`, release `rss`, archive GDELT), puis premier mouvement du mot dans STRILLO (`courbes`) → délai moyen « réseaux → presse
+  → STRILLO » par source. Ensuite : un petit **moteur de tendances STRILLO** (à définir avec Eddy).
 
 ---
 

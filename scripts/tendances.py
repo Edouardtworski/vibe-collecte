@@ -1,0 +1,222 @@
+"""STRILLO · veille tendances (5/12/2026, demande d'Eddy) — module d'essai, séparé du jeu.
+
+Toutes les 15 minutes, relève les sujets tendance en France et les range dans la table `tendances` (supabase/tendances.sql) :
+  · google    : recherches tendance France (flux RSS public de Google Trends) ;
+  · youtube   : vidéos tendance France (API YouTube Data, « mostPopular », secret YOUTUBE_API_KEY ; sans clé : sauté) ;
+  · reddit    : r/france et r/popular vu de France (pages publiques .json, sinon flux RSS) ;
+  · wikipedia : chaque heure, les 50 pages de Wikipédia FR les plus vues (fichiers horaires publics de Wikimedia,
+                publiés environ 1 h après l'heure ; ordinateur + mobile additionnés).
+Chaque sujet garde l'heure de sa première apparition (Wikipédia : le début de l'heure des consultations).
+Ne lit ni n'écrit aucune table du jeu. Rien n'est affiché dans le jeu.
+
+Usage : python3 scripts/tendances.py [MINUTES]  (boucle pendant MINUTES, 0 = un seul relevé)
+"""
+import gzip
+import urllib.error
+import json
+import os
+import sys
+import time
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from presse import Supabase, norm                 # noqa: E402
+
+UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+UA_REDDIT = "linux:fr.strillo.veille:1.0 (veille des tendances, contact@strillo.fr)"
+UA_WIKI = "STRILLO-veille/1.0 (https://strillo.fr ; contact@strillo.fr)"
+
+# espaces de noms Wikipédia FR à écarter (pages techniques)
+WIKI_NS = ("Spécial:", "Special:", "Fichier:", "Catégorie:", "Portail:", "Wikipédia:", "Aide:", "Modèle:", "Utilisateur:",
+           "Discussion", "Projet:", "Média:", "Module:", "Sujet:", "MediaWiki:", "Référence:", "Livre:", "Utilisatrice:")
+WIKI_EXCLUS = {"Wikipédia:Accueil_principal", "Main_Page", "-", "Accueil", "Cookie_statement"}
+
+
+def lire(url, ua=UA, timeout=40):
+    req = urllib.request.Request(url, headers={"User-Agent": ua, "Accept-Language": "fr-FR,fr;q=0.9"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+def nettoie(t):
+    return " ".join((t or "").split())
+
+
+def local(tag):
+    return tag.rsplit("}", 1)[-1]
+
+
+# ───── Google Trends ─────
+def google():
+    lignes, err = [], None
+    for url in ("https://trends.google.com/trending/rss?geo=FR", "https://trends.google.fr/trending/rss?geo=FR"):
+        try:
+            racine = ET.fromstring(lire(url))
+            for i, item in enumerate(racine.iter("item")):
+                d = {local(e.tag): (e.text or "") for e in item}
+                t = nettoie(d.get("title"))
+                if not t:
+                    continue
+                lignes.append({"sujet": t, "cle": norm(t), "rang": i + 1,
+                               "info": {"volume": d.get("approx_traffic"), "publie": d.get("pubDate")}})
+            if lignes:
+                return lignes, None
+        except Exception as e:
+            err = f"{url} : {e}"
+    return lignes, err
+
+
+# ───── YouTube ─────
+def youtube():
+    cle = os.environ.get("YOUTUBE_API_KEY", "")
+    if not cle:
+        return [], "pas de clé YOUTUBE_API_KEY"
+    url = ("https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics&chart=mostPopular&regionCode=FR"
+           "&hl=fr&maxResults=50&key=" + urllib.parse.quote(cle))
+    try:
+        d = json.loads(lire(url))
+    except Exception as e:
+        return [], f"YouTube : {str(e).replace(cle, '***')}"
+    lignes = []
+    for i, v in enumerate(d.get("items", [])):
+        s, st = v.get("snippet", {}), v.get("statistics", {})
+        t = nettoie(s.get("title"))
+        if t:
+            lignes.append({"sujet": t, "cle": norm(t), "rang": i + 1,
+                           "info": {"id": v.get("id"), "chaine": s.get("channelTitle"), "publie": s.get("publishedAt"),
+                                    "vues": st.get("viewCount"), "cat": s.get("categoryId")}})
+    return lignes, None
+
+
+# ───── Reddit ─────
+def reddit():
+    lignes, erreurs, vus = [], [], set()
+    for nom, url in (("r/france", "https://www.reddit.com/r/france/hot.json?limit=50&raw_json=1"),
+                     ("populaire FR", "https://www.reddit.com/r/popular/hot.json?geo_filter=FR&limit=50&raw_json=1")):
+        try:
+            d = json.loads(lire(url, UA_REDDIT))
+            postes = [c.get("data", {}) for c in d.get("data", {}).get("children", [])]
+            postes = [{"titre": p.get("title"), "sub": p.get("subreddit_name_prefixed"), "score": p.get("score"),
+                       "comm": p.get("num_comments"), "lien": "https://www.reddit.com" + (p.get("permalink") or ""),
+                       "epingle": p.get("stickied")} for p in postes]
+        except Exception as e:
+            try:                                          # secours : flux Atom public
+                flux = url.replace("hot.json?", "hot/.rss?")
+                racine = ET.fromstring(lire(flux, UA_REDDIT))
+                postes = []
+                for en in racine.iter():
+                    if local(en.tag) != "entry":
+                        continue
+                    d = {local(x.tag): x for x in en}
+                    postes.append({"titre": (d["title"].text if "title" in d else ""), "sub": None, "score": None, "comm": None,
+                                   "lien": d["link"].get("href") if "link" in d else None, "epingle": False})
+            except Exception as e2:
+                erreurs.append(f"{nom} : {e} / RSS : {e2}"); continue
+        rang = 0
+        for p in postes:
+            t = nettoie(p["titre"])
+            if not t or p.get("epingle"):
+                continue
+            rang += 1
+            c = norm(t)
+            if c in vus:
+                continue
+            vus.add(c)
+            lignes.append({"sujet": t, "cle": c, "rang": rang,
+                           "info": {"liste": nom, "sub": p["sub"], "score": p["score"], "comm": p["comm"], "lien": p["lien"]}})
+    return lignes, "; ".join(erreurs) or None
+
+
+# ───── Wikipédia (chaque heure) ─────
+def wikipedia(heure):
+    """heure : datetime UTC du début de l'heure. Renvoie (lignes, erreur) ; lignes vides + erreur 'pas encore' si non publié."""
+    nomf = heure.strftime("pageviews-%Y%m%d-%H0000.gz")
+    url = heure.strftime("https://dumps.wikimedia.org/other/pageviews/%Y/%Y-%m/") + nomf
+    req = urllib.request.Request(url, headers={"User-Agent": UA_WIKI})
+    vues, vu_fr = {}, False
+    try:
+        with urllib.request.urlopen(req, timeout=300) as r, gzip.GzipFile(fileobj=r) as g:
+            for ligne in g:
+                dom, _, reste = ligne.partition(b" ")
+                if dom in (b"fr", b"fr.m"):
+                    vu_fr = True
+                    parts = reste.split(b" ")
+                    if len(parts) < 2:
+                        continue
+                    titre, n = parts[0].decode("utf-8", "replace"), int(parts[1] or 0)
+                    if titre in WIKI_EXCLUS or titre.startswith(WIKI_NS):
+                        continue
+                    v = vues.setdefault(titre, [0, 0])
+                    v[0 if dom == b"fr" else 1] += n
+                elif vu_fr and dom > b"fr.m":
+                    break                                 # fichier trié par wiki : inutile de lire la suite
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return None, "pas encore publié"
+        return [], f"Wikipédia {nomf} : {e}"
+    except Exception as e:
+        return [], f"Wikipédia {nomf} : {e}"
+    top = sorted(vues.items(), key=lambda kv: -(kv[1][0] + kv[1][1]))[:50]
+    debut = heure.replace(tzinfo=timezone.utc).isoformat()
+    lignes = []
+    for i, (titre, (ordi, mobile)) in enumerate(top):
+        t = urllib.parse.unquote(titre).replace("_", " ")
+        lignes.append({"sujet": t, "cle": norm(t), "rang": i + 1, "vu": debut,
+                       "info": {"vues": ordi + mobile, "ordinateur": ordi, "mobile": mobile, "heure": debut,
+                                "lien": "https://fr.wikipedia.org/wiki/" + titre}})
+    return lignes, None
+
+
+def noter(sb, source, lignes, err):
+    try:
+        n = sb.appel("POST", "/rest/v1/rpc/noter_tendances", {"p_source": source, "lignes": lignes or [], "p_erreur": err})
+        print(f"  {source:9s} : {len(lignes or [])} sujets, {n} nouveaux" + (f" · {err}" if err else ""), flush=True)
+    except Exception as e:
+        print(f"  {source:9s} : enregistrement impossible : {e}", flush=True)
+
+
+def releve(sb, wiki_faites):
+    print(datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), flush=True)
+    for nom, f in (("google", google), ("youtube", youtube), ("reddit", reddit)):
+        try:
+            lignes, err = f()
+        except Exception as e:
+            lignes, err = [], str(e)
+        if nom == "youtube" and err and err.startswith("pas de clé"):
+            print("  youtube   : sauté (pas de clé YOUTUBE_API_KEY)", flush=True)
+            continue
+        noter(sb, nom, lignes, err)
+    # Wikipédia : les heures terminées depuis 3 h au plus, pas encore relevées
+    maint = datetime.now(timezone.utc).replace(minute=0, second=0, microsecond=0, tzinfo=None)
+    for k in (3, 2, 1):
+        h = maint - timedelta(hours=k)
+        if h in wiki_faites:
+            continue
+        lignes, err = wikipedia(h)
+        if lignes is None:                                # pas encore publié : on réessaiera au prochain relevé
+            continue
+        wiki_faites.add(h)
+        noter(sb, "wikipedia", lignes, err)
+
+
+def main():
+    minutes = float(sys.argv[1]) if len(sys.argv) > 1 else 0
+    url, cle = os.environ.get("SUPABASE_URL", ""), os.environ.get("SUPABASE_SERVICE_KEY", "")
+    if not url or not cle:
+        print("Supabase non configuré."); return
+    sb = Supabase(url, cle)
+    fin, wiki_faites = time.time() + minutes * 60, set()
+    while True:
+        releve(sb, wiki_faites)
+        maintenant = time.time()
+        prochain = (int(maintenant // 900) + 1) * 900 + 60   # :01, :16, :31, :46
+        if minutes <= 0 or prochain > fin:
+            break
+        time.sleep(max(1, prochain - maintenant))
+
+
+if __name__ == "__main__":
+    main()
