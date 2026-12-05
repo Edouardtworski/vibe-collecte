@@ -896,4 +896,4 @@ Documents de référence (Claude Docs, compte d'Eddy) :
 - Versions pro (3/12, pistes, rien de construit) : fiche « STRILLO pour les rédactions » https://claude.ai/artifact/L3bAUqT9hn1Lj6bVcTaEzJ
   (test gratuit 2 mois avec une rédaction pilote, ex. Le Progrès) ; fiche « Ligue entreprise » https://claude.ai/artifact/MLpcewGzY84vYCcwUHt81B
   (ligue privée payante pour les salariés, après les ligues entre amis ; prix indicatifs 290 € / 690 € par mois).
-- Maquettes cliquables : version école https://claude.ai/artifact/Xz3yHGdhW2EG2PeZrnGiQa (celle des ligues privées, EdmN173kLG2w4NHprHYZ3A, supprimée le 5/12 à la demande d'Eddy : les ligues sont construites).
+- Maquettes cliquables : version école https://claude.ai/artifact/Xz3yHGdhW2EG2PeZrnGiQa (celles des ligues privées, EdmN173kLG2w4NHprHYZ3A, et de leur durée, LMVm1dDWVDuygX2vDwuZXS, supprimées le 5/12 à la demande d'Eddy : les ligues sont construites ; les liens cités plus haut ne marchent plus).
