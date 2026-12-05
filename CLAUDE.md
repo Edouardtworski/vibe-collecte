@@ -82,7 +82,7 @@ Adresses :
   non autorisées **désactivé** pour les clés SMTP (Supabase envoie depuis des IP variables). La clé expire après **90 jours sans
   envoi** : si les e-mails ne partent plus, regarder d'abord là. Modèle « Reset password » traduit en français. `resetPasswordForEmail`
   sans `#compte` dans `redirectTo` (le lien ajoute ses propres `#access_token…`). Le lien de l'e-mail reconnecte le joueur ; à l'arrivée (`PASSWORD_RECOVERY`), écran plein « 🔑 Choisis ton nouveau mot de passe » (`#nmdp`, 2 saisies, « Enregistrer et jouer » → Marché ; 3/12, remarque d'Eddy : « arriver sur Mon compte sans mot de passe » n'était pas clair). strillo.com pris (depuis 2012) ; strillo.net libre (non acheté).
-  **contact@strillo.fr** (5/12, demande d'Eddy, pour les comptes X et Instagram du jeu) : redirection OVH (MX Plan, sans boîte, « ne pas conserver de copie ») vers le Gmail d'Eddy ; champs MX de strillo.fr chez OVH (mx1/mx2/mx3.mail.ovh.net).
+  **contact@strillo.fr** (5/12, demande d'Eddy, pour les comptes X et Instagram du jeu) : redirection OVH (MX Plan, sans boîte, « ne pas conserver de copie ») vers le Gmail d'Eddy ; champs MX de strillo.fr chez OVH (mx1/mx2/mx3.mail.ovh.net). Envoi depuis Gmail « en tant que » `STRILLO <contact@strillo.fr>` par Brevo (`smtp-relay.brevo.com:587`, clé SMTP « Gmail » collée par Eddy) ; Gmail répond avec l'adresse à laquelle le message a été envoyé.
 - Page publique de cote (ancienne, 38 titres d'essai) : https://edouardtworski.github.io/vibe-collecte/
 - Dépôt : https://github.com/Edouardtworski/vibe-collecte (public, compte GitHub `Edouardtworski`)
 - Supabase : projet `strillo`, réf. `kyuryckivpqgoqqwsplv`, offre gratuite. Admin du jeu : edouard.tworski@gmail.com.
