@@ -132,7 +132,7 @@ GitHub Actions tendances.yml ── scripts/tendances.py ── table `tendances
 4 ter. `flash.py` (continue-on-error) : FLASH repéré puis publié 30 min plus tard, un par heure au plus (§ 5).
 5 quinquies. `radio.py site/radio.json` et `videos.py site/videos.json` (continue-on-error) : journaux radio de l'onglet
    « 🎧 Écouter » et vidéos courtes des médias de « 📺 Regarder » (§ 5).
-5 sexies. `geokiosk.py site/geokiosk.json` (continue-on-error) : partie GeoKiosk du jour (§ 5), fabriquée une fois par jour (heure de Paris) puis recopiée depuis le fichier publié ; installe babel si besoin.
+5 sexies. `geokiosk.py site/geokiosk.json` (continue-on-error) : partie GeoKiosk du jour (§ 5), fabriquée une fois par jour (heure de Paris) puis recopiée depuis le fichier publié ; installe babel et wordfreq si besoin.
 4 bis. `revue.py` (continue-on-error) : **revue de presse**, édition du matin au premier passage après 7 h (Paris), du soir
    après 18 h 30 (§ 5, décision d'Eddy du 1/12 : 7 h gardé, peu d'articles entre 7 h et 8 h) ; `REVUE_FORCER=matin|soir` (entrée `revue_forcer` du lancement à la main) la refait.
 5. `alertes.py` (continue-on-error) : `executer_ordres_auto`, `verifier_tous_badges`, notifications.
@@ -507,7 +507,7 @@ expliqué dans les règles « En pratique » ; « Ça retombe » inchangé) (Tou
   (`#geo`, `k-geo`, `vGeo`, écran plein `#e-geo` hors barre du bas) ; code dans `page/geokiosk.js` (chargé à la demande), carte **MapLibre GL 5.19**
   (jsDelivr) + tuiles **OpenFreeMap** (OpenStreetMap, sans clé), vue globe, **tous les noms de lieux masqués** pendant le jeu (couches `symbol`
   cachées). Partie du jour = `site/geokiosk.json` fabriqué par `scripts/geokiosk.py` : titres `presse` des 24 h sans drame ni justice
-  (`DRAME_AUTO`), villes GeoNames cities15000 (≥ 100 000 hab., ≥ 20 000 en France, capitales ; noms français des villes ≥ 300 000 hab. ;
+  (`DRAME_AUTO`), villes GeoNames cities15000 (≥ 100 000 hab., ≥ 20 000 en France, capitales ; noms français des grandes villes étrangères seulement s'ils sont dans la liste `FRANCAIS` de `lieux.py` ; ville étrangère dont le nom est un mot courant du français écartée par wordfreq, ex. « Détroit d'Ormuz » ;
   noms ambigus ou mots courants écartés, `EXCLURE` ; nom suivi ou précédé d'un mot en capitale = pas la ville, ex. « Nidal Hassan » ; guerre, frappes, accidents, épidémies écartés aussi, `DRAME_GEO` ; `VERSION` changée = partie du jour refaite), 6 villes les plus citées (≥ 3 sites),
   2 en France au plus, un lieu par pays ailleurs ; ville et pays masqués dans le titre (`{X}`) ; lieu mystère = 3 titres de 3 sites (points × 3 / × 2 / × 1).
   60 s par titre ; 🎯 < 100 km 100 pts, 🟩 < 500 km 75, 🟨 < 1 500 km 50, 🟧 < 3 000 km 25 ; indice (continent puis pays) −25.

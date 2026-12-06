@@ -28,9 +28,10 @@ sys.path.insert(0, os.path.dirname(__file__))
 from presse import Supabase, norm                 # noqa: E402
 from decouverte import DRAME_AUTO, iso            # noqa: E402
 from revue import rang                            # noqa: E402
+from lieux import FRANCAIS                        # noqa: E402
 
 PUBLIE = "https://strillo.fr/geokiosk.json"
-VERSION = 2          # changer ce numéro refait la partie du jour au passage suivant (après une correction des règles)
+VERSION = 3          # changer ce numéro refait la partie du jour au passage suivant (après une correction des règles)
 GEO = "https://download.geonames.org/export/dump/"
 CONTINENTS = {"EU": "Europe", "AS": "Asie", "AF": "Afrique", "NA": "Amérique du Nord", "SA": "Amérique du Sud",
               "OC": "Océanie", "AN": "Antarctique"}
@@ -43,6 +44,7 @@ ARTICLES = {"le", "la", "les", "l", "a", "au", "aux", "de", "du", "des", "en", "
 DRAME_GEO = [" " + x + " " for x in ("tues tuees blesse blesses blessee blessees execution execute fusille frappe frappes "
              "bombardement bombardements missile missiles drone drones explosion otage otages guerre massacre epidemie "
              "diphterie cholera seisme inondations incendie accident crash naufrage").split()]
+NOMS_FR = {norm(x.strip()) for x in FRANCAIS.replace("\n", " ").split(";")}
 MOT = re.compile(r"[^\W_]+", re.UNICODE)
 
 
@@ -84,14 +86,21 @@ def villes():
         v = {"id": c[0], "nom": c[1], "lat": round(float(c[4]), 4), "lon": round(float(c[5]), 4), "cc": cc, "pop": pop}
         for n in {norm(c[1]), norm(c[2])}:
             cand[n].append((v, True))
-        if pop >= 300000:
+        if pop >= 300000:                          # autres noms : seulement les noms français écrits à la main (Londres, Pékin)
             for a in c[3].split(","):
-                if a and all(ord(ch) < 0x250 for ch in a) and len(a) >= 4:
+                if norm(a) in NOMS_FR:
                     cand[norm(a)].append((v, False))
+    try:
+        from wordfreq import zipf_frequency
+    except ImportError:
+        zipf_frequency = None
     index = {}
     for n, liste in cand.items():
         if len(n.strip()) < 3 or n in EXCLURE:
             continue
+        etranger = all(v["cc"] != "FR" for v, _ in liste)
+        if etranger and n not in NOMS_FR and zipf_frequency and zipf_frequency(n.strip(), "fr") >= 2.8:
+            continue                               # « Détroit d'Ormuz », « Sale » : mot courant du français
         fr = [v for v, prim in liste if prim and v["cc"] == "FR"]
         if fr:
             f = max(fr, key=lambda v: v["pop"])
@@ -225,9 +234,9 @@ def main():
     if ancien and ancien.get("jour") == jour and ancien.get("etapes") and ancien.get("v") == VERSION:
         json.dump(ancien, open(sortie, "w"), ensure_ascii=False); print("Partie du jour déjà prête."); return
     try:
-        import babel  # noqa: F401
+        import babel, wordfreq  # noqa: F401
     except ImportError:
-        print("babel manquant"); sys.exit(3)
+        print("babel ou wordfreq manquant"); sys.exit(3)
     url, cle = os.environ.get("SUPABASE_URL"), os.environ.get("SUPABASE_SERVICE_KEY")
     if not url or not cle:
         print("Supabase non configuré.")
