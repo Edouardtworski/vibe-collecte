@@ -973,6 +973,9 @@ body.sans-chat .z-chat-c,body.sans-chat .cote-g{display:none!important}
     </div>
   </section>
 
+  <!-- GeoKiosk (6/12, essai admin) : écran plein, contenu fabriqué par geokiosk.js -->
+  <section class="ecran" id="e-geo" hidden></section>
+
   <!-- Revue de presse (1/12) : édition du matin (7 h) et du soir (18 h 30) -->
   <section class="ecran pad" id="e-revue" hidden>
     <div class="rv-tete">
@@ -1224,6 +1227,7 @@ body.sans-chat .z-chat-c,body.sans-chat .cote-g{display:none!important}
     <a href="#calcul" class="bloc" style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px"><i class="i" aria-hidden="true">?</i>Comment sont calculés les cours ?<span style="margin-left:auto;color:var(--violet)">→</span></a>
     <a href="#" id="k-revoir" class="bloc" style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px"><i class="i" aria-hidden="true">▶</i>Revoir la présentation du jeu<span style="margin-left:auto;color:var(--violet)">→</span></a>
     <a href="#" id="k-demo" class="bloc admin-seul" hidden style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px"><i class="i" aria-hidden="true">🔄</i>Revivre le parcours d'un nouvel inscrit (admin)<span style="margin-left:auto;color:var(--violet)">→</span></a>
+    <a href="#geo" id="k-geo" class="bloc admin-seul" hidden style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px"><i class="i" aria-hidden="true">🌍</i>GeoKiosk : où se passe l'actu ? (essai admin)<span style="margin-left:auto;color:var(--violet)">→</span></a>
     <div class="bloc">
       <h3>LES RÈGLES EN BREF</h3>
       <ul class="regles" style="padding-left:18px;margin:0">
@@ -1471,11 +1475,12 @@ function afficher() {
   document.body.classList.toggle('rv-calme', e === 'revue');   // revue : pas de bandeau des cours ni de FLASH (ton journal)
   document.querySelector('meta[name=theme-color]').content = ECRANS_SOMBRES.includes(e) ? '#191523' : '#FAF8F3';
   if (afficher.dernier !== e) window.scrollTo(0, 0);
+  if (afficher.dernier === 'geo' && e !== 'geo' && window.GeoKiosk) GeoKiosk.fermer();
   afficher.entree = afficher.dernier !== e;   // 6/12 : l'écran Admin ne se redessine qu'à l'arrivée (pas à chaque mise à jour)
   afficher.dernier = e;
   if (moi) { document.body.classList.toggle('avec-cote', LARGE.matches && ECRANS_COTE.includes(e) && !liguesOk());
     document.body.classList.toggle('sans-chat', liguesOk()); majOngletFil(); majLigueLarge(e); }
-  ({marche: vMarche, revue: vRevue, chat: chargerChat, recherche: vRecherche, titre: vTitre, ordre: vOrdre, confirm: vConfirm, portefeuille: vPorte, ligue: vLigue, lg: vLg, compte: vCompte, joueur: vJoueur, admin: vAdmin}[e] || (() => {}))();
+  ({marche: vMarche, revue: vRevue, chat: chargerChat, recherche: vRecherche, titre: vTitre, ordre: vOrdre, confirm: vConfirm, portefeuille: vPorte, ligue: vLigue, lg: vLg, compte: vCompte, joueur: vJoueur, admin: vAdmin, geo: vGeo}[e] || (() => {}))();
 }
 
 // ───── Connexion ─────
@@ -4044,9 +4049,17 @@ $('k-photo').onchange = async () => {
 };
 $('k-sans-photo').onclick = async () => { const r = await sb.rpc('maj_profil', {p_avatar: ''}); if (r.error) return dire(r.error.message); await charger(); };
 
+// ───── GeoKiosk (6/12, essai admin) : jeu de géographie par les titres de presse, code dans geokiosk.js ─────
+async function vGeo() {
+  if (!moi.admin) return aller('compte');
+  if (!afficher.entree) return;                       // pas redessiné à chaque mise à jour des cours
+  if (!window.GeoKiosk) await new Promise(ok => { const s = document.createElement('script'); s.src = 'geokiosk.js?v=' + Date.now(); s.onload = ok; s.onerror = ok; document.head.appendChild(s); });
+  if (window.GeoKiosk) GeoKiosk.ouvrir($('e-geo')); else dire('GeoKiosk ne se charge pas, réessaie.');
+}
+
 // ───── 11 · Mon compte ─────
 async function vCompte() {
-  $('k-admin').hidden = !moi.admin; $('k-demo').hidden = !moi.admin;
+  $('k-admin').hidden = !moi.admin; $('k-demo').hidden = !moi.admin; $('k-geo').hidden = !moi.admin;
   $('k-masque').checked = !!moi.masque;
   sb.rpc('mes_badges', {j: null}).then(r => { if (!r.error) $('k-badges').innerHTML = grilleBadges(r.data); });
   majNotif();

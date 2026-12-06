@@ -132,6 +132,14 @@ jobs:
         continue-on-error: true
         timeout-minutes: 3
         run: python3 scripts/videos.py site/videos.json
+      - name: GeoKiosk, partie du jour (essai admin)
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          python3 scripts/geokiosk.py site/geokiosk.json || { pip install -q babel && python3 scripts/geokiosk.py site/geokiosk.json; }
       - name: Courbes d'un an des nouveaux titres (archive)
         continue-on-error: true
         timeout-minutes: 10
