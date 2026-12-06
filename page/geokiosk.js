@@ -33,11 +33,11 @@
 .gk-b{flex:1;border:0;border-radius:18px;padding:15px;font:800 16px var(--texte);background:#0B1220;color:#fff;transition:transform .1s,opacity .2s}
 .gk-b:active{transform:scale(.97)}
 .gk-b.rouge{background:${ROUGE}}.gk-b.lime{background:var(--lime);color:#0B1220}.gk-b.bis{flex:0 0 auto;background:rgba(11,18,32,.07);color:#0B1220}.gk-b:disabled{opacity:.35}
-.gk-volet{position:absolute;left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:6;background:#fff;border-radius:26px;box-shadow:0 18px 50px rgba(5,10,25,.45);padding:18px 18px 16px;transform:translateY(130%);transition:transform .45s cubic-bezier(.2,.9,.2,1.05);max-height:58%;overflow:auto}
+.gk-volet{color:#0B1220;position:absolute;left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:6;background:#fff;border-radius:26px;box-shadow:0 18px 50px rgba(5,10,25,.45);padding:18px 18px 16px;transform:translateY(130%);transition:transform .45s cubic-bezier(.2,.9,.2,1.05);max-height:58%;overflow:auto}
 .gk-volet.ouvert{transform:none}
 .maplibregl-ctrl-bottom-right,.maplibregl-ctrl-bottom-left{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .maplibregl-ctrl-attrib.maplibregl-compact{background:rgba(255,255,255,.6)}
-.gk-res{display:flex;align-items:center;gap:12px}.gk-res .p{font-size:40px;line-height:1}.gk-res .n{font-family:Newsreader,Georgia,serif;font-size:34px;font-weight:700;line-height:1}.gk-res .t{font-size:14px;color:var(--gris);margin-top:3px}.gk-res .t b{color:var(--encre)}
+.gk-res{display:flex;align-items:center;gap:12px}.gk-res .p{font-size:40px;line-height:1}.gk-res .n{font:800 34px/1 var(--texte);letter-spacing:-.02em;color:#0B1220}.gk-res .t{font-size:14px;color:var(--gris);margin-top:3px}.gk-res .t b{color:var(--encre)}
 .gk-art{margin:12px 0;padding:10px 0;border-top:1px solid var(--trait);border-bottom:1px solid var(--trait)}.gk-art .gk-titre{font-size:17px}.gk-art a{font-size:13px;color:var(--gris)}
 .gk-pin{display:flex;flex-direction:column;align-items:center;font:700 13px var(--texte);color:var(--encre)}
 .gk-pin i{width:18px;height:18px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.45);display:block}
@@ -111,7 +111,7 @@
         <li>🎯 moins de 100 km : 100 pts · 🟩 500 km : 75 · 🟨 1 500 km : 50 · 🟧 3 000 km : 25. Un indice coûte 25 pts.</li>
         ${P.mystere ? '<li>⭐ Lieu mystère à la fin : trouve-le avec un seul titre et tes points sont triplés.</li>' : ''}
       </ol></div>
-      <button class="gk-b lime" data-go>Jouer</button>
+      <button class="gk-b lime" style="width:100%" data-go>Jouer</button>
       <p class="gk-src" style="text-align:center;margin-top:10px">Rien à voir avec tes strilli : c'est un jeu à part, visible par toi seul pour l'instant.</p></div>`;
     racine.querySelector('[data-q]').onclick = quitter;
     racine.querySelector('[data-go]').onclick = jeu;
@@ -130,7 +130,7 @@
     q('[data-q]').onclick = () => { if (confirm('Quitter la partie ?')) quitter(); };
     if (!window.maplibregl) { await charge(ML + 'maplibre-gl.css', true); await charge(ML + 'maplibre-gl.js'); }
     ml = window.maplibregl;
-    map = new ml.Map({container: q('[data-map]'), style: STYLE, center: [10, 30], zoom: 1.2, attributionControl: {compact: true}, dragRotate: false, pitchWithRotate: false});
+    map = new ml.Map({container: q('[data-map]'), style: STYLE, center: [10, 30], zoom: 1.6, attributionControl: {compact: true}, dragRotate: false, pitchWithRotate: false});
     map.touchZoomRotate.disableRotation();
     map.on('style.load', () => {
       try { map.setProjection({type: 'globe'}); } catch (e) {}
@@ -151,7 +151,7 @@
     Object.assign(etat, {pose: null, indices: 0, pistes: 1, valide: false, reste: DUREE});
     mPose && mPose.remove(); mVrai && mVrai.remove(); mPose = mVrai = null;
     if (map.getSource('gk-trajet')) map.getSource('gk-trajet').setData({type: 'FeatureCollection', features: []});
-    map.flyTo({center: [10, 30], zoom: 1.2, duration: 700});
+    map.flyTo({center: [10, 30], zoom: 1.6, duration: 700});
     q('[data-prog]').innerHTML = Array.from({length: n}, (_, i) => `<i class="${i < etat.etape ? 'f' : i === etat.etape ? 'c' : ''}"></i>`).join('');
     q('[data-et]').textContent = mystere() ? '⭐ MYSTÈRE' : `${etat.etape + 1} / ${P.etapes.length}`;
     const tot = etat.resultats.reduce((x, r) => x + r.pts, 0); q('[data-sc]').textContent = fmt(tot) + (tot > 1 ? ' pts' : ' pt');
