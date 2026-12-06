@@ -942,11 +942,11 @@ body.sans-chat .z-chat-c,body.sans-chat .cote-g{display:none!important}
       </a>
     </div>
     <div class="z-tops">
-    <div class="m-rangee"><div class="periode" role="group" aria-label="Classement affiché"><button type="button" data-vue="plus" aria-pressed="true">Les + cotés</button><button type="button" data-vue="top" aria-pressed="false">Top</button><button type="button" data-vue="flop" aria-pressed="false">Flop</button></div>
+    <div class="m-rangee"><div class="periode" role="group" aria-label="Classement affiché"><button type="button" data-vue="top" aria-pressed="true">Top</button><button type="button" data-vue="flop" aria-pressed="false">Flop</button><button type="button" data-vue="plus" aria-pressed="false">Les + cités</button></div>
     <div class="periode" id="m-per" role="group" aria-label="Période des variations"><button type="button" data-per="6h" aria-pressed="false">6 h</button><button type="button" data-per="24h" aria-pressed="true">24 h</button></div>
     <button type="button" class="m-filtre" id="m-filtre" hidden aria-expanded="false"></button></div>
     <div class="cats" id="m-cats" role="group" aria-label="Catégorie"></div>
-    <div id="m-plus"><div class="rub">LES + COTÉS · CE QUI OCCUPE LA PRESSE</div><div class="plusc" id="m-plus-l"></div><button type="button" class="m-loin" id="m-plus-loin" hidden></button><p class="plusc-note" id="m-plus-note">Le cours suit la place du mot dans la presse, les articles récents pesant le plus (le poids d'un article est divisé par 2 tous les 2,5 jours) : c'est surtout la dernière semaine.</p></div>
+    <div id="m-plus"><div class="rub">LES + CITÉS · CE QUI OCCUPE LA PRESSE</div><div class="plusc" id="m-plus-l"></div><button type="button" class="m-loin" id="m-plus-loin" hidden></button><p class="plusc-note" id="m-plus-note">Le cours suit la place du mot dans la presse, les articles récents pesant le plus (le poids d'un article est divisé par 2 tous les 2,5 jours) : c'est surtout la dernière semaine.</p></div>
     <div class="rub mtop">TOP TENDANCE · ÇA MONTE · <span class="lper">24 H</span></div>
     <div class="tuiles mtop" id="m-monte"></div>
     <div class="rub rouge mflop">FLOP TENDANCE · ÇA RETOMBE · <span class="lper">24 H</span></div>
@@ -1418,13 +1418,11 @@ const DEPART = 10000;
 const ECRANS_SOMBRES = ['connexion', 'ordre', 'confirm', 'config'];
 const ECRANS_NAV = ['marche', 'revue', 'ordre', 'confirm', 'chat', 'recherche', 'titre', 'portefeuille', 'ligue', 'lg', 'compte', 'calcul', 'joueur', 'admin'];
 
-let periode = '24h', categorie = 'tout', vue = 'plus';
+let periode = '24h', categorie = 'tout', vue = 'top';   // 6/12 (décision d'Eddy) : Top toujours en premier à l'arrivée
 try { categorie = localStorage.getItem('strillo-cat') || 'tout'; } catch (e) {}
 const CATS = [['tout', 'Tout'], ['politique', 'Politique'], ['monde', 'Monde'], ['société', 'Société'], ['entreprises', 'Économie'], ['tech', 'Tech'], ['sport', 'Sport'], ['culture', 'Culture'], ['actu', 'Autres']];
 try { periode = localStorage.getItem('strillo-periode') || '24h'; } catch (e) {}
 if (periode !== '6h') periode = '24h';
-try { vue = localStorage.getItem('strillo-vue') || 'plus'; } catch (e) {}
-if (!['plus', 'top', 'flop'].includes(vue)) vue = 'plus';
 let sb, moi = null, cotes = [], porte = [], ordres = [], classement = [], sel = null, sens = 'achat', plage = 'h24', histo = {}, mini = {}, ouverte = null, derniere = null, inscription = false, minuteur, montant = 1000;
 try { sel = sessionStorage.getItem('strillo-sel'); } catch (e) {}
 
