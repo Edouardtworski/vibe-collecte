@@ -31,13 +31,14 @@ from revue import rang                            # noqa: E402
 from lieux import FRANCAIS                        # noqa: E402
 
 PUBLIE = "https://strillo.fr/geokiosk.json"
-VERSION = 3          # changer ce numéro refait la partie du jour au passage suivant (après une correction des règles)
+VERSION = 4          # changer ce numéro refait la partie du jour au passage suivant (après une correction des règles)
 GEO = "https://download.geonames.org/export/dump/"
 CONTINENTS = {"EU": "Europe", "AS": "Asie", "AF": "Afrique", "NA": "Amérique du Nord", "SA": "Amérique du Sud",
               "OC": "Océanie", "AN": "Antarctique"}
 # noms de villes qui sont surtout des mots courants ou des prénoms en tête de titre
 EXCLURE = {norm(x) for x in "Tours;Sens;Orange;Aire;Bar;Gap;Victoria;Nancy;Laval;Agen;Saint-Denis;Saint-Paul;"
-                            "Saint-Pierre;Cambridge;Hamilton;Columbia;Lincoln;Vienne;Valence".split(";")}   # Vienne, Valence : ville française ou étrangère ?
+                            "Saint-Pierre;Cambridge;Hamilton;Columbia;Lincoln;Vienne;Valence;Détroit;Vin;Sale;Male;Split;Mobile;Bath;"
+                            "Reading;Nation;Marina;Medina;Mesa;Gold Coast;Phoenix;Victoria;Santa;Bello".split(";")}   # Vienne, Valence : ville française ou étrangère ?
 FR_MAX, PAR_JOUR, SITES_MIN = 2, 6, 3
 ARTICLES = {"le", "la", "les", "l", "a", "au", "aux", "de", "du", "des", "en", "a", "grand", "greater", "nord", "sud", "est", "ouest"}
 # en plus des mots de drame et de justice de decouverte.py : guerre, frappes, maladies (un jeu reste un jeu)
@@ -90,17 +91,10 @@ def villes():
             for a in c[3].split(","):
                 if norm(a) in NOMS_FR:
                     cand[norm(a)].append((v, False))
-    try:
-        from wordfreq import zipf_frequency
-    except ImportError:
-        zipf_frequency = None
     index = {}
     for n, liste in cand.items():
         if len(n.strip()) < 3 or n in EXCLURE:
             continue
-        etranger = all(v["cc"] != "FR" for v, _ in liste)
-        if etranger and n not in NOMS_FR and zipf_frequency and zipf_frequency(n.strip(), "fr") >= 2.8:
-            continue                               # « Détroit d'Ormuz », « Sale » : mot courant du français
         fr = [v for v, prim in liste if prim and v["cc"] == "FR"]
         if fr:
             f = max(fr, key=lambda v: v["pop"])
@@ -131,6 +125,9 @@ def trouver(titre, index):
             colle = i + n < len(toks) and titre[toks[i + n - 1].end():toks[i + n].start()].strip() in ("", "-")
             if suite[:1].isupper() and colle:      # « Florence Foresti », « Lyon Capitale » : pas la ville
                 continue
+            apres = titre[toks[i + n - 1].end():toks[i + n - 1].end() + 6]
+            if re.match(r"\s+(d[’']|de |du |des )", apres) and suite[:1].isupper():
+                continue                           # « Détroit d'Ormuz », « Golfe du Mexique » : pas la ville
             avant = toks[i - 1].group() if i else ""
             if avant[:1].isupper() and titre[toks[i - 1].end():toks[i].start()] in (" ", "-") and norm(avant).strip() not in ARTICLES:
                 continue                           # « Nidal Hassan » : un nom de personne
@@ -234,9 +231,9 @@ def main():
     if ancien and ancien.get("jour") == jour and ancien.get("etapes") and ancien.get("v") == VERSION:
         json.dump(ancien, open(sortie, "w"), ensure_ascii=False); print("Partie du jour déjà prête."); return
     try:
-        import babel, wordfreq  # noqa: F401
+        import babel  # noqa: F401
     except ImportError:
-        print("babel ou wordfreq manquant"); sys.exit(3)
+        print("babel manquant"); sys.exit(3)
     url, cle = os.environ.get("SUPABASE_URL"), os.environ.get("SUPABASE_SERVICE_KEY")
     if not url or not cle:
         print("Supabase non configuré.")
