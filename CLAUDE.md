@@ -507,7 +507,7 @@ expliqué dans les règles « En pratique » ; « Ça retombe » inchangé) (Tou
   (`#geo`, `k-geo`, `vGeo`, écran plein `#e-geo` hors barre du bas) ; code dans `page/geokiosk.js` (chargé à la demande), carte **MapLibre GL 5.19**
   (jsDelivr) + tuiles **OpenFreeMap** (OpenStreetMap, sans clé), vue globe, **tous les noms de lieux masqués** pendant le jeu (couches `symbol`
   cachées). Partie du jour = `site/geokiosk.json` fabriqué par `scripts/geokiosk.py` : titres `presse` des 24 h sans drame ni justice
-  (`DRAME_AUTO`), villes GeoNames cities15000 (≥ 100 000 hab., ≥ 20 000 en France, capitales ; noms français des grandes villes étrangères seulement s'ils sont dans la liste `FRANCAIS` de `lieux.py` ; noms qui sont aussi des mots courants dans `EXCLURE` ; un nom suivi de « d'/de/du + Majuscule » n'est pas la ville, ex. « Détroit d'Ormuz » ;
+  (`DRAME_AUTO`), villes GeoNames cities15000 (≥ 100 000 hab., ≥ 20 000 en France, capitales ; noms français des grandes villes étrangères seulement s'ils sont dans la liste `FRANCAIS` de `lieux.py` ; noms qui sont aussi des mots courants dans `EXCLURE` ; un nom suivi de « d'/de/du/des » puis d'une majuscule n'est pas la ville, ex. « Détroit d'Ormuz » ;
   noms ambigus ou mots courants écartés, `EXCLURE` ; nom suivi ou précédé d'un mot en capitale = pas la ville, ex. « Nidal Hassan » ; guerre, frappes, accidents, épidémies écartés aussi, `DRAME_GEO` ; `VERSION` changée = partie du jour refaite), 6 villes les plus citées (≥ 3 sites),
   2 en France au plus, un lieu par pays ailleurs ; ville et pays masqués dans le titre (`{X}`) ; lieu mystère = 3 titres de 3 sites (points × 3 / × 2 / × 1).
   60 s par titre ; 🎯 < 100 km 100 pts, 🟩 < 500 km 75, 🟨 < 1 500 km 50, 🟧 < 3 000 km 25 ; indice (continent puis pays) −25.
