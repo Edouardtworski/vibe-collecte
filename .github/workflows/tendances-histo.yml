@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       jours:
-        description: Nombre de jours à rejouer (Wikipédia), ou « google » pour les tendances Google des 7 derniers jours
+        description: Nombre de jours à rejouer (Wikipédia), « google », « courbes » (heure par heure) ou « courbes_jour » (un point par jour)
         default: '30'
       mots:
         description: 'Courbes Google des mots cotés (jours = courbes) : nombre de mots, nombre de jours, puis rang de départ (0 = les plus cités)'
@@ -28,4 +28,4 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-        run: python3 scripts/tendances.py histo ${{ inputs.jours }} ${{ inputs.jours == 'courbes' && inputs.mots || '' }}
+        run: python3 scripts/tendances.py histo ${{ inputs.jours }} ${{ (inputs.jours == 'courbes' || inputs.jours == 'courbes_jour') && inputs.mots || '' }}

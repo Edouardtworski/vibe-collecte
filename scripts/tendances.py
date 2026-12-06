@@ -303,9 +303,11 @@ def histo_google(sb):
 
 
 # ───── Google Trends : courbe de recherche heure par heure des mots déjà cotés (5/12, demande d'Eddy) ─────
-def google_courbes(sb, nb, jours, decalage=0):
+def google_courbes(sb, nb, jours, decalage=0, par_jour=False):
     """Pour les `nb` mots cotés les plus cités, intérêt de recherche Google en France heure par heure sur `jours` jours
     (par tranches de 7 jours : Google ne donne l'heure par heure que sur 7 jours au plus par demande).
+    par_jour (6/12) : un point par jour, par tranches de 180 jours (source « google_jour »), pour l'historique long.
+    Les mots déjà relevés pour cette source sont sautés ; arrêt si la base approche de sa limite (380 Mo).
     Points d'accès de la page Explorer (non documentés) : explore → jeton → widgetdata/multiline."""
     import http.cookiejar
     pj = http.cookiejar.CookieJar()
@@ -319,18 +321,33 @@ def google_courbes(sb, nb, jours, decalage=0):
         get("https://trends.google.com/trends/explore?geo=FR&hl=fr")      # cookie NID
     except Exception as e:
         print("Accueil Google Trends :", e)
+    source = "google_jour" if par_jour else "google"
+
+    def taille():
+        try:
+            return float(sb.appel("POST", "/rest/v1/rpc/taille_base", {}) or 0) / 1e6
+        except Exception as e:
+            print("taille de la base inconnue :", e); return 0
+    mo = taille(); print(f"Base : {mo:.0f} Mo", flush=True)
+    if mo > 380:
+        print("Base trop pleine : rien n'est lancé."); return
     mots = sb.appel("GET", f"/rest/v1/cotes?select=titre,mentions24h&sensible=eq.false&order=mentions24h.desc&limit={nb}&offset={decalage}") or []
-    print(f"{len(mots)} mots à interroger, {jours} jours chacun", flush=True)
+    print(f"{len(mots)} mots à interroger, {jours} jours chacun ({source})", flush=True)
     maint = datetime.now(timezone.utc).replace(minute=0, second=0, microsecond=0, tzinfo=None)
+    pas = timedelta(days=180 if par_jour else 7)
     tranches, h = [], maint - timedelta(days=jours)
     while h < maint:
-        f = min(h + timedelta(days=7), maint); tranches.append((h, f)); h = f
+        f = min(h + pas, maint); tranches.append((h, f)); h = f
     refus, faits = 0, 0
-    for m in mots:
+    for n_mot, m in enumerate(mots):
         titre = m["titre"]; mot = titre.lstrip("$").lower()
+        if sb.appel("GET", f"/rest/v1/tendances_courbes?select=titre&source=eq.{source}&titre=eq.{urllib.parse.quote(titre)}&limit=1"):
+            continue                                     # déjà relevé
+        if n_mot % 50 == 49 and taille() > 400:
+            print("Base à 400 Mo : arrêt."); break
         points = {}
         for d, f in tranches:
-            tps = f"{d:%Y-%m-%dT%H} {f:%Y-%m-%dT%H}"
+            tps = f"{d:%Y-%m-%d} {f:%Y-%m-%d}" if par_jour else f"{d:%Y-%m-%dT%H} {f:%Y-%m-%dT%H}"
             req = {"comparisonItem": [{"keyword": mot, "geo": "FR", "time": tps}], "category": 0, "property": ""}
             for essai in range(3):
                 try:
@@ -353,13 +370,13 @@ def google_courbes(sb, nb, jours, decalage=0):
                 print("Google refuse trop souvent : arrêt."); return
             time.sleep(8)
         if points:
-            lignes = [{"source": "google", "titre": titre, "heure": datetime.fromtimestamp(t, timezone.utc).isoformat(), "valeur": v}
+            lignes = [{"source": source, "titre": titre, "heure": datetime.fromtimestamp(t, timezone.utc).isoformat(), "valeur": v}
                       for t, v in sorted(points.items())]
             for k in range(0, len(lignes), 500):
                 sb.appel("POST", "/rest/v1/tendances_courbes?on_conflict=source,titre,heure", lignes[k:k + 500],
                          prefer="resolution=merge-duplicates,return=minimal")
             faits += 1
-            print(f"  {mot} : {len(lignes)} heures (max à {max(points, key=points.get) and datetime.fromtimestamp(max(points, key=points.get), timezone.utc):%d/%m %H h})", flush=True)
+            print(f"  {mot} : {len(lignes)} points (max à {max(points, key=points.get) and datetime.fromtimestamp(max(points, key=points.get), timezone.utc):%d/%m %H h})", flush=True)
         time.sleep(10)
     print(f"Courbes Google : {faits} mots sur {len(mots)}.")
 
@@ -384,9 +401,10 @@ def histo_wikipedia(sb, jours):
 def main():
     if len(sys.argv) > 2 and sys.argv[1] == "histo":
         url, cle = os.environ.get("SUPABASE_URL", ""), os.environ.get("SUPABASE_SERVICE_KEY", "")
-        if sys.argv[2] == "courbes":                     # histo courbes NB JOURS
+        if sys.argv[2] in ("courbes", "courbes_jour"):  # histo courbes NB JOURS [DÉCALAGE]
             return google_courbes(Supabase(url, cle), int(sys.argv[3]) if len(sys.argv) > 3 else 300,
-                                  int(sys.argv[4]) if len(sys.argv) > 4 else 30, int(sys.argv[5]) if len(sys.argv) > 5 else 0)
+                                  int(sys.argv[4]) if len(sys.argv) > 4 else 30, int(sys.argv[5]) if len(sys.argv) > 5 else 0,
+                                  par_jour=sys.argv[2] == "courbes_jour")
         if sys.argv[2] == "google":
             return histo_google(Supabase(url, cle))
         return histo_wikipedia(Supabase(url, cle), int(sys.argv[2]))
