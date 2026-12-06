@@ -1223,6 +1223,7 @@ body.sans-chat .z-chat-c,body.sans-chat .cote-g{display:none!important}
     </div>
     <a href="#calcul" class="bloc" style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px"><i class="i" aria-hidden="true">?</i>Comment sont calculés les cours ?<span style="margin-left:auto;color:var(--violet)">→</span></a>
     <a href="#" id="k-revoir" class="bloc" style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px"><i class="i" aria-hidden="true">▶</i>Revoir la présentation du jeu<span style="margin-left:auto;color:var(--violet)">→</span></a>
+    <a href="#" id="k-demo" class="bloc admin-seul" hidden style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px"><i class="i" aria-hidden="true">🔄</i>Revivre le parcours d'un nouvel inscrit (admin)<span style="margin-left:auto;color:var(--violet)">→</span></a>
     <div class="bloc">
       <h3>LES RÈGLES EN BREF</h3>
       <ul class="regles" style="padding-left:18px;margin:0">
@@ -2142,12 +2143,15 @@ async function majRangSaison() {
 const pasCle = () => 'strillo-pas-' + moi.id;
 function pasLire() { try { return localStorage.getItem(pasCle()); } catch (e) { return null; } }
 function pasEcrire(v) { try { localStorage.setItem(pasCle(), v); } catch (e) {} }
+// 6/12 (demande d'Eddy) : « revivre le parcours » (admin) — les ordres passés avant le début de la démo ne comptent pas
+function demoDebut() { try { return Number(localStorage.getItem('strillo-demo-nouveau')) || 0; } catch (e) { return 0; } }
+function ordresPas() { const d = demoDebut(); return d ? ordres.filter(o => new Date(o.cree_le).getTime() > d) : ordres; }
 function etapePas() {
   if (!moi) return 0;
-  const v = pasLire();
-  if (v === 'fini' || v === 'bravo') return 0;
-  if (!v) { if (ordres.length) { pasEcrire('fini'); return 0; } pasEcrire('e1'); return 1; }
-  if (v === 'e1') { if (!ordres.length) return 1; pasEcrire(JSON.stringify({maj: majCotes()})); return 2; }
+  const v = pasLire(), os = ordresPas();
+  if (v === 'fini' || v === 'bravo') { if (demoDebut()) try { localStorage.removeItem('strillo-demo-nouveau'); } catch (e) {} return 0; }
+  if (!v) { if (os.length) { pasEcrire('fini'); return 0; } pasEcrire('e1'); return 1; }
+  if (v === 'e1') { if (!os.length) return 1; pasEcrire(JSON.stringify({maj: majCotes()})); return 2; }
   let o = {}; try { o = JSON.parse(v); } catch (e) {}
   return o.maj && majCotes() > o.maj ? 3 : 2;
 }
@@ -4036,7 +4040,7 @@ $('k-sans-photo').onclick = async () => { const r = await sb.rpc('maj_profil', {
 
 // ───── 11 · Mon compte ─────
 async function vCompte() {
-  $('k-admin').hidden = !moi.admin;
+  $('k-admin').hidden = !moi.admin; $('k-demo').hidden = !moi.admin;
   $('k-masque').checked = !!moi.masque;
   sb.rpc('mes_badges', {j: null}).then(r => { if (!r.error) $('k-badges').innerHTML = grilleBadges(r.data); });
   majNotif();
@@ -4226,6 +4230,17 @@ $('acc-piste').addEventListener('scroll', () => { clearTimeout(accMaj.t); accMaj
 $('acc-suivant').onclick = () => { const p = $('acc-piste'); if (accCour < p.children.length - 1) p.scrollTo({left: (accCour + 1) * p.clientWidth, behavior: 'smooth'}); else accFermer(); };
 $('acc-passer').onclick = () => { const p = $('acc-piste'); p.scrollTo({left: (p.children.length - 1) * p.clientWidth, behavior: 'smooth'}); };
 $('k-revoir').onclick = e => { e.preventDefault(); montrerAccueil(); };
+// admin : revoir tout le parcours d'un nouvel inscrit sur ce téléphone, sans rien toucher au compte (portefeuille, ligues, classements)
+$('k-demo').onclick = e => {
+  e.preventDefault();
+  try {
+    ['strillo-accueil-vu', 'strillo-lg-carte', 'strillo-notif-plus-tard', 'strillo-revue-lue', 'strillo-lvue', 'strillo-vue', 'strillo-cat', 'strillo-flash']
+      .forEach(k => localStorage.removeItem(k));
+    localStorage.removeItem(pasCle()); localStorage.setItem('strillo-demo-nouveau', String(Date.now()));
+  } catch (x) {}
+  dire('Parcours du nouveau joueur relancé sur ce téléphone. Ton compte, tes ligues et tes classements ne changent pas.');
+  location.hash = 'marche'; montrerAccueil();
+};
 
 // ───── 5/12 (demande d'Eddy : fiabilité) : lectures réessayées, bandeau « Hors connexion » ─────
 // Seules les lectures sont réessayées (jamais un ordre : il pourrait être passé deux fois).
