@@ -175,6 +175,30 @@ language sql stable security definer set search_path = public as $$
       join joueurs j on j.id = b.joueur where a.joueur = auth.uid() and b.joueur <> auth.uid()) x
 $$;
 
+
+-- 🤖 Robot (6/12 au soir, demande d'Eddy « simule un duel au hasard ») : si personne ne relève un défi « au hasard » en 8 s,
+-- le robot devient l'adversaire. Il répond avec une erreur tirée au hasard (souvent entre 200 et 1 500 km) ; en direct,
+-- entre 8 et 43 s après l'ouverture du titre (réponse datée dans le futur, comptée seulement une fois l'heure passée).
+alter table public.geo_duels drop constraint if exists geo_duels_j2_fkey;
+alter table public.geo_reponses drop constraint if exists geo_reponses_joueur_fkey;
+create or replace function public._geo_robot() returns uuid language sql immutable as $$ select '00000000-0000-0000-0000-0000000000b0'::uuid $$;
+create or replace function public._fait(t timestamptz) returns boolean language sql stable as $$ select coalesce(t <= now(), false) $$;
+create or replace function public._geo_robot_joue(p_duel uuid, p_k integer, p_lieu bigint, p_mode text, p_vu timestamptz) returns void
+language plpgsql security definer set search_path = public as $$
+declare l geo_lieux; r double precision := random(); d double precision; b double precision := random() * 2 * pi(); la double precision; lo double precision; km int;
+begin
+  select * into l from geo_lieux where id = p_lieu;
+  d := case when r < .25 then 20 + random() * 200 when r < .7 then 200 + random() * 1300 when r < .92 then 1500 + random() * 2500 else 4000 + random() * 5000 end;
+  la := greatest(-85, least(85, l.lat + d / 111 * cos(b)));
+  lo := l.lon + d / (111 * greatest(cos(radians(l.lat)), .2)) * sin(b);
+  lo := ((lo + 540)::numeric % 360)::double precision - 180;
+  km := _geo_km(la, lo, l.lat, l.lon);
+  insert into geo_reponses (duel, manche, joueur, vu_le, repondu_le, lat, lon, dist, pts)
+    values (p_duel, p_k, _geo_robot(), p_vu, p_vu + case when p_mode = 'direct' then (8 + random() * 35) * interval '1 second' else interval '0' end,
+            la, lo, km, _geo_pts(km))
+    on conflict do nothing;
+end $$;
+
 -- règle les manches dont les deux réponses sont connues (ou dont le temps est écoulé)
 create or replace function public._geo_resoudre(p_duel uuid) returns void
 language plpgsql security definer set search_path = public as $$
@@ -182,11 +206,19 @@ declare g geo_duels; n int; k int; r1 geo_reponses; r2 geo_reponses; f1 boolean;
   dl1 timestamptz; dl2 timestamptz; deg int; p1 int; p2 int; gag uuid; perdant uuid; t text;
 begin
   select * into g from geo_duels where id = p_duel for update;
+  if g.statut = 'attente' and g.hasard and g.j2 is null and g.cree_le < now() - interval '8 seconds' then   -- personne : le robot joue
+    update geo_duels set j2 = _geo_robot(), statut = 'en_cours', maj = now() where id = g.id;
+    g.j2 := _geo_robot(); g.statut := 'en_cours';
+  end if;
   if g.statut in ('fini', 'annule') or g.j2 is null then return; end if;
   n := array_length(g.manches, 1);
   loop
     k := g.resolues + 1;
     exit when k > n;
+    if g.j2 = _geo_robot() then
+      perform _geo_robot_joue(g.id, k, g.manches[k], g.mode, vu_le) from geo_reponses
+        where duel = g.id and manche = k and joueur = g.j1 and vu_le is not null;
+    end if;
     select * into r1 from geo_reponses where duel = g.id and manche = k and joueur = g.j1;
     select * into r2 from geo_reponses where duel = g.id and manche = k and joueur = g.j2;
     if g.mode = 'direct' then
@@ -197,11 +229,11 @@ begin
     else
       dl1 := r1.vu_le + interval '65 seconds'; dl2 := r2.vu_le + interval '65 seconds';
     end if;
-    f1 := r1.repondu_le is not null or coalesce(now() > dl1, false);   -- coalesce : manche jamais ouverte = pas finie
-    f2 := r2.repondu_le is not null or coalesce(now() > dl2, false);
+    f1 := _fait(r1.repondu_le) or coalesce(now() > dl1, false);   -- coalesce : manche jamais ouverte = pas finie
+    f2 := _fait(r2.repondu_le) or coalesce(now() > dl2, false);
     exit when not (f1 and f2);
     insert into geo_reponses (duel, manche, joueur, vu_le, repondu_le, pts) values (g.id, k, g.j1, now(), now(), 0), (g.id, k, g.j2, now(), now(), 0)
-      on conflict (duel, manche, joueur) do update set repondu_le = coalesce(geo_reponses.repondu_le, now()), pts = coalesce(geo_reponses.pts, 0);
+      on conflict (duel, manche, joueur) do update set repondu_le = least(coalesce(geo_reponses.repondu_le, now()), now()), pts = coalesce(geo_reponses.pts, 0);
     select coalesce(pts, 0) into p1 from geo_reponses where duel = g.id and manche = k and joueur = g.j1;
     select coalesce(pts, 0) into p2 from geo_reponses where duel = g.id and manche = k and joueur = g.j2;
     deg := round(abs(p1 - p2) * _geo_mult(k));
@@ -216,10 +248,10 @@ begin
   update geo_duels set pv1 = g.pv1, pv2 = g.pv2, resolues = g.resolues, statut = case when g.statut = 'fini' then 'fini' else 'en_cours' end,
     gagnant = g.gagnant, fini_le = g.fini_le, maj = now() where id = g.id;
   if g.statut = 'fini' and g.mode = 'differe' then         -- prévenir l'autre joueur (celui qui n'est pas en train de jouer)
-    for gag, perdant in select x, y from (values (g.j1, g.j2), (g.j2, g.j1)) v(x, y) where x <> auth.uid() loop
+    for gag, perdant in select x, y from (values (g.j1, g.j2), (g.j2, g.j1)) v(x, y) where x <> auth.uid() and x <> _geo_robot() loop
       t := case when g.gagnant is null then 'égalité' when g.gagnant = gag then 'tu as gagné 🏆' else 'tu as perdu' end;
       insert into notifications (joueur, titre, texte, type)
-        values (gag, (select pseudo from joueurs where id = perdant), '🌍 Duel GeoKiosk terminé contre ' || (select pseudo from joueurs where id = perdant) || ' : ' || t || '.', 'geo');
+        values (gag, coalesce((select pseudo from joueurs where id = perdant), '🤖 Robot'), '🌍 Duel GeoKiosk terminé contre ' || coalesce((select pseudo from joueurs where id = perdant), '🤖 Robot') || ' : ' || t || '.', 'geo');
     end loop;
   end if;
 end $$;
@@ -249,7 +281,7 @@ begin
   if r.repondu_le is not null then return null; end if;          -- déjà répondu : attendre l'adversaire
   select * into o from geo_reponses where duel = g.id and manche = k and joueur <> auth.uid();
   reste := 60 - extract(epoch from now() - r.vu_le);
-  if g.mode = 'direct' and o.repondu_le is not null then reste := least(reste, 15 - extract(epoch from now() - o.repondu_le)); end if;
+  if g.mode = 'direct' and _fait(o.repondu_le) then reste := least(reste, 15 - extract(epoch from now() - o.repondu_le)); end if;
   select * into l from geo_lieux where id = g.manches[k];
   return json_build_object('k', k, 'n', n, 'masque', l.masque, 'reste', greatest(0, floor(reste)), 'mult', _geo_mult(k));
 end $$;
@@ -265,7 +297,7 @@ begin
   if r.repondu_le is null then
     select * into o from geo_reponses where duel = p_duel and manche = p_k and joueur <> auth.uid();
     lim := r.vu_le + interval '65 seconds';
-    if g.mode = 'direct' and o.repondu_le is not null then lim := least(lim, o.repondu_le + interval '20 seconds'); end if;
+    if g.mode = 'direct' and _fait(o.repondu_le) then lim := least(lim, o.repondu_le + interval '20 seconds'); end if;
     select * into l from geo_lieux where id = g.manches[p_k];
     if p_lat is null or now() > lim then
       update geo_reponses set repondu_le = now(), pts = 0 where duel = p_duel and manche = p_k and joueur = auth.uid();
@@ -293,7 +325,7 @@ begin
       'k', m.k, 'lieu', l.lieu, 'pays', l.pays, 'lat', l.lat, 'lon', l.lon, 'titre', l.titre, 'source', l.source, 'url', l.url,
       'masque', l.masque, 'sites', l.sites, 'pop', l.pop,
       'moi', json_build_object('lat', a.lat, 'lon', a.lon, 'dist', a.dist, 'pts', coalesce(a.pts, 0)),
-      'adv', case when b.repondu_le is not null and (g.mode = 'differe' or m.k <= g.resolues) then
+      'adv', case when _fait(b.repondu_le) and (g.mode = 'differe' or m.k <= g.resolues) then
                json_build_object('lat', b.lat, 'lon', b.lon, 'dist', b.dist, 'pts', coalesce(b.pts, 0)) end,
       'mult', _geo_mult(m.k), 'regle', m.k <= g.resolues) order by m.k), '[]') into res
     from (select u.id, u.k::int as k from unnest(g.manches) with ordinality u(id, k)) m
@@ -305,17 +337,19 @@ begin
     select * into r from geo_reponses where duel = g.id and manche = k and joueur = moi;
     select * into o from geo_reponses where duel = g.id and manche = k and joueur = adv;
     reste := case when r.vu_le is not null then 60 - extract(epoch from now() - r.vu_le) end;
-    if o.repondu_le is not null and reste is not null then reste := least(reste, 15 - extract(epoch from now() - o.repondu_le)); end if;
+    if _fait(o.repondu_le) and reste is not null then reste := least(reste, 15 - extract(epoch from now() - o.repondu_le)); end if;
     cour := json_build_object('k', k, 'ouverte', r.vu_le is not null, 'repondu', r.repondu_le is not null,
-      'adv_repondu', o.repondu_le is not null, 'reste', greatest(0, floor(coalesce(reste, 60))));
+      'adv_repondu', _fait(o.repondu_le), 'reste', greatest(0, floor(coalesce(reste, 60))));
   end if;
   return json_build_object('id', g.id, 'code', g.code, 'mode', g.mode, 'periode', g.periode, 'statut', g.statut, 'hasard', g.hasard,
     'n', array_length(g.manches, 1), 'resolues', g.resolues,
     'joues', (select count(*) from geo_reponses where duel = g.id and joueur = moi and repondu_le is not null),
-    'adv_joues', (select count(*) from geo_reponses where duel = g.id and joueur = adv and repondu_le is not null),
+    'adv_joues', (select count(*) from geo_reponses where duel = g.id and joueur = adv and _fait(repondu_le)),
     'pv', json_build_array(case when moi = g.j1 then g.pv1 else g.pv2 end, case when moi = g.j1 then g.pv2 else g.pv1 end),
     'moi', (select json_build_object('pseudo', pseudo, 'avatar', avatar) from joueurs where id = moi),
-    'adv', (select json_build_object('pseudo', pseudo, 'avatar', avatar) from joueurs where id = adv),
+    'adv', coalesce((select json_build_object('pseudo', pseudo, 'avatar', avatar) from joueurs where id = adv),
+             case when adv = _geo_robot() then json_build_object('pseudo', '🤖 Robot', 'avatar', null) end),
+    'robot', adv = _geo_robot(),
     'gagnant', case when g.statut <> 'fini' then null when g.gagnant is null then 'egal' when g.gagnant = moi then 'moi' else 'adv' end,
     'manches', res, 'courante', cour);
 end $$;
@@ -324,7 +358,7 @@ create or replace function public.geo_mes_duels() returns json
 language sql stable security definer set search_path = public as $$
   select coalesce(json_agg(x order by x.ordre desc), '[]') from (
     select g.id, g.code, g.mode, g.periode, g.statut, g.hasard, g.cree_le, greatest(g.maj, g.cree_le) as ordre,
-      (select pseudo from joueurs where id = case when g.j1 = auth.uid() then g.j2 else g.j1 end) as adv,
+      coalesce((select pseudo from joueurs where id = case when g.j1 = auth.uid() then g.j2 else g.j1 end), case when g.j2 = _geo_robot() then '🤖 Robot' end) as adv,
       case when g.j1 = auth.uid() then g.pv1 else g.pv2 end as pv_moi, case when g.j1 = auth.uid() then g.pv2 else g.pv1 end as pv_adv,
       case when g.statut <> 'fini' then null when g.gagnant is null then 'egal' when g.gagnant = auth.uid() then 'moi' else 'adv' end as gagnant,
       array_length(g.manches, 1) - (select count(*) from geo_reponses where duel = g.id and joueur = auth.uid() and repondu_le is not null) as a_jouer
@@ -342,7 +376,7 @@ language sql stable security definer set search_path = public as $$
     'annee', (select count(distinct lieu) from geo_lieux where jour >= (now() at time zone 'Europe/Paris')::date - 366))
 $$;
 
-revoke all on function public._geo_tirer(text, integer), public._geo_nouveau(text, text, uuid, boolean), public._geo_resoudre(uuid) from public, anon, authenticated;
+revoke all on function public._geo_robot_joue(uuid, integer, bigint, text, timestamptz), public._geo_tirer(text, integer), public._geo_nouveau(text, text, uuid, boolean), public._geo_resoudre(uuid) from public, anon, authenticated;
 revoke all on function public.geo_acces(), public.geo_creer(text, text, uuid), public.geo_hasard(text, text), public.geo_rejoindre(text),
   public.geo_annuler(uuid), public.geo_amis(), public.geo_manche(uuid), public.geo_repondre(uuid, integer, double precision, double precision),
   public.geo_etat(uuid), public.geo_mes_duels(), public.geo_reserve() from public, anon;

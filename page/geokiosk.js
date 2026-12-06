@@ -149,7 +149,7 @@
         <div class="gk-choix">
           <button class="gk-b" data-lien>🔗<span>Défier un ami par lien<small>WhatsApp, SMS… il joue même sans compte STRILLO, après inscription</small></span></button>
           <button class="gk-b" data-amis>👥<span>Un membre de mes ligues<small>Il reçoit une notification</small></span></button>
-          <button class="gk-b" data-hasard>🎲<span>Adversaire au hasard<small>Un défi ouvert d'un autre joueur, sinon le tien attend</small></span></button>
+          <button class="gk-b" data-hasard>🎲<span>Adversaire au hasard<small>Un joueur qui cherche aussi, sinon le 🤖 Robot</small></span></button>
         </div>
         <p data-regle style="margin-top:12px;font-size:12.5px"></p></div>
       <p class="gk-k">MES DUELS</p><div class="gk-h" style="margin-top:6px" data-liste><p>Chargement…</p></div>`);
@@ -369,7 +369,7 @@
   function salon() {
     const e = duel.e;
     page(entete('DUEL · EN DIRECT') + (e.hasard
-      ? `<h1><span class="gk-pouls"></span>On cherche…</h1><p style="color:#9AA6BF">Un adversaire au hasard. Si personne n'arrive dans la minute, ton défi reste ouvert tant que tu restes ici. Tu peux aussi lancer un duel en différé.</p>`
+      ? `<h1><span class="gk-pouls"></span>On cherche…</h1><p style="color:#9AA6BF">Un adversaire au hasard. Si personne n'arrive en 8 secondes, tu joues contre le 🤖 Robot.</p>`
       : `<h1>Ton défi est prêt</h1><p style="color:#9AA6BF">Envoie le lien : la partie démarre dès que ton ami l'ouvre. Garde cet écran ouvert.</p>${blocInvit(e)}`)
       + `<p style="margin-top:16px"><span class="gk-pouls"></span>En attente de ton adversaire…</p>
       <button class="gk-b bis" style="width:100%;margin-top:10px" data-ann>Annuler le défi</button>`);
