@@ -2,7 +2,7 @@ name: STRILLO · Liste des sujets Wikipédia absents du jeu (outil, n'ajoute rie
 on:
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   e:
     runs-on: ubuntu-latest
@@ -13,7 +13,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-      - uses: actions/upload-artifact@v4
-        with:
-          name: wiki-liste
-          path: wiki_liste.csv
+      - name: Déposer la liste dans la release « etudes »
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload etudes wiki_liste.csv --clobber
