@@ -2152,8 +2152,7 @@ function etapePas() {
   if (v === 'fini' || v === 'bravo') { if (demoDebut()) try { localStorage.removeItem('strillo-demo-nouveau'); } catch (e) {} return 0; }
   if (!v) { if (os.length) { pasEcrire('fini'); return 0; } pasEcrire('e1'); return 1; }
   if (v === 'e1') { if (!os.length) return 1; pasEcrire(JSON.stringify({maj: majCotes()})); return 2; }
-  let o = {}; try { o = JSON.parse(v); } catch (e) {}
-  return o.maj && majCotes() > o.maj ? 3 : 2;
+  return 2;   // 6/12 : plus d'étape 3 (attente de la mise à jour supprimée)
 }
 function finirPas() { pasEcrire('bravo'); dire('🎉 Premier pas terminé ! Ton Marché est maintenant complet.'); if (ecranCourant() === 'marche') vMarche(); }
 // tâches « pendant ce temps » de l'étape 2 (rang vu, revue lue), gardées avec l'état
@@ -2187,7 +2186,7 @@ async function majPas(e) {
   $('m-bravo').hidden = pasLire() !== 'bravo';
   majCarteLigues();
   if (!e) return;
-  const tete = `<div class="pp-b">${[1, 2, 3].map(k => `<i class="${k <= e ? 'on' : ''}"></i>`).join('')}</div><div class="etiq pp-e">TON PREMIER PAS · ${e} / 3</div>`;
+  const tete = `<div class="pp-b">${[1, 2].map(k => `<i class="${k <= e ? 'on' : ''}"></i>`).join('')}</div><div class="etiq pp-e">TON PREMIER PAS · ${e} / 2</div>`;
   const coul = v => `style="color:${v >= 0 ? 'var(--up2)' : 'var(--down2)'}"`;
   if (!z.innerHTML) z.innerHTML = tete + '<h3>Choisis des mots qui font l\'actu</h3>';
   if (e === 1) {
@@ -2195,35 +2194,28 @@ async function majPas(e) {
     z.innerHTML = tete + `<h3>Choisis des mots qui font l'actu</h3><p>Tu as <b>${fmt(moi.solde)} Ⓢ</b> à répartir sur <b>autant de mots que tu veux</b>. Si la presse parle de plus en plus d'un mot, il prend de la valeur. Commence par 500 Ⓢ sur un premier mot.</p>`
       + props.map(p => `<div class="pp-p"><button type="button" class="t" data-pt="${esc(p.c.titre)}"><b>${esc(nom(p.c.titre))}</b> <span class="pp-v" ${coul(p.c.var24h)}>${pct(p.c.var24h)}</span><small>${esc(p.a)}</small></button><button type="button" class="pp-go" data-inv="${esc(p.c.titre)}">Investir 500</button></div>`).join('')
       + `<div class="pp-aide">Ou cherche ton propre mot juste en dessous · <a href="#calcul">Comment ça marche ?</a></div>`;
-  } else if (e === 2) {
-    // 2/12 (décision d'Eddy après maquette) : l'attente est occupée — A courbe 24 h du mot, B « pendant ce temps », C notification
-    const o = pasObj() || {}, p0 = porte[0];
-    const tache = (fait, t, attr) => `<button type="button" class="pp-ta${fait ? ' ok' : ''}" ${attr}><span class="ck">${fait ? '✓' : ''}</span>${t}</button>`;
-    z.innerHTML = tete + `<h3>C'est investi ! Maintenant, la presse décide.</h3>`
+  } else {
+    // 6/12 (décision d'Eddy : « peur qu'on perde des gens pendant ce temps d'attente ») : plus d'attente de la mise à jour —
+    // dès le premier achat, le parcours se termine ; le résultat arrive par notification et par le gong au retour
+    const p0 = porte[0];
+    z.innerHTML = tete + `<h3>C'est investi ! Tu sais jouer 🎉</h3>`
       + porte.map(p => `<div class="pp-pos"><span>${esc(nom(p.titre))}</span><span>${fmt(p.investi)} Ⓢ</span></div>`).join('')
       + `<div id="pp-c24"></div>`
-      + `<p style="margin-top:10px">${porte.length > 1 ? 'Tes mots bougeront' : 'Ton mot bougera'} à la prochaine mise à jour, dans <b id="pp-t">${$('m-maj-t').textContent}</b>.</p>`
-      + `<div class="etiq" style="margin:4px 0 6px">PENDANT CE TEMPS</div>`
-      + tache(o.rang, '🏆 Va voir ton rang dans la saison', 'data-pp="rang"')
-      + tache(o.revue, '📰 Lis la revue de presse du jour', 'data-pp="revue"')
-      + (moi.solde >= 10 ? tache(porte.length > 1, `➕ Ajoute un autre mot (${fmt(moi.solde)} Ⓢ restants)`, 'data-pp="ajout"') : '')
-      + `<div id="pp-notif"></div>`;
-    z.querySelectorAll('[data-pp]').forEach(b => b.onclick = async () => {
-      const k = b.dataset.pp;
-      if (k === 'rang') { lVue = 'saison'; try { localStorage.setItem('strillo-lvue', 'saison'); } catch (er) {} aller('ligue'); }
-      else if (k === 'revue') aller('revue');
-      else { const c = (await propsPas()).map(x => x.c).concat(cotes.filter(c => !c.sensible && c.prix != null).sort((a, b) => b.prix - a.prix).slice(0, 6)).find(c => !porte.some(x => x.titre === c.titre)); if (c) investirVite(c.titre); }
-    });
-    // C : notification à la première mise à jour (alertes.py, type « premier »)
+      + `<p style="margin-top:10px">C'est tout le jeu : la presse parle plus d'un mot, il monte ; elle l'oublie, il baisse. Les cours bougent toute la journée, toutes les 15 min, et tu gagnes <b>+50 Ⓢ chaque jour où tu joues</b>.</p>`
+      + `<p style="margin-top:6px"><b>Pas besoin d'attendre ici :</b> tu peux fermer l'appli, tu verras ce qu'ont fait tes mots en revenant.</p>`
+      + `<div id="pp-notif"></div>`
+      + `<button type="button" class="pp-btn" id="pp-fin">🎉 J'ai compris, je joue !</button>`;
+    $('pp-fin').onclick = finirPas;
+    // notification à la première mise à jour (alertes.py, type « premier »)
     const zn = $('pp-notif');
     if (!pushOk()) zn.innerHTML = ios ? '<p style="font-size:12px;margin:2px 0 0">Sur iPhone, pour être prévenu quand tes mots bougent : ajoute STRILLO à l’écran d’accueil (Partager → « Sur l’écran d’accueil »).</p>' : '';
     else abonnement().catch(() => null).then(sub => {
       if (!$('pp-notif')) return;
       zn.innerHTML = sub ? '<div class="pp-nok">🔔 On te prévient dès que tes mots bougent.</div>'
-        : Notification.permission === 'denied' ? '' : tache(false, '🔔 Préviens-moi quand mes mots bougent', 'id="pp-nb"');
+        : Notification.permission === 'denied' ? '' : `<button type="button" class="pp-ta" id="pp-nb"><span class="ck"></span>🔔 Préviens-moi quand mes mots bougent</button>`;
       if ($('pp-nb')) $('pp-nb').onclick = async () => { await activerNotifs(); vMarche(); };
     });
-    // A : la courbe des dernières 24 h du premier mot, avec ses plus fortes hausses
+    // la courbe des dernières 24 h du premier mot, avec ses plus fortes hausses
     if (p0) sb.rpc('courbes_mini_json', {ts: [p0.titre], depuis: new Date(Date.now() - 25 * 3600e3).toISOString()}).then(r => {
       const v = (r.data?.[p0.titre] || []).map(Number).filter(x => x > 0), zc = $('pp-c24');
       if (!zc || v.length < 4) return;
@@ -2234,12 +2226,6 @@ async function majPas(e) {
         <svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="${up ? 'var(--up2)' : 'var(--down2)'}" stroke-width="2.5" stroke-linejoin="round" points="${pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}"/>${hausses.map(h => `<circle cx="${pts[h[1]][0].toFixed(1)}" cy="${pts[h[1]][1].toFixed(1)}" r="4" fill="#D9F24B"/>`).join('')}</svg>
         <div class="cl"><span>hier</span><span>maintenant</span></div>${hausses.length ? '<div class="cn"><span style="color:#D9F24B">●</span> = la presse en a parlé davantage</div>' : ''}</div>`;
     });
-  } else {
-    const G = porte.reduce((a, p) => a + Number(p.valeur) - Number(p.investi), 0);
-    z.innerHTML = tete + `<h3>${Math.abs(G) < 1 ? 'Première mise à jour passée !' : `Tes mots ont bougé : ${G >= 0 ? '+' : '−'}${fmt(Math.abs(G))} Ⓢ`}</h3>`
-      + porte.map(p => `<div class="pp-pos"><span>${esc(nom(p.titre))}</span><span ${coul(Number(p.valeur) - Number(p.investi))}>${fmt(p.valeur)} Ⓢ</span></div>`).join('')
-      + `<p style="margin-top:10px">C'est tout le jeu : la presse parle plus d'un mot, il monte ; elle l'oublie, il baisse. Les cours bougent toute la journée, et tu gagnes <b>+50 Ⓢ chaque jour où tu joues</b>.</p><button type="button" class="pp-btn" id="pp-fin">🎉 J'ai compris, je joue !</button>`;
-    $('pp-fin').onclick = finirPas;
   }
   z.querySelectorAll('[data-pt]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.pt));
   brancherInv(z);
