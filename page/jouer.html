@@ -2202,7 +2202,7 @@ async function majPas(e) {
       + porte.map(p => `<div class="pp-pos"><span>${esc(nom(p.titre))}</span><span>${fmt(p.investi)} Ⓢ</span></div>`).join('')
       + `<div id="pp-c24"></div>`
       + `<p style="margin-top:10px">C'est tout le jeu : la presse parle plus d'un mot, il monte ; elle l'oublie, il baisse. Les cours bougent toute la journée, toutes les 15 min, et tu gagnes <b>+50 Ⓢ chaque jour où tu joues</b>.</p>`
-      + `<p style="margin-top:6px"><b>Pas besoin d'attendre ici :</b> tu peux fermer l'appli, tu verras ce qu'ont fait tes mots en revenant.</p>`
+      + (moi.solde >= 10 ? `<p style="margin-top:6px">Il te reste <b>${fmt(moi.solde)} Ⓢ</b> : ajoute d'autres mots, plus tu en as, plus ça bouge !</p>` : '')
       + `<div id="pp-notif"></div>`
       + `<button type="button" class="pp-btn" id="pp-fin">🎉 J'ai compris, je joue !</button>`;
     $('pp-fin').onclick = finirPas;
