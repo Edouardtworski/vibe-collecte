@@ -293,6 +293,11 @@ figure svg{display:block;width:100%;height:auto}
 .joueur.moi.mq-or .pj{color:#F5D77A}.joueur.moi.mq-argent .pj{color:#D5D9E0}.joueur.moi.mq-bronze .pj{color:#E2A878}
 .t-pro{display:inline-block;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:700;margin-top:6px;background:#EFEAFF;color:var(--violet)}
 .t-pro.or{background:linear-gradient(90deg,#E8B22A,#F5D77A);color:#3a2a00}.t-pro.argent{background:#E4E7EC;color:#3d4450}.t-pro.bronze{background:#F1DCC8;color:#6b3f17}
+.eor{display:inline-grid;place-items:center;width:1.45em;height:1.45em;border-radius:.42em;background:radial-gradient(circle at 30% 25%,#FFF3B8,#E8B931 60%,#B8860B);box-shadow:inset 0 0 0 .1em #FFF3B8,0 0 0 1px #8a6a0a;line-height:1;vertical-align:middle}
+.vitrine div.tlg{border-color:#E8B931;background:#FFF9E0}
+.emb-pu button.or{background:radial-gradient(circle at 30% 25%,#FFF3B8,#E8B931 60%,#B8860B)}
+.emb-pu button.verr{filter:grayscale(1);opacity:.4}
+.emb-pu button .cad{position:absolute;bottom:-5px;right:-5px;background:var(--encre);color:var(--lime);font:700 9px var(--mono);border-radius:5px;padding:1px 3px}
 .vitrine{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
 .vitrine div{background:var(--blanc);border:1px solid var(--trait);border-radius:12px;padding:8px 4px;text-align:center;font-size:11px;line-height:1.35}
 .vitrine div b{display:block;font-size:26px;line-height:1.2}
@@ -1352,6 +1357,7 @@ body.sans-chat .z-chat-c,body.sans-chat .cote-g{display:none!important}
       <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Les ligues à thème</b> (Politique, Monde, Société, Économie, Tech, Sport, Culture) n'acceptent que des mots de leur catégorie. Si un mot change de catégorie, on le garde, mais on ne peut plus en racheter.</p>
       <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Le classement</b> : sur le % de gain depuis le départ de la ligue ; au moins 1 ordre pour être classé. <b>Ce que voient tes amis</b> : tes mots et leur % de gain, et sous le classement de la ligue tes achats et ventes (« a investi sur… », « a revendu… »), avec 24 h de retard, jamais les montants.</p>
       <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Les bonus</b> : 5 pour toute la durée de la ligue. ⚡ <b>Double</b> (un de tes mots compte double 24 h, en gain comme en perte), 🌫️ <b>Brouillard</b> (ton portefeuille caché 7 jours), 🛡️ <b>Bouclier</b> (arrête le prochain Gel ou Espion), 🕵️ <b>Espion</b> (le portefeuille d'un ami en direct 24 h), 🧊 <b>Gel</b> (un ami ne peut plus acheter un mot 24 h dans la ligue). Elles ne changent <b>que le score de la ligue</b>, jamais tes vrais strilli, le classement général ni les cours.</p>
+      <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Les récompenses</b> : dans une ligue d'<b>au moins 4 joueurs classés</b> et d'<b>au moins un week-end</b>, le 1er gagne un <b>🏆 trophée de champion</b> gardé à vie sur son profil (🥈 et 🥉 pour le 2e et le 3e), <b>un bonus en plus</b> à jouer une fois dans la ligue de son choix (6 au lieu de 5), et des <b>emblèmes dorés</b> réservés aux champions pour ses prochaines ligues : 👑 dès 1 victoire, 🦅 à 2, 💎 à 3, 🐉 à 5. Le podium se partage en image. Ces récompenses ne changent jamais le classement général, tes vrais strilli ni les cours.</p>
       <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Le récap du lundi</b> (vers 8 h) : qui mène, le coup et le flop de la semaine, les bonus joués, et les petits titres : <b>Le Flair</b> (plus forte progression de la semaine), <b>Le Kamikaze</b> (plus gros ordre), <b>Le Prudent</b> (plus petite variation parmi ceux qui ont joué), <b>La Girouette</b> (le plus d'ordres). Notifications : bonus joué contre toi, ami qui rejoint ta ligue, résultat du mois.</p>
     </div>
     <div class="bloc">
@@ -2704,6 +2710,11 @@ function investirVite(t) {
 // création (thème, portefeuille), invitation par lien ?ligue=CODE, classement du mois, portefeuilles des amis en différé,
 // portefeuille de ligue, chat de ligue, palmarès. Étape 2 : cartes bonus/malus, récap du lundi, notifications.
 let ligues = [], ligueSel = null, lgVue = 'classement', lgDet = null, lgMinute = null;
+// 6/12 : récompenses des ligues (recompenses.sql) — emblèmes dorés des champions, bonus de champion, trophées
+const EMB_OR = {'👑': 1, '🦅': 2, '💎': 3, '🐉': 5};
+const embL = e => EMB_OR[e] ? `<span class="eor">${esc(e)}</span>` : esc(e || '');
+let recomp = {victoires: 0, bonus: 0, joues: []};
+async function chargerRecomp() { const r = await sb.rpc('mes_recompenses'); if (!r.error && r.data) recomp = r.data; return recomp; }
 const THEMES_L = [[null, '🌍 Toute l’actu'], ['politique', '🏛️ Politique'], ['monde', '🌐 Monde'], ['société', '👥 Société'], ['entreprises', '💶 Économie'], ['tech', '💻 Tech'], ['sport', '⚽ Sport'], ['culture', '🎬 Culture']];
 const themeNom = th => (THEMES_L.find(x => x[0] === th) || [null, ''])[1];
 const themeMot = th => themeNom(th).split(' ').slice(1).join(' ');
@@ -2712,6 +2723,7 @@ try { const q = new URLSearchParams(location.search).get('ligue'); if (q) { sess
 async function chargerLigues() {
   const [r, ac] = await Promise.all([sb.rpc('mes_ligues'), sb.rpc('ligues_acces')]);
   ligues = r.error ? [] : (r.data || []); moi.ligAcces = !ac.error && ac.data === true;
+  chargerRecomp();
   const ok = liguesOk();
   const a = document.querySelector('nav.onglets a[data-o="ligue"]');
   if (a) a.lastChild.textContent = 'Classement';   // 4/12 au soir (décision d'Eddy) : on garde « Classement » dans la barre du bas, plus clair que « Ligues »
@@ -2825,7 +2837,7 @@ function vMesLigues() {
   // 4/12 au soir (remarque d'Eddy) : plus de carte « Saison officielle », la bulle « Général » juste au-dessus y mène déjà
   $('l-vue').innerHTML = `
     <div class="lg-lab">MES LIGUES</div>
-    ${ligues.map(l => `<button type="button" class="lg-c" data-lg="${l.id}"><span class="em">${esc(l.emo)}</span><span style="flex:1 1 auto;min-width:0"><b style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(l.nom)}</b><span style="font-size:12.5px;color:var(--gris)">${l.membres} joueur${l.membres > 1 ? 's' : ''} · ${l.theme ? esc(themeMot(l.theme)) + ' · ' : ''}${esc(dureeNom(l.duree) || 'portefeuille de ligue')}</span>${etiqL(l)}</span>${l.non_lus ? `<span class="lg-pt">${l.non_lus}</span>` : ''}<span class="rg">${etatL(l) === 'fin' ? (l.final ? ['', '🥇', '🥈', '🥉'][l.final.rang] || l.final.rang + '<sup>e</sup>' : '🏁') : l.rang ? l.rang + '<sup>e</sup>' : '—'}</span></button>`).join('') || '<div class="vide">Pas encore de ligue. Crée la tienne et invite tes proches.</div>'}
+    ${ligues.map(l => `<button type="button" class="lg-c" data-lg="${l.id}"><span class="em">${embL(l.emo)}</span><span style="flex:1 1 auto;min-width:0"><b style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(l.nom)}</b><span style="font-size:12.5px;color:var(--gris)">${l.membres} joueur${l.membres > 1 ? 's' : ''} · ${l.theme ? esc(themeMot(l.theme)) + ' · ' : ''}${esc(dureeNom(l.duree) || 'portefeuille de ligue')}</span>${etiqL(l)}</span>${l.non_lus ? `<span class="lg-pt">${l.non_lus}</span>` : ''}<span class="rg">${etatL(l) === 'fin' ? (l.final ? ['', '🥇', '🥈', '🥉'][l.final.rang] || l.final.rang + '<sup>e</sup>' : '🏁') : l.rang ? l.rang + '<sup>e</sup>' : '—'}</span></button>`).join('') || '<div class="vide">Pas encore de ligue. Crée la tienne et invite tes proches.</div>'}
     <button type="button" class="btn violet" id="lg-creer" style="margin-top:6px">＋ Créer une ligue</button>
     <button type="button" class="btn contour" id="lg-rej" style="margin-top:8px">Rejoindre avec un code</button>
     <p style="font-size:12px;color:var(--gris);padding:12px 4px 0;line-height:1.5;margin:0">Une ligue = un classement entre vous, le temps d'un week-end, d'une semaine ou d'un mois, avec son chat et ses bonus. Règles : Mon compte › Comment sont calculés les cours.</p>`;
@@ -2870,6 +2882,8 @@ function creerLigue() {
     f.querySelector('.f').innerHTML = `<div class="poi"></div><h4>Nouvelle ligue</h4>
       <div class="lg-lab">NOM</div><input id="lgc-nom" maxlength="30" placeholder="ex. Les copains du lycée" value="${esc(c.nom)}" style="width:100%;box-sizing:border-box">
       <div class="lg-lab">EMBLÈME</div><div class="pu">${['🏆','🏠','💼','⚽','🍻','🎓','🔥','🦁','🎬','🏛️'].map(x => `<button type="button" data-emo="${x}" aria-pressed="${c.emo === x}" style="font-size:18px">${x}</button>`).join('')}</div>
+      <div class="lg-lab" style="margin-top:10px">RÉSERVÉS AUX CHAMPIONS</div><div class="pu emb-pu">${Object.entries(EMB_OR).map(([x, n]) => `<button type="button" ${recomp.victoires >= n ? `data-emo="${x}"` : `data-emo-verr="${n}"`} class="or${recomp.victoires >= n ? '' : ' verr'}" aria-pressed="${c.emo === x}" style="font-size:18px;position:relative">${x}<span class="cad">${n}</span></button>`).join('')}</div>
+      <div class="s" style="font-size:12px;margin-top:4px">${recomp.victoires ? `👑 ${recomp.victoires} victoire${recomp.victoires > 1 ? 's' : ''} de ligue. ` : ''}Emblèmes dorés : 👑 dès 1 victoire, 🦅 à 2, 💎 à 3, 🐉 à 5 (ligue d'au moins 4 joueurs et d'au moins un week-end).</div>
       <div class="lg-lab">THÈME · NE CHANGE PLUS ENSUITE</div><div class="pu">${THEMES_L.map(([k, t]) => `<button type="button" data-th="${k ?? ''}" aria-pressed="${c.theme === k}" style="font-family:var(--texte)">${t}</button>`).join('')}</div>
       ${c.theme ? `<div class="s" style="margin:8px 0 0">Ligue ${esc(themeMot(c.theme))} : on n'y investit que sur des mots de cette catégorie.</div>` : ''}
       ${duHtml}
@@ -2877,6 +2891,7 @@ function creerLigue() {
       <button type="button" class="btn violet" id="lgc-ok">Créer la ligue</button>`;
     const n = f.querySelector('#lgc-nom'); n.oninput = () => c.nom = n.value; duBrancher();
     f.querySelectorAll('[data-emo]').forEach(b => b.onclick = () => { c.emo = b.dataset.emo; peindre(); });
+    f.querySelectorAll('[data-emo-verr]').forEach(b => b.onclick = () => dire(`🔒 Gagne ${b.dataset.emoVerr} ligue${b.dataset.emoVerr > 1 ? 's' : ''} pour débloquer cet emblème.`));
     f.querySelectorAll('[data-th]').forEach(b => b.onclick = () => { c.theme = b.dataset.th || null; if (c.theme) c.porte = 'ligue'; peindre(); });
     f.querySelectorAll('[data-po]').forEach(b => b.onclick = () => { c.porte = b.dataset.po; peindre(); });
     f.querySelector('#lgc-ok').onclick = async () => {
@@ -2938,7 +2953,7 @@ async function vLg() {
   const r = await sb.rpc('ligue_detail', {lid: ligueSel});
   if (r.error) { $('lg-vue').innerHTML = `<div class="vide">${esc(r.error.message)}</div>`; return; }
   lgDet = r.data; const l = lgDet.ligue, info = ligues.find(x => x.id === l.id);
-  $('lg-emo').textContent = l.emo; $('lg-nom').textContent = l.nom;
+  $('lg-emo').innerHTML = embL(l.emo); $('lg-nom').textContent = l.nom;
   $('lg-info').textContent = `${lgDet.membres.length} joueur${lgDet.membres.length > 1 ? 's' : ''}${l.theme ? ' · ' + themeMot(l.theme) : ''} · ${{avant: 'commence dans ' + resteL(l.debut), fin: 'terminée'}[etatL(l)] || (dureeNom(l.duree) ? dureeNom(l.duree).toLowerCase() + ' · ' : '') + 'fin dans ' + resteL(l.fin)}`;   // 5/12 : la durée ici, plus de bulle noire
   $('lg-nl').hidden = !info?.non_lus || lgVue === 'chat'; $('lg-nl').textContent = info?.non_lus || '';
   $('lg-reg').onclick = () => reglagesLigue();
@@ -2955,10 +2970,52 @@ function lgFinie() {
       <div style="font-size:12.5px;color:#C9C3D6">${moiR ? pct(Number(moiR.pct)) + ' · ' : ''}${rs[0] ? 'champion : ' + esc(rs[0].pseudo) + ' (' + pct(Number(rs[0].pct)) + ')' : 'personne n\'a été classé'}</div></div>
     ${top.length ? `<div style="display:flex;align-items:flex-end;gap:8px;margin:12px 0">${ordre.map(x => `<div style="flex:1;text-align:center;border-radius:12px 12px 0 0;padding:8px 4px;font-size:12px;background:${socle[x.rang]?.[0] || '#eee'};height:${socle[x.rang]?.[1] || 40}px;box-sizing:border-box"><b>${esc(x.pseudo)}</b><br>${['', '👑', '🥈', '🥉'][x.rang] || ''} ${pct(Number(x.pct))}</div>`).join('')}</div>` : ''}
     ${rs.length > 3 ? `<div class="lg-lab">CLASSEMENT FINAL</div><div class="liste" style="gap:7px">${rs.slice(3).map(x => `<div class="joueur${x.jid === moi.id ? ' moi' : ''}"><div class="rg">${x.rang}</div><div class="av">${avatar(x.avatar, x.pseudo)}</div><div style="flex:1 1 auto;min-width:0"><div class="nom pj" style="font-size:14.5px">${esc(x.pseudo)}</div></div><div class="pc ${cls(Number(x.pct))}" style="font-family:var(--mono)">${pct(Number(x.pct))}</div></div>`).join('')}</div>` : ''}
+    ${recompL(l, rs, moiR)}
+    ${top.length ? `<button type="button" class="btn contour" id="lg-podium" style="margin-top:12px">📸 Partager le podium</button>` : ''}
     ${l.orga ? `<button type="button" class="btn violet" id="lg-rel" style="margin-top:12px">🔁 Relancer une ligue avec le même groupe</button>
       <p style="font-size:12px;color:var(--gris);padding:8px 4px 0;line-height:1.5;margin:0">Tu choisis une nouvelle durée ; tout le monde repart à 10 000 Ⓢ et 5 bonus.</p>`
       : `<div class="bloc" style="margin-top:12px;font-size:13px">La ligue est terminée. Si l'organisateur la relance, tu seras prévenu et tu repartiras à 10 000 Ⓢ.</div>`}`;
   const b = $('lg-rel'); if (b) b.onclick = () => relancerLigue();
+  const bp = $('lg-podium'); if (bp) bp.onclick = () => partagerPodium(l, rs);
+}
+// 6/12 : une ligue « compte » pour les récompenses si au moins 4 joueurs classés et au moins 48 h (même règle que recompenses.sql)
+const ligueCompte = (l, rs) => (rs[0]?.nb || 0) >= 4 && new Date(l.fin) - new Date(l.debut) >= 48 * 3600e3;
+function recompL(l, rs, moiR) {
+  if (!rs.length) return '';
+  if (!ligueCompte(l, rs)) return `<div class="bloc" style="margin-top:12px;font-size:12.5px;color:var(--gris)">🏆 Trophées et bonus de champion : seulement pour les ligues d'au moins 4 joueurs classés et d'au moins un week-end.</div>`;
+  if (!moiR || moiR.rang > 3) return `<div class="bloc" style="margin-top:12px;font-size:13px">🏆 ${esc(rs[0].pseudo)} gagne le trophée de champion, un bonus en plus pour sa prochaine ligue et un emblème doré.</div>`;
+  if (moiR.rang > 1) return `<div class="bloc" style="margin-top:12px;font-size:13px">${moiR.rang === 2 ? '🥈' : '🥉'} <b>Médaille ajoutée à tes trophées</b> (Mon compte).</div>`;
+  const v = recomp.victoires || 1, pro = Object.entries(EMB_OR).find(([, n]) => n === v);
+  return `<div class="carte-noire" style="margin-top:12px;padding:6px 14px">${[
+    ['🏆', `Trophée « Champion · ${esc(l.nom)} »`, 'sur ton profil, à vie'],
+    ['⚡', '+1 bonus dans ta prochaine ligue', '6 bonus au lieu de 5, une fois, dans la ligue de ton choix'],
+    pro ? [pro[0], 'Emblème doré débloqué', `${v} victoire${v > 1 ? 's' : ''} · à choisir en créant une ligue`] : ['👑', 'Emblèmes dorés', `${v} victoires · 🦅 à 2, 💎 à 3, 🐉 à 5`]
+  ].map(([i, t, s2]) => `<div style="display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #37304A"><span style="width:34px;height:34px;border-radius:10px;background:#241E33;display:grid;place-items:center;font-size:17px;flex:0 0 auto">${i}</span><span><b style="display:block;font-size:13.5px">${t}</b><span style="font-size:12px;color:#A49DB5">${s2}</span></span></div>`).join('').replace('border-top:1px solid #37304A', 'border-top:0')}</div>`;
+}
+// image du podium au format story, partagée avec le partage du téléphone (sinon ouverte pour l'enregistrer)
+async function partagerPodium(l, rs) {
+  const W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  try { await document.fonts.load('800 60px "Bricolage Grotesque"'); } catch (e) {}
+  const g = x.createLinearGradient(0, 0, W * .4, H); g.addColorStop(0, '#191523'); g.addColorStop(.6, '#2a2140'); g.addColorStop(1, '#191523'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const rg = x.createRadialGradient(W - 120, 140, 0, W - 120, 140, 520); rg.addColorStop(0, 'rgba(217,242,75,.28)'); rg.addColorStop(1, 'rgba(217,242,75,0)'); x.fillStyle = rg; x.fillRect(0, 0, W, H);
+  const T = (t, px, y, f, col, al = 'left', w = 800) => { x.font = `${w} ${f}px "Bricolage Grotesque", system-ui, sans-serif`; x.fillStyle = col; x.textAlign = al; x.fillText(t, px, y); };
+  x.fillStyle = '#D9F24B'; x.beginPath(); x.roundRect(90, 110, 70, 70, 18); x.fill(); T('S', 125, 168, 54, '#191523', 'center'); T('STRILLO', 185, 165, 50, '#fff');
+  x.font = '600 34px "IBM Plex Mono", monospace'; x.fillStyle = '#D9F24B'; x.textAlign = 'left';
+  x.fillText(`LIGUE · ${(dureeNom(l.duree) || '').toUpperCase()} · ${rs[0]?.nb || rs.length} JOUEURS`, 90, 300);
+  const champ = rs[0]; T(`${champ.pseudo} remporte`, 90, 420, 84, '#fff'); T('la ligue', 90, 515, 84, '#fff');
+  const nomL = `« ${l.nom} » 🏆`; let fz = 84; x.font = `800 ${fz}px "Bricolage Grotesque"`; while (x.measureText(nomL).width > W - 180 && fz > 44) { fz -= 4; x.font = `800 ${fz}px "Bricolage Grotesque"`; } T(nomL, 90, 610, fz, '#fff');
+  T(pct(Number(champ.pct)), 90, 760, 110, '#D9F24B'); x.font = '500 38px "Instrument Sans", sans-serif'; x.fillStyle = '#A49DB5'; x.fillText('de gain sur la ligue', 90, 815);
+  const top = rs.slice(0, 3), pos = [[2, 190, 260, '#B9BCC6'], [1, 420, 360, '#E8B931'], [3, 650, 200, '#C98A4B']];
+  for (const [r, px, h, col] of pos) { const p = top.find(z => z.rang === r) || top[r - 1]; if (!p) continue;
+    x.fillStyle = col; x.beginPath(); x.roundRect(px, 1500 - h, 240, h, [24, 24, 0, 0]); x.fill(); T(String(r), px + 120, 1500 - h + 110, 96, '#191523', 'center');
+    T(p.pseudo.length > 12 ? p.pseudo.slice(0, 11) + '…' : p.pseudo, px + 120, 1500 - h - 70, 44, '#fff', 'center'); T(pct(Number(p.pct)), px + 120, 1500 - h - 20, 36, '#D9F24B', 'center', 600); }
+  x.font = '600 34px "IBM Plex Mono", monospace'; x.fillStyle = '#A49DB5'; x.textAlign = 'left'; x.fillText("Ne suivez plus l'actualité. Jouez-la.", 90, 1720); x.fillStyle = '#fff'; x.fillText('strillo.fr', 90, 1775);
+  const blob = await new Promise(ok => c.toBlob(ok, 'image/png')), fic = new File([blob], 'podium-strillo.png', {type: 'image/png'});
+  const texte = `🏆 ${champ.pseudo} remporte la ligue « ${l.nom} » sur STRILLO (${pct(Number(champ.pct))}) ! Crée ta ligue : `;
+  sb.rpc('noter', {p_type: 'partage', p_titre: null});
+  if (navigator.canShare && navigator.canShare({files: [fic]})) { try { await navigator.share({files: [fic], text: texte + 'https://strillo.fr/jouer.html'}); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  const u = URL.createObjectURL(blob), f = feuille(`<h4>📸 Ton podium</h4><div class="s">Appuie longuement sur l'image pour l'enregistrer, puis publie-la en story.</div><img src="${u}" alt="Podium de la ligue" style="width:100%;border-radius:14px;margin:8px 0"><button type="button" class="btn violet" id="pd-txt">Partager le texte</button>`);
+  f.querySelector('#pd-txt').onclick = () => { f.remove(); partager(texte, 'https://strillo.fr/jouer.html', 'Partager le podium'); };
 }
 function relancerLigue() {
   const c = {duree: lgDet.ligue.duree && lgDet.ligue.duree !== 'libre' ? lgDet.ligue.duree : 'weekend', libre: ''}, f = feuille('', true);
@@ -3021,10 +3078,14 @@ const CARTES_L = {double: ['⚡', 'Double', 'Un de tes mots compte double 24 h d
   espion: ['🕵️', 'Espion', 'Tu vois le portefeuille d\'un ami en direct pendant 24 h, même sous Brouillard.'],
   gel: ['🧊', 'Gel', 'Un ami ne peut plus acheter un mot pendant 24 h dans la ligue.']};
 function lgCartes() {
-  const c = lgDet.cartes || {}, reste = Math.max(0, c.reste ?? 0);
+  const c = lgDet.cartes || {}, l0 = lgDet.ligue;
+  // bonus de champion : un de plus si déjà joué ici (dans cette manche) ou encore disponible
+  const jIci = (recomp.joues || []).some(x => String(x.ligue) === String(l0.id) && new Date(x.le) >= new Date(l0.debut));
+  const extra = jIci || recomp.bonus > 0 ? 1 : 0, total = 5 + extra;
+  const reste = Math.max(0, (c.reste ?? 0) + extra);   // c.reste = 5 − bonus joués (serveur)
   const carte = (k, att) => `<button type="button" class="lg-ch" data-carte="${k}" style="${att ? 'background:#FFF4F4;border-color:#F3C8CF' : ''}" ${reste ? '' : 'disabled'}><b><span style="font-size:22px">${CARTES_L[k][0]}</span> ${CARTES_L[k][1]}</b><span>${CARTES_L[k][2]}</span></button>`;
-  $('lg-vue').innerHTML = `<div class="bloc"><b>Il te reste ${reste} bonus sur 5 dans cette ligue</b>
-      <div style="display:flex;gap:5px;margin:8px 0 4px">${[0, 1, 2, 3, 4].map(i => `<span style="flex:1;height:8px;border-radius:4px;background:${i < reste ? 'var(--violet)' : 'var(--trait)'}"></span>`).join('')}</div>
+  $('lg-vue').innerHTML = `${extra ? `<div class="bloc" style="background:#FFF9E0;border-color:#E8B931;margin-bottom:8px;font-size:13px"><b>👑 Bonus de champion</b><br>${jIci ? 'Tu l\'as joué dans cette ligue : 6 bonus ici au lieu de 5.' : `Tu as gagné une ligue : ${recomp.bonus > 1 ? recomp.bonus + ' bonus en plus à jouer, un par ligue' : 'un 6e bonus à jouer dans la ligue de ton choix'}.`}</div>` : ''}<div class="bloc"><b>Il te reste ${reste} bonus sur ${total} dans cette ligue</b>
+      <div style="display:flex;gap:5px;margin:8px 0 4px">${Array.from({length: total}, (_, i) => `<span style="flex:1;height:8px;border-radius:4px;background:${i < reste ? (i >= 5 ? '#E8B931' : 'var(--violet)') : 'var(--trait)'}"></span>`).join('')}</div>
       <div class="s" style="font-size:12.5px">À jouer quand tu veux, entre le départ et la fin de la ligue. La ligue relancée en redonne 5.</div></div>
     ${c.bouclier || (c.gels || []).length ? `<div class="bloc" style="margin-top:8px">${c.bouclier ? '🛡️ <b>Bouclier prêt</b><br>' : ''}${(c.gels || []).map(g => `🧊 <b>${esc(nom(g.t))}</b> gelé par ${esc(g.par)} jusqu'à ${new Date(g.fin).toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'})}`).join('<br>')}</div>` : ''}
     <div class="lg-lab">POUR TOI</div>${carte('double')}${carte('brouillard')}${carte('bouclier')}
@@ -3054,8 +3115,8 @@ function jouerCarte(k) {
       const r = await sb.rpc('jouer_carte', {lid: l.id, p_carte: k, p_cible: cible, t});
       if (r.error) return peindre(r.error.message);
       f.remove();
-      dire(r.data?.bloquee ? '🛡️ Raté : son Bouclier a arrêté ton bonus (il est quand même utilisé).' : `${CARTES_L[k][0]} ${CARTES_L[k][1]} joué ! La ligue est prévenue.`);
-      vLg();
+      dire(r.data?.bloquee ? '🛡️ Raté : son Bouclier a arrêté ton bonus (il est quand même utilisé).' : `${CARTES_L[k][0]} ${CARTES_L[k][1]} joué !${r.data?.champion ? ' (ton bonus de champion 👑)' : ''} La ligue est prévenue.`);
+      await chargerRecomp(); vLg();
     };
   };
   peindre();
@@ -3342,7 +3403,7 @@ function ongletsPorte() {
   z.hidden = !ok;
   if (ok) {
     z.innerHTML = `<button type="button" role="tab" data-pg="general" aria-selected="${porteVue === 'general'}" style="flex:0 0 auto;padding:8px 14px">Général</button>` +
-      ligues.map(l => `<button type="button" role="tab" data-pg="${l.id}" aria-selected="${String(porteVue) === String(l.id)}" style="flex:0 0 auto;padding:8px 14px;white-space:nowrap">${esc(l.emo)} ${esc(l.nom)}</button>`).join('');
+      ligues.map(l => `<button type="button" role="tab" data-pg="${l.id}" aria-selected="${String(porteVue) === String(l.id)}" style="flex:0 0 auto;padding:8px 14px;white-space:nowrap">${embL(l.emo)} ${esc(l.nom)}</button>`).join('');
     z.querySelectorAll('[data-pg]').forEach(b => b.onclick = () => { porteVue = b.dataset.pg; try { sessionStorage.setItem('strillo-pvue', porteVue); } catch (e) {} vPorte(); });
   }
   $('p-gen').hidden = porteVue !== 'general'; $('p-lig').hidden = porteVue === 'general';
@@ -3630,6 +3691,9 @@ async function verifierBilan() {
     partager(t, location.origin + location.pathname, 'Partager mon résultat');
   };
 }
+// trophées de ligue (recompenses.sql) : fond doré, à côté de ceux du classement général
+const vitrineLg = l => (l || []).map(x => `<div class="tlg"><b>${['', '🏆', '🥈', '🥉'][x.rang]}</b>${x.rang === 1 ? 'Champion' : x.rang + 'e'}<br><span style="font-weight:700">${embL(x.emo)} ${esc(x.nom)}</span><br>${esc(new Date(x.le).toLocaleDateString('fr-FR', {month: 'short', year: 'numeric'}))}</div>`).join('');
+const vitrineTout = (sa, lg) => { const a = vitrineLg(lg), b = (sa || []).some(x => x.palier) ? vitrine(sa) : ''; return a + b || vitrine(sa); };
 const vitrine = l => { const t = (l || []).filter(x => x.palier);
   return t.length ? t.map(x => `<div><b>${PALIERS[x.palier][0]}</b>${esc(moisDe(x.saison))} ${String(x.saison).slice(0, 4)}<br>${x.rang}${x.rang === 1 ? 'er' : 'e'} / ${x.nb}</div>`).join('')
     : '<div style="grid-column:1/-1;border:0;background:none;color:var(--gris);font-size:13px;text-align:left">Pas encore de trophée : la saison 0 se termine le 31 décembre.</div>'; };
@@ -3662,7 +3726,7 @@ async function vJoueur() {
   const f = r.data, v = f.total / DEPART - 1, rang = classement.findIndex(x => x.jid === joueurVu) + 1;
   $('jo-av').innerHTML = avatar(f.avatar, f.pseudo); $('jo-pseudo').textContent = f.pseudo;
   $('jo-titre').innerHTML = tPro(joueurVu); $('jo-av').className = 'moi-av' + mq(joueurVu);
-  sb.rpc('trophees', {j: joueurVu}).then(r => { const t = (r.data || []).filter(x => x.palier); if (!r.error && t.length && ecranCourant() === 'joueur') $('jo-corps').insertAdjacentHTML('afterbegin', `<div class="rub">SES TROPHÉES</div><div class="vitrine">${vitrine(t)}</div>`); });
+  Promise.all([sb.rpc('trophees', {j: joueurVu}), sb.rpc('trophees_ligue', {j: joueurVu})]).then(([r, q]) => { const t = (r.data || []).filter(x => x.palier), lg = q.error ? [] : (q.data || []); if (!r.error && (t.length || lg.length) && ecranCourant() === 'joueur') $('jo-corps').insertAdjacentHTML('afterbegin', `<div class="rub">SES TROPHÉES</div><div class="vitrine">${vitrineLg(lg)}${t.length ? vitrine(t) : ''}</div>`); });
   $('jo-info').textContent = `${rang ? rang + (rang === 1 ? 'er' : 'e') + ' au classement · ' : ''}${f.ordres} ordre${f.ordres > 1 ? 's' : ''} · depuis le ${new Date(f.cree_le).toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'})}`;
   $('jo-total').textContent = fmt(f.total); $('jo-perf').textContent = pct(v); $('jo-perf').style.color = v >= 0 ? 'var(--lime)' : 'var(--down2)';
   if (f.masque && joueurVu !== moi.id) {
@@ -3979,7 +4043,7 @@ async function vCompte() {
   $('k-av').innerHTML = avatar(moi.avatar, moi.pseudo); $('k-sans-photo').hidden = !moi.avatar;
   $('k-pseudo').textContent = moi.pseudo || ''; $('k-nouveau').value = moi.pseudo || '';
   $('k-titre').innerHTML = tPro(moi.id); $('k-av').className = 'moi-av' + mq(moi.id);
-  sb.rpc('trophees', {j: null}).then(r => { if (!r.error) $('k-troph').innerHTML = vitrine(r.data); });
+  Promise.all([sb.rpc('trophees', {j: null}), sb.rpc('trophees_ligue', {j: null})]).then(([r, q]) => { if (!r.error) $('k-troph').innerHTML = vitrineTout(r.data, q.error ? [] : q.data); });
   $('k-depuis').textContent = moi.cree_le ? 'joue depuis le ' + new Date(moi.cree_le).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'}) : '';
   const u = (await sb.auth.getUser()).data.user; $('k-email').textContent = u?.email || '';
   const rang = classement.findIndex(x => x.pseudo === moi.pseudo) + 1;
