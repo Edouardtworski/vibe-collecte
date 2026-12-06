@@ -125,8 +125,8 @@ def trouver(titre, index):
             colle = i + n < len(toks) and titre[toks[i + n - 1].end():toks[i + n].start()].strip() in ("", "-")
             if suite[:1].isupper() and colle:      # « Florence Foresti », « Lyon Capitale » : pas la ville
                 continue
-            apres = titre[toks[i + n - 1].end():toks[i + n - 1].end() + 6]
-            if re.match(r"\s+(d[’']|de |du |des )", apres) and suite[:1].isupper():
+            apres = titre[toks[i + n - 1].end():toks[i + n - 1].end() + 8]
+            if re.match(r"\s+(d[’']|de |du |des )\s*[A-ZÀ-Ý]", apres):
                 continue                           # « Détroit d'Ormuz », « Golfe du Mexique » : pas la ville
             avant = toks[i - 1].group() if i else ""
             if avant[:1].isupper() and titre[toks[i - 1].end():toks[i].start()] in (" ", "-") and norm(avant).strip() not in ARTICLES:
