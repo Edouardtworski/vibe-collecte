@@ -755,6 +755,7 @@ expliqué dans les règles « En pratique » ; « Ça retombe » inchangé) (Tou
   à la suite (`mots` = « 150 30 250 » : nombre, jours, décalage ; même groupe de concurrence, donc l'un après l'autre). Reddit : seulement les posts les plus populaires (API, une fois l'appli acceptée) ; YouTube : aucun historique.
 - Stockage : table `tendances` (§ 3.3, n° 40), première apparition de chaque sujet par source ; `tendances_releves` pour suivre
   les pannes de chaque source.
+- **Premier comparatif (6/12, demande d'Eddy)** : `etude-tendances.yml` / `scripts/etude_tendances.py` (lecture seule) — pour chaque arrivée en tendance (Wikipédia, Google) rattachée à un mot coté : pic de presse (≥ 3 sites dans l'heure et 3 × l'habitude), décollage du cours (+30 % sur l'habitude), décollage des recherches Google (≥ 50 et 3 × l'habitude) ; puis, pour les 400 mots relevés, Google vs presse vs cours sur leur plus gros pic ; et les sujets tendance sans mot coté.
 - **À faire vers le 22-26/12** : analyse — pour chaque sujet, première apparition sur chaque source, puis dans les articles collectés
   (`presse`, release `rss`, archive GDELT), puis premier mouvement du mot dans STRILLO (`courbes`) → délai moyen « réseaux → presse
   → STRILLO » par source. Ensuite : un petit **moteur de tendances STRILLO** (à définir avec Eddy).

@@ -1,0 +1,21 @@
+name: STRILLO · Étude tendances → presse → cours (outil)
+on:
+  workflow_dispatch:
+    inputs:
+      max:
+        description: "Nombre d'arrivées en tendance examinées au plus"
+        required: false
+        default: "350"
+permissions:
+  contents: read
+jobs:
+  e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/etude_tendances.py
+        env:
+          MAX_EVENEMENTS: ${{ github.event.inputs.max }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
