@@ -21,7 +21,7 @@
 .gk-puces{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.gk-puces span{font-size:12.5px;background:var(--blanc);border:1px solid var(--trait);border-radius:999px;padding:3px 10px}
 .gk-piste{font-family:Newsreader,Georgia,serif;font-size:17px;line-height:1.25;background:var(--blanc);border:1px solid var(--trait);border-left:3px solid ${ROUGE};border-radius:8px;padding:6px 10px;margin-top:6px}
 .gk-piste small{display:block;font:12px var(--texte);color:var(--gris);margin-top:2px}
-.gk-carte{flex:1;position:relative;min-height:0;background:#0c1a2b}
+.gk-carte{flex:1;position:relative;min-height:0;background:#0c1a2b;overflow:hidden}
 .gk-carte .gk-map{position:absolute;inset:0}
 .gk-astuce{position:absolute;left:50%;bottom:36px;transform:translateX(-50%);background:rgba(255,255,255,.94);color:var(--encre);font-size:12.5px;padding:6px 12px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.2);pointer-events:none;white-space:nowrap;transition:opacity .3s}
 .gk-pied{display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--papier);border-top:1px solid var(--trait)}
@@ -140,7 +140,7 @@
     const b = q('[data-ind-b]'); b.disabled = false;
     if (mystere()) { q('[data-titre]').innerHTML = '<span style="font:15px var(--texte);color:var(--gris)">Quelle ville fait parler la presse ? Moins tu lis de titres, plus tu gagnes.</span>'; pistes(); b.textContent = '📰 Titre suivant'; }
     else { q('[data-titre]').innerHTML = cache(L.masque); q('[data-pistes]').innerHTML = ''; b.textContent = '💡 Indice'; }
-    q('[data-volet]').classList.remove('ouvert');
+    q('[data-volet]').classList.remove('ouvert'); setTimeout(() => { if (!etat.valide) q('[data-volet]').innerHTML = ''; }, 450);
     clearInterval(minuteur); chrono();
     minuteur = setInterval(() => { etat.reste--; chrono(); if (etat.reste <= 0) { clearInterval(minuteur); valider(); } }, 1000);
   }
