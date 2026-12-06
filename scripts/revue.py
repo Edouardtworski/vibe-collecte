@@ -25,7 +25,7 @@ from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(__file__))
-from presse import Supabase                       # noqa: E402
+from presse import Supabase, norm                 # noqa: E402
 
 RUBRIQUES = [("politique", "Politique"), ("monde", "Monde"), ("entreprises", "Économie"), ("société", "Société"),
              ("tech", "Tech"), ("sport", "Sport"), ("culture", "Culture")]
@@ -146,7 +146,34 @@ def meme_histoire(h1, h2):
     return commun >= 2 and commun >= 0.5 * min(len(h1), len(h2))
 
 
+def classeur(sb):
+    """Rubrique d'une HISTOIRE d'après ses propres articles (6/12, remarque d'Eddy : un article de foot sous « Culture » parce que le
+    mot BILBAO était rangé en culture). Mêmes indices que _votes_cat (categories.sql) : rubrique dans l'adresse de l'article
+    (table rubriques, 2 points) et mots du lexique dans le titre (1 point par rubrique). Rubrique de l'histoire si elle a ≥ 3 points
+    et ≥ 40 % des points ; sinon None (on garde la rubrique du mot)."""
+    rubr = {r["mot"]: r["cat"] for r in (toutes(sb, "/rest/v1/rubriques?select=mot,cat&order=mot") or [])}
+    lex = [(r["mot"], r["cat"]) for r in (toutes(sb, "/rest/v1/lexique?select=mot,cat&order=mot") or [])]
+
+    def cat(arts):
+        pts = {}
+        for a in arts:
+            u = re.sub(r"^https?://", "", (a.get("u") or "").lower()).split("?")[0]
+            for tok in re.split(r"[/.]", u):
+                if tok in rubr:
+                    pts[rubr[tok]] = pts.get(rubr[tok], 0) + 2
+                    break
+            t = norm(a.get("t") or "")
+            for c in {c for m, c in lex if m in t}:
+                pts[c] = pts.get(c, 0) + 1
+        if not pts:
+            return None
+        k, v = max(pts.items(), key=lambda x: x[1])
+        return k if v >= 3 and v >= 0.4 * sum(pts.values()) else None
+    return cat
+
+
 def fabriquer(sb, cle, edition, jour):
+    cat_histoire = classeur(sb)
     cotes = toutes(sb, "/rest/v1/cotes?select=titre,cat,prix,var24h,mentions24h,sensible&order=titre")
     cand = []
     for c in cotes:
@@ -171,7 +198,7 @@ def fabriquer(sb, cle, edition, jour):
                     s["aussi"].append(c["titre"])
                 return "fusion"
         urls.update(a["u"] for a in arts[:2])
-        s = {"titre": c["titre"], "aussi": [], "cat": c.get("cat") or "actu", "prix": c.get("prix"),
+        s = {"titre": c["titre"], "aussi": [], "cat": cat_histoire(arts) or c.get("cat") or "actu", "prix": c.get("prix"),
              "var24h": c.get("var24h"), "mentions24h": c.get("mentions24h"), "articles": arts, "_h": histoire}
         choisis.append(s)
         return s
@@ -186,11 +213,15 @@ def fabriquer(sb, cle, edition, jour):
     vus = {s["titre"] for s in choisis}
     for _, c in cand:
         k = c.get("cat")
-        if c["titre"] in vus or k not in rub or len(rub[k]) >= 2:
+        if c["titre"] in vus or k not in rub or all(len(v) >= 2 for v in rub.values()):
             continue
         s = sujet(c)
         if isinstance(s, dict):
-            rub[k].append(s)
+            k = s["cat"] if s["cat"] in rub else k      # la rubrique de l'histoire, pas celle du mot
+            if len(rub[k]) < 2:
+                rub[k].append(s)
+            else:
+                choisis.remove(s)
         if all(len(v) >= 2 for v in rub.values()) or essais[0] >= 90:
             break
     for s in choisis:
