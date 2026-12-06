@@ -31,7 +31,7 @@ from revue import rang                            # noqa: E402
 from lieux import FRANCAIS                        # noqa: E402
 
 PUBLIE = "https://strillo.fr/geokiosk.json"
-VERSION = 6          # changer ce numéro refait la partie du jour au passage suivant (après une correction des règles)
+VERSION = 7          # changer ce numéro refait la partie du jour au passage suivant (après une correction des règles)
 GEO = "https://download.geonames.org/export/dump/"
 CONTINENTS = {"EU": "Europe", "AS": "Asie", "AF": "Afrique", "NA": "Amérique du Nord", "SA": "Amérique du Sud",
               "OC": "Océanie", "AN": "Antarctique"}
@@ -44,7 +44,7 @@ ARTICLES = {"le", "la", "les", "l", "a", "au", "aux", "de", "du", "des", "en", "
 # en plus des mots de drame et de justice de decouverte.py : guerre, frappes, maladies (un jeu reste un jeu)
 DRAME_GEO = [" " + x + " " for x in ("frappent attaque attaques tues tuees blesse blesses blessee blessees execution execute fusille frappe frappes "
              "bombardement bombardements missile missiles drone drones explosion otage otages guerre massacre epidemie "
-             "diphterie cholera seisme inondations incendie accident crash naufrage").split()]
+             "diphterie cholera seisme inondations incendie accident crash naufrage explosions blessures blessure parquet enquete morts mort deces decede decedee victime victimes noye noyade agression agresse viol meurtre homicide suicide drame tragedie pollution cadavre corps disparition disparu disparue feu incendies ouragan tempete cyclone typhon catastrophe effondrement").split()]
 NOMS_FR = {norm(x.strip()) for x in FRANCAIS.replace("\n", " ").split(";")}
 MOT = re.compile(r"[^\W_]+", re.UNICODE)
 
