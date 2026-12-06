@@ -321,8 +321,11 @@ def main():
               sb.appel("DELETE", "/rest/v1/presse?id=in.(" + ",".join(map(str, ids)) + ")", prefer="return=minimal", essais=1)
               n_eff += len(ids)
           sb.appel("DELETE", f"/rest/v1/presse_lots?lot=lt.{vieux}", prefer="return=minimal", essais=1)
+          # 6/12 : seulement les articles de 7 à 10 jours (les plus vieux sont déjà vidés, et effacés à 31 jours) ; chercher depuis
+          # le début dépassait le délai de la base une nuit sur deux
+          dix = urllib.parse.quote((datetime.now(timezone.utc) - timedelta(days=10)).isoformat())
           for _ in range(60):                      # titres et adresses de plus de 7 jours : vidés (le texte normalisé reste)
-              ids = [x["id"] for x in sb.appel("GET", f"/rest/v1/presse?select=id&lot=lt.{sept}&titre=not.is.null&limit=250", essais=1) or []]
+              ids = [x["id"] for x in sb.appel("GET", f"/rest/v1/presse?select=id&lot=gt.{dix}&lot=lt.{sept}&titre=not.is.null&limit=250", essais=1) or []]
               if not ids or time.time() - t_m > 360:
                   break
               sb.appel("PATCH", "/rest/v1/presse?id=in.(" + ",".join(map(str, ids)) + ")", {"titre": None, "url": None},
@@ -345,7 +348,27 @@ def main():
           print(f"Catégories revues : {n_c} mots, {len(chg)} changés en {time.time() - t_c:.0f} s"
                 + "".join(f"\n  {c['titre']} : {c['avant']} → {c['apres']}" for c in chg[:40]))
       if datetime.now(timezone.utc).minute < 15:
-          sb.appel("POST", "/rest/v1/rpc/menage_heure", {}, essais=1)
+          # 6/12 : menage_heure (20 mots d'un coup) dépassait le délai à chaque heure → mêmes calculs (deviner_cat), mot par mot,
+          # 3 nouveaux mots « Autres » au plus par heure, chacun revu au plus toutes les 6 h (cat_revu)
+          t_r = time.time()
+          quatorze = urllib.parse.quote((datetime.now(timezone.utc) - timedelta(days=14)).isoformat())
+          six_h = urllib.parse.quote((datetime.now(timezone.utc) - timedelta(hours=6)).isoformat())
+          neufs = sb.appel("GET", f"/rest/v1/titres?select=titre&cat=eq.actu&statut=eq.actif&cree_le=gt.{quatorze}"
+                           f"&or=(cat_revu.is.null,cat_revu.lt.{six_h})&order=cree_le.desc&limit=3", essais=1) or []
+          for x in neufs:
+              if time.time() - t_r > 30:
+                  break
+              t = urllib.parse.quote(x["titre"])
+              try:
+                  c = sb.appel("POST", "/rest/v1/rpc/deviner_cat", {"t": x["titre"]}, essais=1)
+              except Exception as e:
+                  print(f"Rubrique de {x['titre']} : {e}"); c = None
+              champs = {"cat_revu": datetime.now(timezone.utc).isoformat()}
+              if c and c != "actu":
+                  champs["cat"] = c
+                  sb.appel("PATCH", f"/rest/v1/cours?titre=eq.{t}", {"cat": c}, prefer="return=minimal", essais=1)
+                  print(f"Rubrique : {x['titre']} → {c}")
+              sb.appel("PATCH", f"/rest/v1/titres?titre=eq.{t}", champs, prefer="return=minimal", essais=1)
     except Exception as e:
         print(f"Ménage en échec (sans conséquence sur les cours) : {e}")
     try:                                    # courbe du portefeuille : un point par joueur et par heure (suivis.sql)
