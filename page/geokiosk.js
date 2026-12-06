@@ -1,5 +1,5 @@
 /* GeoKiosk (6/12/2026, essai) : retrouver sur la carte la ville cachée dans un titre de presse.
-   · Partie du jour (solo) : geokiosk.json (scripts/geokiosk.py), 5 titres + lieu mystère, résultats gardés dans ce téléphone.
+   · Partie du jour (solo) : geokiosk.json (scripts/geokiosk.py), 5 titres (lieu mystère retiré le 6/12, décision d'Eddy), résultats gardés dans ce téléphone.
    · Duel 1 contre 1 (supabase/geokiosk.sql) : en direct ou en différé, contre un ami (lien ?geo=CODE), un membre de ses ligues
      ou un joueur au hasard ; titres tirés de la réserve geo_lieux (jour, semaine, mois, année) ; réponses gardées sur le serveur.
    · Points façon GeoGuessr : 5 000 × e^(−distance / 1 500 km), 5 000 sous 25 km ; duel à 6 000 points de vie.
@@ -138,7 +138,7 @@
     duel = null;
     page(entete('GEOKIOSK · ESSAI') + `<h1>Où se passe <i>l'actu</i>&nbsp;?</h1>
       <p style="color:#9AA6BF;margin:0">Un titre de presse, une ville cachée : pose ton épingle sur la carte.</p>
-      <div class="gk-h" data-solo><p class="gk-k">PARTIE DU JOUR · SOLO</p><h2>5 titres + le lieu mystère</h2><p data-solo-t>Chargement…</p>
+      <div class="gk-h" data-solo><p class="gk-k">PARTIE DU JOUR · SOLO</p><h2>5 titres de l'actu</h2><p data-solo-t>Chargement…</p>
         <button class="gk-b lime" style="width:100%;margin-top:12px" data-solo-b disabled>Jouer</button></div>
       <div class="gk-h"><p class="gk-k">DUEL 1 CONTRE 1</p><h2>Défie quelqu'un</h2>
         <p>6 000 points de vie chacun. À chaque titre, le plus loin perd l'écart de points.</p>
@@ -167,6 +167,7 @@
       if (!besoin(choix.periode)) { const ok = Object.keys(PERIODES).find(besoin); if (ok) { choix.periode = ok; seg('[data-per]', 'periode'); } } }).catch(() => {});
     // partie du jour
     try { P = await (await fetch('geokiosk.json?t=' + Date.now(), {cache: 'no-store'})).json(); } catch (e) { P = null; }
+    if (P) P.mystere = null;   // 6/12 : lieu mystère retiré (décision d'Eddy : « il faut deviner un lieu, c'est tout »)
     if (q('[data-solo]')) {
       if (!P || !P.etapes || !P.etapes.length) q('[data-solo-t]').textContent = 'La partie du jour se prépare avec la collecte de presse.';
       else { const f = lire(); const b = q('[data-solo-b]'); b.disabled = false;

@@ -40,6 +40,7 @@ EXCLURE = {norm(x) for x in "Tours;Sens;Orange;Aire;Bar;Gap;Victoria;Nancy;Laval
                             "Saint-Pierre;Cambridge;Hamilton;Columbia;Lincoln;Vienne;Valence;Détroit;Vin;Sale;Male;Split;Mobile;Bath;"
                             "Reading;Nation;Marina;Medina;Mesa;Gold Coast;Phoenix;Victoria;Santa;Bello".split(";")}   # Vienne, Valence : ville française ou étrangère ?
 FR_MAX, PAR_JOUR, SITES_MIN, RESERVE_MAX = 2, 5, 3, 40
+MYSTERE = False
 ARTICLES = {"le", "la", "les", "l", "a", "au", "aux", "de", "du", "des", "en", "a", "grand", "greater", "nord", "sud", "est", "ouest"}
 # en plus des mots de drame et de justice de decouverte.py : guerre, frappes, maladies (un jeu reste un jeu)
 DRAME_GEO = [" " + x + " " for x in ("frappent attaque attaques tues tuees blesse blesses blessee blessees execution execute fusille frappe frappes "
@@ -240,8 +241,8 @@ def fabriquer(sb, jour, ref):
             elif v["cc"] in pays_pris:
                 continue
             pays_pris.add(v["cc"]); etapes.append((v, e))
-    mystere = None
-    for e in [x for x in classe if x["v"]["cc"] != "FR"] + [x for x in classe if x["v"]["cc"] == "FR"]:   # l'étranger d'abord
+    mystere = None                                 # 6/12 : lieu mystère retiré (décision d'Eddy), boucle gardée mais sautée
+    for e in ([] if not MYSTERE else  [x for x in classe if x["v"]["cc"] != "FR"] + [x for x in classe if x["v"]["cc"] == "FR"]):   # l'étranger d'abord
         v = e["v"]
         if v["id"] in {x["id"] for x, _ in etapes}:
             continue
