@@ -197,8 +197,8 @@ begin
     else
       dl1 := r1.vu_le + interval '65 seconds'; dl2 := r2.vu_le + interval '65 seconds';
     end if;
-    f1 := r1.repondu_le is not null or now() > dl1;
-    f2 := r2.repondu_le is not null or now() > dl2;
+    f1 := r1.repondu_le is not null or coalesce(now() > dl1, false);   -- coalesce : manche jamais ouverte = pas finie
+    f2 := r2.repondu_le is not null or coalesce(now() > dl2, false);
     exit when not (f1 and f2);
     insert into geo_reponses (duel, manche, joueur, vu_le, repondu_le, pts) values (g.id, k, g.j1, now(), now(), 0), (g.id, k, g.j2, now(), now(), 0)
       on conflict (duel, manche, joueur) do update set repondu_le = coalesce(geo_reponses.repondu_le, now()), pts = coalesce(geo_reponses.pts, 0);
