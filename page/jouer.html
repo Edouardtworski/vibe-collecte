@@ -1353,7 +1353,7 @@ body.sans-chat .z-chat-c,body.sans-chat .cote-g{display:none!important}
     <div class="bloc" id="r-ligues" hidden>
       <h3>LES LIGUES ENTRE AMIS</h3>
       <p style="margin:8px 0 0;font-size:14px;line-height:1.6">Une ligue est un <b>classement privé</b> entre joueurs qui se connaissent. On la crée dans <b>Ligues</b>, on invite par un lien (WhatsApp) ou un code ; on peut être dans plusieurs ligues, 50 joueurs au plus par ligue. Le créateur l'organise (renommer, changer le code, retirer un membre).</p>
-      <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Le portefeuille</b> : chaque joueur a un <b>portefeuille propre à chaque ligue</b>, 10 000 Ⓢ rien que pour elle, à placer comme on veut. <b>La durée</b> se choisit à la création : un week-end (du vendredi 18 h au dimanche 22 h), une semaine, un mois ou une date de fin au choix (8 semaines au plus). On n'investit qu'entre le départ et la fin. À la fin, la ligue s'arrête : tes mots sont revendus au cours du moment, le classement est figé et l'organisateur peut relancer avec le même groupe. Sur l'écran d'achat et de vente, le bloc <b>« Aussi dans mes ligues »</b> passe le même ordre dans les ligues que tu coches, avec le nombre de strilli que tu choisis pour chacune (au départ, le même montant, dans la limite de ce que la ligue permet). Ce qu'on fait dans un portefeuille de ligue ne change ni les cours, ni le classement général.</p>
+      <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Le portefeuille</b> : chaque joueur a un <b>portefeuille propre à chaque ligue</b>, 10 000 Ⓢ rien que pour elle, à placer comme on veut. <b>La durée</b> se choisit à la création : un week-end (du vendredi 18 h au dimanche 22 h), une semaine, un mois ou une date de fin au choix (8 semaines au plus). On n'investit qu'entre le départ et la fin. À la fin, la ligue s'arrête : tes mots sont revendus au cours du moment, le classement est figé et l'organisateur peut relancer avec le même groupe. Sur l'écran d'achat et de vente, le bloc <b>« Aussi dans mes ligues »</b> passe le même ordre dans les ligues que tu coches, avec le nombre de strilli que tu choisis pour chacune (au départ, le même montant, dans la limite de ce que la ligue permet). Depuis l'écran d'une ligue, le bloc devient <b>« Aussi dans le général et mes ligues »</b> : même principe pour ton portefeuille général et tes autres ligues. Ce qu'on fait dans un portefeuille de ligue ne change ni les cours, ni le classement général.</p>
       <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Ordres programmés dans une ligue</b> : comme au portefeuille général, une <b>revente automatique</b> sur un mot détenu (seuil haut ou bas, ou à une date et une heure) et un <b>achat programmé</b> (à un cours ou à un moment), avec les strilli de la ligue réservés. Rien ne se déclenche avant le départ de la ligue ; tout s'arrête à la fin de la ligue (7 jours au plus pour un achat programmé).</p>
       <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Les ligues à thème</b> (Politique, Monde, Société, Économie, Tech, Sport, Culture) n'acceptent que des mots de leur catégorie. Si un mot change de catégorie, on le garde, mais on ne peut plus en racheter.</p>
       <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Le classement</b> : sur le % de gain depuis le départ de la ligue ; au moins 1 ordre pour être classé. <b>Ce que voient tes amis</b> : tes mots et leur % de gain, et sous le classement de la ligue tes achats et ventes (« a investi sur… », « a revendu… »), avec 24 h de retard, jamais les montants.</p>
@@ -2568,7 +2568,7 @@ function majOrdre() {
   const cta = $('o-cta'); cta.className = 'btn ' + (achat ? 'violet' : 'lime');
   cta.textContent = (achat ? "Confirmer l'achat · " : 'Confirmer la vente · ') + fmt(montant) + ' Ⓢ';
   cta.disabled = montant < 10;
-  if (ordreLig) $('o-ligues').hidden = true; else majAussi();
+  majAussi();
 }
 $('o-montant').oninput = () => majOrdre();
 $('o-a').onclick = () => { sens = 'achat'; montant = null; vOrdre(); };
@@ -2578,10 +2578,18 @@ $('o-cta').onclick = async () => {
   const tout = !achat && montant >= Math.round(p.valeur) - 1;
   $('o-cta').disabled = true;
   if (ordreLig) {
+    const aussiL = lireAussi(), aussiG = aussiL.g; delete aussiL.g;
     const l = lgDet.ligue, r = achat ? await sb.rpc('investir_ligue', {lid: l.id, t: sel, montant}) : await sb.rpc('retirer_ligue', {lid: l.id, t: sel, montant: tout ? null : montant});
     $('o-cta').disabled = false;
     if (r.error) { $('o-msg').textContent = monnaie(r.error.message); $('o-msg').hidden = false; return; }
     dire(achat ? `✅ ${fmt(montant)} Ⓢ investis sur ${nom(sel)} dans ${l.nom}.` : `${fmt(r.data?.montant ?? montant)} Ⓢ récupérés dans ${l.nom}.`);
+    if (aussiG) {   // aussi dans le général (6/12)
+      const pg = porte.find(x => x.titre === sel), toutG = !achat && pg && aussiG >= Math.round(pg.valeur) - 1;
+      const rg = achat ? await sb.rpc('investir', {t: sel, montant: aussiG}) : await sb.rpc('retirer', {t: sel, montant: toutG ? null : aussiG});
+      setTimeout(() => dire(rg.error ? 'Général : ' + monnaie(rg.error.message) : `✅ Aussi ${achat ? 'investi' : 'revendu'} au général (${fmt(rg.data?.montant ?? aussiG)} Ⓢ).`), 900);
+      if (!rg.error) { annoncerBadges(rg.data?.badges); charger(); }
+    }
+    ordreAussi(sel, achat, aussiL);
     porteVue = String(l.id); try { sessionStorage.setItem('strillo-pvue', porteVue); } catch (e) {}
     montant = null; ordreLig = null; location.hash = 'portefeuille'; chargerLigues(); return;
   }
@@ -3205,10 +3213,22 @@ let aussiMt = {}, aussiCle = '';
 function majAussi() {
   const z = $('o-ligues'); if (!z) return;
   const c = cotes.find(x => x.titre === sel), achat = sens === 'achat', mem = aussiCoche();
-  if (!ligues.length || !c) { z.hidden = true; return; }
-  const cle = sel + '|' + sens; if (cle !== aussiCle) { aussiCle = cle; aussiMt = {}; }
+  // 6/12 (demande d'Eddy) : depuis une ligue, on propose aussi le général et les autres ligues (montant de départ = celui de l'ordre)
+  const autres = ligues.filter(l => String(l.id) !== String(ordreLig || ''));
+  if (!c || (!ordreLig && !autres.length)) { z.hidden = true; return; }
+  const cle = sel + '|' + sens + '|' + (ordreLig || ''); if (cle !== aussiCle) { aussiCle = cle; aussiMt = {}; }
   z.hidden = false;
-  const lignes = ligues.map(l => {
+  let gen = '';
+  if (ordreLig) {
+    const pg = porte.find(x => x.titre === c.titre), plafond = achat ? Math.floor(Number(moi.solde || 0)) : Math.round(Number(pg?.valeur || 0));
+    const raison = achat ? (plafond < 10 ? 'plus assez de strilli' : '') : (!plafond ? 'tu n\'y détiens pas ce mot' : '');
+    if (raison) gen = `<div style="margin-top:8px;color:#A49DB5">🌍 Général : ${esc(raison)}</div>`;
+    else { const v = aussiMt.g != null ? aussiMt.g : Math.min(montant || 0, plafond);
+      gen = `<div style="display:flex;align-items:center;gap:8px;margin-top:8px"><input type="checkbox" data-al="g"${mem.g !== false ? ' checked' : ''}>
+      <span style="flex:1 1 auto;min-width:0">🌍 Général<br><span style="font-size:11.5px;color:#A49DB5">${achat ? fmt(plafond) + ' Ⓢ dispo' : 'position : ' + fmt(plafond) + ' Ⓢ'}</span></span>
+      <input type="number" inputmode="numeric" min="10" max="${plafond}" data-am="g" value="${v}" style="width:90px;text-align:right;background:#2E2840;color:#F1EEF8;border:1px solid #4A4458;border-radius:10px;padding:6px 8px;font:600 15px var(--mono)"><span style="color:#A49DB5">Ⓢ</span></div>`; }
+  }
+  const lignes = gen + autres.map(l => {
     const plafond = achat ? Math.floor(Number(l.solde || 0)) : Math.round(Number((l.valeurs || {})[c.titre] || 0));
     const ferme = etatL(l) === 'fin' ? 'ligue terminée' : etatL(l) === 'avant' ? 'la ligue commence ' + quandL(l.debut) : '';
     const raison = ferme ? ferme : achat ? (l.theme && c.cat !== l.theme ? `${nom(c.titre)} n'est pas un mot ${themeMot(l.theme)}` : plafond < 10 ? 'plus assez de strilli dans cette ligue' : '')
@@ -3219,7 +3239,7 @@ function majAussi() {
       <span style="flex:1 1 auto;min-width:0">${esc(l.emo)} ${esc(l.nom)}<br><span style="font-size:11.5px;color:#A49DB5">${achat ? fmt(plafond) + ' Ⓢ dispo' : 'position : ' + fmt(plafond) + ' Ⓢ'}</span></span>
       <input type="number" inputmode="numeric" min="10" max="${plafond}" data-am="${l.id}" value="${v}" style="width:90px;text-align:right;background:#2E2840;color:#F1EEF8;border:1px solid #4A4458;border-radius:10px;padding:6px 8px;font:600 15px var(--mono)"><span style="color:#A49DB5">Ⓢ</span></div>`;
   }).join('');
-  z.innerHTML = `<b>Aussi dans mes ligues</b> <span style="color:#A49DB5">· ${achat ? 'strilli à investir' : 'strilli à revendre'} dans chaque ligue cochée</span>` + lignes;
+  z.innerHTML = `<b>${ordreLig ? (autres.length ? 'Aussi dans le général et mes ligues' : 'Aussi dans le général') : 'Aussi dans mes ligues'}</b> <span style="color:#A49DB5">· ${achat ? 'strilli à investir' : 'strilli à revendre'} dans chaque case cochée</span>` + lignes;
   z.querySelectorAll('[data-al]').forEach(b => b.onchange = () => { const m2 = aussiCoche(); m2[b.dataset.al] = b.checked; try { localStorage.setItem('strillo-aussi', JSON.stringify(m2)); } catch (e) {} });
   z.querySelectorAll('[data-am]').forEach(b => b.oninput = () => { aussiMt[b.dataset.am] = Math.max(0, Math.round(Number(b.value) || 0)); });
 }
