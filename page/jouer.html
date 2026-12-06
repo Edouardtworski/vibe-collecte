@@ -2732,13 +2732,15 @@ function majCarteLigues() {
   const z = $('m-ligues'); if (!z) return;
   let ferme = false; try { ferme = localStorage.getItem('strillo-lg-carte') === 'x'; } catch (e) {}
   const pas = $('m-debut') && !$('m-debut').hidden;   // pas pendant le « premier pas » d'un nouveau joueur
-  z.innerHTML = liguesOk() && !ligues.length && !ferme && !pas ? `<div class="carte-noire" style="background:linear-gradient(135deg,#6D4AFF,#3B1FB8);margin-bottom:10px;position:relative">
+  let demoL = false; try { demoL = !!localStorage.getItem('strillo-demo-ligues'); } catch (e) {}   // démo admin : carte montrée même avec des ligues
+  z.innerHTML = liguesOk() && (!ligues.length || demoL) && !ferme && !pas ? `<div class="carte-noire" style="background:linear-gradient(135deg,#6D4AFF,#3B1FB8);margin-bottom:10px;position:relative">
     <button type="button" id="lg-cx" aria-label="Fermer" style="position:absolute;top:10px;right:12px;background:none;border:0;color:#DCD4FF;font-size:16px">✕</button>
     <span class="puce">NOUVEAU</span><div style="font-weight:800;font-size:19px;margin-top:8px">👥 Joue l'actu entre amis</div>
     <div style="font-size:13px;color:#DCD4FF;margin-top:4px;line-height:1.45">Crée ta ligue, invite ta famille ou tes collègues sur WhatsApp, et voyez qui a le meilleur flair : un week-end, une semaine ou un mois.</div>
     <button type="button" class="btn" id="lg-decouvrir" style="background:var(--lime);color:#191523;margin-top:12px;min-height:44px">Découvrir les ligues</button></div>` : '';
-  const x = $('lg-cx'); if (x) x.onclick = () => { try { localStorage.setItem('strillo-lg-carte', 'x'); } catch (e) {} majCarteLigues(); };
-  const d = $('lg-decouvrir'); if (d) d.onclick = decouvrirLigues;
+  const finDemo = () => { try { localStorage.removeItem('strillo-demo-ligues'); } catch (e) {} };
+  const x = $('lg-cx'); if (x) x.onclick = () => { finDemo(); try { localStorage.setItem('strillo-lg-carte', 'x'); } catch (e) {} majCarteLigues(); };
+  const d = $('lg-decouvrir'); if (d) d.onclick = () => { finDemo(); decouvrirLigues(); };
   majCarteNotif();
 }
 // 5/12 (demande d'Eddy) : carte « Active les notifications » sur le Marché, tant que ce téléphone n'est pas abonné
@@ -4222,7 +4224,7 @@ $('k-demo').onclick = e => {
   try {
     ['strillo-accueil-vu', 'strillo-lg-carte', 'strillo-notif-plus-tard', 'strillo-revue-lue', 'strillo-lvue', 'strillo-vue', 'strillo-cat', 'strillo-flash']
       .forEach(k => localStorage.removeItem(k));
-    localStorage.removeItem(pasCle()); localStorage.setItem('strillo-demo-nouveau', String(Date.now()));
+    localStorage.removeItem(pasCle()); localStorage.setItem('strillo-demo-nouveau', String(Date.now())); localStorage.setItem('strillo-demo-ligues', '1');
   } catch (x) {}
   dire('Parcours du nouveau joueur relancé sur ce téléphone. Ton compte, tes ligues et tes classements ne changent pas.');
   location.hash = 'marche'; montrerAccueil();
