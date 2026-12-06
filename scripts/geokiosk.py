@@ -31,7 +31,7 @@ from revue import rang                            # noqa: E402
 from lieux import FRANCAIS                        # noqa: E402
 
 PUBLIE = "https://strillo.fr/geokiosk.json"
-VERSION = 8          # changer ce numéro refait la partie du jour au passage suivant (après une correction des règles)
+VERSION = 9          # changer ce numéro refait la partie du jour au passage suivant (après une correction des règles)
 GEO = "https://download.geonames.org/export/dump/"
 CONTINENTS = {"EU": "Europe", "AS": "Asie", "AF": "Afrique", "NA": "Amérique du Nord", "SA": "Amérique du Sud",
               "OC": "Océanie", "AN": "Antarctique"}
@@ -197,7 +197,8 @@ def fiche(e, titre, ref):
 
 
 def meilleur(e):
-    ok = [t for t in e["titres"] if t["seul"]]     # une seule ville dans le titre (« Atlanta - Boston » : non)
+    ok = [t for t in e["titres"] if t["seul"] and t["rang"] <= 2]   # une seule ville dans le titre (« Atlanta - Boston » : non) ;
+    # grande presse seulement (6/12, décision d'Eddy : les titres de petits sites locaux ne donnent aucun indice)
     if not ok:
         return None
     return min(ok, key=lambda t: (t["rang"], abs(len(t["titre"]) - 95)))
