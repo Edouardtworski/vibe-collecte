@@ -42,7 +42,7 @@ EXCLURE = {norm(x) for x in "Tours;Sens;Orange;Aire;Bar;Gap;Victoria;Nancy;Laval
 FR_MAX, PAR_JOUR, SITES_MIN = 2, 6, 3
 ARTICLES = {"le", "la", "les", "l", "a", "au", "aux", "de", "du", "des", "en", "a", "grand", "greater", "nord", "sud", "est", "ouest"}
 # en plus des mots de drame et de justice de decouverte.py : guerre, frappes, maladies (un jeu reste un jeu)
-DRAME_GEO = [" " + x + " " for x in ("tues tuees blesse blesses blessee blessees execution execute fusille frappe frappes "
+DRAME_GEO = [" " + x + " " for x in ("frappent attaque attaques tues tuees blesse blesses blessee blessees execution execute fusille frappe frappes "
              "bombardement bombardements missile missiles drone drones explosion otage otages guerre massacre epidemie "
              "diphterie cholera seisme inondations incendie accident crash naufrage").split()]
 NOMS_FR = {norm(x.strip()) for x in FRANCAIS.replace("\n", " ").split(";")}

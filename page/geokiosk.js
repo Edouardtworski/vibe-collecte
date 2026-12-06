@@ -23,7 +23,7 @@
 .gk-piste small{display:block;font:12px var(--texte);color:var(--gris);margin-top:2px}
 .gk-carte{flex:1;position:relative;min-height:0;background:#0c1a2b}
 .gk-carte .gk-map{position:absolute;inset:0}
-.gk-astuce{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(255,255,255,.94);color:var(--encre);font-size:12.5px;padding:6px 12px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.2);pointer-events:none;white-space:nowrap;transition:opacity .3s}
+.gk-astuce{position:absolute;left:50%;bottom:36px;transform:translateX(-50%);background:rgba(255,255,255,.94);color:var(--encre);font-size:12.5px;padding:6px 12px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.2);pointer-events:none;white-space:nowrap;transition:opacity .3s}
 .gk-pied{display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--papier);border-top:1px solid var(--trait)}
 .gk-b{flex:1;border:0;border-radius:14px;padding:14px;font:700 16px var(--texte);background:var(--encre);color:#fff}
 .gk-b.rouge{background:${ROUGE}}.gk-b.bis{flex:0 0 auto;background:var(--blanc);color:var(--encre);border:1px solid var(--trait)}.gk-b:disabled{opacity:.45}
@@ -170,7 +170,7 @@
     q('[data-titre]').innerHTML = mystere() ? `<span style="font:15px var(--texte);color:var(--gris)">Le lieu mystère était…</span>` : cache(L.masque, L.lieu);
     if (mystere()) q('[data-pistes]').innerHTML = P.mystere.pistes.map(x => `<div class="gk-piste">${cache(x.masque, L.lieu)}</div>`).join('');
     mVrai = new ml.Marker({element: pin(ROUGE, L.lieu), anchor: 'bottom'}).setLngLat([L.lon, L.lat]).addTo(map);
-    const h = q('.gk-carte').getBoundingClientRect().height, bas = Math.round(h * .55);
+    const h = q('.gk-carte').getBoundingClientRect().height, bas = Math.round(h * .66);
     if (ep) {
       const ligne = arc(ep, vrai);
       map.getSource('gk-trajet') && map.getSource('gk-trajet').setData({type: 'Feature', geometry: {type: 'LineString', coordinates: ligne}});
