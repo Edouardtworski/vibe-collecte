@@ -30,6 +30,7 @@ from decouverte import DRAME_AUTO, iso            # noqa: E402
 from revue import rang                            # noqa: E402
 
 PUBLIE = "https://strillo.fr/geokiosk.json"
+VERSION = 2          # changer ce numéro refait la partie du jour au passage suivant (après une correction des règles)
 GEO = "https://download.geonames.org/export/dump/"
 CONTINENTS = {"EU": "Europe", "AS": "Asie", "AF": "Afrique", "NA": "Amérique du Nord", "SA": "Amérique du Sud",
               "OC": "Océanie", "AN": "Antarctique"}
@@ -37,6 +38,11 @@ CONTINENTS = {"EU": "Europe", "AS": "Asie", "AF": "Afrique", "NA": "Amérique du
 EXCLURE = {norm(x) for x in "Tours;Sens;Orange;Aire;Bar;Gap;Victoria;Nancy;Laval;Agen;Saint-Denis;Saint-Paul;"
                             "Saint-Pierre;Cambridge;Hamilton;Columbia;Lincoln;Vienne;Valence".split(";")}   # Vienne, Valence : ville française ou étrangère ?
 FR_MAX, PAR_JOUR, SITES_MIN = 2, 6, 3
+ARTICLES = {"le", "la", "les", "l", "a", "au", "aux", "de", "du", "des", "en", "a", "grand", "greater", "nord", "sud", "est", "ouest"}
+# en plus des mots de drame et de justice de decouverte.py : guerre, frappes, maladies (un jeu reste un jeu)
+DRAME_GEO = [" " + x + " " for x in ("tues tuees blesse blesses blessee blessees execution execute fusille frappe frappes "
+             "bombardement bombardements missile missiles drone drones explosion otage otages guerre massacre epidemie "
+             "diphterie cholera seisme inondations incendie accident crash naufrage").split()]
 MOT = re.compile(r"[^\W_]+", re.UNICODE)
 
 
@@ -116,13 +122,22 @@ def trouver(titre, index):
             colle = i + n < len(toks) and titre[toks[i + n - 1].end():toks[i + n].start()].strip() in ("", "-")
             if suite[:1].isupper() and colle:      # « Florence Foresti », « Lyon Capitale » : pas la ville
                 continue
+            avant = toks[i - 1].group() if i else ""
+            if avant[:1].isupper() and titre[toks[i - 1].end():toks[i].start()] in (" ", "-") and norm(avant).strip() not in ARTICLES:
+                continue                           # « Nidal Hassan » : un nom de personne
             out.append((v, toks[i].start(), toks[i + n - 1].end())); pris = n; break
         i += pris or 1
     return out
 
 
 def masquer(titre, morceaux):
-    for a, b in sorted(morceaux, reverse=True):
+    fus = []                                       # morceaux qui se chevauchent (« Monaco » ville et pays) : un seul cache
+    for a, b in sorted(morceaux):
+        if fus and a <= fus[-1][1]:
+            fus[-1][1] = max(fus[-1][1], b)
+        else:
+            fus.append([a, b])
+    for a, b in reversed(fus):
         titre = titre[:a] + "{X}" + titre[b:]
     return titre
 
@@ -146,7 +161,7 @@ def fabriquer(sb, jour):
         if cle in vus or not (35 <= len(t) <= 150):
             continue
         vus.add(cle)
-        if any(d in norm(t) for d in DRAME_AUTO):
+        if any(d in norm(t) for d in DRAME_AUTO + DRAME_GEO):
             continue
         trouves = trouver(t, index)
         ids = {v["id"] for v, _, _ in trouves}
@@ -199,7 +214,7 @@ def fabriquer(sb, jour):
             mystere = fiche(e, un[2])
             mystere["pistes"] = [{k: t[k] for k in ("titre", "masque", "source", "url")} for t in un[:3]]
             break
-    return {"jour": jour, "cree": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    return {"v": VERSION, "jour": jour, "cree": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "etapes": [fiche(e, meilleur(e)) for _, e in etapes], "mystere": mystere}
 
 
@@ -207,7 +222,7 @@ def main():
     sortie = sys.argv[1] if len(sys.argv) > 1 else "geokiosk.json"
     jour = jour_paris()
     ancien = lire_publie()
-    if ancien and ancien.get("jour") == jour and ancien.get("etapes"):
+    if ancien and ancien.get("jour") == jour and ancien.get("etapes") and ancien.get("v") == VERSION:
         json.dump(ancien, open(sortie, "w"), ensure_ascii=False); print("Partie du jour déjà prête."); return
     try:
         import babel  # noqa: F401
