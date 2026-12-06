@@ -31,7 +31,7 @@ from revue import rang                            # noqa: E402
 from lieux import FRANCAIS                        # noqa: E402
 
 PUBLIE = "https://strillo.fr/geokiosk.json"
-VERSION = 9          # changer ce numéro refait la partie du jour au passage suivant (après une correction des règles)
+VERSION = 10          # changer ce numéro refait la partie du jour au passage suivant (après une correction des règles)
 GEO = "https://download.geonames.org/export/dump/"
 CONTINENTS = {"EU": "Europe", "AS": "Asie", "AF": "Afrique", "NA": "Amérique du Nord", "SA": "Amérique du Sud",
               "OC": "Océanie", "AN": "Antarctique"}
@@ -196,8 +196,19 @@ def fiche(e, titre, ref):
             "sites": len(e["sites"])}
 
 
+# grande presse = rang 1 (presse de référence) + grands médias nationaux ; la presse régionale (rang 2) est écartée :
+# ses titres parlent surtout d'actualité locale, sans indice pour un joueur d'ailleurs (6/12, cas « Place du commerce autour de Caen »)
+NATIONAUX = set("20minutes.fr leparisien.fr bfmtv.com rmc.bfmtv.com tf1info.fr lci.fr rtl.fr europe1.fr lejdd.fr huffingtonpost.fr "
+                "marianne.net capital.fr 01net.com futura-sciences.com numerama.com valeursactuelles.com".split())
+
+
+def grande(source):
+    s = (source or "").lower().replace("www.", "")
+    return rang(s) == 1 or s in NATIONAUX
+
+
 def meilleur(e):
-    ok = [t for t in e["titres"] if t["seul"] and t["rang"] <= 2]   # une seule ville dans le titre (« Atlanta - Boston » : non) ;
+    ok = [t for t in e["titres"] if t["seul"] and grande(t["source"])]   # une seule ville dans le titre (« Atlanta - Boston » : non) ;
     # grande presse seulement (6/12, décision d'Eddy : les titres de petits sites locaux ne donnent aucun indice)
     if not ok:
         return None
