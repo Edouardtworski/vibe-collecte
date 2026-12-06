@@ -4,6 +4,7 @@ Toutes les 15 minutes, relève les sujets tendance en France et les range dans l
   · google    : recherches tendance France (flux RSS public de Google Trends) ;
   · youtube   : vidéos tendance France (API YouTube Data, « mostPopular », secret YOUTUBE_API_KEY ; sans clé : sauté) ;
   · reddit    : r/france et r/popular vu de France (pages publiques .json, sinon flux RSS) ;
+  · bluesky   : messages des comptes officiels d'agences (AFP : afp.com) lus par l'API publique de Bluesky (6/12, demande d'Eddy) ;
   · wikipedia : chaque heure, les 50 pages de Wikipédia FR les plus vues (fichiers horaires publics de Wikimedia,
                 publiés environ 1 h après l'heure ; ordinateur + mobile additionnés).
 Chaque sujet garde l'heure de sa première apparition (Wikipédia : le début de l'heure des consultations).
@@ -12,6 +13,7 @@ Ne lit ni n'écrit aucune table du jeu. Rien n'est affiché dans le jeu.
 Usage : python3 scripts/tendances.py [MINUTES]  (boucle pendant MINUTES, 0 = un seul relevé)
         python3 scripts/tendances.py histo JOURS  (historique horaire de Wikipédia FR, lancé à la main)
         python3 scripts/tendances.py histo google (tendances Google Trends des 7 derniers jours, avec leur heure de départ)
+        python3 scripts/tendances.py histo bluesky (messages Bluesky des 30 derniers jours des comptes suivis)
         python3 scripts/tendances.py histo courbes NB JOURS [DÉCALAGE] (courbe de recherche Google heure par heure des NB mots cotés les plus cités)
 """
 import gzip
@@ -163,6 +165,52 @@ def reddit():
     return lignes, "; ".join(erreurs) or None
 
 
+# ───── Bluesky (comptes d'agences de presse) ─────
+# 6/12 (demande d'Eddy) : l'AFP n'est lisible gratuitement ni sur X (API payante) ni ailleurs ; son compte officiel Bluesky
+# (afp.com, « Agence France-Presse », vérifié) publie 10 à 15 messages par jour sur les grandes infos.
+BSKY_COMPTES = ("afp.com",)
+
+
+def bluesky(depuis_h=3, pages=1):
+    """Messages (sans réponses ni partages) des comptes BSKY_COMPTES publiés depuis depuis_h heures."""
+    lignes, erreurs = [], []
+    limite = datetime.now(timezone.utc) - timedelta(hours=depuis_h)
+    for compte in BSKY_COMPTES:
+        curseur = ""
+        for _ in range(pages):
+            url = ("https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?filter=posts_no_replies&limit=100&actor="
+                   + compte + (f"&cursor={urllib.parse.quote(curseur)}" if curseur else ""))
+            try:
+                d = json.loads(lire(url))
+            except Exception as e:
+                erreurs.append(f"{compte} : {e}"); break
+            fini = False
+            for f in d.get("feed", []):
+                if f.get("reason"):                       # partage d'un autre compte
+                    continue
+                post = f.get("post", {}); rec = post.get("record", {})
+                quand = rec.get("createdAt", "")
+                try:
+                    q = datetime.fromisoformat(quand.replace("Z", "+00:00"))
+                except Exception:
+                    continue
+                if q < limite:
+                    fini = True; continue
+                t = nettoie(rec.get("text"))
+                if not t:
+                    continue
+                ext = (post.get("embed") or {}).get("external") or {}
+                lignes.append({"sujet": t[:300], "cle": norm(t)[:300], "vu": q.isoformat(),
+                               "info": {"compte": compte, "uri": post.get("uri"), "lien": ext.get("uri"),
+                                        "titre_lien": ext.get("title"), "partages": post.get("repostCount"),
+                                        "likes": post.get("likeCount")}})
+            curseur = d.get("cursor") or ""
+            if fini or not curseur:
+                break
+            time.sleep(1)
+    return lignes, "; ".join(erreurs) or None
+
+
 # ───── Wikipédia (chaque heure) ─────
 def wikipedia(heure):
     """heure : datetime UTC du début de l'heure. Renvoie (lignes, erreur) ; lignes vides + erreur 'pas encore' si non publié."""
@@ -213,7 +261,7 @@ def noter(sb, source, lignes, err):
 
 def releve(sb, wiki_faites):
     print(datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), flush=True)
-    for nom, f in (("google", google), ("youtube", youtube), ("reddit", reddit)):
+    for nom, f in (("google", google), ("youtube", youtube), ("reddit", reddit), ("bluesky", bluesky)):
         try:
             lignes, err = f()
         except Exception as e:
@@ -407,6 +455,9 @@ def main():
                                   par_jour=sys.argv[2] == "courbes_jour")
         if sys.argv[2] == "google":
             return histo_google(Supabase(url, cle))
+        if sys.argv[2] == "bluesky":
+            lignes, err = bluesky(depuis_h=24 * 30, pages=20)
+            return noter(Supabase(url, cle), "bluesky", lignes, err)
         return histo_wikipedia(Supabase(url, cle), int(sys.argv[2]))
     minutes = float(sys.argv[1]) if len(sys.argv) > 1 else 0
     url, cle = os.environ.get("SUPABASE_URL", ""), os.environ.get("SUPABASE_SERVICE_KEY", "")
