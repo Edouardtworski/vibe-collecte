@@ -1,0 +1,38 @@
+name: STRILLO · GeoKiosk, réserve des duels (à la main)
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "archive (un an de titres) ou presse (derniers jours de la table presse)"
+        default: "archive"
+      jours:
+        description: "Pour « presse » : nombre de jours (7 au plus)"
+        default: "7"
+concurrency: geokiosk-reserve
+permissions:
+  contents: read
+jobs:
+  reserve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - name: Titres d'archive
+        if: inputs.source == 'archive'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download archive -p 'titres-*.tsv.gz' -D archive_dl --repo "$GITHUB_REPOSITORY"
+          gh release download donnees -p 'titres-*.tsv.gz' -D donnees_dl --repo "$GITHUB_REPOSITORY" || true
+          ls archive_dl | wc -l
+      - name: Réserve des lieux
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          pip install -q babel
+          if [ "${{ inputs.source }}" = "archive" ]; then
+            python3 scripts/geokiosk.py archive donnees_dl,archive_dl
+          else
+            python3 scripts/geokiosk.py presse "${{ inputs.jours }}"
+          fi

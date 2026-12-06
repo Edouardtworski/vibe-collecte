@@ -1,13 +1,15 @@
-/* GeoKiosk (6/12/2026, essai réservé à l'admin) : retrouver sur la carte la ville cachée dans un titre de presse.
-   Partie du jour : geokiosk.json (scripts/geokiosk.py). Carte : MapLibre GL + tuiles OpenFreeMap (OpenStreetMap), sans noms
-   de lieux pendant le jeu. Résultats gardés dans ce téléphone (strillo-geo-<jour>). Ne touche ni aux cours ni aux strilli. */
+/* GeoKiosk (6/12/2026, essai) : retrouver sur la carte la ville cachée dans un titre de presse.
+   · Partie du jour (solo) : geokiosk.json (scripts/geokiosk.py), 5 titres + lieu mystère, résultats gardés dans ce téléphone.
+   · Duel 1 contre 1 (supabase/geokiosk.sql) : en direct ou en différé, contre un ami (lien ?geo=CODE), un membre de ses ligues
+     ou un joueur au hasard ; titres tirés de la réserve geo_lieux (jour, semaine, mois, année) ; réponses gardées sur le serveur.
+   · Points façon GeoGuessr : 5 000 × e^(−distance / 1 500 km), 5 000 sous 25 km ; duel à 6 000 points de vie.
+   Carte : MapLibre GL + tuiles OpenFreeMap (OpenStreetMap), sans noms de lieux pendant le jeu. Ne touche ni aux cours ni aux strilli. */
 (function () {
   const ML = 'https://cdn.jsdelivr.net/npm/maplibre-gl@5.19.0/dist/';
   const STYLE = 'https://tiles.openfreemap.org/styles/liberty';
-  const PALIERS = [[100, '🎯', 100, 'Dans le mille !'], [500, '🟩', 75, 'Très près'], [1500, '🟨', 50, 'Pas loin'], [3000, '🟧', 25, 'Encore un effort'], [Infinity, '🟥', 0, 'Trop loin']];
-  const MULT = [3, 2, 1], DUREE = 60, BLEU = '#3d6bff', ROUGE = '#CE2F4C';
-  const CSS = `
-#e-geo{max-width:none;position:fixed;inset:0;z-index:60;background:var(--papier);display:flex;flex-direction:column}
+  const MULT_MY = [1, .6, .3], DUREE = 60, BLEU = '#3d6bff', ROUGE = '#CE2F4C', ORANGE = '#F08A24';
+  const PERIODES = {jour: 'Aujourd’hui', semaine: 'La semaine', mois: 'Le mois', annee: 'L’année'};
+  const CSS = `#e-geo{max-width:none;position:fixed;inset:0;z-index:60;background:var(--papier);display:flex;flex-direction:column}
 #e-geo[hidden]{display:none}
 .gk-carte{position:absolute;inset:0;background:#0B1220;overflow:hidden}
 .gk-carte .gk-map{position:absolute;inset:0}
@@ -61,18 +63,44 @@
 .gk-partage{white-space:pre-wrap;font:600 14px var(--mono);background:var(--soft);border-radius:12px;padding:12px;margin:10px 0}
 .gk-conf{position:absolute;top:-10px;width:8px;height:14px;border-radius:2px;z-index:70;pointer-events:none;animation:gkTombe 1.6s ease-in forwards}
 @keyframes gkTombe{to{transform:translateY(105vh) rotate(720deg)}}
-.maplibregl-ctrl-attrib{font-size:10px}`;
+.maplibregl-ctrl-attrib{font-size:10px}
+.gk-h{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:16px;margin:14px 0}
+.gk-h h2{font:800 20px/1.15 var(--texte);margin:2px 0 4px;color:#fff}.gk-h p{margin:0;color:#9AA6BF;font-size:13.5px}
+.gk-seg{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+.gk-seg button{flex:1;min-width:0;border:1px solid rgba(255,255,255,.14);background:transparent;color:#EEF1F7;border-radius:12px;padding:10px 6px;font:700 13px var(--texte)}
+.gk-seg button.on{background:var(--lime);border-color:var(--lime);color:#0B1220}.gk-seg button:disabled{opacity:.3}
+.gk-choix{display:flex;flex-direction:column;gap:8px}
+.gk-choix .gk-b{text-align:left;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);color:#fff}
+.gk-choix .gk-b small{display:block;font:600 12px var(--texte);color:#9AA6BF;margin-top:2px}
+.gk-d{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid rgba(255,255,255,.1);font-size:14px;cursor:pointer}
+.gk-d:first-child{border-top:0}.gk-d .e{margin-left:auto;font:800 12px var(--texte);border-radius:999px;padding:4px 9px;background:rgba(255,255,255,.1);white-space:nowrap}
+.gk-d .e.a{background:var(--lime);color:#0B1220}.gk-d .e.g{background:#0C8F57;color:#fff}.gk-d .e.p{background:${ROUGE};color:#fff}
+.gk-pvs{display:flex;gap:10px;margin-top:10px}.gk-pvb{flex:1;min-width:0}
+.gk-pvb .n{display:flex;justify-content:space-between;font:700 11.5px var(--texte);color:#0B1220;margin-bottom:3px}.gk-pvb .n span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gk-pvb .b{height:8px;border-radius:4px;background:rgba(11,18,32,.1);overflow:hidden}.gk-pvb .b i{display:block;height:100%;border-radius:4px;transition:width 1s ease}
+.gk-page .gk-pvb .n{color:#EEF1F7}.gk-page .gk-pvb .b{background:rgba(255,255,255,.12)}
+.gk-flash{position:absolute;left:50%;top:calc(var(--gk-haut,180px) + 10px);transform:translateX(-50%);z-index:5;background:${ROUGE};color:#fff;font:800 13px var(--texte);padding:8px 14px;border-radius:999px;box-shadow:0 6px 20px rgba(206,47,76,.45);white-space:nowrap}
+.gk-code{font:800 34px/1 var(--mono);letter-spacing:.12em;text-align:center;color:var(--lime);margin:12px 0}
+.gk-pouls{width:14px;height:14px;border-radius:50%;background:var(--lime);display:inline-block;animation:gkP 1.2s ease-in-out infinite;vertical-align:middle;margin-right:8px}
+@keyframes gkP{50%{transform:scale(.55);opacity:.5}}
+.gk-vs{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13.5px;padding:6px 0}.gk-vs b{font-size:15px}
+.gk-amis{max-height:50vh;overflow:auto}`;
 
-  let racine, P, map, ml, etat, minuteur, mPose, mVrai;
+  let racine, P, map, ml, etat, minuteur, sondage, mPose, mVrai, mAdv, duel, opts = {};
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const fmt = n => Number(n).toLocaleString('fr-FR');
   const cache = (m, nom) => esc(m).replaceAll('{X}', nom ? `<span class="gk-trouve">${esc(nom)}</span>` : '<span class="gk-cache"></span>');
   const cle = () => 'strillo-geo-' + (P && P.jour);
   const lire = () => { try { return JSON.parse(localStorage.getItem(cle()) || 'null'); } catch (e) { return null; } };
   const ecrire = v => { try { localStorage.setItem(cle(), JSON.stringify(v)); } catch (e) {} };
+  const ptsDe = d => d == null ? 0 : d < 25 ? 5000 : Math.round(5000 * Math.exp(-d / 1500));
+  const carre = p => p >= 4500 ? '🎯' : p >= 3500 ? '🟩' : p >= 2000 ? '🟨' : p >= 700 ? '🟧' : '🟥';
+  const motPts = p => p >= 4500 ? 'Dans le mille !' : p >= 3500 ? 'Très près' : p >= 2000 ? 'Pas loin' : p >= 700 ? 'Encore un effort' : 'Trop loin';
+  const q = s => racine.querySelector(s);
+  async function rpc(f, a) { const r = await sb.rpc(f, a || {}); if (r.error) throw new Error(r.error.message); return r.data; }
+  const dire2 = t => window.dire ? dire(t) : alert(t);
   function km(a, b) { const r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLon = (b.lon - a.lon) * r;
     const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLon / 2) ** 2; return Math.round(12742 * Math.asin(Math.sqrt(h))); }
-  const palier = d => PALIERS.find(p => d < p[0]);
   function arc(a, b, n = 64) {   // grand cercle (le plus court chemin sur la Terre)
     const r = Math.PI / 180, [l1, p1, l2, p2] = [a.lon * r, a.lat * r, b.lon * r, b.lat * r];
     const d = 2 * Math.asin(Math.sqrt(Math.sin((p2 - p1) / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin((l2 - l1) / 2) ** 2));
@@ -86,157 +114,379 @@
   }
   function charge(src, css) { return new Promise((ok, ko) => { const e = document.createElement(css ? 'link' : 'script');
     if (css) { e.rel = 'stylesheet'; e.href = src; } else e.src = src; e.onload = ok; e.onerror = ko; document.head.appendChild(e); }); }
+  function stop() { clearInterval(minuteur); clearInterval(sondage); clearTimeout(stop.t); }
+  function finCarte() { stop(); if (map) { map.remove(); map = null; } mPose = mVrai = mAdv = null; }
+  const page = html => { finCarte(); racine.innerHTML = `<div class="gk-page">${html}</div>`; const x = q('[data-q]'); if (x) x.onclick = quitter; };
+  const entete = t => `<div class="gk-l1" style="padding:0"><span class="gk-k">${t}</span><button class="gk-x" data-q aria-label="Fermer">✕</button></div>`;
 
-  async function ouvrir(el) {
-    racine = el;
+  // ───── ouverture et accueil ─────
+  async function ouvrir(el, o) {
+    racine = el; opts = o || {};
     if (!document.getElementById('gk-css')) { const s = document.createElement('style'); s.id = 'gk-css'; s.textContent = CSS; document.head.appendChild(s); }
-    racine.innerHTML = '<div class="gk-page"><p class="gk-k">GEOKIOSK</p><p>Chargement de la partie du jour…</p></div>';
-    try { P = await (await fetch('geokiosk.json?t=' + Date.now(), {cache: 'no-store'})).json(); } catch (e) { P = null; }
-    if (!P || !P.etapes || !P.etapes.length) { racine.innerHTML = '<div class="gk-page"><p class="gk-k">GEOKIOSK</p><h1>Pas encore de partie</h1><p>La partie du jour se prépare toute seule avec la collecte de presse. Reviens dans un quart d\'heure.</p><button class="gk-b" data-q>Retour</button></div>'; racine.querySelector('[data-q]').onclick = quitter; return; }
-    const fait = lire(); if (fait && fait.fini) return bilan(fait.resultats);
+    page(entete('GEOKIOSK') + '<p>Chargement…</p>');
+    if (opts.code) {
+      try { const r = await rpc('geo_rejoindre', {p_code: opts.code}); opts.code = null; return ouvrirDuel(r.id); }
+      catch (e) { dire2(e.message); opts.code = null; }
+    }
     accueil();
   }
-  function quitter() { clearInterval(minuteur); location.hash = 'compte'; }
-  const nbLieux = () => P.etapes.length + (P.mystere ? 1 : 0);
-  const date = () => new Date(P.jour + 'T12:00:00').toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'});
+  function quitter() { stop(); finCarte(); location.hash = 'compte'; }
+  let choix = {mode: 'direct', periode: 'semaine'};
+  try { Object.assign(choix, JSON.parse(localStorage.getItem('strillo-geo-choix') || '{}')); } catch (e) {}
 
-  function accueil() {
-    racine.innerHTML = `<div class="gk-page">
-      <div class="gk-l1" style="padding:0"><span class="gk-k">GEOKIOSK · ESSAI ADMIN</span><button class="gk-x" data-q aria-label="Fermer">✕</button></div>
-      <h1>Où se passe <i>l'actu</i>&nbsp;?</h1>
-      <p style="color:var(--gris);margin:0">${esc(date())} · ${nbLieux()} lieux tirés des titres de presse d'hier et d'aujourd'hui</p>
-      <div class="gk-bloc"><ol>
-        <li>Lis le titre : le nom de la ville est caché.</li>
-        <li>Pose ton épingle sur la carte (zoome avec deux doigts). 60 secondes par titre.</li>
-        <li>🎯 moins de 100 km : 100 pts · 🟩 500 km : 75 · 🟨 1 500 km : 50 · 🟧 3 000 km : 25. Un indice coûte 25 pts.</li>
-        ${P.mystere ? '<li>⭐ Lieu mystère à la fin : trouve-le avec un seul titre et tes points sont triplés.</li>' : ''}
-      </ol></div>
-      <button class="gk-b lime" style="width:100%" data-go>Jouer</button>
-      <p class="gk-src" style="text-align:center;margin-top:10px">Rien à voir avec tes strilli : c'est un jeu à part, visible par toi seul pour l'instant.</p></div>`;
-    racine.querySelector('[data-q]').onclick = quitter;
-    racine.querySelector('[data-go]').onclick = jeu;
+  async function accueil() {
+    duel = null;
+    page(entete('GEOKIOSK · ESSAI') + `<h1>Où se passe <i>l'actu</i>&nbsp;?</h1>
+      <p style="color:#9AA6BF;margin:0">Un titre de presse, une ville cachée : pose ton épingle sur la carte.</p>
+      <div class="gk-h" data-solo><p class="gk-k">PARTIE DU JOUR · SOLO</p><h2>5 titres + le lieu mystère</h2><p data-solo-t>Chargement…</p>
+        <button class="gk-b lime" style="width:100%;margin-top:12px" data-solo-b disabled>Jouer</button></div>
+      <div class="gk-h"><p class="gk-k">DUEL 1 CONTRE 1</p><h2>Défie quelqu'un</h2>
+        <p>6 000 points de vie chacun. À chaque titre, le plus loin perd l'écart de points.</p>
+        <p class="gk-k" style="margin-top:14px">COMMENT</p>
+        <div class="gk-seg" data-mode><button data-v="direct">⚡ En direct</button><button data-v="differe">🕐 En différé</button></div>
+        <p class="gk-k">TITRES DE…</p>
+        <div class="gk-seg" data-per>${Object.entries(PERIODES).map(([k, v]) => `<button data-v="${k}">${v}</button>`).join('')}</div>
+        <div class="gk-choix">
+          <button class="gk-b" data-lien>🔗<span>Défier un ami par lien<small>WhatsApp, SMS… il joue même sans compte STRILLO, après inscription</small></span></button>
+          <button class="gk-b" data-amis>👥<span>Un membre de mes ligues<small>Il reçoit une notification</small></span></button>
+          <button class="gk-b" data-hasard>🎲<span>Adversaire au hasard<small>Un défi ouvert d'un autre joueur, sinon le tien attend</small></span></button>
+        </div>
+        <p data-regle style="margin-top:12px;font-size:12.5px"></p></div>
+      <p class="gk-k">MES DUELS</p><div class="gk-h" style="margin-top:6px" data-liste><p>Chargement…</p></div>`);
+    const seg = (sel, k) => { racine.querySelectorAll(sel + ' button').forEach(b => { b.classList.toggle('on', b.dataset.v === choix[k]);
+      b.onclick = () => { choix[k] = b.dataset.v; try { localStorage.setItem('strillo-geo-choix', JSON.stringify(choix)); } catch (e) {} seg('[data-mode]', 'mode'); seg('[data-per]', 'periode'); regle(); }; }); };
+    const regle = () => { q('[data-regle]').textContent = choix.mode === 'direct'
+      ? 'En direct : vous jouez en même temps, 60 s par titre, 15 s pour l’autre dès que le premier a répondu. Jusqu’à 0 point de vie (12 titres au plus), dégâts multipliés à partir du 4e titre.'
+      : 'En différé : 5 titres, chacun joue quand il veut (60 s par titre). Le résultat tombe quand vous avez joué tous les deux.'; };
+    seg('[data-mode]', 'mode'); seg('[data-per]', 'periode'); regle();
+    q('[data-lien]').onclick = () => creer();
+    q('[data-amis]').onclick = amis;
+    q('[data-hasard]').onclick = async () => { try { const r = await rpc('geo_hasard', {p_mode: choix.mode, p_periode: choix.periode}); ouvrirDuel(r.id); } catch (e) { dire2(e.message); } };
+    rpc('geo_reserve').then(r => { const besoin = n => (r[n] || 0) >= 12; racine.querySelectorAll('[data-per] button').forEach(b => {
+      b.disabled = !besoin(b.dataset.v); b.title = fmt(r[b.dataset.v] || 0) + ' lieux'; });
+      if (!besoin(choix.periode)) { const ok = Object.keys(PERIODES).find(besoin); if (ok) { choix.periode = ok; seg('[data-per]', 'periode'); } } }).catch(() => {});
+    // partie du jour
+    try { P = await (await fetch('geokiosk.json?t=' + Date.now(), {cache: 'no-store'})).json(); } catch (e) { P = null; }
+    if (q('[data-solo]')) {
+      if (!P || !P.etapes || !P.etapes.length) q('[data-solo-t]').textContent = 'La partie du jour se prépare avec la collecte de presse.';
+      else { const f = lire(); const b = q('[data-solo-b]'); b.disabled = false;
+        q('[data-solo-t]').textContent = f && f.fini ? `Faite : ${fmt(f.resultats.reduce((s, r) => s + r.pts, 0))} pts sur ${fmt(maxSolo())}.` : `${dateJour()} · les mêmes titres pour tout le monde.`;
+        b.textContent = f && f.fini ? 'Voir mon bilan' : 'Jouer'; b.onclick = () => f && f.fini ? bilan(f.resultats) : solo(); }
+    }
+    // mes duels
+    try { const l = await rpc('geo_mes_duels'); const z = q('[data-liste]'); if (!z) return;
+      z.innerHTML = l.length ? l.map(d => { const [t, c] = etiquette(d);
+        return `<div class="gk-d" data-id="${d.id}"><span>${d.mode === 'direct' ? '⚡' : '🕐'}</span><span><b>${esc(d.adv || (d.hasard ? 'Au hasard' : 'Ami invité'))}</b><br><small style="color:#9AA6BF">${esc(PERIODES[d.periode])} · ${new Date(d.cree_le).toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'})}</small></span><span class="e ${c}">${t}</span></div>`; }).join('')
+        : '<p>Aucun duel pour l’instant.</p>';
+      z.querySelectorAll('[data-id]').forEach(x => x.onclick = () => ouvrirDuel(x.dataset.id)); } catch (e) {}
+  }
+  function etiquette(d) {
+    if (d.statut === 'fini') return d.gagnant === 'moi' ? ['🏆 Gagné', 'g'] : d.gagnant === 'adv' ? ['Perdu', 'p'] : ['Égalité', ''];
+    if (d.mode === 'differe' && d.a_jouer > 0) return ['À toi de jouer', 'a'];
+    if (!d.adv) return ['En attente', ''];
+    return d.mode === 'direct' ? ['En cours', 'a'] : [`Attend ${esc(d.adv)}`, ''];
+  }
+  async function creer(adv) {
+    try { const r = await rpc('geo_creer', {p_mode: choix.mode, p_periode: choix.periode, p_adv: adv || null}); ouvrirDuel(r.id); }
+    catch (e) { dire2(e.message); }
+  }
+  async function amis() {
+    let l; try { l = await rpc('geo_amis'); } catch (e) { return dire2(e.message); }
+    if (!l.length) return dire2('Tu n’as pas encore d’amis dans une ligue : défie-les par lien.');
+    const f = feuille(`<h4>Qui veux-tu défier ?</h4><div class="s">${choix.mode === 'direct' ? '⚡ En direct' : '🕐 En différé'} · ${esc(PERIODES[choix.periode])}</div>
+      <div class="gk-amis">${l.map(a => `<button type="button" class="btn contour" style="margin-top:8px" data-a="${a.id}">${esc(a.pseudo)}</button>`).join('')}</div>`);
+    f.classList.add('haut');
+    f.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { f.remove(); creer(b.dataset.a); });
   }
 
-  async function jeu() {
+  // ───── carte commune (solo et duel) ─────
+  async function ecranCarte(pied) {
+    finCarte();
     racine.innerHTML = `<div class="gk-carte"><div class="gk-map" data-map></div><div class="gk-astuce" data-ast>Pince pour zoomer · touche pour poser ton épingle</div></div>
       <div class="gk-tete gk-verre"><div class="gk-prog" data-prog></div>
-        <div class="gk-l1"><span class="gk-pil" data-et></span><span class="gk-score" data-sc>0 pt</span>
+        <div class="gk-l1"><span class="gk-pil" data-et></span><span class="gk-score" data-sc></span>
           <span class="gk-anneau" data-ch style="margin-left:auto"><svg width="38" height="38"><circle cx="19" cy="19" r="16" fill="none" stroke="rgba(11,18,32,.1)" stroke-width="4"/><circle data-arc cx="19" cy="19" r="16" fill="none" stroke="#0B1220" stroke-width="4" stroke-linecap="round" stroke-dasharray="100.5" stroke-dashoffset="0" style="transition:stroke-dashoffset 1s linear,stroke .3s"/></svg><b data-chn>60</b></span>
           <button class="gk-x" data-q aria-label="Fermer" style="margin-left:4px">✕</button></div>
-        <div class="gk-titre" data-titre></div><div data-pistes></div><div class="gk-puces" data-ind></div></div>
-      <div class="gk-pied gk-verre"><button class="gk-b bis" data-ind-b>💡 Indice</button><button class="gk-b" data-val disabled>Valider</button></div>
+        <div data-pvs></div>
+        <div class="gk-titre" data-titre></div><div data-pistes></div></div>
+      <div class="gk-pied gk-verre">${pied}</div>
       <div class="gk-volet" data-volet></div>`;
-    const q = s => racine.querySelector(s);
-    q('[data-q]').onclick = () => { if (confirm('Quitter la partie ?')) quitter(); };
+    q('[data-q]').onclick = () => { if (confirm(duel ? 'Quitter ? Le duel continue sans toi (0 point par titre non joué).' : 'Quitter la partie ?')) { if (duel) { stop(); accueil(); } else quitter(); } };
     if (!window.maplibregl) { await charge(ML + 'maplibre-gl.css', true); await charge(ML + 'maplibre-gl.js'); }
     ml = window.maplibregl;
     map = new ml.Map({container: q('[data-map]'), style: STYLE, center: [10, 30], zoom: 1.6, attributionControl: {compact: true}, dragRotate: false, pitchWithRotate: false});
     map.touchZoomRotate.disableRotation();
-    map.on('style.load', () => {
+    await new Promise(ok => map.on('style.load', () => {
       try { map.setProjection({type: 'globe'}); } catch (e) {}
       map.getStyle().layers.forEach(l => { if (l.type === 'symbol') map.setLayoutProperty(l.id, 'visibility', 'none'); });   // aucun nom de lieu
       map.addSource('gk-trajet', {type: 'geojson', data: {type: 'FeatureCollection', features: []}});
-      map.addLayer({id: 'gk-trajet', type: 'line', source: 'gk-trajet', paint: {'line-color': '#191523', 'line-width': 3, 'line-dasharray': [2, 1.5]}});
-    });
+      map.addLayer({id: 'gk-trajet', type: 'line', source: 'gk-trajet', paint: {'line-color': ['get', 'c'], 'line-width': 3, 'line-dasharray': [2, 1.5]}});
+      ok(); }));
     map.on('click', e => poser(e.lngLat));
-    etat = {etape: 0, resultats: []};
-    q('[data-ind-b]').onclick = indice; q('[data-val]').onclick = valider;
-    lancer();
   }
-  const lieu = () => etat.etape < P.etapes.length ? P.etapes[etat.etape] : P.mystere;
-  const mystere = () => etat.etape >= P.etapes.length;
   function pin(c, label) { const e = document.createElement('div'); e.className = 'gk-pin'; e.innerHTML = (label ? `<span>${esc(label)}</span>` : '') + `<i style="background:${c}"></i>`; return e; }
-  function lancer() {
-    const q = s => racine.querySelector(s), L = lieu(), n = nbLieux();
-    Object.assign(etat, {pose: null, indices: 0, pistes: 1, valide: false, reste: DUREE});
-    mPose && mPose.remove(); mVrai && mVrai.remove(); mPose = mVrai = null;
+  function nouvelleManche() {
+    mPose && mPose.remove(); mVrai && mVrai.remove(); mAdv && mAdv.remove(); mPose = mVrai = mAdv = null;
     if (map.getSource('gk-trajet')) map.getSource('gk-trajet').setData({type: 'FeatureCollection', features: []});
     map.flyTo({center: [10, 30], zoom: 1.6, duration: 700});
-    q('[data-prog]').innerHTML = Array.from({length: n}, (_, i) => `<i class="${i < etat.etape ? 'f' : i === etat.etape ? 'c' : ''}"></i>`).join('');
-    q('[data-et]').textContent = mystere() ? '⭐ MYSTÈRE' : `${etat.etape + 1} / ${P.etapes.length}`;
-    const tot = etat.resultats.reduce((x, r) => x + r.pts, 0); q('[data-sc]').textContent = fmt(tot) + (tot > 1 ? ' pts' : ' pt');
-    q('[data-ind]').innerHTML = ''; q('[data-val]').disabled = true; q('[data-ast]').style.opacity = 1;
-    const b = q('[data-ind-b]'); b.disabled = false;
-    if (mystere()) { q('[data-titre]').innerHTML = '<span style="font:15px var(--texte);color:var(--gris)">Quelle ville fait parler la presse ? Moins tu lis de titres, plus tu gagnes.</span>'; pistes(); b.textContent = '📰 Titre suivant'; }
-    else { q('[data-titre]').innerHTML = cache(L.masque); q('[data-pistes]').innerHTML = ''; b.textContent = '💡 Indice'; }
-    q('[data-volet]').classList.remove('ouvert'); q('.gk-pied').style.opacity = 1; setTimeout(() => { if (!etat.valide) q('[data-volet]').innerHTML = ''; }, 450);
-    clearInterval(minuteur); chrono();
-    minuteur = setInterval(() => { etat.reste--; chrono(); if (etat.reste <= 0) { clearInterval(minuteur); valider(); } }, 1000);
+    q('[data-volet]').classList.remove('ouvert'); q('.gk-pied').style.opacity = 1; setTimeout(() => { if (!etat.valide && q('[data-volet]')) q('[data-volet]').innerHTML = ''; }, 450);
+    const f = q('.gk-flash'); f && f.remove();
+    q('[data-ast]').style.opacity = 1; q('[data-val]').disabled = true;
   }
-  function pistes() { racine.querySelector('[data-pistes]').innerHTML = P.mystere.pistes.slice(0, etat.pistes).map((p, i) => `<div class="gk-piste">${cache(p.masque)}<small>Titre ${i + 1} sur 3 · tes points × ${MULT[i]}</small></div>`).join(''); }
-  function chrono() { const c = racine.querySelector('[data-ch]'); if (!c) return;
-    c.querySelector('[data-chn]').textContent = etat.reste; c.classList.toggle('vite', etat.reste <= 10);
-    const a = c.querySelector('[data-arc]'); a.style.strokeDashoffset = 100.5 * (1 - etat.reste / DUREE); a.style.stroke = etat.reste <= 10 ? ROUGE : '#0B1220'; }
+  function chrono() { const c = q('[data-ch]'); if (!c) return;
+    c.querySelector('[data-chn]').textContent = Math.max(0, etat.reste); c.classList.toggle('vite', etat.reste <= 10);
+    const a = c.querySelector('[data-arc]'); a.style.strokeDashoffset = 100.5 * (1 - Math.max(0, etat.reste) / DUREE); a.style.stroke = etat.reste <= 10 ? ROUGE : '#0B1220'; }
+  function lancerChrono(fin) { clearInterval(minuteur); chrono(); minuteur = setInterval(() => { etat.reste--; chrono(); if (etat.reste <= 0) { clearInterval(minuteur); fin(); } }, 1000); }
   function poser(ll) {
-    if (etat.valide || etat.reste <= 0) return;
+    if (!etat || etat.valide || etat.reste <= 0) return;
     etat.pose = {lat: ll.lat, lon: ((ll.lng + 540) % 360) - 180};
     if (!mPose) mPose = new ml.Marker({element: pin(BLEU), anchor: 'bottom'}).setLngLat(ll).addTo(map); else mPose.setLngLat(ll);
-    racine.querySelector('[data-val]').disabled = false; racine.querySelector('[data-ast]').style.opacity = 0;
+    q('[data-val]').disabled = false; q('[data-ast]').style.opacity = 0;
   }
-  function indice() {
-    if (etat.valide) return; const L = lieu(), b = racine.querySelector('[data-ind-b]');
-    if (mystere()) { if (etat.pistes < 3) { etat.pistes++; pistes(); } if (etat.pistes >= 3) b.disabled = true; return; }
-    etat.indices++;
-    racine.querySelector('[data-ind]').insertAdjacentHTML('beforeend', `<span>${etat.indices === 1 ? '🌍 ' + esc(L.continent) : '🏳️ ' + esc(L.pays)} · −25 pts</span>`);
-    if (etat.indices >= 2) b.disabled = true;
-  }
-  function valider() {
-    if (etat.valide) return; etat.valide = true; clearInterval(minuteur);
-    const q = s => racine.querySelector(s), L = lieu(), vrai = {lat: L.lat, lon: L.lon}, ep = etat.pose;
-    q('[data-val]').disabled = true; q('[data-ind-b]').disabled = true;
-    let dist = null, p = PALIERS[4], pts = 0;
-    if (ep) { dist = km(ep, vrai); p = palier(dist); pts = mystere() ? p[2] * MULT[etat.pistes - 1] : Math.max(0, p[2] - 25 * etat.indices); }
-    etat.resultats.push({lieu: L.lieu, pays: L.pays, dist, pts, carre: ep ? p[1] : '⬜', indices: etat.indices, pistes: etat.pistes, mystere: mystere(),
-      titre: mystere() ? null : L.titre, source: L.source, url: L.url});
-    q('[data-titre]').innerHTML = mystere() ? `<span style="font:15px var(--texte);color:var(--gris)">Le lieu mystère était…</span>` : cache(L.masque, L.lieu);
-    if (mystere()) q('[data-pistes]').innerHTML = P.mystere.pistes.map(x => `<div class="gk-piste">${cache(x.masque, L.lieu)}</div>`).join('');
-    mVrai = new ml.Marker({element: pin(ROUGE, L.lieu), anchor: 'bottom'}).setLngLat([L.lon, L.lat]).addTo(map);
+  // montre la bonne réponse, mon épingle et (en duel) celle de l'adversaire
+  function montrer(vrai, nom, moiP, advP) {
+    mVrai && mVrai.remove();
+    mVrai = new ml.Marker({element: pin(ROUGE, nom), anchor: 'bottom'}).setLngLat([vrai.lon, vrai.lat]).addTo(map);
+    if (moiP && moiP.lat != null && !mPose) mPose = new ml.Marker({element: pin(BLEU), anchor: 'bottom'}).setLngLat([moiP.lon, moiP.lat]).addTo(map);
+    if (advP && advP.lat != null) { mAdv && mAdv.remove(); mAdv = new ml.Marker({element: pin(ORANGE, duel && duel.e.adv ? duel.e.adv.pseudo : ''), anchor: 'bottom'}).setLngLat([advP.lon, advP.lat]).addTo(map); }
+    const lignes = [moiP, advP].filter(p => p && p.lat != null).map((p, i) => ({type: 'Feature', properties: {c: p === moiP ? '#191523' : ORANGE}, geometry: {type: 'LineString', coordinates: arc(p, vrai)}}));
+    map.getSource('gk-trajet') && map.getSource('gk-trajet').setData({type: 'FeatureCollection', features: lignes});
     const h = q('.gk-carte').getBoundingClientRect().height, haut = Math.round(q('.gk-tete').getBoundingClientRect().bottom) + 20, bas = Math.round(h * .55);
-    if (ep) {
-      const ligne = arc(ep, vrai);
-      map.getSource('gk-trajet') && map.getSource('gk-trajet').setData({type: 'Feature', geometry: {type: 'LineString', coordinates: ligne}});
-      const lons = ligne.map(c => c[0]), lats = ligne.map(c => c[1]);
-      map.fitBounds([[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]], {padding: {top: haut, left: 40, right: 40, bottom: bas}, maxZoom: 9, duration: 1200});
-    } else map.flyTo({center: [L.lon, L.lat], zoom: 5, padding: {top: haut, bottom: bas}, duration: 1200});
-    if (p[1] === '🎯') confettis();
-    const detail = dist === null ? '⏱ Temps écoulé, pas d’épingle' : mystere() ? `<b>${fmt(dist)} km</b> · ${p[2]} pts × ${MULT[etat.pistes - 1]}`
-      : `<b>${fmt(dist)} km</b> d'erreur · ${p[3]}${etat.indices ? ` · ${etat.indices} indice${etat.indices > 1 ? 's' : ''} (−${25 * etat.indices})` : ''}`;
-    const arts = (mystere() ? P.mystere.pistes : [L]).map(x => `<div class="gk-titre">${esc(x.titre)}</div><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.source)} · lire l'article ↗</a>`).join('<div style="height:8px"></div>');
-    const dernier = etat.etape >= nbLieux() - 1;
-    const v = q('[data-volet]');
-    v.innerHTML = `<div class="gk-res"><div class="p">${dist === null ? '⬜' : p[1]}</div><div><div class="n">+${fmt(pts)} pts</div><div class="t">${detail}</div></div></div>
-      <div class="gk-art">${arts}</div>
-      <p class="gk-src" style="margin:0 0 12px">${esc(L.lieu)}, ${esc(L.pays)}${L.pop ? ' · ' + fmt(Math.round(L.pop / 1000) * 1000) + ' habitants' : ''} · cité par ${L.sites} site${L.sites > 1 ? 's' : ''} en 24 h</p>
-      <button class="gk-b ${dernier ? 'lime' : ''}" data-suiv style="width:100%">${dernier ? 'Voir mon bilan' : etat.etape === P.etapes.length - 1 && P.mystere ? 'Vers le lieu mystère ⭐' : 'Titre suivant →'}</button>`;
-    setTimeout(() => { v.classList.add('ouvert'); q('.gk-pied').style.opacity = 0; }, ep ? 1300 : 900);
-    v.querySelector('[data-suiv]').onclick = () => { etat.etape++; if (etat.etape >= nbLieux()) { ecrire({fini: true, resultats: etat.resultats}); map.remove(); map = null; bilan(etat.resultats); } else lancer(); };
+    const pts = lignes.flatMap(l => l.geometry.coordinates);
+    if (pts.length) { const lons = pts.map(c => c[0]), lats = pts.map(c => c[1]);
+      map.fitBounds([[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]], {padding: {top: haut, left: 40, right: 40, bottom: bas}, maxZoom: 9, duration: 1200}); }
+    else map.flyTo({center: [vrai.lon, vrai.lat], zoom: 5, padding: {top: haut, bottom: bas}, duration: 1200});
   }
+  function ouvrirVolet(html, delai) { const v = q('[data-volet]'); v.innerHTML = html; setTimeout(() => { v.classList.add('ouvert'); q('.gk-pied').style.opacity = 0; }, delai); return v; }
   function confettis() { const cols = ['#CE2F4C', '#D9F24B', '#0C8F57', '#3d6bff', '#fff'];
     for (let i = 0; i < 50; i++) { const d = document.createElement('div'); d.className = 'gk-conf'; d.style.left = Math.random() * 100 + '%'; d.style.background = cols[i % 5]; d.style.animationDelay = Math.random() * .4 + 's'; racine.appendChild(d); setTimeout(() => d.remove(), 2300); }
     try { navigator.vibrate && navigator.vibrate([60, 40, 60]); } catch (e) {} }
 
+  // ───── partie du jour (solo) ─────
+  const nbLieux = () => P.etapes.length + (P.mystere ? 1 : 0);
+  const maxSolo = () => P.etapes.length * 5000 + (P.mystere ? 5000 : 0);
+  const dateJour = () => new Date(P.jour + 'T12:00:00').toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'});
+  const lieu = () => etat.etape < P.etapes.length ? P.etapes[etat.etape] : P.mystere;
+  const mystere = () => etat.etape >= P.etapes.length;
+  async function solo() {
+    duel = null;
+    await ecranCarte('<button class="gk-b bis" data-ind-b hidden>📰 Titre suivant</button><button class="gk-b" data-val disabled>Valider</button>');
+    etat = {etape: 0, resultats: []};
+    q('[data-ind-b]').onclick = () => { if (etat.valide || etat.pistes >= 3) return; etat.pistes++; pistes(); if (etat.pistes >= 3) q('[data-ind-b]').disabled = true; };
+    q('[data-val]').onclick = validerSolo;
+    lancerSolo();
+  }
+  function pistes() { q('[data-pistes]').innerHTML = P.mystere.pistes.slice(0, etat.pistes).map((p, i) => `<div class="gk-piste">${cache(p.masque)}<small>Titre ${i + 1} sur 3 · ${fmt(5000 * MULT_MY[i])} pts au plus</small></div>`).join(''); }
+  function lancerSolo() {
+    const L = lieu(), n = nbLieux();
+    Object.assign(etat, {pose: null, pistes: 1, valide: false, reste: DUREE});
+    nouvelleManche();
+    q('[data-prog]').innerHTML = Array.from({length: n}, (_, i) => `<i class="${i < etat.etape ? 'f' : i === etat.etape ? 'c' : ''}"></i>`).join('');
+    q('[data-et]').textContent = mystere() ? '⭐ MYSTÈRE' : `${etat.etape + 1} / ${P.etapes.length}`;
+    const tot = etat.resultats.reduce((x, r) => x + r.pts, 0); q('[data-sc]').textContent = fmt(tot) + ' pts';
+    const b = q('[data-ind-b]'); b.hidden = !mystere(); b.disabled = false;
+    if (mystere()) { q('[data-titre]').innerHTML = '<span style="font:15px var(--texte);color:var(--gris)">Quelle ville fait parler la presse ? Moins tu lis de titres, plus tu gagnes.</span>'; pistes(); }
+    else { q('[data-titre]').innerHTML = cache(L.masque); q('[data-pistes]').innerHTML = ''; }
+    lancerChrono(validerSolo);
+  }
+  function validerSolo() {
+    if (etat.valide) return; etat.valide = true; clearInterval(minuteur);
+    const L = lieu(), vrai = {lat: L.lat, lon: L.lon}, ep = etat.pose;
+    q('[data-val]').disabled = true; q('[data-ind-b]').disabled = true;
+    const dist = ep ? km(ep, vrai) : null, brut = ptsDe(dist), mult = mystere() ? MULT_MY[etat.pistes - 1] : 1, pts = Math.round(brut * mult);
+    etat.resultats.push({lieu: L.lieu, pays: L.pays, dist, pts, carre: ep ? carre(brut) : '⬜', pistes: etat.pistes, mystere: mystere(),
+      titre: mystere() ? null : L.titre, source: L.source, url: L.url});
+    q('[data-titre]').innerHTML = mystere() ? `<span style="font:15px var(--texte);color:var(--gris)">Le lieu mystère était…</span>` : cache(L.masque, L.lieu);
+    if (mystere()) q('[data-pistes]').innerHTML = P.mystere.pistes.map(x => `<div class="gk-piste">${cache(x.masque, L.lieu)}</div>`).join('');
+    montrer(vrai, L.lieu, ep, null);
+    if (brut >= 4500) confettis();
+    const detail = dist === null ? '⏱ Temps écoulé, pas d’épingle' : `<b>${fmt(dist)} km</b> d'erreur · ${motPts(brut)}${mult < 1 ? ` · ${etat.pistes} titres lus (× ${String(mult).replace('.', ',')})` : ''}`;
+    const arts = (mystere() ? P.mystere.pistes : [L]).map(x => `<div class="gk-titre">${esc(x.titre)}</div><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.source)} · lire l'article ↗</a>`).join('<div style="height:8px"></div>');
+    const dernier = etat.etape >= nbLieux() - 1;
+    const v = ouvrirVolet(`<div class="gk-res"><div class="p">${dist === null ? '⬜' : carre(brut)}</div><div><div class="n">+${fmt(pts)} pts</div><div class="t">${detail}</div></div></div>
+      <div class="gk-art">${arts}</div>
+      <p class="gk-src" style="margin:0 0 12px">${esc(L.lieu)}, ${esc(L.pays)}${L.pop ? ' · ' + fmt(Math.round(L.pop / 1000) * 1000) + ' habitants' : ''} · cité par ${L.sites} site${L.sites > 1 ? 's' : ''} en 24 h</p>
+      <button class="gk-b ${dernier ? 'lime' : ''}" data-suiv style="width:100%">${dernier ? 'Voir mon bilan' : etat.etape === P.etapes.length - 1 && P.mystere ? 'Vers le lieu mystère ⭐' : 'Titre suivant →'}</button>`, ep ? 1300 : 900);
+    v.querySelector('[data-suiv]').onclick = () => { etat.etape++; if (etat.etape >= nbLieux()) { ecrire({fini: true, resultats: etat.resultats}); bilan(etat.resultats); } else lancerSolo(); };
+  }
   function bilan(res) {
     const total = res.reduce((s, r) => s + r.pts, 0), kmT = res.reduce((s, r) => s + (r.dist ?? 0), 0);
     const my = res.find(r => r.mystere), gr = res.filter(r => !r.mystere).map(r => r.carre).join('');
-    const et = my ? (my.pts > 0 ? `⭐×${MULT[my.pistes - 1]}` : '⭐✖️') : '';
-    const max = P.etapes.length * 100 + (P.mystere ? 300 : 0);
-    const texte = `GeoKiosk · ${new Date(P.jour + 'T12:00:00').toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'})} 🌍\n${gr} ${et}\n${fmt(total)} pts · ${fmt(kmT)} km d'erreur`;
-    racine.innerHTML = `<div class="gk-page">
-      <div class="gk-l1" style="padding:0"><span class="gk-k">GEOKIOSK · ${esc(date().toUpperCase())}</span><button class="gk-x" data-q aria-label="Fermer">✕</button></div>
+    const et = my ? (my.pts > 0 ? `⭐${my.carre}` : '⭐✖️') : '';
+    const texte = `GeoKiosk · ${new Date(P.jour + 'T12:00:00').toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'})} 🌍\n${gr} ${et}\n${fmt(total)} / ${fmt(maxSolo())} pts`;
+    page(entete('GEOKIOSK · ' + esc(dateJour().toUpperCase())) + `
       <div class="gk-gros" style="margin-top:14px">${fmt(total)} <span style="font-size:20px">pts</span></div>
-      <div style="color:var(--gris)">sur ${max} possibles · ${fmt(kmT)} km d'erreur au total</div>
+      <div style="color:#9AA6BF">sur ${fmt(maxSolo())} possibles · ${fmt(kmT)} km d'erreur au total</div>
       <div class="gk-grille">${gr} <span style="font-size:22px">${et}</span></div>
-      <div class="gk-bloc">${res.map(r => `<div class="gk-ligne"><span>${r.mystere ? '⭐' : r.carre} <b>${esc(r.lieu)}</b> <span style="color:var(--gris)">${esc(r.pays)}</span>
-        ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.source)} ↗</a>` : ''}</span><span style="white-space:nowrap">${r.dist === null ? '—' : fmt(r.dist) + ' km'} · <b>${r.pts}</b></span></div>`).join('')}</div>
+      <div class="gk-bloc">${res.map(r => `<div class="gk-ligne"><span>${r.mystere ? '⭐' : r.carre} <b>${esc(r.lieu)}</b> <span style="color:#9AA6BF">${esc(r.pays)}</span>
+        ${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.source)} ↗</a>` : ''}</span><span style="white-space:nowrap">${r.dist === null ? '—' : fmt(r.dist) + ' km'} · <b>${fmt(r.pts)}</b></span></div>`).join('')}</div>
       <p class="gk-k">À PARTAGER (LES LIEUX RESTENT SECRETS)</p><div class="gk-partage" data-txt>${esc(texte)}</div>
       <button class="gk-b lime" style="width:100%" data-copier>📋 Copier</button>
-      <p class="gk-src" style="text-align:center;margin:14px 0 6px">Demain, de nouveaux lieux de l'actu.</p>
-      <button class="gk-b bis" style="width:100%" data-rejouer>Rejouer (admin)</button></div>`;
-    racine.querySelector('[data-q]').onclick = quitter;
-    racine.querySelector('[data-copier]').onclick = async () => {
-      try { await navigator.clipboard.writeText(texte); window.dire && dire('Copié !'); }
-      catch (e) { const r = document.createRange(); r.selectNodeContents(racine.querySelector('[data-txt]')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } };
-    racine.querySelector('[data-rejouer]').onclick = () => { try { localStorage.removeItem(cle()); } catch (e) {} accueil(); };
+      <button class="gk-b bis" style="width:100%;margin-top:8px" data-acc>⚔️ Défier quelqu'un en duel</button>
+      <button class="gk-b bis" style="width:100%;margin-top:8px" data-rejouer>Rejouer (admin)</button>`);
+    q('[data-copier]').onclick = async () => {
+      try { await navigator.clipboard.writeText(texte); dire2('Copié !'); }
+      catch (e) { const r = document.createRange(); r.selectNodeContents(q('[data-txt]')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } };
+    q('[data-acc]').onclick = accueil;
+    q('[data-rejouer]').onclick = () => { try { localStorage.removeItem(cle()); } catch (e) {} solo(); };
   }
-  window.GeoKiosk = {ouvrir, fermer() { clearInterval(minuteur); if (map) { map.remove(); map = null; } }};
+
+  // ───── duel ─────
+  const lienDuel = c => `https://strillo.fr/jouer.html?geo=${c}`;
+  async function ouvrirDuel(id) {
+    stop(); duel = {id, e: null};
+    try { duel.e = await rpc('geo_etat', {p_duel: id}); } catch (e) { dire2(e.message); return accueil(); }
+    route();
+  }
+  function route() {
+    const e = duel.e;
+    if (e.statut === 'fini') return finDuel();
+    if (e.statut === 'annule') return accueil();
+    if (e.mode === 'direct') return e.adv ? jouerManche() : salon();
+    return e.joues < e.n ? introDiffere() : attenteDiffere();
+  }
+  function barres(e, k) {
+    const b = (nom, pv, c) => `<div class="gk-pvb"><div class="n"><span>${esc(nom)}</span><b>${fmt(pv)}</b></div><div class="b"><i style="width:${pv / 60}%;background:${c}"></i></div></div>`;
+    return `<div class="gk-pvs">${b(e.moi ? e.moi.pseudo : 'Moi', e.pv[0], BLEU)}${b(e.adv ? e.adv.pseudo : '…', e.pv[1], ORANGE)}</div>`;
+  }
+  function partageDuel(e) {
+    const t = `Je te défie à GeoKiosk 🌍 : retrouve sur la carte les villes cachées dans les titres de presse. Duel ${e.mode === 'direct' ? 'en direct' : 'en différé'} 👉`;
+    return {t, lien: lienDuel(e.code)};
+  }
+  function blocInvit(e) {
+    const {t, lien} = partageDuel(e);
+    return `<div class="gk-code">${esc(e.code)}</div>
+      <a class="gk-b" style="display:block;text-align:center;background:#25D366;text-decoration:none" href="https://wa.me/?text=${encodeURIComponent(t + ' ' + lien)}" target="_blank" rel="noopener">Envoyer le lien sur WhatsApp</a>
+      <button class="gk-b bis" style="width:100%;margin-top:8px" data-cop>Copier le lien</button>
+      <button class="gk-b bis" style="width:100%;margin-top:8px" data-rs>Autres réseaux…</button>`;
+  }
+  function brancherInvit(e) {
+    const {t, lien} = partageDuel(e);
+    const c = q('[data-cop]'); if (c) c.onclick = async () => { try { await navigator.clipboard.writeText(t + ' ' + lien); dire2('Lien copié.'); } catch (x) { dire2(lien); } };
+    const r = q('[data-rs]'); if (r) r.onclick = () => window.partager ? partager(t, lien, 'Défi GeoKiosk') : dire2(lien);
+  }
+  function salon() {
+    const e = duel.e;
+    page(entete('DUEL · EN DIRECT') + (e.hasard
+      ? `<h1><span class="gk-pouls"></span>On cherche…</h1><p style="color:#9AA6BF">Un adversaire au hasard. Si personne n'arrive dans la minute, ton défi reste ouvert tant que tu restes ici. Tu peux aussi lancer un duel en différé.</p>`
+      : `<h1>Ton défi est prêt</h1><p style="color:#9AA6BF">Envoie le lien : la partie démarre dès que ton ami l'ouvre. Garde cet écran ouvert.</p>${blocInvit(e)}`)
+      + `<p style="margin-top:16px"><span class="gk-pouls"></span>En attente de ton adversaire…</p>
+      <button class="gk-b bis" style="width:100%;margin-top:10px" data-ann>Annuler le défi</button>`);
+    brancherInvit(e);
+    q('[data-ann]').onclick = async () => { stop(); try { await rpc('geo_annuler', {p_duel: duel.id}); } catch (x) {} accueil(); };
+    sondage = setInterval(async () => {
+      try { duel.e = await rpc('geo_etat', {p_duel: duel.id}); } catch (x) { return; }
+      if (duel.e.adv || duel.e.statut !== 'attente') { stop(); trouve(); }
+    }, 2000);
+  }
+  function trouve() {
+    const e = duel.e;
+    page(entete('DUEL') + `<h1 style="text-align:center">⚔️</h1><h1 style="text-align:center;margin-top:0">${esc(e.moi.pseudo)} <i>vs</i> ${esc(e.adv.pseudo)}</h1>
+      <p style="text-align:center;color:#9AA6BF">6 000 points de vie chacun · ${esc(PERIODES[e.periode])}</p><p class="gk-gros" style="text-align:center" data-dec>3</p>`);
+    let n = 3; sondage = setInterval(() => { n--; const d = q('[data-dec]'); if (d) d.textContent = n; if (n <= 0) { stop(); jouerManche(); } }, 1000);
+  }
+  function introDiffere() {
+    const e = duel.e;
+    page(entete('DUEL · EN DIFFÉRÉ') + `<h1>${e.adv ? `Toi <i>vs</i> ${esc(e.adv.pseudo)}` : e.hasard ? 'Défi <i>ouvert</i>' : 'Ton <i>défi</i>'}</h1>
+      <p style="color:#9AA6BF">${e.n} titres · ${esc(PERIODES[e.periode])} · 60 s par titre. ${e.joues ? `Tu en as joué ${e.joues}.` : ''}
+      ${e.adv ? (e.adv_joues ? `${esc(e.adv.pseudo)} a déjà joué ${e.adv_joues} titre${e.adv_joues > 1 ? 's' : ''} : tu verras son épingle après chaque réponse.` : `${esc(e.adv.pseudo)} jouera quand il voudra.`) : e.hasard ? 'Le premier joueur qui cherche un adversaire au hasard jouera les mêmes titres.' : 'Joue tes titres, puis envoie le lien : ton ami jouera les mêmes.'}</p>
+      ${e.adv ? barres(e) : ''}
+      <button class="gk-b lime" style="width:100%;margin-top:16px" data-go>${e.joues ? 'Reprendre' : 'Jouer mes titres'}</button>
+      ${!e.adv && !e.hasard ? `<p class="gk-k" style="margin-top:20px">OU ENVOIE LE LIEN D'ABORD</p>${blocInvit(e)}` : ''}`);
+    brancherInvit(e);
+    q('[data-go]').onclick = jouerManche;
+  }
+  function attenteDiffere() {
+    const e = duel.e;
+    page(entete('DUEL · EN DIFFÉRÉ') + `<h1>Tes titres sont <i>joués</i></h1>
+      <p style="color:#9AA6BF">${e.adv ? `${esc(e.adv.pseudo)} en a joué ${e.adv_joues} sur ${e.n}. Tu recevras une notification à la fin.` : e.hasard ? 'Ton défi attend un adversaire au hasard.' : 'Envoie le lien : ton ami jouera les mêmes titres.'}</p>
+      ${e.adv ? barres(e) : ''}${listeManches(e)}
+      ${!e.adv && !e.hasard ? blocInvit(e) : ''}
+      <button class="gk-b bis" style="width:100%;margin-top:10px" data-maj>Actualiser</button>
+      <button class="gk-b bis" style="width:100%;margin-top:8px" data-acc>Retour à GeoKiosk</button>`);
+    brancherInvit(e);
+    q('[data-maj]').onclick = () => ouvrirDuel(duel.id); q('[data-acc]').onclick = accueil;
+  }
+  function listeManches(e) {
+    if (!e.manches.length) return '';
+    return `<div class="gk-bloc">${e.manches.map(m => `<div class="gk-ligne"><span>${carre(m.moi.pts)} <b>${esc(m.lieu)}</b> <span style="color:#9AA6BF">${esc(m.pays)}</span>
+      ${m.url ? `<a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.source)} ↗</a>` : ''}</span>
+      <span style="text-align:right;white-space:nowrap">Toi <b>${fmt(m.moi.pts)}</b>${m.adv ? `<br><span style="color:#9AA6BF">${esc(e.adv.pseudo)} ${fmt(m.adv.pts)}</span>` : ''}</span></div>`).join('')}</div>`;
+  }
+  async function jouerManche() {
+    stop();
+    let m; try { m = await rpc('geo_manche', {p_duel: duel.id}); } catch (x) { dire2(x.message); return accueil(); }
+    if (!m) { try { duel.e = await rpc('geo_etat', {p_duel: duel.id}); } catch (x) {} return duel.e.statut === 'fini' ? finDuel() : duel.e.mode === 'direct' ? attendreManche() : attenteDiffere(); }
+    if (!map || !q('[data-map]')) { await ecranCarte('<button class="gk-b" data-val disabled>Valider</button>'); q('[data-val]').onclick = () => validerDuel(); }
+    etat = {k: m.k, n: m.n, pose: null, valide: false, reste: m.reste, mult: Number(m.mult), flash: false};
+    nouvelleManche();
+    const e = duel.e;
+    q('[data-prog]').innerHTML = Array.from({length: e.mode === 'direct' ? Math.max(5, m.k) : m.n}, (_, i) => `<i class="${i < m.k - 1 ? 'f' : i === m.k - 1 ? 'c' : ''}"></i>`).join('');
+    q('[data-et]').textContent = `TITRE ${m.k}${e.mode === 'differe' ? ' / ' + m.n : ''}`;
+    q('[data-sc]').textContent = etat.mult > 1 ? `dégâts × ${String(etat.mult).replace('.', ',')}` : '⚔️ duel'; q('[data-sc]').hidden = false;
+    q('[data-pvs]').innerHTML = e.adv ? barres(e) : '';
+    q('[data-titre]').innerHTML = cache(m.masque); q('[data-pistes]').innerHTML = '';
+    document.documentElement.style.setProperty('--gk-haut', Math.round(q('.gk-tete').getBoundingClientRect().bottom) + 'px');
+    lancerChrono(() => validerDuel());
+    if (e.mode === 'direct') sondage = setInterval(async () => {       // l'adversaire a-t-il répondu ? (il ne reste alors que 15 s)
+      if (etat.valide) return;
+      try { const x = await rpc('geo_etat', {p_duel: duel.id}); duel.e = x;
+        if (x.courante && x.courante.k === etat.k && x.courante.adv_repondu && !etat.flash) {
+          etat.flash = true; etat.reste = Math.min(etat.reste, x.courante.reste); chrono();
+          q('.gk-carte').insertAdjacentHTML('afterend', `<div class="gk-flash">⚡ ${esc(x.adv.pseudo)} a répondu · plus que ${etat.reste} s</div>`); }
+        if (x.statut === 'fini' || (x.courante && x.courante.k > etat.k)) validerDuel();
+      } catch (err) {} }, 1500);
+  }
+  async function validerDuel() {
+    if (!etat || etat.valide) return; etat.valide = true; stop();
+    q('[data-val]').disabled = true; const f = q('.gk-flash'); f && f.remove();
+    try { duel.e = await rpc('geo_repondre', {p_duel: duel.id, p_k: etat.k, p_lat: etat.pose ? etat.pose.lat : null, p_lon: etat.pose ? etat.pose.lon : null}); }
+    catch (x) { dire2(x.message); try { duel.e = await rpc('geo_etat', {p_duel: duel.id}); } catch (y) { return accueil(); } }
+    resultatManche(true);
+  }
+  function resultatManche(premier) {
+    const e = duel.e, m = e.manches.find(x => x.k === etat.k); if (!m) return jouerManche();
+    if (premier) { q('[data-titre]').innerHTML = cache(m.masque, m.lieu); montrer(m, m.lieu, m.moi, m.adv); if (m.moi.pts >= 4500) confettis(); }
+    else if (m.adv) montrer(m, m.lieu, m.moi, m.adv);
+    q('[data-pvs]').innerHTML = e.adv ? barres(e) : '';
+    const adv = e.adv ? e.adv.pseudo : 'ton adversaire';
+    let ligneAdv;
+    if (m.adv) { const ecart = Math.round(Math.abs(m.moi.pts - m.adv.pts) * m.mult);
+      ligneAdv = `<div class="gk-vs"><span style="color:${ORANGE}">● ${esc(adv)}</span><span>${m.adv.dist == null ? 'pas d’épingle' : fmt(m.adv.dist) + ' km'} · <b>${fmt(m.adv.pts)}</b></span></div>
+        <p style="margin:6px 0 0;font:800 15px var(--texte)">${ecart === 0 ? 'Égalité sur ce titre : personne ne perd de points de vie.' : m.moi.pts > m.adv.pts ? `💥 ${esc(adv)} perd ${fmt(ecart)} points de vie` : `💔 Tu perds ${fmt(ecart)} points de vie`}</p>`; }
+    else ligneAdv = e.mode === 'direct' ? `<p style="margin:6px 0 0;color:var(--gris)"><span class="gk-pouls"></span>${esc(adv)} n'a pas encore répondu…</p>` : `<p style="margin:6px 0 0;color:var(--gris)">${esc(adv)} n'a pas encore joué ce titre.</p>`;
+    const fini = e.statut === 'fini', dernierDiff = e.mode === 'differe' && e.joues >= e.n;
+    const suite = e.mode === 'direct' && !m.regle ? '' : `<button class="gk-b ${fini || dernierDiff ? 'lime' : ''}" data-suiv style="width:100%">${fini ? 'Voir le résultat 🏁' : dernierDiff ? 'Terminer' : e.mode === 'direct' ? 'Titre suivant → <span data-dec></span>' : 'Titre suivant →'}</button>`;
+    const html = `<div class="gk-vs"><span style="color:${BLEU}">● Toi</span><span>${m.moi.dist == null ? 'pas d’épingle' : fmt(m.moi.dist) + ' km'} · <b>${fmt(m.moi.pts)}</b></span></div>${ligneAdv}
+      <div class="gk-art"><div class="gk-titre">${esc(m.titre)}</div><a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.source)} · lire l'article ↗</a></div>
+      <p class="gk-src" style="margin:0 0 12px">${esc(m.lieu)}, ${esc(m.pays)}${m.pop ? ' · ' + fmt(Math.round(m.pop / 1000) * 1000) + ' habitants' : ''}</p>${suite}`;
+    const v = premier ? ouvrirVolet(html, m.moi.lat != null ? 1300 : 900) : (q('[data-volet]').innerHTML = html, q('[data-volet]'));
+    const b = v.querySelector('[data-suiv]');
+    if (b) { b.onclick = () => { stop(); fini ? finDuel() : dernierDiff ? attenteDiffere() : jouerManche(); };
+      if (e.mode === 'direct' && !fini) { let n = 8; const d = () => { const z = v.querySelector('[data-dec]'); if (z) z.textContent = `(${n})`; };
+        d(); minuteur = setInterval(() => { n--; d(); if (n <= 0) { stop(); jouerManche(); } }, 1000); } }
+    if (e.mode === 'direct' && !m.regle) sondage = setInterval(async () => {      // attendre la réponse de l'adversaire (15 s au plus)
+      try { duel.e = await rpc('geo_etat', {p_duel: duel.id}); const x = duel.e.manches.find(y => y.k === etat.k);
+        if (x && x.regle) { stop(); resultatManche(false); } } catch (err) {} }, 1500);
+  }
+  function attendreManche() {   // direct : déjà répondu (après une reprise), on attend l'adversaire
+    page(entete('DUEL · EN DIRECT') + `<h1><span class="gk-pouls"></span>Patience…</h1><p style="color:#9AA6BF">${esc(duel.e.adv ? duel.e.adv.pseudo : 'Ton adversaire')} termine le titre en cours.</p>${barres(duel.e)}`);
+    sondage = setInterval(async () => { try { duel.e = await rpc('geo_etat', {p_duel: duel.id}); } catch (x) { return; }
+      if (duel.e.statut === 'fini') { stop(); finDuel(); } else if (duel.e.courante && !duel.e.courante.repondu) { stop(); jouerManche(); } }, 2000);
+  }
+  function finDuel() {
+    const e = duel.e, g = e.gagnant;
+    const gr = e.manches.map(m => carre(m.moi.pts)).join('');
+    const texte = `GeoKiosk · duel 🌍\n${e.moi.pseudo} ${gr}\n${g === 'moi' ? '🏆 Victoire' : g === 'adv' ? 'Défaite' : 'Égalité'} contre ${e.adv ? e.adv.pseudo : '?'} · ${fmt(e.pv[0])} PV à ${fmt(e.pv[1])}`;
+    page(entete('DUEL TERMINÉ') + `<h1 style="text-align:center;font-size:44px">${g === 'moi' ? '🏆 <i>Victoire</i>' : g === 'adv' ? 'Défaite' : 'Égalité'}</h1>
+      <p style="text-align:center;color:#9AA6BF;margin:0">contre ${esc(e.adv ? e.adv.pseudo : '?')} · ${e.manches.length} titre${e.manches.length > 1 ? 's' : ''} · ${esc(PERIODES[e.periode])}</p>
+      ${barres(e)}${listeManches(e)}
+      <p class="gk-k">À PARTAGER</p><div class="gk-partage" data-txt>${esc(texte)}</div>
+      <button class="gk-b lime" style="width:100%" data-copier>📋 Copier</button>
+      <button class="gk-b bis" style="width:100%;margin-top:8px" data-acc>⚔️ Nouveau duel</button>`);
+    if (g === 'moi') confettis();
+    q('[data-copier]').onclick = async () => { try { await navigator.clipboard.writeText(texte); dire2('Copié !'); } catch (x) { dire2('Copie impossible : sélectionne le texte.'); } };
+    q('[data-acc]').onclick = accueil;
+  }
+  window.GeoKiosk = {ouvrir, fermer() { finCarte(); }};
 })();

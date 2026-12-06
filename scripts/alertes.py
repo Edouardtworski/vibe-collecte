@@ -238,6 +238,15 @@ def main():
                      {"type": "lg_envoye"}, prefer="return=minimal")
     except Exception as e:
         print("Ligues en échec :", e)
+    try:                                   # GeoKiosk : défi reçu, duel en différé terminé (geokiosk.sql, 6/12) : message écrit en base
+        geo = sb.appel("GET", "/rest/v1/notifications?select=id,joueur,titre,texte&type=eq.geo&limit=200") or []
+        for n in geo:
+            messages.append((n["joueur"], n["titre"], "🌍 GeoKiosk", n["texte"], "geo-" + str(n["id"]), "geo", "_deja"))
+        if geo:
+            sb.appel("PATCH", "/rest/v1/notifications?id=in.(" + ",".join(str(n["id"]) for n in geo) + ")",
+                     {"type": "geo_envoye"}, prefer="return=minimal")
+    except Exception as e:
+        print("GeoKiosk en échec :", e)
     try:
         messages += premiers_pas(sb)
     except Exception as e:

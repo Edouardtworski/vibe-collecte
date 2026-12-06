@@ -31,7 +31,7 @@ from revue import rang                            # noqa: E402
 from lieux import FRANCAIS                        # noqa: E402
 
 PUBLIE = "https://strillo.fr/geokiosk.json"
-VERSION = 5          # changer ce numéro refait la partie du jour au passage suivant (après une correction des règles)
+VERSION = 6          # changer ce numéro refait la partie du jour au passage suivant (après une correction des règles)
 GEO = "https://download.geonames.org/export/dump/"
 CONTINENTS = {"EU": "Europe", "AS": "Asie", "AF": "Afrique", "NA": "Amérique du Nord", "SA": "Amérique du Sud",
               "OC": "Océanie", "AN": "Antarctique"}
@@ -39,7 +39,7 @@ CONTINENTS = {"EU": "Europe", "AS": "Asie", "AF": "Afrique", "NA": "Amérique du
 EXCLURE = {norm(x) for x in "Tours;Sens;Orange;Aire;Bar;Gap;Victoria;Nancy;Laval;Agen;Saint-Denis;Saint-Paul;"
                             "Saint-Pierre;Cambridge;Hamilton;Columbia;Lincoln;Vienne;Valence;Détroit;Vin;Sale;Male;Split;Mobile;Bath;"
                             "Reading;Nation;Marina;Medina;Mesa;Gold Coast;Phoenix;Victoria;Santa;Bello".split(";")}   # Vienne, Valence : ville française ou étrangère ?
-FR_MAX, PAR_JOUR, SITES_MIN = 2, 6, 3
+FR_MAX, PAR_JOUR, SITES_MIN, RESERVE_MAX = 2, 5, 3, 40
 ARTICLES = {"le", "la", "les", "l", "a", "au", "aux", "de", "du", "des", "en", "a", "grand", "greater", "nord", "sud", "est", "ouest"}
 # en plus des mots de drame et de justice de decouverte.py : guerre, frappes, maladies (un jeu reste un jeu)
 DRAME_GEO = [" " + x + " " for x in ("frappent attaque attaques tues tuees blesse blesses blessee blessees execution execute fusille frappe frappes "
@@ -61,12 +61,12 @@ def lire_publie():
         return None
 
 
-def lire_titres(sb, depuis):
+def lire_titres(sb, depuis, avec_lot=False):
     out, dernier = [], 0                          # lecture par « id suivant », jamais par décalage
     while True:
-        page = sb.appel("GET", f"/rest/v1/presse?select=id,source,titre,url&titre=not.is.null&lot=gt.{iso(depuis)}"
+        page = sb.appel("GET", f"/rest/v1/presse?select=id,lot,source,titre,url&titre=not.is.null&lot=gt.{iso(depuis)}"
                                f"&order=id&limit=1000&id=gt.{dernier}") or []
-        out += [(x["source"], x["titre"], x.get("url") or "") for x in page]
+        out += [((x["lot"],) if avec_lot else ()) + (x["source"], x["titre"], x.get("url") or "") for x in page]
         if len(page) < 1000:
             return out
         dernier = page[-1]["id"]
@@ -152,14 +152,16 @@ def propre(t):
     return re.sub(r"\s+[-|–—]\s+[^-|–—]{2,40}$", "", (t or "").strip())
 
 
-def fabriquer(sb, jour):
+def referentiels():
     from babel import Locale
-    pays_fr = Locale("fr").territories
     with urllib.request.urlopen(GEO + "countryInfo.txt", timeout=120) as r:
         continent = {c[0]: c[8] for c in (l.split("\t") for l in r.read().decode().splitlines() if not l.startswith("#")) if len(c) > 8}
-    index = villes()
-    titres = lire_titres(sb, datetime.now(timezone.utc) - timedelta(hours=24))
-    print(f"{len(index)} noms de villes, {len(titres)} titres en 24 h")
+    return villes(), Locale("fr").territories, continent
+
+
+def analyser(titres, ref):
+    """Titres → villes citées, classées par nombre de sites : [{v, sites, titres}]."""
+    index, pays_fr, _ = ref
     par_ville, vus = defaultdict(lambda: {"sites": set(), "titres": []}), set()
     for source, titre, url in titres:
         t = propre(titre)
@@ -181,19 +183,45 @@ def fabriquer(sb, jour):
             e["v"] = v; e["sites"].add(source)
             e["titres"].append({"titre": t, "masque": masquer(t, cache), "source": source, "url": url, "rang": rang(source),
                                 "nom": t[a:b], "seul": len(ids) == 1 and len(cache) <= 2})
-    classe = sorted(par_ville.values(), key=lambda e: -len(e["sites"]))
+    return sorted(par_ville.values(), key=lambda e: -len(e["sites"]))
 
-    def fiche(e, titre):
-        v = e["v"]
-        return {"lieu": titre["nom"], "pays": pays_fr.get(v["cc"], v["cc"]),
-                "continent": CONTINENTS.get(continent.get(v["cc"], ""), ""), "lat": v["lat"], "lon": v["lon"], "pop": v["pop"],
-                "titre": titre["titre"], "masque": titre["masque"], "source": titre["source"], "url": titre["url"],
-                "sites": len(e["sites"])}
 
-    def meilleur(e):
-        ok = [t for t in e["titres"] if t["seul"]] or e["titres"]
-        return min(ok, key=lambda t: (t["rang"], abs(len(t["titre"]) - 95)))
+def fiche(e, titre, ref):
+    _, pays_fr, continent = ref
+    v = e["v"]
+    return {"lieu": titre["nom"], "pays": pays_fr.get(v["cc"], v["cc"]), "cc": v["cc"],
+            "continent": CONTINENTS.get(continent.get(v["cc"], ""), ""), "lat": v["lat"], "lon": v["lon"], "pop": v["pop"],
+            "titre": titre["titre"], "masque": titre["masque"], "source": titre["source"], "url": titre["url"],
+            "sites": len(e["sites"])}
 
+
+def meilleur(e):
+    ok = [t for t in e["titres"] if t["seul"]] or e["titres"]
+    return min(ok, key=lambda t: (t["rang"], abs(len(t["titre"]) - 95)))
+
+
+def reserve(classe, ref, jour):
+    """Lieux du jour pour les duels (table geo_lieux) : chaque ville citée par ≥ 2 sites, son meilleur titre, 40 au plus."""
+    out = []
+    for e in classe:
+        if len(e["sites"]) < 2 or len(out) >= RESERVE_MAX:
+            break
+        f = fiche(e, meilleur(e), ref)
+        f["jour"] = jour
+        out.append(f)
+    return out
+
+
+def envoyer_reserve(sb, lignes):
+    for i in range(0, len(lignes), 500):
+        sb.appel("POST", "/rest/v1/geo_lieux?on_conflict=jour,lieu,titre", lignes[i:i + 500],
+                 prefer="resolution=ignore-duplicates,return=minimal")
+
+
+def fabriquer(sb, jour, ref):
+    titres = lire_titres(sb, datetime.now(timezone.utc) - timedelta(hours=24))
+    print(f"{len(ref[0])} noms de villes, {len(titres)} titres en 24 h")
+    classe = analyser(titres, ref)
     etapes, pays_pris, fr = [], set(), 0
     for mini in (SITES_MIN, 2):
         for e in classe:
@@ -217,14 +245,61 @@ def fabriquer(sb, jour):
             if t["source"] not in srcs:
                 un.append(t); srcs.add(t["source"])
         if len(un) >= 3:
-            mystere = fiche(e, un[2])
+            mystere = fiche(e, un[2], ref)
             mystere["pistes"] = [{k: t[k] for k in ("titre", "masque", "source", "url")} for t in un[:3]]
             break
-    return {"v": VERSION, "jour": jour, "cree": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            "etapes": [fiche(e, meilleur(e)) for _, e in etapes], "mystere": mystere}
+    partie = {"v": VERSION, "jour": jour, "cree": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+              "etapes": [fiche(e, meilleur(e), ref) for _, e in etapes], "mystere": mystere}
+    return partie, reserve(classe, ref, jour)
+
+
+def remplir_archive(sb, dossier, ref):
+    """Réserve des duels sur un an : un fichier titres-AAAA-MM-JJ.tsv.gz par jour (releases « archive » et « donnees »)."""
+    import glob
+    import gzip
+    from sources import exclu, etranger
+    fichiers = {}
+    for d in dossier.split(","):
+        for c in glob.glob(os.path.join(d, "titres-*.tsv.gz")):
+            fichiers[os.path.basename(c)] = c
+    total = 0
+    for nom in sorted(fichiers):
+        jour = nom[7:17]
+        titres = []
+        with gzip.open(fichiers[nom], "rt", encoding="utf-8", errors="replace") as f:
+            for l in f:
+                c = l.rstrip("\n").split("\t")
+                if len(c) >= 4 and c[3] and not exclu(c[1]) and not etranger(c[1]):
+                    titres.append((c[1], c[3], c[2]))
+        lignes = reserve(analyser(titres, ref), ref, jour)
+        envoyer_reserve(sb, lignes)
+        total += len(lignes)
+        print(f"{jour} : {len(titres)} titres, {len(lignes)} lieux")
+    print(f"Réserve : {total} lieux envoyés")
+
+
+def remplir_presse(sb, jours, ref):
+    """Réserve des derniers jours depuis la table presse (titres gardés 7 jours)."""
+    tous = lire_titres(sb, datetime.now(timezone.utc) - timedelta(days=jours), avec_lot=True)
+    par_jour = defaultdict(list)
+    for lot, source, titre, url in tous:
+        j = datetime.fromisoformat(lot.replace("Z", "+00:00")).astimezone(ZoneInfo("Europe/Paris")).strftime("%Y-%m-%d")
+        par_jour[j].append((source, titre, url))
+    for j in sorted(par_jour):
+        lignes = reserve(analyser(par_jour[j], ref), ref, j)
+        envoyer_reserve(sb, lignes)
+        print(f"{j} : {len(par_jour[j])} titres, {len(lignes)} lieux")
 
 
 def main():
+    if len(sys.argv) > 2 and sys.argv[1] in ("archive", "presse"):      # remplissage de la réserve des duels (geokiosk-reserve.yml)
+        sb = Supabase(os.environ["SUPABASE_URL"], os.environ["SUPABASE_SERVICE_KEY"])
+        ref = referentiels()
+        if sys.argv[1] == "archive":
+            remplir_archive(sb, sys.argv[2], ref)
+        else:
+            remplir_presse(sb, int(sys.argv[2]), ref)
+        return
     sortie = sys.argv[1] if len(sys.argv) > 1 else "geokiosk.json"
     jour = jour_paris()
     ancien = lire_publie()
@@ -241,13 +316,18 @@ def main():
             json.dump(ancien, open(sortie, "w"), ensure_ascii=False)
         return
     try:
-        partie = fabriquer(Supabase(url, cle), jour)
+        sb = Supabase(url, cle)
+        partie, lieux_jour = fabriquer(sb, jour, referentiels())
     except Exception as e:
         print("Erreur :", e)
         if ancien:
             json.dump(ancien, open(sortie, "w"), ensure_ascii=False)
         raise
     json.dump(partie, open(sortie, "w"), ensure_ascii=False)
+    try:                                           # réserve des duels (geokiosk.sql)
+        envoyer_reserve(sb, lieux_jour); print(f"Réserve des duels : {len(lieux_jour)} lieux")
+    except Exception as e:
+        print("Réserve des duels en échec :", e)
     for x in partie["etapes"]:
         print(f"· {x['lieu']} ({x['pays']}, {x['sites']} sites) — {x['masque']}")
     if partie["mystere"]:

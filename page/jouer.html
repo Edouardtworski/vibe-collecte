@@ -1227,7 +1227,7 @@ body.sans-chat .z-chat-c,body.sans-chat .cote-g{display:none!important}
     <a href="#calcul" class="bloc" style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px"><i class="i" aria-hidden="true">?</i>Comment sont calculés les cours ?<span style="margin-left:auto;color:var(--violet)">→</span></a>
     <a href="#" id="k-revoir" class="bloc" style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px"><i class="i" aria-hidden="true">▶</i>Revoir la présentation du jeu<span style="margin-left:auto;color:var(--violet)">→</span></a>
     <a href="#" id="k-demo" class="bloc admin-seul" hidden style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px"><i class="i" aria-hidden="true">🔄</i>Revivre le parcours d'un nouvel inscrit (admin)<span style="margin-left:auto;color:var(--violet)">→</span></a>
-    <a href="#geo" id="k-geo" class="bloc admin-seul" hidden style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px"><i class="i" aria-hidden="true">🌍</i>GeoKiosk : où se passe l'actu ? (essai admin)<span style="margin-left:auto;color:var(--violet)">→</span></a>
+    <a href="#geo" id="k-geo" class="bloc admin-seul" hidden style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px"><i class="i" aria-hidden="true">🌍</i>GeoKiosk : où se passe l'actu ? (essai)<span style="margin-left:auto;color:var(--violet)">→</span></a>
     <div class="bloc">
       <h3>LES RÈGLES EN BREF</h3>
       <ul class="regles" style="padding-left:18px;margin:0">
@@ -2738,6 +2738,7 @@ async function chargerLigues() {
   if (ecranCourant() === 'ligue') { if (lVue === 'ligues') vMesLigues(); else if (liguesOk() && (lVue === 'general' || lVue === 'direct')) vLigue(); }
   let code = null; try { code = sessionStorage.getItem('strillo-ligue-code'); } catch (e) {}
   if (code) { try { sessionStorage.removeItem('strillo-ligue-code'); } catch (e) {} rejoindreLigue(code); }
+  try { if (sessionStorage.getItem('strillo-geo-code') && ecranCourant() !== 'geo') aller('geo'); } catch (e) {}   // défi GeoKiosk reçu par lien (6/12)
 }
 function majCarteLigues() {
   const z = $('m-ligues'); if (!z) return;
@@ -4050,16 +4051,21 @@ $('k-photo').onchange = async () => {
 $('k-sans-photo').onclick = async () => { const r = await sb.rpc('maj_profil', {p_avatar: ''}); if (r.error) return dire(r.error.message); await charger(); };
 
 // ───── GeoKiosk (6/12, essai admin) : jeu de géographie par les titres de presse, code dans geokiosk.js ─────
+// 6/12 au soir : duels 1 contre 1 ; un joueur invité par lien (?geo=CODE) ou déjà entré dans un duel y a accès aussi (geo_acces)
+let geoOk = null;
+try { const q = new URLSearchParams(location.search).get('geo'); if (q) { sessionStorage.setItem('strillo-geo-code', q); history.replaceState(null, '', location.pathname + '#geo'); } } catch (e) {}
+async function geoAcces() { if (geoOk === null) { const r = await sb.rpc('geo_acces'); geoOk = !r.error && !!r.data; } return geoOk; }
 async function vGeo() {
-  if (!moi.admin) return aller('compte');
-  if (!afficher.entree) return;                       // pas redessiné à chaque mise à jour des cours
+  if (!moi || !afficher.entree) return;                       // pas redessiné à chaque mise à jour des cours
+  let code = null; try { code = sessionStorage.getItem('strillo-geo-code'); sessionStorage.removeItem('strillo-geo-code'); } catch (e) {}
+  if (!moi.admin && !code && !(await geoAcces())) return aller('compte');
   if (!window.GeoKiosk) await new Promise(ok => { const s = document.createElement('script'); s.src = 'geokiosk.js?v=' + Date.now(); s.onload = ok; s.onerror = ok; document.head.appendChild(s); });
-  if (window.GeoKiosk) GeoKiosk.ouvrir($('e-geo')); else dire('GeoKiosk ne se charge pas, réessaie.');
+  if (window.GeoKiosk) GeoKiosk.ouvrir($('e-geo'), {code}); else dire('GeoKiosk ne se charge pas, réessaie.');
 }
 
 // ───── 11 · Mon compte ─────
 async function vCompte() {
-  $('k-admin').hidden = !moi.admin; $('k-demo').hidden = !moi.admin; $('k-geo').hidden = !moi.admin;
+  $('k-admin').hidden = !moi.admin; $('k-demo').hidden = !moi.admin; $('k-geo').hidden = !moi.admin; if (!moi.admin) geoAcces().then(ok => { $('k-geo').hidden = !ok; });
   $('k-masque').checked = !!moi.masque;
   sb.rpc('mes_badges', {j: null}).then(r => { if (!r.error) $('k-badges').innerHTML = grilleBadges(r.data); });
   majNotif();
