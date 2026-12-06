@@ -31,7 +31,7 @@ from revue import rang                            # noqa: E402
 from lieux import FRANCAIS                        # noqa: E402
 
 PUBLIE = "https://strillo.fr/geokiosk.json"
-VERSION = 4          # changer ce numéro refait la partie du jour au passage suivant (après une correction des règles)
+VERSION = 5          # changer ce numéro refait la partie du jour au passage suivant (après une correction des règles)
 GEO = "https://download.geonames.org/export/dump/"
 CONTINENTS = {"EU": "Europe", "AS": "Asie", "AF": "Afrique", "NA": "Amérique du Nord", "SA": "Amérique du Sud",
               "OC": "Océanie", "AN": "Antarctique"}
@@ -87,9 +87,9 @@ def villes():
         v = {"id": c[0], "nom": c[1], "lat": round(float(c[4]), 4), "lon": round(float(c[5]), 4), "cc": cc, "pop": pop}
         for n in {norm(c[1]), norm(c[2])}:
             cand[n].append((v, True))
-        if pop >= 300000:                          # autres noms : seulement les noms français écrits à la main (Londres, Pékin)
-            for a in c[3].split(","):
-                if norm(a) in NOMS_FR:
+        if pop >= 300000:                          # autres noms : les noms français écrits à la main (Londres, Pékin)
+            for a in c[3].split(","):                # et, pour les villes ≥ 1 million, les autres noms d'au moins 5 lettres (Riyad)
+                if norm(a) in NOMS_FR or (pop >= 1000000 and len(norm(a).strip()) >= 5 and all(ord(ch) < 0x250 for ch in a)):
                     cand[norm(a)].append((v, False))
     index = {}
     for n, liste in cand.items():
@@ -208,13 +208,13 @@ def fabriquer(sb, jour):
                 continue
             pays_pris.add(v["cc"]); etapes.append((v, e))
     mystere = None
-    for e in classe:
+    for e in [x for x in classe if x["v"]["cc"] != "FR"] + [x for x in classe if x["v"]["cc"] == "FR"]:   # l'étranger d'abord
         v = e["v"]
-        if v["id"] in {x["id"] for x, _ in etapes} or v["cc"] == "FR":
+        if v["id"] in {x["id"] for x, _ in etapes}:
             continue
         un, srcs = [], set()
-        for t in sorted(e["titres"], key=lambda t: (-t["rang"], -len(t["titre"]))):
-            if t["source"] not in srcs and t["seul"]:
+        for t in sorted(e["titres"], key=lambda t: (not t["seul"], -t["rang"], -len(t["titre"]))):
+            if t["source"] not in srcs:
                 un.append(t); srcs.add(t["source"])
         if len(un) >= 3:
             mystere = fiche(e, un[2])
