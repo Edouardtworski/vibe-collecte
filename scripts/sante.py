@@ -104,14 +104,17 @@ def main():
         if not sb.appel("GET", f"/rest/v1/sante?select=id&source=eq.base&le=gt.{hier}&limit=1"):
             etat = sb.appel("POST", "/rest/v1/rpc/etat_base", {}) or {}
             taille = int(etat.get("taille") or 0)
-            vieux = sb.appel("GET", "/rest/v1/sante?select=le,donnees&source=eq.base&order=le.asc&limit=1") or []
+            # 7/12 : croissance = médiane des croissances jour après jour (14 jours), pour qu'un gros ajout ponctuel
+            # (ex. courbes Google du 6/12, +65 Mo d'un coup) ne fasse pas croire que la base sera pleine demain
+            vieux = sb.appel("GET", "/rest/v1/sante?select=le,donnees&source=eq.base&order=le.asc&limit=20") or []
+            points = [(age_min_val(v["le"]) / 1440, int(v["donnees"].get("taille") or 0)) for v in vieux if (v["donnees"] or {}).get("taille")]
+            points.append((0.0, taille))
+            rythmes = sorted((b[1] - a[1]) / (a[0] - b[0]) for a, b in zip(points, points[1:]) if a[0] - b[0] >= 0.5)
             par_jour = jours = None
-            if vieux:
-                j = age_min_val(vieux[0]["le"]) / 1440
-                if j >= 1:
-                    par_jour = (taille - int(vieux[0]["donnees"].get("taille") or taille)) / j
-                    if par_jour > 0:
-                        jours = round((450 * 1024 * 1024 - taille) / par_jour)
+            if rythmes:
+                par_jour = rythmes[len(rythmes) // 2] if len(rythmes) % 2 else (rythmes[len(rythmes) // 2 - 1] + rythmes[len(rythmes) // 2]) / 2
+                if par_jour > 0:
+                    jours = round((450 * 1024 * 1024 - taille) / par_jour)
             d = {"taille": taille, "tables": etat.get("tables"), "lente": round(lente, 2), "par_jour": par_jour, "jours": jours}
             sb.appel("POST", "/rest/v1/sante", {"source": "base", "donnees": d}, prefer="return=minimal")
             print(f"Base : {taille / 1048576:.0f} Mo, {('+%.1f Mo/jour' % (par_jour / 1048576)) if par_jour else 'croissance inconnue'}, "
@@ -126,6 +129,11 @@ def main():
     except Exception as e:
         print("état de la base illisible :", e)
 
+    envoyer_alertes(sb, alertes)
+
+
+def envoyer_alertes(sb, alertes):
+    """Envoie aux admins les alertes (cle, niveau, texte) pas déjà envoyées depuis 3 h (aussi utilisé par robot_matin.py)."""
     # pas deux fois la même alerte en 3 h
     recentes = sb.appel("GET", "/rest/v1/sante?select=donnees&source=eq.alerte&le=gt."
                         + datetime.fromtimestamp(datetime.now(timezone.utc).timestamp() - 3 * 3600, timezone.utc).isoformat().replace("+", "%2B")) or []

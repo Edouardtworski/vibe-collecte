@@ -4271,7 +4271,7 @@ function idVisiteur() {
     return v; } catch (e) { return null; }
 }
 function noterVisite(ecran) {
-  if (moi || !idVisiteur() || ecran <= (noterVisite.max || 0)) return;
+  if (moi || navigator.webdriver || !idVisiteur() || ecran <= (noterVisite.max || 0)) return;   // robots (dont le robot du matin) jamais comptés
   noterVisite.max = ecran;
   sb.rpc('noter_visiteur', {p_id: idVisiteur(), p_ecran: ecran}).then(() => {}, () => {});
 }

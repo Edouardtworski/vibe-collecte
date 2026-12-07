@@ -1,0 +1,29 @@
+name: STRILLO · Robot du matin (vérifie que le jeu s'affiche)
+
+on:
+  schedule:
+    - cron: "41 6 * * *"          # 7 h 41 à Paris (heure d'hiver), après la revue du matin
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: robot
+  cancel-in-progress: true
+
+jobs:
+  robot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installer un navigateur (Playwright, Chromium)
+        run: |
+          pip install --quiet playwright pywebpush
+          python3 -m playwright install --with-deps chromium
+      - name: Ouvrir le jeu comme un nouveau visiteur
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python3 scripts/robot_matin.py

@@ -15,7 +15,7 @@ concurrency:
 jobs:
   sauvegarde:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - name: Copier les tables des joueurs et les comptes
@@ -36,3 +36,13 @@ jobs:
           gh api repos/${{ github.repository }}/releases/tags/sauvegardes -q '.assets | sort_by(.name) | reverse | .[30:] | .[].id' | while read id; do
             gh api -X DELETE repos/${{ github.repository }}/releases/assets/$id; done
           ls -l "$f"
+      - name: Vérifier que la sauvegarde se relit (re-télécharger, déchiffrer, comparer à la base)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          f="sauvegarde-$(date -u +%F).json.gz.enc"
+          mkdir -p verif && gh release download sauvegardes -p "$f" -D verif --clobber
+          openssl enc -d -aes-256-cbc -pbkdf2 -in "verif/$f" -out verif/relue.json.gz -pass env:SUPABASE_SERVICE_KEY
+          python3 scripts/verifier_sauvegarde.py verif/relue.json.gz

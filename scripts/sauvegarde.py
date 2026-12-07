@@ -16,7 +16,12 @@ from datetime import datetime, timezone
 
 TABLES = ["joueurs", "positions", "ordres", "ordres_auto", "presences", "badges", "reactions", "messages",
           "signalements", "remarques", "suivis", "valeurs", "notifications", "abonnements_push", "evenements",
-          "liste_noire", "titres", "flashs"]
+          "liste_noire", "titres", "flashs",
+          # 7/12 : ajoutées (ligues, saisons, achats programmés, GeoKiosk, visiteurs, réglages de modération, clés des notifications)
+          "achats_prog", "saisons", "resultats", "ligues", "ligue_membres", "ligue_positions", "ligue_ordres", "ligue_messages",
+          "ligue_resultats", "ligue_cartes", "ligue_recaps", "ligue_trophees", "bonus_champion", "ligue_ordres_auto",
+          "ligue_achats_prog", "ligues_testeurs", "geo_duels", "geo_reponses", "geo_testeurs", "visiteurs",
+          "gros_mots", "lexique", "mots_drame", "rubriques", "cles_push"]
 
 
 def lire(url, cle, chemin):
@@ -58,6 +63,9 @@ def main():
         json.dump(out, f, ensure_ascii=False, default=str)
     if not out["tables"].get("joueurs"):
         sys.exit("Sauvegarde vide : table joueurs illisible.")
+    manquantes = [t for t in TABLES if t not in out["tables"]]
+    if manquantes:                         # 7/12 : une table illisible fait échouer la sauvegarde (e-mail d'échec de GitHub)
+        sys.exit("Tables non sauvegardées : " + ", ".join(manquantes))
 
 
 if __name__ == "__main__":
