@@ -1049,6 +1049,11 @@ body.sans-chat .z-chat-c,body.sans-chat .cote-g{display:none!important}
       <div id="t-pos"></div>
       <div id="t-pourquoi"></div>
       <p id="t-info" style="font-size:12px;color:var(--gris);padding:12px 4px 16px;line-height:1.5;margin:0"></p>
+      <div id="t-admin" hidden style="margin:0 0 16px;border:1px dashed var(--down);border-radius:14px;padding:12px">
+        <div style="font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--down);margin-bottom:8px">ADMIN · VISIBLE PAR TOI SEUL</div>
+        <button type="button" class="btn contour petit" id="t-retirer" style="color:var(--down);border-color:var(--down)">🗑️ Retirer ce mot du jeu…</button>
+        <div id="t-retrait" hidden></div>
+      </div>
     </div>
     <div class="pied">
       <button type="button" class="btn violet" id="t-acheter">Acheter</button>
@@ -2440,6 +2445,8 @@ async function vTitre() {
   const c = cotes.find(x => x.titre === sel); if (!c) return;
   const p = porte.find(x => x.titre === sel);
   sb.rpc('noter', {p_type: 'fiche', p_titre: c.titre});
+  $('t-admin').hidden = !(moi && moi.admin);
+  if (vTitre.dernier !== c.titre) { vTitre.dernier = c.titre; $('t-retrait').hidden = true; $('t-retrait').innerHTML = ''; $('t-retirer').hidden = false; }
   $('t-nom-t').textContent = nom(c.titre); requestAnimationFrame(defilerNom); $('t-cat').textContent = `${c.cat} · ${c.mentions24h ?? 0} articles en 24 h`;
   $('t-badge').hidden = tops().top[0]?.titre !== c.titre; $('t-badge').textContent = 'N°1 DU JOUR';
   $('t-prix').textContent = fmt(c.prix);
@@ -3784,8 +3791,10 @@ $('ad-syn-f').onsubmit = async e => {
   synMot = r.data; synMot.expressions = synMot.expressions || []; rendreSyn();
 };
 // Retirer n'importe quel mot coté (retrait.sql, 3/12, décision d'Eddy) : aperçu des détenteurs, puis Retirer ou Retirer + liste noire
-$('ad-ret-f').onsubmit = async e => {
-  e.preventDefault(); const q = $('ad-ret-q').value.trim(), z = $('ad-ret-r'); if (!q) return;
+// Retirer n'importe quel mot coté (retrait.sql, 3/12, décision d'Eddy) : aperçu des détenteurs, puis Retirer ou Retirer + liste noire.
+// Même panneau depuis l'Admin (recherche) et depuis la fiche titre (admin seulement, 7/12, demande d'Eddy).
+async function panneauRetrait(q, z, apres) {
+  z.innerHTML = '<div class="vide">Chargement…</div>';
   const r = await sb.rpc('admin_retirer_mot', {q});
   if (r.error) { z.innerHTML = `<div class="vide">${esc(r.error.message)}</div>`; return; }
   const d = r.data, deja = d.statut === 'refuse';
@@ -3798,9 +3807,15 @@ $('ad-ret-f').onsubmit = async e => {
     const x = await sb.rpc('admin_retirer_mot', {q: d.titre, noire: b.dataset.ret === '1', confirmer: true});
     if (x.error) { dire(x.error.message); b.disabled = false; return; }
     z.innerHTML = `<div class="vide">${esc(nom(d.titre))} retiré${x.data.noire ? ' et mis en liste noire' : ''}${x.data.revendus ? ` · ${x.data.revendus} position(s) revendue(s)` : ''}.</div>`;
-    $('ad-ret-q').value = ''; charger();
+    charger(); if (apres) apres(x.data);
   });
+}
+$('ad-ret-f').onsubmit = e => {
+  e.preventDefault(); const q = $('ad-ret-q').value.trim(); if (!q) return;
+  panneauRetrait(q, $('ad-ret-r'), () => { $('ad-ret-q').value = ''; });
 };
+// fiche titre : bloc « Retirer ce mot » réservé à l'admin
+$('t-retirer').onclick = () => { const z = $('t-retrait'); z.hidden = false; $('t-retirer').hidden = true; panneauRetrait(sel, z, d => { dire(nom(d.titre) + ' retiré du jeu.'); setTimeout(() => aller('marche'), 1200); }); };
 async function vSante() {
   const z = $('ad-sante'); z.innerHTML = '<div class="vide">Chargement…</div>';
   const r = await sb.rpc('admin_sante'); if (r.error) { z.innerHTML = `<div class="vide">${esc(r.error.message)}</div>`; return; }
