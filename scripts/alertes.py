@@ -122,6 +122,33 @@ def revue_du_jour(sb):
     return out
 
 
+def arrivees(sb):
+    """Prévient les admins : un visiteur sans compte a ouvert la présentation ; un nouveau joueur s'est inscrit."""
+    r = sb.appel("POST", "/rest/v1/rpc/arrivees_a_signaler", {}) or {}
+    admins, sortie = r.get("admins") or [], []
+    def heure(t):
+        return datetime.fromisoformat(t.replace("Z", "+00:00")).astimezone(ZoneInfo("Europe/Paris")).strftime("%H:%M")
+    v = r.get("visites") or []
+    if v:
+        if len(v) == 1:
+            texte = f"Un visiteur a ouvert la présentation à {heure(v[0]['vu_le'])} (écran {min(v[0]['ecran'], 5)} sur 5), sans s'inscrire pour l'instant."
+        else:
+            texte = (f"{len(v)} visiteurs ont ouvert la présentation, sans s'inscrire pour l'instant. Écrans atteints : "
+                     + ", ".join(f"{min(x['ecran'], 5)}/5" for x in v) + ".")
+        for a in admins:
+            sortie.append((a, None, "👀 Présentation ouverte", texte, "visite-" + v[-1]["vu_le"], "admin", "_deja"))
+    for j in r.get("inscrits") or []:
+        if j.get("vu_le"):
+            m = max(0, round((datetime.fromisoformat(j["cree_le"].replace("Z", "+00:00"))
+                              - datetime.fromisoformat(j["vu_le"].replace("Z", "+00:00"))).total_seconds() / 60))
+            quand = f"inscrit {m} min après avoir ouvert la présentation" if m < 120 else "revenu s'inscrire après la présentation"
+        else:
+            quand = "inscrit sans passer par la présentation (lien d'ami ou déjà vue)"
+        for a in admins:
+            sortie.append((a, None, "🎉 Nouveau joueur : " + j["pseudo"], quand.capitalize() + ".", "inscrit-" + j["pseudo"], "admin", "_deja"))
+    return sortie
+
+
 def premiers_pas(sb):
     """Premier pas (2/12, décision d'Eddy) : au nouveau joueur abonné aux notifications, à la première mise à jour des
     cours qui suit son tout premier ordre (passé il y a moins de 3 h), une seule fois (type « premier »)."""
@@ -247,6 +274,10 @@ def main():
                      {"type": "geo_envoye"}, prefer="return=minimal")
     except Exception as e:
         print("GeoKiosk en échec :", e)
+    try:                                   # admin : visiteurs de la présentation et nouveaux inscrits (visiteurs.sql, 7/12)
+        messages += arrivees(sb)
+    except Exception as e:
+        print("Arrivées en échec :", e)
     try:
         messages += premiers_pas(sb)
     except Exception as e:
