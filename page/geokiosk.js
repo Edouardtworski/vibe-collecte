@@ -84,7 +84,10 @@
 .gk-pouls{width:14px;height:14px;border-radius:50%;background:var(--lime);display:inline-block;animation:gkP 1.2s ease-in-out infinite;vertical-align:middle;margin-right:8px}
 @keyframes gkP{50%{transform:scale(.55);opacity:.5}}
 .gk-vs{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13.5px;padding:6px 0}.gk-vs b{font-size:15px}
-.gk-amis{max-height:50vh;overflow:auto}`;
+.gk-amis{max-height:50vh;overflow:auto}
+.gk-regles{list-style:none;padding:0;margin:14px 0 0}.gk-regles li{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:13px 14px;margin-bottom:9px;font-size:14.5px;line-height:1.4}
+.gk-regles li>span{font-size:22px;line-height:1}.gk-regles b{color:#fff}.gk-regles small{display:block;color:#9AA6BF;font-size:12.5px;margin-top:3px}
+.gk-aide{border:0;background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:7px 12px;font:700 12.5px var(--texte);margin-left:auto}`;
 
   let racine, P, map, ml, etat, minuteur, sondage, mPose, mVrai, mAdv, duel, opts = {};
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
@@ -119,11 +122,33 @@
   const page = html => { finCarte(); racine.innerHTML = `<div class="gk-page">${html}</div>`; const x = q('[data-q]'); if (x) x.onclick = quitter; };
   const entete = t => `<div class="gk-l1" style="padding:0"><span class="gk-k">${t}</span><button class="gk-x" data-q aria-label="Fermer">✕</button></div>`;
 
+  // ───── règles (7/12, remarque d'Eddy : un nouveau joueur arrivait sans aucun contexte) ─────
+  const REGLES_VUES = 'strillo-geo-regles';
+  const reglesVues = () => { try { return !!localStorage.getItem(REGLES_VUES); } catch (e) { return true; } };
+  function regles(suite) {
+    page(entete('GEOKIOSK · LES RÈGLES') + `<h1>Où se passe <i>l'actu</i>&nbsp;?</h1>
+      <ul class="gk-regles">
+        <li><span>🗞️</span><div><b>Un vrai titre de presse, une ville cachée.</b><small>Le nom de la ville (et parfois du pays) est remplacé par une case noire. Les noms sont aussi effacés de la carte.</small></div></li>
+        <li><span>📍</span><div><b>Pose ton épingle là où tu penses que ça se passe.</b><small>Pince pour zoomer, touche la carte, puis « Valider ». Tu as 60 secondes par titre.</small></div></li>
+        <li><span>🎯</span><div><b>Plus tu es près, plus tu marques : jusqu'à 5 000 points.</b><small>5 000 à moins de 25 km · environ 3 600 à 500 km · 1 800 à 1 500 km.</small></div></li>
+        <li><span>⚔️</span><div><b>En duel : 6 000 points de vie chacun.</b><small>À chaque titre, le plus loin perd l'écart de points entre vous deux. À partir du 4e titre, ça compte plus fort. Le premier à 0 a perdu.</small></div></li>
+        <li><span>⚡</span><div><b>En direct ou en différé.</b><small>En direct : vous jouez en même temps (dès que l'un répond, l'autre a 15 s). En différé : 5 titres, chacun joue quand il veut.</small></div></li>
+        <li><span>💡</span><div><b>Astuce : lis bien le titre.</b><small>Un club, un monument, un élu, une langue… tout est un indice. Ça ne change ni tes strilli ni tes cours.</small></div></li>
+      </ul>
+      <button class="gk-b lime" style="width:100%;margin-top:8px" data-go>C'est parti !</button>`);
+    try { localStorage.setItem(REGLES_VUES, '1'); } catch (e) {}
+    q('[data-go]').onclick = () => suite ? suite() : accueil();
+  }
+
   // ───── ouverture et accueil ─────
   async function ouvrir(el, o) {
     racine = el; opts = o || {};
     if (!document.getElementById('gk-css')) { const s = document.createElement('style'); s.id = 'gk-css'; s.textContent = CSS; document.head.appendChild(s); }
     page(entete('GEOKIOSK') + '<p>Chargement…</p>');
+    if (!reglesVues()) return regles(() => suiteOuvrir());
+    return suiteOuvrir();
+  }
+  async function suiteOuvrir() {
     if (opts.code) {
       try { const r = await rpc('geo_rejoindre', {p_code: opts.code}); opts.code = null; return ouvrirDuel(r.id); }
       catch (e) { dire2(e.message); opts.code = null; }
@@ -137,7 +162,7 @@
   async function accueil() {
     duel = null;
     page(entete('GEOKIOSK · ESSAI') + `<h1>Où se passe <i>l'actu</i>&nbsp;?</h1>
-      <p style="color:#9AA6BF;margin:0">Un titre de presse, une ville cachée : pose ton épingle sur la carte.</p>
+      <div style="display:flex;align-items:center;gap:10px"><p style="color:#9AA6BF;margin:0">Un titre de presse, une ville cachée : pose ton épingle sur la carte.</p><button class="gk-aide" data-aide>❓ Règles</button></div>
       <div class="gk-h" data-solo><p class="gk-k">PARTIE DU JOUR · SOLO</p><h2>5 titres de l'actu</h2><p data-solo-t>Chargement…</p>
         <button class="gk-b lime" style="width:100%;margin-top:12px" data-solo-b disabled>Jouer</button></div>
       <div class="gk-h"><p class="gk-k">DUEL 1 CONTRE 1</p><h2>Défie quelqu'un</h2>
@@ -159,6 +184,7 @@
       ? 'En direct : vous jouez en même temps, 60 s par titre, 15 s pour l’autre dès que le premier a répondu. Jusqu’à 0 point de vie (12 titres au plus), dégâts multipliés à partir du 4e titre.'
       : 'En différé : 5 titres, chacun joue quand il veut (60 s par titre). Le résultat tombe quand vous avez joué tous les deux.'; };
     seg('[data-mode]', 'mode'); seg('[data-per]', 'periode'); regle();
+    q('[data-aide]').onclick = () => regles();
     q('[data-lien]').onclick = () => creer();
     q('[data-amis]').onclick = amis;
     q('[data-hasard]').onclick = async () => { try { const r = await rpc('geo_hasard', {p_mode: choix.mode, p_periode: choix.periode}); ouvrirDuel(r.id); } catch (e) { dire2(e.message); } };

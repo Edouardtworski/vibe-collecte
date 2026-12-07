@@ -4259,7 +4259,7 @@ $('k-revoir').onclick = e => { e.preventDefault(); montrerAccueil(); };
 $('k-demo').onclick = e => {
   e.preventDefault();
   try {
-    ['strillo-accueil-vu', 'strillo-lg-carte', 'strillo-notif-plus-tard', 'strillo-revue-lue', 'strillo-lvue', 'strillo-vue', 'strillo-cat', 'strillo-flash']
+    ['strillo-accueil-vu', 'strillo-lg-carte', 'strillo-notif-plus-tard', 'strillo-revue-lue', 'strillo-lvue', 'strillo-vue', 'strillo-cat', 'strillo-flash', 'strillo-geo-regles']
       .forEach(k => localStorage.removeItem(k));
     localStorage.removeItem(pasCle()); localStorage.setItem('strillo-demo-nouveau', String(Date.now())); localStorage.setItem('strillo-demo-ligues', '1');
   } catch (x) {}
