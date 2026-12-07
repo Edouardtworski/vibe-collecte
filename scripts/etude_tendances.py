@@ -13,6 +13,7 @@ H = timedelta(hours=1)
 MAX = int(os.environ.get("MAX_EVENEMENTS", "350"))
 T1 = int(os.environ.get("MINUTES_1", "45")) * 60   # partie 1 (arrivées en tendance)
 T2 = int(os.environ.get("MINUTES_2", "55")) * 60   # fin de la partie 2 (courbes Google), depuis le début
+PAUSE = float(os.environ.get("PAUSE", "0.5"))       # pause entre deux lectures de la presse (ménager la base du jeu)
 
 
 def dt(s):
@@ -86,21 +87,19 @@ print(f"{len(evts)} arrivées en tendance rattachées à un mot coté ; {len(inc
 evts.sort(key=lambda e: e["t"])
 evts = evts[-MAX:]
 
-# ── courbes Google (400 mots) ──
+# ── courbes Google des mots cotés : lues dans le fichier fait par archiver_courbes.py (7/12 : la lecture de la table triée
+# par heure a bloqué les cours du jeu ; la base n'est plus lue pour ces courbes) ──
 gc = defaultdict(dict)
-o_last = None
-while True:
-    filt = f"&heure=gt.{urllib.parse.quote(o_last)}" if o_last else ""
-    page = sb.appel("GET", f"/rest/v1/tendances_courbes?select=titre,heure,valeur&source=eq.google{filt}&order=heure&limit=1000") or []
-    for r in page:
-        gc[r["titre"]][heure(dt(r["heure"]))] = r["valeur"]
-    if len(page) < 1000:
-        break
-    o_last = page[-1]["heure"]
-    # plusieurs lignes peuvent partager la même heure : on termine l'heure en cours sans la perdre
-    reste = sb.appel("GET", f"/rest/v1/tendances_courbes?select=titre,heure,valeur&source=eq.google&heure=eq.{urllib.parse.quote(o_last)}") or []
-    for r in reste:
-        gc[r["titre"]][heure(dt(r["heure"]))] = r["valeur"]
+fichier = os.environ.get("COURBES_FICHIER", "")
+if fichier and os.path.exists(fichier):
+    import gzip
+    with gzip.open(fichier, "rt", encoding="utf-8") as f:
+        for ligne in f:
+            src, titre_c, h_c, val = ligne.rstrip("\n").split("\t")
+            if src == "google":
+                gc[titre_c][heure(dt(h_c))] = int(val)
+else:
+    print("Pas de fichier de courbes Google (COURBES_FICHIER) : partie 2 sautée")
 print(f"courbes Google : {len(gc)} mots")
 
 
@@ -126,6 +125,7 @@ def presse_heures(exprs, a, b):
             page = sb.appel("GET", f"/rest/v1/presse?select=id,lot,source&texte=like.{motif}"
                                    f"&lot=gte.{urllib.parse.quote(a.isoformat())}&lot=lt.{urllib.parse.quote(b.isoformat())}"
                                    f"&id=gt.{dernier}&order=id&limit=1000", essais=2) or []
+            time.sleep(PAUSE)
             for r in page:
                 sites[heure(dt(r["lot"]))].add(r["source"])
             if len(page) < 1000:

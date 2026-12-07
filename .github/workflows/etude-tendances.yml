@@ -14,16 +14,39 @@ on:
         description: "Minutes au total avant d'arrêter la partie 2 (courbes Google)"
         required: false
         default: "55"
+      exporter:
+        description: "Copier d'abord la table tendances_courbes dans la release etudes (oui/non ; non = reprendre le fichier déjà déposé)"
+        required: false
+        default: "oui"
 permissions:
-  contents: read
+  contents: write
 jobs:
   e:
     runs-on: ubuntu-latest
-    timeout-minutes: 170
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/etude_tendances.py
+      - name: Courbes Google des mots cotés → fichier (lecture douce de la base)
+        if: github.event.inputs.exporter != 'non'
+        run: |
+          python3 scripts/archiver_courbes.py tendances_courbes.tsv.gz
+          gh release upload etudes tendances_courbes.tsv.gz --clobber
         env:
+          GH_TOKEN: ${{ github.token }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+      - name: Reprendre le fichier déjà déposé
+        if: github.event.inputs.exporter == 'non'
+        run: gh release download etudes -p tendances_courbes.tsv.gz
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Étude
+        run: |
+          python3 scripts/etude_tendances.py | tee rapport_tendances.txt
+          gh release upload etudes rapport_tendances.txt --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COURBES_FICHIER: tendances_courbes.tsv.gz
           MAX_EVENEMENTS: ${{ github.event.inputs.max }}
           MINUTES_1: ${{ github.event.inputs.minutes_1 }}
           MINUTES_2: ${{ github.event.inputs.minutes_2 }}
