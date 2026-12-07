@@ -6,16 +6,26 @@ on:
         description: "Nombre d'arrivées en tendance examinées au plus"
         required: false
         default: "350"
+      minutes_1:
+        description: "Minutes pour la partie 1 (arrivées en tendance)"
+        required: false
+        default: "45"
+      minutes_2:
+        description: "Minutes au total avant d'arrêter la partie 2 (courbes Google)"
+        required: false
+        default: "55"
 permissions:
   contents: read
 jobs:
   e:
     runs-on: ubuntu-latest
-    timeout-minutes: 70
+    timeout-minutes: 170
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/etude_tendances.py
         env:
           MAX_EVENEMENTS: ${{ github.event.inputs.max }}
+          MINUTES_1: ${{ github.event.inputs.minutes_1 }}
+          MINUTES_2: ${{ github.event.inputs.minutes_2 }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}

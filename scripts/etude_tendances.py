@@ -11,6 +11,8 @@ from presse import Supabase, norm  # noqa: E402
 sb = Supabase(os.environ["SUPABASE_URL"], os.environ["SUPABASE_SERVICE_KEY"])
 H = timedelta(hours=1)
 MAX = int(os.environ.get("MAX_EVENEMENTS", "350"))
+T1 = int(os.environ.get("MINUTES_1", "45")) * 60   # partie 1 (arrivées en tendance)
+T2 = int(os.environ.get("MINUTES_2", "55")) * 60   # fin de la partie 2 (courbes Google), depuis le début
 
 
 def dt(s):
@@ -145,8 +147,8 @@ def depart(serie, t, seuil_rel, plancher, pas_h=1):
 res = []
 t0 = time.time()
 for i, e in enumerate(evts):
-    if time.time() - t0 > 45 * 60:
-        print("arrêt : 45 min"); break
+    if time.time() - t0 > T1:
+        print(f"arrêt partie 1 : {T1 // 60} min"); break
     t = e["t"]
     try:
         pr = presse_heures(e["exprs"], t - timedelta(days=7), t + timedelta(days=2))
@@ -197,8 +199,8 @@ for src in ("wikipedia", "google"):
 print("\n=== GOOGLE (courbes de recherche des mots cotés) : plus gros pic de presse de chaque mot ===")
 r2 = []
 for titre, serie in list(gc.items()):
-    if time.time() - t0 > 55 * 60:
-        break
+    if time.time() - t0 > T2:
+        print(f"arrêt partie 2 : {T2 // 60} min"); break
     m = next((m for m in mots if m["titre"] == titre), None)
     if not m or not serie:
         continue
