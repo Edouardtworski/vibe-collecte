@@ -55,6 +55,8 @@ def trouver(cle):
     if cle in par_expr:
         return par_expr[cle]
     mots_cle = cle.split()
+    if not mots_cle:
+        return None      # sujet vide après nettoyage (ex. titre fait seulement de parenthèses)
     if len(mots_cle) <= 4:
         # nom de famille ou expression de plusieurs mots contenue dans le titre de la page (ex. « charlie kirk » → KIRK)
         for e, m in par_expr.items():
