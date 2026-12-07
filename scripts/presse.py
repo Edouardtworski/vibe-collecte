@@ -104,6 +104,47 @@ def charger_rss(jours):
     return par_lot
 
 
+CARNET = "carnet-48h.tsv.gz"   # 7/12 : articles déjà envoyés sur 48 h, gardés dans la release « donnees »
+
+
+def lire_carnet():
+    """Carnet des doublons (7/12, demande d'Eddy : la base ne relit plus 48 h de presse à chaque passage).
+    Renvoie (entrées {(texte, site): lot iso}, couvert_jusqu_a (iso), construit_le (datetime)) ou (None, None, None)."""
+    os.makedirs(RSS_DOSSIER, exist_ok=True)
+    chemin = os.path.join(RSS_DOSSIER, CARNET)
+    r = subprocess.run(["gh", "release", "download", "donnees", "-p", CARNET, "-D", RSS_DOSSIER, "--clobber"],
+                       capture_output=True, text=True)
+    if r.returncode != 0 or not os.path.exists(chemin):
+        return None, None, None
+    try:
+        entrees, jusqu, construit = {}, None, None
+        with gzip.open(chemin, "rt", encoding="utf-8") as f:
+            for ligne in f:
+                p = ligne.rstrip("\n").split("\t")
+                if p[0] == "#jusqu":
+                    jusqu, construit = p[1], datetime.fromisoformat(p[2])
+                elif len(p) == 3:
+                    entrees[(p[1], p[2])] = p[0]
+        return (entrees, jusqu, construit) if jusqu else (None, None, None)
+    except Exception as e:
+        print(f"Carnet des doublons illisible : {e}")
+        return None, None, None
+
+
+def ecrire_carnet(entrees, jusqu, construit):
+    os.makedirs(RSS_DOSSIER, exist_ok=True)
+    chemin = os.path.join(RSS_DOSSIER, CARNET)
+    limite = (datetime.now(timezone.utc) - timedelta(hours=49)).isoformat()
+    with gzip.open(chemin, "wt", encoding="utf-8") as f:
+        f.write(f"#jusqu\t{jusqu}\t{construit.isoformat()}\n")
+        for (t, s), l in entrees.items():
+            if datetime.fromisoformat(l) > datetime.fromisoformat(limite):
+                f.write(f"{l}\t{t}\t{s}\n")
+    r = subprocess.run(["gh", "release", "upload", "donnees", chemin, "--clobber"], capture_output=True, text=True)
+    if r.returncode != 0:
+        print(f"Carnet des doublons non enregistré : {r.stderr.strip()[:200]}")
+
+
 def iso(lot):
     return datetime.strptime(lot, "%Y%m%d%H%M%S").replace(tzinfo=timezone.utc).isoformat()
 
@@ -225,15 +266,37 @@ def main():
         # un même article (titre normalisé + site) ne compte qu'une fois sur 48 h, quelle que soit la source
         # lecture par « id suivant » (jamais par décalage : avec ~40 000 lignes en 48 h, le décalage relisait
         # tout à chaque page et a saturé la base le 1/12)
-        deja, dernier = set(), 0
-        limite = urllib.parse.quote((datetime.now(timezone.utc) - timedelta(hours=48)).isoformat())
-        while True:
-            page = sb.appel("GET", f"/rest/v1/presse?select=id,texte,source&order=id&limit=1000&id=gt.{dernier}&lot=gt.{limite}"
-                                + ("&lot=lte." + urllib.parse.quote(depuis) if depuis else "")) or []
-            deja |= {(x["texte"], x["source"]) for x in page}
-            if len(page) < 1000:
-                break
-            dernier = page[-1]["id"]
+        # 7/12 : d'abord le carnet gardé sur GitHub (aucune lecture de la base) ; la base n'est relue que pour
+        # les quarts d'heure que le carnet n'a pas encore, ou en entier une fois par nuit (articles injectés la nuit)
+        maintenant_u = datetime.now(timezone.utc)
+        limite_dt = maintenant_u - timedelta(hours=48)
+        carnet, jusqu, construit = lire_carnet()
+        nuit = 3 <= maintenant_u.hour < 6
+        if carnet is not None and (datetime.fromisoformat(jusqu) < limite_dt
+                                   or (nuit and maintenant_u - construit > timedelta(hours=20))):
+            carnet = None                       # trop vieux, ou reconstruction de la nuit
+        if carnet is None:
+            carnet, depart_lecture, construit = {}, limite_dt.isoformat(), maintenant_u
+            print("Carnet des doublons : reconstruit depuis la base (48 h)")
+        else:
+            depart_lecture = jusqu
+        if retard:                              # lots effacés puis renvoyés : leurs anciennes lignes ne comptent plus
+            r_dt = {datetime.fromisoformat(iso(l)) for l in retard}
+            carnet = {k_: v_ for k_, v_ in carnet.items() if datetime.fromisoformat(v_) not in r_dt}
+        dernier, lus = 0, 0
+        if depuis and datetime.fromisoformat(depart_lecture) < datetime.fromisoformat(depuis):
+            debut_q = urllib.parse.quote(depart_lecture)
+            while True:
+                page = sb.appel("GET", f"/rest/v1/presse?select=id,lot,texte,source&order=id&limit=1000&id=gt.{dernier}&lot=gt.{debut_q}"
+                                    + "&lot=lte." + urllib.parse.quote(depuis)) or []
+                for x in page:
+                    carnet[(x["texte"], x["source"])] = x["lot"]
+                lus += len(page)
+                if len(page) < 1000:
+                    break
+                dernier = page[-1]["id"]
+        print(f"Carnet des doublons : {len(carnet)} articles sur 48 h ({lus} relus dans la base)")
+        deja = {k_ for k_, v_ in carnet.items() if datetime.fromisoformat(v_) > limite_dt}
         retires = 0
         for l in sorted(textes):
             garde = []
@@ -270,6 +333,15 @@ def main():
                  prefer="resolution=merge-duplicates,return=minimal")
     if nouveaux:
         print(f"Envoyé au jeu : {len(nouveaux)} lots, {n_lignes} titres de presse.")
+    if a_envoyer:                               # carnet mis à jour avec ce qui vient d'être envoyé
+        try:
+            for lot in nouveaux:
+                for t, _ti, so, _u in textes[lot]:
+                    carnet[(t, so)] = iso(lot)
+            fin = max([iso(l) for l in nouveaux] + ([depuis] if depuis else []), key=datetime.fromisoformat)
+            ecrire_carnet(carnet, fin, construit)
+        except Exception as e:
+            print(f"Carnet des doublons en échec : {e}")
     if any(l in retard for l in nouveaux):
         sb.appel("PATCH", "/rest/v1/titres?titre=not.is.null", {"a_recalculer": True}, prefer="return=minimal")
         print("Lots en retard envoyés : tous les mots seront recalculés sur 31 jours.")
