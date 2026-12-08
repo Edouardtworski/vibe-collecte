@@ -17,21 +17,38 @@ def q(v):
     return urllib.parse.quote('"' + str(v).replace("\\", "\\\\").replace('"', '\\"') + '"')
 
 
+def lire(chemin):
+    """lecture avec 4 essais (8/12 : une page a dépassé le délai de la base vers 700 000 lignes)"""
+    for essai in range(4):
+        try:
+            return sb.appel("GET", chemin) or []
+        except Exception as e:
+            if essai == 3:
+                raise
+            print(f"  page refusée ({str(e)[:80]}), nouvel essai dans {20 * (essai + 1)} s", flush=True)
+            time.sleep(20 * (essai + 1))
+
+
+# 8/12 : deux lectures simples au lieu d'un filtre « or » (qui empêchait la base d'aller droit à la bonne ligne
+# et ralentissait page après page) : d'abord la suite du mot en cours (titre = T, heure > H), puis les mots suivants (titre > T).
 n, t0 = 0, time.time()
 with gzip.open(sortie, "wt", encoding="utf-8") as f:
     for source in ("google", "google_jour"):
         titre = heure = None
         while True:
-            filt = ""
-            if titre is not None:
-                filt = f"&or=(titre.gt.{q(titre)},and(titre.eq.{q(titre)},heure.gt.{q(heure)}))"
-            page = sb.appel("GET", f"/rest/v1/tendances_courbes?select=titre,heure,valeur&source=eq.{source}{filt}"
-                                   f"&order=titre.asc,heure.asc&limit=1000") or []
+            base = f"/rest/v1/tendances_courbes?select=titre,heure,valeur&source=eq.{source}"
+            if titre is None:
+                page = lire(base + "&order=titre.asc,heure.asc&limit=1000")
+            else:
+                page = lire(base + f"&titre=eq.{urllib.parse.quote(titre)}&heure=gt.{urllib.parse.quote(heure)}"
+                                   "&order=heure.asc&limit=1000")
+                if not page:
+                    page = lire(base + f"&titre=gt.{urllib.parse.quote(titre)}&order=titre.asc,heure.asc&limit=1000")
+            if not page:
+                break
             for r in page:
                 f.write(f"{source}\t{r['titre']}\t{r['heure']}\t{r['valeur']}\n")
             n += len(page)
-            if len(page) < 1000:
-                break
             titre, heure = page[-1]["titre"], page[-1]["heure"]
             time.sleep(0.3)
             if n % 50000 < 1000:
