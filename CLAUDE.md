@@ -745,7 +745,10 @@ expliqué dans les règles « En pratique » ; « Ça retombe » inchangé) (Tou
   ne modifie rien. 1er essai : Gallica répond 403 aux machines GitHub (`services/Issues`) ; diagnostic de quelques adresses Gallica en tête du rapport, en-têtes de navigateur. Gallica est derrière Cloudflare, qui refuse toutes ses adresses (API comprises) aux machines GitHub : accès à demander à la BnF. **Résultats du 8/12** : GDELT **juin 2018 : aucun titre** (les fichiers de 2018 n'ont pas encore de `PAGE_TITLE`) ;
   **juin 2021 : ça marche** (40 603 articles français, 28 960 titres sur 8 quarts d'heure par jour, 321 villes citées, **94 manches jouables**
   en grande presse dont 53 en France ; mêmes défauts de repérage que la partie du jour : « variant Delta », Carrefour, Pas-de-Calais, Grand Paris) →
-  « une année » possible à partir de ~2020-2021 (année exacte de départ des titres à vérifier). Maquette du futur accueil GeoKiosk (Aujourd'hui /
+  « une année » possible à partir de ~2020-2021 (année exacte de départ des titres à vérifier). Pistes ajoutées le 8/12 au soir (demande d'Eddy : « explore les pistes ») : `plans DEBUT FIN` = plans de site des journaux
+  (`SOURCES` de `histo_rss.py`) d'une semaine passée, titres réels ou reconstruits depuis l'adresse, 20 vrais titres relus sur la page de
+  l'article (`titre_page`) ; `wiki AAAA-MM,…` = pages mensuelles de Wikipédia FR (« Juin 2018 », « Septembre 1914 ») : une ligne
+  par événement, lieu unique repéré (villes GeoNames, ou index ancien pour avant 1950). Maquette du futur accueil GeoKiosk (Aujourd'hui /
   Une année / L'histoire) : https://claude.ai/artifact/MEpsz3BDNzL9DvSHsEXFin (rien de construit). Droits : presse ancienne libre de droits, mais réutilisation commerciale des fichiers Gallica soumise à redevance.
 - Étude ponctuelle (2/12) : `etude-videos.yml` / `scripts/etude_videos.py` — vidéos courtes (Shorts) YouTube des médias :
   identifiant de chaîne (nom encodé pour les accents), nombre de vidéos et de Shorts sur 48 h ; rapport dans le journal, ne modifie rien.

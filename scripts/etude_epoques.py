@@ -11,6 +11,7 @@ import io
 import json
 import os
 import random
+import urllib.parse
 import re
 import sys
 import time
@@ -213,14 +214,108 @@ def gallica(debut, fin):
             "lieux_differents": len(par_lieu), "lieux": par_lieu.most_common(40), "erreurs": dict(erreurs), "exemples": ex}
 
 
+# ------------------------------------------------------------------ Plans de site des journaux (2010-2020)
+REEL = re.compile(r"[A-ZÀ-Ý]|[à-ÿ]")
+
+
+def titre_page(url):
+    """Titre d'un article lu sur sa page (og:title ou <title>), « - Le Monde » final retiré."""
+    import html as H
+    try:
+        h = lire(url, essais=2).decode("utf-8", "replace")[:200000]
+    except Exception:
+        return ""
+    m = re.search(r'<meta[^>]+property=["\']og:title["\'][^>]+content=["\']([^"\']+)', h) or re.search(r"<title[^>]*>(.*?)</title>", h, re.S)
+    return re.sub(r"\s+[-|–]\s+[^-|–]{2,40}$", "", H.unescape(m.group(1)).strip()) if m else ""
+
+
+def plans(debut, fin):
+    import geokiosk
+    from histo_rss import SOURCES, lire_media
+    ref = geokiosk.referentiels()
+    d0, d1 = date.fromisoformat(debut), date.fromisoformat(fin)
+    par_media, titres, vrais, reconstruits = {}, [], 0, []
+    for media in SOURCES:
+        _, art, err = lire_media(media, d0, d1)
+        v = [(loc, t) for _, loc, t in art if REEL.search(t)]
+        par_media[media] = {"articles": len(art), "vrais_titres": len(v), "plans_en_echec": err,
+                            "exemple": (art[0][2][:90] if art else "")}
+        vrais += len(v)
+        titres += [((urllib.parse.urlparse(loc).hostname or "").replace("www.", ""), t, loc) for loc, t in v]
+        reconstruits += [(media, loc) for _, loc, t in art if not REEL.search(t)][:40]
+        print(media, par_media[media], flush=True)
+    relus = []
+    random.seed(2)
+    for media, loc in random.sample(reconstruits, min(20, len(reconstruits))):
+        t = titre_page(loc); time.sleep(1)
+        relus.append({"media": media, "url": loc, "titre_relu": t})
+        print("relu", media, "|", t[:100], flush=True)
+    classe = geokiosk.analyser(titres, ref)
+    jouables = [geokiosk.fiche(e, m, ref) for e in classe if (m := geokiosk.meilleur(e))]
+    return {"periode": f"{debut} → {fin}", "par_media": par_media, "vrais_titres": vrais, "villes_citees": len(classe),
+            "jouables_grande_presse": len(jouables), "pages_relues": sum(1 for r in relus if r["titre_relu"]), "relus": relus,
+            "exemples": jouables[:25]}
+
+
+# ------------------------------------------------------------------ Wikipédia : pages « Juin 2018 », « Septembre 1914 »
+MOIS_FR = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+WIKI_NET = [(re.compile(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]"), r"\1"),
+            (re.compile(r"\{\{[^}]*\}\}|<ref[^>]*/>|<ref.*?</ref>|'{2,3}|<[^>]+>"), "")]
+
+
+def wiki(mois):
+    import geokiosk
+    a, m = map(int, mois.split("-"))
+    page = f"{MOIS_FR[m - 1].capitalize()} {a}"
+    u = "https://fr.wikipedia.org/w/api.php?action=parse&format=json&prop=wikitext&redirects=1&page=" + urllib.parse.quote(page)
+    wt = json.loads(lire(u))["parse"]["wikitext"]["*"]
+    idx = index_gallica() if a < 1950 else None
+    ref = None if idx else geokiosk.referentiels()
+    lignes, jouables = [], []
+    for l in wt.splitlines():
+        if not l.startswith("*"):
+            continue
+        t = l.lstrip("*: ")
+        for rx, rep in WIKI_NET:
+            t = rx.sub(rep, t)
+        t = t.strip()
+        if len(t) < 30:
+            continue
+        lignes.append(t)
+        if idx:
+            v = villes_phrase(t, idx)
+            if len({x[0]["nom"] for x in v}) == 1:
+                mq = t
+                for w, a0, z in sorted(v, key=lambda q: -q[1]):
+                    mq = mq[:a0] + "{X}" + mq[z:]
+                jouables.append({"lieu": v[0][0]["nom"], "phrase": t[:220], "masque": mq[:220]})
+        else:
+            tr = geokiosk.trouver(t, ref[0])
+            if len({x[0]["id"] for x in tr}) == 1:
+                jouables.append({"lieu": tr[0][0]["nom"], "phrase": t[:220],
+                                 "masque": geokiosk.masquer(t, [(x[1], x[2]) for x in tr])[:220]})
+    return {"page": page, "lignes": len(lignes), "jouables": len(jouables),
+            "lieux": Counter(j["lieu"] for j in jouables).most_common(30), "exemples": jouables[:25]}
+
+
 def main():
     mode = sys.argv[1]
-    r = gdelt(sys.argv[2]) if mode == "gdelt" else gallica(sys.argv[2], sys.argv[3])
+    if mode == "gdelt":
+        r = gdelt(sys.argv[2])
+    elif mode == "plans":
+        r = plans(sys.argv[2], sys.argv[3])
+    elif mode == "wiki":
+        r = {"mois": [wiki(x) for x in sys.argv[2].split(",")]}
+        r["exemples"] = [e for w in r["mois"] for e in w["exemples"][:10]]
+        for w in r["mois"]:
+            w.pop("exemples")
+    else:
+        r = gallica(sys.argv[2], sys.argv[3])
     json.dump(r, open(f"etude_{mode}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("RAPPORT-DEBUT")
     print(json.dumps({k: v for k, v in r.items() if k != "exemples"}, ensure_ascii=False, indent=1))
     for e in r["exemples"][:25]:
-        print("·", e.get("masque"), "→", e.get("lieu"), "|", e.get("journal") or e.get("source"), e.get("jour", ""))
+        print("·", e.get("masque"), "→", e.get("lieu"), "|", e.get("journal") or e.get("source") or "", e.get("jour", ""))
     print("RAPPORT-FIN")
 
 

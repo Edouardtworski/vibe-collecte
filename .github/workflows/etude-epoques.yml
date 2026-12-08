@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "gdelt (un mois récent) ou gallica (unes anciennes de la BnF)"
+        description: "gdelt (AAAA-MM), plans (sites des journaux, DEBUT FIN), wiki (AAAA-MM,AAAA-MM) ou gallica (DEBUT FIN)"
         default: "gallica"
       debut:
         description: "gdelt : AAAA-MM ; gallica : AAAA-MM-JJ"
