@@ -1,0 +1,28 @@
+name: STRILLO · Étude GeoKiosk par époque (à la main, ne modifie rien)
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "gdelt (un mois récent) ou gallica (unes anciennes de la BnF)"
+        default: "gallica"
+      debut:
+        description: "gdelt : AAAA-MM ; gallica : AAAA-MM-JJ"
+        default: "1914-09-01"
+      fin:
+        description: "gallica seulement : AAAA-MM-JJ"
+        default: "1914-09-30"
+permissions:
+  contents: read
+jobs:
+  etude:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q babel wordfreq
+      - run: python3 scripts/etude_epoques.py "${{ inputs.mode }}" "${{ inputs.debut }}" "${{ inputs.fin }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: etude-${{ inputs.mode }}
+          path: etude_*.json
