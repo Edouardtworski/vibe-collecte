@@ -244,6 +244,10 @@ ATROCES = [" " + x for x in ("massacre", "pogrom", "genocide", "extermination", 
                              "attentat", "execution", "execute", "fusille", "pendu", "supplicie", "torture", "charnier")]
 
 
+NON_LIEUX = {"delta", "kennedy", "commonwealth", "liberation", "carrefour", "lincoln", "omicron"}
+PERSONNE = re.compile(r"(?:\b[A-Z]\.\s*|\b[A-Z][a-zé]+\s+[A-Z]\.\s*)\{X\}|variant \{X\}|Compagnon de la \{X\}")
+
+
 def publier(dossier, sortie):
     """Fichiers de la release « histoire » → un fichier par époque (Histoire) et par année (Une année), plus index.json."""
     from decouverte import DRAME_AUTO
@@ -265,6 +269,8 @@ def publier(dossier, sortie):
                 continue
             if an < 1946 and any(d in n for d in ATROCES):
                 continue
+            if norm(x["lieu"]).strip() in NON_LIEUX or PERSONNE.search(x["masque"]):
+                continue                                   # « John F. {X} », « variant {X} » : pas un lieu
             if (x["masque"], x["date"][:7]) in vus:
                 continue
             vus.add((x["masque"], x["date"][:7]))
