@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GeoKiosk · Où se passe l'actu ?</title>
+<meta name="description" content="Un vrai titre de presse, la ville cachée : pose ton épingle sur la carte. L'actu du jour, une année passée ou l'histoire.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GeoKiosk">
+<meta property="og:title" content="GeoKiosk · Où se passe l'actu ?">
+<meta property="og:description" content="Un vrai titre de presse, la ville cachée : pose ton épingle sur la carte. Défie tes amis en duel.">
+<meta property="og:url" content="https://strillo.fr/geokiosk.html">
+<meta property="og:image" content="https://strillo.fr/geo-512.png">
+<link rel="icon" href="geo-192.png" type="image/png">
+<link rel="apple-touch-icon" href="geo-apple.png">
+<link rel="manifest" href="geokiosk.webmanifest">
+<meta name="theme-color" content="#0B1220">
+<meta name="apple-mobile-web-app-title" content="GeoKiosk">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://kyuryckivpqgoqqwsplv.supabase.co">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&display=swap">
+<style>
+/* GeoKiosk à part (8/12, décision d'Eddy) : même code de jeu que dans STRILLO (geokiosk.js), mêmes comptes */
+:root{--papier:#FAF8F3;--encre:#191523;--trait:#E2DED2;--trait2:#37304A;--gris:#6A6477;--violet:#6D4AFF;--lime:#D9F24B;--blanc:#FFFFFF;--soft:#F1EEE6;
+--titre:'Bricolage Grotesque',system-ui,sans-serif;--texte:'Instrument Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0B1220;color:#EEF1F7;font-family:var(--texte);-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:999px;border:0;font-weight:700;font-size:16px;padding:0 20px;width:100%;text-decoration:none}
+.btn.lime{background:var(--lime);color:#191523}
+.btn.contour{background:transparent;border:2px solid var(--encre);color:var(--encre)}
+.feuille-v{position:fixed;inset:0;background:rgba(25,21,35,.45);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.feuille-v.haut{z-index:95}
+.feuille-v .f{background:var(--papier);color:var(--encre);border-radius:22px 22px 0 0;padding:14px 18px calc(18px + env(safe-area-inset-bottom,0px));width:100%;max-width:480px}
+.feuille-v .poi{width:40px;height:4px;border-radius:9px;background:var(--trait);margin:0 auto 10px}
+.feuille-v h4{margin:0;font-family:var(--titre);font-size:21px}
+.feuille-v .s{font-size:12.5px;color:var(--gris);margin:2px 0 12px}
+.rs-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 4px}
+.rs-g a,.rs-g button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 4px;border-radius:14px;border:1px solid var(--trait);background:var(--papier);color:var(--encre);font:600 12.5px var(--texte);text-decoration:none}
+.rs-g .ic{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font:800 17px/1 var(--titre)}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(440px,calc(100% - 32px));background:#191523;color:#F1EEF8;border:1px solid var(--trait2);border-radius:14px;padding:12px 16px;font-size:14px;font-weight:600;z-index:200}
+.porte{min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:16px;max-width:420px;margin:0 auto;padding:calc(24px + env(safe-area-inset-top,0px)) 22px calc(24px + env(safe-area-inset-bottom,0px));background:radial-gradient(120% 70% at 50% 0%,#1c2a48 0%,#0B1220 60%)}
+.porte h1{font:800 40px/1.05 var(--titre);margin:0;letter-spacing:-.02em}.porte h1 i{font-style:normal;color:var(--lime)}
+.porte p{margin:0;color:#9AA6BF;font-size:15px;line-height:1.5}
+.porte .logo{font:800 14px var(--mono);letter-spacing:.14em;color:var(--lime)}
+.porte .bas{font-size:12.5px;color:#7F8AA3}
+</style>
+</head>
+<body>
+<section id="e-geo"><div class="porte"><div class="logo">GEOKIOSK</div><p>Chargement…</p></div></section>
+<div id="toast" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+// GeoKiosk, page à part (8/12) : mêmes comptes que STRILLO (même site, donc même connexion), accès réservé pour l'instant
+// (admin, testeurs de geo_testeurs, joueurs entrés dans un duel par lien : geo_acces).
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+let sb;
+function dire(t) { const m = $('toast'); m.textContent = t; m.hidden = false; clearTimeout(dire.t); dire.t = setTimeout(() => m.hidden = true, 4000); }
+function feuille(html) {
+  const f = document.createElement('div'); f.className = 'feuille-v';
+  f.innerHTML = `<div class="f" role="dialog"><div class="poi"></div>${html}</div>`;
+  f.onclick = e => { if (e.target === f) f.remove(); };
+  document.body.appendChild(f); return f;
+}
+function partager(texte, lien, titre) {
+  const tout = texte + ' ' + lien, e = encodeURIComponent, premiere = texte.split('\n')[0];
+  const pourX = (premiere.length > 250 ? premiere.slice(0, 247) + '…' : premiere) + ' ' + lien;
+  const R = [['X', '𝕏', '#000', `https://x.com/intent/post?text=${e(pourX)}`], ['WhatsApp', 'W', '#25D366', `https://wa.me/?text=${e(tout)}`],
+             ['Facebook', 'f', '#1877F2', `https://www.facebook.com/sharer/sharer.php?u=${e(lien)}&quote=${e(texte)}`],
+             ['Bluesky', '🦋', '#1185FE', `https://bsky.app/intent/compose?text=${e(pourX)}`]];
+  const f = feuille(`<h4>${esc(titre || 'Partager')}</h4><div class="s" style="white-space:pre-line">${esc(tout)}</div>
+    <div class="rs-g">${R.map(([n, i, c, u]) => `<a href="${u}" target="_blank" rel="noopener"><span class="ic" style="background:${c}">${i}</span>${n}</a>`).join('')}
+      <button type="button" data-cop><span class="ic" style="background:#6B6478">⧉</span>Copier</button>
+      ${navigator.share ? '<button type="button" data-plus><span class="ic" style="background:#191523">⋯</span>Autres applis</button>' : ''}</div>`);
+  f.classList.add('haut');
+  f.querySelector('[data-cop]').onclick = async () => { try { await navigator.clipboard.writeText(tout); dire('Texte copié.'); } catch (x) { dire(tout); } f.remove(); };
+  const p = f.querySelector('[data-plus]'); if (p) p.onclick = async () => { f.remove(); try { await navigator.share({text: texte, url: lien}); } catch (x) {} };
+}
+function porte(html) { $('e-geo').innerHTML = `<div class="porte"><div class="logo">GEOKIOSK</div>${html}</div>`; }
+(async () => {
+  let code = null;
+  try {
+    code = new URLSearchParams(location.search).get('geo') || sessionStorage.getItem('strillo-geo-code');
+    if (code) { sessionStorage.setItem('strillo-geo-code', code); history.replaceState(null, '', location.pathname); }
+  } catch (e) {}
+  try { sb = window.supabase.createClient(window.STRILLO_CONFIG.url, window.STRILLO_CONFIG.cle); }
+  catch (e) { return porte('<p>Le jeu ne se charge pas. Réessaie dans un instant.</p>'); }
+  const {data: {session}} = await sb.auth.getSession();
+  if (!session) {
+    return porte(`<h1>Où se passe <i>l'actu</i>&nbsp;?</h1>
+      <p>Un vrai titre de presse, la ville cachée : pose ton épingle sur la carte, défie tes amis.</p>
+      <p>${code ? 'On t’a défié en duel ! ' : ''}Connecte-toi avec ton compte STRILLO (ou crée-le, c'est gratuit) : tu reviens ici juste après.</p>
+      <a class="btn lime" href="jouer.html" data-con>Me connecter</a>
+      <p class="bas">GeoKiosk est fait par l'équipe de STRILLO, le jeu où la presse fait les cours.</p>`),
+      document.querySelector('[data-con]').addEventListener('click', () => { try { sessionStorage.setItem('strillo-retour', 'geokiosk'); localStorage.setItem('strillo-retour', 'geokiosk'); } catch (e) {} });
+  }
+  const acces = await sb.rpc('geo_acces');
+  if (!code && (acces.error || !acces.data)) {
+    return porte(`<h1>Bientôt <i>ici</i>.</h1><p>GeoKiosk est en essai avec quelques joueurs. Tu seras prévenu à l'ouverture.</p>
+      <a class="btn lime" href="jouer.html">Retour à STRILLO</a>`);
+  }
+  try { sessionStorage.removeItem('strillo-geo-code'); } catch (e) {}
+  await new Promise(ok => { const s = document.createElement('script'); s.src = 'geokiosk.js?v=__VERSION__'; s.onload = ok; s.onerror = ok; document.head.appendChild(s); });
+  if (!window.GeoKiosk) return porte('<p>Le jeu ne se charge pas. Réessaie dans un instant.</p>');
+  GeoKiosk.ouvrir($('e-geo'), {code, quitter: () => { location.href = 'jouer.html'; }, lien: 'geokiosk.html'});
+})();
+</script>
+</body>
+</html>

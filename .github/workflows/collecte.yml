@@ -48,7 +48,7 @@ jobs:
           python3 scripts/cours.py
           cp page/* site/
           # 5/12 : numéro de version de la page (change seulement quand la page change) → les joueurs sont mis à jour tout seuls
-          v=$(cat page/*.html page/*.js | sha1sum | cut -c1-12); echo "$v" > site/version.txt; sed -i "s/__VERSION__/$v/" site/jouer.html
+          v=$(cat page/*.html page/*.js | sha1sum | cut -c1-12); echo "$v" > site/version.txt; sed -i "s/__VERSION__/$v/" site/jouer.html site/geokiosk.html
       - name: Saisons mensuelles (clôture le 1er du mois, remise à 10 000 pts)
         continue-on-error: true
         timeout-minutes: 3

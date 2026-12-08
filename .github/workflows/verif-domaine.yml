@@ -1,0 +1,29 @@
+name: STRILLO · Nom de domaine libre ? (à la main)
+on:
+  workflow_dispatch:
+    inputs:
+      domaines:
+        description: "Noms séparés par des espaces (ex. geokiosk.fr geokiosk.com)"
+        default: "geokiosk.fr geokiosk.com"
+permissions:
+  contents: read
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Annuaires officiels (RDAP)
+        run: |
+          for d in ${{ inputs.domaines }}; do
+            ext="${d##*.}"
+            case "$ext" in
+              fr) u="https://rdap.nic.fr/domain/$d" ;;
+              com) u="https://rdap.verisign.com/com/v1/domain/$d" ;;
+              net) u="https://rdap.verisign.com/net/v1/domain/$d" ;;
+              *) u="https://rdap.org/domain/$d" ;;
+            esac
+            code=$(curl -s -o /tmp/r.json -w '%{http_code}' -L "$u")
+            if [ "$code" = "404" ]; then echo "RESULTAT $d : LIBRE";
+            elif [ "$code" = "200" ]; then echo "RESULTAT $d : PRIS ($(python3 -c "import json;d=json.load(open('/tmp/r.json'));print([e.get('eventDate','')[:10] for e in d.get('events',[]) if e.get('eventAction')=='registration'])"))";
+            else echo "RESULTAT $d : réponse $code (à revérifier)"; fi
+          done

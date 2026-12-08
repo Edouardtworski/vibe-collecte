@@ -189,7 +189,7 @@
     }
     accueil();
   }
-  function quitter() { stop(); finCarte(); location.hash = 'compte'; }
+  function quitter() { stop(); finCarte(); if (opts.quitter) opts.quitter(); else location.hash = 'compte'; }
   let choix = {mode: 'direct', periode: 'semaine'};
   try { Object.assign(choix, JSON.parse(localStorage.getItem('strillo-geo-choix') || '{}')); } catch (e) {}
 
@@ -289,7 +289,7 @@
         <div class="gk-titre" data-titre></div><div data-pistes></div></div>
       <div class="gk-pied gk-verre">${pied}</div>
       <div class="gk-volet" data-volet></div>`;
-    q('[data-q]').onclick = () => { if (confirm(duel ? 'Quitter ? Le duel continue sans toi (0 point par titre non joué).' : 'Quitter la partie ?')) { if (duel) { stop(); accueil(); } else quitter(); } };
+    q('[data-q]').onclick = () => { if (confirm(duel ? 'Quitter ? Le duel continue sans toi (0 point par titre non joué).' : 'Quitter la partie ?')) { stop(); accueil(); } };   // 8/12 : on revient à l'accueil GeoKiosk
     if (!window.maplibregl) { await charge(ML + 'maplibre-gl.css', true); await charge(ML + 'maplibre-gl.js'); }
     ml = window.maplibregl;
     map = new ml.Map({container: q('[data-map]'), style: STYLE, center: [10, 30], zoom: 1.6, attributionControl: {compact: true}, dragRotate: false, pitchWithRotate: false});
@@ -444,7 +444,7 @@
   }
 
   // ───── duel ─────
-  const lienDuel = c => `https://strillo.fr/jouer.html?geo=${c}`;
+  const lienDuel = c => `https://strillo.fr/geokiosk.html?geo=${c}`;   // 8/12 : page à part
   async function ouvrirDuel(id) {
     stop(); duel = {id, e: null};
     try { duel.e = await rpc('geo_etat', {p_duel: id}); } catch (e) { dire2(e.message); return accueil(); }

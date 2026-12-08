@@ -1232,7 +1232,7 @@ body.sans-chat .z-chat-c,body.sans-chat .cote-g{display:none!important}
     <a href="#calcul" class="bloc" style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px"><i class="i" aria-hidden="true">?</i>Comment sont calculés les cours ?<span style="margin-left:auto;color:var(--violet)">→</span></a>
     <a href="#" id="k-revoir" class="bloc" style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px"><i class="i" aria-hidden="true">▶</i>Revoir la présentation du jeu<span style="margin-left:auto;color:var(--violet)">→</span></a>
     <a href="#" id="k-demo" class="bloc admin-seul" hidden style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px"><i class="i" aria-hidden="true">🔄</i>Revivre le parcours d'un nouvel inscrit (admin)<span style="margin-left:auto;color:var(--violet)">→</span></a>
-    <a href="#geo" id="k-geo" class="bloc admin-seul" hidden style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px"><i class="i" aria-hidden="true">🌍</i>GeoKiosk : où se passe l'actu ? (essai)<span style="margin-left:auto;color:var(--violet)">→</span></a>
+    <a href="geokiosk.html" id="k-geo" class="bloc admin-seul" hidden style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px"><i class="i" aria-hidden="true">🌍</i>GeoKiosk : où se passe l'actu ? (essai)<span style="margin-left:auto;color:var(--violet)">→</span></a>
     <div class="bloc">
       <h3>LES RÈGLES EN BREF</h3>
       <ul class="regles" style="padding-left:18px;margin:0">
@@ -4071,14 +4071,15 @@ $('k-sans-photo').onclick = async () => { const r = await sb.rpc('maj_profil', {
 // ───── GeoKiosk (6/12, essai admin) : jeu de géographie par les titres de presse, code dans geokiosk.js ─────
 // 6/12 au soir : duels 1 contre 1 ; un joueur invité par lien (?geo=CODE) ou déjà entré dans un duel y a accès aussi (geo_acces)
 let geoOk = null;
-try { const q = new URLSearchParams(location.search).get('geo'); if (q) { sessionStorage.setItem('strillo-geo-code', q); history.replaceState(null, '', location.pathname + '#geo'); } } catch (e) {}
+// 8/12 (décision d'Eddy) : GeoKiosk a sa page à part (geokiosk.html, mêmes comptes) ; les anciens liens y mènent
+try { const q = new URLSearchParams(location.search).get('geo'); if (q) location.replace('geokiosk.html?geo=' + encodeURIComponent(q)); } catch (e) {}
+const retourGeo = () => { try { return localStorage.getItem('strillo-retour') === 'geokiosk'; } catch (e) { return false; } };
 async function geoAcces() { if (geoOk === null) { const r = await sb.rpc('geo_acces'); geoOk = !r.error && !!r.data; } return geoOk; }
 async function vGeo() {
   if (!moi || !afficher.entree) return;                       // pas redessiné à chaque mise à jour des cours
   let code = null; try { code = sessionStorage.getItem('strillo-geo-code'); sessionStorage.removeItem('strillo-geo-code'); } catch (e) {}
   if (!moi.admin && !code && !(await geoAcces())) return aller('compte');
-  if (!window.GeoKiosk) await new Promise(ok => { const s = document.createElement('script'); s.src = 'geokiosk.js?v=' + Date.now(); s.onload = ok; s.onerror = ok; document.head.appendChild(s); });
-  if (window.GeoKiosk) GeoKiosk.ouvrir($('e-geo'), {code}); else dire('GeoKiosk ne se charge pas, réessaie.');
+  location.href = 'geokiosk.html' + (code ? '?geo=' + encodeURIComponent(code) : '');   // 8/12 : page à part
 }
 
 // ───── 11 · Mon compte ─────
@@ -4333,10 +4334,11 @@ else {
     if (evt === 'PASSWORD_RECOVERY') { $('nmdp').hidden = false; $('accueil').hidden = true; setTimeout(() => $('nmdp-1').focus(), 300); }
     if (session) {
       if (moi?.id === session.user.id) return;
+      if (retourGeo()) { try { localStorage.removeItem('strillo-retour'); } catch (e) {} return location.replace('geokiosk.html'); }   // connexion demandée par GeoKiosk
       clearInterval(minuteur); moi = {id: session.user.id};
       try { restaurerInstantane(); } catch (e) {}
       charger(); minuteur = setInterval(() => { if (!document.hidden) charger(); }, 120000);   // 1/12 : 2 min (au lieu de 1), rien si l'appli est en arrière-plan
-    } else { clearInterval(minuteur); if (moi?.id) try { localStorage.removeItem(CLE_PHOTO(moi.id)); } catch (e) {} moi = null; cotes = []; modeAuth(false); afficher(); if (!accVu()) montrerAccueil(); }
+    } else { clearInterval(minuteur); if (moi?.id) try { localStorage.removeItem(CLE_PHOTO(moi.id)); } catch (e) {} moi = null; cotes = []; modeAuth(false); afficher(); if (!accVu() && !retourGeo()) montrerAccueil(); }
   });
 }
 </script>
