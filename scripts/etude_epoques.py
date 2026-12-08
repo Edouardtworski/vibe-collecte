@@ -37,13 +37,25 @@ def lire(url, essais=3, pause=2):
 
 
 # ------------------------------------------------------------------ GDELT : un mois passé
+def diag_gdelt(ts):
+    """Premier fichier du mois : colonnes d'une ligne française et début de la colonne « extras »."""
+    from collecte import URL
+    brut = lire(URL.format(ts=ts))
+    texte = zipfile.ZipFile(io.BytesIO(brut)).read(zipfile.ZipFile(io.BytesIO(brut)).namelist()[0]).decode("utf-8", "replace")
+    lignes = texte.split("\n")
+    fr = [l for l in lignes if "srclc:fra" in l]
+    print(f"diagnostic {ts} : {len(lignes)} lignes, {len(fr)} en français, {sum('PAGE_TITLE' in l for l in lignes)} avec PAGE_TITLE")
+    if fr:
+        f = fr[0].split("\t")
+        print("  colonnes :", len(f), "| source :", f[3][:60], "| url :", f[4][:100], "| dernière :", f[-1][:200])
+
 def gdelt(mois):
     import geokiosk
     from collecte import lire_lot
     from sources import exclu, etranger
     ref = geokiosk.referentiels()
     a, m = map(int, mois.split("-"))
-    d, titres, fichiers, manques = date(a, m, 1), [], 0, 0
+    d, titres, fichiers, manques, nfr = date(a, m, 1), [], 0, 0, 0
     while d.month == m:
         for h in (6, 8, 10, 12, 14, 16, 18, 20):
             ts = f"{d:%Y%m%d}{h:02d}0000"
@@ -54,11 +66,14 @@ def gdelt(mois):
             if not r:
                 manques += 1; continue
             fichiers += 1
+            if fichiers == 1:
+                diag_gdelt(ts)
+            nfr += r[0]
             for _, source, url, titre in r[1]:
                 if titre and not exclu(source) and not etranger(source):
                     titres.append((source, titre, url))
         d += timedelta(days=1)
-    print(f"{fichiers} fichiers lus, {manques} absents, {len(titres)} titres français")
+    print(f"{fichiers} fichiers lus, {manques} absents, {nfr} articles en français, {len(titres)} titres français")
     classe = geokiosk.analyser(titres, ref)
     jouables = []
     for e in classe:
