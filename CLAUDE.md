@@ -748,7 +748,13 @@ expliqué dans les règles « En pratique » ; « Ça retombe » inchangé) (Tou
   « une année » possible à partir de ~2020-2021 (année exacte de départ des titres à vérifier). Pistes ajoutées le 8/12 au soir (demande d'Eddy : « explore les pistes ») : `plans DEBUT FIN` = plans de site des journaux
   (`SOURCES` de `histo_rss.py`) d'une semaine passée, titres réels ou reconstruits depuis l'adresse, 20 vrais titres relus sur la page de
   l'article (`titre_page`) ; `wiki AAAA-MM,…` = pages mensuelles de Wikipédia FR (« Juin 2018 », « Septembre 1914 ») : une ligne
-  par événement, lieu unique repéré (villes GeoNames, ou index ancien pour avant 1950). Maquette du futur accueil GeoKiosk (Aujourd'hui /
+  par événement, lieu unique repéré (villes GeoNames, ou index ancien pour avant 1950). **Résultats** : GDELT **juin 2020 : 148 manches** (titres présents dès 2020 ; 2019 non mesuré) ;
+  **plans de site** : adresses d'articles disponibles au moins jusqu'en 2012 (Le Figaro ~400/jour, La Dépêche ~700, 20 Minutes ~200,
+  BFMTV, La Croix, Paris Match ; Le Monde, Télérama, 01net en échec), mais le titre n'est le plus souvent que l'adresse (minuscules, sans
+  accents) → titre réel relu sur la page de l'article : 19 sur 20 en 2018, 13 sur 20 en 2012 (à faire seulement pour les adresses qui citent
+  une ville) ; **Wikipédia** (pages du mois) : 2 à 15 événements jouables par mois (1914, 1870, 1944, 2012, 2018), propres mais peu nombreux.
+  Europresse (base payante, extraction interdite sans licence), Bpi (accès sur place) et RetroNews (filiale de la BnF, payante) : pas
+  utilisables sans accord. Maquette du futur accueil GeoKiosk (Aujourd'hui /
   Une année / L'histoire) : https://claude.ai/artifact/MEpsz3BDNzL9DvSHsEXFin (rien de construit). Droits : presse ancienne libre de droits, mais réutilisation commerciale des fichiers Gallica soumise à redevance.
 - Étude ponctuelle (2/12) : `etude-videos.yml` / `scripts/etude_videos.py` — vidéos courtes (Shorts) YouTube des médias :
   identifiant de chaîne (nom encodé pour les accents), nombre de vidéos et de Shorts sur 48 h ; rapport dans le journal, ne modifie rien.
