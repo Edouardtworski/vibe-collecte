@@ -244,7 +244,7 @@ ATROCES = [" " + x for x in ("massacre", "pogrom", "genocide", "extermination", 
                              "attentat", "execution", "execute", "fusille", "pendu", "supplicie", "torture", "charnier")]
 
 
-NON_LIEUX = {"delta", "kennedy", "commonwealth", "liberation", "carrefour", "lincoln", "omicron"}
+NON_LIEUX = {"delta", "kennedy", "commonwealth", "liberation", "carrefour", "lincoln", "omicron", "corona", "edison"}
 PERSONNE = re.compile(r"(?:\b[A-Z]\.\s*|\b[A-Z][a-zé]+\s+[A-Z]\.\s*)\{X\}|variant \{X\}|Compagnon de la \{X\}")
 
 
@@ -255,9 +255,24 @@ MOTS_LIEU = {"le", "la", "les", "l", "de", "du", "des", "a", "au", "aux", "en", 
 def nom_de_personne(masque):
     """« Juan Francisco {X} Larraín », « général {X} Pétain » : le lieu trouvé est un nom de personne."""
     for m in re.finditer(r"([A-ZÀ-Ý][\w'’.-]*)\s+\{X\}", masque):
-        if m.start() > 0 and norm(m.group(1)).strip() not in MOTS_LIEU and not re.search(r"[.:;!?]\s*$", masque[:m.start()]):
-            return True
-    return bool(re.search(r"\{X\}\s+[A-ZÀ-Ý][a-zà-ÿ]", masque))
+        if norm(m.group(1)).strip() not in MOTS_LIEU:
+            return True                                   # « Thomas {X} », « Juan Francisco {X} »
+    return bool(re.search(r"\{X\}\s+[A-ZÀ-Ý][a-zà-ÿ]|\{X\}-[A-ZÀ-Ý]|[A-Za-zà-ÿ]-\{X\}|\{X\} do\b", masque))   # « {X}-Belsen »
+
+
+# anciens noms de villes : seulement ces renommages sont expliqués (« Petrograd (aujourd'hui Saint-Pétersbourg) ») ;
+# sinon GeoNames donnerait le nom anglais (Athens, Cairo)
+RENOMMEES = {"petrograd": "Saint-Pétersbourg", "leningrad": "Saint-Pétersbourg", "constantinople": "Istanbul",
+             "lemberg": "Lviv", "lvov": "Lviv", "stalingrad": "Volgograd", "konigsberg": "Kaliningrad", "dantzig": "Gdańsk",
+             "danzig": "Gdańsk", "breslau": "Wrocław", "smyrne": "İzmir", "bombay": "Mumbai", "saigon": "Hô Chi Minh-Ville",
+             "batavia": "Jakarta", "leopoldville": "Kinshasa", "elisabethville": "Lubumbashi", "christiania": "Oslo",
+             "pressbourg": "Bratislava", "presbourg": "Bratislava", "tsaritsyne": "Volgograd", "edo": "Tokyo",
+             "fort-dauphin": "Tôlanaro", "port-etienne": "Nouadhibou", "philippeville": "Skikda", "bone": "Annaba",
+             "fort-lamy": "N'Djaména", "tananarive": "Antananarivo", "salisbury": "Harare", "rangoon": "Yangon",
+             "pekin": "Pékin", "canton": "Canton", "stanleyville": "Kisangani", "sverdlovsk": "Iekaterinbourg",
+             "gorki": "Nijni Novgorod", "kuibychev": "Samara", "tiflis": "Tbilissi", "reval": "Tallinn", "vilna": "Vilnius",
+             "kovno": "Kaunas", "memel": "Klaipėda", "fiume": "Rijeka", "pola": "Pula", "laibach": "Ljubljana",
+             "agram": "Zagreb", "pest": "Budapest", "bude": "Budapest", "carlsbad": "Karlovy Vary", "reichenberg": "Liberec"}
 
 
 def publier(dossier, sortie):
@@ -293,8 +308,9 @@ def publier(dossier, sortie):
                 continue
             m = {"d": x["date"], "l": x["lieu"], "p": x.get("pays", ""), "la": x["lat"], "lo": x["lon"], "t": x["titre"],
                  "m": x["masque"], "s": x.get("source", ""), "u": x.get("url", "")}
-            if x.get("actuel"):
-                m["a"] = x["actuel"]
+            ancien = RENOMMEES.get(norm(x["lieu"]).strip().replace(" ", "-"), RENOMMEES.get(norm(x["lieu"]).strip()))
+            if ancien and ancien != x["lieu"]:
+                m["a"] = ancien
             if x.get("lire") and x["lire"] != x.get("url"):
                 m["r"] = x["lire"]
             m["k"] = "presse" if presse else "wiki"
