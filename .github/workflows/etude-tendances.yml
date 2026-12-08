@@ -18,6 +18,10 @@ on:
         description: "Copier d'abord la table tendances_courbes dans la release etudes (oui/non ; non = reprendre le fichier déjà déposé)"
         required: false
         default: "oui"
+      pause:
+        description: "Pause en secondes entre deux lectures de la base (0.5 la nuit ; plus en journée pour ne pas ralentir le jeu)"
+        required: false
+        default: "0.5"
 permissions:
   contents: write
 jobs:
@@ -33,6 +37,7 @@ jobs:
           gh release upload etudes tendances_courbes.tsv.gz --clobber
         env:
           GH_TOKEN: ${{ github.token }}
+          PAUSE_COPIE: ${{ github.event.inputs.pause }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
       - name: Reprendre le fichier déjà déposé
@@ -47,6 +52,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           COURBES_FICHIER: tendances_courbes.tsv.gz
+          PAUSE: ${{ github.event.inputs.pause }}
           MAX_EVENEMENTS: ${{ github.event.inputs.max }}
           MINUTES_1: ${{ github.event.inputs.minutes_1 }}
           MINUTES_2: ${{ github.event.inputs.minutes_2 }}

@@ -50,7 +50,7 @@ with gzip.open(sortie, "wt", encoding="utf-8") as f:
                 f.write(f"{source}\t{r['titre']}\t{r['heure']}\t{r['valeur']}\n")
             n += len(page)
             titre, heure = page[-1]["titre"], page[-1]["heure"]
-            time.sleep(0.3)
+            time.sleep(float(os.environ.get("PAUSE_COPIE") or 0.3))
             if n % 50000 < 1000:
                 print(f"  {n} lignes ({time.time() - t0:.0f} s)", flush=True)
 print(f"Courbes copiées : {n} lignes en {time.time() - t0:.0f} s → {sortie}")
