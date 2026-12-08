@@ -87,6 +87,13 @@
 .gk-amis{max-height:50vh;overflow:auto}
 .gk-regles{list-style:none;padding:0;margin:14px 0 0}.gk-regles li{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:13px 14px;margin-bottom:9px;font-size:14.5px;line-height:1.4}
 .gk-regles li>span{font-size:22px;line-height:1}.gk-regles b{color:#fff}.gk-regles small{display:block;color:#9AA6BF;font-size:12.5px;margin-top:3px}
+.gk-date{font:800 11.5px var(--mono);letter-spacing:.08em;color:${ROUGE};text-transform:uppercase;margin-bottom:3px}
+.gk-lire a{display:block;margin-top:7px;font:700 13.5px var(--texte);color:#2747c9;text-decoration:none}
+.gk-comp{margin-top:10px;font-size:13.5px;line-height:1.45;color:#2b3550}.gk-comp b{display:block;font:800 12px var(--texte);color:#0B1220;margin-bottom:3px}
+.gk-appris{padding:12px 0;border-top:1px solid rgba(255,255,255,.1)}.gk-appris:first-child{border-top:0}
+.gk-appris .d{font:700 11px var(--mono);letter-spacing:.06em;color:#9AA6BF;text-transform:uppercase}
+.gk-appris .f{font-family:Newsreader,Georgia,serif;font-size:16.5px;line-height:1.3;margin:3px 0}.gk-appris .gk-trouve{background:none;color:var(--lime);padding:0}
+.gk-appris a{display:inline-block;margin:4px 12px 0 0;font-size:12.5px;color:#9AA6BF}
 .gk-aide{border:0;background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:7px 12px;font:700 12.5px var(--texte);margin-left:auto}`;
 
   let racine, P, map, ml, etat, minuteur, sondage, mPose, mVrai, mAdv, duel, opts = {};
@@ -96,6 +103,33 @@
   const cle = () => 'strillo-geo-' + (P && P.jour);
   const lire = () => { try { return JSON.parse(localStorage.getItem(cle()) || 'null'); } catch (e) { return null; } };
   const ecrire = v => { try { localStorage.setItem(cle(), JSON.stringify(v)); } catch (e) {} };
+  const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  const dateTxt = d => { const [a, m, j] = String(d || '').split('-').map(Number); if (!a) return ''; if (!m) return String(a);
+    return (j ? (j === 1 ? '1er' : j) + ' ' : '') + MOIS[m - 1] + ' ' + a; };
+  const nomLieu = L => L.actuel ? `${L.lieu} (aujourd’hui ${L.actuel})` : L.lieu;
+  // la une d'un quotidien du lendemain sur Gallica (BnF) : simple lien, le joueur la lit chez la BnF
+  function une(d) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d || '')) return null;
+    const t = new Date(d + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() + 1);
+    const y = t.getUTCFullYear(), iso = t.toISOString().slice(0, 10);
+    const j = y >= 1854 && y < 1863 ? ['Figaro', 'cb34355551z'] : y >= 1863 && y < 1876 ? ['Petit Journal', 'cb32895690j']
+      : y >= 1876 && iso <= '1944-08-16' ? ['Petit Parisien', 'cb34419111x'] : null;
+    return j && {nom: 'Le ' + j[0], quand: dateTxt(iso), url: `https://gallica.bnf.fr/ark:/12148/${j[1]}/date${iso.replaceAll('-', '')}`};
+  }
+  const titreWiki = u => { try { return decodeURIComponent(u.split('/wiki/')[1]).replaceAll('_', ' '); } catch (e) { return ''; } };
+  function liens(L) {
+    if (L.k === 'presse') return `<a href="${esc(L.url)}" target="_blank" rel="noopener">📰 ${esc(L.source)} · lire l'article ↗</a>`;
+    const u = une(L.date), art = L.lire || L.url;
+    return `<a href="${esc(art)}" target="_blank" rel="noopener">📖 Wikipédia · ${esc(titreWiki(art))} ↗</a>`
+      + (u ? `<a href="${esc(u.url)}" target="_blank" rel="noopener">🗞️ La une du ${esc(u.nom)} du ${esc(u.quand)} · Gallica (BnF) ↗</a>` : '');
+  }
+  async function comprendre(L, el) {   // début de la page Wikipédia de l'événement (texte libre, Wikipédia cité)
+    if (!el || L.k === 'presse' || !L.lire) return;
+    try { const r = await (await fetch('https://fr.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(titreWiki(L.lire)))).json();
+      let x = (r.extract || '').trim(); if (x.length < 60) return;
+      if (x.length > 460) x = x.slice(0, x.lastIndexOf(' ', 450)) + '…';
+      el.innerHTML = `<b>Pour comprendre</b>${esc(x)}`; } catch (e) {}
+  }
   const ptsDe = d => d == null ? 0 : d < 25 ? 5000 : Math.round(5000 * Math.exp(-d / 1500));
   const carre = p => p >= 4500 ? '🎯' : p >= 3500 ? '🟩' : p >= 2000 ? '🟨' : p >= 700 ? '🟧' : '🟥';
   const motPts = p => p >= 4500 ? 'Dans le mille !' : p >= 3500 ? 'Très près' : p >= 2000 ? 'Pas loin' : p >= 700 ? 'Encore un effort' : 'Trop loin';
@@ -165,6 +199,11 @@
       <div style="display:flex;align-items:center;gap:10px"><p style="color:#9AA6BF;margin:0">Un titre de presse, une ville cachée : pose ton épingle sur la carte.</p><button class="gk-aide" data-aide>❓ Règles</button></div>
       <div class="gk-h" data-solo><p class="gk-k">PARTIE DU JOUR · SOLO</p><h2>5 titres de l'actu</h2><p data-solo-t>Chargement…</p>
         <button class="gk-b lime" style="width:100%;margin-top:12px" data-solo-b disabled>Jouer</button></div>
+      <div class="gk-h" data-voy hidden><p class="gk-k">VOYAGE DANS LE TEMPS · SOLO · ESSAI</p><h2>Rejoue une année ou une époque</h2>
+        <p>De vrais titres de presse depuis 2012, les grands événements de l'histoire avant. Après chaque réponse : de quoi lire.</p>
+        <p class="gk-k" style="margin-top:12px">UNE ANNÉE</p><div class="gk-seg" data-ans></div>
+        <p class="gk-k">L'HISTOIRE</p><div class="gk-seg" data-epq></div>
+        <button class="gk-b lime" style="width:100%" data-voy-b disabled>Choisis une période</button></div>
       <div class="gk-h"><p class="gk-k">DUEL 1 CONTRE 1</p><h2>Défie quelqu'un</h2>
         <p>6 000 points de vie chacun. À chaque titre, le plus loin perd l'écart de points.</p>
         <p class="gk-k" style="margin-top:14px">COMMENT</p>
@@ -191,6 +230,18 @@
     rpc('geo_reserve').then(r => { const besoin = n => (r[n] || 0) >= 12; racine.querySelectorAll('[data-per] button').forEach(b => {
       b.disabled = !besoin(b.dataset.v); b.title = fmt(r[b.dataset.v] || 0) + ' lieux'; });
       if (!besoin(choix.periode)) { const ok = Object.keys(PERIODES).find(besoin); if (ok) { choix.periode = ok; seg('[data-per]', 'periode'); } } }).catch(() => {});
+    // voyage dans le temps (8/12) : fichiers histoire/*.json publiés avec la page
+    fetch('histoire/index.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.json()).then(ix => {
+      const z = q('[data-voy]'); ix = (ix || []).filter(i => i.n >= 12); if (!z || !ix.length) return; z.hidden = false;
+      const bouton = (i) => `<button data-v="${esc(i.id)}" title="${fmt(i.n)} lieux">${esc(i.nom)}</button>`;
+      q('[data-ans]').innerHTML = ix.filter(i => i.groupe === 'annee').map(bouton).join('') || '<p>Récolte en cours…</p>';
+      q('[data-epq]').innerHTML = ix.filter(i => i.groupe === 'histoire').sort((a, b) => a.debut - b.debut).map(bouton).join('') || '<p>Récolte en cours…</p>';
+      const maj = () => { z.querySelectorAll('[data-ans] button,[data-epq] button').forEach(b => b.classList.toggle('on', b.dataset.v === choix.voy));
+        const i = ix.find(x => x.id === choix.voy), b = q('[data-voy-b]'); b.disabled = !i; b.textContent = i ? `Jouer · ${i.nom} · 5 lieux` : 'Choisis une période';
+        b.onclick = () => i && voyage(i); };
+      z.querySelectorAll('[data-ans] button,[data-epq] button').forEach(b => b.onclick = () => { choix.voy = b.dataset.v;
+        try { localStorage.setItem('strillo-geo-choix', JSON.stringify(choix)); } catch (e) {} maj(); });
+      maj(); }).catch(() => {});
     // partie du jour
     try { P = await (await fetch('geokiosk.json?t=' + Date.now(), {cache: 'no-store'})).json(); } catch (e) { P = null; }
     if (P) P.mystere = null;   // 6/12 : lieu mystère retiré (décision d'Eddy : « il faut deviner un lieu, c'est tout »)
@@ -289,6 +340,37 @@
     for (let i = 0; i < 50; i++) { const d = document.createElement('div'); d.className = 'gk-conf'; d.style.left = Math.random() * 100 + '%'; d.style.background = cols[i % 5]; d.style.animationDelay = Math.random() * .4 + 's'; racine.appendChild(d); setTimeout(() => d.remove(), 2300); }
     try { navigator.vibrate && navigator.vibrate([60, 40, 60]); } catch (e) {} }
 
+  // ───── voyage dans le temps (solo, 5 lieux tirés au hasard dans une année ou une époque) ─────
+  async function voyage(i) {
+    let l; try { l = await (await fetch(`histoire/${i.id}.json`)).json(); } catch (e) { return dire2('Impossible de charger cette époque.'); }
+    for (let k = l.length - 1; k > 0; k--) { const r = Math.floor(Math.random() * (k + 1)); [l[k], l[r]] = [l[r], l[k]]; }
+    const pris = [], vus = new Set();
+    for (const m of l) { const c = m.a || m.l; if (vus.has(c)) continue; vus.add(c); pris.push(m); if (pris.length === 5) break; }
+    pris.sort((a, b) => a.d < b.d ? -1 : 1);
+    P = {jour: 'voyage', voyage: i, etapes: pris.map(m => ({lieu: m.l, actuel: m.a, pays: m.p, lat: m.la, lon: m.lo, titre: m.t, masque: m.m,
+      source: m.s, url: m.u, lire: m.r, date: m.d, k: m.k}))};
+    solo();
+  }
+  function bilanVoyage(res) {
+    const V = P.voyage, total = res.reduce((s, r) => s + r.pts, 0), gr = res.map(r => r.carre).join('');
+    const texte = `GeoKiosk · ${V.nom} 🕰️\n${gr}\n${fmt(total)} / ${fmt(res.length * 5000)} pts`;
+    page(entete('GEOKIOSK · ' + esc(String(V.nom).toUpperCase())) + `
+      <div class="gk-gros" style="margin-top:14px">${fmt(total)} <span style="font-size:20px">pts</span></div>
+      <div class="gk-grille">${gr}</div>
+      <p class="gk-k">CE QUE TU AS APPRIS</p>
+      <div class="gk-bloc">${res.map(r => `<div class="gk-appris"><div class="d">${r.carre} ${esc(dateTxt(r.date))} · ${esc(nomLieu(r))}, ${esc(r.pays)}</div>
+        <div class="f">${cache(r.masque, r.lieu)}</div>${liens(r)}</div>`).join('')}</div>
+      <p class="gk-k">À PARTAGER</p><div class="gk-partage" data-txt>${esc(texte)}</div>
+      <button class="gk-b lime" style="width:100%" data-encore>🔁 Rejouer · ${esc(V.nom)}</button>
+      <button class="gk-b bis" style="width:100%;margin-top:8px" data-copier>📋 Copier</button>
+      <button class="gk-b bis" style="width:100%;margin-top:8px" data-acc>Changer d'époque</button>`);
+    q('[data-encore]').onclick = () => voyage(V);
+    q('[data-acc]').onclick = accueil;
+    q('[data-copier]').onclick = async () => {
+      try { await navigator.clipboard.writeText(texte); dire2('Copié !'); }
+      catch (e) { const r = document.createRange(); r.selectNodeContents(q('[data-txt]')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } };
+  }
+
   // ───── partie du jour (solo) ─────
   const nbLieux = () => P.etapes.length + (P.mystere ? 1 : 0);
   const maxSolo = () => P.etapes.length * 5000 + (P.mystere ? 5000 : 0);
@@ -313,7 +395,7 @@
     const tot = etat.resultats.reduce((x, r) => x + r.pts, 0); q('[data-sc]').textContent = fmt(tot) + ' pts';
     const b = q('[data-ind-b]'); b.hidden = !mystere(); b.disabled = false;
     if (mystere()) { q('[data-titre]').innerHTML = '<span style="font:15px var(--texte);color:var(--gris)">Quelle ville fait parler la presse ? Moins tu lis de titres, plus tu gagnes.</span>'; pistes(); }
-    else { q('[data-titre]').innerHTML = cache(L.masque); q('[data-pistes]').innerHTML = ''; }
+    else { q('[data-titre]').innerHTML = (P.voyage ? `<div class="gk-date">${esc(dateTxt(L.date))}</div>` : '') + cache(L.masque); q('[data-pistes]').innerHTML = ''; }
     lancerChrono(validerSolo);
   }
   function validerSolo() {
@@ -322,19 +404,21 @@
     q('[data-val]').disabled = true; q('[data-ind-b]').disabled = true;
     const dist = ep ? km(ep, vrai) : null, brut = ptsDe(dist), mult = mystere() ? MULT_MY[etat.pistes - 1] : 1, pts = Math.round(brut * mult);
     etat.resultats.push({lieu: L.lieu, pays: L.pays, dist, pts, carre: ep ? carre(brut) : '⬜', pistes: etat.pistes, mystere: mystere(),
-      titre: mystere() ? null : L.titre, source: L.source, url: L.url});
-    q('[data-titre]').innerHTML = mystere() ? `<span style="font:15px var(--texte);color:var(--gris)">Le lieu mystère était…</span>` : cache(L.masque, L.lieu);
+      titre: mystere() ? null : L.titre, source: L.source, url: L.url, masque: L.masque, date: L.date, actuel: L.actuel, lire: L.lire, k: L.k});
+    q('[data-titre]').innerHTML = mystere() ? `<span style="font:15px var(--texte);color:var(--gris)">Le lieu mystère était…</span>` : (P.voyage ? `<div class="gk-date">${esc(dateTxt(L.date))}</div>` : '') + cache(L.masque, L.lieu);
     if (mystere()) q('[data-pistes]').innerHTML = P.mystere.pistes.map(x => `<div class="gk-piste">${cache(x.masque, L.lieu)}</div>`).join('');
-    montrer(vrai, L.lieu, ep, null);
+    montrer(vrai, P.voyage ? nomLieu(L) : L.lieu, ep, null);
     if (brut >= 4500) confettis();
     const detail = dist === null ? '⏱ Temps écoulé, pas d’épingle' : `<b>${fmt(dist)} km</b> d'erreur · ${motPts(brut)}${mult < 1 ? ` · ${etat.pistes} titres lus (× ${String(mult).replace('.', ',')})` : ''}`;
     const arts = (mystere() ? P.mystere.pistes : [L]).map(x => `<div class="gk-titre">${esc(x.titre)}</div><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.source)} · lire l'article ↗</a>`).join('<div style="height:8px"></div>');
     const dernier = etat.etape >= nbLieux() - 1;
     const v = ouvrirVolet(`<div class="gk-res"><div class="p">${dist === null ? '⬜' : carre(brut)}</div><div><div class="n">+${fmt(pts)} pts</div><div class="t">${detail}</div></div></div>
-      <div class="gk-art">${arts}</div>
-      <p class="gk-src" style="margin:0 0 12px">${esc(L.lieu)}, ${esc(L.pays)}${L.pop ? ' · ' + fmt(Math.round(L.pop / 1000) * 1000) + ' habitants' : ''} · cité par ${L.sites} site${L.sites > 1 ? 's' : ''} en 24 h</p>
+      ${P.voyage ? `<div class="gk-art"><p class="gk-src" style="margin:0">${esc(dateTxt(L.date))} · ${esc(nomLieu(L))}, ${esc(L.pays)}</p>
+        <div class="gk-lire">${liens(L)}</div><div class="gk-comp" data-comp></div></div>` : `<div class="gk-art">${arts}</div>
+      <p class="gk-src" style="margin:0 0 12px">${esc(L.lieu)}, ${esc(L.pays)}${L.pop ? ' · ' + fmt(Math.round(L.pop / 1000) * 1000) + ' habitants' : ''} · cité par ${L.sites} site${L.sites > 1 ? 's' : ''} en 24 h</p>`}
       <button class="gk-b ${dernier ? 'lime' : ''}" data-suiv style="width:100%">${dernier ? 'Voir mon bilan' : etat.etape === P.etapes.length - 1 && P.mystere ? 'Vers le lieu mystère ⭐' : 'Titre suivant →'}</button>`, ep ? 1300 : 900);
-    v.querySelector('[data-suiv]').onclick = () => { etat.etape++; if (etat.etape >= nbLieux()) { ecrire({fini: true, resultats: etat.resultats}); bilan(etat.resultats); } else lancerSolo(); };
+    comprendre(L, v.querySelector('[data-comp]'));
+    v.querySelector('[data-suiv]').onclick = () => { etat.etape++; if (etat.etape >= nbLieux()) { if (P.voyage) return bilanVoyage(etat.resultats); ecrire({fini: true, resultats: etat.resultats}); bilan(etat.resultats); } else lancerSolo(); };
   }
   function bilan(res) {
     const total = res.reduce((s, r) => s + r.pts, 0), kmT = res.reduce((s, r) => s + (r.dist ?? 0), 0);

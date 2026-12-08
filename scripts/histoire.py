@@ -10,7 +10,11 @@ Ne touche ni le jeu ni la base : fabrique des fichiers de manches déposés dans
                         → plans-AAAA.json.gz ;
   · wiki DEBUT FIN    : pages mensuelles de Wikipédia FR (« Septembre 1914 ») de l'année DEBUT à FIN ; un événement = une manche
                         s'il cite un seul lieu → wiki-DEBUT-FIN.json.gz.
-Une manche = {date, lieu, pays, cc, lat, lon, titre, masque, source, url}."""
+Une manche = {date, lieu, pays, cc, lat, lon, titre, masque, source, url} ; Wikipédia ajoute « lire » (page de l'événement)
+et « actuel » (nom actuel d'un ancien nom de ville).
+
+  · publier DOSSIER SORTIE : fichiers de la release → SORTIE/index.json + un fichier par époque, publiés avec la page
+                            (mots de drame retirés ; avant 1946 seulement les atrocités, la guerre reste de l'histoire)."""
 import gzip
 import json
 import os
@@ -102,10 +106,67 @@ def plans(annee):
     return out
 
 
+ROMAIN = re.compile(r"^[IVXLC]+$")
+
+
+def _modele(m):
+    """Modèle Wikipédia {{…}} → texte lisible (dates, nombres, siècles), sinon rien."""
+    morceaux = [x.strip() for x in m.group(1).split("|")]
+    nom, pos = morceaux[0].lower(), [x for x in morceaux[1:] if "=" not in x]
+    if nom in ("1er", "er", "e", "ème", "re", "ers", "es", "1re"):
+        return {"1er": "1er", "1re": "1re"}.get(nom, nom)
+    if nom.startswith("date") or nom in ("nombre", "nb", "unité", "unite", "formatnum", "nobr", "citation", "nombre romain", "num"):
+        return " ".join(pos)
+    if nom in ("lang", "langue") and len(pos) >= 2:
+        return pos[-1]
+    if nom in ("s", "sp", "siècle", "s-") and pos and ROMAIN.match(pos[0]):
+        return pos[0] + "e siècle"
+    if ROMAIN.match(morceaux[0]):                  # {{XIX}}e
+        return morceaux[0]
+    return ""
+
+
+def deplier(t):
+    t = re.sub(r"<ref[^>]*/>|<ref.*?</ref>|<!--.*?-->", "", t)
+    for _ in range(4):                             # modèles imbriqués : du plus intérieur au plus extérieur
+        t2 = re.sub(r"\{\{([^{}]*)\}\}", _modele, t)
+        if t2 == t:
+            break
+        t = t2
+    return t
+
+
+LIEN = re.compile(r"\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]*))?\]\]")
+MOIS_RX = r"(janvier|février|fevrier|mars|avril|mai|juin|juillet|août|aout|septembre|octobre|novembre|décembre|decembre)"
+PORTEUR = re.compile(r"bataille|traité|traite|pacte|siège|siege|conférence|conference|sommet|accord|élection|election|festival|jeux|"
+                     r"exposition|révolution|revolution|insurrection|congrès|congres|armistice|offensive|campagne|guerre|crise|grève|"
+                     r"greve|coupe|championnat|tour de|concile|convention|proclamation|fondation|inauguration|incendie|catastrophe|"
+                     r"expédition|expedition|libération|liberation|occupation|débarquement|debarquement|procès|proces|loi|"
+                     r"constitution|référendum|referendum|visite|voyage|ouverture|création|creation", re.I)
+
+
+def article(brut, lieu, pays):
+    """Lien de l'événement dans la ligne (bataille, traité…), sinon le premier lien qui n'est ni une date, ni le lieu, ni un pays."""
+    ok = []
+    for m in LIEN.finditer(brut):
+        cible = m.group(1).strip()
+        n = norm(cible).strip()
+        if (re.fullmatch(r"\d{1,4}", cible) or re.match(r"^\d{1,2}(er)?\s+" + MOIS_RX, cible, re.I)
+                or re.match(r"^" + MOIS_RX + r"\s+\d{3,4}$", cible, re.I) or n == norm(lieu).strip() or n in pays
+                or ":" in cible):
+            continue
+        ok.append(cible)
+    if not ok:
+        return None
+    meilleur = next((c for c in ok if PORTEUR.search(c)), ok[0])
+    return "https://fr.wikipedia.org/wiki/" + urllib.parse.quote(meilleur.replace(" ", "_"))
+
+
 def wiki(debut, fin):
-    from etude_epoques import MOIS_FR, WIKI_NET, index_gallica, lire, villes_phrase
+    from etude_epoques import MOIS_FR, index_gallica, lire, villes_phrase
     import geokiosk
     idx, ref, out = index_gallica(), geokiosk.referentiels(), []
+    pays = {norm(v).strip() for v in ref[1].values()} | {"france", "etats unis", "allemagne", "angleterre", "russie", "urss"}
     for a in range(debut, fin + 1):
         for m in range(1, 13):
             page = f"{MOIS_FR[m - 1].capitalize()} {a}"
@@ -115,20 +176,35 @@ def wiki(debut, fin):
             except Exception:
                 continue
             time.sleep(0.3)
-            jour = None
+            jour, section = None, ""
             for l in wt.splitlines():
-                tete = re.match(r"^=+\s*(\d{1,2})(?:er)?\s", l)
-                if tete:
-                    jour = int(tete.group(1)); continue
-                if not l.startswith("*"):
+                if l.startswith("="):
+                    tete = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", deplier(l)).strip("= ").strip()
+                    if re.search(r"naissance|décès|deces|mort|nécrolog|necrolog|voir aussi|références|notes|liens", tete, re.I):
+                        section = "hors"; continue
+                    section = ""
+                    j = re.search(r"(?:^|\s)(\d{1,2})(?:er)?\s+" + MOIS_RX, tete, re.I)
+                    jour = int(j.group(1)) if j else None
                     continue
-                t = l.lstrip("*: ")
-                j0 = re.match(r"(\d{1,2})(?:er)?\s+\w+\s*:\s*", re.sub(r"\[\[|\]\]", "", t))
-                for rx, rep in WIKI_NET:
-                    t = rx.sub(rep, t)
-                t = re.sub(r"^\d{1,2}(?:er)?\s+\w+\s*:\s*", "", t.strip())
-                if not 30 <= len(t) <= 240:
+                if section == "hors" or not l.startswith("*"):
                     continue
+                niveau = len(l) - len(l.lstrip("*"))
+                brut = deplier(l.lstrip("*: ").strip())
+                t = LIEN.sub(lambda x: x.group(2) or x.group(1), brut)
+                t = re.sub(r"'{2,3}|<[^>]+>|\[https?://\S+\s?([^\]]*)\]", lambda x: x.group(1) if x.lastindex else "", t)
+                t = re.sub(r"\s+", " ", t).strip()
+                j0 = re.match(r"^(\d{1,2})(?:er)?\s+" + MOIS_RX + r"(?:\s+\d{3,4})?\s*[:,–—-]?\s*", t, re.I)
+                if j0:
+                    t = t[j0.end():]
+                    if niveau == 1:
+                        jour = int(j0.group(1))
+                elif niveau == 1 and not re.match(r"^\d", t):
+                    pass                                    # ligne sans date : garde le jour de la section
+                t = re.sub(r"^[\s:;,.–—-]+", "", t).strip()
+                if t[:1].islower():
+                    t = t[0].upper() + t[1:]
+                if not 30 <= len(t) <= 240 or re.search(r"\s[.,;:)]|\(\s*\)|\(°|†|\s{2}|\{|\}|\[|\]", t):
+                    continue                                # un morceau a disparu (modèle inconnu) : phrase bancale
                 if a < 1950:
                     v = villes_phrase(t, idx)
                     if len({x[0]["nom"] for x in v}) != 1:
@@ -136,8 +212,11 @@ def wiki(debut, fin):
                     lieu, mq = v[0][0], t
                     for _, a0, z in sorted(v, key=lambda q: -q[1]):
                         mq = mq[:a0] + "{X}" + mq[z:]
-                    fiche = {"lieu": t[v[0][1]:v[0][2]], "pays": lieu["cc"], "cc": lieu["cc"], "lat": round(lieu["lat"], 4),
-                             "lon": round(lieu["lon"], 4)}
+                    texte = t[v[0][1]:v[0][2]]
+                    fiche = {"lieu": texte, "pays": ref[1].get(lieu["cc"], lieu["cc"]), "cc": lieu["cc"],
+                             "lat": round(lieu["lat"], 4), "lon": round(lieu["lon"], 4)}
+                    if norm(texte).strip() != norm(lieu["nom"]).strip():
+                        fiche["actuel"] = lieu["nom"]            # Petrograd → Saint-Pétersbourg
                 else:
                     tr = geokiosk.trouver(t, ref[0])
                     if len({x[0]["id"] for x in tr}) != 1:
@@ -146,15 +225,73 @@ def wiki(debut, fin):
                     mq = geokiosk.masquer(t, [(x[1], x[2]) for x in tr])
                     fiche = {"lieu": t[tr[0][1]:tr[0][2]], "pays": ref[1].get(v0["cc"], v0["cc"]), "cc": v0["cc"],
                              "lat": v0["lat"], "lon": v0["lon"]}
-                dj = int(j0.group(1)) if j0 else jour
                 try:
-                    dt = date(a, m, dj).isoformat() if dj else f"{a}-{m:02d}"
+                    dt = date(a, m, jour).isoformat() if jour else f"{a}-{m:02d}"
                 except ValueError:
                     dt = f"{a}-{m:02d}"
-                out.append(dict(fiche, date=dt, titre=t, masque=mq, source="fr.wikipedia.org",
-                                url="https://fr.wikipedia.org/wiki/" + urllib.parse.quote(page.replace(" ", "_"))))
+                mois_url = "https://fr.wikipedia.org/wiki/" + urllib.parse.quote(page.replace(" ", "_"))
+                out.append(dict(fiche, date=dt, titre=t, masque=mq, source="fr.wikipedia.org", url=mois_url,
+                                lire=article(brut, fiche["lieu"], pays) or mois_url))
         print(a, len(out), "manches", flush=True)
     return out
+
+
+EPOQUES = [("avant-1870", "Avant 1870", 1700, 1869), ("1870-1913", "De 1870 à la Belle Époque", 1870, 1913),
+           ("1914-1918", "La Grande Guerre", 1914, 1918), ("1919-1938", "L'entre-deux-guerres", 1919, 1938),
+           ("1939-1945", "La Seconde Guerre mondiale", 1939, 1945), ("1946-1975", "Les Trente Glorieuses", 1946, 1975),
+           ("1976-1999", "La fin du XXe siècle", 1976, 1999), ("2000-2011", "Les années 2000", 2000, 2011)]
+ATROCES = [" " + x for x in ("massacre", "pogrom", "genocide", "extermination", "rafle", "deport", "lynch", "viol ", "viols ",
+                             "attentat", "execution", "execute", "fusille", "pendu", "supplicie", "torture", "charnier")]
+
+
+def publier(dossier, sortie):
+    """Fichiers de la release « histoire » → un fichier par époque (Histoire) et par année (Une année), plus index.json."""
+    from decouverte import DRAME_AUTO
+    from geokiosk import DRAME_GEO
+    os.makedirs(sortie, exist_ok=True)
+    groupes, vus = {}, set()
+    for nom in sorted(os.listdir(dossier)):
+        if not nom.endswith(".json.gz"):
+            continue
+        with gzip.open(os.path.join(dossier, nom), "rt", encoding="utf-8") as f:
+            manches = json.load(f)
+        for x in manches:
+            try:
+                an = int(x["date"][:4])
+            except (KeyError, ValueError):
+                continue
+            n = " " + norm(x["titre"]) + " "
+            if an >= 1946 and any(d in n for d in DRAME_AUTO + DRAME_GEO):
+                continue
+            if an < 1946 and any(d in n for d in ATROCES):
+                continue
+            if (x["masque"], x["date"][:7]) in vus:
+                continue
+            vus.add((x["masque"], x["date"][:7]))
+            presse = x.get("source") != "fr.wikipedia.org"
+            cle = f"an-{an}" if an >= 2012 else next((e[0] for e in EPOQUES if e[2] <= an <= e[3]), None)
+            if not cle:
+                continue
+            m = {"d": x["date"], "l": x["lieu"], "p": x.get("pays", ""), "la": x["lat"], "lo": x["lon"], "t": x["titre"],
+                 "m": x["masque"], "s": x.get("source", ""), "u": x.get("url", "")}
+            if x.get("actuel"):
+                m["a"] = x["actuel"]
+            if x.get("lire") and x["lire"] != x.get("url"):
+                m["r"] = x["lire"]
+            m["k"] = "presse" if presse else "wiki"
+            groupes.setdefault(cle, []).append(m)
+    index = []
+    for cle, lst in groupes.items():
+        lst.sort(key=lambda m: m["d"])
+        with open(os.path.join(sortie, cle + ".json"), "w", encoding="utf-8") as f:
+            json.dump(lst, f, ensure_ascii=False, separators=(",", ":"))
+        e = next((e for e in EPOQUES if e[0] == cle), None)
+        index.append({"id": cle, "nom": e[1] if e else cle[3:], "groupe": "histoire" if e else "annee",
+                      "debut": e[2] if e else int(cle[3:]), "n": len(lst), "presse": sum(1 for m in lst if m["k"] == "presse")})
+    index.sort(key=lambda i: -i["debut"])
+    with open(os.path.join(sortie, "index.json"), "w", encoding="utf-8") as f:
+        json.dump(index, f, ensure_ascii=False)
+    print("histoire publiée :", ", ".join(f"{i['id']} {i['n']}" for i in index), flush=True)
 
 
 def main():
@@ -165,6 +302,8 @@ def main():
         ecrire(f"plans-{sys.argv[2]}.json.gz", plans(int(sys.argv[2])))
     elif mode == "wiki":
         ecrire(f"wiki-{sys.argv[2]}-{sys.argv[3]}.json.gz", wiki(int(sys.argv[2]), int(sys.argv[3])))
+    elif mode == "publier":
+        publier(sys.argv[2], sys.argv[3])
 
 
 if __name__ == "__main__":
