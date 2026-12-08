@@ -22,7 +22,7 @@ from datetime import date, datetime, timedelta
 sys.path.insert(0, os.path.dirname(__file__))
 from presse import norm                            # noqa: E402
 
-UA = "Mozilla/5.0 (X11; Linux x86_64) STRILLO-etude/1.0 (contact@strillo.fr)"
+UA = os.environ.get("UA_ETUDE") or "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 
 
 def lire(url, essais=3, pause=2):
@@ -134,7 +134,25 @@ def villes_phrase(p, idx):
     return out
 
 
+def diagnostic():
+    """Pourquoi Gallica répond 403 : quelques adresses, le début de la réponse."""
+    import urllib.error
+    for u in ("https://gallica.bnf.fr/services/Issues?ark=ark:/12148/cb34419111x/date&date=1914",
+              "https://gallica.bnf.fr/SRU?operation=searchRetrieve&version=1.2&query=dc.title%20all%20%22petit%20parisien%22&maximumRecords=1",
+              "https://gallica.bnf.fr/iiif/ark:/12148/bpt6k5640935/manifest.json",
+              "https://gallica.bnf.fr/ark:/12148/bpt6k5640935/f1.texteBrut",
+              "https://gallica.bnf.fr/accueil/fr/content/accueil-fr"):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA, "Accept": "*/*", "Accept-Language": "fr"}), timeout=60) as r:
+                print("OK", r.status, u, r.read(200))
+        except urllib.error.HTTPError as e:
+            print("ERREUR", e.code, u, dict(e.headers).get("Server"), e.read(300))
+        except Exception as e:
+            print("ERREUR", u, e)
+
+
 def gallica(debut, fin):
+    diagnostic()
     idx = index_gallica()
     print(len(idx), "noms de lieux")
     d0, d1 = date.fromisoformat(debut), date.fromisoformat(fin)
