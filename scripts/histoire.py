@@ -248,6 +248,18 @@ NON_LIEUX = {"delta", "kennedy", "commonwealth", "liberation", "carrefour", "lin
 PERSONNE = re.compile(r"(?:\b[A-Z]\.\s*|\b[A-Z][a-zé]+\s+[A-Z]\.\s*)\{X\}|variant \{X\}|Compagnon de la \{X\}")
 
 
+MOTS_LIEU = {"le", "la", "les", "l", "de", "du", "des", "a", "au", "aux", "en", "saint", "sainte", "grand", "grande", "nouvelle",
+             "new", "san", "santa", "sao", "port", "fort", "mont", "bad", "la"}
+
+
+def nom_de_personne(masque):
+    """« Juan Francisco {X} Larraín », « général {X} Pétain » : le lieu trouvé est un nom de personne."""
+    for m in re.finditer(r"([A-ZÀ-Ý][\w'’.-]*)\s+\{X\}", masque):
+        if m.start() > 0 and norm(m.group(1)).strip() not in MOTS_LIEU and not re.search(r"[.:;!?]\s*$", masque[:m.start()]):
+            return True
+    return bool(re.search(r"\{X\}\s+[A-ZÀ-Ý][a-zà-ÿ]", masque))
+
+
 def publier(dossier, sortie):
     """Fichiers de la release « histoire » → un fichier par époque (Histoire) et par année (Une année), plus index.json."""
     from decouverte import DRAME_AUTO
@@ -269,7 +281,8 @@ def publier(dossier, sortie):
                 continue
             if an < 1946 and any(d in n for d in ATROCES):
                 continue
-            if norm(x["lieu"]).strip() in NON_LIEUX or PERSONNE.search(x["masque"]):
+            if (norm(x["lieu"]).strip() in NON_LIEUX or PERSONNE.search(x["masque"])
+                    or (x.get("source") == "fr.wikipedia.org" and nom_de_personne(x["masque"]))):
                 continue                                   # « John F. {X} », « variant {X} » : pas un lieu
             if (x["masque"], x["date"][:7]) in vus:
                 continue

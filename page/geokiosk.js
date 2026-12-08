@@ -344,6 +344,7 @@
   async function voyage(i) {
     let l; try { l = await (await fetch(`histoire/${i.id}.json`)).json(); } catch (e) { return dire2('Impossible de charger cette époque.'); }
     for (let k = l.length - 1; k > 0; k--) { const r = Math.floor(Math.random() * (k + 1)); [l[k], l[r]] = [l[r], l[k]]; }
+    l.sort((a, b) => (b.d.length === 10) - (a.d.length === 10));   // d'abord les événements datés au jour (lien vers la une du lendemain)
     const pris = [], vus = new Set();
     for (const m of l) { const c = m.a || m.l; if (vus.has(c)) continue; vus.add(c); pris.push(m); if (pris.length === 5) break; }
     pris.sort((a, b) => a.d < b.d ? -1 : 1);
