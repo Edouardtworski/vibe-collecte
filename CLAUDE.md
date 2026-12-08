@@ -742,7 +742,7 @@ expliqué dans les règles « En pratique » ; « Ça retombe » inchangé) (Tou
   8 quarts d'heure par jour, même repérage que `geokiosk.analyser`) ; `gallica DEBUT FIN` : unes de 5 quotidiens numérisés par la BnF
   (Gallica, `services/Issues` puis `f1.texteBrut`, 1,2 s entre deux lectures), phrases citant une seule ville (≥ 5 000 hab. en France
   et Belgique, ≥ 100 000 ailleurs, + anciens noms : Petrograd, Constantinople…) ; rapport dans le journal, fichier `etude_*.json` ;
-  ne modifie rien. Droits : presse ancienne libre de droits, mais réutilisation commerciale des fichiers Gallica soumise à redevance.
+  ne modifie rien. 1er essai : Gallica répond 403 aux machines GitHub (`services/Issues`) ; diagnostic de quelques adresses Gallica en tête du rapport, en-têtes de navigateur. Droits : presse ancienne libre de droits, mais réutilisation commerciale des fichiers Gallica soumise à redevance.
 - Étude ponctuelle (2/12) : `etude-videos.yml` / `scripts/etude_videos.py` — vidéos courtes (Shorts) YouTube des médias :
   identifiant de chaîne (nom encodé pour les accents), nombre de vidéos et de Shorts sur 48 h ; rapport dans le journal, ne modifie rien.
 - Étude ponctuelle (2/12, cas DISIZ / JUL) : `etude-noms.yml` / `scripts/etude_noms.py` — noms propres d'un an d'archive (sites
