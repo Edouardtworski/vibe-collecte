@@ -118,6 +118,7 @@ jobs:
           python3 scripts/decouverte.py verifier || true
           python3 scripts/decouverte.py google_attente site/google-attente.json || true
           if [ "$(date -u +%M)" -lt 15 ]; then python3 scripts/decouverte.py; fi
+          python3 scripts/decouverte.py tendances site/tendances-vus.json || true
       - name: Cours publiés en fichier avec la page (chargement rapide)
         continue-on-error: true
         env:

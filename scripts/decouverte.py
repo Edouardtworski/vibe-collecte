@@ -21,6 +21,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.parse
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
@@ -312,6 +313,112 @@ def google_attente(sb, sortie, par_passage=25):
     print(f"Titres Google des mots en attente : {len(garde)} mots ({faits} cherchés ce passage)")
 
 
+# 8/12 (décision d'Eddy, « option 1 ») : sujets en tendance sur Wikipédia FR ou Google Trends (veille tendances, § 6 bis) qui ne
+# sont pas encore dans le jeu → proposés à l'admission habituelle, s'ils sont cités par au moins 3 sites de presse en 30 jours.
+# 20 ajouts par heure au plus, 40 recherches dans la presse au plus (lecture par « id suivant », jamais d'offset).
+# Un sujet examiné n'est pas réexaminé avant 3 jours (fichier tendances-vus.json publié avec la page).
+PAGE_TVUS = "https://edouardtworski.github.io/vibe-collecte/tendances-vus.json"
+T_AJOUTS, T_RECHERCHES, T_SITES = 20, 40, 3
+T_ECARTER = re.compile(r"^(liste |listes |chronologie |saison \d|\d{4}( |$)|janvier|fevrier|mars|avril|mai|juin|juillet|aout|"
+                       r"septembre|octobre|novembre|decembre|deces en|mort en|portail|annexe|meteo|programme tv|resultat|horoscope)")
+T_DRAME = re.compile(r"\b(affaire|attentat|attentats|meurtre|meurtres|assassinat|massacre|fusillade|tuerie|accident|catastrophe|"
+                     r"naufrage|crash|disparition|disparus|disparue|viol|viols|enlevement|incendie|effondrement|explosion|"
+                     r"seisme|inondations?|noyade|suicide|feminicide|infanticide|pedocriminalite|proces|mort|deces)\b")
+
+
+def _tout(sb, chemin, cle):
+    out, dernier = [], None
+    while True:
+        page = sb.appel("GET", chemin + "&limit=1000" + (f"&{cle}=gt.{urllib.parse.quote(str(dernier))}" if dernier is not None else "")) or []
+        out += page
+        if len(page) < 1000:
+            return out
+        dernier = page[-1][cle]
+
+
+def tendances(sb, sortie):
+    import urllib.request
+    maintenant = datetime.now(timezone.utc)
+    try:
+        vus = json.load(urllib.request.urlopen(PAGE_TVUS, timeout=20))
+    except Exception:
+        vus = {}
+    limite = (maintenant - timedelta(days=3)).isoformat()
+    vus = {k: v for k, v in vus.items() if v.get("le", "") > limite}
+    if maintenant.minute >= 15:                       # une fois par heure, au passage de :00 ; sinon on recopie le fichier
+        json.dump(vus, open(sortie, "w", encoding="utf-8"), ensure_ascii=False); return
+    depuis = (maintenant - timedelta(hours=24)).isoformat()
+    tend = _tout(sb, "/rest/v1/tendances?select=id,source,sujet,vus,rang&source=in.(wikipedia,google)"
+                     f"&dernier=gte.{urllib.parse.quote(depuis)}&order=id", "id")
+    mots = _tout(sb, "/rest/v1/titres?select=titre,expressions&order=titre", "titre")
+    noire = {" " + x["expression"].strip() + " " for x in _tout(sb, "/rest/v1/liste_noire?select=expression&order=expression", "expression")}
+    par_expr, seuls = set(), set()
+    for m in mots:
+        for e in m["expressions"] or []:
+            e = " " + e.strip() + " "
+            par_expr.add(e)
+            if len(e.split()) == 1 and len(e.strip()) >= 3:
+                seuls.add(e.strip())
+
+    def connu(cle):
+        if " " + cle + " " in par_expr:
+            return True
+        w = cle.split()
+        if any(x in seuls for x in w):                # contient un mot déjà coté (EMMANUEL MACRON → MACRON) : on n'ajoute pas
+            return True
+        return any(len(e.split()) >= 2 and e in " " + cle + " " for e in par_expr)
+
+    cands = {}
+    for t in tend:
+        nom = re.sub(r"\s+", " ", re.sub(r"\([^)]*\)", " ", (t["sujet"] or "").replace("_", " "))).strip()
+        cle = norm(nom).strip()
+        if len(cle) < 3 or cle in vus or len(cle.split()) > 4:
+            continue
+        if T_ECARTER.search(cle) or T_DRAME.search(cle) or " vs " in f" {cle} " or connu(cle):
+            continue
+        if " " + cle + " " in noire or any(e in " " + cle + " " for e in noire if len(e.split()) >= 2):
+            continue
+        c = cands.setdefault(cle, {"nom": nom, "vus": 0, "sources": set()})
+        c["vus"] += t["vus"] or 1; c["sources"].add(t["source"])
+    ordre = sorted(cands.items(), key=lambda kv: (-len(kv[1]["sources"]), -kv[1]["vus"]))
+    ajoutes, cherches = [], 0
+    for cle, c in ordre:
+        if len(ajoutes) >= T_AJOUTS or cherches >= T_RECHERCHES:
+            break
+        cherches += 1
+        motif = urllib.parse.quote("* " + cle + " *")
+        sites, textes, dernier = set(), [], 0
+        try:
+            for _ in range(3):
+                page = sb.appel("GET", f"/rest/v1/presse?select=id,source,texte&texte=like.{motif}&id=gt.{dernier}&order=id&limit=1000",
+                                essais=2) or []
+                for r in page:
+                    sites.add(r["source"]); textes.append(r["texte"])
+                if len(page) < 1000:
+                    break
+                dernier = page[-1]["id"]
+        except Exception as e:
+            print(f"  {c['nom']} : recherche impossible ({str(e)[:80]})"); continue
+        time.sleep(0.3)
+        vus[cle] = {"le": maintenant.isoformat()[:16], "sites": len(sites)}
+        if len(sites) < T_SITES:
+            continue
+        ts = set(textes)
+        part = sum(1 for x in ts if any(d in " " + x + " " for d in DRAME_AUTO)) / len(ts) if ts else 0
+        motif_a = f"Tendance {'/'.join(sorted(c['sources']))} : {round(part * 100)} % des titres parlent de drame, de justice ou de terrorisme" \
+            if part >= 0.25 and personne(c["nom"]) else None
+        try:
+            etat, t = coter(sb, c["nom"], attente=motif_a)
+        except Exception as e:
+            print(f"  {c['nom']} : {str(e)[:80]}"); continue
+        vus[cle]["etat"] = etat
+        if etat in ("actif", "attente"):
+            ajoutes.append(f"{t} ({etat}, {len(sites)} sites, {'/'.join(sorted(c['sources']))})")
+    json.dump(vus, open(sortie, "w", encoding="utf-8"), ensure_ascii=False)
+    print(f"Tendances : {len(cands)} sujets hors du jeu, {cherches} examinés, {len(ajoutes)} ajoutés"
+          + ("\n  " + "\n  ".join(ajoutes) if ajoutes else ""))
+
+
 def liste(sb, chemin):
     mots = [x if isinstance(x, dict) else {"nom": x} for x in json.load(open(chemin, encoding="utf-8"))]
     bilan = Counter()
@@ -352,6 +459,8 @@ def main():
         liste(sb, sys.argv[2])
     elif len(sys.argv) > 1 and sys.argv[1] == "verifier":
         verifier(sb)
+    elif len(sys.argv) > 2 and sys.argv[1] == "tendances":
+        tendances(sb, sys.argv[2])
     elif len(sys.argv) > 2 and sys.argv[1] == "google_attente":
         google_attente(sb, sys.argv[2])
     else:
