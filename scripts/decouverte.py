@@ -368,13 +368,20 @@ def tendances(sb, sortie):
             return True
         return any(len(e.split()) >= 2 and e in " " + cle + " " for e in par_expr)
 
+    try:                                              # un mot courant seul (« président ») n'est pas un sujet à coter
+        from wordfreq import zipf_frequency
+    except Exception:
+        zipf_frequency = None
+    MOIS = {"janvier", "fevrier", "mars", "avril", "mai", "juin", "juillet", "aout", "septembre", "octobre", "novembre", "decembre"}
     cands = {}
     for t in tend:
         nom = re.sub(r"\s+", " ", re.sub(r"\([^)]*\)", " ", (t["sujet"] or "").replace("_", " "))).strip()
         cle = norm(nom).strip()
         if len(cle) < 3 or cle in vus or len(cle.split()) > 4:
             continue
-        if T_ECARTER.search(cle) or T_DRAME.search(cle) or " vs " in f" {cle} " or connu(cle):
+        if T_ECARTER.search(cle) or T_DRAME.search(cle) or " vs " in f" {cle} " or connu(cle) or MOIS & set(cle.split()):
+            continue
+        if len(cle.split()) == 1 and (zipf_frequency is None or zipf_frequency(cle, "fr") >= 3.5):
             continue
         if " " + cle + " " in noire or any(e in " " + cle + " " for e in noire if len(e.split()) >= 2):
             continue

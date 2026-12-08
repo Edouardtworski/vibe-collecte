@@ -346,7 +346,7 @@ Par quart d'heure (lot) : `d = 0,5^(1/240)` (le poids d'un article est divisé p
   détenteur) ; passés en sensible PIERRE PALMADE, HARVEY WEINSTEIN, ALEXANDRE DJOUHRI, RODRIGO DUTERTE.
   **Sujets en tendance** (8/12, décision d'Eddy après la 1re étude tendances) : `decouverte.py tendances`, chaque heure (passage de :00),
   prend les sujets vus en 24 h dans la veille tendances (Wikipédia FR, Google Trends ; § 6 bis) qui ne sont pas dans le jeu (ni une
-  expression cotée, ni un nom qui contient un mot coté seul, ni liste noire ; sans listes, dates, météo, « vs », titres de drame ;
+  expression cotée, ni un nom qui contient un mot coté seul, ni liste noire ; sans listes, dates ni noms de mois, météo, « vs », titres de drame, ni mot seul courant du français (`wordfreq` ≥ 3,5, ex. PRÉSIDENT) ;
   4 mots au plus), cherche chacun dans `presse` (30 j, lecture par id suivant, 40 recherches au plus) et, s'il est cité par
   **≥ 3 sites**, le passe à `coter_auto` (admission habituelle ; nom de personne avec ≥ 25 % de titres drame / justice → attente) ;
   **20 ajouts par heure au plus**. Sujet examiné gardé 3 jours dans `site/tendances-vus.json` (publié avec la page, relu au passage
