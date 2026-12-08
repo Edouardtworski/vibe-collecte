@@ -1,0 +1,29 @@
+name: STRILLO · Réserve Histoire de GeoKiosk (à la main, fichiers seulement)
+on:
+  workflow_dispatch:
+    inputs:
+      taches:
+        description: "Liste JSON de tâches « mode arg1 arg2 »"
+        default: '["wiki 1700 1949","wiki 1950 2025","gdelt 2025","gdelt 2024","gdelt 2023","gdelt 2022","gdelt 2021","gdelt 2020","plans 2019","plans 2018","plans 2017","plans 2016","plans 2015","plans 2014","plans 2013","plans 2012"]'
+permissions:
+  contents: write
+jobs:
+  reserve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        tache: ${{ fromJSON(inputs.taches) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q babel wordfreq
+      - name: Manches
+        run: python3 scripts/histoire.py ${{ matrix.tache }}
+      - name: Dépôt dans la release « histoire »
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view histoire >/dev/null 2>&1 || gh release create histoire --title "GeoKiosk · réserve Histoire" --notes "Manches GeoKiosk par époque (GDELT, plans de site des journaux, Wikipédia, Gallica)."
+          gh release upload histoire *.json.gz --clobber
