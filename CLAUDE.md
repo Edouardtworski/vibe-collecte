@@ -575,7 +575,7 @@ expliqué dans les règles « En pratique » ; « Ça retombe » inchangé) (Tou
   attente pour l'admin), partage.
 - Compte : pseudo, photo, portefeuille masqué (option premium offerte en bêta), remarques à l'admin,
   suppression du compte.
-- Admin (Eddy, `jouer.html#admin`, lien aussi dans Mon compte) : **santé de la collecte** (§ 2.4), file des mots en attente (Valider / Refuser ; 6/12, remarque d'Eddy « elle se recharge constamment » : l'écran Admin n'est plus redessiné à chaque mise à jour des cours, seulement à l'arrivée (`afficher.entree`, `vAdmin(force)`) ; une décision retire la carte sur place et baisse le compteur (`attenteFini`), la liste se complète quand elle est vide (`vAttente`)),
+- Admin (Eddy, `jouer.html#admin`, lien aussi dans Mon compte) : **santé de la collecte** (§ 2.4), file des mots en attente (Valider / Refuser ; 6/12, remarque d'Eddy « elle se recharge constamment » : l'écran Admin n'est plus redessiné à chaque mise à jour des cours, seulement à l'arrivée (`afficher.entree`, `vAdmin(force)`) ; une décision retire la carte sur place et baisse le compteur (`attenteFini`), la liste se complète quand elle est vide (`vAttente`) ; 8/12 : la page demande 5 mots à la fois, puis 2 si la base dépasse le délai — 15 d'un coup donnaient « canceling statement due to statement timeout »),
   sous chaque mot en attente, **6 titres Google Actualités** (titre, site, date) affichés dans la bulle (demande d'Eddy du
   1/12 : pas de nouvel onglet) — `decouverte.py google_attente site/google-attente.json` à chaque passage de collecte :
   lu par les machines GitHub, 25 nouveaux mots au plus par passage, chaque mot cherché une seule fois (cache = le fichier

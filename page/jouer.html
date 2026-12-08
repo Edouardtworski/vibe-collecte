@@ -3939,7 +3939,9 @@ function attenteFini(t, msg) {
 }
 async function vAttente(premiere) {
   if (premiere) $('ad-attente').innerHTML = '<div class="vide">Chargement…</div>';
-  const a = await sb.rpc('mots_en_attente');
+  // 8/12 : 15 mots d'un coup dépassaient parfois le délai de la base → 5, puis 2 si ça bloque encore
+  let a = await sb.rpc('mots_en_attente', {n: 5});
+  if (a.error && /timeout/i.test(a.error.message)) a = await sb.rpc('mots_en_attente', {n: 2});
   const mots = a.data || [];
   if (a.error) $('ad-attente').innerHTML = `<div class="vide">${esc(a.error.message)}</div>`;
   else $('ad-attente').innerHTML = (mots.length && mots[0].total > mots.length ? `<div class="att-nb" data-n="${mots[0].total}" style="font-size:12.5px;color:var(--gris);margin-bottom:8px">${mots[0].total} mots en attente<span> · ceux demandés par les joueurs d'abord, puis les plus anciens (la liste se complète quand tu as traité ceux-ci)</span></div>` : '') + (mots.length ? mots.map(m => `<div class="bloc" style="margin-bottom:8px">
