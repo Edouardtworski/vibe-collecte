@@ -609,6 +609,7 @@ expliqué dans les règles « En pratique » ; « Ça retombe » inchangé) (Tou
   aucun lot, 15 ans et plus, règles de conduite, mots interdits et retirés, droit français). Liens : sous le formulaire de connexion
   (« En jouant, tu acceptes… », `.legal-lien`) et en bas de Mon compte. À tenir à jour si les données, les sous-traitants ou les règles
   changent ; à faire relire par un avocat avant toute option payante.
+- **Volets du bas** (`.feuille-v .f`, 9/12, cas d'Eddy sur iPhone : le volet « Nouvelle ligue », plus haut que l'écran, ne se faisait pas remonter, haut invisible) : hauteur limitée à l'écran visible (`100dvh` moins la barre du haut) et défilement à l'intérieur du volet, dans `jouer.html` et `geokiosk.html`.
 - Aperçu de lien (WhatsApp…) : balises `og:` dans `jouer.html` (titre, baseline, logo `icone-512.png`).
 - Appli installable : `manifest.webmanifest`, icônes, `sw.js` (notifications, clic → bonne page).
 - **Mise à jour sans fermer l'appli** (5/12, demande d'Eddy) : à la publication, `collecte.yml` écrit `site/version.txt` (empreinte de

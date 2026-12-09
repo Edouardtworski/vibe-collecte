@@ -35,7 +35,7 @@ button{font:inherit;cursor:pointer}
 .btn.contour{background:transparent;border:2px solid var(--encre);color:var(--encre)}
 .feuille-v{position:fixed;inset:0;background:rgba(25,21,35,.45);z-index:60;display:flex;align-items:flex-end;justify-content:center}
 .feuille-v.haut{z-index:95}
-.feuille-v .f{background:var(--papier);color:var(--encre);border-radius:22px 22px 0 0;padding:14px 18px calc(18px + env(safe-area-inset-bottom,0px));width:100%;max-width:480px}
+.feuille-v .f{background:var(--papier);color:var(--encre);border-radius:22px 22px 0 0;padding:14px 18px calc(18px + env(safe-area-inset-bottom,0px));width:100%;max-width:480px;max-height:90vh;max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .feuille-v .poi{width:40px;height:4px;border-radius:9px;background:var(--trait);margin:0 auto 10px}
 .feuille-v h4{margin:0;font-family:var(--titre);font-size:21px}
 .feuille-v .s{font-size:12.5px;color:var(--gris);margin:2px 0 12px}

@@ -139,7 +139,7 @@ body.sombre .btn.contour{border-color:var(--trait2);color:#F1EEF8}
 .carte-noire{background:#191523;border-radius:22px;padding:18px 20px;color:#F1EEF8}
 .pinv{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--violet);color:#fff;display:inline-grid;place-items:center;font-weight:700;font-size:18px;line-height:1;cursor:pointer}
 .feuille-v{position:fixed;inset:0;background:rgba(25,21,35,.45);z-index:60;display:flex;align-items:flex-end;justify-content:center}
-.feuille-v .f{background:var(--papier);color:var(--encre);border-radius:22px 22px 0 0;padding:14px 18px calc(18px + env(safe-area-inset-bottom,0px));width:100%;max-width:480px}
+.feuille-v .f{background:var(--papier);color:var(--encre);border-radius:22px 22px 0 0;padding:14px 18px calc(18px + env(safe-area-inset-bottom,0px));width:100%;max-width:480px;max-height:90vh;max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .feuille-v.haut{z-index:95}
 .hors{position:fixed;left:0;right:0;top:calc(8px + env(safe-area-inset-top,0px));margin:0 auto;width:max-content;max-width:calc(100% - 24px);z-index:80;background:#CE2F4C;color:#fff;border-radius:12px;padding:8px 14px;font-size:13px;font-weight:600;box-shadow:0 6px 24px rgba(0,0,0,.2)}
 .maj-v{position:fixed;left:0;right:0;margin:0 auto;width:max-content;white-space:nowrap;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;align-items:center;gap:10px;background:#191523;color:#F1EEF8;border-radius:14px;padding:9px 10px 9px 14px;font-size:13.5px;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100% - 24px)}
@@ -155,7 +155,7 @@ body.sombre .btn.contour{border-color:var(--trait2);color:#F1EEF8}
 .feuille-v .pu button{border:1px solid var(--trait);background:var(--blanc);border-radius:999px;padding:9px 13px;font-family:var(--mono);font-size:13px;font-weight:600}
 .feuille-v .pu button[aria-pressed=true]{background:var(--encre);color:#fff;border-color:var(--encre)}
 /* Achats programmés (2/12) */
-.feuille-v .f.pa{max-height:92vh;overflow-y:auto}
+.feuille-v .f.pa{max-height:92vh;max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px));overflow-y:auto}
 .pa-ong{display:flex;background:#EFEBE1;border-radius:999px;padding:3px;margin-bottom:10px}
 .pa-ong button{flex:1;border:0;background:none;border-radius:999px;padding:9px;font:700 13px var(--texte);color:var(--gris)}
 .pa-ong button[aria-pressed=true]{background:var(--encre);color:#fff}
