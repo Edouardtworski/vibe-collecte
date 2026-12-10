@@ -38,6 +38,8 @@ print(f"Inscrits : {len(jo)} · joueurs venus en {J} jours : {len(set(par_joueur
 print("\nPAR JOUR : joueurs différents · ouvertures de l'appli · moyenne par joueur")
 for d in sorted(par_jour, reverse=True):
     n = len(joueurs_jour[d]); print(f"  {d:%a %d/%m} : {n:2d} joueurs · {par_jour[d]:3d} ouvertures · {par_jour[d]/n:.1f} par joueur")
+pj = Counter(p["jour"] for p in pres)
+print("\nJOUEURS VENUS PAR JOUR (presences) :", " · ".join(f"{d[8:10]}/{d[5:7]} {n}" for d, n in sorted(pj.items())))
 print(f"\nPAR JOUEUR ({J} jours) : jours venus · ouvertures · moyenne par jour venu · dernière ouverture · inscrit le")
 for j in sorted(set(par_joueur) | set(jours_joueur) | set(jo), key=lambda x: (-par_joueur[x], -len(jours_joueur[x]))):
     nj = len(jours_joueur[j]); o = par_joueur[j]
