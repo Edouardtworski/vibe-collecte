@@ -1,0 +1,20 @@
+name: STRILLO · Connexions par jour et par joueur (lecture seule)
+on:
+  workflow_dispatch:
+    inputs:
+      jours:
+        description: "Nombre de jours"
+        required: false
+        default: "14"
+permissions:
+  contents: read
+jobs:
+  e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/etude_usage.py
+        env:
+          JOURS: ${{ github.event.inputs.jours }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
