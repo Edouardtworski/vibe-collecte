@@ -281,6 +281,13 @@ def publier(dossier, sortie):
     from geokiosk import DRAME_GEO
     os.makedirs(sortie, exist_ok=True)
     groupes, vus = {}, set()
+    # 10/12 (décision d'Eddy) : article retrouvé dans la presse de l'époque sur Gallica (scripts/gallica_trouves.json,
+    # cherché depuis le navigateur du PC d'Eddy, ContentSearch dans les numéros des jours qui suivent) ; clé = date|lieu|masque[:60]
+    try:
+        with open(os.path.join(os.path.dirname(__file__), "gallica_trouves.json"), encoding="utf-8") as f:
+            trouves = json.load(f)
+    except (OSError, ValueError):
+        trouves = {}
     for nom in sorted(os.listdir(dossier)):
         if not nom.endswith(".json.gz"):
             continue
@@ -318,6 +325,9 @@ def publier(dossier, sortie):
                 cible = urllib.parse.unquote(x["lire"].rsplit("/wiki/", 1)[-1]).replace("_", " ")
                 m["r" if PORTEUR.search(cible) else "w"] = x["lire"]
             m["k"] = "presse" if presse else "wiki"
+            g = trouves.get(f"{x['date']}|{x['lieu']}|{x['masque'][:60]}")
+            if g:
+                m["g"] = g
             groupes.setdefault(cle, []).append(m)
     index = []
     for cle, lst in groupes.items():
@@ -335,7 +345,7 @@ def publier(dossier, sortie):
 
 def charger(sortie):
     """10/12 (duels sur une époque) : copie les manches publiées (SORTIE/*.json) dans geo_lieux, avec leur époque.
-    Rien n'est effacé ; une manche déjà présente (même jour, lieu, titre) est ignorée. Rejouable."""
+    Rien n'est effacé ; une manche déjà présente (même jour, lieu, titre) est mise à jour (liens, Gallica). Rejouable."""
     from geokiosk import Supabase
     sb = Supabase(os.environ["SUPABASE_URL"], os.environ["SUPABASE_SERVICE_KEY"])
     with open(os.path.join(sortie, "index.json"), encoding="utf-8") as f:
@@ -352,10 +362,11 @@ def charger(sortie):
             vus.add((d, m["l"], m["t"]))
             lignes.append({"jour": d, "lieu": m["l"], "pays": m.get("p"), "lat": m["la"], "lon": m["lo"], "titre": m["t"],
                            "masque": m["m"], "source": m.get("s"), "url": m.get("u"), "epoque": i["id"], "date_txt": m["d"],
-                           "genre": m.get("k"), "lire": m.get("r"), "savoir": m.get("w"), "actuel": m.get("a")})
+                           "genre": m.get("k"), "lire": m.get("r"), "savoir": m.get("w"), "actuel": m.get("a"),
+                           "gallica": m.get("g")})
         for k in range(0, len(lignes), 500):
             sb.appel("POST", "/rest/v1/geo_lieux?on_conflict=jour,lieu,titre", lignes[k:k + 500],
-                     prefer="resolution=ignore-duplicates,return=minimal")
+                     prefer="resolution=merge-duplicates,return=minimal")   # 10/12 : met aussi à jour les liens (Gallica)
         total += len(lignes)
         print(i["id"], len(lignes), "manches envoyées", flush=True)
     print("total", total, flush=True)

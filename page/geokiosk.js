@@ -150,7 +150,12 @@
   }
   function liens(L) {
     if (L.k === 'presse') return `<a href="${esc(L.url)}" target="_blank" rel="noopener">📰 ${esc(L.source)} · lire l'article ↗</a>`;
-    const g = gallica(L);
+    const g = gallica(L), G = L.g;   // G : article retrouvé dans la presse de l'époque (10/12)
+    if (G) return `<a href="${esc(surLigne(L))}" target="_blank" rel="noopener">📖 Wikipédia · ${esc(titreWiki(L.url))}${esc(jourTxt(L.date))} ↗</a>`
+      + `<a href="https://gallica.bnf.fr/ark:/12148/${esc(G.a)}/f${G.p}.item.r=${encodeURIComponent(G.m || '')}" target="_blank" rel="noopener">🗞️ ${esc(G.n)} du ${esc(dateTxt(G.j))}, ${G.p === 1 ? 'à la une' : 'page ' + G.p} · Gallica (BnF) ↗</a>`
+      + (G.x ? `<div class="gk-gal">« ${esc(G.x)}… »</div>` : '')
+      + (L.lire ? `<a href="${esc(L.lire)}" target="_blank" rel="noopener">🏛️ L'événement · ${esc(titreWiki(L.lire))} ↗</a>` : '')
+      + (L.w ? `<a href="${esc(L.w)}" target="_blank" rel="noopener">🔎 En savoir plus · ${esc(titreWiki(L.w))} ↗</a>` : '');
     return `<a href="${esc(surLigne(L))}" target="_blank" rel="noopener">📖 Wikipédia · ${esc(titreWiki(L.url))}${esc(jourTxt(L.date))} ↗</a>`
       + (L.lire ? `<a href="${esc(L.lire)}" target="_blank" rel="noopener">🏛️ L'événement · ${esc(titreWiki(L.lire))} ↗</a>` : '')
       + (L.w ? `<a href="${esc(L.w)}" target="_blank" rel="noopener">🔎 En savoir plus · ${esc(titreWiki(L.w))} ↗</a>` : '')
@@ -399,7 +404,7 @@
     for (const m of l) { const c = m.a || m.l; if (vus.has(c)) continue; vus.add(c); pris.push(m); if (pris.length === 5) break; }
     pris.sort((a, b) => a.d < b.d ? -1 : 1);
     P = {jour: 'voyage', voyage: i, etapes: pris.map(m => ({lieu: m.l, actuel: m.a, pays: m.p, lat: m.la, lon: m.lo, titre: m.t, masque: m.m,
-      source: m.s, url: m.u, lire: m.r, w: m.w, date: m.d, k: m.k}))};
+      source: m.s, url: m.u, lire: m.r, w: m.w, g: m.g, date: m.d, k: m.k}))};
     solo();
   }
   function bilanVoyage(res) {
@@ -455,7 +460,7 @@
     q('[data-val]').disabled = true; q('[data-ind-b]').disabled = true;
     const dist = ep ? km(ep, vrai) : null, brut = ptsDe(dist), mult = mystere() ? MULT_MY[etat.pistes - 1] : 1, pts = Math.round(brut * mult);
     etat.resultats.push({lieu: L.lieu, pays: L.pays, dist, pts, carre: ep ? carre(brut) : '⬜', pistes: etat.pistes, mystere: mystere(),
-      titre: mystere() ? null : L.titre, source: L.source, url: L.url, masque: L.masque, date: L.date, actuel: L.actuel, lire: L.lire, w: L.w, k: L.k});
+      titre: mystere() ? null : L.titre, source: L.source, url: L.url, masque: L.masque, date: L.date, actuel: L.actuel, lire: L.lire, w: L.w, g: L.g, k: L.k});
     q('[data-titre]').innerHTML = mystere() ? `<span style="font:15px var(--texte);color:var(--gris)">Le lieu mystère était…</span>` : (P.voyage ? `<div class="gk-date">${esc(dateTxt(L.date))}</div>` : '') + cache(L.masque, L.lieu);
     if (mystere()) q('[data-pistes]').innerHTML = P.mystere.pistes.map(x => `<div class="gk-piste">${cache(x.masque, L.lieu)}</div>`).join('');
     montrer(vrai, P.voyage ? nomLieu(L) : L.lieu, ep, null);
@@ -608,7 +613,7 @@
   }
   function resultatManche(premier) {
     const e = duel.e, m = e.manches.find(x => x.k === etat.k); if (!m) return jouerManche();
-    const H = m.date ? {k: m.genre, url: m.url, lire: m.lire, w: m.savoir, date: m.date, titre: m.titre, lieu: m.lieu, pays: m.pays, actuel: m.actuel, source: m.source} : null;
+    const H = m.date ? {k: m.genre, url: m.url, lire: m.lire, w: m.savoir, g: m.gallica, date: m.date, titre: m.titre, lieu: m.lieu, pays: m.pays, actuel: m.actuel, source: m.source} : null;
     if (premier) { q('[data-titre]').innerHTML = (H ? `<div class="gk-date">${esc(dateTxt(m.date))}</div>` : '') + cache(m.masque, m.lieu); montrer(m, m.lieu, m.moi, m.adv); if (m.moi.pts >= 4500) confettis(); }
     else if (m.adv) montrer(m, m.lieu, m.moi, m.adv);
     q('[data-pvs]').innerHTML = e.adv ? barres(e) : '';
