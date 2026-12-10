@@ -4061,12 +4061,14 @@ $('k-photo').onchange = async () => {
   try {
     dire('Envoi de la photo…');
     const blob = await reduire(f), chemin = `${moi.id}/photo-${Date.now()}.jpg`;
-    const u = await sb.storage.from('avatars').upload(chemin, blob, {contentType: 'image/jpeg', upsert: true});
+    // 10/12 : sans « upsert » (le nom du fichier est toujours neuf) ; avec, Supabase exige un droit de lecture sur les fichiers
+    // que la base ne donne pas → « new row violates row-level security policy » et aucune photo enregistrée
+    const u = await sb.storage.from('avatars').upload(chemin, blob, {contentType: 'image/jpeg', upsert: false});
     if (u.error) throw u.error;
     const url = sb.storage.from('avatars').getPublicUrl(chemin).data.publicUrl;
     const r = await sb.rpc('maj_profil', {p_avatar: url}); if (r.error) throw r.error;
     dire('Photo mise à jour.'); await charger();
-  } catch (e) { dire('Photo non enregistrée : ' + (e.message || e)); }
+  } catch (e) { console.warn('photo', e); dire('La photo n\'a pas pu être enregistrée. Réessaie dans un instant, ou avec une autre photo.'); }
   $('k-photo').value = '';
 };
 $('k-sans-photo').onclick = async () => { const r = await sb.rpc('maj_profil', {p_avatar: ''}); if (r.error) return dire(r.error.message); await charger(); };
