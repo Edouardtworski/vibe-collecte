@@ -1,0 +1,22 @@
+name: GeoKiosk · Époques dans la réserve des duels (à la main)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: geo-histoire
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fichiers de la release « histoire » → manches → geo_lieux
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          mkdir -p /tmp/histoire /tmp/sortie
+          gh release download histoire -R ${{ github.repository }} -D /tmp/histoire -p '*.json.gz' --clobber
+          python3 scripts/histoire.py publier /tmp/histoire /tmp/sortie
+          python3 scripts/histoire.py charger /tmp/sortie

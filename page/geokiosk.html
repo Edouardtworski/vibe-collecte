@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GeoKiosk · Où se passe l'actu ?</title>
+<title>GeoKiosk · L’actu a une adresse.</title>
 <meta name="description" content="Un vrai titre de presse, la ville cachée : pose ton épingle sur la carte. L'actu du jour, une année passée ou l'histoire.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GeoKiosk">
-<meta property="og:title" content="GeoKiosk · Où se passe l'actu ?">
+<meta property="og:title" content="GeoKiosk · L’actu a une adresse.">
 <meta property="og:description" content="Un vrai titre de presse, la ville cachée : pose ton épingle sur la carte. Défie tes amis en duel.">
 <meta property="og:url" content="https://strillo.fr/geokiosk.html">
-<meta property="og:image" content="https://strillo.fr/geo-512.png">
+<meta property="og:image" content="https://strillo.fr/geo-og.png">
 <link rel="icon" href="geo-192.png" type="image/png">
 <link rel="apple-touch-icon" href="geo-apple.png">
 <link rel="manifest" href="geokiosk.webmanifest">
@@ -46,12 +46,13 @@ button{font:inherit;cursor:pointer}
 .porte{min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:16px;max-width:420px;margin:0 auto;padding:calc(24px + env(safe-area-inset-top,0px)) 22px calc(24px + env(safe-area-inset-bottom,0px));background:radial-gradient(120% 70% at 50% 0%,#1c2a48 0%,#0B1220 60%)}
 .porte h1{font:800 40px/1.05 var(--titre);margin:0;letter-spacing:-.02em}.porte h1 i{font-style:normal;color:var(--lime)}
 .porte p{margin:0;color:#9AA6BF;font-size:15px;line-height:1.5}
-.porte .logo{font:800 14px var(--mono);letter-spacing:.14em;color:var(--lime)}
+.porte .logo{line-height:1}
+.gk-logo{display:inline-block;font:700 1em/1 var(--texte);letter-spacing:-.02em;color:#fff;white-space:nowrap;padding-top:.3em}.gk-lg{width:.66em;height:.66em;vertical-align:-.04em;margin:0 .01em}.gk-li{position:relative;display:inline-block}.gk-li svg{position:absolute;left:50%;top:-.3em;width:.42em;height:.6em;transform:translateX(-50%)}.gk-base{font-family:Newsreader,Georgia,serif;font-style:italic;color:#C9D1E3;font-size:18px;margin:6px 0 0}
 .porte .bas{font-size:12.5px;color:#7F8AA3}
 </style>
 </head>
 <body>
-<section id="e-geo"><div class="porte"><div class="logo">GEOKIOSK</div><p>Chargement…</p></div></section>
+<section id="e-geo"><div class="porte"><div class="logo" style="font-size:40px"><span class="gk-logo">ge<svg class="gk-lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#D9F24B" stroke-width="2.6"/><ellipse cx="12" cy="12" rx="4.3" ry="10" fill="none" stroke="#D9F24B" stroke-width="1.9"/><line x1="2" y1="12" x2="22" y2="12" stroke="#D9F24B" stroke-width="1.9"/></svg>K<span class="gk-li">ı<svg viewBox="0 0 24 34" aria-hidden="true"><path d="M12 1C6 1 1 6 1 12c0 9 11 21 11 21s11-12 11-21C23 6 18 1 12 1z" fill="#CE2F4C"/><circle cx="12" cy="12" r="4.5" fill="#0B1220"/></svg></span>osk</span></div><p class="gk-base">L’actu a une adresse.</p><p>Chargement…</p></div></section>
 <div id="toast" hidden></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
@@ -82,7 +83,7 @@ function partager(texte, lien, titre) {
   f.querySelector('[data-cop]').onclick = async () => { try { await navigator.clipboard.writeText(tout); dire('Texte copié.'); } catch (x) { dire(tout); } f.remove(); };
   const p = f.querySelector('[data-plus]'); if (p) p.onclick = async () => { f.remove(); try { await navigator.share({text: texte, url: lien}); } catch (x) {} };
 }
-function porte(html) { $('e-geo').innerHTML = `<div class="porte"><div class="logo">GEOKIOSK</div>${html}</div>`; }
+function porte(html) { $('e-geo').innerHTML = `<div class="porte"><div class="logo" style="font-size:40px"><span class="gk-logo">ge<svg class="gk-lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#D9F24B" stroke-width="2.6"/><ellipse cx="12" cy="12" rx="4.3" ry="10" fill="none" stroke="#D9F24B" stroke-width="1.9"/><line x1="2" y1="12" x2="22" y2="12" stroke="#D9F24B" stroke-width="1.9"/></svg>K<span class="gk-li">ı<svg viewBox="0 0 24 34" aria-hidden="true"><path d="M12 1C6 1 1 6 1 12c0 9 11 21 11 21s11-12 11-21C23 6 18 1 12 1z" fill="#CE2F4C"/><circle cx="12" cy="12" r="4.5" fill="#0B1220"/></svg></span>osk</span></div><p class="gk-base">L’actu a une adresse.</p>${html}</div>`; }
 (async () => {
   let code = null;
   try {

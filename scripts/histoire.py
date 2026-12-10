@@ -312,7 +312,11 @@ def publier(dossier, sortie):
             if ancien and ancien != x["lieu"]:
                 m["a"] = ancien
             if x.get("lire") and x["lire"] != x.get("url"):
-                m["r"] = x["lire"]
+                # 10/12 (remarque d'Eddy, cas Trotski) : la page d'un événement (bataille, traité…) devient « r » ;
+                # une personne ou un sujet n'est qu'un lien secondaire « w » (« En savoir plus ») ; le lien principal
+                # est la page du mois, ouverte sur la ligne de l'événement (page de jeu)
+                cible = urllib.parse.unquote(x["lire"].rsplit("/wiki/", 1)[-1]).replace("_", " ")
+                m["r" if PORTEUR.search(cible) else "w"] = x["lire"]
             m["k"] = "presse" if presse else "wiki"
             groupes.setdefault(cle, []).append(m)
     index = []
@@ -329,6 +333,34 @@ def publier(dossier, sortie):
     print("histoire publiée :", ", ".join(f"{i['id']} {i['n']}" for i in index), flush=True)
 
 
+def charger(sortie):
+    """10/12 (duels sur une époque) : copie les manches publiées (SORTIE/*.json) dans geo_lieux, avec leur époque.
+    Rien n'est effacé ; une manche déjà présente (même jour, lieu, titre) est ignorée. Rejouable."""
+    from geokiosk import Supabase
+    sb = Supabase(os.environ["SUPABASE_URL"], os.environ["SUPABASE_SERVICE_KEY"])
+    with open(os.path.join(sortie, "index.json"), encoding="utf-8") as f:
+        index = json.load(f)
+    total = 0
+    for i in index:
+        with open(os.path.join(sortie, i["id"] + ".json"), encoding="utf-8") as f:
+            lst = json.load(f)
+        lignes, vus = [], set()
+        for m in lst:
+            d = m["d"] if len(m["d"]) == 10 else (m["d"] + "-01" if len(m["d"]) == 7 else m["d"][:4] + "-01-01")
+            if (d, m["l"], m["t"]) in vus:
+                continue
+            vus.add((d, m["l"], m["t"]))
+            lignes.append({"jour": d, "lieu": m["l"], "pays": m.get("p"), "lat": m["la"], "lon": m["lo"], "titre": m["t"],
+                           "masque": m["m"], "source": m.get("s"), "url": m.get("u"), "epoque": i["id"], "date_txt": m["d"],
+                           "genre": m.get("k"), "lire": m.get("r"), "savoir": m.get("w"), "actuel": m.get("a")})
+        for k in range(0, len(lignes), 500):
+            sb.appel("POST", "/rest/v1/geo_lieux?on_conflict=jour,lieu,titre", lignes[k:k + 500],
+                     prefer="resolution=ignore-duplicates,return=minimal")
+        total += len(lignes)
+        print(i["id"], len(lignes), "manches envoyées", flush=True)
+    print("total", total, flush=True)
+
+
 def main():
     mode = sys.argv[1]
     if mode == "gdelt":
@@ -339,6 +371,8 @@ def main():
         ecrire(f"wiki-{sys.argv[2]}-{sys.argv[3]}.json.gz", wiki(int(sys.argv[2]), int(sys.argv[3])))
     elif mode == "publier":
         publier(sys.argv[2], sys.argv[3])
+    elif mode == "charger":
+        charger(sys.argv[2])
 
 
 if __name__ == "__main__":

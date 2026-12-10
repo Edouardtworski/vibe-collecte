@@ -9,6 +9,10 @@
   const STYLE = 'https://tiles.openfreemap.org/styles/liberty';
   const MULT_MY = [1, .6, .3], DUREE = 60, BLEU = '#3d6bff', ROUGE = '#CE2F4C', ORANGE = '#F08A24';
   const PERIODES = {jour: 'Aujourd’hui', semaine: 'La semaine', mois: 'Le mois', annee: 'L’année'};
+  const LOGO = '<span class="gk-logo">ge<svg class="gk-lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#D9F24B" stroke-width="2.6"/><ellipse cx="12" cy="12" rx="4.3" ry="10" fill="none" stroke="#D9F24B" stroke-width="1.9"/><line x1="2" y1="12" x2="22" y2="12" stroke="#D9F24B" stroke-width="1.9"/></svg>K<span class="gk-li">ı<svg viewBox="0 0 24 34" aria-hidden="true"><path d="M12 1C6 1 1 6 1 12c0 9 11 21 11 21s11-12 11-21C23 6 18 1 12 1z" fill="#CE2F4C"/><circle cx="12" cy="12" r="4.5" fill="#0B1220"/></svg></span>osk</span>';
+  let IX = [];   // index des époques (histoire/index.json)
+  const datesEp = i => i.groupe === 'annee' ? i.nom : String(i.id).replace(/^avant-/, 'Avant ').replace('-', '–');
+  const nomPer = p => PERIODES[p] || (() => { const i = IX.find(x => x.id === p); return i ? '🕰️ ' + datesEp(i) + (i.groupe === 'annee' ? '' : ' · ' + i.nom) : '🕰️ ' + String(p).replace(/^an-/, ''); })();
   const CSS = `#e-geo{max-width:none;position:fixed;inset:0;z-index:60;background:var(--papier);display:flex;flex-direction:column}
 #e-geo[hidden]{display:none}
 .gk-carte{position:absolute;inset:0;background:#0B1220;overflow:hidden}
@@ -94,6 +98,13 @@
 .gk-appris .d{font:700 11px var(--mono);letter-spacing:.06em;color:#9AA6BF;text-transform:uppercase}
 .gk-appris .f{font-family:Newsreader,Georgia,serif;font-size:16.5px;line-height:1.3;margin:3px 0}.gk-appris .gk-trouve{background:none;color:var(--lime);padding:0}
 .gk-appris a{display:inline-block;margin:4px 12px 0 0;font-size:12.5px;color:#9AA6BF}
+.gk-rang{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:8px -18px 12px;padding:0 18px 4px;scrollbar-width:none}.gk-rang::-webkit-scrollbar{display:none}
+.gk-rang button{flex:0 0 auto;scroll-snap-align:start;min-width:84px;max-width:150px;text-align:left;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#EEF1F7;border-radius:14px;padding:10px 12px;font:700 13px var(--texte)}
+.gk-rang button b{display:block;font:800 17px/1.1 var(--texte);letter-spacing:-.01em;color:#fff;white-space:nowrap}
+.gk-rang button span{display:block;margin-top:4px;font-weight:600;font-size:12.5px;line-height:1.25;color:#C9D1E3;white-space:normal}
+.gk-rang button small{display:block;margin-top:5px;font:600 11px var(--mono);color:#9AA6BF}
+.gk-rang button.on{background:var(--lime);border-color:var(--lime)}.gk-rang button.on b,.gk-rang button.on span,.gk-rang button.on small{color:#0B1220}
+.gk-logo{display:inline-block;font:700 1em/1 var(--texte);letter-spacing:-.02em;color:#fff;white-space:nowrap;padding-top:.3em}.gk-lg{width:.66em;height:.66em;vertical-align:-.04em;margin:0 .01em}.gk-li{position:relative;display:inline-block}.gk-li svg{position:absolute;left:50%;top:-.3em;width:.42em;height:.6em;transform:translateX(-50%)}.gk-base{font-family:Newsreader,Georgia,serif;font-style:italic;color:#C9D1E3;font-size:18px;margin:6px 0 0}
 .gk-aide{border:0;background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:7px 12px;font:700 12.5px var(--texte);margin-left:auto}`;
 
   let racine, P, map, ml, etat, minuteur, sondage, mPose, mVrai, mAdv, duel, opts = {};
@@ -107,28 +118,41 @@
   const dateTxt = d => { const [a, m, j] = String(d || '').split('-').map(Number); if (!a) return ''; if (!m) return String(a);
     return (j ? (j === 1 ? '1er' : j) + ' ' : '') + MOIS[m - 1] + ' ' + a; };
   const nomLieu = L => L.actuel ? `${L.lieu} (aujourd’hui ${L.actuel})` : L.lieu;
-  // la une d'un quotidien du lendemain sur Gallica (BnF) : simple lien, le joueur la lit chez la BnF
-  function une(d) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(d || '')) return null;
-    const t = new Date(d + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() + 1);
-    const y = t.getUTCFullYear(), iso = t.toISOString().slice(0, 10);
-    const j = y >= 1854 && y < 1863 ? ['Figaro', 'cb34355551z'] : y >= 1863 && y < 1876 ? ['Petit Journal', 'cb32895690j']
-      : y >= 1876 && iso <= '1944-08-16' ? ['Petit Parisien', 'cb34419111x'] : null;
-    return j && {nom: 'Le ' + j[0], quand: dateTxt(iso), url: `https://gallica.bnf.fr/ark:/12148/${j[1]}/date${iso.replaceAll('-', '')}`};
+  const titreWiki = u => { try { return decodeURIComponent(u.split('/wiki/')[1].split('#')[0]).replaceAll('_', ' '); } catch (e) { return ''; } };
+  // 10/12 (remarque d'Eddy, cas Trotski) : lien principal = la page du mois, ouverte et surlignée sur la ligne de l'événement
+  // (fragment de texte #:~:text=, compris par Chrome et Safari ; sinon la page s'ouvre en haut) ; page de l'événement seulement
+  // si c'en est un (bataille, traité… : champ r) ; la personne ou le sujet en lien secondaire (champ w)
+  function surLigne(L) {
+    const mots = String(L.titre || '').split(/\s+/);
+    let best = [], cur = [];
+    for (const w of mots) { if (/^[A-Za-zÀ-ÖØ-öø-ÿ]+$/.test(w)) { cur.push(w); if (cur.length > best.length) best = cur.slice(); } else cur = []; }
+    best = best.slice(0, 6);
+    return best.length >= 3 ? L.url + '#:~:text=' + encodeURIComponent(best.join(' ')) : L.url;
   }
-  const titreWiki = u => { try { return decodeURIComponent(u.split('/wiki/')[1]).replaceAll('_', ' '); } catch (e) { return ''; } };
+  const jourTxt = d => { const [, m, j] = String(d || '').split('-').map(Number); return j ? `, au ${j === 1 ? '1er' : j} ${MOIS[m - 1]}` : ''; };
+  // Gallica (10/12) : la recherche directe est bloquée par la protection de la BnF ; en attendant son accord, lien vers le
+  // calendrier des numéros de l'année (page publique) : le joueur va lui-même au jour de l'événement et aux jours suivants
+  function gallica(L) {
+    if (!/^\d{4}-\d{2}/.test(L.date || '') || L.date > '1944-08-06' || L.date < '1854-01') return null;
+    const y = +L.date.slice(0, 4);
+    const j = y < 1863 ? ['Le Figaro', 'cb34355551z'] : y < 1876 ? ['Le Petit Journal', 'cb32895690j'] : ['Le Petit Parisien', 'cb34419111x'];
+    return {nom: j[0], y, url: `https://gallica.bnf.fr/ark:/12148/${j[1]}/date${y}`};
+  }
   function liens(L) {
     if (L.k === 'presse') return `<a href="${esc(L.url)}" target="_blank" rel="noopener">📰 ${esc(L.source)} · lire l'article ↗</a>`;
-    const u = une(L.date), art = L.lire || L.url;
-    return `<a href="${esc(art)}" target="_blank" rel="noopener">📖 Wikipédia · ${esc(titreWiki(art))} ↗</a>`
-      + (u ? `<a href="${esc(u.url)}" target="_blank" rel="noopener">🗞️ La une du ${esc(u.nom)} du ${esc(u.quand)} · Gallica (BnF) ↗</a>` : '');
+    const g = gallica(L);
+    return `<a href="${esc(surLigne(L))}" target="_blank" rel="noopener">📖 Wikipédia · ${esc(titreWiki(L.url))}${esc(jourTxt(L.date))} ↗</a>`
+      + (L.lire ? `<a href="${esc(L.lire)}" target="_blank" rel="noopener">🏛️ L'événement · ${esc(titreWiki(L.lire))} ↗</a>` : '')
+      + (L.w ? `<a href="${esc(L.w)}" target="_blank" rel="noopener">🔎 En savoir plus · ${esc(titreWiki(L.w))} ↗</a>` : '')
+      + (g ? `<a href="${esc(g.url)}" target="_blank" rel="noopener">🗞️ Feuilleter ${esc(g.nom)} de ${g.y}${L.date.length === 10 ? ` · va au ${esc(dateTxt(L.date).replace(/ \d{4}$/, ''))} et aux jours suivants` : ''} · Gallica (BnF) ↗</a>` : '');
   }
-  async function comprendre(L, el) {   // début de la page Wikipédia de l'événement (texte libre, Wikipédia cité)
-    if (!el || L.k === 'presse' || !L.lire) return;
-    try { const r = await (await fetch('https://fr.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(titreWiki(L.lire)))).json();
+  async function comprendre(L, el) {   // début de la page Wikipédia de l'événement, sinon du sujet (texte libre, Wikipédia cité)
+    const src = L.lire || L.w;
+    if (!el || L.k === 'presse' || !src) return;
+    try { const r = await (await fetch('https://fr.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(titreWiki(src)))).json();
       let x = (r.extract || '').trim(); if (x.length < 60) return;
       if (x.length > 460) x = x.slice(0, x.lastIndexOf(' ', 450)) + '…';
-      el.innerHTML = `<b>Pour comprendre</b>${esc(x)}`; } catch (e) {}
+      el.innerHTML = `<b>Pour comprendre${L.lire ? '' : ' · ' + esc(titreWiki(src))}</b>${esc(x)}`; } catch (e) {}
   }
   const ptsDe = d => d == null ? 0 : d < 25 ? 5000 : Math.round(5000 * Math.exp(-d / 1500));
   const carre = p => p >= 4500 ? '🎯' : p >= 3500 ? '🟩' : p >= 2000 ? '🟨' : p >= 700 ? '🟧' : '🟥';
@@ -195,14 +219,14 @@
 
   async function accueil() {
     duel = null;
-    page(entete('GEOKIOSK · ESSAI') + `<h1>Où se passe <i>l'actu</i>&nbsp;?</h1>
+    page(entete('ESSAI') + `<div style="font-size:42px;margin-top:10px">${LOGO}</div><p class="gk-base" style="margin-bottom:10px">L’actu a une adresse.</p>
       <div style="display:flex;align-items:center;gap:10px"><p style="color:#9AA6BF;margin:0">Un titre de presse, une ville cachée : pose ton épingle sur la carte.</p><button class="gk-aide" data-aide>❓ Règles</button></div>
       <div class="gk-h" data-solo><p class="gk-k">PARTIE DU JOUR · SOLO</p><h2>5 titres de l'actu</h2><p data-solo-t>Chargement…</p>
         <button class="gk-b lime" style="width:100%;margin-top:12px" data-solo-b disabled>Jouer</button></div>
       <div class="gk-h" data-voy hidden><p class="gk-k">VOYAGE DANS LE TEMPS · SOLO · ESSAI</p><h2>Rejoue une année ou une époque</h2>
         <p>De vrais titres de presse depuis 2012, les grands événements de l'histoire avant. Après chaque réponse : de quoi lire.</p>
-        <p class="gk-k" style="margin-top:12px">UNE ANNÉE</p><div class="gk-seg" data-ans></div>
-        <p class="gk-k">L'HISTOIRE</p><div class="gk-seg" data-epq></div>
+        <p class="gk-k" style="margin-top:12px">UNE ANNÉE</p><div class="gk-rang" data-ans></div>
+        <p class="gk-k">L'HISTOIRE</p><div class="gk-rang" data-epq></div>
         <button class="gk-b lime" style="width:100%" data-voy-b disabled>Choisis une période</button></div>
       <div class="gk-h"><p class="gk-k">DUEL 1 CONTRE 1</p><h2>Défie quelqu'un</h2>
         <p>6 000 points de vie chacun. À chaque titre, le plus loin perd l'écart de points.</p>
@@ -210,6 +234,7 @@
         <div class="gk-seg" data-mode><button data-v="direct">⚡ En direct</button><button data-v="differe">🕐 En différé</button></div>
         <p class="gk-k">TITRES DE…</p>
         <div class="gk-seg" data-per>${Object.entries(PERIODES).map(([k, v]) => `<button data-v="${k}">${v}</button>`).join('')}</div>
+        <div data-dvoy hidden><p class="gk-k">OU UN VOYAGE DANS LE TEMPS</p><div class="gk-rang" data-dper></div></div>
         <div class="gk-choix">
           <button class="gk-b" data-lien>🔗<span>Défier un ami par lien<small>WhatsApp, SMS… il joue même sans compte STRILLO, après inscription</small></span></button>
           <button class="gk-b" data-amis>👥<span>Un membre de mes ligues<small>Il reçoit une notification</small></span></button>
@@ -218,7 +243,7 @@
         <p data-regle style="margin-top:12px;font-size:12.5px"></p></div>
       <p class="gk-k">MES DUELS</p><div class="gk-h" style="margin-top:6px" data-liste><p>Chargement…</p></div>`);
     const seg = (sel, k) => { racine.querySelectorAll(sel + ' button').forEach(b => { b.classList.toggle('on', b.dataset.v === choix[k]);
-      b.onclick = () => { choix[k] = b.dataset.v; try { localStorage.setItem('strillo-geo-choix', JSON.stringify(choix)); } catch (e) {} seg('[data-mode]', 'mode'); seg('[data-per]', 'periode'); regle(); }; }); };
+      b.onclick = () => { choix[k] = b.dataset.v; try { localStorage.setItem('strillo-geo-choix', JSON.stringify(choix)); } catch (e) {} seg('[data-mode]', 'mode'); seg('[data-per]', 'periode'); seg('[data-dper]', 'periode'); regle(); }; }); };
     const regle = () => { q('[data-regle]').textContent = choix.mode === 'direct'
       ? 'En direct : vous jouez en même temps, 60 s par titre, 15 s pour l’autre dès que le premier a répondu. Jusqu’à 0 point de vie (12 titres au plus), dégâts multipliés à partir du 4e titre.'
       : 'En différé : 5 titres, chacun joue quand il veut (60 s par titre). Le résultat tombe quand vous avez joué tous les deux.'; };
@@ -227,17 +252,28 @@
     q('[data-lien]').onclick = () => creer();
     q('[data-amis]').onclick = amis;
     q('[data-hasard]').onclick = async () => { try { const r = await rpc('geo_hasard', {p_mode: choix.mode, p_periode: choix.periode}); ouvrirDuel(r.id); } catch (e) { dire2(e.message); } };
-    rpc('geo_reserve').then(r => { const besoin = n => (r[n] || 0) >= 12; racine.querySelectorAll('[data-per] button').forEach(b => {
-      b.disabled = !besoin(b.dataset.v); b.title = fmt(r[b.dataset.v] || 0) + ' lieux'; });
+    let reserve = null;
+    const dvoy = () => {   // 10/12 (décision d'Eddy) : duels sur une année ou une époque, mêmes périodes que le voyage dans le temps
+      const z = q('[data-dvoy]'); if (!z || !reserve || !IX.length) return;
+      const ok = IX.filter(i => ((reserve.epoques || {})[i.id] || 0) >= 12);
+      if (!ok.length) return; z.hidden = false;
+      const an = ok.filter(i => i.groupe === 'annee'), ep = ok.filter(i => i.groupe !== 'annee').sort((a, b) => b.debut - a.debut);
+      q('[data-dper]').innerHTML = an.concat(ep).map(i => `<button data-v="${esc(i.id)}"><b>${esc(datesEp(i))}</b>${i.groupe === 'annee' ? '' : `<span>${esc(i.nom)}</span>`}<small>${fmt(reserve.epoques[i.id])} lieux</small></button>`).join('');
+      seg('[data-dper]', 'periode'); };
+    rpc('geo_reserve').then(r => { reserve = r; dvoy(); const besoin = n => (r[n] || 0) >= 12 || ((r.epoques || {})[n] || 0) >= 12; racine.querySelectorAll('[data-per] button').forEach(b => {
+      b.disabled = !(r[b.dataset.v] >= 12); b.title = fmt(r[b.dataset.v] || 0) + ' lieux'; });
       if (!besoin(choix.periode)) { const ok = Object.keys(PERIODES).find(besoin); if (ok) { choix.periode = ok; seg('[data-per]', 'periode'); } } }).catch(() => {});
     // voyage dans le temps (8/12) : fichiers histoire/*.json publiés avec la page
     fetch('histoire/index.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.json()).then(ix => {
+      IX = ix || []; dvoy();
       const z = q('[data-voy]'); ix = (ix || []).filter(i => i.n >= 12); if (!z || !ix.length) return; z.hidden = false;
-      const bouton = (i) => `<button data-v="${esc(i.id)}" title="${fmt(i.n)} lieux">${esc(i.nom)}</button>`;
+      // 10/12 (remarque d'Eddy : époques écrasées sur une ligne) : cartes qui défilent au doigt — dates en gros, nom, nombre de lieux
+      const dates = datesEp;
+      const bouton = i => `<button data-v="${esc(i.id)}"><b>${esc(dates(i))}</b>${i.groupe === 'annee' ? '' : `<span>${esc(i.nom)}</span>`}<small>${fmt(i.n)} lieux</small></button>`;
       q('[data-ans]').innerHTML = ix.filter(i => i.groupe === 'annee').map(bouton).join('') || '<p>Récolte en cours…</p>';
-      q('[data-epq]').innerHTML = ix.filter(i => i.groupe === 'histoire').sort((a, b) => a.debut - b.debut).map(bouton).join('') || '<p>Récolte en cours…</p>';
+      q('[data-epq]').innerHTML = ix.filter(i => i.groupe === 'histoire').sort((a, b) => b.debut - a.debut).map(bouton).join('') || '<p>Récolte en cours…</p>';
       const maj = () => { z.querySelectorAll('[data-ans] button,[data-epq] button').forEach(b => b.classList.toggle('on', b.dataset.v === choix.voy));
-        const i = ix.find(x => x.id === choix.voy), b = q('[data-voy-b]'); b.disabled = !i; b.textContent = i ? `Jouer · ${i.nom} · 5 lieux` : 'Choisis une période';
+        const i = ix.find(x => x.id === choix.voy), b = q('[data-voy-b]'); b.disabled = !i; b.textContent = i ? `Jouer · ${i.groupe === 'annee' ? i.nom : dates(i)} · 5 lieux` : 'Choisis une période';
         b.onclick = () => i && voyage(i); };
       z.querySelectorAll('[data-ans] button,[data-epq] button').forEach(b => b.onclick = () => { choix.voy = b.dataset.v;
         try { localStorage.setItem('strillo-geo-choix', JSON.stringify(choix)); } catch (e) {} maj(); });
@@ -254,7 +290,7 @@
     // mes duels
     try { const l = await rpc('geo_mes_duels'); const z = q('[data-liste]'); if (!z) return;
       z.innerHTML = l.length ? l.map(d => { const [t, c] = etiquette(d);
-        return `<div class="gk-d" data-id="${d.id}"><span>${d.mode === 'direct' ? '⚡' : '🕐'}</span><span><b>${esc(d.adv || (d.hasard ? 'Au hasard' : 'Ami invité'))}</b><br><small style="color:#9AA6BF">${esc(PERIODES[d.periode])} · ${new Date(d.cree_le).toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'})}</small></span><span class="e ${c}">${t}</span></div>`; }).join('')
+        return `<div class="gk-d" data-id="${d.id}"><span>${d.mode === 'direct' ? '⚡' : '🕐'}</span><span><b>${esc(d.adv || (d.hasard ? 'Au hasard' : 'Ami invité'))}</b><br><small style="color:#9AA6BF">${esc(nomPer(d.periode))} · ${new Date(d.cree_le).toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'})}</small></span><span class="e ${c}">${t}</span></div>`; }).join('')
         : '<p>Aucun duel pour l’instant.</p>';
       z.querySelectorAll('[data-id]').forEach(x => x.onclick = () => ouvrirDuel(x.dataset.id)); } catch (e) {}
   }
@@ -271,7 +307,7 @@
   async function amis() {
     let l; try { l = await rpc('geo_amis'); } catch (e) { return dire2(e.message); }
     if (!l.length) return dire2('Tu n’as pas encore d’amis dans une ligue : défie-les par lien.');
-    const f = feuille(`<h4>Qui veux-tu défier ?</h4><div class="s">${choix.mode === 'direct' ? '⚡ En direct' : '🕐 En différé'} · ${esc(PERIODES[choix.periode])}</div>
+    const f = feuille(`<h4>Qui veux-tu défier ?</h4><div class="s">${choix.mode === 'direct' ? '⚡ En direct' : '🕐 En différé'} · ${esc(nomPer(choix.periode))}</div>
       <div class="gk-amis">${l.map(a => `<button type="button" class="btn contour" style="margin-top:8px" data-a="${a.id}">${esc(a.pseudo)}</button>`).join('')}</div>`);
     f.classList.add('haut');
     f.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { f.remove(); creer(b.dataset.a); });
@@ -349,7 +385,7 @@
     for (const m of l) { const c = m.a || m.l; if (vus.has(c)) continue; vus.add(c); pris.push(m); if (pris.length === 5) break; }
     pris.sort((a, b) => a.d < b.d ? -1 : 1);
     P = {jour: 'voyage', voyage: i, etapes: pris.map(m => ({lieu: m.l, actuel: m.a, pays: m.p, lat: m.la, lon: m.lo, titre: m.t, masque: m.m,
-      source: m.s, url: m.u, lire: m.r, date: m.d, k: m.k}))};
+      source: m.s, url: m.u, lire: m.r, w: m.w, date: m.d, k: m.k}))};
     solo();
   }
   function bilanVoyage(res) {
@@ -405,7 +441,7 @@
     q('[data-val]').disabled = true; q('[data-ind-b]').disabled = true;
     const dist = ep ? km(ep, vrai) : null, brut = ptsDe(dist), mult = mystere() ? MULT_MY[etat.pistes - 1] : 1, pts = Math.round(brut * mult);
     etat.resultats.push({lieu: L.lieu, pays: L.pays, dist, pts, carre: ep ? carre(brut) : '⬜', pistes: etat.pistes, mystere: mystere(),
-      titre: mystere() ? null : L.titre, source: L.source, url: L.url, masque: L.masque, date: L.date, actuel: L.actuel, lire: L.lire, k: L.k});
+      titre: mystere() ? null : L.titre, source: L.source, url: L.url, masque: L.masque, date: L.date, actuel: L.actuel, lire: L.lire, w: L.w, k: L.k});
     q('[data-titre]').innerHTML = mystere() ? `<span style="font:15px var(--texte);color:var(--gris)">Le lieu mystère était…</span>` : (P.voyage ? `<div class="gk-date">${esc(dateTxt(L.date))}</div>` : '') + cache(L.masque, L.lieu);
     if (mystere()) q('[data-pistes]').innerHTML = P.mystere.pistes.map(x => `<div class="gk-piste">${cache(x.masque, L.lieu)}</div>`).join('');
     montrer(vrai, P.voyage ? nomLieu(L) : L.lieu, ep, null);
@@ -494,13 +530,13 @@
   function trouve() {
     const e = duel.e;
     page(entete('DUEL') + `<h1 style="text-align:center">⚔️</h1><h1 style="text-align:center;margin-top:0">${esc(e.moi.pseudo)} <i>vs</i> ${esc(e.adv.pseudo)}</h1>
-      <p style="text-align:center;color:#9AA6BF">6 000 points de vie chacun · ${esc(PERIODES[e.periode])}</p><p class="gk-gros" style="text-align:center" data-dec>3</p>`);
+      <p style="text-align:center;color:#9AA6BF">6 000 points de vie chacun · ${esc(nomPer(e.periode))}</p><p class="gk-gros" style="text-align:center" data-dec>3</p>`);
     let n = 3; sondage = setInterval(() => { n--; const d = q('[data-dec]'); if (d) d.textContent = n; if (n <= 0) { stop(); jouerManche(); } }, 1000);
   }
   function introDiffere() {
     const e = duel.e;
     page(entete('DUEL · EN DIFFÉRÉ') + `<h1>${e.adv ? `Toi <i>vs</i> ${esc(e.adv.pseudo)}` : e.hasard ? 'Défi <i>ouvert</i>' : 'Ton <i>défi</i>'}</h1>
-      <p style="color:#9AA6BF">${e.n} titres · ${esc(PERIODES[e.periode])} · 60 s par titre. ${e.joues ? `Tu en as joué ${e.joues}.` : ''}
+      <p style="color:#9AA6BF">${e.n} titres · ${esc(nomPer(e.periode))} · 60 s par titre. ${e.joues ? `Tu en as joué ${e.joues}.` : ''}
       ${e.adv ? (e.adv_joues ? `${esc(e.adv.pseudo)} a déjà joué ${e.adv_joues} titre${e.adv_joues > 1 ? 's' : ''} : tu verras son épingle après chaque réponse.` : `${esc(e.adv.pseudo)} jouera quand il voudra.`) : e.hasard ? 'Le premier joueur qui cherche un adversaire au hasard jouera les mêmes titres.' : 'Joue tes titres, puis envoie le lien : ton ami jouera les mêmes.'}</p>
       ${e.adv ? barres(e) : ''}
       <button class="gk-b lime" style="width:100%;margin-top:16px" data-go>${e.joues ? 'Reprendre' : 'Jouer mes titres'}</button>
@@ -537,7 +573,7 @@
     q('[data-et]').textContent = `TITRE ${m.k}${e.mode === 'differe' ? ' / ' + m.n : ''}`;
     q('[data-sc]').textContent = etat.mult > 1 ? `dégâts × ${String(etat.mult).replace('.', ',')}` : '⚔️ duel'; q('[data-sc]').hidden = false;
     q('[data-pvs]').innerHTML = e.adv ? barres(e) : '';
-    q('[data-titre]').innerHTML = cache(m.masque); q('[data-pistes]').innerHTML = '';
+    q('[data-titre]').innerHTML = (m.date ? `<div class="gk-date">${esc(dateTxt(m.date))}</div>` : '') + cache(m.masque); q('[data-pistes]').innerHTML = '';
     document.documentElement.style.setProperty('--gk-haut', Math.round(q('.gk-tete').getBoundingClientRect().bottom) + 'px');
     lancerChrono(() => validerDuel());
     if (e.mode === 'direct') sondage = setInterval(async () => {       // l'adversaire a-t-il répondu ? (il ne reste alors que 15 s)
@@ -558,7 +594,8 @@
   }
   function resultatManche(premier) {
     const e = duel.e, m = e.manches.find(x => x.k === etat.k); if (!m) return jouerManche();
-    if (premier) { q('[data-titre]').innerHTML = cache(m.masque, m.lieu); montrer(m, m.lieu, m.moi, m.adv); if (m.moi.pts >= 4500) confettis(); }
+    const H = m.date ? {k: m.genre, url: m.url, lire: m.lire, w: m.savoir, date: m.date, titre: m.titre, lieu: m.lieu, pays: m.pays, actuel: m.actuel, source: m.source} : null;
+    if (premier) { q('[data-titre]').innerHTML = (H ? `<div class="gk-date">${esc(dateTxt(m.date))}</div>` : '') + cache(m.masque, m.lieu); montrer(m, m.lieu, m.moi, m.adv); if (m.moi.pts >= 4500) confettis(); }
     else if (m.adv) montrer(m, m.lieu, m.moi, m.adv);
     q('[data-pvs]').innerHTML = e.adv ? barres(e) : '';
     const adv = e.adv ? e.adv.pseudo : 'ton adversaire';
@@ -570,9 +607,11 @@
     const fini = e.statut === 'fini', dernierDiff = e.mode === 'differe' && e.joues >= e.n;
     const suite = e.mode === 'direct' && !m.regle ? '' : `<button class="gk-b ${fini || dernierDiff ? 'lime' : ''}" data-suiv style="width:100%">${fini ? 'Voir le résultat 🏁' : dernierDiff ? 'Terminer' : e.mode === 'direct' ? 'Titre suivant → <span data-dec></span>' : 'Titre suivant →'}</button>`;
     const html = `<div class="gk-vs"><span style="color:${BLEU}">● Toi</span><span>${m.moi.dist == null ? 'pas d’épingle' : fmt(m.moi.dist) + ' km'} · <b>${fmt(m.moi.pts)}</b></span></div>${ligneAdv}
-      <div class="gk-art"><div class="gk-titre">${esc(m.titre)}</div><a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.source)} · lire l'article ↗</a></div>
-      <p class="gk-src" style="margin:0 0 12px">${esc(m.lieu)}, ${esc(m.pays)}${m.pop ? ' · ' + fmt(Math.round(m.pop / 1000) * 1000) + ' habitants' : ''}</p>${suite}`;
+      ${H ? `<div class="gk-art"><p class="gk-src" style="margin:0">${esc(dateTxt(m.date))} · ${esc(nomLieu(H))}, ${esc(m.pays)}</p>
+        <div class="gk-lire">${liens(H)}</div><div class="gk-comp" data-comp></div></div>` : `<div class="gk-art"><div class="gk-titre">${esc(m.titre)}</div><a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.source)} · lire l'article ↗</a></div>
+      <p class="gk-src" style="margin:0 0 12px">${esc(m.lieu)}, ${esc(m.pays)}${m.pop ? ' · ' + fmt(Math.round(m.pop / 1000) * 1000) + ' habitants' : ''}</p>`}${suite}`;
     const v = premier ? ouvrirVolet(html, m.moi.lat != null ? 1300 : 900) : (q('[data-volet]').innerHTML = html, q('[data-volet]'));
+    if (H && premier) comprendre(H, v.querySelector('[data-comp]'));
     const b = v.querySelector('[data-suiv]');
     if (b) { b.onclick = () => { stop(); fini ? finDuel() : dernierDiff ? attenteDiffere() : jouerManche(); };
       if (e.mode === 'direct' && !fini) { let n = 8; const d = () => { const z = v.querySelector('[data-dec]'); if (z) z.textContent = `(${n})`; };
@@ -591,7 +630,7 @@
     const gr = e.manches.map(m => carre(m.moi.pts)).join('');
     const texte = `GeoKiosk · duel 🌍\n${e.moi.pseudo} ${gr}\n${g === 'moi' ? '🏆 Victoire' : g === 'adv' ? 'Défaite' : 'Égalité'} contre ${e.adv ? e.adv.pseudo : '?'} · ${fmt(e.pv[0])} PV à ${fmt(e.pv[1])}`;
     page(entete('DUEL TERMINÉ') + `<h1 style="text-align:center;font-size:44px">${g === 'moi' ? '🏆 <i>Victoire</i>' : g === 'adv' ? 'Défaite' : 'Égalité'}</h1>
-      <p style="text-align:center;color:#9AA6BF;margin:0">contre ${esc(e.adv ? e.adv.pseudo : '?')} · ${e.manches.length} titre${e.manches.length > 1 ? 's' : ''} · ${esc(PERIODES[e.periode])}</p>
+      <p style="text-align:center;color:#9AA6BF;margin:0">contre ${esc(e.adv ? e.adv.pseudo : '?')} · ${e.manches.length} titre${e.manches.length > 1 ? 's' : ''} · ${esc(nomPer(e.periode))}</p>
       ${barres(e)}${listeManches(e)}
       <p class="gk-k">À PARTAGER</p><div class="gk-partage" data-txt>${esc(texte)}</div>
       <button class="gk-b lime" style="width:100%" data-copier>📋 Copier</button>
