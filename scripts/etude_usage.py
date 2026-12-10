@@ -22,6 +22,10 @@ while True:
     if len(p) < 1000: break
     dernier = p[-1]["id"]
 pres = sb.appel("GET", f"/rest/v1/presences?select=joueur,jour&jour=gte.{(depuis.date())}&limit=10000") or []
+try:
+    tps = sb.appel("GET", f"/rest/v1/temps_jour?select=joueur,jour,secondes&jour=gte.{depuis.date()}&limit=10000") or []
+except Exception as e:
+    tps = []; print("temps_jour illisible :", str(e)[:120])
 def jour(t): return datetime.fromisoformat(t.replace("Z", "+00:00")).astimezone(PARIS).date()
 par_jour, joueurs_jour = Counter(), defaultdict(set)
 par_joueur, jours_joueur, der = Counter(), defaultdict(set), {}
@@ -46,4 +50,11 @@ for j in sorted(set(par_joueur) | set(jours_joueur) | set(jo), key=lambda x: (-p
     d = der.get(j); d = datetime.fromisoformat(d.replace("Z", "+00:00")).astimezone(PARIS).strftime("%d/%m %H:%M") if d else "—"
     ins = jo.get(j, {}).get("cree_le", "")[:10]
     print(f"  {nom(j):14s} {nj:2d} j · {o:3d} ouv. · {o/nj if nj else 0:4.1f}/j · {d} · {ins}")
+if tps:
+    tj = defaultdict(dict)
+    for x in tps: tj[x["joueur"]][x["jour"]] = x["secondes"]
+    print("\nTEMPS PASSÉ (minutes par jour, du plus ancien au plus récent ; total)")
+    for j in sorted(tj, key=lambda k: -sum(tj[k].values())):
+        print(f"  {nom(j):14s} " + " · ".join(f"{d[8:10]}/{d[5:7]} {v // 60} min" for d, v in sorted(tj[j].items()))
+              + f" · total {sum(tj[j].values()) // 60} min")
 print("RAPPORT-FIN")

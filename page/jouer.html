@@ -1608,7 +1608,8 @@ function restaurerInstantane() {
 const mesures = {};
 function mesurer(type, extra, ms) {
   if (mesures[type] && !ms) return; mesures[type] = true;
-  const v = Math.round(ms ?? performance.now())   // depuis le début du chargement de la page, net = navigator.connection?.effectiveType || '';
+  const v = Math.round(ms ?? performance.now());   // depuis le début du chargement de la page
+  const net = navigator.connection?.effectiveType || '';   // 10/12 : cette ligne était restée dans le commentaire au-dessus (net inconnu → mesure jamais envoyée)
   if (type === 'perf_maj' && !mesures.perf_ouv) mesurer('perf_ouv', 'reseau');
   try { sb.rpc('noter', {p_type: type, p_titre: [v, extra || '', net].join('|')}).then(() => {}, () => {}); } catch (e) {}
 }
@@ -4154,6 +4155,22 @@ setInterval(() => {
   const t = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
   $('majb-t').textContent = t; $('m-maj-t').textContent = t; if ($('pp-t')) $('pp-t').textContent = t;
 }, 1000);
+
+// Temps passé dans l'appli (10/12, demande d'Eddy) : compté par tranches de 15 s quand l'appli est à l'écran et que le
+// joueur a touché l'écran (ou le clavier, la souris) dans les 90 dernières secondes ; envoyé toutes les 2 min et en quittant.
+let geste = Date.now(), tempsCumul = 0, tempsEnvoi = Date.now();
+['pointerdown', 'keydown', 'wheel', 'touchmove', 'scroll'].forEach(e => addEventListener(e, () => { geste = Date.now(); }, {passive: true, capture: true}));
+function envoyerTemps() {
+  const s = Math.round(tempsCumul / 1000); tempsEnvoi = Date.now();
+  if (!moi || s < 5) return; tempsCumul = 0;
+  sb.rpc('noter_temps', {p_sec: s}).then(() => {}, () => {});
+}
+setInterval(() => {
+  if (!document.hidden && Date.now() - geste < 90e3) tempsCumul += 15e3;
+  if (Date.now() - tempsEnvoi >= 120e3) envoyerTemps();
+}, 15e3);
+addEventListener('pagehide', envoyerTemps);
+document.addEventListener('visibilitychange', () => { if (document.hidden) envoyerTemps(); else geste = Date.now(); });
 
 // retour sur l'appli après plus d'une minute en arrière-plan : on recharge tout de suite (1/12)
 let cacheLe = 0;
