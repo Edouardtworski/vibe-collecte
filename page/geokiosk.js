@@ -105,6 +105,8 @@
 .gk-rang button small{display:block;margin-top:5px;font:600 11px var(--mono);color:#9AA6BF}
 .gk-rang button.on{background:var(--lime);border-color:var(--lime)}.gk-rang button.on b,.gk-rang button.on span,.gk-rang button.on small{color:#0B1220}
 .gk-logo{display:inline-block;font:700 1em/1 var(--texte);letter-spacing:-.02em;color:#fff;white-space:nowrap;padding-top:.3em}.gk-lg{width:.66em;height:.66em;vertical-align:-.04em;margin:0 .01em}.gk-li{position:relative;display:inline-block}.gk-li svg{position:absolute;left:50%;top:-.3em;width:.42em;height:.6em;transform:translateX(-50%)}.gk-base{font-family:Newsreader,Georgia,serif;font-style:italic;color:#C9D1E3;font-size:18px;margin:6px 0 0}
+.gk-gal{margin-top:5px;font-size:12.5px;line-height:1.4;color:#5a6378}.gk-gal b{color:#0B1220}.gk-gal button{border:0;background:rgba(11,18,32,.08);border-radius:999px;padding:3px 9px;font:700 11.5px var(--texte);margin-left:4px}
+.gk-page .gk-gal{color:#9AA6BF}.gk-page .gk-gal b{color:#fff}.gk-page .gk-gal button{background:rgba(255,255,255,.12);color:#fff}
 .gk-aide{border:0;background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:7px 12px;font:700 12.5px var(--texte);margin-left:auto}`;
 
   let racine, P, map, ml, etat, minuteur, sondage, mPose, mVrai, mAdv, duel, opts = {};
@@ -138,13 +140,18 @@
     const j = y < 1863 ? ['Le Figaro', 'cb34355551z'] : y < 1876 ? ['Le Petit Journal', 'cb32895690j'] : ['Le Petit Parisien', 'cb34419111x'];
     return {nom: j[0], y, url: `https://gallica.bnf.fr/ark:/12148/${j[1]}/date${y}`};
   }
+  function motGallica(L) {   // mot à chercher dans le journal : le nom de la personne ou du sujet (w), sinon le lieu tel qu'écrit à l'époque
+    const t = L.w ? titreWiki(L.w).replace(/\s*\(.*\)$/, '') : '';
+    return t.split(/\s+/).filter(x => x.length >= 4).pop() || (String(L.lieu || '').length >= 4 ? L.lieu : '');
+  }
   function liens(L) {
     if (L.k === 'presse') return `<a href="${esc(L.url)}" target="_blank" rel="noopener">📰 ${esc(L.source)} · lire l'article ↗</a>`;
     const g = gallica(L);
     return `<a href="${esc(surLigne(L))}" target="_blank" rel="noopener">📖 Wikipédia · ${esc(titreWiki(L.url))}${esc(jourTxt(L.date))} ↗</a>`
       + (L.lire ? `<a href="${esc(L.lire)}" target="_blank" rel="noopener">🏛️ L'événement · ${esc(titreWiki(L.lire))} ↗</a>` : '')
       + (L.w ? `<a href="${esc(L.w)}" target="_blank" rel="noopener">🔎 En savoir plus · ${esc(titreWiki(L.w))} ↗</a>` : '')
-      + (g ? `<a href="${esc(g.url)}" target="_blank" rel="noopener">🗞️ Feuilleter ${esc(g.nom)} de ${g.y}${L.date.length === 10 ? ` · va au ${esc(dateTxt(L.date).replace(/ \d{4}$/, ''))} et aux jours suivants` : ''} · Gallica (BnF) ↗</a>` : '');
+      + (g ? `<a href="${esc(g.url)}" target="_blank" rel="noopener">🗞️ Feuilleter ${esc(g.nom)} de ${g.y}${L.date.length === 10 ? ` · le ${esc(dateTxt(L.date).replace(/ \d{4}$/, ''))} et les jours suivants` : ''} · Gallica (BnF) ↗</a>`
+        + (motGallica(L) ? `<div class="gk-gal">Pour trouver l'article : sur cette page, touche « Rechercher » et tape <b>${esc(motGallica(L))}</b> <button type="button" data-gal="${esc(motGallica(L))}">Copier</button></div>` : '') : '');
   }
   async function comprendre(L, el) {   // début de la page Wikipédia de l'événement, sinon du sujet (texte libre, Wikipédia cité)
     const src = L.lire || L.w;
@@ -201,6 +208,8 @@
   // ───── ouverture et accueil ─────
   async function ouvrir(el, o) {
     racine = el; opts = o || {};
+    if (!el.dataset.gal) { el.dataset.gal = 1; el.addEventListener('click', async ev => { const b = ev.target.closest('[data-gal]'); if (!b) return;
+      try { await navigator.clipboard.writeText(b.dataset.gal); b.textContent = 'Copié ✓'; } catch (e) { b.textContent = b.dataset.gal; } }); }
     if (!document.getElementById('gk-css')) { const s = document.createElement('style'); s.id = 'gk-css'; s.textContent = CSS; document.head.appendChild(s); }
     page(entete('GEOKIOSK') + '<p>Chargement…</p>');
     if (!reglesVues()) return regles(() => suiteOuvrir());
