@@ -271,6 +271,11 @@ figure svg{display:block;width:100%;height:auto}
 .lg-msg.m{background:var(--violet);color:#fff;border-color:var(--violet);margin-left:auto}
 .lg-msg small{display:block;font-size:11px;opacity:.7;font-weight:700}
 .lg-msg .h{display:block;text-align:right;font-size:10.5px;opacity:.6;margin-top:2px;font-family:var(--mono)}
+.ad-ong{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;margin:0 0 4px;scrollbar-width:none;position:sticky;top:0;z-index:5;background:var(--fond,var(--papier))}
+.ad-ong::-webkit-scrollbar{display:none}
+.ad-ong button{flex:0 0 auto;border:1px solid var(--trait);background:var(--blanc);border-radius:999px;padding:8px 13px;font:600 13px var(--texte);cursor:pointer;color:inherit}
+.ad-ong button.on{background:#191523;color:#fff;border-color:#191523}
+.ad-ong .nb:empty{display:none}.ad-ong .nb{font-style:normal;margin-left:6px;background:var(--down);color:#fff;border-radius:999px;padding:1px 6px;font:700 10.5px var(--mono)}
 .sup-fil{max-height:340px;overflow-y:auto;margin-bottom:8px;display:flex;flex-direction:column}
 .sup-fil .lg-msg{max-width:86%}
 .sup-l{display:flex;gap:10px;align-items:center;padding:10px 12px;margin-bottom:8px;cursor:pointer}
@@ -1289,18 +1294,24 @@ body.sans-chat .z-chat-c,body.sans-chat .cote-g{display:none!important}
       <button type="button" class="retour" data-retour aria-label="Retour"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><polyline points="14,5 7,12 14,19"/></svg></button>
       <div style="font-family:var(--titre);font-weight:800;font-size:22px">Administration</div>
     </div>
+    <div class="ad-ong" id="ad-ong" role="tablist">
+      <button type="button" data-adt="sante">🩺 Santé</button>
+      <button type="button" data-adt="mots">🔤 Mots<i class="nb" id="ad-nb-mots"></i></button>
+      <button type="button" data-adt="joueurs">👥 Joueurs</button>
+      <button type="button" data-adt="messages">💬 Messages<i class="nb" id="ad-nb-msg"></i></button>
+      <button type="button" data-adt="ligues">🏆 Ligues</button>
+    </div>
+    <div data-adg="sante" hidden>
     <div class="rub">SANTÉ DE LA COLLECTE</div>
     <div id="ad-sante"></div>
+    <div class="rub">VITESSE CHEZ LES JOUEURS · 7 JOURS</div>
+    <div id="ad-perf"></div>
+    </div>
+    <div data-adg="mots" hidden>
     <div class="rub">MOTS EN ATTENTE DE VALIDATION</div>
     <div id="ad-attente"></div>
     <div class="rub">MOTS AJOUTÉS AUTOMATIQUEMENT · 7 JOURS</div>
     <div id="ad-auto"></div>
-    <div class="rub">TABLEAU DE BORD</div>
-    <div id="ad-chiffres"></div>
-    <div class="rub">LIGUES</div>
-    <div id="ad-ligues"></div>
-    <div class="rub">VITESSE CHEZ LES JOUEURS · 7 JOURS</div>
-    <div id="ad-perf"></div>
     <div class="rub">SYNONYMES D'UN MOT</div>
     <div class="bloc" id="ad-syn">
       <form id="ad-syn-f" style="display:flex;gap:8px"><input id="ad-syn-q" placeholder="Un mot coté (ex. RSA-256)" style="flex:1;min-width:0;border:1px solid var(--trait);border-radius:12px;padding:10px 12px;font:inherit"><button type="submit" class="btn violet petit">Ouvrir</button></form>
@@ -1311,13 +1322,24 @@ body.sans-chat .z-chat-c,body.sans-chat .cote-g{display:none!important}
       <form id="ad-ret-f" style="display:flex;gap:8px"><input id="ad-ret-q" placeholder="Un mot coté (ex. MACRON)" style="flex:1;min-width:0;border:1px solid var(--trait);border-radius:12px;padding:10px 12px;font:inherit"><button type="submit" class="btn violet petit">Chercher</button></form>
       <div id="ad-ret-r" style="margin-top:10px"></div>
     </div>
+    </div>
+    <div data-adg="joueurs" hidden>
+    <div class="rub">TABLEAU DE BORD</div>
+    <div id="ad-chiffres"></div>
     <div class="rub">JOUEURS</div>
     <div id="ad-joueurs"></div>
+    </div>
+    <div data-adg="messages" hidden>
     <div class="rub">MESSAGES DES JOUEURS</div>
     <div id="ad-remarques"></div>
     <div class="rub">MODÉRATION DU CHAT · MESSAGES SIGNALÉS OU MASQUÉS</div>
     <div id="ad-moderation"></div>
-  </section>
+      </div>
+    <div data-adg="ligues" hidden>
+    <div class="rub">LIGUES</div>
+    <div id="ad-ligues"></div>
+    </div>
+</section>
 
   <!-- Comment sont calculés les cours -->
   <section class="ecran pad" id="e-calcul" hidden>
@@ -3929,6 +3951,23 @@ async function vAuto() {
 // 6/12 (remarque d'Eddy : « la liste des mots à valider se recharge constamment ») : l'écran Admin n'est plus redessiné à
 // chaque mise à jour des cours (toutes les 2 min), seulement quand on y arrive ; une décision sur un mot en attente retire
 // sa carte sur place (sans tout recharger ni remonter en haut) ; la liste se complète quand elle est vide.
+// Admin en onglets (10/12, décision d'Eddy, « option D ») : Santé · Mots · Joueurs · Messages · Ligues ; une seule partie à
+// l'écran ; onglet retenu pour la visite (strillo-adt) ; pastilles = mots en attente et messages non lus.
+function ongletAdmin(k) {
+  if (!document.querySelector(`[data-adg="${k}"]`)) k = 'mots';
+  document.querySelectorAll('[data-adg]').forEach(e => { e.hidden = e.dataset.adg !== k; });
+  document.querySelectorAll('#ad-ong [data-adt]').forEach(b => { b.classList.toggle('on', b.dataset.adt === k); b.setAttribute('aria-selected', b.dataset.adt === k); });
+  try { sessionStorage.setItem('strillo-adt', k); } catch (e) {}
+}
+function majPastillesAdmin() {
+  const n = $('ad-attente').querySelector('.att-nb'), k = n ? Number(n.dataset.n) : $('ad-attente').querySelectorAll('[data-ok]').length;
+  $('ad-nb-mots').textContent = k > 0 ? k : '';
+  const m = [...$('ad-remarques').querySelectorAll('.sup-l .nl')].reduce((s, e) => s + Number(e.textContent || 0), 0);
+  $('ad-nb-msg').textContent = m || '';
+}
+document.querySelectorAll('#ad-ong [data-adt]').forEach(b => b.onclick = () => ongletAdmin(b.dataset.adt));
+['ad-attente', 'ad-remarques'].forEach(id => new MutationObserver(majPastillesAdmin).observe($(id), {childList: true, subtree: true, characterData: true}));
+(() => { let k = 'mots'; try { k = sessionStorage.getItem('strillo-adt') || k; } catch (e) {} ongletAdmin(k); })();
 async function vAdmin(force) {
   if (!moi.admin) return aller('compte');
   if (!force && !afficher.entree && $('ad-attente').childElementCount) return;
