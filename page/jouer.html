@@ -1476,7 +1476,8 @@ function afficher() {
   $('nav').hidden = !nav; document.body.classList.toggle('sans-nav', !nav);
   const onglet = e === 'recherche' || e === 'titre' || e === 'ordre' || e === 'confirm' ? 'marche' : e === 'joueur' || e === 'lg' ? 'ligue' : e === 'calcul' || e === 'admin' ? 'compte' : e;
   document.querySelectorAll('nav.onglets a').forEach(a => a.setAttribute('aria-current', a.dataset.o === onglet ? 'page' : 'false'));
-  $('bande').hidden = !moi; $('majb').hidden = !moi || e === 'marche';   // Marché : petit compte à rebours à côté du logo (2/12) if (moi) requestAnimationFrame(ajusterBande);
+  $('bande').hidden = !moi; $('majb').hidden = !moi || e === 'marche';   // Marché : petit compte à rebours à côté du logo (2/12)
+  if (moi) requestAnimationFrame(ajusterBande);   // 10/12 : cet appel était resté dans le commentaire → vitesse jamais réglée si le bandeau était caché au chargement
   document.body.classList.toggle('rv-calme', e === 'revue');   // revue : pas de bandeau des cours ni de FLASH (ton journal)
   document.querySelector('meta[name=theme-color]').content = ECRANS_SOMBRES.includes(e) ? '#191523' : '#FAF8F3';
   if (afficher.dernier !== e) window.scrollTo(0, 0);
