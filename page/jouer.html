@@ -1610,15 +1610,16 @@ function mesurer(type, extra, ms) {
   if (mesures[type] && !ms) return; mesures[type] = true;
   const v = Math.round(ms ?? performance.now())   // depuis le début du chargement de la page, net = navigator.connection?.effectiveType || '';
   if (type === 'perf_maj' && !mesures.perf_ouv) mesurer('perf_ouv', 'reseau');
-  try { sb.rpc('noter', {p_type: type, p_titre: [v, extra || '', net].join('|')}); } catch (e) {}
+  try { sb.rpc('noter', {p_type: type, p_titre: [v, extra || '', net].join('|')}).then(() => {}, () => {}); } catch (e) {}
 }
 
 // ───── Série de jours joués (bonus versé une fois par jour) ─────
 let achatsProg = [], autos = [], pointe = false, modeAuto = {}, brouillonAuto = {}, autoOuvert = {}, suivis = [], courbePv = 30, courbeCache = {};
 function pointerJour() {
   if (pointe || !moi) return; pointe = true;
-  sb.rpc('noter', {p_type: 'ouverture'});
-  if (/[?&]src=notif/.test(location.search)) sb.rpc('noter', {p_type: 'notif'});
+  // 10/12 : sans .then(), la bibliothèque Supabase n'envoyait jamais ces mesures (aucune ouverture, fiche, partage ni vitesse notée)
+  sb.rpc('noter', {p_type: 'ouverture'}).then(() => {}, () => {});
+  if (/[?&]src=notif/.test(location.search)) sb.rpc('noter', {p_type: 'notif'}).then(() => {}, () => {});
   sb.rpc('pointer').then(r => {
     if (r.error || !r.data) return;
     moi.serie = r.data.serie; majSerie();
@@ -2417,7 +2418,7 @@ $('f-cherche').onsubmit = async e => {
   $('b-cherche').disabled = false; $('b-cherche').textContent = 'Chercher';
   if (r.error) { $('r-msg').style.color = ''; $('r-msg').textContent = traduire(r.error.message); $('r-msg').hidden = false; return; }
   $('cherche').value = '';
-  sb.rpc('noter', {p_type: 'recherche', p_titre: r.data.titre});
+  sb.rpc('noter', {p_type: 'recherche', p_titre: r.data.titre}).then(() => {}, () => {});
   if (r.data.attente) { dire(`« ${nom(r.data.titre)} » est en cours de vérification (règles STRILLO sur les drames et les personnes privées). Il sera jouable après validation.`); return; }
   if (r.data.nouveau) dire(`Tu es le premier : ${nom(r.data.titre)} entre en bourse avec ${r.data.articles} article${r.data.articles > 1 ? 's' : ''} sur 30 jours.`);
   sel = r.data.titre; try { sessionStorage.setItem('strillo-sel', sel); } catch (e) {}
@@ -2446,7 +2447,7 @@ const depuisN = (h, n) => { if (!h.length) return h; const lim = h[h.length - 1]
 async function vTitre() {
   const c = cotes.find(x => x.titre === sel); if (!c) return;
   const p = porte.find(x => x.titre === sel);
-  sb.rpc('noter', {p_type: 'fiche', p_titre: c.titre});
+  sb.rpc('noter', {p_type: 'fiche', p_titre: c.titre}).then(() => {}, () => {});
   $('t-admin').hidden = !(moi && moi.admin);
   if (vTitre.dernier !== c.titre) { vTitre.dernier = c.titre; $('t-retrait').hidden = true; $('t-retrait').innerHTML = ''; $('t-retirer').hidden = false; }
   $('t-nom-t').textContent = nom(c.titre); requestAnimationFrame(defilerNom); $('t-cat').textContent = `${c.cat} · ${c.mentions24h ?? 0} articles en 24 h`;
@@ -2805,7 +2806,7 @@ function feuille(html, large) {
 // 5/12, décision d'Eddy : partager sur les réseaux sociaux (X en tête), pas seulement WhatsApp. Liens de partage publics de chaque
 // réseau (rien n'est publié sans que le joueur valide dans l'appli du réseau) ; Instagram n'a pas de lien de partage → « Autres applis ».
 function partager(texte, lien, titre) {
-  sb.rpc('noter', {p_type: 'partage', p_titre: null});
+  sb.rpc('noter', {p_type: 'partage', p_titre: null}).then(() => {}, () => {});
   const tout = texte + ' ' + lien, e = encodeURIComponent;
   const premiere = texte.split('\n')[0];
   const pourX = (premiere.length > 250 ? premiere.slice(0, 247) + '…' : premiere) + ' ' + lien;
@@ -2821,7 +2822,7 @@ function partager(texte, lien, titre) {
       ${navigator.share ? `<button type="button" data-rs-plus><span class="ic" style="background:#191523">⋯</span>Autres applis</button>` : ''}</div>
     <div style="font-size:12px;color:var(--gris);text-align:center">Pour Instagram ou TikTok : « Copier », puis colle le texte dans ta story.</div>`);
   f.classList.add('haut');
-  f.querySelectorAll('[data-rs]').forEach(a => a.addEventListener('click', () => { sb.rpc('noter', {p_type: 'partage_reseau', p_titre: a.dataset.rs}); setTimeout(() => f.remove(), 300); }));
+  f.querySelectorAll('[data-rs]').forEach(a => a.addEventListener('click', () => { sb.rpc('noter', {p_type: 'partage_reseau', p_titre: a.dataset.rs}).then(() => {}, () => {}); setTimeout(() => f.remove(), 300); }));
   f.querySelector('[data-rs-cop]').onclick = async () => { try { await navigator.clipboard.writeText(tout); dire('Texte copié.'); } catch (x) { dire(tout); } f.remove(); };
   const plus = f.querySelector('[data-rs-plus]');
   if (plus) plus.onclick = async () => { f.remove(); try { await navigator.share({text: texte, url: lien}); } catch (x) {} };
@@ -3025,7 +3026,7 @@ async function partagerPodium(l, rs) {
   x.font = '600 34px "IBM Plex Mono", monospace'; x.fillStyle = '#A49DB5'; x.textAlign = 'left'; x.fillText("Ne suivez plus l'actualité. Jouez-la.", 90, 1720); x.fillStyle = '#fff'; x.fillText('strillo.fr', 90, 1775);
   const blob = await new Promise(ok => c.toBlob(ok, 'image/png')), fic = new File([blob], 'podium-strillo.png', {type: 'image/png'});
   const texte = `🏆 ${champ.pseudo} remporte la ligue « ${l.nom} » sur STRILLO (${pct(Number(champ.pct))}) ! Crée ta ligue : `;
-  sb.rpc('noter', {p_type: 'partage', p_titre: null});
+  sb.rpc('noter', {p_type: 'partage', p_titre: null}).then(() => {}, () => {});
   if (navigator.canShare && navigator.canShare({files: [fic]})) { try { await navigator.share({files: [fic], text: texte + 'https://strillo.fr/jouer.html'}); return; } catch (e) { if (e.name === 'AbortError') return; } }
   const u = URL.createObjectURL(blob), f = feuille(`<h4>📸 Ton podium</h4><div class="s">Appuie longuement sur l'image pour l'enregistrer, puis publie-la en story.</div><img src="${u}" alt="Podium de la ligue" style="width:100%;border-radius:14px;margin:8px 0"><button type="button" class="btn violet" id="pd-txt">Partager le texte</button>`);
   f.querySelector('#pd-txt').onclick = () => { f.remove(); partager(texte, 'https://strillo.fr/jouer.html', 'Partager le podium'); };
