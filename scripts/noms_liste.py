@@ -130,7 +130,7 @@ def b2(entree, sortie):
             if nc in nt:
                 bons.append((nt, site))
         sites = {s for _, s in bons}
-        drame = sum(1 for nt, _ in bons if any(d in nt for d in DRAME_JUSTICE)) / len(bons) if bons else 0
+        drame = sum(1 for nt, _ in bons if any(d in " " + nt + " " for d in DRAME_JUSTICE)) / len(bons) if bons else 0
         if len(bons) >= 5 and len(sites) >= 3:
             # l'admission habituelle (articles de notre base, mots de drame) décide de l'attente : le drame mesuré sur les
             # titres Google est trop large (« la mort de… », hommages, prénoms courants) — gardé pour information

@@ -1,0 +1,20 @@
+name: STRILLO · Revoir les mots en attente pour drame (correction du 10/12)
+on:
+  workflow_dispatch:
+    inputs:
+      appliquer:
+        description: "oui = ouvrir les mots ; non = aperçu"
+        required: false
+        default: "non"
+permissions:
+  contents: read
+concurrency: mots
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/decouverte.py revoir ${{ github.event.inputs.appliquer }}
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}

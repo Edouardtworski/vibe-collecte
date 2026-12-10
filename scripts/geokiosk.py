@@ -170,7 +170,7 @@ def analyser(titres, ref):
         if cle in vus or not (35 <= len(t) <= 150):
             continue
         vus.add(cle)
-        if any(d in norm(t) for d in DRAME_AUTO + DRAME_GEO):
+        if any(d in " " + norm(t) + " " for d in DRAME_AUTO + DRAME_GEO):
             continue
         trouves = trouver(t, index)
         ids = {v["id"] for v, _, _ in trouves}

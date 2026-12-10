@@ -199,7 +199,7 @@ def automatique(sb):
         # l'admission habituelle le met quand même en « sensible » ou en attente s'il est souvent lié à un drame)
         nc = norm(c)
         ts = {norm(t) for _, _, t in titres if t and nc in norm(t)}
-        part = sum(1 for x in ts if any(d in x for d in DRAME_AUTO)) / len(ts) if ts else 0
+        part = sum(1 for x in ts if any(d in " " + x + " " for d in DRAME_AUTO)) / len(ts) if ts else 0
         motif = f"Ajout automatique : {round(part * 100)} % des titres des 24 h parlent de drame, de justice ou de terrorisme" \
             if part >= 0.25 and personne(c) else None
         etat, t = coter(sb, c, attente=motif)
@@ -222,13 +222,16 @@ def personne(c):
 
 
 GOOGLE = "https://news.google.com/rss/search?q=%22{q}%22+when:30d&hl=fr&gl=FR&ceid=FR:fr"
+# 10/12 (cas SOPHIE CHAUVEAU, biathlète mise en attente) : « garde a vue » et « mis en examen » étaient coupés en mots seuls,
+# si bien que « a », « en », « mis », « garde », « vue » comptaient comme des mots de drame (presque tous les titres).
+# Les expressions de plusieurs mots sont maintenant gardées entières.
 DRAME_JUSTICE = [" " + x + " " for x in ("mort morts morte tue tuee deces victime victimes meurtre assassinat attentat viol agression "
                  "suicide noyade feminicide drame tragedie poignarde abattu enlevement proces accuse accusee condamne condamnee "
-                 "garde a vue assises meurtrier prison detenu suspect interpelle crime homicide disparu disparue").split()]
+                 "assises meurtrier prison detenu suspect interpelle crime homicide disparu disparue").split()] + [" garde a vue "]
 DRAME_AUTO = DRAME_JUSTICE + [" " + x + " " for x in (
     "terroriste terroristes terrorisme djihadiste djihadistes jihadiste jihadistes attentats tueur tueurs perpetuite "
-    "tribunal juge juges jugement condamnation condamnes peine mis en examen detention prisonnier evasion braquage "
-    "trafic trafiquant narcotrafiquant gang fusillade").split()]
+    "tribunal juge juges jugement condamnation condamnes peine detention prisonnier evasion braquage "
+    "trafic trafiquant narcotrafiquant gang fusillade").split()] + [" mis en examen ", " mise en examen "]
 
 
 def verifier(sb):
@@ -253,7 +256,7 @@ def verifier(sb):
             if any(e in nt for e in ex):
                 bons.append((nt, site))
         sites = {s for _, s in bons}
-        drame = sum(1 for nt, _ in bons if any(d in nt for d in DRAME_JUSTICE)) / len(bons) if bons else 0
+        drame = sum(1 for nt, _ in bons if any(d in " " + nt + " " for d in DRAME_JUSTICE)) / len(bons) if bons else 0
         maintenant = datetime.now(timezone.utc).isoformat()
         filtre = "/rest/v1/titres?titre=eq." + urllib.parse.quote(m["titre"])
         if len(bons) >= 5 and len(sites) >= 3 and drame < 0.25:
@@ -457,6 +460,47 @@ def liste(sb, chemin):
     print("Bilan :", dict(bilan))
 
 
+def revoir(sb, appliquer):
+    """10/12 : mots ajoutés automatiquement et mis en attente pour « drame, justice ou terrorisme » avec l'ancienne liste
+    (où « a », « en », « mis »… comptaient comme mots de drame). Part recalculée sur les titres de `presse` (30 j) ;
+    sous 25 % → le mot est ouvert comme l'aurait fait l'ajout automatique. Sans `appliquer` : aperçu seulement."""
+    mots = _tout(sb, "/rest/v1/titres?select=titre,expressions,motif&statut=eq.attente&order=titre", "titre")
+    mots = [m for m in mots if (m.get("motif") or "").startswith(("Ajout automatique :", "Tendance "))
+            and "drame, de justice" in (m.get("motif") or "")]
+    print(f"Mots en attente pour drame (ajout automatique) : {len(mots)}")
+    ouverts, gardes = [], []
+    for m in mots:
+        ex = [e.strip() for e in (m["expressions"] or []) if e.strip()]
+        if not ex:
+            continue
+        motif = urllib.parse.quote("* " + ex[0] + " *")
+        textes, dernier = [], 0
+        try:
+            for _ in range(3):
+                page = sb.appel("GET", f"/rest/v1/presse?select=id,texte&texte=like.{motif}&id=gt.{dernier}&order=id&limit=1000",
+                                essais=2) or []
+                textes += [r["texte"] for r in page]
+                if len(page) < 1000:
+                    break
+                dernier = page[-1]["id"]
+        except Exception as e:
+            print(f"  {m['titre']} : recherche impossible ({str(e)[:80]})"); continue
+        time.sleep(0.5)
+        ts = set(textes)
+        part = sum(1 for x in ts if any(d in " " + x + " " for d in DRAME_AUTO)) / len(ts) if ts else 0
+        if part < 0.25:
+            ouverts.append(f"{m['titre']} ({round(part * 100)} %, {len(ts)} titres)")
+            if appliquer:
+                maintenant = datetime.now(timezone.utc).isoformat()
+                sb.appel("PATCH", "/rest/v1/titres?titre=eq." + urllib.parse.quote(m["titre"]),
+                         {"statut": "actif", "motif": None, "valide_le": maintenant}, prefer="return=minimal")
+                sb.appel("POST", "/rest/v1/rpc/avancer_titre", {"t": m["titre"]})
+        else:
+            gardes.append(f"{m['titre']} ({round(part * 100)} %)")
+    print(f"{'Ouverts' if appliquer else 'À ouvrir'} : {len(ouverts)}\n  " + "\n  ".join(ouverts))
+    print(f"Restent en attente (vrai drame) : {len(gardes)}\n  " + "\n  ".join(gardes))
+
+
 def main():
     url, cle = os.environ.get("SUPABASE_URL", ""), os.environ.get("SUPABASE_SERVICE_KEY", "")
     if not url or not cle:
@@ -468,6 +512,8 @@ def main():
         verifier(sb)
     elif len(sys.argv) > 2 and sys.argv[1] == "tendances":
         tendances(sb, sys.argv[2])
+    elif len(sys.argv) > 1 and sys.argv[1] == "revoir":
+        revoir(sb, len(sys.argv) > 2 and sys.argv[2] == "oui")
     elif len(sys.argv) > 2 and sys.argv[1] == "google_attente":
         google_attente(sb, sys.argv[2])
     else:
