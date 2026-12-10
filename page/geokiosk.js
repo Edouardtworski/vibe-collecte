@@ -138,6 +138,10 @@
     if (!/^\d{4}-\d{2}/.test(L.date || '') || L.date > '1944-08-06' || L.date < '1854-01') return null;
     const y = +L.date.slice(0, 4);
     const j = y < 1863 ? ['Le Figaro', 'cb34355551z'] : y < 1876 ? ['Le Petit Journal', 'cb32895690j'] : ['Le Petit Parisien', 'cb34419111x'];
+    // 10/12 (test d'Eddy : le lien vers un jour précis ouvre bien le bon numéro) : numéro du lendemain si la date est connue au jour
+    if (/^\d{4}-\d{2}-\d{2}$/.test(L.date)) { const t = new Date(L.date + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() + 1);
+      const iso = t.toISOString().slice(0, 10);
+      if (iso <= '1944-08-16') return {nom: j[0], y, jour: dateTxt(iso), url: `https://gallica.bnf.fr/ark:/12148/${j[1]}/date${iso.replaceAll('-', '')}`}; }
     return {nom: j[0], y, url: `https://gallica.bnf.fr/ark:/12148/${j[1]}/date${y}`};
   }
   function motGallica(L) {   // mot à chercher dans le journal : le nom de la personne ou du sujet (w), sinon le lieu tel qu'écrit à l'époque
@@ -150,8 +154,9 @@
     return `<a href="${esc(surLigne(L))}" target="_blank" rel="noopener">📖 Wikipédia · ${esc(titreWiki(L.url))}${esc(jourTxt(L.date))} ↗</a>`
       + (L.lire ? `<a href="${esc(L.lire)}" target="_blank" rel="noopener">🏛️ L'événement · ${esc(titreWiki(L.lire))} ↗</a>` : '')
       + (L.w ? `<a href="${esc(L.w)}" target="_blank" rel="noopener">🔎 En savoir plus · ${esc(titreWiki(L.w))} ↗</a>` : '')
-      + (g ? `<a href="${esc(g.url)}" target="_blank" rel="noopener">🗞️ Feuilleter ${esc(g.nom)} de ${g.y}${L.date.length === 10 ? ` · le ${esc(dateTxt(L.date).replace(/ \d{4}$/, ''))} et les jours suivants` : ''} · Gallica (BnF) ↗</a>`
-        + (motGallica(L) ? `<div class="gk-gal">Pour trouver l'article : sur cette page, touche « Rechercher » et tape <b>${esc(motGallica(L))}</b> <button type="button" data-gal="${esc(motGallica(L))}">Copier</button></div>` : '') : '');
+      + (g ? (g.jour ? `<a href="${esc(g.url)}" target="_blank" rel="noopener">🗞️ ${esc(g.nom)} du ${esc(g.jour)} et des jours suivants · Gallica (BnF) ↗</a>`
+          : `<a href="${esc(g.url)}" target="_blank" rel="noopener">🗞️ Feuilleter ${esc(g.nom)} de ${g.y} · Gallica (BnF) ↗</a>`)
+        + (motGallica(L) ? `<div class="gk-gal">Pour trouver l'article : ${g.jour ? 'touche la loupe 🔍, puis la flèche → pour les jours suivants' : 'touche « Rechercher »'} et cherche <b>${esc(motGallica(L))}</b> <button type="button" data-gal="${esc(motGallica(L))}">Copier</button></div>` : '') : '');
   }
   async function comprendre(L, el) {   // début de la page Wikipédia de l'événement, sinon du sujet (texte libre, Wikipédia cité)
     const src = L.lire || L.w;
