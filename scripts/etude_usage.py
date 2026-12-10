@@ -31,6 +31,8 @@ for e in ev:
 for p in pres:
     jours_joueur[p["joueur"]].add(p["jour"])
 def nom(j): x = jo.get(j, {}); return (x.get("pseudo") or "?")[:3] + "…" + (" (admin)" if x.get("admin") else "")
+tous = sb.appel("GET", "/rest/v1/evenements?select=type,cree_le&order=id.desc&limit=1000") or []
+print("CONTROLE derniers evenements :", Counter(x["type"].split("|")[0] for x in tous).most_common(8), "plus recent", tous[0]["cree_le"] if tous else None)
 print("RAPPORT-DEBUT")
 print(f"Inscrits : {len(jo)} · joueurs venus en {J} jours : {len(set(par_joueur) | set(jours_joueur))}")
 print("\nPAR JOUR : joueurs différents · ouvertures de l'appli · moyenne par joueur")
