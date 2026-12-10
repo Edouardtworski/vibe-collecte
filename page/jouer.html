@@ -271,6 +271,11 @@ figure svg{display:block;width:100%;height:auto}
 .lg-msg.m{background:var(--violet);color:#fff;border-color:var(--violet);margin-left:auto}
 .lg-msg small{display:block;font-size:11px;opacity:.7;font-weight:700}
 .lg-msg .h{display:block;text-align:right;font-size:10.5px;opacity:.6;margin-top:2px;font-family:var(--mono)}
+.sup-fil{max-height:340px;overflow-y:auto;margin-bottom:8px;display:flex;flex-direction:column}
+.sup-fil .lg-msg{max-width:86%}
+.sup-l{display:flex;gap:10px;align-items:center;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+.sup-l .t{flex:1;min-width:0}.sup-l .t div{font-size:13px;color:var(--gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sup-l .nl{background:var(--down);color:#fff;border-radius:999px;font:700 11px var(--mono);padding:2px 7px}
 .lg-sys{text-align:center;font-size:12.5px;color:var(--gris);margin:8px 0;background:var(--soft,#F1EEE6);border-radius:10px;padding:6px}
 .lg-code{font:700 24px var(--mono);letter-spacing:.2em;text-align:center;background:#F1EEE6;border-radius:14px;padding:12px;margin:6px 0}
 .lg-aussi{margin-top:14px;border:1.5px solid #4A4458;border-radius:16px;padding:12px 14px;color:#F1EEF8;font-size:13.5px}
@@ -1245,8 +1250,10 @@ body.sans-chat .z-chat-c,body.sans-chat .cote-g{display:none!important}
       </ul>
     </div>
     <div class="bloc">
-      <h3>UNE REMARQUE ? UN BUG ?</h3>
-      <label for="k-remarque" style="position:absolute;left:-9999px">Ta remarque</label>
+      <h3>💬 ÉCRIRE À L'ÉQUIPE STRILLO</h3>
+      <div style="font-size:12.5px;color:var(--gris);margin:-2px 0 8px">Une remarque, un bug, une idée : on te répond ici.</div>
+      <div id="k-fil" class="sup-fil" hidden></div>
+      <label for="k-remarque" style="position:absolute;left:-9999px">Ton message</label>
       <textarea id="k-remarque" rows="3" maxlength="2000" placeholder="Dis-nous ce qui te plaît, ce qui coince…"></textarea>
       <button type="button" class="btn violet petit" id="k-b-remarque" style="margin-top:8px">Envoyer</button>
     </div>
@@ -1306,7 +1313,7 @@ body.sans-chat .z-chat-c,body.sans-chat .cote-g{display:none!important}
     </div>
     <div class="rub">JOUEURS</div>
     <div id="ad-joueurs"></div>
-    <div class="rub">REMARQUES DES JOUEURS</div>
+    <div class="rub">MESSAGES DES JOUEURS</div>
     <div id="ad-remarques"></div>
     <div class="rub">MODÉRATION DU CHAT · MESSAGES SIGNALÉS OU MASQUÉS</div>
     <div id="ad-moderation"></div>
@@ -1578,7 +1585,7 @@ async function charger() {
   moi.solde = Math.max(0, moi.solde); moi.avatar = j.data?.avatar; moi.cree_le = j.data?.cree_le; moi.masque = !!j.data?.masque; moi.admin = !!j.data?.admin;
   $('n-av').innerHTML = avatar(moi.avatar, moi.pseudo);
   brancherChat(); majOngletFil();
-  if (!charger.annonces) { charger.annonces = true; sb.rpc('mes_annonces').then(r => (r.data || []).forEach((a, i) => setTimeout(() => dire((a.type === 'sante' ? '⚠️ ' : /^retire/.test(a.type) ? 'ℹ️ ' : '✅ ') + a.texte), 1500 + i * 4200))); }
+  if (!charger.annonces) { charger.annonces = true; sb.rpc('mes_reponses_non_lues').then(r => { if (!r.error && r.data > 0) majPointCompte(r.data); }); sb.rpc('mes_annonces').then(r => (r.data || []).forEach((a, i) => setTimeout(() => dire((a.type === 'sante' ? '⚠️ ' : /^retire/.test(a.type) ? 'ℹ️ ' : /^support/.test(a.type) ? '💬 Réponse de l\'équipe STRILLO (Mon compte) : ' : '✅ ') + a.texte), 1500 + i * 4200))); }
   moi.valeur = porte.reduce((s, x) => s + Number(x.valeur), 0); moi.total = moi.solde + moi.reserve + moi.valeur;
   if (majCotes() !== charger.majVue) { histo = {}; mini = {}; pqCache = {}; charger.majVue = majCotes(); }   // 5/12 : seulement à chaque nouvelle mise à jour des cours
   if (ecranCourant() !== 'ordre' || !afficher.dernier) afficher();
@@ -3894,13 +3901,13 @@ async function vAdminPerf() {
 }
 async function vAdminPlus() {
   vSante(); vAdminLigues(); vAdminPerf();
-  const [j, r, m] = await Promise.all([sb.rpc('admin_joueurs'), sb.rpc('admin_remarques'), sb.rpc('admin_moderation')]);
+  const [j, r, m] = await Promise.all([sb.rpc('admin_joueurs'), sb.rpc('admin_conversations'), sb.rpc('admin_moderation')]);
   const jour = d => d ? new Date(d).toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'}) : '—';
   const th = 'style="text-align:left;color:var(--gris);font-weight:600;padding:4px 6px;font-size:11px;font-family:var(--mono)"', td = 'style="padding:6px;border-top:1px solid var(--trait)"';
   $('ad-joueurs').innerHTML = j.error ? `<div class="vide">${esc(j.error.message)}</div>` : `<div class="bloc" style="overflow-x:auto"><table style="width:100%;font-size:12.5px;border-collapse:collapse">
     <tr><th ${th}>PSEUDO</th><th ${th}>E-MAIL</th><th ${th}>INSCRIT</th><th ${th}>DERNIÈRE VISITE</th><th ${th}>JOURS</th><th ${th}>ORDRES</th><th ${th}>VALEUR</th><th ${th}>NOTIF.</th></tr>
     ${(j.data || []).map(x => `<tr><td ${td}><b>${esc(x.pseudo)}</b></td><td ${td}>${esc(x.email || '')}</td><td ${td}>${jour(x.cree_le)}</td><td ${td}>${jour(x.derniere_visite)}</td><td ${td}>${x.jours_joues}</td><td ${td}>${x.ordres}</td><td ${td}>${fmt(x.total)}</td><td ${td}>${x.notifications ? '✓' : '—'}</td></tr>`).join('')}</table></div>`;
-  $('ad-remarques').innerHTML = r.error ? `<div class="vide">${esc(r.error.message)}</div>` : (r.data || []).map(x => `<div class="bloc" style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(x.pseudo)}</b><span style="font-family:var(--mono);font-size:10.5px;color:var(--gris)">${esc(ilya(x.le))}</span></div><div style="font-size:13.5px;line-height:1.5;margin-top:4px;white-space:pre-wrap">${esc(x.texte)}</div></div>`).join('') || '<div class="vide">Aucune remarque pour l’instant.</div>';
+  vAdminMessages(r);
   $('ad-moderation').innerHTML = m.error ? `<div class="vide">${esc(m.error.message)}</div>` : (m.data || []).map(x => `<div class="bloc" style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(x.pseudo)}</b><span style="font-family:var(--mono);font-size:10.5px;color:var(--gris)">${esc(ilya(x.le))} · ${x.signalements} signalement(s)${x.masque ? ' · masqué' : ''}</span></div><div style="font-size:13.5px;margin:4px 0 8px">${esc(x.texte)}</div><div style="display:flex;gap:8px"><button type="button" class="btn contour petit" data-retab="${x.id}">Rétablir</button><button type="button" class="btn contour petit" data-supm="${x.id}">Supprimer</button></div></div>`).join('') || '<div class="vide">Aucun message signalé.</div>';
   $('ad-moderation').querySelectorAll('[data-retab]').forEach(b => b.onclick = async () => { const q = await sb.rpc('admin_retablir_message', {m: Number(b.dataset.retab)}); dire(q.error ? q.error.message : 'Message rétabli.'); vAdminPlus(); chargerChat(); });
   $('ad-moderation').querySelectorAll('[data-supm]').forEach(b => b.onclick = async () => { const q = await sb.rpc('supprimer_message', {m: Number(b.dataset.supm)}); dire(q.error ? q.error.message : 'Message supprimé.'); vAdminPlus(); chargerChat(); });
@@ -4091,6 +4098,7 @@ async function vGeo() {
 async function vCompte() {
   $('k-admin').hidden = !moi.admin; $('k-demo').hidden = !moi.admin; $('k-geo').hidden = !moi.admin; if (!moi.admin) geoAcces().then(ok => { $('k-geo').hidden = !ok; });
   $('k-masque').checked = !!moi.masque;
+  chargerFilJoueur();
   sb.rpc('mes_badges', {j: null}).then(r => { if (!r.error) $('k-badges').innerHTML = grilleBadges(r.data); });
   majNotif();
   $('k-av').innerHTML = avatar(moi.avatar, moi.pseudo); $('k-sans-photo').hidden = !moi.avatar;
@@ -4127,10 +4135,50 @@ $('nmdp-ok').onclick = async () => {
   if (r.error) return err(traduire(r.error.message));
   $('nmdp').hidden = true; $('nmdp-1').value = $('nmdp-2').value = ''; location.hash = 'marche'; dire('Mot de passe enregistré. Bon jeu !');
 };
+// Échanges entre l'équipe et chaque joueur (10/12, demande d'Eddy : « répondre au joueur, comme un petit chat ») : support.sql.
+function bullesSupport(liste, cote) {
+  return liste.map(m => `<div class="lg-msg${(cote === 'admin') === !!m.admin ? ' m' : ''}">${m.admin ? '<small>Équipe STRILLO</small>' : (cote === 'admin' ? '' : '')}${esc(m.texte)}<span class="h">${heureMsg(m.le)}</span></div>`).join('');
+}
+async function chargerFilJoueur() {
+  const r = await sb.rpc('ma_conversation'); const z = $('k-fil');
+  if (r.error) { z.hidden = true; return; }   // avant l'installation de support.sql : simple formulaire, comme avant
+  const l = r.data || []; z.hidden = !l.length; z.innerHTML = bullesSupport(l, 'joueur'); z.scrollTop = z.scrollHeight;
+  majPointCompte(0);
+}
+function majPointCompte(n) {
+  const b = document.querySelector('nav a[data-o="compte"]'); if (!b) return;
+  let p = b.querySelector('.sup-pt'); if (!n) { if (p) p.remove(); return; }
+  if (!p) { p = document.createElement('i'); p.className = 'sup-pt'; p.style.cssText = 'position:absolute;top:4px;right:calc(50% - 20px);width:9px;height:9px;border-radius:9px;background:var(--down)'; b.style.position = 'relative'; b.appendChild(p); }
+}
+function vAdminMessages(r) {
+  const z = $('ad-remarques');
+  if (r.error) {   // support.sql pas encore installé : ancienne liste
+    sb.rpc('admin_remarques').then(o => { z.innerHTML = (o.data || []).map(x => `<div class="bloc" style="margin-bottom:8px"><b>${esc(x.pseudo)}</b> <span style="font-family:var(--mono);font-size:10.5px;color:var(--gris)">${esc(ilya(x.le))}</span><div style="font-size:13.5px;line-height:1.5;margin-top:4px;white-space:pre-wrap">${esc(x.texte)}</div></div>`).join('') || '<div class="vide">Aucune remarque pour l’instant.</div>'; });
+    return;
+  }
+  z.innerHTML = (r.data || []).map(c => `<div class="bloc sup-l" data-sup="${esc(c.id)}" data-ps="${esc(c.pseudo)}"><span class="av" style="width:34px;height:34px;flex:0 0 auto">${avatar(c.avatar, c.pseudo)}</span><div class="t"><b>${esc(c.pseudo)}</b> <span style="font-family:var(--mono);font-size:10.5px;color:var(--gris)">${esc(ilya(c.le))}</span><div>${c.dernier_admin ? 'Toi : ' : ''}${esc(c.dernier)}</div></div>${c.non_lus ? `<span class="nl">${c.non_lus}</span>` : ''}</div>`).join('') || '<div class="vide">Aucun message pour l’instant.</div>';
+  z.querySelectorAll('[data-sup]').forEach(e => e.onclick = () => ouvrirFilAdmin(e.dataset.sup, e.dataset.ps));
+}
+async function ouvrirFilAdmin(id, pseudo) {
+  const f = feuille(`<h3 style="margin:0 0 8px">💬 ${esc(pseudo)}</h3><div class="sup-fil" id="sup-a"><div class="vide">Chargement…</div></div>
+    <textarea id="sup-t" rows="3" maxlength="2000" placeholder="Ta réponse à ${esc(pseudo)}…" style="width:100%;box-sizing:border-box;border:1px solid var(--trait);border-radius:12px;padding:10px;font:inherit"></textarea>
+    <div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="btn violet" id="sup-ok" style="flex:1">Envoyer</button><button type="button" class="btn" id="sup-x">Fermer</button></div>
+    <div style="font-size:11.5px;color:var(--gris);margin-top:6px">${esc(pseudo)} reçoit une notification (s'il les a activées) et un bandeau à sa prochaine ouverture du jeu ; la réponse s'affiche dans Mon compte.</div>`);
+  const charge = async () => { const r = await sb.rpc('admin_conversation', {j: id}); const z = f.querySelector('#sup-a'); z.innerHTML = r.error ? `<div class="vide">${esc(r.error.message)}</div>` : bullesSupport(r.data || [], 'admin'); z.scrollTop = z.scrollHeight; };
+  f.querySelector('#sup-x').onclick = () => { f.remove(); vAdmin(true); };
+  f.querySelector('#sup-ok').onclick = async () => {
+    const t = f.querySelector('#sup-t').value.trim(); if (t.length < 2) return;
+    const b = f.querySelector('#sup-ok'); b.disabled = true;
+    const r = await sb.rpc('admin_repondre', {j: id, t}); b.disabled = false;
+    if (r.error) return dire(r.error.message);
+    f.querySelector('#sup-t').value = ''; dire('Réponse envoyée à ' + pseudo + '.'); charge();
+  };
+  charge();
+}
 $('k-b-remarque').onclick = async () => {
   const t = $('k-remarque').value.trim(); if (t.length < 2) return;
   const r = await sb.rpc('envoyer_remarque', {t}); if (r.error) return dire(r.error.message);
-  $('k-remarque').value = ''; dire('Merci, remarque envoyée !');
+  $('k-remarque').value = ''; dire('Merci, message envoyé ! L\'équipe te répondra ici.'); chargerFilJoueur();
 };
 $('k-suppr').onclick = () => $('k-suppr-conf').hidden = !$('k-suppr-conf').hidden;
 $('k-suppr-ok').onclick = async () => {
@@ -4322,7 +4370,7 @@ $('k-demo').onclick = e => {
 
 // ───── 5/12 (demande d'Eddy : fiabilité) : lectures réessayées, bandeau « Hors connexion » ─────
 // Seules les lectures sont réessayées (jamais un ordre : il pourrait être passé deux fois).
-const LECTURES = /\/rpc\/(courbe_json|courbes_mini_json|pourquoi|bandeau|mon_portefeuille|mes_ligues|ligue_detail|ligue_fil|ligue_mes_ordres|ma_courbe|ma_courbe_ligue|classement_saison|distinctions|trophees|mes_annonces|ligues_acces|messages_ligue|admin_(?:joueurs|remarques|moderation|sante|ligues|auto|perf)|mots_en_attente|tableau_bord)\b/;
+const LECTURES = /\/rpc\/(courbe_json|courbes_mini_json|pourquoi|bandeau|mon_portefeuille|mes_ligues|ligue_detail|ligue_fil|ligue_mes_ordres|ma_courbe|ma_courbe_ligue|classement_saison|distinctions|trophees|mes_annonces|ma_conversation|mes_reponses_non_lues|admin_conversations|ligues_acces|messages_ligue|admin_(?:joueurs|remarques|moderation|sante|ligues|auto|perf)|mots_en_attente|tableau_bord)\b/;
 function horsLigne(oui) {
   let b = $('hors'); if (!oui) { if (b) b.hidden = true; return; }
   if (!b) { b = document.createElement('div'); b.id = 'hors'; b.className = 'hors'; b.textContent = '📡 Pas de connexion · l\'appli réessaie toute seule'; document.body.appendChild(b); }

@@ -274,6 +274,22 @@ def main():
                      {"type": "geo_envoye"}, prefer="return=minimal")
     except Exception as e:
         print("GeoKiosk en échec :", e)
+    try:                                   # échanges joueur ↔ équipe (support.sql, 10/12) : réponse de l'admin → joueur ; message d'un joueur → admins
+        rep = sb.appel("GET", "/rest/v1/notifications?select=id,joueur,titre,texte&type=eq.support&limit=200") or []
+        for n in rep:
+            messages.append((n["joueur"], None, "💬 Réponse de l'équipe STRILLO", n["texte"], "support-" + str(n["id"]), "compte", "_deja"))
+        if rep:
+            sb.appel("PATCH", "/rest/v1/notifications?id=in.(" + ",".join(str(n["id"]) for n in rep) + ")",
+                     {"type": "support_envoye"}, prefer="return=minimal")
+        nouveaux = sb.appel("POST", "/rest/v1/rpc/messages_a_signaler", {}) or []
+        if nouveaux:
+            admins = sb.appel("GET", "/rest/v1/joueurs?select=id&admin=is.true") or []
+            texte = (f"{nouveaux[0]['pseudo']} : {nouveaux[0]['texte'][:140]}" if len(nouveaux) == 1
+                     else f"{len(nouveaux)} messages, dont {nouveaux[-1]['pseudo']} : {nouveaux[-1]['texte'][:100]}")
+            for a in admins:
+                messages.append((a["id"], None, "💬 Message d'un joueur", texte, "support-admin", "admin", "_deja"))
+    except Exception as e:
+        print("Échanges avec les joueurs en échec :", e)
     try:                                   # admin : visiteurs de la présentation et nouveaux inscrits (visiteurs.sql, 7/12)
         messages += arrivees(sb)
     except Exception as e:
