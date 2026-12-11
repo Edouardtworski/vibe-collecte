@@ -1,0 +1,13 @@
+name: Étude · Contenus GeoKiosk (18 idées) (à la main, lecture seule)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Étude
+        run: python3 scripts/etude_contenus_geo.py
