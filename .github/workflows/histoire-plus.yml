@@ -1,4 +1,4 @@
-name: GeoKiosk · Réserve Histoire, suite : Wikidata (à la main, fichiers seulement)
+name: "GeoKiosk · Réserve Histoire, suite Wikidata (à la main, fichiers seulement)"
 on:
   workflow_dispatch:
     inputs:
