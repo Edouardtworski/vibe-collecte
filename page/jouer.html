@@ -3911,18 +3911,25 @@ async function vAdminLigues() {
 async function vAdminPerf() {
   const z = $('ad-perf'), r = await sb.rpc('admin_perf');
   if (r.error) { z.innerHTML = `<div class="vide">${esc(r.error.message)}</div>`; return; }
-  const NOMS = {perf_ouv_photo: ['📱 Ouverture (photo du téléphone)', 'jeu affiché tout de suite, avant le réseau'],
-                perf_ouv_reseau: ['🌐 Ouverture (sans photo)', 'première visite ou photo trop vieille'],
-                perf_maj: ['🔄 Données fraîches', 'cours et portefeuille à jour'], perf_courbe: ['📈 Une courbe d\'un an', 'fiche d\'un mot, hors préchargement']};
-  const s = ms => ms == null ? '—' : ms < 1000 ? Math.round(ms) + ' ms' : (ms / 1000).toLocaleString('fr-FR', {maximumFractionDigits: 1}) + ' s';
+  const NOMS = {perf_ouv_photo: ['📱 Ouverture de l\'appli', 'le jeu s\'affiche grâce à la copie gardée dans le téléphone'],
+                perf_ouv_reseau: ['🌐 Ouverture sans copie', 'première visite, ou copie trop vieille'],
+                perf_maj: ['🔄 Cours et portefeuille à jour', 'le temps de les recevoir du serveur'], perf_courbe: ['📈 Courbe d\'un mot', 'quand on ouvre la fiche d\'un mot']};
+  // 11/12 (remarque d'Eddy : « ces stats de vitesse, c'est pas clair ») : une carte par mesure, tout en secondes, mots simples
+  const s = ms => ms == null ? '—' : ms < 100 ? 'moins de 0,1 s' : (ms / 1000).toLocaleString('fr-FR', {maximumFractionDigits: 1}) + ' s';
   const coul = ms => ms == null ? 'var(--gris)' : ms < 1500 ? 'var(--up)' : ms < 4000 ? '#B7791F' : 'var(--down)';
   const l = r.data.mesures || [];
-  z.innerHTML = l.length ? `<div class="bloc" style="overflow-x:auto"><table style="width:100%;font-size:12.5px;border-collapse:collapse">
-      <tr style="text-align:left;color:var(--gris);font-size:11px;font-family:var(--mono)"><th>MESURE</th><th>MÉDIANE</th><th>9 FOIS SUR 10</th><th>24 H</th><th>FOIS</th></tr>
-      ${l.map(x => `<tr><td style="padding:6px 4px;border-top:1px solid var(--trait)"><b>${esc((NOMS[x.k] || [x.k])[0])}</b><br><span style="color:var(--gris);font-size:11px">${esc((NOMS[x.k] || ['', ''])[1])}</span></td>
-        <td style="border-top:1px solid var(--trait);color:${coul(x.med)};font-weight:700">${s(x.med)}</td><td style="border-top:1px solid var(--trait)">${s(x.p90)}</td>
-        <td style="border-top:1px solid var(--trait)">${s(x.med24)}</td><td style="border-top:1px solid var(--trait)">${x.n} <span style="color:var(--gris)">(${x.joueurs} j.)</span></td></tr>`).join('')}</table></div>
-    <p style="font-size:12px;color:var(--gris);margin:6px 4px 0">Réseaux : ${Object.entries(r.data.reseaux || {}).map(([k, v]) => `${esc(k)} ${v}`).join(' · ')}. Vert < 1,5 s · orange < 4 s · rouge au-delà.</p>`
+  const pire = Math.max(0, ...l.map(x => x.p90 || 0)), lent = l.filter(x => (x.p90 || 0) >= 4000).length;
+  const bilan = !l.length ? '' : lent ? '🔴 Certains joueurs attendent trop (plus de 4 s dans les mauvais cas).' : pire >= 1500 ? '🟢 Le jeu est rapide. Un peu d’attente seulement quand le réseau est faible.' : '🟢 Le jeu est rapide pour tout le monde.';
+  const RES = {'4g': '4G', '3g': '3G', '2g': '2G', 'slow-2g': '2G lente', '?': 'inconnue (iPhone…)'};
+  z.innerHTML = l.length ? `<div class="bloc"><b>${bilan}</b>
+      <div style="font-size:12px;color:var(--gris);margin-top:4px">Temps d'attente mesuré sur le téléphone des joueurs, 7 derniers jours.</div>
+      ${l.map(x => `<div style="padding:10px 0;margin-top:10px;border-top:1px solid var(--trait)"><b>${esc((NOMS[x.k] || [x.k])[0])}</b>
+        <div style="color:var(--gris);font-size:12px">${esc((NOMS[x.k] || ['', ''])[1])}</div>
+        <div style="display:flex;gap:10px;margin-top:8px">
+          <div style="flex:1"><div style="font-size:11px;color:var(--gris)">En général</div><div style="font-size:20px;font-weight:800;color:${coul(x.med)}">${s(x.med)}</div></div>
+          <div style="flex:1"><div style="font-size:11px;color:var(--gris)">Dans les mauvais cas</div><div style="font-size:20px;font-weight:800;color:${coul(x.p90)}">${s(x.p90)}</div></div></div>
+        <div style="font-size:11.5px;color:var(--gris);margin-top:6px">Depuis 24 h : ${s(x.med24)} en général · ${x.n} mesures chez ${x.joueurs} joueur${x.joueurs > 1 ? 's' : ''}</div></div>`).join('')}</div>
+    <p style="font-size:12px;color:var(--gris);margin:6px 4px 0">« En général » : une fois sur deux, c'est plus rapide. « Dans les mauvais cas » : 9 fois sur 10, c'est plus rapide. Vert : moins de 1,5 s · orange : moins de 4 s · rouge : au-delà.<br>Connexions des joueurs : ${Object.entries(r.data.reseaux || {}).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${esc(RES[k] || k)} ${v}`).join(' · ')}.</p>`
     : '<div class="vide">Pas encore de mesure : elles arrivent à chaque ouverture du jeu.</div>';
 }
 async function vAdminPlus() {
