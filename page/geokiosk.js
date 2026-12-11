@@ -13,7 +13,7 @@
   let IX = [];   // index des époques (histoire/index.json)
   const datesEp = i => i.groupe === 'annee' || i.groupe === 'theme' || i.groupe === 'jour' ? i.nom : i.id === 'avant-1870' ? '1700–1869' : i.id === '0001-1499' ? 'Avant 1500' : String(i.id).replace('-', '–');
   const EMO_THEME = {naissances: '👶', noms: '🏷️', patrimoine: '🏛️', sport: '🚴', tableaux: '🖼️'};
-  const nomPer = p => PERIODES[p] || (() => { const i = IX.find(x => x.id === p); return i ? '🕰️ ' + datesEp(i) + (i.groupe === 'annee' ? '' : ' · ' + i.nom) : '🕰️ ' + String(p).replace(/^an-/, ''); })();
+  const nomPer = p => PERIODES[p] || (/^cejour-/.test(p) ? '📅 Ce jour-là · ' + (+String(p).slice(10)) + ' ' + MOIS[+String(p).slice(7, 9) - 1] : null) || (() => { const t = IX.find(x => x.id === p && x.groupe === 'theme'); if (t) return '🎯 ' + t.nom; const i = IX.find(x => x.id === p); return i ? '🕰️ ' + datesEp(i) + (i.groupe === 'annee' ? '' : ' · ' + i.nom) : '🕰️ ' + String(p).replace(/^an-/, ''); })();
   const CSS = `#e-geo{max-width:none;position:fixed;inset:0;z-index:60;background:var(--papier);display:flex;flex-direction:column}
 #e-geo[hidden]{display:none}
 .gk-carte{position:absolute;inset:0;background:#0B1220;overflow:hidden}
@@ -247,94 +247,108 @@
 
   async function accueil() {
     duel = null;
+    // 11/12 (remarque d'Eddy : « le 1v1 n'est pas une catégorie à part ») : on choisit d'abord la partie (actu, ce jour-là, une
+    // année, une époque, un thème), puis comment la jouer : solo, 1 contre 1 en direct ou en différé (ami, ligue, hasard, robot)
+    const n0 = new Date(), mj = String(n0.getMonth() + 1).padStart(2, '0') + '-' + String(n0.getDate()).padStart(2, '0');
+    const jl = (n0.getDate() === 1 ? '1er' : n0.getDate()) + ' ' + MOIS[n0.getMonth()];
+    const CJ = {id: 'jour-' + mj, nom: 'Ce jour-là · ' + jl, groupe: 'jour'};
+    if (!['solo', 'direct', 'differe'].includes(choix.comment)) choix.comment = 'solo';
+    if (!choix.partie) choix.partie = 'jour';
+    let reserve = null, actu = null, cjl = null, ix = [];
     page(entete('ESSAI') + `<div style="font-size:42px;margin-top:10px">${LOGO}</div><p class="gk-base" style="margin-bottom:10px">L’actu a une adresse.</p>
-      <div style="display:flex;align-items:center;gap:10px"><p style="color:#9AA6BF;margin:0">Un titre de presse, une ville cachée : pose ton épingle sur la carte.</p><button class="gk-aide" data-aide>❓ Règles</button></div>
-      <div class="gk-h" data-solo><p class="gk-k">PARTIE DU JOUR · SOLO</p><h2>5 titres de l'actu</h2><p data-solo-t>Chargement…</p>
-        <button class="gk-b lime" style="width:100%;margin-top:12px" data-solo-b disabled>Jouer</button></div>
-      <div class="gk-h" data-cj hidden><p class="gk-k">CE JOUR-LÀ · SOLO</p><h2 data-cj-t></h2>
-        <p data-cj-p>5 événements de l'histoire survenus ce jour-là, à replacer sur la carte. Après chaque réponse : de quoi lire.</p>
-        <button class="gk-b lime" style="width:100%;margin-top:12px" data-cj-b>Jouer</button>
-        <a class="gk-b bis" style="display:block;text-align:center;margin-top:8px;text-decoration:none" target="_blank" rel="noopener" data-cj-une></a></div>
-      <div class="gk-h" data-voy hidden><p class="gk-k">VOYAGE DANS LE TEMPS · SOLO · ESSAI</p><h2>Rejoue une année, une époque ou un thème</h2>
-        <p>De vrais titres de presse depuis 2012 ; avant, les grands événements de l'histoire : batailles, traités, révoltes, expositions. Après chaque réponse : de quoi lire.</p>
-        <p class="gk-k" style="margin-top:12px">UNE ANNÉE</p><div class="gk-rang" data-ans></div>
-        <p class="gk-k">L'HISTOIRE</p><div class="gk-rang" data-epq></div>
-        <div data-thm-z hidden><p class="gk-k">PAR THÈME</p><div class="gk-rang" data-thm></div></div>
-        <button class="gk-b lime" style="width:100%" data-voy-b disabled>Choisis une période</button></div>
-      <div class="gk-h"><p class="gk-k">DUEL 1 CONTRE 1</p><h2>Défie quelqu'un</h2>
-        <p>6 000 points de vie chacun. À chaque titre, le plus loin perd l'écart de points.</p>
-        <p class="gk-k" style="margin-top:14px">COMMENT</p>
-        <div class="gk-seg" data-mode><button data-v="direct">⚡ En direct</button><button data-v="differe">🕐 En différé</button></div>
-        <p class="gk-k">TITRES DE…</p>
-        <div class="gk-seg" data-per>${Object.entries(PERIODES).map(([k, v]) => `<button data-v="${k}">${v}</button>`).join('')}</div>
-        <div data-dvoy hidden><p class="gk-k">OU UN VOYAGE DANS LE TEMPS</p><div class="gk-rang" data-dper></div></div>
-        <div class="gk-choix">
+      <div style="display:flex;align-items:center;gap:10px"><p style="color:#9AA6BF;margin:0">Un titre, un lieu caché : pose ton épingle sur la carte.</p><button class="gk-aide" data-aide>❓ Règles</button></div>
+      <div class="gk-h" data-parties><p class="gk-k">1 · CHOISIS TA PARTIE</p><h2>Actu, histoire ou thème</h2>
+        <p class="gk-k" style="margin-top:12px">L'ACTU</p>
+        <div class="gk-rang">${Object.entries(PERIODES).map(([k, v]) => `<button data-v="${k}"><b style="font-size:17px">${v}</b><small data-n="${k}">…</small></button>`).join('')}</div>
+        <div data-z="cj" hidden><p class="gk-k">CE JOUR-LÀ</p>
+          <div class="gk-rang"><button data-v="cejour"><b style="font-size:17px">Un ${esc(jl)}</b><span>dans l'histoire</span><small data-n="cejour"></small></button>
+          <a data-cj-une target="_blank" rel="noopener" style="text-decoration:none;color:inherit" hidden><button type="button" style="pointer-events:none"><b style="font-size:17px">🗞️ Il y a 100 ans</b><span>la une du Petit Parisien</span><small>Gallica ↗</small></button></a></div></div>
+        <div data-z="annee" hidden><p class="gk-k">UNE ANNÉE</p><div class="gk-rang" data-ans></div></div>
+        <div data-z="histoire" hidden><p class="gk-k">L'HISTOIRE</p><div class="gk-rang" data-epq></div></div>
+        <div data-z="theme" hidden><p class="gk-k">PAR THÈME</p><div class="gk-rang" data-thm></div></div></div>
+      <div class="gk-h"><p class="gk-k">2 · COMMENT ?</p><h2 data-quoi></h2>
+        <div class="gk-seg" data-comment style="margin-top:12px"><button data-v="solo">👤 Solo</button><button data-v="direct">⚡ Duel en direct</button><button data-v="differe">🕐 Duel en différé</button></div>
+        <p data-regle style="margin-top:12px;font-size:12.5px"></p>
+        <button class="gk-b lime" style="width:100%;margin-top:6px" data-jouer>Jouer</button>
+        <div class="gk-choix" data-advs hidden>
           <button class="gk-b" data-lien>🔗<span>Défier un ami par lien<small>WhatsApp, SMS… il joue même sans compte STRILLO, après inscription</small></span></button>
           <button class="gk-b" data-amis>👥<span>Un membre de mes ligues<small>Il reçoit une notification</small></span></button>
           <button class="gk-b" data-hasard>🎲<span>Adversaire au hasard<small>Un joueur qui cherche aussi, sinon le 🤖 Robot</small></span></button>
-        </div>
-        <p data-regle style="margin-top:12px;font-size:12.5px"></p></div>
+          <button class="gk-b" data-robot>🤖<span>Contre le Robot<small>Tout de suite, pour tester</small></span></button>
+        </div></div>
       <p class="gk-k">MES DUELS</p><div class="gk-h" style="margin-top:6px" data-liste><p>Chargement…</p></div>`);
-    const seg = (sel, k) => { racine.querySelectorAll(sel + ' button').forEach(b => { b.classList.toggle('on', b.dataset.v === choix[k]);
-      b.onclick = () => { choix[k] = b.dataset.v; try { localStorage.setItem('strillo-geo-choix', JSON.stringify(choix)); } catch (e) {} seg('[data-mode]', 'mode'); seg('[data-per]', 'periode'); seg('[data-dper]', 'periode'); regle(); }; }); };
-    const regle = () => { q('[data-regle]').textContent = choix.mode === 'direct'
-      ? 'En direct : vous jouez en même temps, 60 s par titre, 15 s pour l’autre dès que le premier a répondu. Jusqu’à 0 point de vie (12 titres au plus), dégâts multipliés à partir du 4e titre.'
-      : 'En différé : 5 titres, chacun joue quand il veut (60 s par titre). Le résultat tombe quand vous avez joué tous les deux.'; };
-    seg('[data-mode]', 'mode'); seg('[data-per]', 'periode'); regle();
+    const entree = () => ix.find(i => i.id === choix.partie);
+    const nomPartie = () => PERIODES[choix.partie] ? 'L’actu · ' + PERIODES[choix.partie] : choix.partie === 'cejour' ? CJ.nom
+      : (() => { const i = entree(); return i ? (i.groupe === 'histoire' ? datesEp(i) + ' · ' + i.nom : i.nom) : ''; })();
+    const perDuel = () => choix.partie === 'cejour' ? 'cejour-' + mj : choix.partie;
+    const depuis = k => { const d = new Date(Date.now() - ({jour: 1, semaine: 7, mois: 31, annee: 366}[k]) * 864e5); return d.toISOString().slice(0, 10); };
+    const listeActu = k => (actu || []).filter(m => m.d >= depuis(k));
+    // ce qu'on peut lancer : en solo il faut le fichier de la partie, en duel assez de lieux dans la réserve du serveur
+    const soloOk = () => { const p = choix.partie;
+      if (p === 'jour') return !!(P && P.etapes && P.etapes.length);
+      if (PERIODES[p]) return new Set(listeActu(p).map(m => m.l)).size >= 5;
+      if (p === 'cejour') return !!(cjl && cjl.length >= 3);
+      return !!entree(); };
+    const duelOk = () => { if (!reserve) return false; const p = choix.partie;
+      if (PERIODES[p]) return (reserve[p] || 0) >= 12;
+      if (p === 'cejour') return (reserve.cejour || 0) >= 5;
+      return ((reserve.epoques || {})[p] || 0) >= 12; };
+    const maj = () => {
+      if (!q('[data-parties]')) return;
+      racine.querySelectorAll('[data-parties] [data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === choix.partie));
+      racine.querySelectorAll('[data-comment] button').forEach(b => b.classList.toggle('on', b.dataset.v === choix.comment));
+      const solo_ = choix.comment === 'solo', ok = solo_ ? soloOk() : duelOk(), f = lire();
+      q('[data-quoi]').textContent = nomPartie() || 'Choisis une partie';
+      q('[data-jouer]').hidden = !solo_; q('[data-advs]').hidden = solo_;
+      q('[data-jouer]').disabled = !ok;
+      q('[data-jouer]').textContent = choix.partie === 'jour' && f && f.fini ? 'Voir mon bilan' : 'Jouer en solo · 5 lieux';
+      racine.querySelectorAll('[data-advs] button').forEach(b => b.disabled = !ok);
+      q('[data-regle]').textContent = !ok ? (solo_ ? 'Cette partie se prépare : choisis-en une autre pour l’instant.' : 'Pas encore assez de lieux pour un duel sur cette partie : choisis-en une autre, ou joue-la en solo.')
+        : solo_ ? (choix.partie === 'jour' ? (f && f.fini ? `Partie du jour faite : ${fmt(f.resultats.reduce((s, r) => s + r.pts, 0))} pts sur ${fmt(maxSolo())}.` : 'Partie du jour : les mêmes titres pour tout le monde. 60 s par titre.')
+            : '5 lieux à placer, 60 s chacun. Après chaque réponse : de quoi lire.')
+        : choix.comment === 'direct' ? 'En direct : vous jouez en même temps, 60 s par titre, 15 s pour l’autre dès que le premier a répondu. 6 000 points de vie chacun, le plus loin perd l’écart de points (12 titres au plus, dégâts multipliés à partir du 4e).'
+        : 'En différé : 5 titres, chacun joue quand il veut (60 s par titre). 6 000 points de vie chacun ; le résultat tombe quand vous avez joué tous les deux.'; };
+    const garder = () => { try { localStorage.setItem('strillo-geo-choix', JSON.stringify(choix)); } catch (e) {} };
+    const brancher = () => racine.querySelectorAll('[data-parties] [data-v]').forEach(b => b.onclick = () => { choix.partie = b.dataset.v; garder(); maj(); });
+    racine.querySelectorAll('[data-comment] button').forEach(b => b.onclick = () => { choix.comment = b.dataset.v; garder(); maj(); });
+    brancher(); maj();
     q('[data-aide]').onclick = () => regles();
-    q('[data-lien]').onclick = () => creer();
-    q('[data-amis]').onclick = amis;
-    q('[data-hasard]').onclick = async () => { try { const r = await rpc('geo_hasard', {p_mode: choix.mode, p_periode: choix.periode}); ouvrirDuel(r.id); } catch (e) { dire2(e.message); } };
-    let reserve = null;
-    const dvoy = () => {   // 10/12 (décision d'Eddy) : duels sur une année ou une époque, mêmes périodes que le voyage dans le temps
-      const z = q('[data-dvoy]'); if (!z || !reserve || !IX.length) return;
-      const ok = IX.filter(i => ((reserve.epoques || {})[i.id] || 0) >= 12);
-      if (!ok.length) return; z.hidden = false;
-      const an = ok.filter(i => i.groupe === 'annee'), ep = ok.filter(i => i.groupe !== 'annee').sort((a, b) => b.debut - a.debut);
-      q('[data-dper]').innerHTML = an.concat(ep).map(i => `<button data-v="${esc(i.id)}"><b>${esc(datesEp(i))}</b>${i.groupe === 'annee' ? '' : `<span>${esc(i.nom)}</span>`}<small>${fmt(reserve.epoques[i.id])} lieux</small></button>`).join('');
-      seg('[data-dper]', 'periode'); };
-    rpc('geo_reserve').then(r => { reserve = r; dvoy(); const besoin = n => (r[n] || 0) >= 12 || ((r.epoques || {})[n] || 0) >= 12; racine.querySelectorAll('[data-per] button').forEach(b => {
-      b.disabled = !(r[b.dataset.v] >= 12); b.title = fmt(r[b.dataset.v] || 0) + ' lieux'; });
-      if (!besoin(choix.periode)) { const ok = Object.keys(PERIODES).find(besoin); if (ok) { choix.periode = ok; seg('[data-per]', 'periode'); } } }).catch(() => {});
-    // voyage dans le temps (8/12) : fichiers histoire/*.json publiés avec la page
-    fetch('histoire/index.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.json()).then(ix => {
-      IX = ix || []; dvoy();
-      const z = q('[data-voy]'); ix = (ix || []).filter(i => i.n >= 12); if (!z || !ix.length) return; z.hidden = false;
-      // 10/12 (remarque d'Eddy : époques écrasées sur une ligne) : cartes qui défilent au doigt — dates en gros, nom, nombre de lieux
-      const dates = datesEp;
-      const bouton = i => `<button data-v="${esc(i.id)}"><b>${esc(dates(i))}</b>${i.groupe === 'annee' ? '' : `<span>${esc(i.nom)}</span>`}<small>${fmt(i.n)} lieux</small></button>`;
-      q('[data-ans]').innerHTML = ix.filter(i => i.groupe === 'annee').map(bouton).join('') || '<p>Récolte en cours…</p>';
-      q('[data-epq]').innerHTML = ix.filter(i => i.groupe === 'histoire').sort((a, b) => b.debut - a.debut).map(bouton).join('') || '<p>Récolte en cours…</p>';
-      const th = ix.filter(i => i.groupe === 'theme');   // 11/12 : modes à thème (personnes, anciens noms, patrimoine, sport, tableaux)
-      if (th.length) { q('[data-thm-z]').hidden = false;
+    const duelPret = () => { choix.mode = choix.comment; choix.periode = perDuel(); };
+    q('[data-lien]').onclick = () => { duelPret(); creer(); };
+    q('[data-amis]').onclick = () => { duelPret(); amis(); };
+    q('[data-hasard]').onclick = async () => { duelPret(); try { const r = await rpc('geo_hasard', {p_mode: choix.mode, p_periode: choix.periode}); ouvrirDuel(r.id); } catch (e) { dire2(e.message); } };
+    q('[data-robot]').onclick = async () => { duelPret(); try { const r = await rpc('geo_robot', {p_mode: choix.mode, p_periode: choix.periode}); ouvrirDuel(r.id); } catch (e) { dire2(e.message); } };
+    q('[data-jouer]').onclick = () => { const p = choix.partie, f = lire();
+      if (p === 'jour') return f && f.fini ? bilan(f.resultats) : solo();
+      if (PERIODES[p]) return voyage({id: 'actu-' + p, nom: 'L’actu · ' + PERIODES[p], groupe: 'actu'}, listeActu(p));
+      if (p === 'cejour') return voyage(CJ);
+      const i = entree(); if (i) voyage(i); };
+    // réserve du serveur (duels) : nombre de lieux par période
+    rpc('geo_reserve').then(r => { reserve = r; Object.keys(PERIODES).forEach(k => { const e = q(`[data-n="${k}"]`); if (e) e.textContent = fmt(r[k] || 0) + ' lieux'; }); maj(); }).catch(() => {});
+    // années, époques et thèmes (fichiers histoire/*.json publiés avec la page)
+    fetch('histoire/index.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.json()).then(x => {
+      IX = x || []; ix = IX.filter(i => i.n >= 12); if (!q('[data-parties]')) return;
+      const bouton = i => `<button data-v="${esc(i.id)}"><b>${esc(datesEp(i))}</b>${i.groupe === 'annee' ? '' : `<span>${esc(i.nom)}</span>`}<small>${fmt(i.n)} lieux</small></button>`;
+      const an = ix.filter(i => i.groupe === 'annee'), ep = ix.filter(i => i.groupe === 'histoire').sort((a, b) => b.debut - a.debut), th = ix.filter(i => i.groupe === 'theme');
+      if (an.length) { q('[data-z="annee"]').hidden = false; q('[data-ans]').innerHTML = an.map(bouton).join(''); }
+      if (ep.length) { q('[data-z="histoire"]').hidden = false; q('[data-epq]').innerHTML = ep.map(bouton).join(''); }
+      if (th.length) { q('[data-z="theme"]').hidden = false;
         q('[data-thm]').innerHTML = th.map(i => `<button data-v="${esc(i.id)}"><b>${EMO_THEME[i.id.slice(6)] || '🎯'}</b><span>${esc(i.nom)}</span><small>${fmt(i.n)} lieux</small></button>`).join(''); }
-      const maj = () => { z.querySelectorAll('[data-ans] button,[data-epq] button,[data-thm] button').forEach(b => b.classList.toggle('on', b.dataset.v === choix.voy));
-        const i = ix.find(x => x.id === choix.voy), b = q('[data-voy-b]'); b.disabled = !i; b.textContent = i ? `Jouer · ${i.groupe === 'annee' ? i.nom : dates(i)} · 5 lieux` : 'Choisis une période';
-        b.onclick = () => i && voyage(i); };
-      z.querySelectorAll('[data-ans] button,[data-epq] button,[data-thm] button').forEach(b => b.onclick = () => { choix.voy = b.dataset.v;
-        try { localStorage.setItem('strillo-geo-choix', JSON.stringify(choix)); } catch (e) {} maj(); });
+      brancher(); maj(); }).catch(() => {});
+    // « Ce jour-là » : 5 événements d'histoire survenus le même jour ; et la une d'un quotidien d'il y a 100 ans (simple lien)
+    fetch(`histoire/${CJ.id}.json`).then(r => r.ok ? r.json() : []).then(l => { cjl = l || []; if (!q('[data-parties]') || cjl.length < 3) return;
+      q('[data-z="cj"]').hidden = false;
+      let fait = null; try { fait = JSON.parse(localStorage.getItem('strillo-geo-cj') || 'null'); } catch (e) {}
+      q('[data-n="cejour"]').textContent = fait && fait.j === n0.getFullYear() + '-' + mj ? `fait : ${fmt(fait.pts)} pts` : `${cjl.length} événements`;
+      const a = q('[data-cj-une]'), y = n0.getFullYear() - 100;
+      if (y <= 1943) { a.hidden = false; a.href = `https://gallica.bnf.fr/ark:/12148/cb34419111x/date${y}${mj.replace('-', '')}`; }
       maj(); }).catch(() => {});
-    // « Ce jour-là » (11/12, décision d'Eddy) : 5 événements d'histoire survenus le même jour d'une autre année
-    // (fichier histoire/jour-MM-JJ.json) ; et la une d'un quotidien d'il y a 100 ans sur Gallica (simple lien)
-    { const n = new Date(), mj = String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0');
-      const jl = (n.getDate() === 1 ? '1er' : n.getDate()) + ' ' + MOIS[n.getMonth()], cj = {id: 'jour-' + mj, nom: 'Ce jour-là · ' + jl, groupe: 'jour'};
-      fetch(`histoire/${cj.id}.json`).then(r => r.ok ? r.json() : []).then(l => { const z = q('[data-cj]'); if (!z || !l || l.length < 3) return;
-        z.hidden = false; q('[data-cj-t]').textContent = `Un ${jl}, dans l'histoire`;
-        let fait = null; try { fait = JSON.parse(localStorage.getItem('strillo-geo-cj') || 'null'); } catch (e) {}
-        if (fait && fait.j === n.getFullYear() + '-' + mj) { q('[data-cj-p]').textContent = `Déjà joué aujourd'hui : ${fmt(fait.pts)} pts. Tu peux rejouer pour le plaisir.`; q('[data-cj-b]').textContent = 'Rejouer'; }
-        q('[data-cj-b]').onclick = () => voyage(cj);
-        const a = q('[data-cj-une]'), y = n.getFullYear() - 100;
-        if (y <= 1943) { a.href = `https://gallica.bnf.fr/ark:/12148/cb34419111x/date${y}${mj.replace('-', '')}`; a.textContent = `🗞️ Le Petit Parisien du ${jl} ${y} · il y a 100 ans ↗`; } else a.hidden = true;
-      }).catch(() => {}); }
+    // l'actu en solo (semaine, mois, année) : titres de la réserve publiés en fichier
+    fetch('geo-actu.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : []).then(l => { actu = l || []; maj(); }).catch(() => {});
     // partie du jour
     try { P = await (await fetch('geokiosk.json?t=' + Date.now(), {cache: 'no-store'})).json(); } catch (e) { P = null; }
     if (P) P.mystere = null;   // 6/12 : lieu mystère retiré (décision d'Eddy : « il faut deviner un lieu, c'est tout »)
-    if (q('[data-solo]')) {
-      if (!P || !P.etapes || !P.etapes.length) q('[data-solo-t]').textContent = 'La partie du jour se prépare avec la collecte de presse.';
-      else { const f = lire(); const b = q('[data-solo-b]'); b.disabled = false;
-        q('[data-solo-t]').textContent = f && f.fini ? `Faite : ${fmt(f.resultats.reduce((s, r) => s + r.pts, 0))} pts sur ${fmt(maxSolo())}.` : `${dateJour()} · les mêmes titres pour tout le monde.`;
-        b.textContent = f && f.fini ? 'Voir mon bilan' : 'Jouer'; b.onclick = () => f && f.fini ? bilan(f.resultats) : solo(); }
-    }
+    maj();
     // mes duels
     try { const l = await rpc('geo_mes_duels'); const z = q('[data-liste]'); if (!z) return;
       z.innerHTML = l.length ? l.map(d => { const [t, c] = etiquette(d);
@@ -425,8 +439,9 @@
     try { navigator.vibrate && navigator.vibrate([60, 40, 60]); } catch (e) {} }
 
   // ───── voyage dans le temps (solo, 5 lieux tirés au hasard dans une année ou une époque) ─────
-  async function voyage(i) {
-    let l; try { l = await (await fetch(`histoire/${i.id}.json`)).json(); } catch (e) { return dire2('Impossible de charger cette époque.'); }
+  async function voyage(i, liste) {
+    let l; if (liste) { l = liste.slice(); i.liste = liste; }
+    else try { l = await (await fetch(`histoire/${i.id}.json`)).json(); } catch (e) { return dire2('Impossible de charger cette partie.'); }
     for (let k = l.length - 1; k > 0; k--) { const r = Math.floor(Math.random() * (k + 1)); [l[k], l[r]] = [l[r], l[k]]; }
     l.sort((a, b) => (b.d.length === 10) - (a.d.length === 10));   // d'abord les événements datés au jour (lien vers la une du lendemain)
     const pris = [], vus = new Set();
@@ -451,7 +466,7 @@
       <button class="gk-b lime" style="width:100%" data-encore>🔁 Rejouer · ${esc(V.nom)}</button>
       <button class="gk-b bis" style="width:100%;margin-top:8px" data-copier>📋 Copier</button>
       <button class="gk-b bis" style="width:100%;margin-top:8px" data-acc>Retour à l'accueil</button>`);
-    q('[data-encore]').onclick = () => voyage(V);
+    q('[data-encore]').onclick = () => voyage(V, V.liste);
     q('[data-acc]').onclick = accueil;
     q('[data-copier]').onclick = async () => {
       try { await navigator.clipboard.writeText(texte); dire2('Copié !'); }
@@ -644,7 +659,7 @@
   }
   function resultatManche(premier) {
     const e = duel.e, m = e.manches.find(x => x.k === etat.k); if (!m) return jouerManche();
-    const H = m.date ? {k: m.genre, url: m.url, lire: m.lire, w: m.savoir, g: m.gallica, date: m.date, titre: m.titre, lieu: m.lieu, pays: m.pays, actuel: m.actuel, source: m.source} : null;
+    const H = (m.date || m.lire || m.savoir) ? {k: m.genre, url: m.url, lire: m.lire, w: m.savoir, g: m.gallica, date: m.date, titre: m.titre, lieu: m.lieu, pays: m.pays, actuel: m.actuel, source: m.source} : null;
     if (premier) { q('[data-titre]').innerHTML = (H ? `<div class="gk-date">${esc(dateTxt(m.date))}</div>` : '') + revele(m); montrer(m, m.lieu, m.moi, m.adv); if (m.moi.pts >= 4500) confettis(); }
     else if (m.adv) montrer(m, m.lieu, m.moi, m.adv);
     q('[data-pvs]').innerHTML = e.adv ? barres(e) : '';

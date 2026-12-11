@@ -309,7 +309,35 @@ def remplir_presse(sb, jours, ref):
         print(f"{j} : {len(par_jour[j])} titres, {len(lignes)} lieux")
 
 
+def publier_actu(sb, sortie):
+    """11/12 (remarque d'Eddy : toute partie se joue aussi en solo) : titres de l'actu de la réserve des duels (geo_lieux,
+    epoque vide) publiés en fichier pour le solo « la semaine / le mois / l'année » : les 31 derniers jours en entier,
+    le reste de l'année en échantillon (2 500 manches au plus). Lecture par « id suivant »."""
+    import random
+    depuis = (datetime.now() - timedelta(days=366)).strftime("%Y-%m-%d")
+    out, dernier = [], 0
+    while True:
+        page = sb.appel("GET", "/rest/v1/geo_lieux?select=id,jour,lieu,pays,lat,lon,titre,masque,source,url&epoque=is.null"
+                               f"&jour=gte.{depuis}&order=id&limit=1000&id=gt.{dernier}") or []
+        out += page
+        if len(page) < 1000:
+            break
+        dernier = page[-1]["id"]
+    mois = (datetime.now() - timedelta(days=31)).strftime("%Y-%m-%d")
+    recents = [x for x in out if x["jour"] >= mois]
+    vieux = [x for x in out if x["jour"] < mois]
+    random.shuffle(vieux)
+    garde = sorted(recents + vieux[:max(0, 2500 - len(recents))], key=lambda x: x["jour"])
+    json.dump([{"d": x["jour"], "l": x["lieu"], "p": x.get("pays") or "", "la": x["lat"], "lo": x["lon"], "t": x["titre"],
+                "m": x["masque"], "s": x.get("source") or "", "u": x.get("url") or "", "k": "presse"} for x in garde],
+              open(sortie, "w"), ensure_ascii=False, separators=(",", ":"))
+    print(f"Actu en solo : {len(garde)} manches ({len(recents)} du mois)")
+
+
 def main():
+    if len(sys.argv) > 2 and sys.argv[1] == "actu":
+        publier_actu(Supabase(os.environ["SUPABASE_URL"], os.environ["SUPABASE_SERVICE_KEY"]), sys.argv[2])
+        return
     if len(sys.argv) > 2 and sys.argv[1] in ("archive", "presse"):      # remplissage de la réserve des duels (geokiosk-reserve.yml)
         sb = Supabase(os.environ["SUPABASE_URL"], os.environ["SUPABASE_SERVICE_KEY"])
         ref = referentiels()

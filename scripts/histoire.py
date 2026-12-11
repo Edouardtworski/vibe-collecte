@@ -407,13 +407,12 @@ def charger(sortie):
         index = json.load(f)
     total = 0
     for i in index:
-        if i.get("groupe") == "theme":
-            continue                                     # modes à thème : solo seulement, pas dans la réserve des duels
         with open(os.path.join(sortie, i["id"] + ".json"), encoding="utf-8") as f:
             lst = json.load(f)
         lignes, vus = [], set()
         for m in lst:
-            d = m["d"] if len(m["d"]) == 10 else (m["d"] + "-01" if len(m["d"]) == 7 else m["d"][:4] + "-01-01")
+            d = (m["d"] if len(m["d"]) == 10 else m["d"] + "-01" if len(m["d"]) == 7 else m["d"][:4] + "-01-01" if m["d"]
+                 else "0001-01-01")                        # 11/12 : thèmes sans date (patrimoine), aussi en 1 contre 1
             if (d, m["l"], m["t"]) in vus:
                 continue
             vus.add((d, m["l"], m["t"]))
