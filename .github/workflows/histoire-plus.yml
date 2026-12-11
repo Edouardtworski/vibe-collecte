@@ -1,0 +1,23 @@
+name: GeoKiosk · Réserve Histoire, suite : Wikidata (à la main, fichiers seulement)
+on:
+  workflow_dispatch:
+    inputs:
+      quoi:
+        description: "tout, evenements ou themes"
+        default: "tout"
+permissions:
+  contents: write
+concurrency: histoire-plus
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Manches
+        run: python3 scripts/histoire_plus.py ${{ inputs.quoi }}
+      - name: Dépôt dans la release « histoire »
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls *.json.gz && gh release upload histoire *.json.gz --clobber
