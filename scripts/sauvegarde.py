@@ -18,7 +18,7 @@ TABLES = ["joueurs", "positions", "ordres", "ordres_auto", "presences", "badges"
           "signalements", "remarques", "suivis", "valeurs", "notifications", "abonnements_push", "evenements",
           "liste_noire", "titres", "flashs",
           # 7/12 : ajoutées (ligues, saisons, achats programmés, GeoKiosk, visiteurs, réglages de modération, clés des notifications)
-          "achats_prog", "saisons", "resultats", "ligues", "ligue_membres", "ligue_positions", "ligue_ordres", "ligue_messages",
+          "achats_prog", "saisons", "resultats", "ligues", "ligue_membres", "ligue_positions", "ligue_ordres", "ligue_messages", "ligue_signalements",
           "ligue_resultats", "ligue_cartes", "ligue_recaps", "ligue_trophees", "bonus_champion", "ligue_ordres_auto",
           "ligue_achats_prog", "ligues_testeurs", "geo_duels", "geo_reponses", "geo_testeurs", "visiteurs",
           "gros_mots", "lexique", "mots_drame", "rubriques", "cles_push"]

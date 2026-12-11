@@ -269,6 +269,7 @@ figure svg{display:block;width:100%;height:auto}
 .lg-ch:disabled{opacity:.4}
 .lg-msg{max-width:80%;padding:8px 12px;border-radius:16px;margin:5px 0;font-size:14.5px;line-height:1.35;background:var(--blanc);border:1px solid var(--trait);word-wrap:break-word}
 .lg-msg.m{background:var(--violet);color:#fff;border-color:var(--violet);margin-left:auto}
+.lg-pts{border:0;background:none;color:inherit;font-size:15px;line-height:1;padding:0 2px 0 6px;font-weight:800;vertical-align:middle}
 .lg-at{color:var(--violet);font-weight:800}.lg-msg.m .lg-at{color:#fff;text-decoration:underline}
 .lg-ats{display:flex;gap:6px;overflow-x:auto;margin-top:10px;scrollbar-width:none}.lg-ats::-webkit-scrollbar{display:none}
 .lg-ats button{flex:none;border:1px solid var(--trait);background:var(--blanc);color:var(--violet);border-radius:999px;padding:7px 12px;font-weight:700;font-size:13.5px}
@@ -1335,8 +1336,11 @@ body.sans-chat .z-chat-c,body.sans-chat .cote-g{display:none!important}
     <div data-adg="messages" hidden>
     <div class="rub">MESSAGES DES JOUEURS</div>
     <div id="ad-remarques"></div>
-    <div class="rub">MODÉRATION DU CHAT · MESSAGES SIGNALÉS OU MASQUÉS</div>
+    <div class="rub">MODÉRATION DES CHATS DE LIGUE · MESSAGES SIGNALÉS OU MASQUÉS</div>
+    <div id="ad-mod-lg"></div>
     <div id="ad-moderation"></div>
+    <div class="rub">MOTS BANNIS DES CHATS</div>
+    <div id="ad-gros"></div>
       </div>
     <div data-adg="ligues" hidden>
     <div class="rub">LIGUES</div>
@@ -1401,7 +1405,7 @@ body.sans-chat .z-chat-c,body.sans-chat .cote-g{display:none!important}
       <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Les bonus</b> : 5 pour toute la durée de la ligue. ⚡ <b>Double</b> (un de tes mots compte double 24 h, en gain comme en perte), 🌫️ <b>Brouillard</b> (ton portefeuille caché 7 jours), 🛡️ <b>Bouclier</b> (arrête le prochain Gel ou Espion), 🕵️ <b>Espion</b> (le portefeuille d'un ami en direct 24 h), 🧊 <b>Gel</b> (un ami ne peut plus acheter un mot 24 h dans la ligue). Elles ne changent <b>que le score de la ligue</b>, jamais tes vrais strilli, le classement général ni les cours.</p>
       <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Les récompenses</b> : dans une ligue d'<b>au moins 4 joueurs classés</b> et d'<b>au moins un week-end</b>, le 1er gagne un <b>🏆 trophée de champion</b> gardé à vie sur son profil (🥈 et 🥉 pour le 2e et le 3e), <b>un bonus en plus</b> à jouer une fois dans la ligue de son choix (6 au lieu de 5), et des <b>emblèmes dorés</b> réservés aux champions pour ses prochaines ligues : 👑 dès 1 victoire, 🦅 à 2, 💎 à 3, 🐉 à 5. Le podium se partage en image. Ces récompenses ne changent jamais le classement général, tes vrais strilli ni les cours.</p>
       <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Le récap du lundi</b> (vers 8 h) : qui mène, le coup et le flop de la semaine, les bonus joués, et les petits titres : <b>Le Flair</b> (plus forte progression de la semaine), <b>Le Kamikaze</b> (plus gros ordre), <b>Le Prudent</b> (plus petite variation parmi ceux qui ont joué), <b>La Girouette</b> (le plus d'ordres). Notifications : bonus joué contre toi, ami qui rejoint ta ligue, résultat du mois.</p>
-      <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Le chat de la ligue</b> : seuls les membres le lisent. Tape <b>@</b> puis le pseudo d'un ami pour le prévenir : il reçoit une notification. Un nouveau message prévient aussi les autres membres, une fois toutes les 30 minutes au plus par ligue. Les notifications partent à la mise à jour des cours suivante (15 minutes au plus).</p>
+      <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Le chat de la ligue</b> : seuls les membres le lisent. Tape <b>@</b> puis le pseudo d'un ami pour le prévenir : il reçoit une notification. Un nouveau message prévient aussi les autres membres, une fois toutes les 30 minutes au plus par ligue. Les notifications partent à la mise à jour des cours suivante (15 minutes au plus). Le bouton « ⋯ » d'un message permet de <b>supprimer</b> les tiens (l'organisateur peut supprimer tous ceux de sa ligue) et de <b>signaler</b> celui d'un autre : un message signalé par plusieurs membres est masqué. Les gros mots sont masqués automatiquement. L'équipe STRILLO ne lit pas les chats de ligue : elle ne voit que les messages signalés.</p>
     </div>
     <div class="bloc">
       <h3>EN PRATIQUE</h3>
@@ -3219,6 +3223,21 @@ function heureMsg(d) {
   if (t >= j - 864e5) return 'hier ' + h;
   return t.toLocaleDateString('fr-FR', {weekday: 'short', day: 'numeric', month: 'short'}) + ' ' + h;
 }
+// 11/12 (décision d'Eddy) : supprimer (auteur, organisateur) ou signaler un message de ligue (ligue_moderation.sql)
+function actionsMsgLigue(m) {
+  const f = feuille(`<h4>Message de ${esc(m.moi ? 'toi' : m.pseudo || '?')}</h4><div class="s">${m.masque ? 'Message masqué' : esc((m.texte || '').slice(0, 160))}</div>
+    ${m.sup ? '<button type="button" class="btn contour" data-ms style="margin-top:8px">🗑️ Supprimer ce message</button>' : ''}
+    ${!m.moi && !m.sig && !m.masque ? '<button type="button" class="btn contour" data-mg style="margin-top:8px">🚩 Signaler ce message</button>' : ''}
+    ${!m.moi && m.sig ? '<p style="font-size:13px;color:var(--gris);margin:10px 0 0">Tu as déjà signalé ce message.</p>' : ''}
+    <button type="button" class="btn" data-mx style="margin-top:8px;background:var(--soft);color:var(--encre)">Fermer</button>
+    <p style="font-size:12px;color:var(--gris);margin:10px 0 0;line-height:1.5">Un message signalé par plusieurs membres est masqué. L'équipe STRILLO ne voit que les messages signalés.</p>`);
+  f.querySelector('[data-mx]').onclick = () => f.remove();
+  const s = f.querySelector('[data-ms]'), g = f.querySelector('[data-mg]');
+  if (s) s.onclick = async () => { if (s.dataset.ok !== '1') { s.dataset.ok = '1'; s.textContent = 'Confirmer la suppression ?'; return; }
+    const q = await sb.rpc('supprimer_message_ligue', {m: m.id}); f.remove(); dire(q.error ? q.error.message : 'Message supprimé.'); lgChat(true); };
+  if (g) g.onclick = async () => { const q = await sb.rpc('signaler_message_ligue', {m: m.id}); f.remove();
+    dire(q.error ? q.error.message : q.data && q.data.masque ? 'Signalé : le message est maintenant masqué.' : 'Signalé. Merci.'); lgChat(true); };
+}
 const amisAt = () => ((lgDet && lgDet.membres) || []).filter(x => moi && x.jid !== moi.id && x.pseudo);
 // texte d'un message de ligue, avec les « @pseudo » des membres en couleur
 function avecAt(t) { let h = esc(t); const noms = ((lgDet && lgDet.membres) || []).map(x => x.pseudo).filter(Boolean).sort((a, b) => b.length - a.length);
@@ -3228,10 +3247,11 @@ function avecAt(t) { let h = esc(t); const noms = ((lgDet && lgDet.membres) || [
 async function lgChat(silence) {
   const r = await sb.rpc('messages_ligue', {lid: ligueSel}); if (r.error) return;
   const z = $('lg-vue'), saisie = $('lgm-t')?.value || '';
-  z.innerHTML = `<div id="lgm-fil">${(r.data || []).map(m => m.pseudo == null ? `<div class="lg-sys">${esc(m.texte)} · ${heureMsg(m.le)}</div>` : `<div class="lg-msg${m.moi ? ' m' : ''}">${m.moi ? '' : `<small>${esc(m.pseudo)}</small>`}${avecAt(m.texte)}<span class="h">${heureMsg(m.le)}</span></div>`).join('') || '<div class="vide">Écris le premier message de la ligue.</div>'}</div>
+  z.innerHTML = `<div id="lgm-fil">${(r.data || []).map(m => m.pseudo == null ? `<div class="lg-sys">${esc(m.texte)} · ${heureMsg(m.le)}</div>` : `<div class="lg-msg${m.moi ? ' m' : ''}">${m.moi ? '' : `<small>${esc(m.pseudo)}</small>`}${m.masque ? '<i style="opacity:.7">Message masqué après des signalements</i>' : avecAt(m.texte)}<span class="h">${heureMsg(m.le)}${m.sup || !m.moi ? ` <button type="button" class="lg-pts" data-mact="${m.id}" aria-label="Supprimer ou signaler">⋯</button>` : ''}</span></div>`).join('') || '<div class="vide">Écris le premier message de la ligue.</div>'}</div>
     <div id="lgm-at" class="lg-ats" hidden></div>
     <form id="lgm-f" style="display:flex;gap:8px;margin-top:12px"><input id="lgm-t" maxlength="500" placeholder="Écris à la ligue…" style="flex:1 1 auto;min-width:0" autocomplete="off"><button type="submit" class="btn violet" style="width:auto;min-height:44px">➤</button></form>
     <p style="font-size:12px;color:var(--gris);padding:10px 4px 0;line-height:1.5;margin:0">Seuls les membres de la ligue lisent ce chat. Les gros mots sont masqués. Tape <b>@</b> pour prévenir un ami.</p>`;
+  z.querySelectorAll('[data-mact]').forEach(b => b.onclick = () => { const m = (r.data || []).find(x => String(x.id) === b.dataset.mact); if (m) actionsMsgLigue(m); });
   $('lgm-t').value = saisie;
   // 11/12 (demande de Negan) : « @ » propose les membres ; le membre choisi reçoit une notification (ligue_mentions.sql)
   const majAt = () => { const c = $('lgm-t'), za = $('lgm-at'); if (!c || !za) return;
@@ -3958,6 +3978,25 @@ async function vAdminPerf() {
     <p style="font-size:12px;color:var(--gris);margin:6px 4px 0">« En général » : une fois sur deux, c'est plus rapide. « Dans les mauvais cas » : 9 fois sur 10, c'est plus rapide. Vert : moins de 1,5 s · orange : moins de 4 s · rouge : au-delà.<br>Connexions des joueurs : ${Object.entries(r.data.reseaux || {}).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${esc(RES[k] || k)} ${v}`).join(' · ')}.</p>`
     : '<div class="vide">Pas encore de mesure : elles arrivent à chaque ouverture du jeu.</div>';
 }
+// 11/12 : messages signalés des chats de ligue (seuls ceux-là sont visibles par l'admin) et liste des mots bannis
+async function vAdminModLigues() {
+  const z = $('ad-mod-lg'); if (!z) return; const m = await sb.rpc('admin_moderation_ligues');
+  z.innerHTML = m.error ? `<div class="vide">${esc(m.error.message)}</div>` : (m.data || []).map(x => `<div class="bloc" style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(x.pseudo || '?')} <span style="font-weight:500;color:var(--gris)">· ${esc(x.ligue)}</span></b><span style="font-family:var(--mono);font-size:10.5px;color:var(--gris)">${esc(ilya(x.le))} · ${x.signalements} signalement(s)${x.masque ? ' · masqué' : ''}</span></div><div style="font-size:13.5px;margin:4px 0 8px">${esc(x.texte)}</div><div style="display:flex;gap:8px"><button type="button" class="btn contour petit" data-lgr="${x.id}">Rétablir</button><button type="button" class="btn contour petit" data-lgs="${x.id}">Supprimer</button></div></div>`).join('') || '<div class="vide">Aucun message signalé dans les ligues.</div>';
+  z.querySelectorAll('[data-lgr]').forEach(b => b.onclick = async () => { const q = await sb.rpc('admin_retablir_message_ligue', {m: Number(b.dataset.lgr)}); dire(q.error ? q.error.message : 'Message rétabli.'); vAdminModLigues(); });
+  z.querySelectorAll('[data-lgs]').forEach(b => b.onclick = async () => { const q = await sb.rpc('supprimer_message_ligue', {m: Number(b.dataset.lgs)}); dire(q.error ? q.error.message : 'Message supprimé.'); vAdminModLigues(); });
+}
+async function vAdminGrosMots(r) {
+  const z = $('ad-gros'); if (!z) return; r = r || await sb.rpc('admin_gros_mots');
+  if (r.error) { z.innerHTML = `<div class="vide">${esc(r.error.message)}</div>`; return; }
+  const l = r.data || [];
+  z.innerHTML = `<div class="bloc"><div style="font-size:12.5px;color:var(--gris);margin-bottom:8px">${l.length} mot(s). Ils sont remplacés par des « ••• » dans les prochains messages des chats de ligue et dans les noms de ligue. Touche un mot pour le retirer.</div>
+    <form id="ad-gros-f" style="display:flex;gap:8px;margin-bottom:10px"><input id="ad-gros-t" maxlength="40" placeholder="Mot ou expression à bannir" style="flex:1 1 auto;min-width:0" autocomplete="off"><button type="submit" class="btn violet" style="width:auto;min-height:44px">Ajouter</button></form>
+    <div style="display:flex;flex-wrap:wrap;gap:6px">${l.map(m => `<button type="button" data-gm="${esc(m)}" style="border:1px solid var(--trait);background:var(--blanc);border-radius:999px;padding:5px 10px;font-size:13px">${esc(m)} ✕</button>`).join('')}</div></div>`;
+  $('ad-gros-f').onsubmit = async e => { e.preventDefault(); const t = $('ad-gros-t').value.trim(); if (!t) return;
+    const q = await sb.rpc('admin_gros_mot', {p_mot: t}); if (q.error) return dire(q.error.message); dire('Mot banni.'); vAdminGrosMots(q); };
+  z.querySelectorAll('[data-gm]').forEach(b => b.onclick = async () => { if (b.dataset.ok !== '1') { b.dataset.ok = '1'; b.textContent = 'Retirer « ' + b.dataset.gm + ' » ?'; return; }
+    const q = await sb.rpc('admin_gros_mot', {p_mot: b.dataset.gm, p_retirer: true}); if (q.error) return dire(q.error.message); vAdminGrosMots(q); });
+}
 async function vAdminPlus() {
   vSante(); vAdminLigues(); vAdminPerf();
   const [j, r, m] = await Promise.all([sb.rpc('admin_joueurs'), sb.rpc('admin_conversations'), sb.rpc('admin_moderation')]);
@@ -3967,7 +4006,8 @@ async function vAdminPlus() {
     <tr><th ${th}>PSEUDO</th><th ${th}>E-MAIL</th><th ${th}>INSCRIT</th><th ${th}>DERNIÈRE VISITE</th><th ${th}>JOURS</th><th ${th}>ORDRES</th><th ${th}>VALEUR</th><th ${th}>NOTIF.</th></tr>
     ${(j.data || []).map(x => `<tr><td ${td}><b>${esc(x.pseudo)}</b></td><td ${td}>${esc(x.email || '')}</td><td ${td}>${jour(x.cree_le)}</td><td ${td}>${jour(x.derniere_visite)}</td><td ${td}>${x.jours_joues}</td><td ${td}>${x.ordres}</td><td ${td}>${fmt(x.total)}</td><td ${td}>${x.notifications ? '✓' : '—'}</td></tr>`).join('')}</table></div>`;
   vAdminMessages(r);
-  $('ad-moderation').innerHTML = m.error ? `<div class="vide">${esc(m.error.message)}</div>` : (m.data || []).map(x => `<div class="bloc" style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(x.pseudo)}</b><span style="font-family:var(--mono);font-size:10.5px;color:var(--gris)">${esc(ilya(x.le))} · ${x.signalements} signalement(s)${x.masque ? ' · masqué' : ''}</span></div><div style="font-size:13.5px;margin:4px 0 8px">${esc(x.texte)}</div><div style="display:flex;gap:8px"><button type="button" class="btn contour petit" data-retab="${x.id}">Rétablir</button><button type="button" class="btn contour petit" data-supm="${x.id}">Supprimer</button></div></div>`).join('') || '<div class="vide">Aucun message signalé.</div>';
+  $('ad-moderation').innerHTML = m.error ? `<div class="vide">${esc(m.error.message)}</div>` : (m.data || []).map(x => `<div class="bloc" style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(x.pseudo)}</b><span style="font-family:var(--mono);font-size:10.5px;color:var(--gris)">${esc(ilya(x.le))} · ${x.signalements} signalement(s)${x.masque ? ' · masqué' : ''}</span></div><div style="font-size:13.5px;margin:4px 0 8px">${esc(x.texte)}</div><div style="display:flex;gap:8px"><button type="button" class="btn contour petit" data-retab="${x.id}">Rétablir</button><button type="button" class="btn contour petit" data-supm="${x.id}">Supprimer</button></div></div>`).join('') || '';   // 11/12 : l'ancien chat général n'existe plus, sa liste ne s'affiche que s'il reste des messages
+  vAdminModLigues(); vAdminGrosMots();
   $('ad-moderation').querySelectorAll('[data-retab]').forEach(b => b.onclick = async () => { const q = await sb.rpc('admin_retablir_message', {m: Number(b.dataset.retab)}); dire(q.error ? q.error.message : 'Message rétabli.'); vAdminPlus(); chargerChat(); });
   $('ad-moderation').querySelectorAll('[data-supm]').forEach(b => b.onclick = async () => { const q = await sb.rpc('supprimer_message', {m: Number(b.dataset.supm)}); dire(q.error ? q.error.message : 'Message supprimé.'); vAdminPlus(); chargerChat(); });
 }
