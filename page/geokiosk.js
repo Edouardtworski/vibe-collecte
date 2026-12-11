@@ -114,6 +114,8 @@
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const fmt = n => Number(n).toLocaleString('fr-FR');
   const cache = (m, nom) => esc(m).replaceAll('{X}', nom ? `<span class="gk-trouve">${esc(nom)}</span>` : '<span class="gk-cache"></span>');
+  // 11/12 : événement de Wikidata — après la réponse on montre la phrase d'origine (le nom masqué n'est pas toujours celui du lieu)
+  const revele = L => (L.k || L.genre) === 'evt' && L.titre ? esc(L.titre) : cache(L.masque, L.lieu);
   const cle = () => 'strillo-geo-' + (P && P.jour);
   const lire = () => { try { return JSON.parse(localStorage.getItem(cle()) || 'null'); } catch (e) { return null; } };
   const ecrire = v => { try { localStorage.setItem(cle(), JSON.stringify(v)); } catch (e) {} };
@@ -444,7 +446,7 @@
       <div class="gk-grille">${gr}</div>
       <p class="gk-k">CE QUE TU AS APPRIS</p>
       <div class="gk-bloc">${res.map(r => `<div class="gk-appris"><div class="d">${r.carre} ${esc(dateTxt(r.date))} · ${esc(nomLieu(r))}, ${esc(r.pays)}</div>
-        <div class="f">${cache(r.masque, r.lieu)}</div>${liens(r)}</div>`).join('')}</div>
+        <div class="f">${revele(r)}</div>${liens(r)}</div>`).join('')}</div>
       <p class="gk-k">À PARTAGER</p><div class="gk-partage" data-txt>${esc(texte)}</div>
       <button class="gk-b lime" style="width:100%" data-encore>🔁 Rejouer · ${esc(V.nom)}</button>
       <button class="gk-b bis" style="width:100%;margin-top:8px" data-copier>📋 Copier</button>
@@ -490,7 +492,7 @@
     const dist = ep ? km(ep, vrai) : null, brut = ptsDe(dist), mult = mystere() ? MULT_MY[etat.pistes - 1] : 1, pts = Math.round(brut * mult);
     etat.resultats.push({lieu: L.lieu, pays: L.pays, dist, pts, carre: ep ? carre(brut) : '⬜', pistes: etat.pistes, mystere: mystere(),
       titre: mystere() ? null : L.titre, source: L.source, url: L.url, masque: L.masque, date: L.date, actuel: L.actuel, lire: L.lire, w: L.w, g: L.g, k: L.k});
-    q('[data-titre]').innerHTML = mystere() ? `<span style="font:15px var(--texte);color:var(--gris)">Le lieu mystère était…</span>` : (P.voyage ? `<div class="gk-date">${esc(dateTxt(L.date))}</div>` : '') + cache(L.masque, L.lieu);
+    q('[data-titre]').innerHTML = mystere() ? `<span style="font:15px var(--texte);color:var(--gris)">Le lieu mystère était…</span>` : (P.voyage ? `<div class="gk-date">${esc(dateTxt(L.date))}</div>` : '') + revele(L);
     if (mystere()) q('[data-pistes]').innerHTML = P.mystere.pistes.map(x => `<div class="gk-piste">${cache(x.masque, L.lieu)}</div>`).join('');
     montrer(vrai, P.voyage ? nomLieu(L) : L.lieu, ep, null);
     if (brut >= 4500) confettis();
@@ -643,7 +645,7 @@
   function resultatManche(premier) {
     const e = duel.e, m = e.manches.find(x => x.k === etat.k); if (!m) return jouerManche();
     const H = m.date ? {k: m.genre, url: m.url, lire: m.lire, w: m.savoir, g: m.gallica, date: m.date, titre: m.titre, lieu: m.lieu, pays: m.pays, actuel: m.actuel, source: m.source} : null;
-    if (premier) { q('[data-titre]').innerHTML = (H ? `<div class="gk-date">${esc(dateTxt(m.date))}</div>` : '') + cache(m.masque, m.lieu); montrer(m, m.lieu, m.moi, m.adv); if (m.moi.pts >= 4500) confettis(); }
+    if (premier) { q('[data-titre]').innerHTML = (H ? `<div class="gk-date">${esc(dateTxt(m.date))}</div>` : '') + revele(m); montrer(m, m.lieu, m.moi, m.adv); if (m.moi.pts >= 4500) confettis(); }
     else if (m.adv) montrer(m, m.lieu, m.moi, m.adv);
     q('[data-pvs]').innerHTML = e.adv ? barres(e) : '';
     const adv = e.adv ? e.adv.pseudo : 'ton adversaire';

@@ -277,7 +277,7 @@ RENOMMEES = {"petrograd": "Saint-Pétersbourg", "leningrad": "Saint-Pétersbourg
 
 
 THEMES = {"naissances": "Où est né… ?", "noms": "Anciens noms de villes", "patrimoine": "Patrimoine mondial",
-          "sport": "Sport : Tour de France et JO", "tableaux": "Tableaux"}
+          "sport": "Sport : Tour de France et JO"}
 SOURCES_WIKI = ("fr.wikipedia.org", "wikidata")
 
 
@@ -300,6 +300,11 @@ def publier(dossier, sortie):
         with gzip.open(os.path.join(dossier, nom), "rt", encoding="utf-8") as f:
             manches = json.load(f)
         for x in manches:
+            if x.get("classe") == "attaque terroriste" or x.get("theme") == "tableaux":
+                continue                                   # 11/12 : attentats écartés ; tableaux : lieux de Wikidata peu fiables
+            if x.get("theme") == "sport":
+                for c in ("titre", "masque"):
+                    x[c] = re.sub(r"départ de (?=[AEIOUYÉÈÎaeiouyéèî])", "départ d'", x[c])
             if x.get("theme") in THEMES:
                 # 11/12 (décision d'Eddy) : modes sans époque (personnes, anciens noms, patrimoine, sport, tableaux) ;
                 # toujours un article à lire après la réponse (champ w)
