@@ -258,7 +258,17 @@ def nom_de_personne(masque):
     for m in re.finditer(r"([A-ZÀ-Ý][\w'’.-]*)\s+\{X\}", masque):
         if norm(m.group(1)).strip() not in MOTS_LIEU:
             return True                                   # « Thomas {X} », « Juan Francisco {X} »
+    if TITRE_NOBLE.search(masque):
+        return True                                       # 11/12 : « duc d'{X} », « prince de {X} », « comte d'{X} »
     return bool(re.search(r"\{X\}\s+[A-ZÀ-Ý][a-zà-ÿ]|\{X\}-[A-ZÀ-Ý]|[A-Za-zà-ÿ]-\{X\}|\{X\} do\b", masque))   # « {X}-Belsen »
+
+
+# 11/12 (relecture Gallica) : le « lieu » est un titre de noblesse, pas une ville
+TITRE_NOBLE = re.compile(r"\b(duc|duchesse|prince|princesse|comte|comtesse|marquis|marquise|baron|baronne|vicomte|"
+                         r"sire|seigneur|chevalier|Philippe|Louis|Charles|Henri|Jean|Marie|Jeanne|Anne)\s+(de |d['’])\{X\}", re.I)
+# manches retirées à la main (jour, lieu) : le lieu est en fait une personne ; aussi sorties de la réserve des duels
+RETIREES = {("1830-07-30", "Orléans"), ("1832-11-19", "Bondy"), ("1844-08-06", "Joinville"), ("1844-08-15", "Joinville"),
+            ("1852-12-19", "Aberdeen"), ("1861-04-02", "Saint-Jérôme"), ("1869-05-24", "Gambetta")}
 
 
 # anciens noms de villes : seulement ces renommages sont expliqués (« Petrograd (aujourd'hui Saint-Pétersbourg) ») ;
@@ -323,6 +333,8 @@ def publier(dossier, sortie):
             if an >= 1946 and any(d in n for d in DRAME_AUTO + DRAME_GEO):
                 continue
             if an < 1946 and any(d in n for d in ATROCES):
+                continue
+            if (x["date"], x["lieu"]) in RETIREES:
                 continue
             if (norm(x["lieu"]).strip() in NON_LIEUX or PERSONNE.search(x["masque"])
                     or (x.get("source") == "fr.wikipedia.org" and nom_de_personne(x["masque"]))):
@@ -405,6 +417,9 @@ def charger(sortie):
     sb = Supabase(os.environ["SUPABASE_URL"], os.environ["SUPABASE_SERVICE_KEY"])
     with open(os.path.join(sortie, "index.json"), encoding="utf-8") as f:
         index = json.load(f)
+    for jour, lieu in sorted(RETIREES):                    # 11/12 : hors des tirages, sans casser les duels déjà joués
+        sb.appel("PATCH", "/rest/v1/geo_lieux?jour=eq." + jour + "&lieu=eq." + urllib.parse.quote(lieu)
+                 + "&epoque=not.is.null", {"epoque": "theme-retire"}, prefer="return=minimal")
     total = 0
     for i in index:
         with open(os.path.join(sortie, i["id"] + ".json"), encoding="utf-8") as f:
