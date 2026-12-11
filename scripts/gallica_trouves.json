@@ -542,5 +542,101 @@
   "n": "Le Temps",
   "m": "Charcot",
   "x": "L'expédition Charcot au pôle Sud. Saint-Malo, 18 mai. Un nouvel assaut va être donné aux banquises antarctiques."
+ },
+ "1822-01-09|Londres|Ordonnance nommant Chateaubriand ambassadeur à {X};": {
+  "a": "bpt6k4339339",
+  "p": 2,
+  "j": "1822-01-11",
+  "n": "Journal des débats",
+  "m": "Chateaubriand",
+  "x": "Le Roi, par ordonnance du 9 janvier, a nommé M. le vicomte de Chateaubriand, pair de France, ministre d'État, à l'ambassade de Londres."
+ },
+ "1830-07-26|Saint-Cloud|Publication dans Le Moniteur des Ordonnances de {X};": {
+  "a": "bpt6k4370204",
+  "p": 1,
+  "j": "1830-08-03",
+  "n": "Journal des débats",
+  "m": "Saint-Cloud",
+  "x": "Il y a huit jours que le Moniteur a publié les ordonnances despotiques de Saint-Cloud, et voilà déjà le quatrième jour que le Moniteur publie les actes d'un nouveau gouvernement."
+ },
+ "1832-12-23|Anvers|Capitulation de la citadelle d’{X}, que la France remet aux ": {
+  "a": "bpt6k4379088",
+  "p": 2,
+  "j": "1832-12-26",
+  "n": "Journal des débats",
+  "m": "Anvers",
+  "x": "Lettre du maréchal Gérard au général Chassé : « Je suis arrivé devant la citadelle d'Anvers à la tête de l'armée française, avec mission de mon gouvernement de réclamer l'exécution du traité du 15 novembre 1831… »"
+ },
+ "1838-10-24|Londres|Louis-Napoléon Bonaparte arrive à {X} accompagné de sept de ": {
+  "a": "bpt6k440014m",
+  "p": 2,
+  "j": "1838-10-27",
+  "n": "Journal des débats",
+  "m": "Louis-Napoléon",
+  "x": "Le prince Louis-Napoléon, qui a obtenu de notre gouvernement l'autorisation de traverser le royaume pour se rendre à Londres, est arrivé le 20 au soir à Rotterdam."
+ },
+ "1838-12-11|Londres|La Conférence de {X} conclut l’accord définitif sur l’indépe": {
+  "a": "bpt6k440059w",
+  "p": 1,
+  "j": "1838-12-12",
+  "n": "Journal des débats",
+  "m": "Belgique",
+  "x": "Depuis que la question belge a été de nouveau soumise aux délibérations de la conférence de Londres, on a souvent annoncé le prochain dénouement des négociations épineuses dont elle était l'objet…"
+ },
+ "1838-12-15|Strasbourg|Les cendres de Jean-Baptiste Kléber sont enterrées dans un c": {
+  "a": "bpt6k440064b",
+  "p": 2,
+  "j": "1838-12-17",
+  "n": "Journal des débats",
+  "m": "Kléber",
+  "x": "C'est le 13 décembre qu'a eu lieu à Strasbourg la translation du corps du général Kléber. De bon matin, les environs de la cathédrale étaient encombrés."
+ },
+ "1841-07-13|Dardanelles|Convention fermant les détroits ({X} et Bosphore) aux bateau": {
+  "a": "bpt6k4409979",
+  "p": 2,
+  "j": "1841-07-17",
+  "n": "Journal des débats",
+  "m": "Dardanelles",
+  "x": "… consacrer pour toutes les puissances le droit du Sultan à fermer les détroits des Dardanelles et du Bosphore aux vaisseaux de guerre de toutes les nations."
+ },
+ "1844-02-08|Poissy|Remise des prix aux lauréats du premier Concours général d'a": {
+  "a": "bpt6k4464660",
+  "p": 3,
+  "j": "1844-02-09",
+  "n": "Journal des débats",
+  "m": "concours",
+  "x": "Le premier concours de bestiaux institué par arrêté de M. le ministre de l'agriculture et du commerce, en faveur des propriétaires des animaux les plus parfaits de conformation et de graisse…"
+ },
+ "1846-10-13|Wiesbaden|Honoré de Balzac assiste au mariage de la fille d'Ewelina Ha": {
+  "a": "bpt6k4474409",
+  "p": 2,
+  "j": "1846-10-18",
+  "n": "Journal des débats",
+  "m": "Wiesbaden",
+  "x": "On écrit de Wiesbaden, le 13 octobre : « On a célébré aujourd'hui, dans l'église catholique de cette ville, le mariage d'une des plus riches héritières de l'empire russe, celui de Mlle la comtesse Anna de Hanska… »"
+ },
+ "1846-11-16|Cracovie|L'Autriche annexe la Ville libre de {X}.": {
+  "a": "bpt6k447471q",
+  "p": 1,
+  "j": "1846-11-19",
+  "n": "Journal des débats",
+  "m": "Cracovie",
+  "x": "… du commun accord des trois puissances protectrices de la république de Cracovie, cette ville était incorporée dans les domaines de l'Autriche. Cette étrange nouvelle nous paraissait pour le moins douteuse."
+ },
+ "1855-10-12|Saint-Cloud|Réception du duc et de la duchesse de Brabant au château de ": {
+  "a": "bpt6k4506891",
+  "p": 2,
+  "j": "1855-10-15",
+  "n": "Journal des débats",
+  "m": "Brabant",
+  "x": "LL. MM. l'Empereur et l'Impératrice, LL. AA. RR. le duc et la duchesse de Brabant, sont allés hier au Jardin des Plantes, et sont revenus à six heures à Saint-Cloud, en suivant au pas toute la ligne des boulevards."
+ },
+ "1863-11-14|Londres|{X} cède les îles Ioniennes à la Grèce. Sous protectorat bri": {
+  "a": "bpt6k453600p",
+  "p": 2,
+  "j": "1863-11-16",
+  "n": "Journal des débats",
+  "m": "ionien",
+  "x": "… étendue au territoire de l'archipel ionien, dont les déclarations du cabinet de Londres impliquaient l'abandon."
  }
 }
