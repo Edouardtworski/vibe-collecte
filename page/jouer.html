@@ -38,7 +38,7 @@ a{color:inherit;text-decoration:none}
 body.sans-nav .app{padding-bottom:env(safe-area-inset-bottom,0px)}
 .ecran{display:flex;flex-direction:column;flex:1 1 auto;width:100%;max-width:480px;margin:0 auto}
 .m-grille{display:flex;flex-direction:column;gap:12px}
-@media (max-width:1039px){.z-carte{order:-1}.z-cherche .champ{padding:15px 18px !important;border:1.5px solid var(--encre);box-shadow:0 6px 18px -12px rgba(25,21,35,.4)}.z-cherche .champ span{font-size:16.5px !important;color:var(--encre) !important}.z-cherche .champ svg{stroke:var(--encre);width:21px;height:21px}}
+@media (max-width:1039px){.z-carte{order:-1}#m-carte{margin:0 10px}.m-filtre{margin-left:0;border:1px solid var(--trait);background:var(--blanc);border-radius:999px;padding:7px 13px;color:var(--encre);font-weight:700}.m-filtre.on{background:var(--violet);border-color:var(--violet);color:#fff}.z-cherche .champ{padding:15px 18px !important;border:1.5px solid var(--encre);box-shadow:0 6px 18px -12px rgba(25,21,35,.4)}.z-cherche .champ span{font-size:16.5px !important;color:var(--encre) !important}.z-cherche .champ svg{stroke:var(--encre);width:21px;height:21px}}
 .z-tops .rub:first-child,.z-fil .rub:first-child{padding-top:8px}
 .majb{width:100%}
 /* Marché allégé + premier pas (2/12, décision d'Eddy) */
@@ -2141,9 +2141,12 @@ async function vMarche() {
   majRangSaison();
   majPeriode();
   const lab = (CATS.find(x => x[0] === categorie) || [0, ''])[1];
-  $('m-filtre').innerHTML = (categorie !== 'tout' ? `<span class="ch">${esc(lab)}</span>` : '') + `Filtrer ${filtreOuvert ? '▴' : '▾'}`;
+  // 11/12 (décision d'Eddy, maquette « A ») : sur téléphone, une seule bulle « Catégories » ; les catégories se déplient dessous puis se referment au choix
+  const tel = !M1040.matches, fl = filtreOuvert ? '▴' : '▾';
+  $('m-filtre').hidden = !ep && !tel; $('m-filtre').classList.toggle('on', tel && categorie !== 'tout');
+  $('m-filtre').innerHTML = tel ? (categorie !== 'tout' ? esc(lab) : 'Catégories') + ' ' + fl : (categorie !== 'tout' ? `<span class="ch">${esc(lab)}</span>` : '') + `Filtrer ${fl}`;
   $('m-filtre').setAttribute('aria-expanded', filtreOuvert);
-  $('m-cats').hidden = !!ep && !filtreOuvert;
+  $('m-cats').hidden = (!!ep || tel) && !filtreOuvert;
   const {top, flop} = tops();
   document.querySelectorAll('[data-vue]').forEach(b => b.setAttribute('aria-pressed', b.dataset.vue === vue));
   $('m-plus').hidden = vue !== 'plus'; $('m-per').hidden = vue === 'plus';
@@ -2238,7 +2241,7 @@ async function propsPas() {
 }
 async function majPas(e) {
   const z = $('m-debut');
-  $('m-carte').hidden = !!e; z.hidden = !e; $('m-filtre').hidden = !e;
+  $('m-carte').hidden = !!e; z.hidden = !e;
   $('m-bravo').hidden = pasLire() !== 'bravo';
   majCarteLigues();
   if (!e) return;
