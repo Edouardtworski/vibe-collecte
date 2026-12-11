@@ -21,7 +21,7 @@ $$;
 
 create or replace function public._geo_tirer2(p text, n integer, a uuid, b uuid) returns bigint[]
 language plpgsql security definer set search_path = public as $$
-declare ids bigint[]; recent boolean := p in ('jour', 'semaine', 'mois', 'annee'); cj boolean := p like 'cejour-%';
+declare ids bigint[]; besoin int; recent boolean := p in ('jour', 'semaine', 'mois', 'annee'); cj boolean := p like 'cejour-%';
   depuis date := (now() at time zone 'Europe/Paris')::date
   - case p when 'jour' then 1 when 'semaine' then 7 when 'mois' then 31 else 366 end;
 begin
@@ -39,7 +39,9 @@ begin
      order by (v.lieu is not null), v.quand nulls first, random() limit n)
   select array_agg(id order by case when recent or p like 'theme-%' then null else date_txt end, random()) into ids from pris;
   -- « ce jour-là » : un jour n'a pas toujours 12 événements, 5 suffisent (le duel en direct s'arrête alors plus tôt)
-  if coalesce(array_length(ids, 1), 0) < case when cj then least(n, 5) else n end then
+  besoin := least(n, 5);
+  if not cj then besoin := n; end if;
+  if coalesce(array_length(ids, 1), 0) < besoin then
     raise exception 'Pas encore assez de lieux pour cette partie : choisis-en une autre.';
   end if;
   return ids;
