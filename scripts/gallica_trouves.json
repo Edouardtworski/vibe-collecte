@@ -286,5 +286,237 @@
 "n": "Le Petit Parisien",
 "m": "Nieuport",
 "x": ""
+},
+"1939-05-22|Berlin|Signature à {X} du Pacte d'Acier italo-allemand.": {
+"a": "bpt6k263947g",
+"p": 1,
+"j": "1939-05-24",
+"n": "Le Temps",
+"m": "pacte",
+"x": "Les sept articles du pacte italo-allemand ont du moins le mérite de faire la pleine lumière sur la position commune des deux"
+},
+"1939-05-25|New York|Première liaison postale aérienne régulière entre Marseille ": {
+"a": "bpt6k263951j",
+"p": 4,
+"j": "1939-05-28",
+"n": "Le Temps",
+"m": "Marseille",
+"x": "a transporté, dans son voyage record entre New-York et Marseille, environ cent mille lettres, et entre Marseille et New-York environ cent cinquante mille lettres"
+},
+"1939-09-04|Kiel|La Royal Air Force attaque la flotte allemande à Wilhelmshav": {
+"a": "bpt6k264055j",
+"p": 1,
+"j": "1939-09-09",
+"n": "Le Temps",
+"m": "Wilhelmshaven",
+"x": "de succès contre les bases navales allemandes de Wilhelmshaven et de Brunsbuttel, à l'entrée du canal de Kiel"
+},
+"1939-09-16|Varsovie|{X} est encerclée par l'armée allemande 20px|.": {
+"a": "bpt6k264069d",
+"p": 1,
+"j": "1939-09-23",
+"n": "Le Temps",
+"m": "Varsovie",
+"x": "où Varsovie encerclée brisait tous les assauts, l'armée rouge, à son tour, entrait en Pologne"
+},
+"1939-09-29|Lublin|La Pologne est partagée entre l'URSS et l'Allemagne 20px|. L": {
+"a": "bpt6k2640770",
+"p": 1,
+"j": "1939-10-01",
+"n": "Le Temps",
+"m": "Pologne",
+"x": "La Pologne repousse l'accord de partage germano-soviétique"
+},
+"1939-10-10|Vilnius|L'URSS signe un traité d'assistance mutuelle avec la Lituani": {
+"a": "bpt6k264092s",
+"p": 1,
+"j": "1939-10-16",
+"n": "Le Temps",
+"m": "Vilnius",
+"x": "Le Parlement lituanien ratifie le pacte avec les Soviets. Le traité consacrant le retour de Vilnius"
+},
+"1940-01-10|Mechelen|La saisie de documents secrets allemands par la Belgique dur": {
+"a": "bpt6k683911g",
+"p": 3,
+"j": "1940-01-12",
+"n": "Le Petit Parisien",
+"m": "Mechelen",
+"x": "à la suite de l'atterrissage d'un avion allemand dans la région de Mechelen-sur-Meuse, le gouvernement a décidé"
+},
+"1942-08-11|Compiègne|Arrivée à {X} du premier convoi de prisonniers libérés au ti": {
+"a": "bpt6k264741v",
+"p": 1,
+"j": "1942-08-13",
+"n": "Le Temps",
+"m": "Compiègne",
+"x": "La relève a commencé. Un premier train de prisonniers rapatriés s'est croisé à Compiègne avec un convoi"
+},
+"1920-05-17|Londres|La compagnie aérienne néerlandaise KLM inaugure sa première ": {
+"a": "bpt6k4893352",
+"p": 4,
+"j": "1920-05-20",
+"n": "Journal des débats",
+"m": "Amsterdam",
+"x": "D'Amsterdam à Londres en avion. Le premier service aérien régulier entre l'Angleterre et la"
+},
+"1922-07-15|Strasbourg|Neuvième édition du Grand Prix de France à {X}. Le pilote it": {
+"a": "bpt6k244802p",
+"p": 3,
+"j": "1922-07-17",
+"n": "Le Temps",
+"m": "Nazzaro",
+"x": "C'est, ainsi que le Temps l'a annoncé hier, le vaillant Felice Nazzaro qui a gagné le Grand Prix. Ce pilote n'est pas un inconnu pour nous"
+},
+"1922-10-11|Constantinople|Les Français parviennent à faire signer l’armistice de Mouda": {
+"a": "bpt6k244891d",
+"p": 2,
+"j": "1922-10-13",
+"n": "Le Temps",
+"m": "Moudania",
+"x": "Le gouvernement grec a également chargé ses représentants à Moudania de s'efforcer d'obtenir"
+},
+"1922-12-17|Touggourt|Une caravane de cinq voitures équipée par André Citroën quit": {
+"a": "bpt6k2449580",
+"p": 5,
+"j": "1922-12-19",
+"n": "Le Temps",
+"m": "Citroën",
+"x": "Dix Français audacieux vont essayer de réussir, au cours de ce raid de Touggourt à Tombouctou"
+},
+"1928-10-30|Lahore|La Commission Simon arrive à {X}. Contestation menée par le ": {
+"a": "bpt6k2472366",
+"p": 1,
+"j": "1928-11-01",
+"n": "Le Temps",
+"m": "Lajpat",
+"x": "ont été blessées, dont l'agitateur nationaliste Lala Lajpat Rai"
+},
+"1933-12-08|Saragosse|La CNT déclenche une insurrection à {X}. Les combats sont me": {
+"a": "bpt6k249436c",
+"p": 1,
+"j": "1933-12-11",
+"n": "Le Temps",
+"m": "Saragosse",
+"x": "la confédération nationale du travail, laquelle groupe, on le sait, les éléments les plus avancés du syndicalisme"
+},
+"1936-06-02|Anvers|Début de la grève des dockers d'{X} qui se généralise en Bel": {
+"a": "bpt6k508431v",
+"p": 2,
+"j": "1936-06-05",
+"n": "Journal des débats",
+"m": "Anvers",
+"x": "La grève au port d'Anvers. On confirme que la grève est quasi générale dans le port"
+},
+"1936-06-06|Londres|Ouverture d'un second aéroport à {X}, l'aéroport de Gatwick.": {
+"a": "bpt6k5084340",
+"p": 4,
+"j": "1936-06-09",
+"n": "Journal des débats",
+"m": "Gatwick",
+"x": "samedi, lors de l'inauguration de l'aérodrome de Gatwick, près de Londres"
+},
+"1936-10-04|Londres|Une manifestation de la British Union of Fascists affronte d": {
+"a": "bpt6k262991n",
+"p": 3,
+"j": "1936-10-07",
+"n": "Le Temps",
+"m": "fasciste",
+"x": "Elle condamne le refus du gouvernement d'interdire le défilé fasciste, malgré les dangers trop évidents"
+},
+"1914-02-12|Le Caire|Le Français Marc Pourpe relie {X} et Suez.": {
+"a": "bpt6k241716d",
+"p": 5,
+"j": "1914-02-19",
+"n": "Le Temps",
+"m": "Pourpe",
+"x": "On câble de Suez que l'aviateur Marc Pourpe, sur son monoplan Morane-Saulnier, à moteur Gnome, est parti pour Port-Saïd par la voie des airs"
+},
+"1914-03-07|Durrës|Guillaume de Wied, prince d'Albanie, débarque à {X} pour pre": {
+"a": "bpt6k241735q",
+"p": 2,
+"j": "1914-03-10",
+"n": "Le Temps",
+"m": "Wied",
+"x": "le navire qui a attendu au large la flottille du prince de Wied pour l'escorter à Durazzo"
+},
+"1914-04-21|Veracruz|Intervention des États-Unis à {X}.": {
+"a": "bpt6k241779m",
+"p": 2,
+"j": "1914-04-23",
+"n": "Le Temps",
+"m": "Vera-Cruz",
+"x": "aurait déjà commencé à détruire le chemin de fer entre la Vera-Cruz et Mexico. Le gouvernement américain prend les mesures nécessaires pour occuper la ligne"
+},
+"1914-05-30|Indianapolis|L'épreuve des 500 miles d'{X} est pour la deuxième année con": {
+"a": "bpt6k241819v",
+"p": 5,
+"j": "1914-06-01",
+"n": "Le Temps",
+"m": "Indianapolis",
+"x": "Le grand-prix d'Indianapolis. Le grand-prix automobile d'Indianapolis a été disputé hier. Ce fut une course extrêmement"
+},
+"1917-04-27|Petrograd|La conférence des organisations bolcheviques de {X} adopte l": {
+"a": "bpt6k242895c",
+"p": 4,
+"j": "1917-04-30",
+"n": "Le Temps",
+"m": "Lénine",
+"x": "des ouvriers et soldats constatant l'agitation faite par Lénine et ses partisans tendant à désorganiser le pays"
+},
+"1875-05-07|Saint-Pétersbourg|Traité de {X}. Accord Japon-Russie sur l'île Sakhaline russe": {
+"a": "bpt6k459354n",
+"p": 1,
+"j": "1875-05-13",
+"n": "Journal des débats",
+"m": "Sakhaline",
+"x": "un traité en vertu duquel le Japon cède à la Russie l'île de Sakhaline, située à l'embouchure du fleuve Amour"
+},
+"1881-02-12|Pretoria|Les Boers défont l'armée britannique à la bataille de Rooihu": {
+"a": "bpt6k2282915",
+"p": 1,
+"j": "1881-02-16",
+"n": "Le Temps",
+"m": "Boers",
+"x": "La situation des Anglais est loin de s'améliorer. Les Boers s'avancent toujours plus loin dans le Natal"
+},
+"1894-07-23|Séoul|Les troupes japonaises investissent le palais royal de {X} e": {
+"a": "bpt6k234172p",
+"p": 1,
+"j": "1894-07-25",
+"n": "Le Temps",
+"m": "Corée",
+"x": "pour exiger l'évacuation immédiate de la Corée par les soldats du mikado"
+},
+"1895-01-29|Tver|En réponse à l’adresse des députés du zemstvo provincial de ": {
+"a": "bpt6k234370j",
+"p": 2,
+"j": "1895-01-31",
+"n": "Le Temps",
+"m": "zemstvos",
+"x": "par les délégués de la noblesse, des zemstvos, des municipalités des villes et par les représentants des populations"
+},
+"1897-08-16|Anvers|Départ depuis {X} (Belgique) de l’expédition antarctique bel": {
+"a": "bpt6k2353326",
+"p": 2,
+"j": "1897-08-18",
+"n": "Le Temps",
+"m": "Belgica",
+"x": "On nous écrit d'Anvers, le 16 août : le départ de la Belgica, le navire de l'expédition antarctique"
+},
+"1900-08-27|Béziers|Création aux Arènes de {X} de \"Prométhée\", tragédie lyrique ": {
+"a": "bpt6k236494m",
+"p": 4,
+"j": "1900-08-29",
+"n": "Le Temps",
+"m": "Prométhée",
+"x": "La première représentation de Prométhée, à Béziers, retardée dimanche par le mauvais temps, a eu lieu hier en présence de douze mille spectateurs"
+},
+"1900-09-19|Saint-Cloud|Démonstration de l'aérostat de Santos-Dumont à l'Aéro-Club d": {
+"a": "bpt6k2365179",
+"p": 2,
+"j": "1900-09-21",
+"n": "Le Temps",
+"m": "Santos-Dumont",
+"x": "afin d'assister aux expériences de M. Santos-Dumont. À quatre heures moins un quart, l'intrépide aéronaute sortait de son hangar"
 }
 }
