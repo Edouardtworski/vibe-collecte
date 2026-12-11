@@ -307,7 +307,7 @@
         ${ep.length ? `<p class="gk-k" style="margin-top:10px">UNE ÉPOQUE</p>${ep.map(i => ligne(i.id, esc(datesEp(i)), i.nom)).join('')}` : ''}`; }
       else z.innerHTML = `<button class="gk-ret" data-e="accueil">‹ Retour</button><h2 class="gk-t2">🎯 Par thème</h2>
         ${th.map(i => ligne(i.id, (EMO_THEME[i.id.slice(6)] || '🎯') + ' ' + esc(i.nom))).join('')}`;
-      z.querySelectorAll('[data-e]').forEach(b => b.onclick = () => { ecran = b.dataset.e; dessiner(); try { racine.scrollTop = 0; window.scrollTo(0, 0); } catch (e) {} });
+      z.querySelectorAll('[data-e]').forEach(b => b.onclick = () => { ecran = b.dataset.e; dessiner(); const pg = q('.gk-page'); if (pg) pg.scrollTop = 0; });
       z.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { choix.partie = b.dataset.v; garder(); volet(); });
       z.querySelectorAll('[data-id]').forEach(x => x.onclick = () => ouvrirDuel(x.dataset.id));
       const a = z.querySelector('[data-aide]'); if (a) a.onclick = () => regles(); };
