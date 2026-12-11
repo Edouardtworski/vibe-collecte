@@ -108,6 +108,19 @@
 .gk-logo{display:inline-block;font:700 1em/1 var(--texte);letter-spacing:-.02em;color:#fff;white-space:nowrap;padding-top:.3em}.gk-lg{width:.66em;height:.66em;vertical-align:-.04em;margin:0 .01em}.gk-li{position:relative;display:inline-block}.gk-li svg{position:absolute;left:50%;top:-.3em;width:.42em;height:.6em;transform:translateX(-50%)}.gk-base{font-family:Newsreader,Georgia,serif;font-style:italic;color:#C9D1E3;font-size:18px;margin:6px 0 0}
 .gk-gal{margin-top:5px;font-size:12.5px;line-height:1.4;color:#5a6378}.gk-gal b{color:#0B1220}.gk-gal button{border:0;background:rgba(11,18,32,.08);border-radius:999px;padding:3px 9px;font:700 11.5px var(--texte);margin-left:4px}
 .gk-page .gk-gal{color:#9AA6BF}.gk-page .gk-gal b{color:#fff}.gk-page .gk-gal button{background:rgba(255,255,255,.12);color:#fff}
+.gk-jour{display:block;width:100%;text-align:center;border:0;border-radius:20px;padding:18px;margin:16px 0 4px;background:var(--lime);color:#0B1220}
+.gk-jour b{display:block;font:800 20px/1.15 var(--texte)}.gk-jour small{display:block;margin-top:4px;font:600 13px var(--texte);opacity:.75}
+.gk-tu{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin-top:10px;padding:18px 16px;border-radius:20px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.06);color:#fff}
+.gk-tu em{font-style:normal;font-size:30px}.gk-tu b{display:block;font:800 19px/1.15 var(--texte)}.gk-tu small{display:block;margin-top:3px;font:600 13px var(--texte);color:#9AA6BF}
+.gk-tu i,.gk-li i{font-style:normal;margin-left:auto;color:#9AA6BF;font-size:20px}
+.gk-li{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin-top:8px;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.06);color:#fff}
+.gk-li b{font:800 17px/1.15 var(--texte);white-space:nowrap}.gk-li span{min-width:0;font:600 13px/1.25 var(--texte);color:#9AA6BF}
+.gk-ret{border:0;background:none;color:#9AA6BF;font:700 14px var(--texte);padding:8px 0}.gk-t2{font:800 24px/1.15 var(--texte);color:#fff;margin:4px 0 12px}
+.gk-une{display:block;margin:10px 2px 0;color:#C9D1E3;font:600 13px var(--texte)}
+.gk-vb{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-radius:16px;padding:14px;margin-top:8px;background:rgba(25,21,35,.07);color:inherit;font-weight:800;font-size:16px;font-family:inherit}
+.gk-vb small{display:block;font-weight:600;font-size:12.5px;opacity:.65;margin-top:2px}.gk-vb.lime{background:#D9F24B;color:#0B1220}.gk-vb:disabled{opacity:.35}
+.gk-vseg{display:flex;gap:6px;margin:10px 0 6px}.gk-vseg button{flex:1;border:1.5px solid rgba(25,21,35,.2);background:transparent;border-radius:12px;padding:10px;font-weight:700;font-size:14px;font-family:inherit;color:inherit}
+.gk-vseg button.on{background:#0B1220;color:#fff;border-color:#0B1220}.gk-vm{font-size:12.5px;opacity:.7;margin:8px 2px 0}.gk-vret{border:0;background:none;color:inherit;opacity:.6;font-weight:700;font-size:14px;font-family:inherit;padding:0 0 8px}
 .gk-aide{border:0;background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:7px 12px;font:700 12.5px var(--texte);margin-left:auto}`;
 
   let racine, P, map, ml, etat, minuteur, sondage, mPose, mVrai, mAdv, duel, opts = {};
@@ -247,36 +260,15 @@
 
   async function accueil() {
     duel = null;
-    // 11/12 (remarque d'Eddy : « le 1v1 n'est pas une catégorie à part ») : on choisit d'abord la partie (actu, ce jour-là, une
-    // année, une époque, un thème), puis comment la jouer : solo, 1 contre 1 en direct ou en différé (ami, ligue, hasard, robot)
+    // 11/12, 13 h (décision d'Eddy après maquette, « solution A » : l'accueil était trop fourni) : un écran = une question.
+    // Accueil = partie du jour + 3 tuiles (actu, histoire, thèmes) ; une tuile ouvre sa liste ; une partie touchée ouvre un volet
+    // « Comment veux-tu jouer ? » : solo, défier un ami (direct / différé, puis lien, ligue, hasard), contre le Robot.
     const n0 = new Date(), mj = String(n0.getMonth() + 1).padStart(2, '0') + '-' + String(n0.getDate()).padStart(2, '0');
     const jl = (n0.getDate() === 1 ? '1er' : n0.getDate()) + ' ' + MOIS[n0.getMonth()];
     const CJ = {id: 'jour-' + mj, nom: 'Ce jour-là · ' + jl, groupe: 'jour'};
-    if (!['solo', 'direct', 'differe'].includes(choix.comment)) choix.comment = 'solo';
-    if (!choix.partie) choix.partie = 'jour';
-    let reserve = null, actu = null, cjl = null, ix = [];
-    page(entete('ESSAI') + `<div style="font-size:42px;margin-top:10px">${LOGO}</div><p class="gk-base" style="margin-bottom:10px">L’actu a une adresse.</p>
-      <div style="display:flex;align-items:center;gap:10px"><p style="color:#9AA6BF;margin:0">Un titre, un lieu caché : pose ton épingle sur la carte.</p><button class="gk-aide" data-aide>❓ Règles</button></div>
-      <div class="gk-h" data-parties><p class="gk-k">1 · CHOISIS TA PARTIE</p><h2>Actu, histoire ou thème</h2>
-        <p class="gk-k" style="margin-top:12px">L'ACTU</p>
-        <div class="gk-rang">${Object.entries(PERIODES).map(([k, v]) => `<button data-v="${k}"><b style="font-size:17px">${v}</b><small data-n="${k}">…</small></button>`).join('')}</div>
-        <div data-z="cj" hidden><p class="gk-k">CE JOUR-LÀ</p>
-          <div class="gk-rang"><button data-v="cejour"><b style="font-size:17px">Un ${esc(jl)}</b><span>dans l'histoire</span><small data-n="cejour"></small></button>
-          <a data-cj-une target="_blank" rel="noopener" style="text-decoration:none;color:inherit" hidden><button type="button" style="pointer-events:none"><b style="font-size:17px">🗞️ Il y a 100 ans</b><span>la une du Petit Parisien</span><small>Gallica ↗</small></button></a></div></div>
-        <div data-z="annee" hidden><p class="gk-k">UNE ANNÉE</p><div class="gk-rang" data-ans></div></div>
-        <div data-z="histoire" hidden><p class="gk-k">L'HISTOIRE</p><div class="gk-rang" data-epq></div></div>
-        <div data-z="theme" hidden><p class="gk-k">PAR THÈME</p><div class="gk-rang" data-thm></div></div></div>
-      <div class="gk-h"><p class="gk-k">2 · COMMENT ?</p><h2 data-quoi></h2>
-        <div class="gk-seg" data-comment style="margin-top:12px"><button data-v="solo">👤 Solo</button><button data-v="direct">⚡ Duel en direct</button><button data-v="differe">🕐 Duel en différé</button></div>
-        <p data-regle style="margin-top:12px;font-size:12.5px"></p>
-        <button class="gk-b lime" style="width:100%;margin-top:6px" data-jouer>Jouer</button>
-        <div class="gk-choix" data-advs hidden>
-          <button class="gk-b" data-lien>🔗<span>Défier un ami par lien<small>WhatsApp, SMS… il joue même sans compte STRILLO, après inscription</small></span></button>
-          <button class="gk-b" data-amis>👥<span>Un membre de mes ligues<small>Il reçoit une notification</small></span></button>
-          <button class="gk-b" data-hasard>🎲<span>Adversaire au hasard<small>Un joueur qui cherche aussi, sinon le 🤖 Robot</small></span></button>
-          <button class="gk-b" data-robot>🤖<span>Contre le Robot<small>Tout de suite, pour tester</small></span></button>
-        </div></div>
-      <p class="gk-k">MES DUELS</p><div class="gk-h" style="margin-top:6px" data-liste><p>Chargement…</p></div>`);
+    if (!['direct', 'differe'].includes(choix.comment)) choix.comment = 'direct';
+    let reserve = null, actu = null, cjl = null, ix = [], ecran = 'accueil', duels = null, fv = null, etapeV = 'debut';
+    page(entete('ESSAI') + `<div style="font-size:42px;margin-top:10px">${LOGO}</div><p class="gk-base" style="margin-bottom:10px">L’actu a une adresse.</p><div data-zone></div>`);
     const entree = () => ix.find(i => i.id === choix.partie);
     const nomPartie = () => PERIODES[choix.partie] ? 'L’actu · ' + PERIODES[choix.partie] : choix.partie === 'cejour' ? CJ.nom
       : (() => { const i = entree(); return i ? (i.groupe === 'histoire' ? datesEp(i) + ' · ' + i.nom : i.nom) : ''; })();
@@ -293,56 +285,68 @@
       if (PERIODES[p]) return (reserve[p] || 0) >= 12;
       if (p === 'cejour') return (reserve.cejour || 0) >= 5;
       return ((reserve.epoques || {})[p] || 0) >= 12; };
-    const maj = () => {
-      if (!q('[data-parties]')) return;
-      racine.querySelectorAll('[data-parties] [data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === choix.partie));
-      racine.querySelectorAll('[data-comment] button').forEach(b => b.classList.toggle('on', b.dataset.v === choix.comment));
-      const solo_ = choix.comment === 'solo', ok = solo_ ? soloOk() : duelOk(), f = lire();
-      q('[data-quoi]').textContent = nomPartie() || 'Choisis une partie';
-      q('[data-jouer]').hidden = !solo_; q('[data-advs]').hidden = solo_;
-      q('[data-jouer]').disabled = !ok;
-      q('[data-jouer]').textContent = choix.partie === 'jour' && f && f.fini ? 'Voir mon bilan' : 'Jouer en solo · 5 lieux';
-      racine.querySelectorAll('[data-advs] button').forEach(b => b.disabled = !ok);
-      q('[data-regle]').textContent = !ok ? (solo_ ? 'Cette partie se prépare : choisis-en une autre pour l’instant.' : 'Pas encore assez de lieux pour un duel sur cette partie : choisis-en une autre, ou joue-la en solo.')
-        : solo_ ? (choix.partie === 'jour' ? (f && f.fini ? `Partie du jour faite : ${fmt(f.resultats.reduce((s, r) => s + r.pts, 0))} pts sur ${fmt(maxSolo())}.` : 'Partie du jour : les mêmes titres pour tout le monde. 60 s par titre.')
-            : '5 lieux à placer, 60 s chacun. Après chaque réponse : de quoi lire.')
-        : choix.comment === 'direct' ? 'En direct : vous jouez en même temps, 60 s par titre, 15 s pour l’autre dès que le premier a répondu. 6 000 points de vie chacun, le plus loin perd l’écart de points (12 titres au plus, dégâts multipliés à partir du 4e).'
-        : 'En différé : 5 titres, chacun joue quand il veut (60 s par titre). 6 000 points de vie chacun ; le résultat tombe quand vous avez joué tous les deux.'; };
     const garder = () => { try { localStorage.setItem('strillo-geo-choix', JSON.stringify(choix)); } catch (e) {} };
-    const brancher = () => racine.querySelectorAll('[data-parties] [data-v]').forEach(b => b.onclick = () => { choix.partie = b.dataset.v; garder(); maj(); });
-    racine.querySelectorAll('[data-comment] button').forEach(b => b.onclick = () => { choix.comment = b.dataset.v; garder(); maj(); });
-    brancher(); maj();
-    q('[data-aide]').onclick = () => regles();
-    const duelPret = () => { choix.mode = choix.comment; choix.periode = perDuel(); };
-    q('[data-lien]').onclick = () => { duelPret(); creer(); };
-    q('[data-amis]').onclick = () => { duelPret(); amis(); };
-    q('[data-hasard]').onclick = async () => { duelPret(); try { const r = await rpc('geo_hasard', {p_mode: choix.mode, p_periode: choix.periode}); ouvrirDuel(r.id); } catch (e) { dire2(e.message); } };
-    q('[data-robot]').onclick = async () => { duelPret(); try { const r = await rpc('geo_robot', {p_mode: choix.mode, p_periode: choix.periode}); ouvrirDuel(r.id); } catch (e) { dire2(e.message); } };
-    q('[data-jouer]').onclick = () => { const p = choix.partie, f = lire();
-      if (p === 'jour') return f && f.fini ? bilan(f.resultats) : solo();
-      if (PERIODES[p]) return voyage({id: 'actu-' + p, nom: 'L’actu · ' + PERIODES[p], groupe: 'actu'}, listeActu(p));
-      if (p === 'cejour') return voyage(CJ);
-      const i = entree(); if (i) voyage(i); };
-    // réserve du serveur (duels) : nombre de lieux par période
-    rpc('geo_reserve').then(r => { reserve = r; Object.keys(PERIODES).forEach(k => { const e = q(`[data-n="${k}"]`); if (e) e.textContent = fmt(r[k] || 0) + ' lieux'; }); maj(); }).catch(() => {});
-    // années, époques et thèmes (fichiers histoire/*.json publiés avec la page)
-    fetch('histoire/index.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.json()).then(x => {
-      IX = x || []; ix = IX.filter(i => i.n >= 12); if (!q('[data-parties]')) return;
-      const bouton = i => `<button data-v="${esc(i.id)}"><b>${esc(datesEp(i))}</b>${i.groupe === 'annee' ? '' : `<span>${esc(i.nom)}</span>`}<small>${fmt(i.n)} lieux</small></button>`;
+    const ligne = (v, t, s) => `<button class="gk-li" data-v="${esc(v)}"><b>${t}</b>${s ? `<span>${esc(s)}</span>` : ''}<i>›</i></button>`;
+    const listeDuels = () => !duels || !duels.length ? '' : `<p class="gk-k" style="margin-top:22px">MES DUELS</p><div class="gk-h" style="margin-top:6px">${duels.map(d => { const [t, c] = etiquette(d);
+      return `<div class="gk-d" data-id="${d.id}"><span>${d.mode === 'direct' ? '⚡' : '🕐'}</span><span><b>${esc(d.adv || (d.hasard ? 'Au hasard' : 'Ami invité'))}</b><br><small style="color:#9AA6BF">${esc(nomPer(d.periode))} · ${new Date(d.cree_le).toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'})}</small></span><span class="e ${c}">${t}</span></div>`; }).join('')}</div>`;
+    const dessiner = () => { const z = q('[data-zone]'); if (!z) return;
       const an = ix.filter(i => i.groupe === 'annee'), ep = ix.filter(i => i.groupe === 'histoire').sort((a, b) => b.debut - a.debut), th = ix.filter(i => i.groupe === 'theme');
-      if (an.length) { q('[data-z="annee"]').hidden = false; q('[data-ans]').innerHTML = an.map(bouton).join(''); }
-      if (ep.length) { q('[data-z="histoire"]').hidden = false; q('[data-epq]').innerHTML = ep.map(bouton).join(''); }
-      if (th.length) { q('[data-z="theme"]').hidden = false;
-        q('[data-thm]').innerHTML = th.map(i => `<button data-v="${esc(i.id)}"><b>${EMO_THEME[i.id.slice(6)] || '🎯'}</b><span>${esc(i.nom)}</span><small>${fmt(i.n)} lieux</small></button>`).join(''); }
-      brancher(); maj(); }).catch(() => {});
-    // « Ce jour-là » : 5 événements d'histoire survenus le même jour ; et la une d'un quotidien d'il y a 100 ans (simple lien)
-    fetch(`histoire/${CJ.id}.json`).then(r => r.ok ? r.json() : []).then(l => { cjl = l || []; if (!q('[data-parties]') || cjl.length < 3) return;
-      q('[data-z="cj"]').hidden = false;
-      let fait = null; try { fait = JSON.parse(localStorage.getItem('strillo-geo-cj') || 'null'); } catch (e) {}
-      q('[data-n="cejour"]').textContent = fait && fait.j === n0.getFullYear() + '-' + mj ? `fait : ${fmt(fait.pts)} pts` : `${cjl.length} événements`;
-      const a = q('[data-cj-une]'), y = n0.getFullYear() - 100;
-      if (y <= 1943) { a.hidden = false; a.href = `https://gallica.bnf.fr/ark:/12148/cb34419111x/date${y}${mj.replace('-', '')}`; }
-      maj(); }).catch(() => {});
+      const f = lire(), fait = f && f.fini;
+      if (ecran === 'accueil') z.innerHTML = `<div style="display:flex;align-items:center;gap:10px"><p style="color:#9AA6BF;margin:0">Un titre, un lieu caché : pose ton épingle sur la carte.</p><button class="gk-aide" data-aide>❓ Règles</button></div>
+        <button class="gk-jour" data-v="jour"><b>${fait ? 'Partie du jour faite ✓' : 'Jouer la partie du jour'}</b><small>${fait ? `${fmt(f.resultats.reduce((s, r) => s + r.pts, 0))} pts sur ${fmt(maxSolo())} · voir mon bilan ou défier un ami` : '5 lieux · les titres d’aujourd’hui'}</small></button>
+        <button class="gk-tu" data-e="actu"><em>📰</em><span><b>L’actu</b><small>La semaine, le mois, l’année</small></span><i>›</i></button>
+        <button class="gk-tu" data-e="histoire"><em>🏛️</em><span><b>L’histoire</b><small>Ce jour-là, une année, une époque</small></span><i>›</i></button>
+        ${th.length ? `<button class="gk-tu" data-e="themes"><em>🎯</em><span><b>Par thème</b><small>Naissances, anciens noms, sport…</small></span><i>›</i></button>` : ''}
+        ${listeDuels()}`;
+      else if (ecran === 'actu') z.innerHTML = `<button class="gk-ret" data-e="accueil">‹ Retour</button><h2 class="gk-t2">📰 L’actu</h2>
+        ${ligne('jour', 'Aujourd’hui', 'les titres du jour')}${ligne('semaine', 'La semaine', '7 derniers jours')}${ligne('mois', 'Le mois', '30 derniers jours')}${ligne('annee', 'L’année', 'depuis un an')}`;
+      else if (ecran === 'histoire') { const y = n0.getFullYear() - 100;
+        z.innerHTML = `<button class="gk-ret" data-e="accueil">‹ Retour</button><h2 class="gk-t2">🏛️ L’histoire</h2>
+        ${cjl && cjl.length >= 3 ? ligne('cejour', 'Un ' + esc(jl), 'dans l’histoire') + (y <= 1943 ? `<a class="gk-une" target="_blank" rel="noopener" href="https://gallica.bnf.fr/ark:/12148/cb34419111x/date${y}${mj.replace('-', '')}">🗞️ Lire la une du Petit Parisien d’il y a 100 ans ↗</a>` : '') : ''}
+        ${an.length ? `<p class="gk-k" style="margin-top:18px">UNE ANNÉE</p><div class="gk-rang">${an.map(i => `<button data-v="${esc(i.id)}"><b>${esc(datesEp(i))}</b></button>`).join('')}</div>` : ''}
+        ${ep.length ? `<p class="gk-k" style="margin-top:10px">UNE ÉPOQUE</p>${ep.map(i => ligne(i.id, esc(datesEp(i)), i.nom)).join('')}` : ''}`; }
+      else z.innerHTML = `<button class="gk-ret" data-e="accueil">‹ Retour</button><h2 class="gk-t2">🎯 Par thème</h2>
+        ${th.map(i => ligne(i.id, (EMO_THEME[i.id.slice(6)] || '🎯') + ' ' + esc(i.nom))).join('')}`;
+      z.querySelectorAll('[data-e]').forEach(b => b.onclick = () => { ecran = b.dataset.e; dessiner(); try { racine.scrollTop = 0; window.scrollTo(0, 0); } catch (e) {} });
+      z.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { choix.partie = b.dataset.v; garder(); volet(); });
+      z.querySelectorAll('[data-id]').forEach(x => x.onclick = () => ouvrirDuel(x.dataset.id));
+      const a = z.querySelector('[data-aide]'); if (a) a.onclick = () => regles(); };
+    // volet « Comment veux-tu jouer ? »
+    const fermer = () => { if (fv) fv.remove(); fv = null; };
+    const duelPret = () => { choix.mode = choix.comment; choix.periode = perDuel(); garder(); };
+    const remplir = () => { if (!fv || !fv.isConnected) return; const c = fv.querySelector('[data-c]'), p = choix.partie, f = lire(), so = soloOk(), du = duelOk();
+      if (etapeV === 'debut') { c.innerHTML = `<div class="s">COMMENT VEUX-TU JOUER ?</div><h4>${esc(nomPartie())}</h4>
+          <button class="gk-vb lime" data-solo ${so ? '' : 'disabled'}>👤<span>${p === 'jour' && f && f.fini ? 'Voir mon bilan' : 'Solo'}<small>${p === 'jour' ? 'Les mêmes titres pour tout le monde' : '5 lieux, 60 s chacun, de quoi lire après chaque réponse'}</small></span></button>
+          <button class="gk-vb" data-ami ${du ? '' : 'disabled'}>⚔️<span>Défier un ami<small>En direct ou en différé</small></span></button>
+          <button class="gk-vb" data-robot ${du ? '' : 'disabled'}>🤖<span>Contre le Robot<small>Tout de suite, pour tester</small></span></button>
+          ${!so ? '<p class="gk-vm">Cette partie se prépare : le solo n’est pas encore prêt.</p>' : ''}${!du ? `<p class="gk-vm">${reserve ? 'Pas encore assez de lieux pour un duel sur cette partie.' : 'Chargement des duels…'}</p>` : ''}`;
+        c.querySelector('[data-solo]').onclick = () => { fermer();
+          if (p === 'jour') return f && f.fini ? bilan(f.resultats) : solo();
+          if (PERIODES[p]) return voyage({id: 'actu-' + p, nom: 'L’actu · ' + PERIODES[p], groupe: 'actu'}, listeActu(p));
+          if (p === 'cejour') return voyage(CJ);
+          const i = entree(); if (i) voyage(i); };
+        c.querySelector('[data-ami]').onclick = () => { etapeV = 'ami'; remplir(); };
+        c.querySelector('[data-robot]').onclick = async () => { choix.comment = 'direct'; duelPret(); fermer(); try { const r = await rpc('geo_robot', {p_mode: choix.mode, p_periode: choix.periode}); ouvrirDuel(r.id); } catch (e) { dire2(e.message); } };
+      } else { c.innerHTML = `<button class="gk-vret" data-ret>‹ Retour</button><div class="s">${esc(nomPartie())}</div><h4>Défier un ami</h4>
+          <div class="gk-vseg"><button data-m="direct" class="${choix.comment === 'direct' ? 'on' : ''}">⚡ En direct</button><button data-m="differe" class="${choix.comment === 'differe' ? 'on' : ''}">🕐 En différé</button></div>
+          <p class="gk-vm">${choix.comment === 'direct' ? 'Vous jouez en même temps, 60 s par titre. 6 000 points de vie chacun, le plus loin perd l’écart de points.' : '5 titres, chacun joue quand il veut. Le résultat tombe quand vous avez joué tous les deux.'}</p>
+          <button class="gk-vb" data-lien>🔗<span>Envoyer un lien<small>WhatsApp, SMS… il joue après inscription</small></span></button>
+          <button class="gk-vb" data-amis>👥<span>Un membre de mes ligues<small>Il reçoit une notification</small></span></button>
+          <button class="gk-vb" data-hasard>🎲<span>Adversaire au hasard<small>Un joueur qui cherche aussi, sinon le 🤖 Robot</small></span></button>`;
+        c.querySelector('[data-ret]').onclick = () => { etapeV = 'debut'; remplir(); };
+        c.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { choix.comment = b.dataset.m; garder(); remplir(); });
+        c.querySelector('[data-lien]').onclick = () => { duelPret(); fermer(); creer(); };
+        c.querySelector('[data-amis]').onclick = () => { duelPret(); fermer(); amis(); };
+        c.querySelector('[data-hasard]').onclick = async () => { duelPret(); fermer(); try { const r = await rpc('geo_hasard', {p_mode: choix.mode, p_periode: choix.periode}); ouvrirDuel(r.id); } catch (e) { dire2(e.message); } }; } };
+    const volet = () => { fermer(); etapeV = 'debut'; fv = feuille('<div data-c></div>'); remplir(); };
+    const maj = () => { dessiner(); remplir(); };
+    dessiner();
+    // réserve du serveur (duels) : nombre de lieux par période
+    rpc('geo_reserve').then(r => { reserve = r; maj(); }).catch(() => {});
+    // années, époques et thèmes (fichiers histoire/*.json publiés avec la page)
+    fetch('histoire/index.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.json()).then(x => { IX = x || []; ix = IX.filter(i => i.n >= 12); maj(); }).catch(() => {});
+    // « Ce jour-là » : 5 événements d'histoire survenus le même jour
+    fetch(`histoire/${CJ.id}.json`).then(r => r.ok ? r.json() : []).then(l => { cjl = l || []; maj(); }).catch(() => {});
     // l'actu en solo (semaine, mois, année) : titres de la réserve publiés en fichier
     fetch('geo-actu.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : []).then(l => { actu = l || []; maj(); }).catch(() => {});
     // partie du jour
@@ -350,11 +354,7 @@
     if (P) P.mystere = null;   // 6/12 : lieu mystère retiré (décision d'Eddy : « il faut deviner un lieu, c'est tout »)
     maj();
     // mes duels
-    try { const l = await rpc('geo_mes_duels'); const z = q('[data-liste]'); if (!z) return;
-      z.innerHTML = l.length ? l.map(d => { const [t, c] = etiquette(d);
-        return `<div class="gk-d" data-id="${d.id}"><span>${d.mode === 'direct' ? '⚡' : '🕐'}</span><span><b>${esc(d.adv || (d.hasard ? 'Au hasard' : 'Ami invité'))}</b><br><small style="color:#9AA6BF">${esc(nomPer(d.periode))} · ${new Date(d.cree_le).toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'})}</small></span><span class="e ${c}">${t}</span></div>`; }).join('')
-        : '<p>Aucun duel pour l’instant.</p>';
-      z.querySelectorAll('[data-id]').forEach(x => x.onclick = () => ouvrirDuel(x.dataset.id)); } catch (e) {}
+    try { duels = await rpc('geo_mes_duels'); maj(); } catch (e) {}
   }
   function etiquette(d) {
     if (d.statut === 'fini') return d.gagnant === 'moi' ? ['🏆 Gagné', 'g'] : d.gagnant === 'adv' ? ['Perdu', 'p'] : ['Égalité', ''];
