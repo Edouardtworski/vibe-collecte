@@ -1125,7 +1125,7 @@ body.sans-chat .z-chat-c,body.sans-chat .cote-g{display:none!important}
     <div style="flex:1 1 auto;min-height:20px"></div>
     <div style="display:flex;flex-direction:column;gap:10px;padding:14px 0 26px">
       <button type="button" class="btn lime" id="c-partager"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6"/></svg>Partager mon coup</button>
-      <a href="#marche" class="btn contour">Retour au marché</a>
+      <a href="#marche" class="btn contour" id="c-retour">Retour au marché</a>
     </div>
   </section>
 
@@ -1490,6 +1490,7 @@ const monnaie = t => String(t ?? '').replace(/(\d) pts\b/g, '$1 Ⓢ').replace(/\
 function dire(t) { t = monnaie(t); const m = $('toast'); m.textContent = t; m.hidden = false; clearTimeout(dire.t); dire.t = setTimeout(() => m.hidden = true, 4000); }
 
 // ───── Navigation (une page, plusieurs écrans) ─────
+let ordreOrigine = null;
 function ecranCourant() { return location.hash.slice(1) || 'marche'; }
 function aller(e) { if (location.hash.slice(1) === e) afficher(); else location.hash = e; }
 window.addEventListener('hashchange', () => afficher());
@@ -1503,11 +1504,15 @@ function afficher() {
   if (moi && e === 'confirm' && !derniere) e = 'marche';
   if (moi && e === 'connexion') e = 'marche';
   if (moi && e === 'chat' && liguesOk()) e = 'marche';   // 5/12 : plus de chat général
+  // 11/12 (remarque d'Eddy) : un ordre lancé depuis le Portefeuille ramène au Portefeuille, pas au Marché
+  if (e === 'ordre' && afficher.dernier && !['ordre', 'confirm'].includes(afficher.dernier)) ordreOrigine = afficher.dernier;
+  const dePorte = ordreOrigine === 'portefeuille' && (e === 'ordre' || e === 'confirm');
+  if (e === 'confirm') { const cr = $('c-retour'); cr.href = dePorte ? '#portefeuille' : '#marche'; cr.textContent = dePorte ? 'Retour au portefeuille' : 'Retour au marché'; }
   document.querySelectorAll('.ecran').forEach(s => s.hidden = s.id !== 'e-' + e);
   document.body.classList.toggle('sombre', ECRANS_SOMBRES.includes(e));
   const nav = !!moi && ECRANS_NAV.includes(e);
   $('nav').hidden = !nav; document.body.classList.toggle('sans-nav', !nav);
-  const onglet = e === 'recherche' || e === 'titre' || e === 'ordre' || e === 'confirm' ? 'marche' : e === 'joueur' || e === 'lg' ? 'ligue' : e === 'calcul' || e === 'admin' ? 'compte' : e;
+  const onglet = dePorte ? 'portefeuille' : e === 'recherche' || e === 'titre' || e === 'ordre' || e === 'confirm' ? 'marche' : e === 'joueur' || e === 'lg' ? 'ligue' : e === 'calcul' || e === 'admin' ? 'compte' : e;
   document.querySelectorAll('nav.onglets a').forEach(a => a.setAttribute('aria-current', a.dataset.o === onglet ? 'page' : 'false'));
   $('bande').hidden = !moi; $('majb').hidden = !moi || e === 'marche';   // Marché : petit compte à rebours à côté du logo (2/12)
   if (moi) requestAnimationFrame(ajusterBande);   // 10/12 : cet appel était resté dans le commentaire → vitesse jamais réglée si le bandeau était caché au chargement
