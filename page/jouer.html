@@ -1648,12 +1648,13 @@ function restaurerInstantane() {
   afficher(); mesurer('perf_ouv', 'photo'); return true;
 }
 // ───── 5/12 : temps réels mesurés chez les joueurs (écran Admin → « Vitesse chez les joueurs ») ─────
-const mesures = {};
+const mesures = {}; let debutSession = 0;
 function mesurer(type, extra, ms) {
   if (mesures[type] && !ms) return; mesures[type] = true;
   const v = Math.round(ms ?? performance.now());   // depuis le début du chargement de la page
   const net = navigator.connection?.effectiveType || '';   // 10/12 : cette ligne était restée dans le commentaire au-dessus (net inconnu → mesure jamais envoyée)
-  if (type === 'perf_maj' && !mesures.perf_ouv) mesurer('perf_ouv', 'reseau');
+  // 11/12 : après une connexion ou une inscription faite pendant la visite, on compte depuis la connexion (sinon le temps passé à taper le mot de passe était compté)
+  if (type === 'perf_maj' && !mesures.perf_ouv) { if (debutSession > 1500) mesurer('perf_ouv', 'connexion', performance.now() - debutSession); else mesurer('perf_ouv', 'reseau'); }
   try { sb.rpc('noter', {p_type: type, p_titre: [v, extra || '', net].join('|')}).then(() => {}, () => {}); } catch (e) {}
 }
 
@@ -3959,7 +3960,8 @@ async function vAdminPerf() {
   const z = $('ad-perf'), r = await sb.rpc('admin_perf');
   if (r.error) { z.innerHTML = `<div class="vide">${esc(r.error.message)}</div>`; return; }
   const NOMS = {perf_ouv_photo: ['📱 Ouverture de l\'appli', 'le jeu s\'affiche grâce à la copie gardée dans le téléphone'],
-                perf_ouv_reseau: ['🌐 Ouverture sans copie', 'première visite, ou copie trop vieille'],
+                perf_ouv_reseau: ['🌐 Ouverture sans copie', 'joueur déjà connecté, mais copie absente ou trop vieille'],
+                perf_ouv_connexion: ['🔑 Juste après la connexion', 'entre la connexion (ou l\'inscription) et l\'affichage du jeu'],
                 perf_maj: ['🔄 Cours et portefeuille à jour', 'le temps de les recevoir du serveur'], perf_courbe: ['📈 Courbe d\'un mot', 'quand on ouvre la fiche d\'un mot']};
   // 11/12 (remarque d'Eddy : « ces stats de vitesse, c'est pas clair ») : une carte par mesure, tout en secondes, mots simples
   const s = ms => ms == null ? '—' : ms < 100 ? 'moins de 0,1 s' : (ms / 1000).toLocaleString('fr-FR', {maximumFractionDigits: 1}) + ' s';
@@ -4521,7 +4523,7 @@ else {
     if (session) {
       if (moi?.id === session.user.id) return;
       if (retourGeo()) { try { localStorage.removeItem('strillo-retour'); } catch (e) {} return location.replace('geokiosk.html'); }   // connexion demandée par GeoKiosk
-      clearInterval(minuteur); moi = {id: session.user.id};
+      clearInterval(minuteur); moi = {id: session.user.id}; if (!debutSession) debutSession = performance.now();
       try { restaurerInstantane(); } catch (e) {}
       charger(); minuteur = setInterval(() => { if (!document.hidden) charger(); }, 120000);   // 1/12 : 2 min (au lieu de 1), rien si l'appli est en arrière-plan
     } else { clearInterval(minuteur); if (moi?.id) try { localStorage.removeItem(CLE_PHOTO(moi.id)); } catch (e) {} moi = null; cotes = []; modeAuth(false); afficher(); if (!accVu() && !retourGeo()) montrerAccueil(); }
