@@ -239,11 +239,20 @@ def verifier(sb):
     from etude_rss import items
     depuis = iso(datetime.now(timezone.utc) - timedelta(days=7))
     vieux = iso(datetime.now(timezone.utc) - timedelta(hours=24))
-    mots = sb.appel("GET", "/rest/v1/titres?select=titre,expressions,motif&statut=eq.attente&cree_par=not.is.null"
-                           f"&cree_le=gt.{depuis}&or=(verif_google.is.null,verif_google.lt.{vieux})&limit=20") or []
+    # 11/12 (cas CAMERON DIAZ, décision d'Eddy « sans rien ralentir ») : aussi les mots ajoutés automatiquement (auto),
+    # 5 au plus par passage ; même lecture unique de 20 lignes de `titres`, Google lu par la machine GitHub.
+    mots = sb.appel("GET", "/rest/v1/titres?select=titre,expressions,motif,cree_par,auto&statut=eq.attente"
+                           f"&cree_le=gt.{depuis}&and=(or(cree_par.not.is.null,auto.is.true),"
+                           f"or(verif_google.is.null,verif_google.lt.{vieux}))&limit=20") or []
+    autos = 0
     for m in mots:
         if not (m.get("motif") or "").startswith(("Aucun article", "Personne privée", "Google")):
             continue
+        auto = not m.get("cree_par")
+        if auto:
+            if autos >= 5:
+                continue
+            autos += 1
         ex = [e for e in m["expressions"] if e.strip()]
         try:
             its = items(lire(GOOGLE.format(q=urllib.parse.quote(ex[0].strip()))))
@@ -256,7 +265,8 @@ def verifier(sb):
             if any(e in nt for e in ex):
                 bons.append((nt, site))
         sites = {s for _, s in bons}
-        drame = sum(1 for nt, _ in bons if any(d in " " + nt + " " for d in DRAME_JUSTICE)) / len(bons) if bons else 0
+        mots_drame = DRAME_AUTO if auto else DRAME_JUSTICE      # ajout automatique : liste plus large (justice, terrorisme)
+        drame = sum(1 for nt, _ in bons if any(d in " " + nt + " " for d in mots_drame)) / len(bons) if bons else 0
         maintenant = datetime.now(timezone.utc).isoformat()
         filtre = "/rest/v1/titres?titre=eq." + urllib.parse.quote(m["titre"])
         if len(bons) >= 5 and len(sites) >= 3 and drame < 0.25:
