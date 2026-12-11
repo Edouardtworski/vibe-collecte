@@ -255,7 +255,8 @@ def main():
         TITRES_LG = {"lg_carte": "🎯 Bonus joué contre toi", "lg_arrivee": "👋 Nouveau dans ta ligue",
                      "lg_mois": "🏆 Résultat du mois", "lg_recap": "📋 Récap de la semaine",
                      "lg_debut": "🏁 C'est parti", "lg_rappel": "⏰ Plus que 2 h", "lg_fin": "🏆 Ligue terminée",
-                     "lg_relance": "🔁 Ta ligue repart", "lg_auto": "⏱ Ordre programmé"}
+                     "lg_relance": "🔁 Ta ligue repart", "lg_auto": "⏱ Ordre programmé",
+                     "lg_mention": "💬 On te parle", "lg_chat": "💬 Nouveau message"}   # ligue_mentions.sql (11/12)
         lg = sb.appel("GET", "/rest/v1/notifications?select=id,joueur,titre,texte,type&type=in.(" + ",".join(TITRES_LG) + ")&limit=500") or []
         for n in lg:
             messages.append((n["joueur"], n["titre"], TITRES_LG[n["type"]] + " · " + (n["titre"] or ""), n["texte"],
