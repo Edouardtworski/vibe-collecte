@@ -4,13 +4,27 @@
 // Seulement services/Issues (numéros d'une année) et services/ContentSearch (recherche dans un numéro) : jamais refusés.
 // Résultats dans window.G3 et dans la mémoire du navigateur (strillo-gallica3) : la recherche reprend où elle s'est arrêtée.
 // Rien n'est lu ni écrit dans la base du jeu. Les réponses sont ensuite relues à la main → scripts/gallica_trouves.json.
-(() => {
-  const CLE = 'strillo-gallica3';
+// Deux passes : gallica(1) = G3 (journaux principaux, 1814-1944) ; gallica(2) = G4 (autres journaux, 1789-1955,
+// événements restés sans réponse ; attend la fin de G3). Décision d'Eddy du 11/12 : « no limit » en dates et en journaux.
+const gallica = passe => {
+  const CLE = passe === 2 ? 'strillo-gallica4' : 'strillo-gallica3';
   const J = {pp: ['cb34419111x', 'Le Petit Parisien'], temps: ['cb34431794k', 'Le Temps'], debats: ['cb39294634r', 'Journal des débats'],
              matin: ['cb328123058', 'Le Matin'], siecle: ['cb32868136g', 'Le Siècle'], constit: ['cb32747578p', 'Le Constitutionnel']};
-  const journaux = d => d >= '1942-12' ? ['pp', 'matin'] : d >= '1876-06' ? ['pp', 'temps'] : d >= '1861-05' ? ['temps', 'debats']
+  Object.assign(J, {moniteur: ['cb34452336z', 'Le Moniteur universel', 1789, 1901], presse: ['cb34448033b', 'La Presse', 1836, 1955],
+    pj: ['cb32895690j', 'Le Petit Journal', 1863, 1944], figaro: ['cb34355551z', 'Le Figaro', 1866, 1955],
+    gaulois: ['cb32779904b', 'Le Gaulois', 1868, 1929], croix: ['cb343631418', 'La Croix', 1880, 1955],
+    journal: ['cb34473289x', 'Le Journal', 1892, 1944], huma: ['cb327877302', "L'Humanité", 1904, 1955],
+    echo: ['cb34429768r', "L'Écho de Paris", 1884, 1938], parissoir: ['cb34519208g', 'Paris-soir', 1923, 1944],
+    ouest: ['cb32830550k', "L'Ouest-Éclair", 1899, 1944]});
+  const journaux1 = d => d >= '1942-12' ? ['pp', 'matin'] : d >= '1876-06' ? ['pp', 'temps'] : d >= '1861-05' ? ['temps', 'debats']
     : d >= '1836-08' ? ['debats', 'siecle'] : d >= '1819-06' ? ['debats', 'constit'] : ['debats'];
-  const ecarts = d => d >= '1870' ? [1, 2, 3, 4] : d >= '1850' ? [1, 2, 4, 6] : [2, 4, 7, 11];   // avant le télégraphe, la nouvelle met des jours
+  const journaux2 = d => (d < '1836-07' ? ['moniteur'] : d < '1863-02' ? ['presse', 'moniteur'] : d < '1880-06' ? ['pj', 'figaro', 'gaulois', 'presse']
+    : d < '1904-04' ? ['figaro', 'pj', 'croix', 'gaulois'] : d < '1930' ? ['figaro', 'journal', 'huma', 'echo']
+    : d < '1944-08-15' ? ['figaro', 'journal', 'parissoir', 'ouest'] : ['figaro', 'croix', 'huma', 'presse'])
+    .filter(j => +d.slice(0, 4) >= J[j][2] && +d.slice(0, 4) <= J[j][3]);
+  const journaux = passe === 2 ? journaux2 : journaux1;
+  // avant le télégraphe, la nouvelle met des jours (des semaines sous l'Empire)
+  const ecarts = d => d >= '1870' ? [1, 2, 3, 4] : d >= '1850' ? [1, 2, 4, 6] : d >= '1836' ? [2, 4, 7, 11] : [2, 5, 9, 14];
   const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, ' ');
   const VIDES = new Set(('le la les un une des du de dans elle il ils cette ces son ses leur lors apres avant pendant entre selon sous sur avec pour par ' +
     'janvier fevrier mars avril mai juin juillet aout septembre octobre novembre decembre bataille traite guerre siege pacte accord conference ' +
@@ -25,7 +39,7 @@
 
   let garde = {};
   try { garde = JSON.parse(localStorage[CLE] || '{}'); } catch (e) {}
-  const G = window.G3 = {res: garde.res || {}, faits: garde.faits || {}, prog: 0, n: 0, req: 0, refus: 0, stop: false, fini: false,
+  const G = window[passe === 2 ? 'G4' : 'G3'] = {res: garde.res || {}, faits: garde.faits || {}, prog: 0, n: 0, req: 0, refus: 0, stop: false, fini: false,
                          etat: 'démarrage', log: [], trouves: 0};
   const sauver = () => { try { localStorage[CLE] = JSON.stringify({res: G.res, faits: G.faits}); } catch (e) { G.log.push('sauvegarde ' + e); } };
 
@@ -109,13 +123,18 @@
   G.lancer = async () => {
     G.etat = 'liste des événements';
     const ordre = ['1914-1918', '1919-1938', '1939-1945', '1870-1913', 'avant-1870'], deja = new Set();
-    for (const src of ['strillo-gallica', 'strillo-gallica2']) {
+    if (passe === 2) {                                   // 2e passe : tout ce qui n'a pas de réponse à la 1re, y compris les anciens « rien »
+      ordre.push('1946-1975');
+      while (!(window.G3 && window.G3.fini)) { G.etat = 'attend la fin de la 1re passe'; await pause(30000); if (G.stop) return; }
+      for (const k of Object.keys(window.G3.res)) deja.add(k.split('|').slice(0, 2).join('|'));
+    } else for (const src of ['strillo-gallica', 'strillo-gallica2']) {
       try { const o = JSON.parse(localStorage[src] || '{}'); for (const k of Object.keys(o.res || o)) deja.add(k.split('|').slice(0, 2).join('|')); } catch (e) {}
     }
+    const debut = passe === 2 ? '1789-05' : '1814-04', fin = passe === 2 ? '1956' : '1944-08-15';
     let liste = [];
     for (const id of ordre) {
       const l = await (await fetch('https://strillo.fr/histoire/' + id + '.json', {cache: 'no-store'})).json();
-      const f = l.filter(m => String(m.d).length === 10 && m.d >= '1814-04' && m.d < '1944-08-15' && !m.g && !deja.has(m.d + '|' + m.l));
+      const f = l.filter(m => String(m.d).length === 10 && m.d >= debut && m.d < fin && !m.g && !deja.has(m.d + '|' + m.l));
       if (id === 'avant-1870') f.sort((a, b) => a.d < b.d ? 1 : -1);
       liste = liste.concat(f);
     }
@@ -137,4 +156,6 @@
     if (!G.stop) { G.fini = true; G.etat = 'fini'; }
   };
   G.essai = async x => chercher(x);
-})();
+  return G;
+};
+// gallica(1).lancer();   puis, sans attendre :   gallica(2).lancer();
