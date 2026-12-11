@@ -359,6 +359,7 @@ def main():
                 try:
                     d = {"nouveaux": depuis_sante, "articles_jour": len(lignes[jour]), "pannes": [m for m in FLUX if m not in choisi],
                          "secours": [m for m, u in choisi.items() if u.startswith("bn:")],
+                         "google": [m for m, u in choisi.items() if u.startswith("gn:")],   # 11/12 : ligne Google / Bing de l'écran Santé
                          "bluesky_ko": [e.split(" : ")[0] for e in bsky_ko]}
                     if tour % (DEPOT_TOUS * 4) == 0:
                         rc = recoupement(jour, lignes[jour])

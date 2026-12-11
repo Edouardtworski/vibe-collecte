@@ -11,7 +11,8 @@
   const PERIODES = {jour: 'Aujourd’hui', semaine: 'La semaine', mois: 'Le mois', annee: 'L’année'};
   const LOGO = '<span class="gk-logo">ge<svg class="gk-lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#D9F24B" stroke-width="2.6"/><ellipse cx="12" cy="12" rx="4.3" ry="10" fill="none" stroke="#D9F24B" stroke-width="1.9"/><line x1="2" y1="12" x2="22" y2="12" stroke="#D9F24B" stroke-width="1.9"/></svg>K<span class="gk-li">ı<svg viewBox="0 0 24 34" aria-hidden="true"><path d="M12 1C6 1 1 6 1 12c0 9 11 21 11 21s11-12 11-21C23 6 18 1 12 1z" fill="#CE2F4C"/><circle cx="12" cy="12" r="4.5" fill="#0B1220"/></svg></span>osk</span>';
   let IX = [];   // index des époques (histoire/index.json)
-  const datesEp = i => i.groupe === 'annee' ? i.nom : String(i.id).replace(/^avant-/, 'Avant ').replace('-', '–');
+  const datesEp = i => i.groupe === 'annee' || i.groupe === 'theme' || i.groupe === 'jour' ? i.nom : i.id === 'avant-1870' ? '1700–1869' : i.id === '0001-1499' ? 'Avant 1500' : String(i.id).replace('-', '–');
+  const EMO_THEME = {naissances: '👶', noms: '🏷️', patrimoine: '🏛️', sport: '🚴', tableaux: '🖼️'};
   const nomPer = p => PERIODES[p] || (() => { const i = IX.find(x => x.id === p); return i ? '🕰️ ' + datesEp(i) + (i.groupe === 'annee' ? '' : ' · ' + i.nom) : '🕰️ ' + String(p).replace(/^an-/, ''); })();
   const CSS = `#e-geo{max-width:none;position:fixed;inset:0;z-index:60;background:var(--papier);display:flex;flex-direction:column}
 #e-geo[hidden]{display:none}
@@ -150,15 +151,21 @@
   }
   function liens(L) {
     if (L.k === 'presse') return `<a href="${esc(L.url)}" target="_blank" rel="noopener">📰 ${esc(L.source)} · lire l'article ↗</a>`;
-    const g = gallica(L), G = L.g;   // G : article retrouvé dans la presse de l'époque (10/12)
-    if (G) return `<a href="${esc(surLigne(L))}" target="_blank" rel="noopener">📖 Wikipédia · ${esc(titreWiki(L.url))}${esc(jourTxt(L.date))} ↗</a>`
+    // 11/12 : événements de Wikidata (k = evt) et modes à thème : pas de page du mois, l'article est dans « lire » ou « w » ;
+    // archives de l'INA (simple lien de recherche) pour les événements depuis 1945
+    const histo = !L.k || L.k === 'wiki' || L.k === 'evt';
+    const g = histo ? gallica(L) : null, G = L.g;   // G : article retrouvé dans la presse de l'époque (10/12)
+    const tete = L.k === 'wiki' || !L.k ? `<a href="${esc(surLigne(L))}" target="_blank" rel="noopener">📖 Wikipédia · ${esc(titreWiki(L.url))}${esc(jourTxt(L.date))} ↗</a>` : '';
+    const qIna = histo && String(L.date || '') >= '1945' ? (L.lire ? titreWiki(L.lire).replace(/\s*\(.*\)$/, '') : `${L.lieu} ${String(L.date).slice(0, 4)}`) : '';
+    const ina = qIna ? `<a href="https://www.ina.fr/recherche?q=${encodeURIComponent(qIna)}" target="_blank" rel="noopener">📺 Archives de l'INA · chercher « ${esc(qIna)} » ↗</a>` : '';
+    if (G) return tete
       + `<a href="https://gallica.bnf.fr/ark:/12148/${esc(G.a)}/f${G.p}.item.r=${encodeURIComponent(G.m || '')}" target="_blank" rel="noopener">🗞️ ${esc(G.n)} du ${esc(dateTxt(G.j))}, ${G.p === 1 ? 'à la une' : 'page ' + G.p} · Gallica (BnF) ↗</a>`
       + (G.x ? `<div class="gk-gal">« ${esc(G.x)}… »</div>` : '')
       + (L.lire ? `<a href="${esc(L.lire)}" target="_blank" rel="noopener">🏛️ L'événement · ${esc(titreWiki(L.lire))} ↗</a>` : '')
-      + (L.w ? `<a href="${esc(L.w)}" target="_blank" rel="noopener">🔎 En savoir plus · ${esc(titreWiki(L.w))} ↗</a>` : '');
-    return `<a href="${esc(surLigne(L))}" target="_blank" rel="noopener">📖 Wikipédia · ${esc(titreWiki(L.url))}${esc(jourTxt(L.date))} ↗</a>`
+      + (L.w ? `<a href="${esc(L.w)}" target="_blank" rel="noopener">🔎 En savoir plus · ${esc(titreWiki(L.w))} ↗</a>` : '') + ina;
+    return tete
       + (L.lire ? `<a href="${esc(L.lire)}" target="_blank" rel="noopener">🏛️ L'événement · ${esc(titreWiki(L.lire))} ↗</a>` : '')
-      + (L.w ? `<a href="${esc(L.w)}" target="_blank" rel="noopener">🔎 En savoir plus · ${esc(titreWiki(L.w))} ↗</a>` : '')
+      + (L.w ? `<a href="${esc(L.w)}" target="_blank" rel="noopener">🔎 En savoir plus · ${esc(titreWiki(L.w))} ↗</a>` : '') + ina
       + (g ? (g.jour ? `<a href="${esc(g.url)}" target="_blank" rel="noopener">🗞️ ${esc(g.nom)} du ${esc(g.jour)} et des jours suivants · Gallica (BnF) ↗</a>`
           : `<a href="${esc(g.url)}" target="_blank" rel="noopener">🗞️ Feuilleter ${esc(g.nom)} de ${g.y} · Gallica (BnF) ↗</a>`)
         + (motGallica(L) ? `<div class="gk-gal">Pour trouver l'article : ${g.jour ? 'touche la loupe 🔍, puis la flèche → pour les jours suivants' : 'touche « Rechercher »'} et cherche <b>${esc(motGallica(L))}</b> <button type="button" data-gal="${esc(motGallica(L))}">Copier</button></div>` : '') : '');
@@ -242,10 +249,15 @@
       <div style="display:flex;align-items:center;gap:10px"><p style="color:#9AA6BF;margin:0">Un titre de presse, une ville cachée : pose ton épingle sur la carte.</p><button class="gk-aide" data-aide>❓ Règles</button></div>
       <div class="gk-h" data-solo><p class="gk-k">PARTIE DU JOUR · SOLO</p><h2>5 titres de l'actu</h2><p data-solo-t>Chargement…</p>
         <button class="gk-b lime" style="width:100%;margin-top:12px" data-solo-b disabled>Jouer</button></div>
-      <div class="gk-h" data-voy hidden><p class="gk-k">VOYAGE DANS LE TEMPS · SOLO · ESSAI</p><h2>Rejoue une année ou une époque</h2>
-        <p>De vrais titres de presse depuis 2012, les grands événements de l'histoire avant. Après chaque réponse : de quoi lire.</p>
+      <div class="gk-h" data-cj hidden><p class="gk-k">CE JOUR-LÀ · SOLO</p><h2 data-cj-t></h2>
+        <p data-cj-p>5 événements de l'histoire survenus ce jour-là, à replacer sur la carte. Après chaque réponse : de quoi lire.</p>
+        <button class="gk-b lime" style="width:100%;margin-top:12px" data-cj-b>Jouer</button>
+        <a class="gk-b bis" style="display:block;text-align:center;margin-top:8px;text-decoration:none" target="_blank" rel="noopener" data-cj-une></a></div>
+      <div class="gk-h" data-voy hidden><p class="gk-k">VOYAGE DANS LE TEMPS · SOLO · ESSAI</p><h2>Rejoue une année, une époque ou un thème</h2>
+        <p>De vrais titres de presse depuis 2012 ; avant, les grands événements de l'histoire : batailles, traités, révoltes, expositions. Après chaque réponse : de quoi lire.</p>
         <p class="gk-k" style="margin-top:12px">UNE ANNÉE</p><div class="gk-rang" data-ans></div>
         <p class="gk-k">L'HISTOIRE</p><div class="gk-rang" data-epq></div>
+        <div data-thm-z hidden><p class="gk-k">PAR THÈME</p><div class="gk-rang" data-thm></div></div>
         <button class="gk-b lime" style="width:100%" data-voy-b disabled>Choisis une période</button></div>
       <div class="gk-h"><p class="gk-k">DUEL 1 CONTRE 1</p><h2>Défie quelqu'un</h2>
         <p>6 000 points de vie chacun. À chaque titre, le plus loin perd l'écart de points.</p>
@@ -291,12 +303,27 @@
       const bouton = i => `<button data-v="${esc(i.id)}"><b>${esc(dates(i))}</b>${i.groupe === 'annee' ? '' : `<span>${esc(i.nom)}</span>`}<small>${fmt(i.n)} lieux</small></button>`;
       q('[data-ans]').innerHTML = ix.filter(i => i.groupe === 'annee').map(bouton).join('') || '<p>Récolte en cours…</p>';
       q('[data-epq]').innerHTML = ix.filter(i => i.groupe === 'histoire').sort((a, b) => b.debut - a.debut).map(bouton).join('') || '<p>Récolte en cours…</p>';
-      const maj = () => { z.querySelectorAll('[data-ans] button,[data-epq] button').forEach(b => b.classList.toggle('on', b.dataset.v === choix.voy));
+      const th = ix.filter(i => i.groupe === 'theme');   // 11/12 : modes à thème (personnes, anciens noms, patrimoine, sport, tableaux)
+      if (th.length) { q('[data-thm-z]').hidden = false;
+        q('[data-thm]').innerHTML = th.map(i => `<button data-v="${esc(i.id)}"><b>${EMO_THEME[i.id.slice(6)] || '🎯'}</b><span>${esc(i.nom)}</span><small>${fmt(i.n)} lieux</small></button>`).join(''); }
+      const maj = () => { z.querySelectorAll('[data-ans] button,[data-epq] button,[data-thm] button').forEach(b => b.classList.toggle('on', b.dataset.v === choix.voy));
         const i = ix.find(x => x.id === choix.voy), b = q('[data-voy-b]'); b.disabled = !i; b.textContent = i ? `Jouer · ${i.groupe === 'annee' ? i.nom : dates(i)} · 5 lieux` : 'Choisis une période';
         b.onclick = () => i && voyage(i); };
-      z.querySelectorAll('[data-ans] button,[data-epq] button').forEach(b => b.onclick = () => { choix.voy = b.dataset.v;
+      z.querySelectorAll('[data-ans] button,[data-epq] button,[data-thm] button').forEach(b => b.onclick = () => { choix.voy = b.dataset.v;
         try { localStorage.setItem('strillo-geo-choix', JSON.stringify(choix)); } catch (e) {} maj(); });
       maj(); }).catch(() => {});
+    // « Ce jour-là » (11/12, décision d'Eddy) : 5 événements d'histoire survenus le même jour d'une autre année
+    // (fichier histoire/jour-MM-JJ.json) ; et la une d'un quotidien d'il y a 100 ans sur Gallica (simple lien)
+    { const n = new Date(), mj = String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0');
+      const jl = (n.getDate() === 1 ? '1er' : n.getDate()) + ' ' + MOIS[n.getMonth()], cj = {id: 'jour-' + mj, nom: 'Ce jour-là · ' + jl, groupe: 'jour'};
+      fetch(`histoire/${cj.id}.json`).then(r => r.ok ? r.json() : []).then(l => { const z = q('[data-cj]'); if (!z || !l || l.length < 3) return;
+        z.hidden = false; q('[data-cj-t]').textContent = `Un ${jl}, dans l'histoire`;
+        let fait = null; try { fait = JSON.parse(localStorage.getItem('strillo-geo-cj') || 'null'); } catch (e) {}
+        if (fait && fait.j === n.getFullYear() + '-' + mj) { q('[data-cj-p]').textContent = `Déjà joué aujourd'hui : ${fmt(fait.pts)} pts. Tu peux rejouer pour le plaisir.`; q('[data-cj-b]').textContent = 'Rejouer'; }
+        q('[data-cj-b]').onclick = () => voyage(cj);
+        const a = q('[data-cj-une]'), y = n.getFullYear() - 100;
+        if (y <= 1943) { a.href = `https://gallica.bnf.fr/ark:/12148/cb34419111x/date${y}${mj.replace('-', '')}`; a.textContent = `🗞️ Le Petit Parisien du ${jl} ${y} · il y a 100 ans ↗`; } else a.hidden = true;
+      }).catch(() => {}); }
     // partie du jour
     try { P = await (await fetch('geokiosk.json?t=' + Date.now(), {cache: 'no-store'})).json(); } catch (e) { P = null; }
     if (P) P.mystere = null;   // 6/12 : lieu mystère retiré (décision d'Eddy : « il faut deviner un lieu, c'est tout »)
@@ -410,6 +437,8 @@
   function bilanVoyage(res) {
     const V = P.voyage, total = res.reduce((s, r) => s + r.pts, 0), gr = res.map(r => r.carre).join('');
     const texte = `GeoKiosk · ${V.nom} 🕰️\n${gr}\n${fmt(total)} / ${fmt(res.length * 5000)} pts`;
+    if (V.groupe === 'jour') { try { const n = new Date(); const j = n.getFullYear() + '-' + V.id.slice(5);
+      const av = JSON.parse(localStorage.getItem('strillo-geo-cj') || 'null'); if (!av || av.j !== j) localStorage.setItem('strillo-geo-cj', JSON.stringify({j, pts: total})); } catch (e) {} }
     page(entete('GEOKIOSK · ' + esc(String(V.nom).toUpperCase())) + `
       <div class="gk-gros" style="margin-top:14px">${fmt(total)} <span style="font-size:20px">pts</span></div>
       <div class="gk-grille">${gr}</div>
@@ -419,7 +448,7 @@
       <p class="gk-k">À PARTAGER</p><div class="gk-partage" data-txt>${esc(texte)}</div>
       <button class="gk-b lime" style="width:100%" data-encore>🔁 Rejouer · ${esc(V.nom)}</button>
       <button class="gk-b bis" style="width:100%;margin-top:8px" data-copier>📋 Copier</button>
-      <button class="gk-b bis" style="width:100%;margin-top:8px" data-acc>Changer d'époque</button>`);
+      <button class="gk-b bis" style="width:100%;margin-top:8px" data-acc>Retour à l'accueil</button>`);
     q('[data-encore]').onclick = () => voyage(V);
     q('[data-acc]').onclick = accueil;
     q('[data-copier]').onclick = async () => {

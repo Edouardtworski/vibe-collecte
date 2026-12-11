@@ -236,7 +236,8 @@ def wiki(debut, fin):
     return out
 
 
-EPOQUES = [("avant-1870", "Avant 1870", 1700, 1869), ("1870-1913", "De 1870 à la Belle Époque", 1870, 1913),
+EPOQUES = [("0001-1499", "Antiquité et Moyen Âge", 1, 1499), ("1500-1699", "Renaissance et Grand Siècle", 1500, 1699),
+           ("avant-1870", "Des Lumières au Second Empire", 1700, 1869), ("1870-1913", "De 1870 à la Belle Époque", 1870, 1913),
            ("1914-1918", "La Grande Guerre", 1914, 1918), ("1919-1938", "L'entre-deux-guerres", 1919, 1938),
            ("1939-1945", "La Seconde Guerre mondiale", 1939, 1945), ("1946-1975", "Les Trente Glorieuses", 1946, 1975),
            ("1976-1999", "La fin du XXe siècle", 1976, 1999), ("2000-2011", "Les années 2000", 2000, 2011)]
@@ -275,6 +276,11 @@ RENOMMEES = {"petrograd": "Saint-Pétersbourg", "leningrad": "Saint-Pétersbourg
              "agram": "Zagreb", "pest": "Budapest", "bude": "Budapest", "carlsbad": "Karlovy Vary", "reichenberg": "Liberec"}
 
 
+THEMES = {"naissances": "Où est né… ?", "noms": "Anciens noms de villes", "patrimoine": "Patrimoine mondial",
+          "sport": "Sport : Tour de France et JO", "tableaux": "Tableaux"}
+SOURCES_WIKI = ("fr.wikipedia.org", "wikidata")
+
+
 def publier(dossier, sortie):
     """Fichiers de la release « histoire » → un fichier par époque (Histoire) et par année (Une année), plus index.json."""
     from decouverte import DRAME_AUTO
@@ -294,6 +300,16 @@ def publier(dossier, sortie):
         with gzip.open(os.path.join(dossier, nom), "rt", encoding="utf-8") as f:
             manches = json.load(f)
         for x in manches:
+            if x.get("theme") in THEMES:
+                # 11/12 (décision d'Eddy) : modes sans époque (personnes, anciens noms, patrimoine, sport, tableaux) ;
+                # toujours un article à lire après la réponse (champ w)
+                if norm(x["lieu"]).strip() and (x["theme"], x["titre"]) not in vus:
+                    vus.add((x["theme"], x["titre"]))
+                    groupes.setdefault("theme-" + x["theme"], []).append(
+                        {"d": x.get("date", ""), "l": x["lieu"], "p": x.get("pays", ""), "la": x["lat"], "lo": x["lon"],
+                         "t": x["titre"], "m": x["masque"], "s": "", "u": x.get("url", ""), "w": x.get("url", ""),
+                         "k": x.get("k", "theme"), "n": x.get("n", 0)})
+                continue
             try:
                 an = int(x["date"][:4])
             except (KeyError, ValueError):
@@ -309,8 +325,9 @@ def publier(dossier, sortie):
             if (x["masque"], x["date"][:7]) in vus:
                 continue
             vus.add((x["masque"], x["date"][:7]))
-            presse = x.get("source") != "fr.wikipedia.org"
-            cle = f"an-{an}" if an >= 2012 else next((e[0] for e in EPOQUES if e[2] <= an <= e[3]), None)
+            presse = x.get("source") not in SOURCES_WIKI
+            evt = x.get("k") == "evt"                      # 11/12 : événement de Wikidata, l'adresse est celle de son article
+            cle = f"an-{an}" if an >= 2012 and not evt else next((e[0] for e in EPOQUES if e[2] <= an <= e[3]), None)
             if not cle:
                 continue
             m = {"d": x["date"], "l": x["lieu"], "p": x.get("pays", ""), "la": x["lat"], "lo": x["lon"], "t": x["titre"],
@@ -324,13 +341,46 @@ def publier(dossier, sortie):
                 # est la page du mois, ouverte sur la ligne de l'événement (page de jeu)
                 cible = urllib.parse.unquote(x["lire"].rsplit("/wiki/", 1)[-1]).replace("_", " ")
                 m["r" if PORTEUR.search(cible) else "w"] = x["lire"]
-            m["k"] = "presse" if presse else "wiki"
+            m["k"] = "presse" if presse else "evt" if evt else "wiki"
+            if evt:
+                m["r"] = x.get("url", "")
+                m["n"] = x.get("n", 0)
             g = trouves.get(f"{x['date']}|{x['lieu']}|{x['masque'][:60]}")
             if g:
                 m["g"] = g
             groupes.setdefault(cle, []).append(m)
+    # 11/12 (décision d'Eddy) : « Ce jour-là » — pour chaque jour de l'année, 5 événements d'histoire (avant 2012) survenus ce
+    # jour-là : les plus connus d'abord (nombre de langues de Wikipédia), 5 lieux différents, 2 par époque au plus
+    par_jour = {}
+    for cle, lst in groupes.items():
+        if cle.startswith(("an-", "theme-")):
+            continue
+        for m in lst:
+            if len(m["d"]) == 10:
+                par_jour.setdefault(m["d"][5:], []).append((cle, m))
+    for mj, lst in par_jour.items():
+        lst.sort(key=lambda c: (-(c[1].get("n") or (40 if c[1].get("g") else 12)), c[1]["d"]))
+        pris, lieux, par_ep = [], set(), {}
+        for passe in (2, 99):
+            for cle, m in lst:
+                if len(pris) >= 5 or m in pris or norm(m["l"]) in lieux or par_ep.get(cle, 0) >= passe:
+                    continue
+                pris.append(m)
+                lieux.add(norm(m["l"]))
+                par_ep[cle] = par_ep.get(cle, 0) + 1
+        pris.sort(key=lambda m: m["d"])
+        with open(os.path.join(sortie, f"jour-{mj}.json"), "w", encoding="utf-8") as f:
+            json.dump(pris, f, ensure_ascii=False, separators=(",", ":"))
+    print("ce jour-là :", len(par_jour), "jours,", sum(1 for l in par_jour.values() if len(l) >= 5), "avec 5 événements ou plus", flush=True)
     index = []
     for cle, lst in groupes.items():
+        if cle.startswith("theme-"):
+            lst.sort(key=lambda m: -(m.get("n") or 0))
+            lst[:] = lst[:3000]
+            with open(os.path.join(sortie, cle + ".json"), "w", encoding="utf-8") as f:
+                json.dump(lst, f, ensure_ascii=False, separators=(",", ":"))
+            index.append({"id": cle, "nom": THEMES[cle[6:]], "groupe": "theme", "debut": 0, "n": len(lst), "presse": 0})
+            continue
         lst.sort(key=lambda m: m["d"])
         with open(os.path.join(sortie, cle + ".json"), "w", encoding="utf-8") as f:
             json.dump(lst, f, ensure_ascii=False, separators=(",", ":"))
@@ -352,6 +402,8 @@ def charger(sortie):
         index = json.load(f)
     total = 0
     for i in index:
+        if i.get("groupe") == "theme":
+            continue                                     # modes à thème : solo seulement, pas dans la réserve des duels
         with open(os.path.join(sortie, i["id"] + ".json"), encoding="utf-8") as f:
             lst = json.load(f)
         lignes, vus = [], set()
