@@ -1253,10 +1253,10 @@ body.sans-chat .z-chat-c,body.sans-chat .cote-g{display:none!important}
       <ul class="regles" style="padding-left:18px;margin:0">
         <li><b>10 000 strilli</b> au départ, pour tout le monde. Ils ne s'achètent pas.</li>
         <li>Le cours d'un mot suit <b>sa place dans les titres de la presse</b> francophone, recalculée toutes les 15 minutes.</li>
-        <li>Plus de joueurs le détiennent, plus il vaut : <b>bonus joueurs plafonné à +30 %</b>.</li>
+        <li>Les ordres des joueurs comptent aussi un peu : <b>effet plafonné à ±10 %</b>.</li>
         <li>Un mot oublié par la presse s'use doucement, sans jamais tomber sous 50.</li>
         <li><b>N'importe quel mot</b> se joue, sauf les drames, les victimes et les personnes privées.</li>
-        <li>Pas de frais, pas de limite : on achète et on revend quand on veut. Le classement se fait sur la valeur totale.</li>
+        <li>Pas de frais, pas de limite : on achète et on revend quand on veut. Le classement se fait sur le % de gain du mois.</li>
       </ul>
     </div>
     <div class="bloc">
@@ -2192,7 +2192,7 @@ async function majRangSaison() {
   if (saisonRang && Date.now() - saisonRang.le < 120e3) return;
   const r = await sb.rpc('classement_saison'); if (r.error) return;
   const x = (r.data || []).find(y => y.jid === moi.id);
-  saisonRang = {le: Date.now(), rang: x?.rang, nb: x?.nb}; ecrire();
+  saisonRang = {le: Date.now(), rang: x?.rang, nb: x?.nb, liste: r.data || []}; ecrire();
 }
 
 // ───── Premier pas (2/12, décision d'Eddy) : guide en 3 étapes pour un joueur qui n'a encore passé aucun ordre ─────
@@ -3830,11 +3830,12 @@ async function vJoueur() {
   $('jo-corps').innerHTML = '<div class="vide" style="margin-top:12px">Chargement…</div>';
   const r = await sb.rpc('fiche_joueur', {j: joueurVu});
   if (r.error) { $('jo-corps').innerHTML = `<div class="vide" style="margin-top:12px">${esc(r.error.message)}</div>`; return; }
-  const f = r.data, v = f.total / DEPART - 1, rang = classement.findIndex(x => x.jid === joueurVu) + 1;
+  if (!saisonRang) await majRangSaison().catch(() => {});
+  const f = r.data, v = f.total / DEPART - 1, rang = Number((saisonRang?.liste || []).find(x => x.jid === joueurVu)?.rang) || 0;
   $('jo-av').innerHTML = avatar(f.avatar, f.pseudo); $('jo-pseudo').textContent = f.pseudo;
   $('jo-titre').innerHTML = tPro(joueurVu); $('jo-av').className = 'moi-av' + mq(joueurVu);
   Promise.all([sb.rpc('trophees', {j: joueurVu}), sb.rpc('trophees_ligue', {j: joueurVu})]).then(([r, q]) => { const t = (r.data || []).filter(x => x.palier), lg = q.error ? [] : (q.data || []); if (!r.error && (t.length || lg.length) && ecranCourant() === 'joueur') $('jo-corps').insertAdjacentHTML('afterbegin', `<div class="rub">SES TROPHÉES</div><div class="vitrine">${vitrineLg(lg)}${t.length ? vitrine(t) : ''}</div>`); });
-  $('jo-info').textContent = `${rang ? rang + (rang === 1 ? 'er' : 'e') + ' au classement · ' : ''}${f.ordres} ordre${f.ordres > 1 ? 's' : ''} · depuis le ${new Date(f.cree_le).toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'})}`;
+  $('jo-info').textContent = `${rang ? rang + (rang === 1 ? 'er' : 'e') + ' du mois · ' : ''}${f.ordres} ordre${f.ordres > 1 ? 's' : ''} · depuis le ${new Date(f.cree_le).toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'})}`;
   $('jo-total').textContent = fmt(f.total); $('jo-perf').textContent = pct(v); $('jo-perf').style.color = v >= 0 ? 'var(--lime)' : 'var(--down2)';
   if (f.masque && joueurVu !== moi.id) {
     $('jo-corps').innerHTML = `<div class="bloc" style="margin-top:12px;text-align:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#6D4AFF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div style="font-weight:700;margin-top:6px">Portefeuille masqué</div><p style="margin:6px 0 0;font-size:13.5px;color:var(--gris)">${esc(f.pseudo)} garde ses positions et ses coups secrets.</p></div>`;
@@ -4229,13 +4230,15 @@ async function vCompte() {
   Promise.all([sb.rpc('trophees', {j: null}), sb.rpc('trophees_ligue', {j: null})]).then(([r, q]) => { if (!r.error) $('k-troph').innerHTML = vitrineTout(r.data, q.error ? [] : q.data); });
   $('k-depuis').textContent = moi.cree_le ? 'joue depuis le ' + new Date(moi.cree_le).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'}) : '';
   const u = (await sb.auth.getUser()).data.user; $('k-email').textContent = u?.email || '';
-  const rang = classement.findIndex(x => x.pseudo === moi.pseudo) + 1;
+  // 11/12 (remarque de Kivox) : même rang que l'écran Classement = celui du mois, parmi les joueurs classés (au moins 1 ordre dans le mois)
+  if (!saisonRang) await majRangSaison().catch(() => {});
+  const rang = saisonRang?.rang || 0, nbR = saisonRang?.nb || 0;
   const meilleur = [...porte].sort((a, b) => b.valeur / b.investi - a.valeur / a.investi)[0];
   const ventes = ordres.filter(o => o.sens === 'retirer').length, achats = ordres.filter(o => o.sens === 'investir').length;
   $('k-stats').innerHTML = [
     [fmt(moi.total) + ' Ⓢ', 'valeur totale'],
     [pct(moi.total / DEPART - 1), 'depuis le départ'],
-    [rang ? rang + (rang === 1 ? 'er' : 'e') + ' / ' + classement.length : '—', 'classement'],
+    [rang ? rang + (rang === 1 ? 'er' : 'e') + ' / ' + nbR : '—', rang ? 'classement du mois' : 'pas encore classé ce mois'],
     [achats + ' / ' + ventes, 'achats / ventes'],
     [meilleur ? nom(meilleur.titre) : '—', 'meilleure position'],
     [meilleur ? pct(meilleur.valeur / meilleur.investi - 1) : '—', 'sur cette position']
