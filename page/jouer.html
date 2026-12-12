@@ -957,11 +957,10 @@ body.sans-chat .z-chat-c,body.sans-chat .cote-g{display:none!important}
       </a>
     </div>
     <div class="z-tops">
-    <div class="m-rangee"><div class="periode" role="group" aria-label="Classement affiché"><button type="button" data-vue="top" aria-pressed="true">Top</button><button type="button" data-vue="flop" aria-pressed="false">Flop</button><button type="button" data-vue="plus" aria-pressed="false">Les + cités</button></div>
+    <div class="m-rangee"><div class="periode" role="group" aria-label="Classement affiché"><button type="button" data-vue="top" aria-pressed="true">Top</button><button type="button" data-vue="flop" aria-pressed="false">Flop</button></div>
     <div class="periode" id="m-per" role="group" aria-label="Période des variations"><button type="button" data-per="6h" aria-pressed="false">6 h</button><button type="button" data-per="24h" aria-pressed="true">24 h</button></div>
     <button type="button" class="m-filtre" id="m-filtre" hidden aria-expanded="false"></button></div>
     <div class="cats" id="m-cats" role="group" aria-label="Catégorie"></div>
-    <div id="m-plus"><div class="rub">LES + CITÉS · CE QUI OCCUPE LA PRESSE</div><div class="plusc" id="m-plus-l"></div><button type="button" class="m-loin" id="m-plus-loin" hidden></button><p class="plusc-note" id="m-plus-note">Le cours suit la place du mot dans la presse, les articles récents pesant le plus (le poids d'un article est divisé par 2 tous les 2,5 jours) : c'est surtout la dernière semaine.</p></div>
     <div class="rub mtop">TOP TENDANCE · ÇA MONTE · <span class="lper">24 H</span></div>
     <div class="tuiles mtop" id="m-monte"></div>
     <div class="rub rouge mflop">FLOP TENDANCE · ÇA RETOMBE · <span class="lper">24 H</span></div>
@@ -1029,6 +1028,7 @@ body.sans-chat .z-chat-c,body.sans-chat .cote-g{display:none!important}
     <div class="msg" id="r-msg" hidden></div>
     <div class="liste" id="r-sugg" style="margin-top:10px"></div>
     <div id="r-tendances">
+      <div id="m-plus"><div class="rub">LES + CITÉS DU MOMENT · CE QUI OCCUPE LA PRESSE</div><div class="plusc" id="m-plus-l"></div><p class="plusc-note">Le cours suit la place du mot dans la presse, les articles récents pesant le plus (le poids d'un article est divisé par 2 tous les 2,5 jours) : c'est surtout la dernière semaine.</p></div>
       <div class="periode" role="group" aria-label="Période des variations" style="margin-top:12px"><button type="button" data-per="6h" aria-pressed="false">6 h</button><button type="button" data-per="24h" aria-pressed="true">24 h</button></div>
     <div class="cats" role="group" aria-label="Catégorie"></div>
       <div class="rub">TOP 15 · ÇA MONTE · <span class="lper">24 H</span></div>
@@ -2149,23 +2149,13 @@ async function vMarche() {
   $('m-cats').hidden = (!!ep || tel) && !filtreOuvert;
   const {top, flop} = tops();
   document.querySelectorAll('[data-vue]').forEach(b => b.setAttribute('aria-pressed', b.dataset.vue === vue));
-  $('m-plus').hidden = vue !== 'plus'; $('m-per').hidden = vue === 'plus';
+  if (vue === 'plus') vue = 'top';
   document.querySelectorAll('#e-marche .mtop').forEach(x => x.hidden = vue !== 'top');
   document.querySelectorAll('#e-marche .mflop').forEach(x => x.hidden = vue !== 'flop');
   const loin = (n, total, base) => {
     if (total <= base) return '';
     return plusLoin ? 'Voir moins ‹' : categorie === 'tout' ? `Voir les ${Math.min(total, n)} ›` : `Voir plus de mots ${lab.toLowerCase()} ›`;
   };
-  {
-    const tous = cotes.filter(c => !c.sensible && c.prix != null && (categorie === 'tout' || c.cat === categorie)).sort((a, b) => b.prix - a.prix);
-    const base = M1040.matches ? 10 : 5, n = categorie === 'tout' ? 10 : 40;
-    const l = tous.slice(0, plusLoin ? n : base);
-    const max = l.length ? l[0].prix : 1;
-    $('m-plus-l').innerHTML = l.map((c, i) => `<button type="button" class="pc-l${porte.some(p => p.titre === c.titre) ? ' det' : ''}" data-t="${esc(c.titre)}"><span class="pc-r">${i + 1}</span><span class="pc-n">${esc(nom(c.titre))}<div class="pc-b"><i style="width:${Math.max(3, Math.round(c.prix / max * 100))}%"></i></div></span><span class="pc-c">${fmt(c.prix)}</span><span class="pc-v ${cls(c.var24h)}">${c.var24h == null ? '' : pct(c.var24h)}</span><span class="pinv" role="button" tabindex="0" aria-label="Investir sur ${esc(nom(c.titre))}" data-inv="${esc(c.titre)}">+</span></button>`).join('') || vide();
-    $('m-plus-l').querySelectorAll('[data-t]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.t)); brancherInv($('m-plus-l'));
-    const t = loin(n, Math.min(tous.length, n), base); $('m-plus-loin').textContent = t; $('m-plus-loin').hidden = !t;
-    $('m-plus-note').hidden = !plusLoin && !M1040.matches;
-  }
   {
     const base = M1040.matches ? 12 : 6, n = categorie === 'tout' ? 12 : 30, l = vue === 'flop' ? flop : top;
     const lt = top.slice(0, plusLoin && vue === 'top' ? n : base), lf = flop.slice(0, plusLoin && vue === 'flop' ? n : base);
@@ -2175,12 +2165,12 @@ async function vMarche() {
     const manque = (vue === 'flop' ? lf : vue === 'top' ? lt : []).map(c => c.titre).filter(t => !mini[t]);
     if (manque.length) chargerMini(manque).then(() => { if (ecranCourant() === 'marche') vMarche(); });
     brancher($('m-monte')); brancher($('m-retombe'));
-    const t = vue === 'plus' ? '' : loin(n, Math.min(l.length, n), base); $('m-t-loin').textContent = t; $('m-t-loin').hidden = !t;
+    const t = loin(n, Math.min(l.length, n), base); $('m-t-loin').textContent = t; $('m-t-loin').hidden = !t;
   }
   if (M1040.matches) fil();
   setTimeout(() => precharger([...(vue === 'flop' ? flop : vue === 'top' ? top : cotes.filter(c => !c.sensible && (categorie === 'tout' || c.cat === categorie)).sort((a, b) => b.prix - a.prix)).slice(0, 4).map(c => c.titre), ...porte.slice(0, 2).map(x => x.titre)]), 1200);
 }
-$('m-plus-loin').onclick = $('m-t-loin').onclick = () => { plusLoin = !plusLoin; vMarche(); };
+$('m-t-loin').onclick = () => { plusLoin = !plusLoin; vMarche(); };
 $('m-filtre').onclick = () => { filtreOuvert = !filtreOuvert; vMarche(); };
 M1040.addEventListener?.('change', () => { if (moi && ecranCourant() === 'marche') vMarche(); if (moi && ecranCourant() === 'ligue' && lVue === 'direct') { lVue = 'saison'; vLigue(); } });
 // rang dans la saison en cours (sinon au classement général), relu au plus toutes les 2 min
@@ -2401,8 +2391,14 @@ function brancherChat() {
 setInterval(() => { if (moi && !document.hidden) chargerChat(); }, 60000);   // filet de sécurité + messages supprimés
 
 // ───── 07 · Recherche ─────
+// 12/12 (décision d'Eddy, maquette « A ») : « Les + cités » quitte le Marché et s'affiche ici, dès qu'on touche la recherche
+function majPlusCites() {
+  const l = cotes.filter(c => !c.sensible && c.prix != null).sort((a, b) => b.prix - a.prix).slice(0, 10), max = l.length ? l[0].prix : 1;
+  $('m-plus-l').innerHTML = l.map((c, i) => `<button type="button" class="pc-l${porte.some(p => p.titre === c.titre) ? ' det' : ''}" data-t="${esc(c.titre)}"><span class="pc-r">${i + 1}</span><span class="pc-n">${esc(nom(c.titre))}<div class="pc-b"><i style="width:${Math.max(3, Math.round(c.prix / max * 100))}%"></i></div></span><span class="pc-c">${fmt(c.prix)}</span><span class="pc-v ${cls(c.var24h)}">${c.var24h == null ? '' : pct(c.var24h)}</span><span class="pinv" role="button" tabindex="0" aria-label="Investir sur ${esc(nom(c.titre))}" data-inv="${esc(c.titre)}">+</span></button>`).join('') || vide();
+  $('m-plus-l').querySelectorAll('[data-t]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.t)); brancherInv($('m-plus-l'));
+}
 async function vRecherche() {
-  majPeriode();
+  majPeriode(); majPlusCites();
   const {top, flop} = tops();
   $('r-top').innerHTML = top.slice(0, 15).map(tuile).join('') || vide(); $('r-flop').innerHTML = flop.slice(0, 15).map(tuile).join('') || vide();
   brancher($('r-tendances')); suggestions(); setTimeout(() => $('cherche').focus(), 50);
