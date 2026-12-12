@@ -37,12 +37,13 @@ def ecrire(nom, manches):
     print(f"{nom} : {len(manches)} manches", flush=True)
 
 
-def gdelt(annee):
+def gdelt(annee, m1=1, m2=12):
     import geokiosk
     from collecte import lire_lot
     from sources import exclu, etranger
     ref = geokiosk.referentiels()
-    d, fin, out = date(annee, 1, 1), min(date(annee, 12, 31), date.today() - timedelta(days=1)), []
+    fin_m = (date(annee, m2, 28) + timedelta(days=4)).replace(day=1) - timedelta(days=1)
+    d, fin, out = date(annee, m1, 1), min(fin_m, date.today() - timedelta(days=1)), []
     while d <= fin:
         titres = []
         for h in (6, 8, 10, 12, 14, 16, 18, 20):
@@ -61,7 +62,7 @@ def gdelt(annee):
     return out
 
 
-def plans(annee):
+def plans(annee, m1=1, m2=12):
     import geokiosk
     from histo_rss import SOURCES, lire_media
     from etude_epoques import titre_page
@@ -71,8 +72,8 @@ def plans(annee):
     motif = re.compile(r"(?<![a-z])(" + "|".join(re.escape(n) for n in noms) + r")(?![a-z])")
     par_jour = {}
     for media in SOURCES:
-        d0 = date(annee, 1, 1)
-        while d0.year == annee:                       # mois par mois (un plan de site par jour ou par mois selon le journal)
+        d0 = date(annee, m1, 1)
+        while d0.year == annee and d0.month <= m2:                       # mois par mois (un plan de site par jour ou par mois selon le journal)
             d1 = (d0.replace(day=28) + timedelta(days=4)).replace(day=1) - timedelta(days=1)
             try:
                 _, art, _ = lire_media(media, d0, d1)
@@ -447,10 +448,12 @@ def charger(sortie):
 
 def main():
     mode = sys.argv[1]
-    if mode == "gdelt":
-        ecrire(f"gdelt-{sys.argv[2]}.json.gz", gdelt(int(sys.argv[2])))
-    elif mode == "plans":
-        ecrire(f"plans-{sys.argv[2]}.json.gz", plans(int(sys.argv[2])))
+    # 12/12 : « gdelt 2025 1 3 » = de janvier à mars seulement (une année entière dépassait les 6 h d'une machine GitHub)
+    if mode in ("gdelt", "plans"):
+        a = int(sys.argv[2])
+        m1, m2 = (int(sys.argv[3]), int(sys.argv[4])) if len(sys.argv) > 4 else (1, 12)
+        suffixe = f"-{m1:02d}-{m2:02d}" if (m1, m2) != (1, 12) else ""
+        ecrire(f"{mode}-{a}{suffixe}.json.gz", (gdelt if mode == "gdelt" else plans)(a, m1, m2))
     elif mode == "wiki":
         ecrire(f"wiki-{sys.argv[2]}-{sys.argv[3]}.json.gz", wiki(int(sys.argv[2]), int(sys.argv[3])))
     elif mode == "publier":
