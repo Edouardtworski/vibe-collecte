@@ -1,0 +1,10 @@
+name: STRILLO · Étude sources de presse après 1955 (à la main, lecture seule)
+on:
+  workflow_dispatch:
+jobs:
+  etude:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/etude_apres1955.py
