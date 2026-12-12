@@ -202,6 +202,9 @@ figure svg{display:block;width:100%;height:auto}
 .bulle b{display:block;font-family:var(--titre);font-weight:800;font-size:17px}
 .bulle em{font-style:normal;font-family:var(--mono);font-size:10.5px;font-weight:600}
 .bulle .up{color:#5BE39B}.bulle .down{color:#FF8A9C}
+/* 12/12 (décision d'Eddy, maquette « A ») : la bulle vit dans une bande au-dessus de la courbe, elle ne la cache plus */
+.bande-c{position:relative;height:46px;margin-bottom:2px}.bande-c .aide{position:absolute;left:0;right:0;top:16px;text-align:center;font-size:11px;color:#A49DB5}
+.bande-c .bulle{top:0;padding:5px 10px;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;max-width:100%;white-space:normal}.bande-c .bulle span,.bande-c .bulle b,.bande-c .bulle em{display:inline}.bande-c .bulle b{font-size:15px}
 .carte-noire .bulle{background:#F1EEF8;color:#191523}
 .carte-noire .bulle span{color:#6A6477}
 .carte-noire .bulle .up{color:#0C8F57}.carte-noire .bulle .down{color:#CE2F4C}
@@ -2542,25 +2545,16 @@ function graphe(svg, s, {H = 150, marqueurs = [], court = true} = {}) {
     `<path d="${d} L${W - R},${H - B} L${L},${H - B} Z" fill="${col}" opacity=".1"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>${pts}` +
     `<g class="survol" visibility="hidden"><line y1="${T}" y2="${H - B}" stroke="#191523" stroke-width="1" stroke-dasharray="3 3"/><circle r="5" fill="${col}" stroke="#fff" stroke-width="2"/></g>` +
     `<rect x="${L}" y="0" width="${W - L - R}" height="${H}" fill="transparent" style="cursor:crosshair"/>`;
-  // bulle d'information, posée dans le cadre parent
-  const cadre = svg.parentElement; cadre.style.position = 'relative';
-  let bulle = cadre.querySelector('.bulle');
-  if (!bulle) { bulle = document.createElement('div'); bulle.className = 'bulle'; bulle.hidden = true; cadre.appendChild(bulle); }
-  bulle.hidden = true;
+  const bande = bandeCourbe(svg);
   const g = svg.querySelector('.survol'), ligne = g.querySelector('line'), rond = g.querySelector('circle');
   const montrer = ev => {
     const r = svg.getBoundingClientRect(), xs = (ev.clientX - r.left) / r.width * W;
     const i = Math.max(0, Math.min(s.length - 1, Math.round((xs - L) / (W - L - R) * (s.length - 1))));
     const x = X(i), y = Y(s[i].p), dv = s[i].p / s[0].p - 1;
     ligne.setAttribute('x1', x); ligne.setAttribute('x2', x); rond.setAttribute('cx', x); rond.setAttribute('cy', y); g.setAttribute('visibility', 'visible');
-    bulle.innerHTML = `<span>${s[i].h.toLocaleString('fr-FR', {weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'})}</span><b>${fmt(s[i].p)}</b><em class="${cls(dv)}">${pct(dv)} depuis le début</em>`;
-    bulle.hidden = false;
-    const px = x / W * r.width + (r.left - cadre.getBoundingClientRect().left), py = y / H * r.height + (r.top - cadre.getBoundingClientRect().top);
-    const bw = bulle.offsetWidth, cw = cadre.clientWidth;
-    bulle.style.left = Math.max(4, Math.min(cw - bw - 4, px - bw / 2)) + 'px';
-    bulle.style.top = Math.max(4, py - bulle.offsetHeight - 14) + 'px';
+    bande.montrer(`<span>${s[i].h.toLocaleString('fr-FR', {weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'})}</span><b>${fmt(s[i].p)}</b><em class="${cls(dv)}">${pct(dv)} depuis le début</em>`, x, W);
   };
-  const cacher = () => { g.setAttribute('visibility', 'hidden'); bulle.hidden = true; };
+  const cacher = () => { g.setAttribute('visibility', 'hidden'); bande.cacher(); };
   const zone = svg.querySelector('rect');
   zone.addEventListener('pointermove', montrer); zone.addEventListener('pointerdown', montrer); zone.addEventListener('pointerleave', cacher);
   return v;
@@ -3369,6 +3363,23 @@ async function majCourbeLigue(lid, total) {
   const pts = (r.data || []).map(([t, v]) => [t * 1000, Number(v)]);
   dessinerValeur(z, (pts.length ? pts : [[Date.now() - 3600e3, total]]).concat([[Date.now(), total]]), total);
 }
+// 12/12 (décision d'Eddy, maquette « A ») : bande au-dessus de la courbe ; la bulle y suit le doigt sans cacher la courbe
+function bandeCourbe(svg) {
+  const cadre = svg.parentElement; cadre.style.position = 'relative';
+  cadre.querySelectorAll(':scope > .bulle').forEach(b => b.remove());
+  let bande = cadre.querySelector(':scope > .bande-c');
+  if (!bande) { bande = document.createElement('div'); bande.className = 'bande-c'; bande.innerHTML = '<div class="aide">Touche la courbe pour lire les valeurs</div><div class="bulle" hidden></div>'; cadre.insertBefore(bande, svg); }
+  const bulle = bande.querySelector('.bulle'), aide = bande.querySelector('.aide');
+  return {
+    montrer(html, xs, W) {
+      bulle.innerHTML = html; bulle.hidden = false; aide.hidden = true;
+      const r = svg.getBoundingClientRect(), br = bande.getBoundingClientRect(), px = xs / W * r.width + (r.left - br.left);
+      const bw = bulle.offsetWidth, cw = bande.clientWidth;
+      bulle.style.left = Math.max(0, Math.min(cw - bw, px - bw / 2)) + 'px';
+    },
+    cacher() { bulle.hidden = true; aide.hidden = false; }
+  };
+}
 function dessinerValeur(z, pts, total) {
   if (pts.length < 2) { z.innerHTML = ''; return; }
   // axe vertical gradué + curseur au doigt ou à la souris (1/12, demande d'Eddy)
@@ -3390,24 +3401,16 @@ function dessinerValeur(z, pts, total) {
     <text x="${W - R}" y="${H - 3}" text-anchor="end" ${mono}>maintenant</text>
     <g class="survol" visibility="hidden"><line y1="${T}" y2="${H - B}" stroke="#F1EEF8" stroke-width="1" stroke-dasharray="3 3"/><circle r="5" fill="#D9F24B" stroke="#191523" stroke-width="2"/></g>
     <rect x="${L}" y="0" width="${W - L - R}" height="${H}" fill="transparent" style="cursor:crosshair"/>`;
-  const cadre = z.parentElement; cadre.style.position = 'relative';
-  let bulle = cadre.querySelector('.bulle');
-  if (!bulle) { bulle = document.createElement('div'); bulle.className = 'bulle'; cadre.appendChild(bulle); }
-  bulle.hidden = true;
+  const bande = bandeCourbe(z);
   const g = z.querySelector('.survol'), ligne = g.querySelector('line'), rond = g.querySelector('circle');
   const montrer = ev => {
     const r = z.getBoundingClientRect(), xs = (ev.clientX - r.left) / r.width * W, t = x0 + (xs - L) / (W - L - R) * (x1 - x0);
     let i = 0; for (let k = 1; k < pts.length; k++) if (Math.abs(pts[k][0] - t) < Math.abs(pts[i][0] - t)) i = k;
     const x = X(pts[i][0]), y = Y(pts[i][1]), dv = pts[i][1] / DEPART - 1;
     ligne.setAttribute('x1', x); ligne.setAttribute('x2', x); rond.setAttribute('cx', x); rond.setAttribute('cy', y); g.setAttribute('visibility', 'visible');
-    bulle.innerHTML = `<span>${i === pts.length - 1 ? 'maintenant' : new Date(pts[i][0]).toLocaleString('fr-FR', {weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'})}</span><b>${fmt(pts[i][1])} Ⓢ</b><em class="${cls(dv)}">${pct(dv)} depuis le départ</em>`;
-    bulle.hidden = false;
-    const cr = cadre.getBoundingClientRect(), px = x / W * r.width + (r.left - cr.left), py = y / H * r.height + (r.top - cr.top);
-    const bw = bulle.offsetWidth, cw = cadre.clientWidth;
-    bulle.style.left = Math.max(4, Math.min(cw - bw - 4, px - bw / 2)) + 'px';
-    bulle.style.top = Math.max(4, py - bulle.offsetHeight - 14) + 'px';
+    bande.montrer(`<span>${i === pts.length - 1 ? 'maintenant' : new Date(pts[i][0]).toLocaleString('fr-FR', {weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'})}</span><b>${fmt(pts[i][1])} Ⓢ</b><em class="${cls(dv)}">${pct(dv)} depuis le départ</em>`, x, W);
   };
-  const cacher = () => { g.setAttribute('visibility', 'hidden'); bulle.hidden = true; };
+  const cacher = () => { g.setAttribute('visibility', 'hidden'); bande.cacher(); };
   const zone = z.querySelector('rect');
   zone.addEventListener('pointermove', montrer); zone.addEventListener('pointerdown', montrer); zone.addEventListener('pointerleave', cacher);
 }
