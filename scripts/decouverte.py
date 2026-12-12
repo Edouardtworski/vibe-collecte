@@ -65,6 +65,16 @@ europe;usa;asie;amerique;afrique;constitution;parlement;dieu;chef de l etat;offi
 reunions;ceremonies;messes;assemblees;permanences;grand prix;seconde guerre;grande guerre;gen z;secu;top;championnat;
 mondiaux;salon;avent;edition;saison;episode;chapitre;partie;acte;tome;numero;special;bonus;breaking;urgent;alerte""".replace("\n", "").split(";"))
 # prénoms courants : seuls, ils désignent n'importe qui
+# 12/12 (cas BRITANNIQUE ETHEL CATERHAM) : une nationalité devant un nom n'en fait pas partie
+NATIONALITES = set(norm(x).strip() for x in """Français Française Britannique Anglais Anglaise Américain Américaine Allemand Allemande
+Italien Italienne Espagnol Espagnole Portugais Portugaise Belge Suisse Suissesse Néerlandais Néerlandaise Russe Ukrainien Ukrainienne
+Polonais Polonaise Suédois Suédoise Norvégien Norvégienne Danois Danoise Finlandais Finlandaise Irlandais Irlandaise Écossais Écossaise
+Gallois Galloise Autrichien Autrichienne Grec Grecque Turc Turque Chinois Chinoise Japonais Japonaise Coréen Coréenne Indien Indienne
+Australien Australienne Canadien Canadienne Québécois Québécoise Brésilien Brésilienne Argentin Argentine Mexicain Mexicaine Colombien
+Colombienne Marocain Marocaine Algérien Algérienne Tunisien Tunisienne Égyptien Égyptienne Israélien Israélienne Palestinien Palestinienne
+Libanais Libanaise Iranien Iranienne Saoudien Saoudienne Sénégalais Sénégalaise Ivoirien Ivoirienne Camerounais Camerounaise Nigérian
+Nigériane Sud-Africain Sud-Africaine Hongrois Hongroise Tchèque Roumain Roumaine Bulgare Serbe Croate Slovène Slovaque Néo-Zélandais
+Néo-Zélandaise Kényan Kényane Éthiopien Éthiopienne Jamaïcain Jamaïcaine Vénézuélien Vénézuélienne Chilien Chilienne""".split())
 PRENOMS = set(norm(x).strip() for x in """Jean Pierre Michel Philippe Alain Nicolas Christophe Patrick Daniel Bernard Eric Éric Laurent Frédéric
 Pascal Thierry Olivier David Stéphane Sébastien Julien Thomas François Claude Louis Paul Jacques André Marc Guillaume
 Antoine Alexandre Vincent Maxime Mathieu Matthieu Hugo Lucas Léo Gabriel Raphaël Arthur Jules Adam Nathan Théo Martin
@@ -107,6 +117,8 @@ def candidats(titres):
                         else:
                             break
                     seq[0] = re.sub(r"^[dlDL]['’]", "", seq[0])
+                    while len(seq) > 1 and norm(seq[0]).strip() in NATIONALITES:
+                        seq.pop(0)                    # 12/12 : « la Britannique Ethel Caterham » → Ethel Caterham
                     if len(seq) > 1:
                         suivi[norm(seq[0]).strip()] += 1
                     if len(seq) <= 4:

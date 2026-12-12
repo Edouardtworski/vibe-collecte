@@ -4083,7 +4083,8 @@ async function vAttente(premiere) {
       <div style="font-size:12px;color:var(--gris)">${m.stats.articles} article(s) sur 30 jours · ${Math.round(m.stats.drame * 100)} % sur un drame · ${m.stats.sources} source(s) sur 7 jours</div>
       ${(m.exemples || []).length ? `<ul style="font-size:12.5px;margin:6px 0;padding-left:18px">${m.exemples.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
       <div class="g-att" data-g="${esc(m.titre)}" style="margin-top:6px;font-size:12.5px"></div>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"><button type="button" class="btn violet petit" data-ok="${esc(m.titre)}">Valider</button><button type="button" class="btn contour petit" data-lieu="${esc(m.titre)}">📍 C'est un lieu</button><button type="button" class="btn contour petit" data-non="${esc(m.titre)}">Refuser (liste noire)</button><button type="button" class="btn contour petit" data-retirer="${esc(m.titre)}">Retirer</button></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"><button type="button" class="btn violet petit" data-ok="${esc(m.titre)}">Valider</button><button type="button" class="btn contour petit" data-lieu="${esc(m.titre)}">📍 C'est un lieu</button><button type="button" class="btn contour petit" data-non="${esc(m.titre)}">Refuser (liste noire)</button><button type="button" class="btn contour petit" data-retirer="${esc(m.titre)}">Retirer</button><button type="button" class="btn contour petit" data-renommer="${esc(m.titre)}">✏️ Renommer</button></div>
+      <div class="ad-ren" data-ren="${esc(m.titre)}" hidden style="display:none;gap:8px;margin-top:8px"><input type="text" maxlength="30" value="${esc(nom(m.titre))}" style="flex:1;min-width:0;padding:10px 12px;border:1px solid var(--trait);border-radius:12px;font:600 15px var(--texte);text-transform:uppercase"><button type="button" class="btn violet petit">OK</button></div>
       <div style="margin-top:8px;font-size:12.5px"><span style="color:var(--gris)">Ou rattacher à un mot déjà coté :</span>
         ${(m.proches || []).map(p => `<button type="button" class="btn contour petit" style="margin:4px 4px 0 0" data-ratt="${esc(m.titre)}" data-cible="${esc(p)}">→ ${esc(nom(p))}</button>`).join('')}
         <div style="display:flex;gap:6px;margin-top:6px"><input style="flex:1;min-width:0;border:1px solid var(--trait);border-radius:12px;padding:9px 12px;font:inherit;font-size:13px" list="ad-liste-mots" placeholder="Autre mot coté…" data-ratt-champ="${esc(m.titre)}"><button type="button" class="btn violet petit" data-ratt-ok="${esc(m.titre)}">Rattacher</button></div></div>
@@ -4113,6 +4114,24 @@ async function vAttente(premiere) {
     const v = $('ad-attente').querySelector(`[data-ratt-champ="${CSS.escape(b.dataset.rattOk)}"]`).value.trim().toUpperCase();
     const c = cotes.find(x => nom(x.titre).toUpperCase() === v);
     rattacher(b.dataset.rattOk, c && c.titre);
+  });
+  // 12/12 : renommer un mot mal découpé (« BRITANNIQUE ETHEL CATERHAM » → « ETHEL CATERHAM ») ; il reste en attente sous son nouveau nom
+  $('ad-attente').querySelectorAll('[data-renommer]').forEach(b => b.onclick = () => {
+    const z = [...$('ad-attente').querySelectorAll('[data-ren]')].find(x => x.dataset.ren === b.dataset.renommer);
+    if (!z) return;
+    z.hidden = !z.hidden; z.style.display = z.hidden ? 'none' : 'flex';
+    const c = z.querySelector('input'), ok = z.querySelector('button');
+    if (!z.hidden) { c.focus(); c.select(); }
+    ok.onclick = async () => {
+      const v = c.value.trim(); if (v.length < 2) return;
+      ok.disabled = true;
+      const r = await sb.rpc('admin_renommer', {t: b.dataset.renommer, nouveau: v});
+      ok.disabled = false;
+      if (r.error) { dire(traduire(r.error.message), true); return; }
+      dire(`Renommé en ${nom(r.data.titre)} : tu peux maintenant le valider.`);
+      vAttente();
+    };
+    c.onkeydown = ev => { if (ev.key === 'Enter') ok.click(); };
   });
   $('ad-attente').querySelectorAll('[data-lieu]').forEach(b => b.onclick = async () => {
     const r = await sb.rpc('admin_lieu', {t: b.dataset.lieu});
