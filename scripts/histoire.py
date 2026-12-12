@@ -363,6 +363,8 @@ def publier(dossier, sortie):
                 m["r"] = x.get("url", "")
                 m["n"] = x.get("n", 0)
             g = trouves.get(f"{x['date']}|{x['lieu']}|{x['masque'][:60]}")
+            if not g:                                      # 12/12 : clé courte « date|lieu| » (4e recherche Gallica)
+                g = trouves.get(f"{x['date']}|{x['lieu']}|")
             if g:
                 m["g"] = g
             groupes.setdefault(cle, []).append(m)
