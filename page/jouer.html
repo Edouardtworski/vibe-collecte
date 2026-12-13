@@ -1313,6 +1313,11 @@ body.sans-chat .z-chat-c,body.sans-chat .cote-g{display:none!important}
       <button type="button" data-adt="joueurs">👥 Joueurs</button>
       <button type="button" data-adt="messages">💬 Messages<i class="nb" id="ad-nb-msg"></i></button>
       <button type="button" data-adt="ligues">🏆 Ligues</button>
+      <button type="button" data-adt="visites">📈 Visites</button>
+    </div>
+    <div data-adg="visites" hidden>
+    <div class="rub">VISITES DU SITE</div>
+    <div id="ad-visites"></div>
     </div>
     <div data-adg="sante" hidden>
     <div class="rub">SANTÉ DE LA COLLECTE</div>
@@ -1461,6 +1466,7 @@ body.sans-chat .z-chat-c,body.sans-chat .cote-g{display:none!important}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
+<script src="visite.js" defer></script>
 <script>
 const $ = id => document.getElementById(id);
 const fmt = v => v == null || isNaN(v) ? '—' : Math.round(v).toLocaleString('fr-FR');
@@ -2906,14 +2912,16 @@ function montrerStory(blob) {
 function partager(texte, lien, titre, story) {
   sb.rpc('noter', {p_type: 'partage', p_titre: null}).then(() => {}, () => {});
   const tout = texte + ' ' + lien, e = encodeURIComponent;
+  // 13/12 : chaque lien partagé porte le nom du réseau (?src=…), pour l'écran Admin › Visites
+  const L = n => lien + (lien.includes('?') ? '&' : '?') + 'src=' + n;
   const premiere = texte.split('\n')[0];
-  const pourX = (premiere.length > 250 ? premiere.slice(0, 247) + '…' : premiere) + ' ' + lien;
-  const R = [['X', '𝕏', '#000', `https://x.com/intent/post?text=${e(pourX)}`],
-             ['WhatsApp', 'W', '#25D366', `https://wa.me/?text=${e(tout)}`],
-             ['Facebook', 'f', '#1877F2', `https://www.facebook.com/sharer/sharer.php?u=${e(lien)}&quote=${e(texte)}`],
-             ['Bluesky', '🦋', '#1185FE', `https://bsky.app/intent/compose?text=${e(pourX)}`],
-             ['Threads', '@', '#000', `https://www.threads.net/intent/post?text=${e(pourX)}`],
-             ['LinkedIn', 'in', '#0A66C2', `https://www.linkedin.com/sharing/share-offsite/?url=${e(lien)}`]];
+  const pourX = n => (premiere.length > 250 ? premiere.slice(0, 247) + '…' : premiere) + ' ' + L(n);
+  const R = [['X', '𝕏', '#000', `https://x.com/intent/post?text=${e(pourX('x'))}`],
+             ['WhatsApp', 'W', '#25D366', `https://wa.me/?text=${e(texte + ' ' + L('whatsapp'))}`],
+             ['Facebook', 'f', '#1877F2', `https://www.facebook.com/sharer/sharer.php?u=${e(L('facebook'))}&quote=${e(texte)}`],
+             ['Bluesky', '🦋', '#1185FE', `https://bsky.app/intent/compose?text=${e(pourX('bluesky'))}`],
+             ['Threads', '@', '#000', `https://www.threads.net/intent/post?text=${e(pourX('threads'))}`],
+             ['LinkedIn', 'in', '#0A66C2', `https://www.linkedin.com/sharing/share-offsite/?url=${e(L('linkedin'))}`]];
   const f = feuille(`<h4>${esc(titre || 'Partager')}</h4><div class="s" style="white-space:pre-line">${esc(tout)}</div>
     <div class="rs-g">${R.map(([n, i, c, u]) => `<a href="${u}" target="_blank" rel="noopener" data-rs="${n}"><span class="ic" style="background:${c}">${i}</span>${n}</a>`).join('')}
       <button type="button" data-rs-insta><span class="ic" style="background:linear-gradient(45deg,#F9CE34,#EE2A7B 55%,#6228D7)">◎</span>Instagram</button>
@@ -2932,9 +2940,9 @@ function partager(texte, lien, titre, story) {
     montrerStory(img);
   };
   f.querySelectorAll('[data-rs]').forEach(a => a.addEventListener('click', () => { sb.rpc('noter', {p_type: 'partage_reseau', p_titre: a.dataset.rs}).then(() => {}, () => {}); setTimeout(() => f.remove(), 300); }));
-  f.querySelector('[data-rs-cop]').onclick = async () => { try { await navigator.clipboard.writeText(tout); dire('Texte copié.'); } catch (x) { dire(tout); } f.remove(); };
+  f.querySelector('[data-rs-cop]').onclick = async () => { const tout = texte + ' ' + L('partage'); try { await navigator.clipboard.writeText(tout); dire('Texte copié.'); } catch (x) { dire(tout); } f.remove(); };
   const plus = f.querySelector('[data-rs-plus]');
-  if (plus) plus.onclick = async () => { f.remove(); try { await navigator.share({text: texte, url: lien}); } catch (x) {} };
+  if (plus) plus.onclick = async () => { f.remove(); try { await navigator.share({text: texte, url: L('partage')}); } catch (x) {} };
 }
 function decouvrirLigues() {
   const S = [['👥', 'Ton cercle, ton classement', "Une ligue, c'est un classement rien qu'entre vous : famille, amis, collègues. Le jeu reste le même, les mots et les cours aussi."],
@@ -4109,8 +4117,36 @@ async function vAdminGrosMots(r) {
   z.querySelectorAll('[data-gm]').forEach(b => b.onclick = async () => { if (b.dataset.ok !== '1') { b.dataset.ok = '1'; b.textContent = 'Retirer « ' + b.dataset.gm + ' » ?'; return; }
     const q = await sb.rpc('admin_gros_mot', {p_mot: b.dataset.gm, p_retirer: true}); if (q.error) return dire(q.error.message); vAdminGrosMots(q); });
 }
+// 13/12 (demande d'Eddy) : arrivées sur le site par source (visites.sql, page/visite.js)
+const NOMS_SRC = {insta: '📸 Instagram', x: '𝕏 X', whatsapp: '💬 WhatsApp', facebook: 'Facebook', linkedin: 'LinkedIn', bluesky: '🦋 Bluesky', threads: 'Threads',
+  tiktok: 'TikTok', snapchat: 'Snapchat', google: '🔎 Google', bing: 'Bing', moteur: 'Autre moteur', direct: '🔗 Lien direct ou tapé', appli: '📱 Appli installée',
+  notif: '🔔 Notification', invitation: '✉️ Invitation (ligue, duel)', partage: '↗️ Partage (copier, autres)', autre: 'Autre site', inconnue: 'Inconnue'};
+async function vAdminVisites(jours) {
+  const z = $('ad-visites'); jours = jours || vAdminVisites.j || 7; vAdminVisites.j = jours;
+  const r = await sb.rpc('admin_visites', {p_jours: jours});
+  if (r.error) { z.innerHTML = `<div class="vide">${/admin_visites/.test(r.error.message) ? 'Compteur pas encore installé dans la base.' : esc(r.error.message)}</div>`; return; }
+  const d = r.data, t = d.total || {}, so = d.sources || [], ins = d.inscrits || [], jr = d.jours || [];
+  const nom = k => NOMS_SRC[k] || k, max = Math.max(1, ...so.map(x => x.clics)), mj = Math.max(1, ...jr.map(x => x.clics));
+  const insta = so.find(x => x.s === 'insta') || {clics: 0, uniques: 0}, ii = ins.find(x => x.s === 'insta');
+  z.innerHTML = `<div style="display:flex;gap:6px;margin-bottom:10px">${[1, 7, 30].map(n => `<button type="button" class="bulle${n === jours ? ' on' : ''}" data-vj="${n}" style="border:1px solid var(--trait);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;${n === jours ? 'background:var(--encre);color:#fff' : 'background:var(--blanc)'}">${n === 1 ? "Aujourd'hui" : n + ' jours'}</button>`).join('')}</div>
+    <div class="bloc"><div style="display:flex;gap:10px;text-align:center">
+      <div style="flex:1"><div style="font-size:24px;font-weight:800">${fmt(t.clics || 0)}</div><div style="font-size:11.5px;color:var(--gris)">arrivées (clics)</div></div>
+      <div style="flex:1"><div style="font-size:24px;font-weight:800">${fmt(t.uniques || 0)}</div><div style="font-size:11.5px;color:var(--gris)">téléphones différents</div></div>
+      <div style="flex:1"><div style="font-size:24px;font-weight:800">${fmt(t.nouveaux || 0)}</div><div style="font-size:11.5px;color:var(--gris)">jamais venus avant</div></div></div>
+      <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--trait);font-size:13.5px">📸 <b>Instagram : ${fmt(insta.clics)} clic${insta.clics > 1 ? 's' : ''}</b> · ${fmt(insta.uniques)} téléphone${insta.uniques > 1 ? 's' : ''} · ${ii ? ii.n : 0} inscrit${ii && ii.n > 1 ? 's' : ''}</div></div>
+    <div class="rub">D'OÙ VIENNENT LES CLICS</div>
+    <div class="bloc">${so.length ? so.map(x => `<div style="margin:6px 0"><div style="display:flex;justify-content:space-between;font-size:13.5px"><span>${esc(nom(x.s))}</span><b>${fmt(x.clics)}</b></div>
+      <div style="height:6px;border-radius:3px;background:var(--trait);margin-top:3px"><div style="height:6px;border-radius:3px;background:${x.s === 'insta' ? '#EE2A7B' : 'var(--violet)'};width:${Math.round(100 * x.clics / max)}%"></div></div>
+      <div style="font-size:11.5px;color:var(--gris);margin-top:2px">${fmt(x.uniques)} téléphone${x.uniques > 1 ? 's' : ''} · ${fmt(x.sans_compte)} sans compte</div></div>`).join('') : '<div class="vide">Pas encore de visite comptée.</div>'}</div>
+    <div class="rub">INSCRIPTIONS SELON LA 1RE VISITE</div>
+    <div class="bloc">${ins.length ? ins.map(x => `<div style="display:flex;justify-content:space-between;font-size:13.5px;margin:4px 0"><span>${esc(nom(x.s))}</span><b>${x.n}</b></div>`).join('') : '<div style="font-size:13px;color:var(--gris)">Aucune inscription sur la période.</div>'}</div>
+    ${jours > 1 ? `<div class="rub">PAR JOUR</div><div class="bloc">${jr.map(x => `<div style="display:flex;align-items:center;gap:8px;font-size:12.5px;margin:4px 0"><span style="width:58px;color:var(--gris)">${esc(new Date(x.j + 'T12:00').toLocaleDateString('fr-FR', {weekday: 'short', day: 'numeric'}))}</span>
+      <div style="flex:1;height:8px;border-radius:4px;background:var(--trait)"><div style="height:8px;border-radius:4px;background:var(--violet);width:${Math.round(100 * x.clics / mj)}%"></div></div><b style="width:36px;text-align:right">${x.clics}</b><span style="width:44px;text-align:right;color:#EE2A7B">${x.insta ? '📸' + x.insta : ''}</span></div>`).join('')}</div>` : ''}
+    <p style="font-size:12px;color:var(--gris);margin:6px 4px 0">Un clic = une arrivée sur le site (une fois par visite). Lien à mettre dans la bio Instagram : <b>strillo.fr/jouer.html?src=insta</b> — les clics venus de l'appli Instagram sont aussi reconnus sans ce lien. Les liens partagés depuis le jeu portent le nom du réseau.</p>`;
+  z.querySelectorAll('[data-vj]').forEach(b => b.onclick = () => vAdminVisites(Number(b.dataset.vj)));
+}
 async function vAdminPlus() {
-  vSante(); vAdminLigues(); vAdminPerf();
+  vSante(); vAdminLigues(); vAdminPerf(); vAdminVisites();
   const [j, r, m] = await Promise.all([sb.rpc('admin_joueurs'), sb.rpc('admin_conversations'), sb.rpc('admin_moderation')]);
   const jour = d => d ? new Date(d).toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'}) : '—';
   const th = 'style="text-align:left;color:var(--gris);font-weight:600;padding:4px 6px;font-size:11px;font-family:var(--mono)"', td = 'style="padding:6px;border-top:1px solid var(--trait)"';
