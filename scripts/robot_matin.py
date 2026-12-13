@@ -10,6 +10,7 @@ Rien n'est écrit dans le jeu (le visiteur robot n'est pas compté : navigator.w
 alerte à l'admin (notification + bandeau + écran Admin, comme les alertes de santé) et échec du workflow.
 """
 import json
+import time
 import os
 import sys
 import urllib.request
@@ -66,11 +67,16 @@ def main():
         (ok if derniere.startswith(attendue) or paris.hour < 8 else pb).append(f"revue de presse : dernière édition {derniere}")
     except Exception as e:
         pb.append(f"revue de presse illisible ({e})")
-    try:
-        b = publique("/rest/v1/rpc/bandeau", {})
+    b, err = None, None
+    for essai in range(3):                       # 13/12 : un essai pendant un passage de collecte peut dépasser 3 s (erreur 500)
+        try:
+            b = publique("/rest/v1/rpc/bandeau", {}); err = None; break
+        except Exception as e:
+            err = e; time.sleep(30)
+    if err:
+        pb.append(f"bandeau illisible 3 fois de suite ({err})")
+    else:
         (ok if b else pb).append(f"bandeau d'actualité : {len(b or [])} articles")
-    except Exception as e:
-        pb.append(f"bandeau illisible ({e})")
 
     # 3. la page dans un vrai navigateur
     try:
