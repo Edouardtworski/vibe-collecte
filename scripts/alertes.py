@@ -131,10 +131,10 @@ def arrivees(sb):
     v = r.get("visites") or []
     if v:
         if len(v) == 1:
-            texte = f"Un visiteur a ouvert la présentation à {heure(v[0]['vu_le'])} (écran {min(v[0]['ecran'], 5)} sur 5), sans s'inscrire pour l'instant."
+            texte = f"Un visiteur a ouvert la présentation à {heure(v[0]['vu_le'])} (écran {min(v[0]['ecran'], 4)} sur 4), sans s'inscrire pour l'instant."
         else:
             texte = (f"{len(v)} visiteurs ont ouvert la présentation, sans s'inscrire pour l'instant. Écrans atteints : "
-                     + ", ".join(f"{min(x['ecran'], 5)}/5" for x in v) + ".")
+                     + ", ".join(f"{min(x['ecran'], 4)}/4" for x in v) + ".")
         for a in admins:
             sortie.append((a, None, "👀 Présentation ouverte", texte, "visite-" + v[-1]["vu_le"], "admin", "_deja"))
     for j in r.get("inscrits") or []:
