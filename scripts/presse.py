@@ -154,7 +154,8 @@ class Supabase:
         self.url, self.cle = url.rstrip("/"), cle
 
     def appel(self, methode, chemin, corps=None, prefer=None, essais=3):
-        entetes = {"apikey": self.cle, "Content-Type": "application/json"}
+        # 13/12 (étude des données sortantes) : réponses compressées, 5 à 8 fois plus légères (urllib ne le demande pas seul)
+        entetes = {"apikey": self.cle, "Content-Type": "application/json", "Accept-Encoding": "gzip"}
         if self.cle.startswith("eyJ"):
             entetes["Authorization"] = "Bearer " + self.cle
         if prefer:
@@ -164,10 +165,19 @@ class Supabase:
             req = urllib.request.Request(self.url + chemin, data=data, headers=entetes, method=methode)
             try:
                 with urllib.request.urlopen(req, timeout=120) as r:
-                    txt = r.read().decode()
+                    brut = r.read()
+                    if r.headers.get("Content-Encoding", "").lower() == "gzip":
+                        brut = gzip.decompress(brut)
+                    txt = brut.decode()
                     return json.loads(txt) if txt.strip() else None
             except urllib.error.HTTPError as e:
-                msg = e.read()[:400]
+                msg = e.read()
+                if e.headers.get("Content-Encoding", "").lower() == "gzip":
+                    try:
+                        msg = gzip.decompress(msg)
+                    except OSError:
+                        pass
+                msg = msg[:400]
                 if e.code < 500 or i == essais - 1:
                     raise RuntimeError(f"Supabase {methode} {chemin} : HTTP {e.code} {msg!r}")
             except urllib.error.URLError as e:

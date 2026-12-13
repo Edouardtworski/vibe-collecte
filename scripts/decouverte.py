@@ -197,6 +197,19 @@ def automatique(sb):
         if any(nc in norm(g) and gn >= 0.7 * n for gn, g in garde):
             continue
         garde.append((n, c))
+    # 13/12 (étude des données sortantes : ~250 Mo par jour) : on saute d'abord les noms que coter_auto refuserait de toute
+    # façon (même règle que lui : une expression d'un mot du jeu, quel que soit son état, contient le nom ou y est contenue ;
+    # ou une expression de la liste noire), sans relire 7 jours d'articles pour eux
+    exprs = [e.strip() for m in _tout(sb, "/rest/v1/titres?select=titre,expressions&order=titre", "titre")
+             for e in (m["expressions"] or []) if e.strip()]
+    noire = [x["expression"].strip() for x in _tout(sb, "/rest/v1/liste_noire?select=expression&order=expression", "expression")
+             if x["expression"].strip()]
+
+    def refuse(nc):
+        return any(e in nc or nc in e for e in exprs) or any(b in nc or nc in b for b in noire)
+    avant_tri = len(garde)
+    garde = [(n, c) for n, c in garde if not refuse(norm(c).strip())]
+    print(f"{avant_tri - len(garde)} noms déjà dans le jeu ou en liste noire, sautés ; {len(garde)} à examiner")
     ajoutes, faits = [], 0
     for n, c in garde:
         if faits >= PAR_PASSAGE:

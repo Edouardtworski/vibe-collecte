@@ -314,6 +314,24 @@ def publier_actu(sb, sortie):
     epoque vide) publiés en fichier pour le solo « la semaine / le mois / l'année » : les 31 derniers jours en entier,
     le reste de l'année en échantillon (2 500 manches au plus). Lecture par « id suivant »."""
     import random
+    # 13/12 (étude des données sortantes : ~190 Mo par jour) : refait une fois par jour seulement ; les autres passages
+    # recopient le fichier publié (sa date est dans geo-actu-jour.txt, publié à côté)
+    jour, base = jour_paris(), PUBLIE.rsplit("/", 1)[0] + "/"
+    marque = os.path.join(os.path.dirname(sortie) or ".", "geo-actu-jour.txt")
+    try:
+        t = datetime.now().strftime("%H%M")
+        with urllib.request.urlopen(base + "geo-actu-jour.txt?t=" + t, timeout=20) as r:
+            deja = r.read().decode().strip()
+        if deja == jour:
+            with urllib.request.urlopen(base + "geo-actu.json?t=" + t, timeout=30) as r:
+                contenu = r.read()
+            if len(json.loads(contenu.decode())) > 0:
+                open(sortie, "wb").write(contenu)
+                open(marque, "w").write(jour)
+                print("Actu en solo : déjà faite aujourd'hui, fichier recopié.")
+                return
+    except Exception as e:
+        print(f"Actu en solo : fichier publié illisible ({e}), on refait.")
     depuis = (datetime.now() - timedelta(days=366)).strftime("%Y-%m-%d")
     out, dernier = [], 0
     while True:
@@ -332,6 +350,7 @@ def publier_actu(sb, sortie):
                 "m": x["masque"], "s": x.get("source") or "", "u": x.get("url") or "", "k": "presse"} for x in garde],
               open(sortie, "w"), ensure_ascii=False, separators=(",", ":"))
     print(f"Actu en solo : {len(garde)} manches ({len(recents)} du mois)")
+    open(marque, "w").write(jour)
 
 
 def main():
