@@ -7,7 +7,7 @@
 // Deux passes : gallica(1) = G3 (journaux principaux, 1814-1944) ; gallica(2) = G4 (autres journaux, 1789-1955,
 // événements restés sans réponse ; attend la fin de G3). Décision d'Eddy du 11/12 : « no limit » en dates et en journaux.
 const gallica = passe => {
-  const CLE = passe === 2 ? 'strillo-gallica4' : 'strillo-gallica3';
+  const CLE = passe === 3 ? 'strillo-gallica5' : passe === 2 ? 'strillo-gallica4' : 'strillo-gallica3';
   const J = {pp: ['cb34419111x', 'Le Petit Parisien'], temps: ['cb34431794k', 'Le Temps'], debats: ['cb39294634r', 'Journal des débats'],
              matin: ['cb328123058', 'Le Matin'], siecle: ['cb32868136g', 'Le Siècle'], constit: ['cb32747578p', 'Le Constitutionnel']};
   Object.assign(J, {moniteur: ['cb34452336z', 'Le Moniteur universel', 1789, 1901], presse: ['cb34448033b', 'La Presse', 1836, 1955],
@@ -16,13 +16,22 @@ const gallica = passe => {
     journal: ['cb34473289x', 'Le Journal', 1892, 1944], huma: ['cb327877302', "L'Humanité", 1904, 1955],
     echo: ['cb34429768r', "L'Écho de Paris", 1884, 1938], parissoir: ['cb34519208g', 'Paris-soir', 1923, 1944],
     ouest: ['cb32830550k', "L'Ouest-Éclair", 1899, 1944]});
+  // 13/12 au soir (3e passe, PC d'Eddy allumé) : journaux pas encore utilisés, arks vérifiés le 13/12 (services/Issues répond)
+  Object.assign(J, {intran: ['cb32793876w', "L'Intransigeant", 1880, 1948], excelsior: ['cb32771891w', 'Excelsior', 1910, 1940],
+    af: ['cb326819451', "L'Action française", 1908, 1944], gilblas: ['cb328020951', 'Gil Blas', 1879, 1914],
+    xix: ['cb32757974m', 'Le XIXe siècle', 1871, 1921], rappel: ['cb328479063', 'Le Rappel', 1869, 1933],
+    aurore: ['cb32706846t', "L'Aurore", 1897, 1914]});
   const journaux1 = d => d >= '1942-12' ? ['pp', 'matin'] : d >= '1876-06' ? ['pp', 'temps'] : d >= '1861-05' ? ['temps', 'debats']
     : d >= '1836-08' ? ['debats', 'siecle'] : d >= '1819-06' ? ['debats', 'constit'] : ['debats'];
   const journaux2 = d => (d < '1836-07' ? ['moniteur'] : d < '1863-02' ? ['presse', 'moniteur'] : d < '1880-06' ? ['pj', 'figaro', 'gaulois', 'presse']
     : d < '1904-04' ? ['figaro', 'pj', 'croix', 'gaulois'] : d < '1930' ? ['figaro', 'journal', 'huma', 'echo']
     : d < '1944-08-15' ? ['figaro', 'journal', 'parissoir', 'ouest'] : ['figaro', 'croix', 'huma', 'presse'])
     .filter(j => +d.slice(0, 4) >= J[j][2] && +d.slice(0, 4) <= J[j][3]);
-  const journaux = passe === 2 ? journaux2 : journaux1;
+  const journaux3 = d => (d < '1879' ? ['rappel', 'xix'] : d < '1897' ? ['rappel', 'xix', 'intran', 'gilblas']
+    : d < '1908' ? ['intran', 'gilblas', 'aurore', 'rappel'] : d < '1915' ? ['intran', 'af', 'aurore', 'gilblas']
+    : d < '1933' ? ['intran', 'af', 'excelsior', 'rappel'] : ['intran', 'af', 'excelsior'])
+    .filter(j => +d.slice(0, 4) >= J[j][2] && +d.slice(0, 4) <= J[j][3]);
+  const journaux = passe === 3 ? journaux3 : passe === 2 ? journaux2 : journaux1;
   // avant le télégraphe, la nouvelle met des jours (des semaines sous l'Empire)
   const ecarts = d => d >= '1870' ? [1, 2, 3, 4] : d >= '1850' ? [1, 2, 4, 6] : d >= '1836' ? [2, 4, 7, 11] : [2, 5, 9, 14];
   const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, ' ');
@@ -39,7 +48,7 @@ const gallica = passe => {
 
   let garde = {};
   try { garde = JSON.parse(localStorage[CLE] || '{}'); } catch (e) {}
-  const G = window[passe === 2 ? 'G4' : 'G3'] = {res: garde.res || {}, faits: garde.faits || {}, prog: 0, n: 0, req: 0, refus: 0, stop: false, fini: false,
+  const G = window[passe === 3 ? 'G5' : passe === 2 ? 'G4' : 'G3'] = {res: garde.res || {}, faits: garde.faits || {}, prog: 0, n: 0, req: 0, refus: 0, stop: false, fini: false,
                          etat: 'démarrage', log: [], trouves: 0};
   const sauver = () => { try { localStorage[CLE] = JSON.stringify({res: G.res, faits: G.faits}); } catch (e) { G.log.push('sauvegarde ' + e); } };
 
@@ -123,14 +132,20 @@ const gallica = passe => {
   G.lancer = async () => {
     G.etat = 'liste des événements';
     const ordre = ['1914-1918', '1919-1938', '1939-1945', '1870-1913', 'avant-1870'], deja = new Set();
-    if (passe === 2) {                                   // 2e passe : tout ce qui n'a pas de réponse à la 1re, y compris les anciens « rien »
+    if (passe === 3) {                                   // 3e passe : 1869-1948, ce qui n'a de réponse ni à la 1re ni à la 2e
+      ordre.push('1946-1975');
+      while (window.U100 && !window.U100.fini && !window.U100.stop) { G.etat = 'attend la fin de la une d\'il y a 100 ans'; await pause(30000); if (G.stop) return; }
+      for (const src of ['strillo-gallica3', 'strillo-gallica4']) {
+        try { const o = JSON.parse(localStorage[src] || '{}'); for (const k of Object.keys(o.res || {})) deja.add(k.split('|').slice(0, 2).join('|')); } catch (e) {}
+      }
+    } else if (passe === 2) {                                   // 2e passe : tout ce qui n'a pas de réponse à la 1re, y compris les anciens « rien »
       ordre.push('1946-1975');
       while (!(window.G3 && window.G3.fini)) { G.etat = 'attend la fin de la 1re passe'; await pause(30000); if (G.stop) return; }
       for (const k of Object.keys(window.G3.res)) deja.add(k.split('|').slice(0, 2).join('|'));
     } else for (const src of ['strillo-gallica', 'strillo-gallica2']) {
       try { const o = JSON.parse(localStorage[src] || '{}'); for (const k of Object.keys(o.res || o)) deja.add(k.split('|').slice(0, 2).join('|')); } catch (e) {}
     }
-    const debut = passe === 2 ? '1789-05' : '1814-04', fin = passe === 2 ? '1956' : '1944-08-15';
+    const debut = passe === 3 ? '1869-01' : passe === 2 ? '1789-05' : '1814-04', fin = passe === 3 ? '1949' : passe === 2 ? '1956' : '1944-08-15';
     let liste = [];
     for (const id of ordre) {
       const l = await (await fetch('https://strillo.fr/histoire/' + id + '.json', {cache: 'no-store'})).json();
@@ -158,4 +173,4 @@ const gallica = passe => {
   G.essai = async x => chercher(x);
   return G;
 };
-// gallica(1).lancer();   puis, sans attendre :   gallica(2).lancer();
+// gallica(1).lancer();   puis, sans attendre :   gallica(2).lancer();   3e passe (attend la une d'il y a 100 ans) : gallica(3).lancer();
