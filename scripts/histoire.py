@@ -107,6 +107,126 @@ def plans(annee, m1=1, m2=12):
     return out
 
 
+
+def _choisir(e):
+    """Meilleur titre d'une ville, toute source (unes archivées, L'Humanité) : une seule ville dans le titre."""
+    ok = [t for t in e["titres"] if t["seul"]]
+    return min(ok, key=lambda t: abs(len(t["titre"]) - 95)) if ok else None
+
+
+def _lire_brut(url, essais=3, delai=6):
+    import urllib.request
+    UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+          "Accept-Language": "fr-FR,fr;q=0.9"}
+    for i in range(essais):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
+                return r.read(3000000), r.headers.get_content_charset()
+        except Exception as e:
+            if i == essais - 1:
+                print("échec", url[:120], str(e)[:80], flush=True)
+            time.sleep(delai * (i + 1))
+    return b"", None
+
+
+def _texte(brut, charset):
+    m = re.search(rb"charset=[\"']?([A-Za-z0-9_-]+)", brut[:3000])
+    for c in (charset, m.group(1).decode() if m else None, "utf-8", "cp1252"):
+        if not c:
+            continue
+        try:
+            return brut.decode(c)
+        except (LookupError, UnicodeDecodeError):
+            continue
+    return brut.decode("latin-1", "replace")
+
+
+# 13/12 (décision d'Eddy) : vrais titres de 1998 à 2011, là où il n'y avait que Wikipédia — pages d'accueil des journaux
+# gardées par Internet Archive (une copie par jour et par journal, vers midi) ; titres = textes des liens de la page
+UNES = [("lemonde.fr", "www.lemonde.fr"), ("liberation.fr", "www.liberation.fr"), ("lefigaro.fr", "www.lefigaro.fr"),
+        ("nouvelobs.com", "www.nouvelobs.com"), ("lexpress.fr", "www.lexpress.fr")]
+
+
+def wayback(annee, m1=1, m2=12):
+    import html as H
+    import geokiosk
+    ref = geokiosk.referentiels()
+    debut, fin = f"{annee}{m1:02d}01", f"{annee}{m2:02d}31"
+    par_jour = {}
+    for site, hote in UNES:
+        brut, _ = _lire_brut(f"http://web.archive.org/cdx/search/cdx?url={hote}/&from={debut}&to={fin}"
+                             "&filter=statuscode:200&filter=mimetype:text/html&output=json&fl=timestamp")
+        try:
+            ts = [r[0] for r in json.loads(brut or b"[]")[1:]]
+        except ValueError:
+            ts = []
+        jour = {}
+        for t in ts:                                    # la copie la plus proche de midi, chaque jour
+            j = t[:8]
+            if j not in jour or abs(int(t[8:12]) - 1200) < abs(int(jour[j][8:12]) - 1200):
+                jour[j] = t
+        print(site, len(jour), "jours archivés", flush=True)
+        for j, t in sorted(jour.items()):
+            brut, cs = _lire_brut(f"http://web.archive.org/web/{t}id_/http://{hote}/", essais=2)
+            time.sleep(PAUSE)
+            if not brut:
+                continue
+            h = _texte(brut, cs)
+            for m in re.finditer(r"<a\b[^>]*?href=[\"']?([^\"' >]+)[^>]*>(.*?)</a>", h, re.S | re.I):
+                txt = re.sub(r"\s+", " ", H.unescape(re.sub(r"<[^>]+>", " ", m.group(2)))).strip()
+                if 35 <= len(txt) <= 150 and len(txt.split()) >= 5:
+                    lien = urllib.parse.urljoin(f"http://{hote}/", m.group(1))
+                    par_jour.setdefault(j, []).append((site, txt, f"https://web.archive.org/web/{t}/{lien}"))
+    out = []
+    for j in sorted(par_jour):
+        d = f"{j[:4]}-{j[4:6]}-{j[6:8]}"
+        n = 0
+        for e in geokiosk.analyser(par_jour[j], ref):
+            m = _choisir(e)
+            if m and n < 8:
+                out.append(dict(geokiosk.fiche(e, m, ref), date=d))
+                n += 1
+        if j.endswith("01"):
+            print(d, len(out), "manches", flush=True)
+    return out
+
+
+def huma(annee, m1=1, m2=12):
+    """L'Humanité : plan de site jour par jour (depuis 1997) ; titre relu sur la page de l'article (25 au plus par jour)."""
+    import geokiosk
+    from etude_epoques import titre_page
+    ref = geokiosk.referentiels()
+    index = ref[0]
+    noms = sorted((n.strip() for n in index if len(n.strip()) >= 4), key=len, reverse=True)
+    motif = re.compile(r"(?<![a-z])(" + "|".join(re.escape(n) for n in noms) + r")(?![a-z])")
+    out = []
+    random.seed(annee * 100 + m1)
+    d = date(annee, m1, 1)
+    fin = (date(annee, m2, 28) + timedelta(days=4)).replace(day=1) - timedelta(days=1)
+    while d <= fin:
+        brut, cs = _lire_brut(f"https://www.humanite.fr/sitemap.xml?yyyy={d.year}&mm={d.month:02d}&dd={d.day:02d}")
+        locs = [l.replace("&amp;", "&") for l in re.findall(r"<loc>([^<]+)</loc>", _texte(brut, cs)) if "sitemap.xml" not in l]
+        lisibles = [l for l in locs if "-" in l.rsplit("/", 1)[-1]]
+        cands = [l for l in lisibles if motif.search(norm(l.rsplit("/", 1)[-1].replace("-", " ")))] if lisibles else locs
+        random.shuffle(cands)
+        titres = []
+        for loc in cands[:25]:
+            t = titre_page(loc)
+            time.sleep(PAUSE)
+            if t:
+                titres.append(("humanite.fr", t, loc))
+        n = 0
+        for e in geokiosk.analyser(titres, ref):
+            m = _choisir(e)
+            if m and n < 6:
+                out.append(dict(geokiosk.fiche(e, m, ref), date=d.isoformat()))
+                n += 1
+        if d.day == 1:
+            print(d, len(locs), "articles au plan,", len(out), "manches", flush=True)
+        d += timedelta(days=1)
+    return out
+
+
 ROMAIN = re.compile(r"^[IVXLC]+$")
 
 
@@ -353,6 +473,8 @@ def publier(dossier, sortie):
             presse = x.get("source") not in SOURCES_WIKI
             evt = x.get("k") == "evt"                      # 11/12 : événement de Wikidata, l'adresse est celle de son article
             cle = f"an-{an}" if an >= 2012 and not evt else next((e[0] for e in EPOQUES if e[2] <= an <= e[3]), None)
+            # 13/12 : vrais titres de presse de 1998 à 2011 (unes archivées, L'Humanité) : aussi une carte « Une année »
+            an_aussi = f"an-{an}" if presse and 1998 <= an <= 2011 else None
             if not cle:
                 continue
             m = {"d": x["date"], "l": x["lieu"], "p": x.get("pays", ""), "la": x["lat"], "lo": x["lon"], "t": x["titre"],
@@ -376,6 +498,8 @@ def publier(dossier, sortie):
             if g:
                 m["g"] = g
             groupes.setdefault(cle, []).append(m)
+            if an_aussi:
+                groupes.setdefault(an_aussi, []).append(m)
     # 11/12 (décision d'Eddy) : « Ce jour-là » — pour chaque jour de l'année, 5 événements d'histoire (avant 2012) survenus ce
     # jour-là : les plus connus d'abord (nombre de langues de Wikipédia), 5 lieux différents, 2 par époque au plus
     par_jour = {}
@@ -461,11 +585,11 @@ def charger(sortie):
 def main():
     mode = sys.argv[1]
     # 12/12 : « gdelt 2025 1 3 » = de janvier à mars seulement (une année entière dépassait les 6 h d'une machine GitHub)
-    if mode in ("gdelt", "plans"):
+    if mode in ("gdelt", "plans", "wayback", "huma"):
         a = int(sys.argv[2])
         m1, m2 = (int(sys.argv[3]), int(sys.argv[4])) if len(sys.argv) > 4 else (1, 12)
         suffixe = f"-{m1:02d}-{m2:02d}" if (m1, m2) != (1, 12) else ""
-        ecrire(f"{mode}-{a}{suffixe}.json.gz", (gdelt if mode == "gdelt" else plans)(a, m1, m2))
+        ecrire(f"{mode}-{a}{suffixe}.json.gz", {"gdelt": gdelt, "plans": plans, "wayback": wayback, "huma": huma}[mode](a, m1, m2))
     elif mode == "wiki":
         ecrire(f"wiki-{sys.argv[2]}-{sys.argv[3]}.json.gz", wiki(int(sys.argv[2]), int(sys.argv[3])))
     elif mode == "publier":
