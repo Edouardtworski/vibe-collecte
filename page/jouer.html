@@ -2701,7 +2701,11 @@ function vConfirm() {
 $('c-partager').onclick = async () => {
   const d = derniere, lien = location.origin + location.pathname;
   const t = d.achat ? `J'investis sur ${nom(d.titre)} sur STRILLO 📈 Je le sens venir. #STRILLO` : `${nom(d.titre)} : ${$('c-detail').textContent} (${$('c-perf').textContent}) sur STRILLO 📈 #STRILLO`;
-  partager(monnaie(t), lien, 'Partager mon coup');
+  const cb = (mini[d.titre] || []).slice(-25);
+  if (!cb.length) chargerMini([d.titre]).catch(() => {});
+  partager(monnaie(t), lien, 'Partager mon coup', d.achat
+    ? {etiq: 'MON COUP · @' + moi.pseudo, lignes: ["J'investis sur", nom(d.titre)], gros: fmt(d.prix), sous: "le cours au moment de mon achat", courbe: () => (mini[d.titre] || cb).slice(-25), pied: 'Je le sens venir.'}
+    : {etiq: 'MON COUP · @' + moi.pseudo, lignes: ["J'ai revendu", nom(d.titre)], gros: $('c-perf').textContent, grosCol: /^[−-]/.test($('c-perf').textContent.trim()) ? '#FF7A93' : '#D9F24B', sous: $('c-detail').textContent, pied: "Je l'avais vu venir."});
 };
 
 // ───── 05 · Portefeuille ─────
@@ -2850,7 +2854,51 @@ function feuille(html, large) {
 }
 // 5/12, décision d'Eddy : partager sur les réseaux sociaux (X en tête), pas seulement WhatsApp. Liens de partage publics de chaque
 // réseau (rien n'est publié sans que le joueur valide dans l'appli du réseau) ; Instagram n'a pas de lien de partage → « Autres applis ».
-function partager(texte, lien, titre) {
+// 13/12 (décision d'Eddy, « A ») : bouton Instagram = image de story fabriquée dans la page (Instagram n'accepte ni texte ni lien),
+// envoyée par le partage du téléphone ; l'image est préparée dès l'ouverture du volet pour que le partage parte dans l'appui.
+async function imageStory(o) {
+  const W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  try { await document.fonts.load('800 60px "Bricolage Grotesque"'); } catch (e) {}
+  const g = x.createLinearGradient(0, 0, W * .4, H); g.addColorStop(0, '#191523'); g.addColorStop(.6, '#2a2140'); g.addColorStop(1, '#191523'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const rg = x.createRadialGradient(W - 120, 140, 0, W - 120, 140, 520); rg.addColorStop(0, 'rgba(217,242,75,.28)'); rg.addColorStop(1, 'rgba(217,242,75,0)'); x.fillStyle = rg; x.fillRect(0, 0, W, H);
+  const F = (f, w = 800) => `${w} ${f}px "Bricolage Grotesque", system-ui, sans-serif`;
+  const T = (t, px, y, f, col, al = 'left', w = 800) => { x.font = F(f, w); x.fillStyle = col; x.textAlign = al; x.fillText(t, px, y); };
+  x.fillStyle = '#D9F24B'; x.beginPath(); x.roundRect(90, 110, 70, 70, 18); x.fill(); T('S', 125, 168, 54, '#191523', 'center'); T('STRILLO', 185, 165, 50, '#fff');
+  let y = 420;
+  if (o.etiq) { x.font = '600 34px "IBM Plex Mono", monospace'; x.fillStyle = '#D9F24B'; x.textAlign = 'left'; x.fillText(String(o.etiq).slice(0, 44), 90, 330); }
+  // lignes : coupées aux mots, taille réduite si un mot seul dépasse
+  const large = W - 180, lignes = [];
+  for (const brut of o.lignes || []) {
+    let fz = 92; x.font = F(fz);
+    const mots = String(brut).split(/\s+/).filter(Boolean);
+    while (fz > 52 && mots.some(m => x.measureText(m).width > large)) { fz -= 4; x.font = F(fz); }
+    let cour = '';
+    for (const m of mots) { const essai = cour ? cour + ' ' + m : m; if (x.measureText(essai).width > large && cour) { lignes.push([cour, fz]); cour = m; } else cour = essai; }
+    if (cour) lignes.push([cour, fz]);
+  }
+  for (const [t, fz] of lignes.slice(0, 9)) { T(t, 90, y, fz, '#fff'); y += Math.round(fz * 1.14); }
+  if (o.gros) { y += 90; let fz = 150; x.font = F(fz); while (fz > 80 && x.measureText(o.gros).width > large) { fz -= 6; x.font = F(fz); } T(o.gros, 90, y, fz, o.grosCol || '#D9F24B'); y += 62; }
+  if (o.sous) { x.font = '500 38px "Instrument Sans", system-ui, sans-serif'; x.fillStyle = '#A49DB5'; x.textAlign = 'left'; let t = String(o.sous); while (t.length > 8 && x.measureText(t).width > large) t = t.slice(0, -2); x.fillText(t === String(o.sous) ? t : t + '…', 90, y); y += 40; }
+  const v = (typeof o.courbe === 'function' ? o.courbe() : o.courbe) || [];
+  if (v.length > 5 && y < 1300) {   // la courbe du mot, sans chiffres
+    const haut = Math.max(y + 70, 1040), bas = 1490, mn = Math.min(...v), mx = Math.max(...v), e = (mx - mn) || 1;
+    const px = i => 90 + i * large / (v.length - 1), py = z => bas - (z - mn) / e * (bas - haut);
+    x.beginPath(); v.forEach((z, i) => i ? x.lineTo(px(i), py(z)) : x.moveTo(px(i), py(z)));
+    x.strokeStyle = '#D9F24B'; x.lineWidth = 7; x.lineJoin = 'round'; x.lineCap = 'round'; x.stroke();
+    x.lineTo(px(v.length - 1), bas + 30); x.lineTo(90, bas + 30); x.closePath();
+    const gc = x.createLinearGradient(0, haut, 0, bas + 30); gc.addColorStop(0, 'rgba(217,242,75,.22)'); gc.addColorStop(1, 'rgba(217,242,75,0)'); x.fillStyle = gc; x.fill();
+    x.fillStyle = '#D9F24B'; x.beginPath(); x.arc(px(v.length - 1), py(v[v.length - 1]), 15, 0, 7); x.fill();
+    x.font = '600 28px "IBM Plex Mono", monospace'; x.fillStyle = '#7E7791'; x.textAlign = 'left'; x.fillText('SA PLACE DANS LA PRESSE · 24 H', 90, bas + 78);
+  }
+  if (o.pied) T(o.pied, 90, 1690, 46, '#fff', 'left', 700);
+  x.font = '600 34px "IBM Plex Mono", monospace'; x.fillStyle = '#A49DB5'; x.textAlign = 'left'; x.fillText("Ne suivez plus l'actualité. Jouez-la.", 90, 1760); x.fillStyle = '#fff'; x.fillText('strillo.fr', 90, 1815);
+  return new Promise(ok => c.toBlob(ok, 'image/png'));
+}
+function montrerStory(blob) {
+  const u = URL.createObjectURL(blob);
+  feuille(`<h4>📸 Ton image</h4><div class="s">Appuie longuement sur l'image pour l'enregistrer, puis publie-la en story.</div><img src="${u}" alt="Image à partager en story" style="width:100%;border-radius:14px;margin:8px 0">`).classList.add('haut');
+}
+function partager(texte, lien, titre, story) {
   sb.rpc('noter', {p_type: 'partage', p_titre: null}).then(() => {}, () => {});
   const tout = texte + ' ' + lien, e = encodeURIComponent;
   const premiere = texte.split('\n')[0];
@@ -2863,10 +2911,21 @@ function partager(texte, lien, titre) {
              ['LinkedIn', 'in', '#0A66C2', `https://www.linkedin.com/sharing/share-offsite/?url=${e(lien)}`]];
   const f = feuille(`<h4>${esc(titre || 'Partager')}</h4><div class="s" style="white-space:pre-line">${esc(tout)}</div>
     <div class="rs-g">${R.map(([n, i, c, u]) => `<a href="${u}" target="_blank" rel="noopener" data-rs="${n}"><span class="ic" style="background:${c}">${i}</span>${n}</a>`).join('')}
+      <button type="button" data-rs-insta><span class="ic" style="background:linear-gradient(45deg,#F9CE34,#EE2A7B 55%,#6228D7)">◎</span>Instagram</button>
       <button type="button" data-rs-cop><span class="ic" style="background:#6B6478">⧉</span>Copier</button>
       ${navigator.share ? `<button type="button" data-rs-plus><span class="ic" style="background:#191523">⋯</span>Autres applis</button>` : ''}</div>
-    <div style="font-size:12px;color:var(--gris);text-align:center">Pour Instagram ou TikTok : « Copier », puis colle le texte dans ta story.</div>`);
+    <div style="font-size:12px;color:var(--gris);text-align:center">Instagram : une image de story est créée ; choisis ensuite Instagram (ou TikTok, Snapchat) dans le partage du téléphone.</div>`);
   f.classList.add('haut');
+  // image prête avant l'appui (le partage du téléphone doit partir tout de suite) ; sans modèle : la 1re ligne du texte, sans mots-dièse
+  const modele = story || {lignes: [texte.split('\n')[0].replace(/#\S+/g, '').replace(/[👉:\s]+$/u, '').trim()]};
+  let img = null; const pret = imageStory(modele).then(b => (img = b), () => null);
+  f.querySelector('[data-rs-insta]').onclick = async () => {
+    sb.rpc('noter', {p_type: 'partage_reseau', p_titre: 'Instagram'}).then(() => {}, () => {});
+    if (!img) { await pret; if (!img) { f.remove(); return dire("L'image n'a pas pu être créée."); } f.remove(); return montrerStory(img); }   // pas encore prête : on la montre, à enregistrer
+    const fic = new File([img], 'strillo.png', {type: 'image/png'}); f.remove();
+    if (navigator.canShare && navigator.canShare({files: [fic]})) { try { await navigator.share({files: [fic]}); return; } catch (x) { if (x.name === 'AbortError') return; } }
+    montrerStory(img);
+  };
   f.querySelectorAll('[data-rs]').forEach(a => a.addEventListener('click', () => { sb.rpc('noter', {p_type: 'partage_reseau', p_titre: a.dataset.rs}).then(() => {}, () => {}); setTimeout(() => f.remove(), 300); }));
   f.querySelector('[data-rs-cop]').onclick = async () => { try { await navigator.clipboard.writeText(tout); dire('Texte copié.'); } catch (x) { dire(tout); } f.remove(); };
   const plus = f.querySelector('[data-rs-plus]');
@@ -3813,7 +3872,7 @@ async function verifierBilan() {
   f.querySelector('[data-ok]').onclick = fermer;
   f.querySelector('[data-part]').onclick = async () => {
     const t = x ? `STRILLO · saison de ${moisDe(sa.id)} : ${x.rang}${x.rang === 1 ? 'er' : 'e'} sur ${x.nb}, ${pct(Number(x.pct))} ${x.palier ? PALIERS[x.palier][0] : ''} #STRILLO` : 'Je joue l\'actu sur STRILLO #STRILLO';
-    partager(t, location.origin + location.pathname, 'Partager mon résultat');
+    partager(t, location.origin + location.pathname, 'Partager mon résultat', x ? {etiq: 'SAISON DE ' + moisDe(sa.id).toUpperCase() + ' · @' + moi.pseudo, lignes: [`${x.rang}${x.rang === 1 ? 'er' : 'e'} sur ${x.nb} joueur${x.nb > 1 ? 's' : ''}`], gros: pct(Number(x.pct)), grosCol: Number(x.pct) < 0 ? '#FF7A93' : '#D9F24B', sous: 'de gain sur le mois'} : null);
   };
 }
 // trophées de ligue (recompenses.sql) : fond doré, à côté de ceux du classement général
