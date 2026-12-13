@@ -2533,15 +2533,20 @@ async function vTitre() {
 // Courbe générique : axe vertical gradué + survol (souris ou doigt) avec le détail du moment
 function graphe(svg, s, {H = 150, marqueurs = [], court = true} = {}) {
   const W = 342, L = 42, R = 6, T = 8, B = 8;
-  const ys = s.map(x => x.p), mn0 = Math.min(...ys), mx0 = Math.max(...ys), marge = (mx0 - mn0 || mx0 * .1 || 1) * .12;
+  // 13/12 (demande d'Eddy) : l'échelle tient compte du cours de tes achats, pour que chaque point bleu soit visible
+  const ys = s.map(x => x.p), ym = marqueurs.map(m => m.p).filter(x => x > 0);
+  const mn0 = Math.min(...ys, ...ym), mx0 = Math.max(...ys, ...ym), marge = (mx0 - mn0 || mx0 * .1 || 1) * .12;
   const mn = Math.max(0, mn0 - marge), mx = mx0 + marge;
   const X = i => L + i / (s.length - 1) * (W - L - R), Y = y => T + (H - T - B) * (1 - (y - mn) / (mx - mn || 1));
   const v = ys[ys.length - 1] / ys[0] - 1, col = v >= 0 ? '#0C8F57' : '#CE2F4C';
   const d = 'M' + s.map((x, i) => X(i).toFixed(1) + ',' + Y(x.p).toFixed(1)).join(' L');
   const graduations = [0, 1 / 3, 2 / 3, 1].map(f => mn + (mx - mn) * (0.08 + f * 0.84));
   const t0 = s[0].h.getTime(), t1 = s[s.length - 1].h.getTime();
-  const pts = marqueurs.map(m => { const tt = m.t.getTime(); if (tt < t0) return ''; const x = L + Math.min(1, (tt - t0) / ((t1 - t0) || 1)) * (W - L - R);
-    return `<circle cx="${x.toFixed(1)}" cy="${Y(m.p).toFixed(1)}" r="4.5" fill="#6D4AFF" stroke="#fff" stroke-width="2"/>`; }).join('');
+  // un achat plus ancien que la courbe : point bleu sur le bord gauche, à la hauteur de son cours, et trait pointillé de ce niveau
+  const pts = marqueurs.map(m => { const tt = m.t.getTime(), y = Y(m.p).toFixed(1);
+    if (tt < t0) return `<line x1="${L}" y1="${y}" x2="${W - R}" y2="${y}" stroke="#6D4AFF" stroke-width="1" stroke-dasharray="2 4" opacity=".55"/><circle cx="${L}" cy="${y}" r="4.5" fill="#6D4AFF" stroke="#fff" stroke-width="2"/>`;
+    const x = L + Math.min(1, (tt - t0) / ((t1 - t0) || 1)) * (W - L - R);
+    return `<circle cx="${x.toFixed(1)}" cy="${y}" r="4.5" fill="#6D4AFF" stroke="#fff" stroke-width="2"/>`; }).join('');
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   svg.innerHTML = graduations.map(g => `<line x1="${L}" y1="${Y(g).toFixed(1)}" x2="${W - R}" y2="${Y(g).toFixed(1)}" stroke="#E2DED2"/><text x="${L - 5}" y="${(Y(g) + 3.5).toFixed(1)}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#6A6477">${fmt(g)}</text>`).join('') +
     `<path d="${d} L${W - R},${H - B} L${L},${H - B} Z" fill="${col}" opacity=".1"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>${pts}` +
@@ -3557,7 +3562,7 @@ async function vPorteLigue(id, rapide = false) {
     <div class="rub">MES POSITIONS</div>
     <div class="liste">${ps.length ? ps.map(p => { const pv = Number(p.investi) ? Number(p.valeur) / Number(p.investi) - 1 : 0, o = ouverte === 'lg:' + p.t, achats = ords.filter(x => x.titre === p.t && x.sens === 'investir'), px = Number(p.q) ? Number(p.valeur) / Number(p.q) : 0;
       const lots = achats.slice(-6).map(a => { const val = Number(a.montant) * px / Number(a.prix), rr = val / Number(a.montant) - 1;
-        return `<div class="lot"><span style="color:var(--gris);min-width:0"><span class="q">${new Date(a.cree_le).toLocaleString('fr-FR', {weekday: 'short', hour: '2-digit', minute: '2-digit'})}</span>investi ${fmt(a.montant)} au cours de ${fmt(a.prix)}</span><span class="${cls(rr)}">${fmt(val)} · ${pct(rr)}</span></div>`; }).join('');
+        return `<div class="lot"><span style="color:var(--gris);min-width:0"><span class="q">${heureMsg(a.cree_le)}</span>investi ${fmt(a.montant)} au cours de ${fmt(a.prix)}</span><span class="${cls(rr)}">${fmt(val)} · ${pct(rr)}</span></div>`; }).join('');
       return `<div class="pos${o ? ' ouverte' : ''}"><button type="button" data-lp="${esc(p.t)}" aria-expanded="${o}"><span style="flex:1 1 auto;min-width:0"><span class="nom">${esc(nom(p.t))}</span><span class="sous">investi ${fmt(p.investi)} Ⓢ · ${achats.length} achat${achats.length > 1 ? 's' : ''}${(a => !a ? '' : a.mode === 'date' ? ' · ⏱ revente ' + esc(quandTxt(a.quand)) : ' · ⏱ revente auto')(XA.autos.find(a => a.titre === p.t))}</span></span><span style="text-align:right"><span style="display:block;font-family:var(--mono);font-weight:600;font-size:14px">${fmt(p.valeur)} Ⓢ</span><span class="${cls(pv)}" style="display:block;font-family:var(--mono);font-size:11px;font-weight:600">${pct(pv)}</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${o ? '#6D4AFF' : '#6A6477'}" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex:0 0 auto;transform:rotate(${o ? 180 : 0}deg)"><polyline points="6,10 12,16 18,10"/></svg></button>${o ? `<div class="lots"><svg id="p-courbe" viewBox="0 0 342 120" style="touch-action:pan-y;display:block;width:100%;height:auto;margin-bottom:2px" role="img" aria-label="Cours sur 7 jours, avec tes achats"></svg><div class="axes" id="p-axes" style="padding:0 2px 6px"></div>${lots}${etatL(l) === 'cours' ? blocAuto({titre: p.t, prix: px, valeur: Number(p.valeur), investi: Number(p.investi)}, XA) : ''}<button type="button" class="btn contour" style="min-height:38px;font-size:13px;margin-top:4px" data-lf="${esc(p.t)}">Voir la fiche du titre</button>${etatL(l) === 'cours' ? `<div style="display:flex;gap:8px"><button type="button" class="btn violet" style="min-height:38px;font-size:13px" data-la="${esc(p.t)}">Renforcer</button><button type="button" class="btn contour" style="min-height:38px;font-size:13px" data-lv2="${esc(p.t)}">Vendre</button></div>` : ''}</div>` : ''}</div>`; }).join('')
       : '<div class="vide">Aucun mot dans cette ligue pour l\'instant. Touche « Investir » pour placer tes 10 000 Ⓢ.</div>'}</div>
     <p style="font-size:12px;color:var(--gris);padding:10px 4px 0;line-height:1.5;margin:0">Portefeuille propre à la ligue : 10 000 Ⓢ au départ, ${etatL(l) === 'fin' ? 'ligue terminée le ' + esc(quandL(l.fin)) + ' (mots revendus au cours de la fin).' : etatL(l) === 'avant' ? 'départ ' + esc(quandL(l.debut)) + ', fin ' + esc(quandL(l.fin)) + '.' : 'fin ' + esc(quandL(l.fin)) + '.'} Ce que tu y fais ne change ni les cours ni ton classement général.</p>`;
@@ -3587,7 +3592,7 @@ function vPorte() {
   $('p-liste').innerHTML = porte.map(p => {
     const pv = p.valeur / p.investi - 1, o = ouverte === p.titre, achats = ordres.filter(x => x.titre === p.titre && x.sens === 'investir');
     const lots = achats.slice(-6).map(a => { const val = Number(a.montant) * Number(p.prix) / Number(a.prix), r = val / Number(a.montant) - 1;
-      return `<div class="lot"><span style="color:var(--gris);min-width:0"><span class="q">${new Date(a.cree_le).toLocaleString('fr-FR', {weekday: 'short', hour: '2-digit', minute: '2-digit'})}</span>investi ${fmt(a.montant)} au cours de ${fmt(a.prix)}</span><span class="${cls(r)}">${fmt(val)} · ${pct(r)}</span></div>`; }).join('');
+      return `<div class="lot"><span style="color:var(--gris);min-width:0"><span class="q">${heureMsg(a.cree_le)}</span>investi ${fmt(a.montant)} au cours de ${fmt(a.prix)}</span><span class="${cls(r)}">${fmt(val)} · ${pct(r)}</span></div>`; }).join('');
     return `<div class="pos${o ? ' ouverte' : ''}"><button type="button" data-p="${esc(p.titre)}" aria-expanded="${o}"><span style="flex:1 1 auto;min-width:0"><span class="nom">${esc(nom(p.titre))}</span><span class="sous">investi ${fmt(p.investi)} Ⓢ · ${achats.length} achat${achats.length > 1 ? 's' : ''}${(a => !a ? '' : a.mode === 'date' ? ' · ⏱ revente ' + esc(quandTxt(a.quand)) : ' · ⏱ revente auto')(autos.find(a => a.titre === p.titre))}</span></span><span style="text-align:right"><span style="display:block;font-family:var(--mono);font-weight:600;font-size:14px">${fmt(p.valeur)} Ⓢ</span><span class="${cls(pv)}" style="display:block;font-family:var(--mono);font-size:11px;font-weight:600">${pct(pv)}</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${o ? '#6D4AFF' : '#6A6477'}" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex:0 0 auto;transform:rotate(${o ? 180 : 0}deg)"><polyline points="6,10 12,16 18,10"/></svg></button>${o ? `<div class="lots"><svg id="p-courbe" viewBox="0 0 342 120" style="touch-action:pan-y" role="img" aria-label="Cours sur 7 jours, avec tes achats" style="display:block;width:100%;height:auto;margin-bottom:2px"></svg><div class="axes" id="p-axes" style="padding:0 2px 6px"></div>${lots}${blocAuto(p)}<button type="button" class="btn contour" style="min-height:38px;font-size:13px;margin-top:4px" data-f="${esc(p.titre)}">Voir la fiche du titre</button><div style="display:flex;gap:8px"><button type="button" class="btn violet" style="min-height:38px;font-size:13px" data-a="${esc(p.titre)}">Renforcer</button><button type="button" class="btn contour" style="min-height:38px;font-size:13px" data-v="${esc(p.titre)}">Vendre</button></div></div>` : ''}</div>`;
   }).join('');
   $('p-liste').querySelectorAll('[data-p]').forEach(b => b.onclick = () => { ouverte = ouverte === b.dataset.p ? null : b.dataset.p; vPorte(); });
@@ -3688,7 +3693,11 @@ async function courbePosition(t, cle = t, ords = ordres) {
   const marqueurs = ords.filter(o => o.titre === t && o.sens === 'investir').map(o => ({t: new Date(o.cree_le), p: Number(o.prix)}));
   graphe($('p-courbe'), s, {H: 120, marqueurs});
   const et = [0, .5, 1].map(f => s[Math.round(f * (s.length - 1))].h);
+  const anciens = marqueurs.some(m => m.t < s[0].h);
   $('p-axes').innerHTML = et.map((d, i) => `<span>${i === 2 ? 'maint.' : d.toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'})}</span>`).join('') + '<span style="color:#6D4AFF">● tes achats</span>';
+  let note = $('p-axes').nextElementSibling; if (note && !note.classList.contains('p-anc')) note = null;
+  if (anciens && !note) $('p-axes').insertAdjacentHTML('afterend', '<p class="p-anc" style="margin:4px 0 0;font-size:11.5px;color:var(--gris)">● à gauche et trait pointillé : un achat fait avant le début de la courbe, à la hauteur de son cours.</p>');
+  else if (!anciens && note) note.remove();
 }
 
 // ───── 04 · Classement : saison du mois, général, palmarès (saisons mensuelles, 2/12, décisions d'Eddy) ─────
