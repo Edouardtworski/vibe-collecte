@@ -36,7 +36,7 @@ const letemps = () => {
           L.suite = 0; await pause(1500);
           const j = JSON.parse(await r.text());
           return [...(j.documentsResults || '').matchAll(/href="(\/page\/(GDL|JDG)_(\d{4})_(\d\d)_(\d\d)\/(\d+)\/article\/(\d+)\/[^"]*)"/g)]
-            .map(m => ({u: 'https://www.letempsarchives.ch' + m[1], s: m[2], j: `${m[3]}-${m[4]}-${m[5]}`, p: +m[6]}));
+            .map(m => ({u: `https://www.letempsarchives.ch/page/${m[2]}_${m[3]}_${m[4]}_${m[5]}/${m[6]}/article/${m[7]}/`, s: m[2], j: `${m[3]}-${m[4]}-${m[5]}`, p: +m[6]}));
         }
         L.refus++; L.suite++; L.log.push(r.status + ' ' + qry.slice(0, 80));
       } catch (e) { L.suite++; L.log.push('' + e); }
@@ -60,18 +60,19 @@ const letemps = () => {
     return {lieu, autres, titre: titre.filter(w => !lieu.includes(w))};
   }
   const meilleur = l => l.find(r => r.p === 1) || l[0];      // la une d'abord, sinon le plus pertinent
+  const fiche = (l, niv, q) => { const b = meilleur(l); return {...b, u: b.u + encodeURIComponent(q), n: NOMS[b.s], niv, q, nb: l.length}; };
   async function chercher(x) {
     const T = termes(x); if (!T.lieu.length) return null;
     const lieu = '+(' + T.lieu.join(' ') + ')', J = jours(x.d);
     for (let i = 0; i < T.autres.length - 1 && i < 3; i++) {             // niveau 1 : lieu + deux autres noms
       const q = `${lieu} +${T.autres[i]} +${T.autres[i + 1]} +${J}`, l = await chercherQ(q);
       if (L.stop) return null;
-      if (l.length) return {...meilleur(l), n: NOMS[meilleur(l).s], niv: 1, q: [x.l, T.autres[i], T.autres[i + 1]].join(' '), nb: l.length};
+      if (l.length) return fiche(l, 1, [x.l, T.autres[i], T.autres[i + 1]].join(' '));
     }
     for (const w of T.titre.slice(0, 2)) {                               // niveau 2 : lieu + nom de l'événement (à relire)
       const l = await chercherQ(`${lieu} +${w} +${J}`);
       if (L.stop) return null;
-      if (l.length) return {...meilleur(l), n: NOMS[meilleur(l).s], niv: 2, q: [x.l, w].join(' '), nb: l.length};
+      if (l.length) return fiche(l, 2, [x.l, w].join(' '));
     }
     return null;
   }
