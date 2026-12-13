@@ -326,6 +326,10 @@ figure svg{display:block;width:100%;height:auto}
 .bilan .tr{font-size:72px;text-align:center;margin-top:12px}
 .bilan .kv{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #3a3448;font-size:14px}.bilan .kv:last-child{border:0}
 .bilan .bloc{background:#231E30;border:0;color:#F1EEF8}
+.insta-p{position:fixed;inset:0;z-index:89;background:rgba(25,21,35,.62);display:flex;align-items:center;justify-content:center;padding:max(18px,env(safe-area-inset-left,0px))}
+.insta-p .in{width:100%;max-width:360px;background:#191523;color:#F1EEF8;border-radius:22px;padding:24px 20px 18px;display:flex;flex-direction:column;gap:12px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.insta-p .ic{width:64px;height:64px;margin:0 auto;border-radius:18px;background:linear-gradient(45deg,#F9CE34,#EE2A7B 55%,#6228D7);display:flex;align-items:center;justify-content:center}
+.insta-p a.btn{text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center}
 
 /* Choix 1 h / 24 h */
 .cats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:10px 0 2px;padding-bottom:2px}
@@ -1250,6 +1254,7 @@ body.sans-chat .z-chat-c,body.sans-chat .cote-g{display:none!important}
     <a href="#calcul" class="bloc" style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px"><i class="i" aria-hidden="true">?</i>Comment sont calculés les cours ?<span style="margin-left:auto;color:var(--violet)">→</span></a>
     <a href="#" id="k-revoir" class="bloc" style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px"><i class="i" aria-hidden="true">▶</i>Revoir la présentation du jeu<span style="margin-left:auto;color:var(--violet)">→</span></a>
     <a href="#" id="k-demo" class="bloc admin-seul" hidden style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px"><i class="i" aria-hidden="true">🔄</i>Revivre le parcours d'un nouvel inscrit (admin)<span style="margin-left:auto;color:var(--violet)">→</span></a>
+    <a href="https://www.instagram.com/strillo_fr/" target="_blank" rel="noopener" id="k-insta" class="bloc" style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;text-decoration:none;color:inherit"><i class="i" aria-hidden="true">📷</i>Suis-nous sur Instagram<span style="margin-left:auto;color:var(--violet)">→</span></a>
     <a href="geokiosk.html" id="k-geo" class="bloc admin-seul" hidden style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px"><i class="i" aria-hidden="true">🌍</i>GeoKiosk : où se passe l'actu ? (essai)<span style="margin-left:auto;color:var(--violet)">→</span></a>
     <div class="bloc">
       <h3>LES RÈGLES EN BREF</h3>
@@ -1633,7 +1638,7 @@ async function charger() {
   sauverInstantane(); mesurer('perf_maj');       // ne pas effacer un montant en cours de saisie
   majFlash(); verifierGong(); pointerJour();
   chargerDistinctions().then(() => { if (ecranCourant() === 'ligue') vLigue(); });
-  verifierBilan(); chargerLigues();
+  verifierBilan(); chargerLigues(); proposerInsta();
 }
 
 // ───── 5/12 (demande d'Eddy : rapidité) : photo du jeu gardée dans le téléphone, montrée tout de suite à l'ouverture ─────
@@ -3875,6 +3880,29 @@ async function verifierBilan() {
     partager(t, location.origin + location.pathname, 'Partager mon résultat', x ? {etiq: 'SAISON DE ' + moisDe(sa.id).toUpperCase() + ' · @' + moi.pseudo, lignes: [`${x.rang}${x.rang === 1 ? 'er' : 'e'} sur ${x.nb} joueur${x.nb > 1 ? 's' : ''}`], gros: pct(Number(x.pct)), grosCol: Number(x.pct) < 0 ? '#FF7A93' : '#D9F24B', sous: 'de gain sur le mois'} : null);
   };
 }
+// 13/12 (demande d'Eddy) : invitation à suivre le compte Instagram, une seule fois par téléphone (« Plus tard » = dans 3 jours)
+const INSTA = 'https://www.instagram.com/strillo_fr/';
+function proposerInsta() {
+  if (proposerInsta.fait || !moi || navigator.webdriver) return;
+  let v = null; try { v = localStorage.getItem('strillo-insta'); } catch (e) { return; }
+  if (v === 'fait' || (v && Date.now() - +v < 3 * 864e5)) return;
+  if (!ordresPas().length) return;                       // pas pendant le premier pas
+  proposerInsta.fait = true;
+  setTimeout(() => {
+    if (!moi || document.querySelector('.bilan, .insta-p') || ($('accueil') && !$('accueil').hidden) || document.querySelector('.feuille-v')) { proposerInsta.fait = false; return; }
+    const f = document.createElement('div'); f.className = 'insta-p'; f.setAttribute('role', 'dialog'); f.setAttribute('aria-label', 'Suivre STRILLO sur Instagram');
+    f.innerHTML = `<div class="in"><div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="#fff" stroke="none"/></svg></div>
+      <div style="font-family:var(--titre);font-weight:800;font-size:22px;line-height:1.2">STRILLO est sur Instagram</div>
+      <div style="color:#cfc9dc;font-size:14.5px;line-height:1.45">Les mots qui montent, les meilleurs coups du mois et les nouveautés du jeu. Suis <b style="color:#D9F24B">@strillo_fr</b> pour ne rien rater.</div>
+      <a class="btn" data-ok href="${INSTA}" target="_blank" rel="noopener" style="background:var(--lime);color:#191523;font-weight:800">Suivre @strillo_fr</a>
+      <button type="button" class="lien" data-non style="color:#A49DB5;font-size:13.5px">Plus tard</button></div>`;
+    document.body.appendChild(f);
+    const fin = val => { try { localStorage.setItem('strillo-insta', val); } catch (e) {} f.remove(); };
+    f.querySelector('[data-ok]').onclick = () => { sb.rpc('noter', {p_type: 'partage_reseau', p_titre: 'insta_suivre'}).then(() => {}, () => {}); setTimeout(() => fin('fait'), 50); };
+    f.querySelector('[data-non]').onclick = () => fin(String(Date.now()));
+    f.onclick = e => { if (e.target === f) fin(String(Date.now())); };
+  }, 5000);
+}
 // trophées de ligue (recompenses.sql) : fond doré, à côté de ceux du classement général
 const vitrineLg = l => (l || []).map(x => `<div class="tlg"><b>${['', '🏆', '🥈', '🥉'][x.rang]}</b>${x.rang === 1 ? 'Champion' : x.rang + 'e'}<br><span style="font-weight:700">${embL(x.emo)} ${esc(x.nom)}</span><br>${esc(new Date(x.le).toLocaleDateString('fr-FR', {month: 'short', year: 'numeric'}))}</div>`).join('');
 const vitrineTout = (sa, lg) => { const a = vitrineLg(lg), b = (sa || []).some(x => x.palier) ? vitrine(sa) : ''; return a + b || vitrine(sa); };
@@ -4581,7 +4609,7 @@ $('k-revoir').onclick = e => { e.preventDefault(); montrerAccueil(); };
 $('k-demo').onclick = e => {
   e.preventDefault();
   try {
-    ['strillo-accueil-vu', 'strillo-lg-carte', 'strillo-notif-plus-tard', 'strillo-revue-lue', 'strillo-lvue', 'strillo-vue', 'strillo-cat', 'strillo-flash', 'strillo-geo-regles']
+    ['strillo-accueil-vu', 'strillo-lg-carte', 'strillo-notif-plus-tard', 'strillo-insta', 'strillo-revue-lue', 'strillo-lvue', 'strillo-vue', 'strillo-cat', 'strillo-flash', 'strillo-geo-regles']
       .forEach(k => localStorage.removeItem(k));
     localStorage.removeItem(pasCle()); localStorage.setItem('strillo-demo-nouveau', String(Date.now())); localStorage.setItem('strillo-demo-ligues', '1');
   } catch (x) {}
