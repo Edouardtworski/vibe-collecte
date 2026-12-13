@@ -305,6 +305,13 @@ def publier(dossier, sortie):
             trouves = json.load(f)
     except (OSError, ValueError):
         trouves = {}
+    # 13/12 : articles des archives du Temps (scripts/letemps_trouves.json, clé « date|lieu| ») quand Gallica n'a rien
+    try:
+        with open(os.path.join(os.path.dirname(__file__), "letemps_trouves.json"), encoding="utf-8") as f:
+            for k, v in json.load(f).items():
+                trouves.setdefault(k, v)
+    except (OSError, ValueError):
+        pass
     for nom in sorted(os.listdir(dossier)):
         if not nom.endswith(".json.gz"):
             continue

@@ -174,7 +174,9 @@
     const qIna = histo && String(L.date || '') >= '1945' ? (L.lire ? titreWiki(L.lire).replace(/\s*\(.*\)$/, '') : `${L.lieu} ${String(L.date).slice(0, 4)}`) : '';
     const ina = qIna ? `<a href="https://www.ina.fr/recherche?q=${encodeURIComponent(qIna)}" target="_blank" rel="noopener">📺 Archives de l'INA · chercher « ${esc(qIna)} » ↗</a>` : '';
     if (G) return tete
-      + `<a href="https://gallica.bnf.fr/ark:/12148/${esc(G.a)}/f${G.p}.item.r=${encodeURIComponent(G.m || '')}" target="_blank" rel="noopener">🗞️ ${esc(G.n)} du ${esc(dateTxt(G.j))}, ${G.p === 1 ? 'à la une' : 'page ' + G.p} · Gallica (BnF) ↗</a>`
+      + (G.u   // 13/12 : article retrouvé dans les archives du Temps (Gazette de Lausanne, Journal de Genève)
+        ? `<a href="${esc(G.u)}" target="_blank" rel="noopener">🗞️ ${esc(G.n.replace(/^(la|le) /, m => m[0].toUpperCase() + m.slice(1)))} du ${esc(dateTxt(G.j))}, ${G.p === 1 ? 'à la une' : 'page ' + G.p} · Archives Le Temps ↗</a>`
+        : `<a href="https://gallica.bnf.fr/ark:/12148/${esc(G.a)}/f${G.p}.item.r=${encodeURIComponent(G.m || '')}" target="_blank" rel="noopener">🗞️ ${esc(G.n)} du ${esc(dateTxt(G.j))}, ${G.p === 1 ? 'à la une' : 'page ' + G.p} · Gallica (BnF) ↗</a>`)
       + (G.x ? `<div class="gk-gal">« ${esc(G.x)}… »</div>` : '')
       + (L.lire ? `<a href="${esc(L.lire)}" target="_blank" rel="noopener">🏛️ L'événement · ${esc(titreWiki(L.lire))} ↗</a>` : '')
       + (L.w ? `<a href="${esc(L.w)}" target="_blank" rel="noopener">🔎 En savoir plus · ${esc(titreWiki(L.w))} ↗</a>` : '') + ina;
