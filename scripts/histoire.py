@@ -384,6 +384,22 @@ def nom_de_personne(masque):
     return bool(re.search(r"\{X\}\s+[A-ZÀ-Ý][a-zà-ÿ]|\{X\}-[A-ZÀ-Ý]|[A-Za-zà-ÿ]-\{X\}|\{X\} do\b", masque))   # « {X}-Belsen »
 
 
+# 13/12 (unes archivées, L'Humanité, 1997-2011) : villes qui sont aussi des prénoms, et lieu pris dans une liste de prénoms
+# (« Giuliana, {X} et Hussein » = Florence Aubenas) ou suivi d'une année (« Paris 2012 » = la candidature olympique)
+PRENOMS_VILLES = {"florence", "nancy", "victoria", "adelaide", "charlotte", "regina", "eugene", "orlando", "lourdes", "valentine"}
+
+
+def personne_presse(x):
+    m = x["masque"]
+    if norm(x["lieu"]).strip() in PRENOMS_VILLES:
+        return True
+    if re.search(r"\{X\}\s+(19|20)\d\d\b", m):
+        return True
+    if re.search(r"[A-ZÀ-Ý][a-zà-ÿ]+,\s+\{X\}\s+et\s+[A-ZÀ-Ý]|\{X\}\s+et\s+[A-ZÀ-Ý][a-zà-ÿ]+\b(?!\s*[:,.])", m):
+        return True
+    return nom_de_personne(m)
+
+
 # 11/12 (relecture Gallica) : le « lieu » est un titre de noblesse, pas une ville
 TITRE_NOBLE = re.compile(r"\b(duc|duchesse|prince|princesse|comte|comtesse|marquis|marquise|baron|baronne|vicomte|"
                          r"sire|seigneur|chevalier|Philippe|Louis|Charles|Henri|Jean|Marie|Jeanne|Anne)\s+(de |d['’])\{X\}", re.I)
@@ -467,6 +483,8 @@ def publier(dossier, sortie):
             if (norm(x["lieu"]).strip() in NON_LIEUX or PERSONNE.search(x["masque"])
                     or (x.get("source") == "fr.wikipedia.org" and nom_de_personne(x["masque"]))):
                 continue                                   # « John F. {X} », « variant {X} » : pas un lieu
+            if an < 2012 and x.get("source") not in SOURCES_WIKI and x.get("k") != "evt" and personne_presse(x):
+                continue                                   # 13/12 : unes archivées, L'Humanité (« Giuliana, {X} et Hussein »)
             if (x["masque"], x["date"][:7]) in vus:
                 continue
             vus.add((x["masque"], x["date"][:7]))
