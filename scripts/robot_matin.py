@@ -3,7 +3,7 @@
 
 Chaque matin (robot.yml), dans un vrai navigateur (Chromium, Playwright) :
   - la page strillo.fr/jouer.html se charge sans erreur de script ;
-  - la présentation s'ouvre, ses 5 écrans défilent, le formulaire d'inscription apparaît ;
+  - la présentation s'ouvre, ses écrans défilent, le formulaire d'inscription apparaît ;
   - les fichiers publiés avec la page sont frais : cours (< 40 min, > 1 000 mots), journaux radio, vidéos ;
   - la revue de presse du jour existe ; le bandeau d'actualité et une courbe se lisent (clé publique, comme un joueur).
 Rien n'est écrit dans le jeu (le visiteur robot n'est pas compté : navigator.webdriver). En cas de problème :
@@ -84,10 +84,12 @@ def main():
             page.wait_for_selector("#accueil:not([hidden])", timeout=20000)
             ok.append("présentation ouverte")
             page.wait_for_timeout(4000)              # vrais chiffres du moment
-            for _ in range(5):
-                page.click("#acc-suivant"); page.wait_for_timeout(900)
+            # 13/12 : la présentation passe de 5 à 4 écrans ; on avance tant que le bouton est là (8 fois au plus)
+            n = 0
+            while n < 8 and page.is_visible("#acc-suivant"):
+                page.click("#acc-suivant"); page.wait_for_timeout(900); n += 1
             page.wait_for_selector("#f-auth", state="visible", timeout=10000)
-            ok.append("formulaire d'inscription affiché après les 5 écrans")
+            ok.append(f"formulaire d'inscription affiché après les {n} écrans")
             if erreurs:
                 pb.append("erreurs de script dans la page : " + " | ".join(erreurs[:3]))
             nav.close()
