@@ -10,9 +10,11 @@
 <meta property="og:title" content="STRILLO · Ne suivez plus l'actualité. Jouez-la.">
 <meta property="og:description" content="Le jeu où la presse fait les cours : investis sur les mots de l'actu et défie tes proches.">
 <meta property="og:url" content="https://strillo.fr/jouer.html">
-<meta property="og:image" content="https://strillo.fr/icone-512.png">
-<meta property="og:image:width" content="512">
-<meta property="og:image:height" content="512">
+<meta property="og:image" content="https://strillo.fr/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://strillo.fr/og.png">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4737,6 +4739,16 @@ else {
     history.replaceState(null, '', location.pathname); setTimeout(() => dire('Ce lien a déjà servi ou a expiré : redemande « Mot de passe oublié ? ».'), 600);
   }
   sb = window.supabase.createClient(C.url, C.cle, {global: {fetch: fetchSur}});
+  // 13/12 : le lien de l'e-mail « Mot de passe oublié » mène directement à strillo.fr (?token_hash=…&type=recovery),
+  // sans passer par l'adresse technique de la base ; on l'échange ici contre une session puis on demande le nouveau mot de passe.
+  { const q = new URLSearchParams(location.search), th = q.get('token_hash'), ty = q.get('type');
+    if (th && ty === 'recovery') {
+      history.replaceState(null, '', location.pathname);
+      sb.auth.verifyOtp({token_hash: th, type: 'recovery'}).then(r => {
+        if (r.error) setTimeout(() => dire('Ce lien a déjà servi ou a expiré : redemande « Mot de passe oublié ? ».'), 600);
+        else { $('nmdp').hidden = false; $('accueil').hidden = true; setTimeout(() => $('nmdp-1').focus(), 300); }
+      });
+    } }
   bande();
   sb.auth.onAuthStateChange((evt, session) => {
     if (evt === 'PASSWORD_RECOVERY') { $('nmdp').hidden = false; $('accueil').hidden = true; setTimeout(() => $('nmdp-1').focus(), 300); }
