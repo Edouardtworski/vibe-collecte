@@ -43,7 +43,7 @@ body.sans-nav .app{padding-bottom:env(safe-area-inset-bottom,0px)}
 .majb{width:100%}
 /* Marché allégé + premier pas (2/12, décision d'Eddy) */
 .tete .m-d{display:flex;align-items:center;gap:8px}
-#g-btn{display:flex;justify-content:center;min-height:44px}
+#g-btn{display:flex;justify-content:center;min-height:44px;color-scheme:light}
 .ou-sep{display:flex;align-items:center;gap:10px;margin:14px 0 4px;font-size:12px;color:var(--gris2)}.ou-sep::before,.ou-sep::after{content:"";flex:1;height:1px;background:var(--trait)}
 .legal-lien{font-size:12px;line-height:1.5;color:var(--gris2);text-align:center;margin:10px 0 0}.legal-lien a{color:inherit;text-decoration:underline}
 .m-maj{font-family:var(--mono);font-size:10.5px;color:var(--gris2);white-space:nowrap}
@@ -2761,7 +2761,7 @@ function vConfirm() {
     $('c-detail').textContent = d.prixAchat ? `acheté à ${fmt(d.prixAchat)} → revendu à ${fmt(d.prix)}` : `revendu à ${fmt(d.prix)}`;
     $('c-perf').textContent = pct(v); $('c-perf').style.color = v >= 0 ? '#0C8F57' : '#CE2F4C';
   }
-  $('c-nom').textContent = n; $('c-sign').textContent = d.attente ? '⏳ enregistrement…' : `@${moi.pseudo} · bêta · ${d.achat ? 'je le sens venir' : "je l'avais vu venir"}`;
+  $('c-nom').textContent = n; $('c-sign').textContent = d.attente ? '⏳ enregistrement…' : `@${moi.pseudo} · ${d.achat ? 'je le sens venir' : "je l'avais vu venir"}`;
   $('c-partager').disabled = !!d.attente;
 }
 $('c-partager').onclick = async () => {
