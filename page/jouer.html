@@ -1579,9 +1579,11 @@ async function toutesCotes() {
       grands = f.grands || null;
       // + les mots cotés depuis la fabrication du fichier (1/12 : PRISON créé par Eddy restait introuvable jusqu'au passage suivant)
       // (cours.maj = heure du dernier quart d'heure de presse, pas la création : on part de titres.cree_le)
-      const [vif, crees] = await Promise.all([sb.from('cotes').select('*').neq('joueurs', 0).limit(1000),
-                                              sb.from('titres').select('titre').eq('statut', 'actif').gt('cree_le', f.genere).limit(200)]);
-      const ids = (crees.data || []).map(x => x.titre);
+      // 13/12 (cas GÉRARD FILOCHE) : aussi les mots validés depuis (créés avant, donc absents du fichier jusqu'au passage suivant)
+      const [vif, crees, valides] = await Promise.all([sb.from('cotes').select('*').neq('joueurs', 0).limit(1000),
+                                              sb.from('titres').select('titre').eq('statut', 'actif').gt('cree_le', f.genere).limit(200),
+                                              sb.from('titres').select('titre').eq('statut', 'actif').gt('valide_le', f.genere).limit(200)]);
+      const ids = [...new Set((crees.data || []).concat(valides.data || []).map(x => x.titre))];
       const neufs = ids.length ? await sb.from('cotes').select('*').in('titre', ids) : {data: []};
       if (!vif.error) {
         const m = new Map(f.cotes.map(c => [c.titre, c]));
