@@ -43,6 +43,8 @@ body.sans-nav .app{padding-bottom:env(safe-area-inset-bottom,0px)}
 .majb{width:100%}
 /* Marché allégé + premier pas (2/12, décision d'Eddy) */
 .tete .m-d{display:flex;align-items:center;gap:8px}
+#g-btn{display:flex;justify-content:center;min-height:44px}
+.ou-sep{display:flex;align-items:center;gap:10px;margin:14px 0 4px;font-size:12px;color:var(--gris2)}.ou-sep::before,.ou-sep::after{content:"";flex:1;height:1px;background:var(--trait)}
 .legal-lien{font-size:12px;line-height:1.5;color:var(--gris2);text-align:center;margin:10px 0 0}.legal-lien a{color:inherit;text-decoration:underline}
 .m-maj{font-family:var(--mono);font-size:10.5px;color:var(--gris2);white-space:nowrap}
 .m-maj b{font-weight:600;color:var(--gris);font-variant-numeric:tabular-nums}
@@ -916,6 +918,7 @@ body.sans-chat .z-chat-c,body.sans-chat .cote-g{display:none!important}
       <h1>Ne suivez plus l'actualité. <span>Jouez-la.</span></h1>
       <p>Repère les sujets dont la presse va parler et place tes strilli dessus. Plus les médias en parlent, plus tu gagnes. Une nouvelle façon de suivre l'actu.</p>
       <form class="formu" id="f-auth" novalidate>
+        <div id="g-zone" hidden><div id="g-btn"></div><div class="ou-sep"><span>ou avec ton e-mail</span></div></div>
         <div id="bloc-pseudo" hidden style="display:flex;flex-direction:column;gap:10px">
           <label for="pseudo">TON PSEUDO (VISIBLE AU CLASSEMENT)</label>
           <input id="pseudo" autocomplete="nickname" maxlength="24" placeholder="Choisis ton pseudo">
@@ -1453,6 +1456,17 @@ body.sans-chat .z-chat-c,body.sans-chat .cote-g{display:none!important}
     <button type="button" class="btn violet" id="nmdp-ok" style="width:100%">Enregistrer et jouer</button>
   </div>
 </div>
+<div id="gpseudo" hidden role="dialog" aria-label="Choisis ton pseudo" style="position:fixed;inset:0;z-index:260;background:var(--papier);color:var(--encre);display:flex;align-items:center;justify-content:center;padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))">
+  <div style="width:100%;max-width:380px">
+    <div style="font-size:40px">👋</div>
+    <h2 style="font-family:var(--titre);font-size:26px;margin:8px 0 6px">Bienvenue ! Choisis ton pseudo</h2>
+    <p class="sous" style="margin:0 0 18px;line-height:1.45">C'est le nom que les autres joueurs verront au classement. Ton adresse Gmail, elle, reste privée.</p>
+    <label for="gpseudo-in" class="sous" style="font-size:12px">TON PSEUDO</label>
+    <input id="gpseudo-in" autocomplete="nickname" maxlength="24" style="width:100%;box-sizing:border-box;margin:4px 0 6px;padding:12px 14px;border:1.5px solid var(--encre);border-radius:12px;background:var(--blanc);color:var(--encre);font-size:16px">
+    <p id="gpseudo-err" style="color:#CE2F4C;font-size:13px;min-height:18px;margin:4px 0 8px"></p>
+    <button type="button" class="btn violet" id="gpseudo-ok" style="width:100%">C'est parti</button>
+  </div>
+</div>
 <div id="gong" role="dialog" aria-label="Résultat de la mise à jour" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -1543,6 +1557,7 @@ function modeAuth(insc) {
   $('b-auth').textContent = insc ? 'Créer mon compte · 10 000 Ⓢ' : 'Se connecter';
   $('b-bascule-auth').textContent = insc ? "J'ai déjà un compte : me connecter" : 'Pas encore de compte ? Créer le mien';
   $('mdp').autocomplete = insc ? 'new-password' : 'current-password';
+  brancherGoogle();
 }
 $('b-bascule-auth').onclick = () => modeAuth(!inscription);
 $('f-auth').onsubmit = async e => {
@@ -1567,6 +1582,55 @@ function traduire(m) {
   if (/statement timeout/i.test(m)) return 'La base a mis trop de temps à répondre. Réessaie dans une minute ; si ça recommence, signale-le dans « Remarques ».';
   return m;
 }
+// 13/12 (demande d'Eddy) : « Continuer avec Google » par le bouton officiel de Google (Google Identity Services) :
+// la fenêtre de Google affiche strillo.fr (pas l'adresse de la base). Le jeton est donné à Supabase (signInWithIdToken).
+const GOOGLE_ID = '706265875353-d5gm9neiv89fejof5f13mdl8nup923b4.apps.googleusercontent.com';
+const CLE_GPSEUDO = 'strillo-gpseudo';
+async function empreinte(t) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+function brancherGoogle() {
+  if (moi || navigator.webdriver || !window.crypto?.subtle) return;
+  if (brancherGoogle.pret) { if ($('accueil').hidden) try { google.accounts.id.prompt(); } catch (e) {} return; }
+  if (brancherGoogle.enCours) return; brancherGoogle.enCours = true;
+  const sc = document.createElement('script'); sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true;
+  sc.onerror = () => { brancherGoogle.enCours = false; };
+  sc.onload = async () => {
+    try {
+      const brut = [...crypto.getRandomValues(new Uint8Array(24))].map(x => x.toString(16).padStart(2, '0')).join('');
+      google.accounts.id.initialize({client_id: GOOGLE_ID, nonce: await empreinte(brut), callback: r => connexionGoogle(r.credential, brut),
+        ux_mode: 'popup', context: 'signin', itp_support: true, use_fedcm_for_prompt: true, cancel_on_tap_outside: true});
+      const l = Math.min(340, Math.max(220, ($('f-auth').clientWidth || 320)));
+      google.accounts.id.renderButton($('g-btn'), {theme: 'outline', size: 'large', shape: 'pill', text: 'continue_with', locale: 'fr', width: l});
+      $('g-zone').hidden = false; brancherGoogle.pret = true;
+      if ($('accueil').hidden && !moi) google.accounts.id.prompt();
+    } catch (e) { brancherGoogle.enCours = false; }
+  };
+  document.head.appendChild(sc);
+}
+async function connexionGoogle(jeton, brut) {
+  const err = t => { $('m-auth').textContent = t; $('m-auth').hidden = false; };
+  const r = await sb.auth.signInWithIdToken({provider: 'google', token: jeton, nonce: brut});
+  if (r.error) return err(traduire(r.error.message));
+  const u = r.data.user, neuf = u && Date.now() - new Date(u.created_at).getTime() < 3 * 60 * 1000;
+  if (neuf) {
+    if (idVisiteur()) sb.rpc('noter_inscription', {p_id: idVisiteur()}).then(() => {}, () => {});
+    try { localStorage.setItem(CLE_GPSEUDO, (u.user_metadata?.given_name || u.user_metadata?.name || '').slice(0, 24) || '1'); } catch (e) {}
+    montrerPseudoGoogle();
+  }
+}
+function montrerPseudoGoogle() {
+  let v = null; try { v = localStorage.getItem(CLE_GPSEUDO); } catch (e) {}
+  if (!v || !$('gpseudo').hidden) return;
+  $('gpseudo-in').value = v === '1' ? '' : v; $('gpseudo').hidden = false; setTimeout(() => $('gpseudo-in').focus(), 300);
+}
+$('gpseudo-ok').onclick = async () => {
+  const p = $('gpseudo-in').value.trim().replace(/^@/, ''), err = t => $('gpseudo-err').textContent = t;
+  if (p.length < 2) return err('2 caractères minimum.');
+  $('gpseudo-ok').disabled = true;
+  const r = await sb.rpc('maj_profil', {p_pseudo: p}); $('gpseudo-ok').disabled = false;
+  if (r.error) return err(traduire(r.error.message));
+  try { localStorage.removeItem(CLE_GPSEUDO); } catch (e) {}
+  $('gpseudo').hidden = true; if (moi) moi.pseudo = p; charger();
+};
 $('b-deco').onclick = () => sb.auth.signOut();
 
 // ───── Données ─────
@@ -4681,6 +4745,7 @@ else {
       if (retourGeo()) { try { localStorage.removeItem('strillo-retour'); } catch (e) {} return location.replace('geokiosk.html'); }   // connexion demandée par GeoKiosk
       clearInterval(minuteur); moi = {id: session.user.id}; if (!debutSession) debutSession = performance.now();
       try { restaurerInstantane(); } catch (e) {}
+      setTimeout(montrerPseudoGoogle, 400);
       charger(); minuteur = setInterval(() => { if (!document.hidden) charger(); }, 120000);   // 1/12 : 2 min (au lieu de 1), rien si l'appli est en arrière-plan
     } else { clearInterval(minuteur); if (moi?.id) try { localStorage.removeItem(CLE_PHOTO(moi.id)); } catch (e) {} moi = null; cotes = []; modeAuth(false); afficher(); if (!accVu() && !retourGeo()) montrerAccueil(); }
   });
