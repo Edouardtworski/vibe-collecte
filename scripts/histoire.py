@@ -438,9 +438,14 @@ def charger(sortie):
                            "masque": m["m"], "source": m.get("s"), "url": m.get("u"), "epoque": i["id"], "date_txt": m["d"],
                            "genre": m.get("k"), "lire": m.get("r"), "savoir": m.get("w"), "actuel": m.get("a"),
                            "gallica": m.get("g")})
-        for k in range(0, len(lignes), 500):
-            sb.appel("POST", "/rest/v1/geo_lieux?on_conflict=jour,lieu,titre", lignes[k:k + 500],
+        # 13/12 (condition d'Eddy : ne jamais ralentir le jeu ni la base) : petits paquets de 200, 2 s de pause entre deux,
+        # et rien pendant un passage de collecte (5 premières minutes de chaque quart d'heure)
+        for k in range(0, len(lignes), 200):
+            while time.gmtime().tm_min % 15 < 5:
+                time.sleep(20)
+            sb.appel("POST", "/rest/v1/geo_lieux?on_conflict=jour,lieu,titre", lignes[k:k + 200],
                      prefer="resolution=merge-duplicates,return=minimal")   # 10/12 : met aussi à jour les liens (Gallica)
+            time.sleep(2)
         total += len(lignes)
         print(i["id"], len(lignes), "manches envoyées", flush=True)
     print("total", total, flush=True)
