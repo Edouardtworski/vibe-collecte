@@ -553,6 +553,17 @@
     try { duel.e = await rpc('geo_etat', {p_duel: id}); } catch (e) { dire2(e.message); return accueil(); }
     route();
   }
+  // 13/12 (données sortantes de Supabase, décision d'Eddy « A ») : pendant l'attente, on demande seulement un petit « pouls »
+  // du duel (geo_pouls) ; l'état complet (geo_etat) n'est relu que quand quelque chose a changé
+  async function pouls() {
+    if (!pouls.ko) {
+      try { return await rpc('geo_pouls', {p_duel: duel.id}); }
+      catch (e) { if (/geo_pouls/.test(e.message || '')) pouls.ko = true; else throw e; }
+    }
+    const x = await rpc('geo_etat', {p_duel: duel.id}); duel.e = x;
+    return {statut: x.statut, adv: !!x.adv, adv_pseudo: x.adv ? x.adv.pseudo : null, resolues: x.resolues, courante: x.courante};
+  }
+  async function relire() { duel.e = await rpc('geo_etat', {p_duel: duel.id}); return duel.e; }
   function route() {
     const e = duel.e;
     if (e.statut === 'fini') return finDuel();
@@ -585,14 +596,25 @@
     page(entete('DUEL · EN DIRECT') + (e.hasard
       ? `<h1><span class="gk-pouls"></span>On cherche…</h1><p style="color:#9AA6BF">Un adversaire au hasard. Si personne n'arrive en 8 secondes, tu joues contre le 🤖 Robot.</p>`
       : `<h1>Ton défi est prêt</h1><p style="color:#9AA6BF">Envoie le lien : la partie démarre dès que ton ami l'ouvre. Garde cet écran ouvert.</p>${blocInvit(e)}`)
-      + `<p style="margin-top:16px"><span class="gk-pouls"></span>En attente de ton adversaire…</p>
+      + `<p style="margin-top:16px" data-att><span class="gk-pouls"></span>En attente de ton adversaire…</p>
       <button class="gk-b bis" style="width:100%;margin-top:10px" data-ann>Annuler le défi</button>`);
     brancherInvit(e);
     q('[data-ann]').onclick = async () => { stop(); try { await rpc('geo_annuler', {p_duel: duel.id}); } catch (x) {} accueil(); };
-    sondage = setInterval(async () => {
-      try { duel.e = await rpc('geo_etat', {p_duel: duel.id}); } catch (x) { return; }
-      if (duel.e.adv || duel.e.statut !== 'attente') { stop(); trouve(); }
-    }, 2000);
+    // 13/12 (décision d'Eddy « B ») : au bout de 5 min, on arrête de demander et on propose « Toujours là ? »
+    const attendre = () => {
+      const debut = Date.now();
+      sondage = setInterval(async () => {
+        if (Date.now() - debut > 5 * 60 * 1000) {
+          stop();
+          const z = q('[data-att]'); if (z) z.outerHTML = `<div data-att style="margin-top:16px"><p style="color:#9AA6BF;margin:0 0 8px">Ton adversaire n'est pas encore arrivé.</p><button class="gk-b lime" style="width:100%" data-la>Toujours là ? Continuer d'attendre</button></div>`;
+          const b = q('[data-la]'); if (b) b.onclick = () => { const w = q('[data-att]'); if (w) w.outerHTML = `<p style="margin-top:16px" data-att><span class="gk-pouls"></span>En attente de ton adversaire…</p>`; attendre(); };
+          return;
+        }
+        let p; try { p = await pouls(); } catch (x) { return; }
+        if (p.adv || p.statut !== 'attente') { stop(); try { await relire(); } catch (x) { return; } trouve(); }
+      }, 2000);
+    };
+    attendre();
   }
   function trouve() {
     const e = duel.e;
@@ -645,10 +667,10 @@
     lancerChrono(() => validerDuel());
     if (e.mode === 'direct') sondage = setInterval(async () => {       // l'adversaire a-t-il répondu ? (il ne reste alors que 15 s)
       if (etat.valide) return;
-      try { const x = await rpc('geo_etat', {p_duel: duel.id}); duel.e = x;
+      try { const x = await pouls();
         if (x.courante && x.courante.k === etat.k && x.courante.adv_repondu && !etat.flash) {
           etat.flash = true; etat.reste = Math.min(etat.reste, x.courante.reste); chrono();
-          q('.gk-carte').insertAdjacentHTML('afterend', `<div class="gk-flash">⚡ ${esc(x.adv.pseudo)} a répondu · plus que ${etat.reste} s</div>`); }
+          q('.gk-carte').insertAdjacentHTML('afterend', `<div class="gk-flash">⚡ ${esc(x.adv_pseudo || 'Ton adversaire')} a répondu · plus que ${etat.reste} s</div>`); }
         if (x.statut === 'fini' || (x.courante && x.courante.k > etat.k)) validerDuel();
       } catch (err) {} }, 1500);
   }
@@ -684,13 +706,14 @@
       if (e.mode === 'direct' && !fini) { let n = 8; const d = () => { const z = v.querySelector('[data-dec]'); if (z) z.textContent = `(${n})`; };
         d(); minuteur = setInterval(() => { n--; d(); if (n <= 0) { stop(); jouerManche(); } }, 1000); } }
     if (e.mode === 'direct' && !m.regle) sondage = setInterval(async () => {      // attendre la réponse de l'adversaire (15 s au plus)
-      try { duel.e = await rpc('geo_etat', {p_duel: duel.id}); const x = duel.e.manches.find(y => y.k === etat.k);
-        if (x && x.regle) { stop(); resultatManche(false); } } catch (err) {} }, 1500);
+      try { const p = await pouls();
+        if (p.resolues >= etat.k || p.statut === 'fini') { stop(); await relire(); resultatManche(false); } } catch (err) {} }, 1500);
   }
   function attendreManche() {   // direct : déjà répondu (après une reprise), on attend l'adversaire
     page(entete('DUEL · EN DIRECT') + `<h1><span class="gk-pouls"></span>Patience…</h1><p style="color:#9AA6BF">${esc(duel.e.adv ? duel.e.adv.pseudo : 'Ton adversaire')} termine le titre en cours.</p>${barres(duel.e)}`);
-    sondage = setInterval(async () => { try { duel.e = await rpc('geo_etat', {p_duel: duel.id}); } catch (x) { return; }
-      if (duel.e.statut === 'fini') { stop(); finDuel(); } else if (duel.e.courante && !duel.e.courante.repondu) { stop(); jouerManche(); } }, 2000);
+    sondage = setInterval(async () => { let p; try { p = await pouls(); } catch (x) { return; }
+      if (p.statut === 'fini' || (p.courante && !p.courante.repondu)) { stop(); try { await relire(); } catch (x) { return; }
+        duel.e.statut === 'fini' ? finDuel() : jouerManche(); } }, 2000);
   }
   function finDuel() {
     const e = duel.e, g = e.gagnant;
