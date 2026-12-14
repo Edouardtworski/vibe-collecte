@@ -80,7 +80,7 @@ FLUX = {
     "Le Télégramme": ["gn:letelegramme.fr"],
     "La Provence": ["gn:laprovence.com"],
     # ── tech et sciences (ajout du 30/11/2026) ──
-    "01net": ["https://www.01net.com/feed/"],
+    "01net": ["https://www.01net.com/feed/", "gn:01net.com"],   # 14/12 : 01net refuse les machines GitHub (403)
     "Futura": ["https://www.futura-sciences.com/rss/actualites.xml"],
     "Sciences et Avenir": ["https://www.sciencesetavenir.fr/rss.xml"],
     "Frandroid": ["https://www.frandroid.com/feed"],
