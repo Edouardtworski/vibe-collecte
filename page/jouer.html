@@ -3847,8 +3847,8 @@ function vLigue() {
   const ong = document.querySelector('.l-ong[aria-label="Classements"]');
   let bl = ong.querySelector('[data-lv="ligues"]');
   if (liguesOk() && !bl) { bl = document.createElement('button'); bl.type = 'button'; bl.setAttribute('role', 'tab'); bl.dataset.lv = 'ligues'; bl.textContent = 'Ligues';
-    bl.onclick = () => { lVue = 'ligues'; try { localStorage.setItem('strillo-lvue', lVue); } catch (e) {} vLigue(); }; ong.prepend(bl);
-    if (!vLigue.init) { vLigue.init = true; let v = null; try { v = localStorage.getItem('strillo-lvue'); } catch (e) {} if (!v || v === 'saison') lVue = 'ligues'; } }
+    bl.onclick = () => { lVue = 'ligues'; try { localStorage.setItem('strillo-lvue', lVue); } catch (e) {} vLigue(); };
+    ong.querySelector('[data-lv="saison"]').after(bl); }   // 14/12 (demande d'Eddy) : Général · Ligues · Palmarès
   if (bl) bl.hidden = !liguesOk();
   if (lVue === 'ligues' && !liguesOk()) lVue = 'saison';
   // 4/12 au soir (décision d'Eddy) : avec les ligues, 3 bulles seulement — Ligues · Général (le classement du mois) · Palmarès ;
@@ -3875,6 +3875,8 @@ function vDirect() {
   fil();
 }
 document.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => { lVue = b.dataset.lv; try { localStorage.setItem('strillo-lvue', lVue); } catch (e) {} vLigue(); });
+// 14/12 (demande d'Eddy) : le bouton « Classement » de la barre du bas ouvre toujours le classement Général
+document.querySelectorAll('nav a[data-o="ligue"], a[data-o="ligue"]').forEach(a => a.addEventListener('click', () => { lVue = 'saison'; try { localStorage.setItem('strillo-lvue', lVue); } catch (e) {} setTimeout(() => { if (!$('e-ligue').hidden) vLigue(); }, 0); }));
 function vGeneral() {
   $('l-info').textContent = `${classement.length} joueur${classement.length > 1 ? 's' : ''} · tout le monde joue ensemble`;
   const premier = classement[0]?.total ?? 0;
