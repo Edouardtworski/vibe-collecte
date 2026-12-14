@@ -587,6 +587,11 @@ def publier(dossier, sortie):
                 trouves.setdefault(k, v)
     except (OSError, ValueError):
         pass
+    try:
+        with open(os.path.join(os.path.dirname(__file__), "une100_relu.json"), encoding="utf-8") as f:
+            relu100 = json.load(f)
+    except (OSError, ValueError):
+        relu100 = {}
     for nom in sorted(os.listdir(dossier)):
         if not nom.endswith(".json.gz"):
             continue
@@ -612,6 +617,13 @@ def publier(dossier, sortie):
                 an = int(x["date"][:4])
             except (KeyError, ValueError):
                 continue
+            if x.get("k") == "une100":              # 14/12 : relues une à une (scripts/une100_relu.json : texte corrigé)
+                t_relu = relu100.get(f"{x['date']}|{x['lieu']}")
+                if not t_relu:
+                    continue
+                tete, _, suite = t_relu.partition(" — ")
+                x["masque"] = t_relu
+                x["titre"] = tete.replace("{X}", x["lieu"].upper() if tete.isupper() else x["lieu"]) + (" — " + suite.replace("{X}", x["lieu"]) if suite else "")
             n = " " + norm(x["titre"]) + " "
             if (an >= 1946 or x.get("k") == "une100") and any(d in n for d in DRAME_AUTO + DRAME_GEO):
                 continue
