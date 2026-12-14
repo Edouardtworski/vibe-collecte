@@ -1722,8 +1722,13 @@ function restaurerInstantane() {
 }
 // ───── 5/12 : temps réels mesurés chez les joueurs (écran Admin → « Vitesse chez les joueurs ») ─────
 const mesures = {}; let debutSession = 0;
+// 14/12 (étude des lenteurs) : une mesure prise après un passage en arrière-plan (téléphone en veille, autre appli) compterait
+// le temps de veille (jusqu'à 2 h 36 vu) : elle n'est pas envoyée
+let passeFond = document.hidden;
+document.addEventListener('visibilitychange', () => { if (document.hidden) passeFond = true; });
 function mesurer(type, extra, ms) {
   if (mesures[type] && !ms) return; mesures[type] = true;
+  if ((!ms && passeFond) || document.hidden) return;
   const v = Math.round(ms ?? performance.now());   // depuis le début du chargement de la page
   const net = navigator.connection?.effectiveType || '';   // 10/12 : cette ligne était restée dans le commentaire au-dessus (net inconnu → mesure jamais envoyée)
   // 11/12 : après une connexion ou une inscription faite pendant la visite, on compte depuis la connexion (sinon le temps passé à taper le mot de passe était compté)
