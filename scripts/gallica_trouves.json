@@ -1,2626 +1,3714 @@
 {
- "1939-04-20|Berlin|Le de Hitler, est l'occasion d'une immense parade militaire ": {
-  "a": "bpt6k683650j",
-  "p": 1,
-  "j": "1939-04-25",
-  "n": "Le Petit Parisien",
-  "m": "Hitler",
-  "x": ""
- },
- "1939-06-06|Londres|Le général Gamelin, nommé chef d’état-major de la Défense na": {
-  "a": "bpt6k6836932",
-  "p": 1,
-  "j": "1939-06-08",
-  "n": "Le Petit Parisien",
-  "m": "Gamelin",
-  "x": "Londres, 7 juin. Le général Gamelin, pendant tous ses déplacements en Angleterre durant cette journée, a été"
- },
- "1939-07-10|Londres|Devant l’aggravation de la tension germano-polonaise, le min": {
-  "a": "bpt6k683727g",
-  "p": 2,
-  "j": "1939-07-12",
-  "n": "Le Petit Parisien",
-  "m": "Bonnet",
-  "x": ""
- },
- "1939-12-17|Montevideo|Le cuirassé de poche allemand Admiral Graf von Spee se réfug": {
-  "a": "bpt6k683887v",
-  "p": 1,
-  "j": "1939-12-19",
-  "n": "Le Petit Parisien",
-  "m": "Spee",
-  "x": "l'agonie volontaire du Graf von Spee"
- },
- "1942-02-09|New York|Incendie du paquebot Normandie dans le port de {X}.": {
-  "a": "bpt6k6846003",
-  "p": 1,
-  "j": "1942-02-11",
-  "n": "Le Petit Parisien",
-  "m": "Normandie",
-  "x": ""
- },
- "1942-03-27|Saint-Nazaire|Un raid britannique, l'Opération Chariot permet de rendre la": {
-  "a": "bpt6k684641v",
-  "p": 1,
-  "j": "1942-03-30",
-  "n": "Le Petit Parisien",
-  "m": "Saint-Nazaire",
-  "x": "La tentative de débarquement à Saint-Nazaire"
- },
- "1942-03-28|Saint-Nazaire|Raid de commandos britanniques sur {X}.": {
-  "a": "bpt6k684641v",
-  "p": 1,
-  "j": "1942-03-30",
-  "n": "Le Petit Parisien",
-  "m": "Saint-Nazaire",
-  "x": "La tentative de débarquement à Saint-Nazaire"
- },
- "1942-10-23|Montgomery|Début de la seconde bataille d'El Alamein. La armée britanni": {
-  "a": "bpt6k684820d",
-  "p": 2,
-  "j": "1942-10-27",
-  "n": "Le Petit Parisien",
-  "m": "Alamein",
-  "x": ""
- },
- "1942-11-19|Volgograd|À Stalingrad (aujourd'hui {X}), les Russes lancent leur cont": {
-  "a": "bpt6k684842v",
-  "p": 1,
-  "j": "1942-11-21",
-  "n": "Le Petit Parisien",
-  "m": "Stalingrad",
-  "x": "A Stalingrad, nos troupes de choc ont enlevé quelques pâtés de maisons"
- },
- "1919-08-28|Pretoria|Mort à {X} du général et homme politique Louis Botha.": {
-  "a": "bpt6k5670024",
-  "p": 1,
-  "j": "1919-08-30",
-  "n": "Le Petit Parisien",
-  "m": "Botha",
-  "x": "Le général Botha, dont une dépêche de Pretoria a annoncé la mort, était né à Greytown, au Natal, en 1864"
- },
- "1919-09-25|Londres|Inauguration de la première ligne régulière commerciale entr": {
-  "a": "bpt6k567030d",
-  "p": 3,
-  "j": "1919-09-27",
-  "n": "Le Petit Parisien",
-  "m": "Bruxelles",
-  "x": ""
- },
- "1920-02-27|Dayton|Le major R.W. Schroeder dépasse les 10000 mètres d'altitude ": {
-  "a": "bpt6k604216j",
-  "p": 1,
-  "j": "1920-02-29",
-  "n": "Le Petit Parisien",
-  "m": "Schroeder",
-  "x": ""
- },
- "1922-09-04|San Diego|Le pilote américain James H. Doolittle relie Pablo Beach (Fl": {
-  "a": "bpt6k605134f",
-  "p": 3,
-  "j": "1922-09-07",
-  "n": "Le Petit Parisien",
-  "m": "Doolittle",
-  "x": "La traversée du continent américain en avion. Le lieutenant Doolittle a parcouru"
- },
- "1925-05-17|Lisieux|Canonisation de Sainte Thérèse de {X}.": {
-  "a": "bpt6k606120v",
-  "p": 3,
-  "j": "1925-05-19",
-  "n": "Le Petit Parisien",
-  "m": "Lisieux",
-  "x": "Le pape a reçu 2.500 pèlerins du diocèse de Bayeux et Lisieux"
- },
- "1928-01-16|Almaty|Léon Trotski est exilé à {X}, alors Alma-Ata par Staline ave": {
-  "a": "bpt6k607093c",
-  "p": 1,
-  "j": "1928-01-19",
-  "n": "Le Petit Parisien",
-  "m": "Trotski",
-  "x": "Le départ de Trotski pour l'exil. De source officielle, on confirme que Trotski a été conduit lundi dernier à la gare"
- },
- "1931-07-20|Londres|Conférence de {X} sur la situation monétaire et financière i": {
-  "a": "bpt6k627068q",
-  "p": 1,
-  "j": "1931-07-22",
-  "n": "Le Petit Parisien",
-  "m": "Londres",
-  "x": "La conférence de Londres. Au cours d'une séance plénière, les délégués ont examiné"
- },
- "1933-08-07|New York|Les aviateurs français Maurice Rossi et Paul Codos battent l": {
-  "a": "bpt6k627815b",
-  "p": 2,
-  "j": "1933-08-09",
-  "n": "Le Petit Parisien",
-  "m": "Rossi",
-  "x": ""
- },
- "1936-07-20|Dardanelles|La convention de Montreux rétablit la souveraineté de la Tur": {
-  "a": "bpt6k663899g",
-  "p": 1,
-  "j": "1936-07-22",
-  "n": "Le Petit Parisien",
-  "m": "Montreux",
-  "x": ""
- },
- "1936-07-26|Burgos|Installation de la junte nationaliste espagnole à {X}.": {
-  "a": "bpt6k6639089",
-  "p": 3,
-  "j": "1936-07-31",
-  "n": "Le Petit Parisien",
-  "m": "Burgos",
-  "x": "L'état-major de Burgos continue d'ordonner tous les mouvements propres à une armée en campagne"
- },
- "1936-09-14|Nuremberg|Congrès de {X}. Hitler annonce la prolongation du service mi": {
-  "a": "bpt6k663955w",
-  "p": 3,
-  "j": "1936-09-16",
-  "n": "Le Petit Parisien",
-  "m": "Hitler",
-  "x": ""
- },
- "1936-09-29|Burgos|La « Junta de Defensa Nacional » nomme le général Franco Che": {
-  "a": "bpt6k6639712",
-  "p": 3,
-  "j": "1936-10-02",
-  "n": "Le Petit Parisien",
-  "m": "Franco",
-  "x": "Le général Franco reçoit à Burgos l'investiture"
- },
- "1936-10-15|Oviedo|Les nationalistes s’emparent d’{X}.": {
-  "a": "bpt6k663987p",
-  "p": 1,
-  "j": "1936-10-18",
-  "n": "Le Petit Parisien",
-  "m": "Oviedo",
-  "x": "Guerre civile en Espagne. Les nationalistes ont délivré Oviedo"
- },
- "1937-02-08|Malaga|Prise de {X} par les nationalistes aidés par le corps expédi": {
-  "a": "bpt6k664101f",
-  "p": 3,
-  "j": "1937-02-10",
-  "n": "Le Petit Parisien",
-  "m": "Malaga",
-  "x": "Les nationalistes qui occupèrent hier Malaga se préparent maintenant à marcher sur Almeria"
- },
- "1914-09-04|Londres|Pacte de {X}. La Triple-Entente s'engage à ne pas conclure d": {
-  "a": "bpt6k565182n",
-  "p": 4,
-  "j": "1914-09-06",
-  "n": "Le Petit Parisien",
-  "m": "Entente",
-  "x": "Par une déclaration signée à Londres, la Triple Entente s'engage"
- },
- "1914-09-28|Anvers|Siège d’{X} par les Allemands.": {
-  "a": "bpt6k565206q",
-  "p": 1,
-  "j": "1914-09-30",
-  "n": "Le Petit Parisien",
-  "m": "Anvers",
-  "x": "La Métropole, d'Anvers, annonce que le besoin d'armes se fait sentir dans l'armée allemande"
- },
- "1916-10-09|Salonique|Elefthérios Venizélos constitue à {X} un gouvernement provis": {
-  "a": "bpt6k565949d",
-  "p": 3,
-  "j": "1916-10-11",
-  "n": "Le Petit Parisien",
-  "m": "Venizélos",
-  "x": ""
- },
- "1916-12-12|Verdun|Fin de la bataille de {X}. Les Allemands sont repoussés par ": {
-  "a": "bpt6k566013k",
-  "p": 1,
-  "j": "1916-12-14",
-  "n": "Le Petit Parisien",
-  "m": "Verdun",
-  "x": ""
- },
- "1917-03-11|Bagdad|Les Britanniques reprennent Kut et occupent {X}.": {
-  "a": "bpt6k566103j",
-  "p": 1,
-  "j": "1917-03-13",
-  "n": "Le Petit Parisien",
-  "m": "Bagdad",
-  "x": "Succès britannique. Ainsi qu'il a été déjà annoncé, Bagdad a"
- },
- "1917-04-09|Arras|Les Britanniques lancent l’offensive en Artois, entre {X} et": {
-  "a": "bpt6k5661326",
-  "p": 1,
-  "j": "1917-04-11",
-  "n": "Le Petit Parisien",
-  "m": "Arras",
-  "x": "La victoire britannique. Arras complètement dégagé"
- },
- "1900-05-28|Pékin|Chine - politique - Les légations étrangères à {X} décident ": {
-  "a": "bpt6k559990k",
-  "p": 2,
-  "j": "1900-06-01",
-  "n": "Le Petit Parisien",
-  "m": "Boxers",
-  "x": ""
- },
- "1900-06-07|Pékin|Des troupes de Boxers commencèrent à arriver en masse à {X}.": {
-  "a": "bpt6k560001t",
-  "p": 2,
-  "j": "1900-06-12",
-  "n": "Le Petit Parisien",
-  "m": "Boxers",
-  "x": ""
- },
- "1903-05-28|Constantinople|En Turquie, un nouveau tremblement de terre à {X} fait 2000 ": {
-  "a": "bpt6k561074n",
-  "p": 3,
-  "j": "1903-05-30",
-  "n": "Le Petit Parisien",
-  "m": "Constantinople",
-  "x": ""
- },
- "1905-12-09|Saint-Pétersbourg|Arrestation du président du soviet de {X}, Nosar-Khroustalev": {
-  "a": "bpt6k5619978",
-  "p": 2,
-  "j": "1905-12-12",
-  "n": "Le Petit Parisien",
-  "m": "Saint-Pétersbourg",
-  "x": "Les arrestations des délégués ouvriers de Saint-Pétersbourg et de Moscou"
- },
- "1908-10-30|Reims|Henri Farman réalise le premier vol de ville à ville entre B": {
-  "a": "bpt6k5630479",
-  "p": 1,
-  "j": "1908-11-01",
-  "n": "Le Petit Parisien",
-  "m": "Farman",
-  "x": ""
- },
- "1909-02-26|Vienne|L’Empire ottoman accepte de reconnaître l’annexion de la Bos": {
-  "a": "bpt6k563166x",
-  "p": 1,
-  "j": "1909-02-28",
-  "n": "Le Petit Parisien",
-  "m": "Vienne",
-  "x": ""
- },
- "1911-09-16|Verdun|Le Français Édouard Nieuport se tue à {X}.": {
-  "a": "bpt6k5640979",
-  "p": 2,
-  "j": "1911-09-18",
-  "n": "Le Petit Parisien",
-  "m": "Nieuport",
-  "x": ""
- },
- "1939-05-22|Berlin|Signature à {X} du Pacte d'Acier italo-allemand.": {
-  "a": "bpt6k263947g",
-  "p": 1,
-  "j": "1939-05-24",
-  "n": "Le Temps",
-  "m": "pacte",
-  "x": "Les sept articles du pacte italo-allemand ont du moins le mérite de faire la pleine lumière sur la position commune des deux"
- },
- "1939-05-25|New York|Première liaison postale aérienne régulière entre Marseille ": {
-  "a": "bpt6k263951j",
-  "p": 4,
-  "j": "1939-05-28",
-  "n": "Le Temps",
-  "m": "Marseille",
-  "x": "a transporté, dans son voyage record entre New-York et Marseille, environ cent mille lettres, et entre Marseille et New-York environ cent cinquante mille lettres"
- },
- "1939-09-04|Kiel|La Royal Air Force attaque la flotte allemande à Wilhelmshav": {
-  "a": "bpt6k264055j",
-  "p": 1,
-  "j": "1939-09-09",
-  "n": "Le Temps",
-  "m": "Wilhelmshaven",
-  "x": "de succès contre les bases navales allemandes de Wilhelmshaven et de Brunsbuttel, à l'entrée du canal de Kiel"
- },
- "1939-09-16|Varsovie|{X} est encerclée par l'armée allemande 20px|.": {
-  "a": "bpt6k264069d",
-  "p": 1,
-  "j": "1939-09-23",
-  "n": "Le Temps",
-  "m": "Varsovie",
-  "x": "où Varsovie encerclée brisait tous les assauts, l'armée rouge, à son tour, entrait en Pologne"
- },
- "1939-09-29|Lublin|La Pologne est partagée entre l'URSS et l'Allemagne 20px|. L": {
-  "a": "bpt6k2640770",
-  "p": 1,
-  "j": "1939-10-01",
-  "n": "Le Temps",
-  "m": "Pologne",
-  "x": "La Pologne repousse l'accord de partage germano-soviétique"
- },
- "1939-10-10|Vilnius|L'URSS signe un traité d'assistance mutuelle avec la Lituani": {
-  "a": "bpt6k264092s",
-  "p": 1,
-  "j": "1939-10-16",
-  "n": "Le Temps",
-  "m": "Vilnius",
-  "x": "Le Parlement lituanien ratifie le pacte avec les Soviets. Le traité consacrant le retour de Vilnius"
- },
- "1940-01-10|Mechelen|La saisie de documents secrets allemands par la Belgique dur": {
-  "a": "bpt6k683911g",
-  "p": 3,
-  "j": "1940-01-12",
-  "n": "Le Petit Parisien",
-  "m": "Mechelen",
-  "x": "à la suite de l'atterrissage d'un avion allemand dans la région de Mechelen-sur-Meuse, le gouvernement a décidé"
- },
- "1942-08-11|Compiègne|Arrivée à {X} du premier convoi de prisonniers libérés au ti": {
-  "a": "bpt6k264741v",
-  "p": 1,
-  "j": "1942-08-13",
-  "n": "Le Temps",
-  "m": "Compiègne",
-  "x": "La relève a commencé. Un premier train de prisonniers rapatriés s'est croisé à Compiègne avec un convoi"
- },
- "1920-05-17|Londres|La compagnie aérienne néerlandaise KLM inaugure sa première ": {
-  "a": "bpt6k4893352",
-  "p": 4,
-  "j": "1920-05-20",
-  "n": "Journal des débats",
-  "m": "Amsterdam",
-  "x": "D'Amsterdam à Londres en avion. Le premier service aérien régulier entre l'Angleterre et la"
- },
- "1922-07-15|Strasbourg|Neuvième édition du Grand Prix de France à {X}. Le pilote it": {
-  "a": "bpt6k244802p",
-  "p": 3,
-  "j": "1922-07-17",
-  "n": "Le Temps",
-  "m": "Nazzaro",
-  "x": "C'est, ainsi que le Temps l'a annoncé hier, le vaillant Felice Nazzaro qui a gagné le Grand Prix. Ce pilote n'est pas un inconnu pour nous"
- },
- "1922-10-11|Constantinople|Les Français parviennent à faire signer l’armistice de Mouda": {
-  "a": "bpt6k244891d",
-  "p": 2,
-  "j": "1922-10-13",
-  "n": "Le Temps",
-  "m": "Moudania",
-  "x": "Le gouvernement grec a également chargé ses représentants à Moudania de s'efforcer d'obtenir"
- },
- "1922-12-17|Touggourt|Une caravane de cinq voitures équipée par André Citroën quit": {
-  "a": "bpt6k2449580",
-  "p": 5,
-  "j": "1922-12-19",
-  "n": "Le Temps",
-  "m": "Citroën",
-  "x": "Dix Français audacieux vont essayer de réussir, au cours de ce raid de Touggourt à Tombouctou"
- },
- "1928-10-30|Lahore|La Commission Simon arrive à {X}. Contestation menée par le ": {
-  "a": "bpt6k2472366",
-  "p": 1,
-  "j": "1928-11-01",
-  "n": "Le Temps",
-  "m": "Lajpat",
-  "x": "ont été blessées, dont l'agitateur nationaliste Lala Lajpat Rai"
- },
- "1933-12-08|Saragosse|La CNT déclenche une insurrection à {X}. Les combats sont me": {
-  "a": "bpt6k249436c",
-  "p": 1,
-  "j": "1933-12-11",
-  "n": "Le Temps",
-  "m": "Saragosse",
-  "x": "la confédération nationale du travail, laquelle groupe, on le sait, les éléments les plus avancés du syndicalisme"
- },
- "1936-06-02|Anvers|Début de la grève des dockers d'{X} qui se généralise en Bel": {
-  "a": "bpt6k508431v",
-  "p": 2,
-  "j": "1936-06-05",
-  "n": "Journal des débats",
-  "m": "Anvers",
-  "x": "La grève au port d'Anvers. On confirme que la grève est quasi générale dans le port"
- },
- "1936-06-06|Londres|Ouverture d'un second aéroport à {X}, l'aéroport de Gatwick.": {
-  "a": "bpt6k5084340",
-  "p": 4,
-  "j": "1936-06-09",
-  "n": "Journal des débats",
-  "m": "Gatwick",
-  "x": "samedi, lors de l'inauguration de l'aérodrome de Gatwick, près de Londres"
- },
- "1936-10-04|Londres|Une manifestation de la British Union of Fascists affronte d": {
-  "a": "bpt6k262991n",
-  "p": 3,
-  "j": "1936-10-07",
-  "n": "Le Temps",
-  "m": "fasciste",
-  "x": "Elle condamne le refus du gouvernement d'interdire le défilé fasciste, malgré les dangers trop évidents"
- },
- "1914-02-12|Le Caire|Le Français Marc Pourpe relie {X} et Suez.": {
-  "a": "bpt6k241716d",
-  "p": 5,
-  "j": "1914-02-19",
-  "n": "Le Temps",
-  "m": "Pourpe",
-  "x": "On câble de Suez que l'aviateur Marc Pourpe, sur son monoplan Morane-Saulnier, à moteur Gnome, est parti pour Port-Saïd par la voie des airs"
- },
- "1914-03-07|Durrës|Guillaume de Wied, prince d'Albanie, débarque à {X} pour pre": {
-  "a": "bpt6k241735q",
-  "p": 2,
-  "j": "1914-03-10",
-  "n": "Le Temps",
-  "m": "Wied",
-  "x": "le navire qui a attendu au large la flottille du prince de Wied pour l'escorter à Durazzo"
- },
- "1914-04-21|Veracruz|Intervention des États-Unis à {X}.": {
-  "a": "bpt6k241779m",
-  "p": 2,
-  "j": "1914-04-23",
-  "n": "Le Temps",
-  "m": "Vera-Cruz",
-  "x": "aurait déjà commencé à détruire le chemin de fer entre la Vera-Cruz et Mexico. Le gouvernement américain prend les mesures nécessaires pour occuper la ligne"
- },
- "1914-05-30|Indianapolis|L'épreuve des 500 miles d'{X} est pour la deuxième année con": {
-  "a": "bpt6k241819v",
-  "p": 5,
-  "j": "1914-06-01",
-  "n": "Le Temps",
-  "m": "Indianapolis",
-  "x": "Le grand-prix d'Indianapolis. Le grand-prix automobile d'Indianapolis a été disputé hier. Ce fut une course extrêmement"
- },
- "1917-04-27|Petrograd|La conférence des organisations bolcheviques de {X} adopte l": {
-  "a": "bpt6k242895c",
-  "p": 4,
-  "j": "1917-04-30",
-  "n": "Le Temps",
-  "m": "Lénine",
-  "x": "des ouvriers et soldats constatant l'agitation faite par Lénine et ses partisans tendant à désorganiser le pays"
- },
- "1875-05-07|Saint-Pétersbourg|Traité de {X}. Accord Japon-Russie sur l'île Sakhaline russe": {
-  "a": "bpt6k459354n",
-  "p": 1,
-  "j": "1875-05-13",
-  "n": "Journal des débats",
-  "m": "Sakhaline",
-  "x": "un traité en vertu duquel le Japon cède à la Russie l'île de Sakhaline, située à l'embouchure du fleuve Amour"
- },
- "1881-02-12|Pretoria|Les Boers défont l'armée britannique à la bataille de Rooihu": {
-  "a": "bpt6k2282915",
-  "p": 1,
-  "j": "1881-02-16",
-  "n": "Le Temps",
-  "m": "Boers",
-  "x": "La situation des Anglais est loin de s'améliorer. Les Boers s'avancent toujours plus loin dans le Natal"
- },
- "1894-07-23|Séoul|Les troupes japonaises investissent le palais royal de {X} e": {
-  "a": "bpt6k234172p",
-  "p": 1,
-  "j": "1894-07-25",
-  "n": "Le Temps",
-  "m": "Corée",
-  "x": "pour exiger l'évacuation immédiate de la Corée par les soldats du mikado"
- },
- "1895-01-29|Tver|En réponse à l’adresse des députés du zemstvo provincial de ": {
-  "a": "bpt6k234370j",
-  "p": 2,
-  "j": "1895-01-31",
-  "n": "Le Temps",
-  "m": "zemstvos",
-  "x": "par les délégués de la noblesse, des zemstvos, des municipalités des villes et par les représentants des populations"
- },
- "1897-08-16|Anvers|Départ depuis {X} (Belgique) de l’expédition antarctique bel": {
-  "a": "bpt6k2353326",
-  "p": 2,
-  "j": "1897-08-18",
-  "n": "Le Temps",
-  "m": "Belgica",
-  "x": "On nous écrit d'Anvers, le 16 août : le départ de la Belgica, le navire de l'expédition antarctique"
- },
- "1900-08-27|Béziers|Création aux Arènes de {X} de \"Prométhée\", tragédie lyrique ": {
-  "a": "bpt6k236494m",
-  "p": 4,
-  "j": "1900-08-29",
-  "n": "Le Temps",
-  "m": "Prométhée",
-  "x": "La première représentation de Prométhée, à Béziers, retardée dimanche par le mauvais temps, a eu lieu hier en présence de douze mille spectateurs"
- },
- "1900-09-19|Saint-Cloud|Démonstration de l'aérostat de Santos-Dumont à l'Aéro-Club d": {
-  "a": "bpt6k2365179",
-  "p": 2,
-  "j": "1900-09-21",
-  "n": "Le Temps",
-  "m": "Santos-Dumont",
-  "x": "afin d'assister aux expériences de M. Santos-Dumont. À quatre heures moins un quart, l'intrépide aéronaute sortait de son hangar"
- },
- "1939-05-31|Berlin|Signature d'un pacte de non-agression entre l'Allemagne et l": {
-  "a": "bpt6k263956f",
-  "p": 2,
-  "j": "1939-06-02",
-  "n": "Le Temps",
-  "m": "Danemark",
-  "x": "… par M. von Ribbentrop, ministre des affaires étrangères, et M. Zahle, ministre du Danemark. M. von Ribbentrop a offert à l'hôtel Adlon un déjeuner auquel assistaient ce dernier et plusieurs diplomates danois…"
- },
- "1906-04-18|San Francisco|Tremblement de terre de {X}.": {
-  "a": "bpt6k562125w",
-  "p": 2,
-  "j": "1906-04-21",
-  "n": "Le Petit Parisien",
-  "m": "Francisco",
-  "x": "La catastrophe de San Francisco. La ville brûle toujours. Les télégrammes officiels. Un désastre national. L'appel du président Roosevelt."
- },
- "1908-05-18|Saint-Malo|Le Pourquoi pas ?, navire d’exploration polaire du commandan": {
-  "a": "bpt6k239372p",
-  "p": 2,
-  "j": "1908-05-19",
-  "n": "Le Temps",
-  "m": "Charcot",
-  "x": "L'expédition Charcot au pôle Sud. Saint-Malo, 18 mai. Un nouvel assaut va être donné aux banquises antarctiques."
- },
- "1822-01-09|Londres|Ordonnance nommant Chateaubriand ambassadeur à {X};": {
-  "a": "bpt6k4339339",
-  "p": 2,
-  "j": "1822-01-11",
-  "n": "Journal des débats",
-  "m": "Chateaubriand",
-  "x": "Le Roi, par ordonnance du 9 janvier, a nommé M. le vicomte de Chateaubriand, pair de France, ministre d'État, à l'ambassade de Londres."
- },
- "1830-07-26|Saint-Cloud|Publication dans Le Moniteur des Ordonnances de {X};": {
-  "a": "bpt6k4370204",
-  "p": 1,
-  "j": "1830-08-03",
-  "n": "Journal des débats",
-  "m": "Saint-Cloud",
-  "x": "Il y a huit jours que le Moniteur a publié les ordonnances despotiques de Saint-Cloud, et voilà déjà le quatrième jour que le Moniteur publie les actes d'un nouveau gouvernement."
- },
- "1832-12-23|Anvers|Capitulation de la citadelle d’{X}, que la France remet aux ": {
-  "a": "bpt6k4379088",
-  "p": 2,
-  "j": "1832-12-26",
-  "n": "Journal des débats",
-  "m": "Anvers",
-  "x": "Lettre du maréchal Gérard au général Chassé : « Je suis arrivé devant la citadelle d'Anvers à la tête de l'armée française, avec mission de mon gouvernement de réclamer l'exécution du traité du 15 novembre 1831… »"
- },
- "1838-10-24|Londres|Louis-Napoléon Bonaparte arrive à {X} accompagné de sept de ": {
-  "a": "bpt6k440014m",
-  "p": 2,
-  "j": "1838-10-27",
-  "n": "Journal des débats",
-  "m": "Louis-Napoléon",
-  "x": "Le prince Louis-Napoléon, qui a obtenu de notre gouvernement l'autorisation de traverser le royaume pour se rendre à Londres, est arrivé le 20 au soir à Rotterdam."
- },
- "1838-12-11|Londres|La Conférence de {X} conclut l’accord définitif sur l’indépe": {
-  "a": "bpt6k440059w",
-  "p": 1,
-  "j": "1838-12-12",
-  "n": "Journal des débats",
-  "m": "Belgique",
-  "x": "Depuis que la question belge a été de nouveau soumise aux délibérations de la conférence de Londres, on a souvent annoncé le prochain dénouement des négociations épineuses dont elle était l'objet…"
- },
- "1838-12-15|Strasbourg|Les cendres de Jean-Baptiste Kléber sont enterrées dans un c": {
-  "a": "bpt6k440064b",
-  "p": 2,
-  "j": "1838-12-17",
-  "n": "Journal des débats",
-  "m": "Kléber",
-  "x": "C'est le 13 décembre qu'a eu lieu à Strasbourg la translation du corps du général Kléber. De bon matin, les environs de la cathédrale étaient encombrés."
- },
- "1841-07-13|Dardanelles|Convention fermant les détroits ({X} et Bosphore) aux bateau": {
-  "a": "bpt6k4409979",
-  "p": 2,
-  "j": "1841-07-17",
-  "n": "Journal des débats",
-  "m": "Dardanelles",
-  "x": "… consacrer pour toutes les puissances le droit du Sultan à fermer les détroits des Dardanelles et du Bosphore aux vaisseaux de guerre de toutes les nations."
- },
- "1844-02-08|Poissy|Remise des prix aux lauréats du premier Concours général d'a": {
-  "a": "bpt6k4464660",
-  "p": 3,
-  "j": "1844-02-09",
-  "n": "Journal des débats",
-  "m": "concours",
-  "x": "Le premier concours de bestiaux institué par arrêté de M. le ministre de l'agriculture et du commerce, en faveur des propriétaires des animaux les plus parfaits de conformation et de graisse…"
- },
- "1846-10-13|Wiesbaden|Honoré de Balzac assiste au mariage de la fille d'Ewelina Ha": {
-  "a": "bpt6k4474409",
-  "p": 2,
-  "j": "1846-10-18",
-  "n": "Journal des débats",
-  "m": "Wiesbaden",
-  "x": "On écrit de Wiesbaden, le 13 octobre : « On a célébré aujourd'hui, dans l'église catholique de cette ville, le mariage d'une des plus riches héritières de l'empire russe, celui de Mlle la comtesse Anna de Hanska… »"
- },
- "1846-11-16|Cracovie|L'Autriche annexe la Ville libre de {X}.": {
-  "a": "bpt6k447471q",
-  "p": 1,
-  "j": "1846-11-19",
-  "n": "Journal des débats",
-  "m": "Cracovie",
-  "x": "… du commun accord des trois puissances protectrices de la république de Cracovie, cette ville était incorporée dans les domaines de l'Autriche. Cette étrange nouvelle nous paraissait pour le moins douteuse."
- },
- "1855-10-12|Saint-Cloud|Réception du duc et de la duchesse de Brabant au château de ": {
-  "a": "bpt6k4506891",
-  "p": 2,
-  "j": "1855-10-15",
-  "n": "Journal des débats",
-  "m": "Brabant",
-  "x": "LL. MM. l'Empereur et l'Impératrice, LL. AA. RR. le duc et la duchesse de Brabant, sont allés hier au Jardin des Plantes, et sont revenus à six heures à Saint-Cloud, en suivant au pas toute la ligne des boulevards."
- },
- "1863-11-14|Londres|{X} cède les îles Ioniennes à la Grèce. Sous protectorat bri": {
-  "a": "bpt6k453600p",
-  "p": 2,
-  "j": "1863-11-16",
-  "n": "Journal des débats",
-  "m": "ionien",
-  "x": "… étendue au territoire de l'archipel ionien, dont les déclarations du cabinet de Londres impliquaient l'abandon."
- },
- "1939-06-07|Berlin|": {
-  "a": "bpt6k6836932",
-  "p": 3,
-  "j": "1939-06-08",
-  "n": "Le Petit Parisien",
-  "m": "Estonie",
-  "x": "Hier à Berlin, signature du pacte avec l'Estonie et la Lettonie. Berlin, 7 juin."
- },
- "1935-05-02|Paris|": {
-  "a": "bpt6k663454z",
-  "p": 1,
-  "j": "1935-05-03",
-  "n": "Le Petit Parisien",
-  "m": "pacte",
-  "x": "LE PACTE FRANCO-RUSSE EST SIGNÉ."
- },
- "1941-01-10|Moscou|": {
-  "a": "bpt6k684246h",
-  "p": 3,
-  "j": "1941-01-11",
-  "n": "Le Petit Parisien",
-  "m": "Moscou",
-  "x": "Un autre accord, signé à Moscou, délimite les frontières germano-russes."
- },
- "1886-09-09|Berne|": {
-  "a": "bpt6k231151s",
-  "p": 2,
-  "j": "1886-09-12",
-  "n": "Le Temps",
-  "m": "Berne",
-  "x": "Jeudi dernier a été signée, à Berne, la convention internationale pour la protection de la propriété littéraire et artistique. Il sera créé à Berne un bureau international…"
- },
- "1916-08-04|New York|": {
-  "a": "bpt6k565882t",
-  "p": 3,
-  "j": "1916-08-05",
-  "n": "Le Petit Parisien",
-  "m": "New-York",
-  "x": "M. Polk, secrétaire d'État adjoint, annonce que le traité entre les États-Unis et le Danemark, au sujet de l'achat des Indes occidentales danoises par les États-Unis, a été signé ce matin à New-York par M. Lansing et le ministre danois."
- },
- "1917-04-09|Vimy|": {
-  "a": "bpt6k566131t",
-  "p": 1,
-  "j": "1917-04-10",
-  "n": "Le Petit Parisien",
-  "m": "Vimy",
-  "x": "La première était jalonnée par Hénin-sur-Cojeul, Neuville-Vitasse, Tilloy-lès-Mofflaines, Athies, Thélus, la crête de Vimy, les vergers de la Folie et les abords sud de Givenchy-en-Gohelle…"
- },
- "1936-08-26|Londres|": {
-  "a": "bpt6k6639356",
-  "p": 5,
-  "j": "1936-08-27",
-  "n": "Le Petit Parisien",
-  "m": "égyptien",
-  "x": "Le traité anglo-égyptien d'alliance et d'amitié a été signé hier matin à Londres."
- },
- "1937-07-08|Téhéran|": {
-  "a": "bpt6k2632670",
-  "p": 8,
-  "j": "1937-07-11",
-  "n": "Le Temps",
-  "m": "Téhéran",
-  "x": "Les ministres des affaires étrangères d'Irak, d'Iran, de Turquie et d'Afghanistan, réunis à Téhéran, ont signé, au nom de leur pays respectif, le pacte oriental de non-agression."
- },
- "1941-04-13|Moscou|": {
-  "a": "bpt6k684339m",
-  "p": 3,
-  "j": "1941-04-15",
-  "n": "Le Petit Parisien",
-  "m": "Moscou",
-  "x": "Les clauses de l'accord nippo-soviétique. Hier après-midi, à 14 h 30 (heure de Moscou), a été signé…"
- },
- "1916-07-14|Longueval|": {
-  "a": "bpt6k5658624",
-  "p": 1,
-  "j": "1916-07-16",
-  "n": "Le Petit Parisien",
-  "m": "Longueval",
-  "x": "… au nord-est de Longueval, où nos alliés se sont emparés du bois de Delville…"
- },
- "1919-01-19|Porto|": {
-  "a": "bpt6k5667835",
-  "p": 3,
-  "j": "1919-01-22",
-  "n": "Le Petit Parisien",
-  "m": "PORTO",
-  "x": "UN GOUVERNEMENT ROYALISTE A ÉTÉ FORMÉ À PORTO. Madrid, 21 janvier."
- },
- "1921-12-06|Londres|": {
-  "a": "bpt6k604860v",
-  "p": 1,
-  "j": "1921-12-07",
-  "n": "Le Petit Parisien",
-  "m": "Irlande",
-  "x": "L'ACCORD ENTRE LA GRANDE-BRETAGNE ET L'IRLANDE, sous réserve d'une ratification des Parlements de Londres et de Dublin. L'Irlande deviendrait, sous le titre d'État libre irlandais, dominion britannique…"
- },
- "1924-01-27|Rome|": {
-  "a": "bpt6k605643z",
-  "p": 1,
-  "j": "1924-01-28",
-  "n": "Le Petit Parisien",
-  "m": "Fiume",
-  "x": "Rome, 27 janvier. Aujourd'hui, à quatorze heures, dans la salle de la Victoire du palais Chigi, ont été signés un pacte d'amitié et une convention relative à Fiume entre le gouvernement italien et le gouvernement des Serbes, Croates et Slovènes."
- },
- "1925-10-16|Locarno|": {
-  "a": "bpt6k6062718",
-  "p": 1,
-  "j": "1925-10-17",
-  "n": "Le Petit Parisien",
-  "m": "Locarno",
-  "x": "Bientôt la petite ville de Locarno fut en effervescence et de joyeux vivats accueillirent les délégués à leur arrivée au Nuovo Pretorio."
- },
- "1928-08-02|Addis-Abeba|": {
-  "a": "bpt6k247136w",
-  "p": 1,
-  "j": "1928-08-06",
-  "n": "Le Temps",
-  "m": "Addis",
-  "x": "Signature du traité italo-éthiopien. Le ras Tafari et M. Cora, ministre d'Italie, ont signé à Addis-Abeba un traité d'amitié et d'arbitrage italo-éthiopien…"
- },
- "1929-07-24|Paris|": {
-  "a": "bpt6k607646n",
-  "p": 1,
-  "j": "1929-07-26",
-  "n": "Le Petit Parisien",
-  "m": "pacte",
-  "x": "LE PACTE KELLOGG-BRIAND PROMULGUÉ."
- },
- "1938-11-02|Vienne|": {
-  "a": "bpt6k664728n",
-  "p": 3,
-  "j": "1938-11-03",
-  "n": "Le Petit Parisien",
-  "m": "sentence",
-  "x": "LE TEXTE DE LA SENTENCE. Dans une dépêche datée de Vienne, le D. N. B. annonce qu'à 18 heures a été rendue la sentence dans le litige hungaro-tchécoslovaque."
- },
- "1939-08-19|Berlin|": {
-  "a": "bpt6k683767v",
-  "p": 3,
-  "j": "1939-08-21",
-  "n": "Le Petit Parisien",
-  "m": "commercial",
-  "x": "L'accord commercial germano-soviétique est réalisé. Berlin, 20 août."
- },
- "1942-11-08|Casablanca|": {
-  "a": "bpt6k6848314",
-  "p": 1,
-  "j": "1942-11-09",
-  "n": "Le Petit Parisien",
-  "m": "Casablanca",
-  "x": "Engagement naval au large de Casablanca."
- },
- "1942-11-27|Toulon|": {
-  "a": "bpt6k684850f",
-  "p": 1,
-  "j": "1942-12-01",
-  "n": "Le Petit Parisien",
-  "m": "Toulon",
-  "x": "… le sabordage de la flotte de Toulon constitue une nouvelle défaite pour notre pays."
- },
- "1899-10-20|Dundee (Afrique du Sud)|": {
-  "a": "bpt6k5190662",
-  "p": 2,
-  "j": "1899-10-22",
-  "n": "Le Petit Parisien",
-  "m": "Dundee",
-  "x": "Le correspondant du Standard à Glencoe dit que c'est de … et non de Dundee-Hill, que les Boërs commencèrent le feu."
- },
- "1916-09-25|Thiepval|": {
-  "a": "bpt6k565936x",
-  "p": 1,
-  "j": "1916-09-28",
-  "n": "Le Petit Parisien",
-  "m": "Thiepval",
-  "x": "La continuation de la bataille au nord de la Somme a donné lieu de nouveau, hier, à une lutte d'artillerie extrêmement violente et à des combats d'infanterie acharnés… nous avons perdu le saillant de Thiepval."
- },
- "1918-02-09|Brest|": {
-  "a": "bpt6k2431854",
-  "p": 1,
-  "j": "1918-02-10",
-  "n": "Le Temps",
-  "m": "Brest",
-  "x": "Voici, d'après une dépêche de Brest-Litovsk, la version austro-allemande de cette séance."
- },
- "1919-08-26|Silésie|": {
-  "a": "bpt6k5670024",
-  "p": 3,
-  "j": "1919-08-30",
-  "n": "Le Petit Parisien",
-  "m": "Silésie",
-  "x": "Les détachements isolés d'insurgés en Haute-Silésie ont réussi à se mettre en contact, et unissent leur action…"
- },
- "1923-12-18|Tanger|": {
-  "a": "bpt6k605606q",
-  "p": 3,
-  "j": "1923-12-22",
-  "n": "Le Petit Parisien",
-  "m": "Tanger",
-  "x": "L'accord de Tanger et l'opinion en Espagne. Madrid, 21 décembre. La nouvelle annonçant la signature de l'accord sur le statut de Tanger a été suivie d'une note du directoire."
- },
- "1927-12-11|Canton|": {
-  "a": "bpt6k607055r",
-  "p": 3,
-  "j": "1927-12-12",
-  "n": "Le Petit Parisien",
-  "m": "CANTON",
-  "x": "EN CHINE, LES COMMUNISTES MAÎTRES DE CANTON. Hong-Kong, 11 décembre."
- },
- "1930-04-22|Londres|": {
-  "a": "bpt6k6266142",
-  "p": 3,
-  "j": "1930-04-23",
-  "n": "Le Petit Parisien",
-  "m": "naval",
-  "x": "Si, a-t-il dit, le traité naval de Londres devait régler la situation pour un trop grand nombre d'années à venir, le peuple japonais pourrait se demander avec inquiétude si sa sécurité nationale n'est pas compromise."
- },
- "1935-06-18|Londres|": {
-  "a": "bpt6k663501d",
-  "p": 3,
-  "j": "1935-06-19",
-  "n": "Le Petit Parisien",
-  "m": "naval",
-  "x": "Londres, 18 juin. L'accord naval anglo-allemand dont la discussion s'ouvrit à Londres…"
- },
- "1938-04-04|Sègre|": {
-  "a": "bpt6k263536h",
-  "p": 2,
-  "j": "1938-04-07",
-  "n": "Le Temps",
-  "m": "Segre",
-  "x": "LA GUERRE CIVILE EN ESPAGNE. L'avance nationaliste en Catalogne. Suivant des informations transmises de Lérida à l'agence Havas, l'activité des gouvernementaux s'est ralentie sur la rive gauche du Sègre."
- },
- "1939-02-20|Madison Square Garden|": {
-  "a": "bpt6k263855r",
-  "p": 2,
-  "j": "1939-02-22",
-  "n": "Le Temps",
-  "m": "Madison",
-  "x": "Madison Square. Sous la protection de plus de 2 000 policiers, M. Fritz Kuhn, « Führer » du…"
- },
- "1940-07-03|Mers el-Kébir|": {
-  "a": "bpt6k2643399",
-  "p": 2,
-  "j": "1940-07-07",
-  "n": "Le Temps",
-  "m": "Kébir",
-  "x": "La sanglante journée de Mers-el-Kébir a mis plus de familles de marins français en deuil que dix mois de guerre navale."
- },
- "1941-01-21|Tobrouk|": {
-  "a": "bpt6k264539x",
-  "p": 1,
-  "j": "1941-01-25",
-  "n": "Le Temps",
-  "m": "Tobrouk",
-  "x": "LA GUERRE EN CYRÉNAÏQUE. La prise de Tobrouk. Les Anglais annoncent la capture de 20 000 hommes, dont quatre généraux et un amiral. Le Caire, 23 janvier."
- },
- "1942-01-07|Bataan|": {
-  "a": "bpt6k2645553",
-  "p": 4,
-  "j": "1942-01-08",
-  "n": "Le Temps",
-  "m": "Bataan",
-  "x": "Dans les Philippines également, la résistance de l'ennemi s'affaiblit et les troupes japonaises maintiennent leur pression sur Corregidor et la péninsule de Bataan."
- },
- "1942-02-19|Darwin|": {
-  "a": "bpt6k6846084",
-  "p": 1,
-  "j": "1942-02-20",
-  "n": "Le Petit Parisien",
-  "m": "DARWIN",
-  "x": "LA BASE AUSTRALIENNE DE PORT-DARWIN A SUBI UN VIOLENT BOMBARDEMENT."
- },
- "1942-05-05|Madagascar|": {
-  "a": "bpt6k6846741",
-  "p": 1,
-  "j": "1942-05-08",
-  "n": "Le Petit Parisien",
-  "m": "Madagascar",
-  "x": "Le gouverneur de Madagascar a rendu compte de l'héroïque défense de Diégo-Suarez…"
- },
- "1942-06-21|Tobrouk|": {
-  "a": "bpt6k684713w",
-  "p": 3,
-  "j": "1942-06-23",
-  "n": "Le Petit Parisien",
-  "m": "Tobrouk",
-  "x": "Selon l'agence Reuter, la chute de Tobrouk a causé une profonde stupeur en Australie…"
- },
- "1942-08-24|Îles Salomon|": {
-  "a": "bpt6k264754b",
-  "p": 4,
-  "j": "1942-08-28",
-  "n": "Le Temps",
-  "m": "Salomon",
-  "x": "La guerre dans le Pacifique. La seconde bataille des îles Salomon. Tokio, 27 août."
- },
- "1942-11-04|Guadalcanal|": {
-  "a": "bpt6k2648161",
-  "p": 2,
-  "j": "1942-11-09",
-  "n": "Le Temps",
-  "m": "Guadalcanar",
-  "x": "Washington, 7 novembre. Le département de la marine communique : dans la nuit du 4 au 5 novembre les troupes japonaises ont lancé plusieurs violentes contre-attaques contre les forces des États-Unis dans la région située à l'ouest de la rivière Matanikau, à Guadalcanal."
- },
- "1943-02-19|Kharkiv|": {
-  "a": "bpt6k684920q",
-  "p": 1,
-  "j": "1943-02-23",
-  "n": "Le Petit Parisien",
-  "m": "Kharkov",
-  "x": "Dans la région à l'ouest et au nord-ouest de Kharkov, l'ennemi a également attaqué hier."
- },
- "1897-05-17|Domokós|": {
-  "a": "bpt6k518188j",
-  "p": 1,
-  "j": "1897-05-21",
-  "n": "Le Petit Parisien",
-  "m": "Domokos",
-  "x": "Edhem-pacha, qui a transféré son quartier général à Domokos, annonce qu'il a pris quatre canons et beaucoup de munitions."
- },
- "1899-11-25|Graspan|": {
-  "a": "bpt6k236213v",
-  "p": 4,
-  "j": "1899-11-29",
-  "n": "Le Temps",
-  "m": "Graspan",
-  "x": "Le War Office publie la liste des pertes anglaises au combat de Graspan, qui est officiellement dénommé combat d'Enslin."
- },
- "1900-03-07|Poplar Grove|": {
-  "a": "bpt6k236319f",
-  "p": 1,
-  "j": "1900-03-11",
-  "n": "Le Temps",
-  "m": "Poplar",
-  "x": "Dans l'État d'Orange. On mande de Poplar Grove à la Morning Post, à la date du 8…"
- },
- "1913-07-09|Bregalnitsa|": {
-  "a": "bpt6k5647573",
-  "p": 1,
-  "j": "1913-07-10",
-  "n": "Le Petit Parisien",
-  "m": "Bregalnitza",
-  "x": "… l'armée bulgare du Sud serait répartie sur un vaste quadrilatère sur la rive gauche de la Bregalnitza."
- },
- "1866-06-29|Jičín|": {
-  "a": "bpt6k456195z",
-  "p": 1,
-  "j": "1866-07-03",
-  "n": "Journal des débats",
-  "m": "Jicin",
-  "x": "… le corps saxon, qui, après les affaires de Munchengraetz, s'est retiré par Jicin pour se réunir au centre et à l'aile droite de Benedek, a livré aux Prussiens tout le nord-ouest de la Bohême et découvert Prague."
- },
- "1866-06-28|Česká Skalice|": {
-  "a": "bpt6k4561902",
-  "p": 1,
-  "j": "1866-06-29",
-  "n": "Journal des débats",
-  "m": "Skalitz",
-  "x": "Entre Nachod et Gross-Skalitz a eu lieu un engagement, principalement de cavalerie."
- },
- "1864-02-02|Missunde|": {
-  "a": "bpt6k2219278",
-  "p": 1,
-  "j": "1864-02-08",
-  "n": "Le Temps",
-  "m": "Missunde",
-  "x": "Le 2, les Prussiens enlevèrent les fortifications élevées près du moulin d'Ornum, en avant de Missunde."
- },
- "1860-03-24|Turin|": {
-  "a": "bpt6k452291n",
-  "p": 1,
-  "j": "1860-03-26",
-  "n": "Journal des débats",
-  "m": "Turin",
-  "x": "On a signé hier 24 mars, à Turin, le traité par lequel le roi de Sardaigne cède la Savoie et l'arrondissement de Nice à la France, sous la réserve de la sanction du Parlement sarde."
- },
- "1859-05-26|Varèse|": {
-  "a": "bpt6k451994p",
-  "p": 2,
-  "j": "1859-05-30",
-  "n": "Journal des débats",
-  "m": "Varese",
-  "x": "On sait ici que Garibaldi est à Varese, gros bourg de la province de Côme."
- },
- "1848-05-06|Santa Lucia|": {
-  "a": "bpt6k448011p",
-  "p": 2,
-  "j": "1848-05-13",
-  "n": "Journal des débats",
-  "m": "Santa-Lucia",
-  "x": "… rebroussant chemin pour chasser une seconde fois de Santa-Lucia les Autrichiens qui venaient d'y rentrer après l'évacuation… il l'a chassé de nouveau du bourg de Santa-Lucia et l'a refoulé sous Vérone."
- },
- "1914-05-17|Corfou|": {
-  "a": "bpt6k241804m",
-  "p": 2,
-  "j": "1914-05-18",
-  "n": "Le Temps",
-  "m": "Corfou",
-  "x": "Les négociations de Corfou. Notre envoyé spécial nous télégraphie de Corfou…"
- },
- "1914-08-21|Charleroi|": {
-  "a": "bpt6k2419114",
-  "p": 1,
-  "j": "1914-08-25",
-  "n": "Le Temps",
-  "m": "Charleroi",
-  "x": "La lutte à Charleroi. Samedi les Allemands bombardèrent et incendièrent la ville haute de Charleroi entre midi et deux heures ; ils étaient arrivés par la rive gauche de la Sambre."
- },
- "1914-08-28|Heligoland|": {
-  "a": "bpt6k5651776",
-  "p": 1,
-  "j": "1914-09-01",
-  "n": "Le Petit Parisien",
-  "m": "Héligoland",
-  "x": "Les marins anglais racontent que dans l'affaire d'Héligoland les mouvements d'approche prirent huit heures."
- },
- "1914-11-09|Przemyśl|": {
-  "a": "bpt6k2419886",
-  "p": 2,
-  "j": "1914-11-10",
-  "n": "Le Temps",
-  "m": "Przemysl",
-  "x": "Au sud de Przemysl, nous avons fait, le 6 novembre, plus de 1 000 prisonniers."
- },
- "1916-07-14|Somme|": {
-  "a": "bpt6k5658624",
-  "p": 3,
-  "j": "1916-07-16",
-  "n": "Le Petit Parisien",
-  "m": "Bazentin",
-  "x": "Au nord de Bazentin-le-Grand, nous sommes entrés et avons pris pied dans la troisième ligne ennemie au bois des Foureaux."
- },
- "1916-08-06|Gorizia|": {
-  "a": "bpt6k565886b",
-  "p": 1,
-  "j": "1916-08-09",
-  "n": "Le Petit Parisien",
-  "m": "Gorizia",
-  "x": "Sur l'Isonzo inférieur, devant Gorizia, la lutte continue, acharnée et incessante."
- },
- "1917-08-15|Lens|": {
-  "a": "bpt6k566259v",
-  "p": 1,
-  "j": "1917-08-16",
-  "n": "Le Petit Parisien",
-  "m": "Lens",
-  "x": "… des pentes ouest de la cote 70, laquelle domine Lens et ses faubourgs ; elle s'étend à l'est de la route de Lens à Lille par La Bassée."
- },
- "1918-03-03|Brest|": {
-  "a": "bpt6k243208t",
-  "p": 1,
-  "j": "1918-03-04",
-  "n": "Le Temps",
-  "m": "Brest",
-  "x": "Plus tard ils ont publié le télégramme suivant reçu de la délégation de la paix à Brest-Litovsk : « À Lénine et Trotzky… »"
- },
- "1918-05-29|Skra|": {
-  "a": "bpt6k566549f",
-  "p": 3,
-  "j": "1918-06-02",
-  "n": "Le Petit Parisien",
-  "m": "Skra",
-  "x": "Une contre-attaque bulgare sur nos nouvelles positions du Skra-di-Legen a été arrêtée par nos tirs de barrage."
- },
- "1918-07-04|Le Hamel|": {
-  "a": "bpt6k5665825",
-  "p": 1,
-  "j": "1918-07-05",
-  "n": "Le Petit Parisien",
-  "m": "Hamel",
-  "x": "Nous nous sommes emparés des bois de Vaire et de Hamel, ainsi que du village de Hamel."
- },
- "1918-09-26|Damas|": {
-  "a": "bpt6k5666669",
-  "p": 1,
-  "j": "1918-09-27",
-  "n": "Le Petit Parisien",
-  "m": "Damas",
-  "x": "Ce qui reste est séparé en deux tronçons dont l'un, qui reflue vers le nord, se voit déjà à peu près coupé de Damas…"
- },
- "1919-11-27|Neuilly-sur-Seine|": {
-  "a": "bpt6k243842s",
-  "p": 1,
-  "j": "1919-11-28",
-  "n": "Le Temps",
-  "m": "Neuilly",
-  "x": "LE TRAITÉ DE PAIX AVEC LA BULGARIE a été signé ce matin sans faste et sans discours. Versailles, Saint-Germain, Neuilly…"
- },
- "1921-03-18|Riga|": {
-  "a": "bpt6k6045980",
-  "p": 1,
-  "j": "1921-03-20",
-  "n": "Le Petit Parisien",
-  "m": "Riga",
-  "x": "LA PAIX EST FAITE entre Polonais et Russes. Varsovie, 19 mars. Le traité de Riga a été signé hier soir."
- },
- "1926-04-24|Berlin|": {
-  "a": "bpt6k246219c",
-  "p": 1,
-  "j": "1926-04-26",
-  "n": "Le Temps",
-  "m": "Stresemann",
-  "x": "M. Stresemann, ministre des affaires étrangères d'Allemagne, et M. Krestinsky, ambassadeur des Soviets à Berlin, ont signé hier le nouveau traité germano-russe…"
- },
- "1936-08-28|Huesca|": {
-  "a": "bpt6k663939q",
-  "p": 3,
-  "j": "1936-08-31",
-  "n": "Le Petit Parisien",
-  "m": "Huesca",
-  "x": "Huesca encerclé."
- },
- "1938-03-16|Caspe|": {
-  "a": "bpt6k263516t",
-  "p": 2,
-  "j": "1938-03-18",
-  "n": "Le Temps",
-  "m": "Caspe",
-  "x": "La première réaction de l'armée républicaine s'est traduite au pont de l'Èbre, situé à deux kilomètres au nord de Caspe…"
- },
- "1938-04-01|Gandesa|": {
-  "a": "bpt6k664515j",
-  "p": 3,
-  "j": "1938-04-03",
-  "n": "Le Petit Parisien",
-  "m": "GANDESA",
-  "x": "FRANCO A PRIS GANDESA. Londres, 2 avril. Les troupes du général Franco se sont emparées dans la journée de Gandesa, ville catalane…"
- },
- "1940-09-23|Dakar|": {
-  "a": "bpt6k264419x",
-  "p": 1,
-  "j": "1940-09-26",
-  "n": "Le Temps",
-  "m": "Dakar",
-  "x": "Sous les ordres de de Gaulle, quatre tentatives de débarquement ont été faites à Rufisque et deux autres, plus loin, dans l'est de Dakar."
- },
- "1941-01-26|Agordat|": {
-  "a": "bpt6k264544c",
-  "p": 1,
-  "j": "1941-01-30",
-  "n": "Le Temps",
-  "m": "AGORDAT",
-  "x": "EN AFRIQUE ORIENTALE. AGORDAT, EN ÉRYTHRÉE, EST ENCERCLÉE PAR LES TROUPES BRITANNIQUES. Le Caire, 28 janvier."
- },
- "1941-07-30|Londres|": {
-  "a": "bpt6k684436s",
-  "p": 3,
-  "j": "1941-08-01",
-  "n": "Le Petit Parisien",
-  "m": "polonais",
-  "x": "LES PRISONNIERS POLONAIS SONT MOBILISÉS DANS LES ARMÉES SOVIÉTIQUES. Lisbonne, 31 juillet. L'accord conclu à Londres entre le gouvernement…"
- },
- "1942-02-13|Manche|": {
-  "a": "bpt6k684606c",
-  "p": 3,
-  "j": "1942-02-18",
-  "n": "Le Petit Parisien",
-  "m": "Manche",
-  "x": "M. Churchill a d'abord indiqué le départ de Brest d'une escadre allemande et son arrivée à travers la Manche et le pas de Calais jusque dans les ports allemands."
- },
- "1942-02-28|Java|": {
-  "a": "bpt6k264602j",
-  "p": 4,
-  "j": "1942-03-04",
-  "n": "Le Temps",
-  "m": "Java",
-  "x": "Des escadrilles de reconnaissance alliées n'ont aperçu au large de Java aucune flotte d'invasion nippone."
- },
- "1942-08-19|Dieppe|": {
-  "a": "bpt6k6847640",
-  "p": 1,
-  "j": "1942-08-22",
-  "n": "Le Petit Parisien",
-  "m": "Dieppe",
-  "x": "… la tentative anglaise contre Dieppe… ce ne fut pas un raid de commando, analogue à celui des environs de Boulogne, ou même à celui de Saint-Nazaire."
- },
- "1942-08-30|El Alamein|": {
-  "a": "bpt6k2647597",
-  "p": 1,
-  "j": "1942-09-03",
-  "n": "Le Temps",
-  "m": "Alamein",
-  "x": "La bataille de l'Afrique du Nord. Attaque allemande au sud d'El-Alamein."
- },
- "1942-11-13|Guadalcanal|": {
-  "a": "bpt6k684837d",
-  "p": 1,
-  "j": "1942-11-16",
-  "n": "Le Petit Parisien",
-  "m": "Guadalcanar",
-  "x": "Les Japonais remportent à Guadalcanal une nouvelle victoire navale."
- },
- "1943-02-19|Tunisie|": {
-  "a": "bpt6k684920q",
-  "p": 1,
-  "j": "1943-02-23",
-  "n": "Le Petit Parisien",
-  "m": "Kasserine",
-  "x": "En Tunisie, les troupes de l'Axe continuent à progresser dans les contreforts avancés de l'Atlas et occupent notamment l'important col de Kasserine, à l'est de Tébessa."
- },
- "1944-04-08|Kohima|": {
-  "a": "bpt6k685267v",
-  "p": 1,
-  "j": "1944-04-11",
-  "n": "Le Petit Parisien",
-  "m": "KOHIMA",
-  "x": "APRÈS LA CHUTE DE KOHIMA. L'avance nippone aux Indes…"
- },
- "1944-06-06|Caen|": {
-  "a": "bpt6k685317f",
-  "p": 1,
-  "j": "1944-06-10",
-  "n": "Le Petit Parisien",
-  "m": "Caen",
-  "x": "La bataille se développe sur la côte normande. Un grand combat de chars se déroule aux abords immédiats de Caen."
- },
- "1873-03-11|Khanat de Khiva|": {
-  "a": "bpt6k4585739",
-  "p": 1,
-  "j": "1873-03-13",
-  "n": "Journal des débats",
-  "m": "Khiva",
-  "x": "… l'intention d'augmenter la force de l'expédition de Khiva. Cette force, quoique peu considérable, est jugée suffisante…"
- },
- "1878-01-17|Vilayet d'Andrinople|": {
-  "a": "bpt6k2271639",
-  "p": 4,
-  "j": "1878-01-19",
-  "n": "Le Temps",
-  "m": "Andrinople",
-  "x": "Les Turcs se replient sur Andrinople… Les plénipotentiaires ottomans ont quitté aujourd'hui Andrinople, se rendant à une station du chemin de fer entre Andrinople et Philippopoli."
- },
- "1881-08-03|Pretoria|": {
-  "a": "bpt6k2284624",
-  "p": 1,
-  "j": "1881-08-06",
-  "n": "Le Temps",
-  "m": "Pretoria",
-  "x": "Les membres de la commission royale ont déjà quitté Pretoria, et, le 8 de ce mois, l'autorité anglaise remettra officiellement aux Boers le gouvernement du Transvaal."
- },
- "1898-06-24|Santiago de Cuba|": {
-  "a": "bpt6k2356748",
-  "p": 4,
-  "j": "1898-06-26",
-  "n": "Le Temps",
-  "m": "Santiago",
-  "x": "Une dépêche d'Aguadores au Sun annonce le premier engagement important sur terre, qui a eu lieu vendredi à Jaragua, à l'est de Santiago."
- },
- "1898-07-01|El Caney|": {
-  "a": "bpt6k235681g",
-  "p": 1,
-  "j": "1898-07-03",
-  "n": "Le Temps",
-  "m": "Caney",
-  "x": "Il a été commencé sur la droite, près d'El Caney, par la division du général Lawton qui va s'avancer vers la partie nord-est de Santiago."
- },
- "1899-11-02|Ladysmith|": {
-  "a": "bpt6k519081v",
-  "p": 1,
-  "j": "1899-11-06",
-  "n": "Le Petit Parisien",
-  "m": "Ladysmith",
-  "x": "Les Boërs sont postés à Groblers-Kloof, entre Colenso et Ladysmith."
- },
- "1899-12-15|Colenso|": {
-  "a": "bpt6k236231s",
-  "p": 4,
-  "j": "1899-12-16",
-  "n": "Le Temps",
-  "m": "Colenso",
-  "x": "Le bombardement de Colenso a commencé ce matin à sept heures quinze."
- },
- "1900-03-10|État libre d'Orange|": {
-  "a": "bpt6k559910t",
-  "p": 1,
-  "j": "1900-03-13",
-  "n": "Le Petit Parisien",
-  "m": "Orange",
-  "x": "DANS L'ÉTAT LIBRE D'ORANGE. Londres, 11 mars. Les Anglais ne s'attendaient pas à cet engagement, car ils supposaient que le pays était libre de Driefontein à Bloemfontein."
- },
- "1903-08-02|Vilayet d'Andrinople|": {
-  "a": "bpt6k237584v",
-  "p": 2,
-  "j": "1903-08-06",
-  "n": "Le Temps",
-  "m": "Andrinople",
-  "x": "Le Comité révolutionnaire de Macédoine et d'Andrinople a l'honneur d'informer l'honorable direction des chemins de fer orientaux qu'il a pris la résolution de commencer ce jour une insurrection au nom de la liberté de la population chrétienne…"
- },
- "1903-11-18|Washington|": {
-  "a": "bpt6k5612494",
-  "p": 3,
-  "j": "1903-11-22",
-  "n": "Le Petit Parisien",
-  "m": "Panama",
-  "x": "LA RÉPUBLIQUE DE PANAMA. Washington, 21 novembre."
- },
- "1904-08-14|Ulsan|": {
-  "a": "bpt6k5615178",
-  "p": 2,
-  "j": "1904-08-16",
-  "n": "Le Petit Parisien",
-  "m": "Ulsan",
-  "x": "C'est à vingt milles d'Ulsan, sur la côte de Corée, que l'amiral Kamimoura a rencontré dimanche, à cinq heures du matin, la flotte de Vladivostok, à laquelle il a aussitôt livré un combat qui a duré cinq heures et demie."
- },
- "1911-12-04|Ain Zara|": {
-  "a": "bpt6k240691p",
-  "p": 2,
-  "j": "1911-12-05",
-  "n": "Le Temps",
-  "m": "Zara",
-  "x": "Le ministère de la guerre ottoman publie aussi une dépêche de Tripoli annonçant que les Italiens ont tenté une attaque contre Aïn-Zara, où s'est fortifié le gros des troupes ottomanes…"
- },
- "1912-05-04|Rhodes|": {
-  "a": "bpt6k240847v",
-  "p": 1,
-  "j": "1912-05-07",
-  "n": "Le Temps",
-  "m": "Rhodes",
-  "x": "LA GUERRE ITALO-TURQUE. Le drapeau italien flotte sur Rhodes."
- },
- "1863-03-16|Puebla|": {
-  "a": "bpt6k2214796",
-  "p": 1,
-  "j": "1863-03-22",
-  "n": "Le Temps",
-  "m": "Puébla",
-  "x": "Une dépêche de la Vera-Cruz, venant par voie de Cadix, annonce que quatre divisions françaises étaient en marche sur Puebla, défendue par 16 000 Mexicains…"
- },
- "1859-11-10|Zurich|": {
-  "a": "bpt6k4521577",
-  "p": 1,
-  "j": "1859-11-12",
-  "n": "Journal des débats",
-  "m": "Zurich",
-  "x": "Les travaux de la conférence de Zurich sont arrivés à leur terme, et les actes qu'elle avait pour mission de conclure ont été signés hier par les plénipotentiaires de France, d'Autriche et de Sardaigne."
- },
- "1859-06-03|Turbigo|": {
-  "a": "bpt6k4520029",
-  "p": 1,
-  "j": "1859-06-07",
-  "n": "Journal des débats",
-  "m": "Turbigo",
-  "x": "… c'est après le passage du Tessin par les alliés à Turbigo."
- },
- "1859-05-31|Palestro|": {
-  "a": "bpt6k451996f",
-  "p": 1,
-  "j": "1859-06-01",
-  "n": "Journal des débats",
-  "m": "Palestro",
-  "x": "Les Autrichiens, retranchés à Palestro, ont défendu vigoureusement leur position. La place de Palestro est située sur la rive gauche de la Sesia, à quelque distance de Verceil…"
- },
- "1859-05-27|San Fermo della Battaglia|": {
-  "a": "bpt6k4519939",
-  "p": 1,
-  "j": "1859-05-29",
-  "n": "Journal des débats",
-  "m": "Fermo",
-  "x": "Garibaldi a occupé la position de San-Fermo."
- },
- "1914-08-23|Kraśnik|": {
-  "a": "bpt6k2419114",
-  "p": 2,
-  "j": "1914-08-25",
-  "n": "Le Temps",
-  "m": "Krasnik",
-  "x": "Sur le front de Galicie, dans les combats de Gorodok et de Krasnik, les Autrichiens qui s'avançaient vers nous ont subi de grosses pertes."
- },
- "1914-10-19|Ypres|": {
-  "a": "bpt6k565227s",
-  "p": 1,
-  "j": "1914-10-20",
-  "n": "Le Petit Parisien",
-  "m": "Ypres",
-  "x": "Des forces franco-anglaises sont rassemblées entre Ypres et la mer, donnant la main droite à celles qui ont avancé jusqu'aux abords immédiats d'Armentières."
- },
- "1915-11-22|Ctésiphon|": {
-  "a": "bpt6k5656313",
-  "p": 1,
-  "j": "1915-11-26",
-  "n": "Le Petit Parisien",
-  "m": "Ctesiphon",
-  "x": "Une division britannique est allée, le 22 novembre, attaquer une division ottomane postée à Ctésiphon, à 18 milles de Bagdad."
- },
- "1916-07-01|Somme|": {
-  "a": "bpt6k565848q",
-  "p": 1,
-  "j": "1916-07-02",
-  "n": "Le Petit Parisien",
-  "m": "Somme",
-  "x": "Sur l'ensemble du front d'attaque, les troupes alliées se sont emparées de la première position allemande. Au nord de la Somme, les troupes françaises se sont établies aux abords du village de Hardecourt…"
- },
- "1916-09-25|Morval|": {
-  "a": "bpt6k5659345",
-  "p": 1,
-  "j": "1916-09-26",
-  "n": "Le Petit Parisien",
-  "m": "Morval",
-  "x": "REPRISE DE L'OFFENSIVE FRANCO-BRITANNIQUE. Combles encerclée. Encore trois villages pris : Lesbœufs et Morval par les Anglais, Rancourt par nous."
- },
- "1917-04-17|Gaza|": {
-  "a": "bpt6k242886d",
-  "p": 1,
-  "j": "1917-04-21",
-  "n": "Le Temps",
-  "m": "Gaza",
-  "x": "EN PALESTINE. Autour de Gaza. Depuis la bataille du 27 mars qui eut lieu sous les murs de Gaza…"
- },
- "1918-04-24|Villers-Bretonneux|": {
-  "a": "bpt6k566511c",
-  "p": 1,
-  "j": "1918-04-25",
-  "n": "Le Petit Parisien",
-  "m": "VILLERS",
-  "x": "Il avait pu, au sud de la Somme, s'avancer jusqu'au sud de Corbie, approcher de Villers-Bretonneux, se fixer devant Hangard…"
- },
- "1918-08-21|Albert|": {
-  "a": "bpt6k566631c",
-  "p": 1,
-  "j": "1918-08-23",
-  "n": "Le Petit Parisien",
-  "m": "Albert",
-  "x": "Cette fois Albert est pris, Albert sur la grande voie Bapaume-Cambrai…"
- },
- "1918-09-12|Saint-Mihiel|": {
-  "a": "bpt6k566652f",
-  "p": 1,
-  "j": "1918-09-13",
-  "n": "Le Petit Parisien",
-  "m": "Mihiel",
-  "x": "L'ARMÉE AMÉRICAINE a pris l'offensive à Saint-Mihiel. Elle a avancé de 8 kilomètres sur certains points et fait 8 000 prisonniers."
- },
- "1918-09-25|Amman|": {
-  "a": "bpt6k566665x",
-  "p": 1,
-  "j": "1918-09-26",
-  "n": "Le Petit Parisien",
-  "m": "Amman",
-  "x": "40 000 prisonniers en Palestine. Nos troupes poursuivent l'ennemi en retraite dans la direction orientale du Jourdain et approchent d'Amman."
- },
- "1920-07-24|Damas|": {
-  "a": "bpt6k604361p",
-  "p": 1,
-  "j": "1920-07-26",
-  "n": "Le Petit Parisien",
-  "m": "DAMAS",
-  "x": "Damas, capitale de la Syrie, est une grande et belle ville de 200 000 habitants, située dans la magnifique oasis que forme la vallée du Barada."
- },
- "1927-07-15|Palais de Justice|": {
-  "a": "bpt6k606908p",
-  "p": 1,
-  "j": "1927-07-16",
-  "n": "Le Petit Parisien",
-  "m": "Palais",
-  "x": "La foule alors se porte en masse vers le Palais de justice, en force les lourdes portes de fer forgé, s'empare des dossiers qui lui tombent sous la main et en fait un autodafé."
- },
- "1937-02-03|Malaga|": {
-  "a": "bpt6k6640964",
-  "p": 3,
-  "j": "1937-02-05",
-  "n": "Le Petit Parisien",
-  "m": "MALAGA",
-  "x": "CONTRE MALAGA. Londres, 4 février. Profitant du temps clair et doux qui prévaut de nouveau dans le sud de l'Espagne, ils ont repris leur offensive dans la région de Malaga."
- },
- "1937-09-14|Nyon|": {
-  "a": "bpt6k6643169",
-  "p": 3,
-  "j": "1937-09-15",
-  "n": "Le Petit Parisien",
-  "m": "Nyon",
-  "x": "Neuf puissances signaient aujourd'hui, à Nyon, leur déclaration de guerre aux sous-marins pirates de la Méditerranée."
- },
- "1938-03-05|Cabo de Palos|": {
-  "a": "bpt6k2635053",
-  "p": 6,
-  "j": "1938-03-07",
-  "n": "Le Temps",
-  "m": "Palos",
-  "x": "… avec les croiseurs rebelles Canarias, Baleares et Almirante-Cervera, à 70 milles du cap Palos."
- },
- "1940-03-12|Moscou|": {
-  "a": "bpt6k683972x",
-  "p": 1,
-  "j": "1940-03-13",
-  "n": "Le Petit Parisien",
-  "m": "Moscou",
-  "x": "Le gouvernement et le Parlement de Finlande ont examiné et discuté, des heures durant, la teneur des conditions de paix débattues à Moscou."
- },
- "1941-04-06|Belgrade|": {
-  "a": "bpt6k264547h",
-  "p": 1,
-  "j": "1941-04-09",
-  "n": "Le Temps",
-  "m": "Belgrade",
-  "x": "Les attaques de la Luftwaffe sur Belgrade et d'autres points du territoire yougoslave. Berlin, 7 avril."
- },
- "1942-01-23|Bornéo|": {
-  "a": "bpt6k264569z",
-  "p": 1,
-  "j": "1942-01-24",
-  "n": "Le Temps",
-  "m": "Bornéo",
-  "x": "Destruction des installations pétrolières de Bornéo. Batavia, 22 janvier."
- },
- "1942-02-13|Palembang|": {
-  "a": "bpt6k684604m",
-  "p": 1,
-  "j": "1942-02-16",
-  "n": "Le Petit Parisien",
-  "m": "Palembang",
-  "x": "Des forces japonaises débarquent à Palembang, dans l'île de Sumatra. Tokio, 15 février."
- },
- "1942-12-11|El Agheila|": {
-  "a": "bpt6k587599x",
-  "p": 3,
-  "j": "1942-12-16",
-  "n": "Le Matin",
-  "m": "Agheila",
-  "x": "La grande bataille décisive annoncée la semaine dernière par Montgomery dans le secteur d'El Agheila…"
- },
- "1943-05-11|Attu|": {
-  "a": "bpt6k6849904",
-  "p": 3,
-  "j": "1943-05-15",
-  "n": "Le Petit Parisien",
-  "m": "Attu",
-  "x": "Des combats acharnés se déroulent actuellement entre les troupes américaines et les troupes d'occupation japonaises. On se rappelle que l'île Attu a été occupée par les Japonais…"
- },
- "1943-07-10|Géla|": {
-  "a": "bpt6k685038k",
-  "p": 1,
-  "j": "1943-07-13",
-  "n": "Le Petit Parisien",
-  "m": "Gela",
-  "x": "Violents combats dans le port de Gela."
- },
- "1943-08-02|Centuripe|": {
-  "a": "bpt6k5877938",
-  "p": 2,
-  "j": "1943-08-05",
-  "n": "Le Matin",
-  "m": "Centuripe",
-  "x": "Les violents combats qui font rage depuis quatre jours sur le front de Sicile ont pris un caractère particulièrement acharné dans le secteur central, entre Regalbuto et Centuripe."
- },
- "1943-11-21|Makin|": {
-  "a": "bpt6k587886c",
-  "p": 2,
-  "j": "1943-11-23",
-  "n": "Le Matin",
-  "m": "Makin",
-  "x": "D'importantes forces navales ennemies, avec porte-avions et croiseurs de bataille, ont attaqué le 19 novembre les îles Makin et Tarawa, du groupe des Gilbert."
- },
- "1944-06-05|Caen|": {
-  "a": "bpt6k685315p",
-  "p": 1,
-  "j": "1944-06-08",
-  "n": "Le Petit Parisien",
-  "m": "Caen",
-  "x": "La tête de pont établie au nord de Caen reste le principal centre de gravité des combats. Sur la rive droite de l'Orne, une formation britannique amenée par 500 planeurs…"
- },
- "1944-06-15|Saïpan|": {
-  "a": "bpt6k588058w",
-  "p": 1,
-  "j": "1944-06-16",
-  "n": "Le Matin",
-  "m": "Saipan",
-  "x": "… au large de l'île Saïpan (Mariannes), vingt navires de transport…"
- },
- "1944-08-01|Radzymin|": {
-  "a": "bpt6k685363n",
-  "p": 1,
-  "j": "1944-08-04",
-  "n": "Le Petit Parisien",
-  "m": "RADZYMIN",
-  "x": "… au nord-est de Varsovie, où la ville de Radzymin a été reprise."
- },
- "1870-08-31|Noisseville|": {
-  "a": "bpt6k224404q",
-  "p": 1,
-  "j": "1870-09-04",
-  "n": "Le Temps",
-  "m": "Noisseville",
-  "x": "Servigny et Noisseville, sur la rive droite de la Moselle, sont situés au nord de la route de Boulay et de Sarrelouis…"
- },
- "1870-08-31|Bazeilles|": {
-  "a": "bpt6k224404q",
-  "p": 1,
-  "j": "1870-09-04",
-  "n": "Le Temps",
-  "m": "Bazeille",
-  "x": "Télégramme du roi Guillaume à la reine Augusta. Devant Sedan, le 2 septembre… Bazeilles est situé à 4 kilomètres au sud-est."
- },
- "1870-09-19|Paris|": {
-  "a": "bpt6k2244218",
-  "p": 3,
-  "j": "1870-09-21",
-  "n": "Le Temps",
-  "m": "siège",
-  "x": "Pour assurer autant que possible, pendant la durée du siège de Paris, l'expédition des affaires, la direction générale de la Caisse des dépôts et consignations a envoyé à Tours une délégation…"
- },
- "1870-10-13|Châtillon|": {
-  "a": "bpt6k224445g",
-  "p": 1,
-  "j": "1870-10-15",
-  "n": "Le Temps",
-  "m": "Châtillon",
-  "x": "Nous avons enlevé vigoureusement le village de Bagneux, sur notre gauche ; au centre, nous nous sommes avancés jusqu'à l'église de Châtillon et à la route qui relie Châtillon et Clamart."
- },
- "1877-07-16|Nikopol|": {
-  "a": "bpt6k4703763",
-  "p": 1,
-  "j": "1877-07-19",
-  "n": "Le Petit Parisien",
-  "m": "Nikopolis",
-  "x": "Il y a un fait positif, c'est que Nikopolis est tombé au pouvoir des Russes et qu'ils ont aujourd'hui deux têtes de pont assurées sur le Danube."
- },
- "1882-09-13|Tel-el-Kebir|": {
-  "a": "bpt6k4722435",
-  "p": 2,
-  "j": "1882-09-16",
-  "n": "Le Petit Parisien",
-  "m": "Kébir",
-  "x": "Wolseley télégraphie que sa cavalerie sera probablement demain en vue du Caire. On a pris 50 canons, tant à Tel-el-Kébir qu'à Zagazig."
- },
- "1885-04-01|Chalchuapa|": {
-  "a": "bpt6k2306245",
-  "p": 4,
-  "j": "1885-04-05",
-  "n": "Le Temps",
-  "m": "Chalchuapa",
-  "x": "Le ministre de Costa-Rica a notifié officiellement au gouvernement américain que les troupes de San Salvador ont remporté, le 2 avril, une grande victoire sur les troupes du général Barrios, à Chalchuapa."
- },
- "1887-11-13|Trafalgar Square|": {
-  "a": "bpt6k474128m",
-  "p": 3,
-  "j": "1887-11-14",
-  "n": "Le Petit Parisien",
-  "m": "Trafalgar",
-  "x": "Sir William Saunders, ancien membre du Parlement, a été arrêté à Trafalgar-Square, à Londres, au moment où il allait prononcer un discours."
- },
- "1895-12-07|Amba Alagi|": {
-  "a": "bpt6k2346986",
-  "p": 1,
-  "j": "1895-12-11",
-  "n": "Le Temps",
-  "m": "Amba",
-  "x": "Amba-Alaghi, plateau élevé de 3 414 mètres, où Toselli campait avec sa colonne, avait été occupé depuis peu par les Italiens."
- },
- "1899-10-30|Ladysmith|": {
-  "a": "bpt6k5190751",
-  "p": 1,
-  "j": "1899-10-31",
-  "n": "Le Petit Parisien",
-  "m": "Ladysmith",
-  "x": "Un détachement de Boërs cherche à contourner la ville au sud, probablement avec l'intention de détruire le chemin de fer de Ladysmith à Colenso."
- },
- "1905-12-20|Moscou|": {
-  "a": "bpt6k5620068",
-  "p": 2,
-  "j": "1905-12-21",
-  "n": "Le Petit Parisien",
-  "m": "grève",
-  "x": "On téléphone de Moscou que la grève des chemins de fer a commencé à midi. Dans une réunion de plusieurs milliers de personnes, le président a dit : « Ce n'est pas seulement la grève générale, c'est la révolution qui commence. »"
- },
- "1912-10-23|Koumanovo|": {
-  "a": "bpt6k564498x",
-  "p": 1,
-  "j": "1912-10-24",
-  "n": "Le Petit Parisien",
-  "m": "Koumanovo",
-  "x": "En Macédoine, l'armée bulgaro-serbe de Kustendil et l'armée serbe de Vrania livrent combat près de Koumanovo."
- },
- "1912-10-24|Kirk Kilissé|": {
-  "a": "bpt6k5645003",
-  "p": 1,
-  "j": "1912-10-26",
-  "n": "Le Petit Parisien",
-  "m": "Kirk",
-  "x": "La prise de Kirk-Kilissé par les Bulgares a produit une impression de profonde émotion dans toutes les capitales européennes."
- },
- "1912-10-28|Lule-Burgas|": {
-  "a": "bpt6k5645050",
-  "p": 1,
-  "j": "1912-10-31",
-  "n": "Le Petit Parisien",
-  "m": "Lulé",
-  "x": "La ligne bulgare s'étendait de Lulé-Bourgas, qui est à trente-cinq kilomètres au nord-ouest de Tchorlou, jusqu'à Visa."
- },
- "1867-11-03|Mentana|": {
-  "a": "bpt6k456686j",
-  "p": 1,
-  "j": "1867-11-09",
-  "n": "Journal des débats",
-  "m": "Mentana",
-  "x": "Le ministre de la guerre n'a reçu jusqu'ici aucun rapport officiel détaillé sur l'affaire de Mentana."
- },
- "1866-07-10|Bad Kissingen|": {
-  "a": "bpt6k222816h",
-  "p": 1,
-  "j": "1866-07-16",
-  "n": "Le Temps",
-  "m": "Kissingen",
-  "x": "Le 10, au matin, les Prussiens ont attaqué la division Zoller, postée à Kissingen, et bien qu'elle ait été soutenue par la division Feder, il a été impossible aux Bavarois de se maintenir dans la ville."
- },
- "1866-06-27|Náchod|": {
-  "a": "bpt6k2227993",
-  "p": 1,
-  "j": "1866-06-29",
-  "n": "Le Temps",
-  "m": "Nachod",
-  "x": "… à Nachod et à Neustadt, au-dessous de Trautenau… entre un corps de l'armée prussienne de Silésie et une partie de l'aile droite de l'armée autrichienne."
- },
- "1866-06-24|Custoza|": {
-  "a": "bpt6k222797b",
-  "p": 1,
-  "j": "1866-06-28",
-  "n": "Le Temps",
-  "m": "Custozza",
-  "x": "Une lettre de Turin nous transmet quelques détails sur la bataille de Custozza. La division Govone, qui avait pris d'assaut les positions de Custozza, s'y maintint jusqu'au soir contre plusieurs attaques de l'ennemi."
- },
- "1865-08-14|Bad Gastein|": {
-  "a": "bpt6k222480d",
-  "p": 1,
-  "j": "1865-08-15",
-  "n": "Le Temps",
-  "m": "Gastein",
-  "x": "Il avait tout d'abord été question de Gastein, puis de Salzbourg, puis encore de Gastein. Le roi de Prusse restera à Gastein jusqu'au 17."
- },
- "1857-12-28|Canton|": {
-  "a": "bpt6k4514855",
-  "p": 1,
-  "j": "1857-12-30",
-  "n": "Journal des débats",
-  "m": "Canton",
-  "x": "… l'on songeait à attaquer Canton après l'arrivée du bateau à vapeur Aden."
- },
- "1855-11-29|Kars|": {
-  "a": "bpt6k4507353",
-  "p": 1,
-  "j": "1855-12-01",
-  "n": "Journal des débats",
-  "m": "Kars",
-  "x": "On est toujours sans nouvelles de Kars, et on craint que la ville…"
- },
- "1916-09-12|Kajmakčalan|": {
-  "a": "bpt6k291166g",
-  "p": 1,
-  "j": "1916-09-15",
-  "n": "Le Figaro",
-  "m": "Kajmakcalan",
-  "x": "… les troupes serbes […] ont progressé sensiblement vers Kajmakcalan."
- },
- "1925-05-30|Indianapolis|": {
-  "a": "bpt6k76294314",
-  "p": 3,
-  "j": "1925-05-31",
-  "n": "Le Journal",
-  "m": "Indianapolis",
-  "x": "De Paolo gagne le Grand Prix d'Indianapolis."
- },
- "1925-09-06|Monza|": {
-  "a": "bpt6k294503b",
-  "p": 1,
-  "j": "1925-09-07",
-  "n": "Le Figaro",
-  "m": "Monza",
-  "x": "Le Grand Prix d'Italie s'est disputé, hier, […] sur le circuit de Monza…"
- },
- "1936-10-13|Londres|": {
-  "a": "bpt6k76419649",
-  "p": 14,
-  "j": "1936-10-14",
-  "n": "Paris-soir",
-  "m": "Londres",
-  "x": "… aller de Paris à Londres sans descendre de leur wagon."
- },
- "1939-08-25|Londres|": {
-  "a": "bpt6k410326x",
-  "p": 3,
-  "j": "1939-08-26",
-  "n": "Le Figaro",
-  "m": "Londres",
-  "x": "Le texte de l'accord anglo-polonais. Londres, 25 août."
- },
- "1944-05-27|Biak|": {
-  "a": "bpt6k7643483j",
-  "p": 1,
-  "j": "1944-05-31",
-  "n": "Paris-soir",
-  "m": "Biak",
-  "x": "… les troupes américaines qui débarquèrent samedi dans l'île de Biak…"
- },
- "1944-07-24|Tinian|": {
-  "a": "bpt6k76435293",
-  "p": 1,
-  "j": "1944-07-25",
-  "n": "Paris-soir",
-  "m": "Tinian",
-  "x": "… tentative américaine de débarquement sur l'île de Tinian."
- },
- "1944-08-19|Paris|": {
-  "a": "bd6t5103314s",
-  "p": 1,
-  "j": "1944-08-23",
-  "n": "Le Figaro",
-  "m": "Paris",
-  "x": "La libération de Paris, qui est dès maintenant en cours…"
- },
- "1944-09-15|Morotai|": {
-  "a": "bpt6k407942n",
-  "p": 2,
-  "j": "1944-09-16",
-  "n": "L'Humanité",
-  "m": "Morotaï",
-  "x": "Deux débarquements importants ont eu lieu […] dans l'île de Morotaï…"
- },
- "1944-10-29|Budapest|": {
-  "a": "bpt6k4079821",
-  "p": 1,
-  "j": "1944-11-02",
-  "n": "L'Humanité",
-  "m": "Budapest",
-  "x": "… Malinovsky a occupé entièrement Kecskemet et poursuit sa marche sur Budapest."
- },
- "1944-12-20|Bastogne|": {
-  "a": "bd6t51034219",
-  "p": 2,
-  "j": "1944-12-22",
-  "n": "Le Figaro",
-  "m": "Bastogne",
-  "x": "… dans les Ardennes […] la grand'route de Liège à Bastogne et à Arlon."
- },
- "1945-01-09|Luçon|": {
-  "a": "bd6t5637078",
-  "p": 2,
-  "j": "1945-01-10",
-  "n": "Le Figaro",
-  "m": "Luçon",
-  "x": "G.Q.G. des Philippines, 9 janvier. — Communiqué spécial du général Mac Arthur."
- },
- "1945-01-17|Varsovie|": {
-  "a": "bd6t563714j",
-  "p": 1,
-  "j": "1945-01-18",
-  "n": "Le Figaro",
-  "m": "Varsovie",
-  "x": "… les détails suivants au sujet de la prise de Varsovie…"
- },
- "1945-02-03|Manille|": {
-  "a": "bd6t563729k",
-  "p": 2,
-  "j": "1945-02-04",
-  "n": "Le Figaro",
-  "m": "Manille",
-  "x": "… vers la capitale des Philippines, dont la chute paraît prochaine…"
- },
- "1945-02-09|Colmar|": {
-  "a": "bd6t5637345",
-  "p": 1,
-  "j": "1945-02-10",
-  "n": "Le Figaro",
-  "m": "Colmar",
-  "x": "… d'avoir rendu à la France et Colmar et cette Alsace…"
- },
- "1945-03-10|Mindanao|": {
-  "a": "bpt6k4738466x",
-  "p": 2,
-  "j": "1945-03-13",
-  "n": "L'Humanité",
-  "m": "Mindanao",
-  "x": "Les unités du général Mac-Arthur ont débarqué à Mindanao, dans les Philippines."
- },
- "1945-04-18|Ruhr|": {
-  "a": "bd6t563792b",
-  "p": 1,
-  "j": "1945-04-19",
-  "n": "Le Figaro",
-  "m": "Ruhr",
-  "x": "Les Allemands encerclés dans la poche de la Ruhr…"
- },
- "1945-05-01|Trieste|": {
-  "a": "bd6t563807j",
-  "p": 1,
-  "j": "1945-05-05",
-  "n": "Le Figaro",
-  "m": "Trieste",
-  "x": "Contestation italo-yougoslave au sujet de Trieste."
- },
- "1945-08-08|Nuremberg|": {
-  "a": "bd6t5638918",
-  "p": 1,
-  "j": "1945-08-10",
-  "n": "Le Figaro",
-  "m": "Nuremberg",
-  "x": "Le premier procès se déroulera toutefois à Nuremberg."
- },
- "1945-08-09|Nagasaki|": {
-  "a": "bd6t5638918",
-  "p": 1,
-  "j": "1945-08-10",
-  "n": "Le Figaro",
-  "m": "Nagasaki",
-  "x": "… l'emploi d'une seconde bombe atomique sur Nagasaki."
- },
- "1814-04-10|Toulouse|": {
-  "a": "bpt6k420881w",
-  "p": 3,
-  "j": "1814-04-21",
-  "n": "Journal des débats",
-  "m": "Toulouse",
-  "x": "Les lettres de Toulouse annoncent que MM. les maréchaux Soult…"
- },
- "1815-06-16|Ligny|": {
-  "a": "bpt6k421310t",
-  "p": 3,
-  "j": "1815-06-20",
-  "n": "Journal des débats",
-  "m": "Ligny",
-  "x": "L'Empereur remonte à cheval […] les succès de la bataille de Ligny."
- },
- "1832-06-06|Paris|": {
-  "a": "bpt6k4377078",
-  "p": 2,
-  "j": "1832-06-08",
-  "n": "Journal des débats",
-  "m": "Paris",
-  "x": "… quoique ces faits soient antérieurs à la mise en état de siège."
- },
- "1839-04-19|Londres|": {
-  "a": "bpt6k440191j",
-  "p": 1,
-  "j": "1839-04-23",
-  "n": "Journal des débats",
-  "m": "Londres",
-  "x": "… traité des Vingt-Quatre Articles à Londres, par les plénipotentiaires des cinq grandes puissances…"
- },
- "1848-04-30|Pastrengo|": {
-  "a": "bpt6k448005v",
-  "p": 1,
-  "j": "1848-05-07",
-  "n": "Journal des débats",
-  "m": "Pastrengo",
-  "x": "Il a forcé le passage de l'Adige au-dessus de Vérone, entre Bussolengo et Pastrengo."
- },
- "1855-02-17|Eupatoria|": {
-  "a": "bpt6k450454g",
-  "p": 1,
-  "j": "1855-02-19",
-  "n": "Journal des débats",
-  "m": "Eupatoria",
-  "x": "On dit aussi qu'Eupatoria, maintenant parfaitement fortifiée, doit être attaquée par 40,000 Russes…"
- },
- "1859-06-04|Magenta|": {
-  "a": "bpt6k452003p",
-  "p": 2,
-  "j": "1859-06-08",
-  "n": "Journal des débats",
-  "m": "Magenta",
-  "x": "La nouvelle de la victoire de Magenta, transmise hier dimanche par le ministre de l'intérieur…"
- },
- "1859-06-24|Solférino|": {
-  "a": "bpt6k452024r",
-  "p": 2,
-  "j": "1859-06-30",
-  "n": "Journal des débats",
-  "m": "Solferino",
-  "x": "La bataille de Solferino a complètement anéanti la force de l'armée autrichienne."
- },
- "1860-07-17|Milazzo|": {
-  "a": "bpt6k452408t",
-  "p": 1,
-  "j": "1860-07-23",
-  "n": "Journal des débats",
-  "m": "Milazzo",
-  "x": "Le général Medici, pressé par la garnison de Milazzo, a demandé des renforts."
- },
- "1860-09-18|Castelfidardo|": {
-  "a": "bpt6k4524706",
-  "p": 1,
-  "j": "1860-09-24",
-  "n": "Journal des débats",
-  "m": "Castelfidardo",
-  "x": "… sur l'affaire de Castelfidardo…"
- },
- "1862-08-29|Aspromonte|": {
-  "a": "bpt6k2212752",
-  "p": 1,
-  "j": "1862-08-31",
-  "n": "Le Temps",
-  "m": "Aspromonte",
-  "x": "Après comme avant Aspromonte, le mal de l'Italie, c'est la question romaine…"
- },
- "1864-07-30|Petersburg|": {
-  "a": "bpt6k4555189",
-  "p": 1,
-  "j": "1864-08-19",
-  "n": "Journal des débats",
-  "m": "Petersburg",
-  "x": "L'attaque des défenses de Petersburg a eu lieu samedi matin…"
- },
- "1864-10-30|Vienne|": {
-  "a": "bpt6k455592s",
-  "p": 1,
-  "j": "1864-11-01",
-  "n": "Journal des débats",
-  "m": "Vienne",
-  "x": "Le Danemark restituera les navires capturés, mais il ne paiera pas les indemnités…"
- },
- "1866-07-04|Dermbach|": {
-  "a": "bpt6k4562008",
-  "p": 1,
-  "j": "1866-07-08",
-  "n": "Journal des débats",
-  "m": "Dermbach",
-  "x": "Un combat entre les Prussiens et les Bavarois a eu lieu aujourd'hui à Dermbach."
- },
- "1866-07-14|Aschaffenbourg|": {
-  "a": "bpt6k4562089",
-  "p": 1,
-  "j": "1866-07-16",
-  "n": "Journal des débats",
-  "m": "Aschaffenbourg",
-  "x": "… la ligne du Mein est forcée près d'Aschaffenbourg…"
- },
- "1866-08-23|Prague|": {
-  "a": "bpt6k456251c",
-  "p": 1,
-  "j": "1866-08-29",
-  "n": "Journal des débats",
-  "m": "Prague",
-  "x": "Les négociations pour le rétablissement de la paix qui se poursuivaient simultanément à Prague et à Berlin…"
- },
- "1870-08-18|Gravelotte|": {
-  "a": "bpt6k2243900",
-  "p": 2,
-  "j": "1870-08-22",
-  "n": "Le Temps",
-  "m": "Gravelotte",
-  "x": "Tandis que nos soldats occupaient, l'arme au pied, les hauteurs de Saint-Privat…"
- },
- "1871-02-26|Versailles|": {
-  "a": "bpt6k2245808",
-  "p": 1,
-  "j": "1871-02-27",
-  "n": "Le Temps",
-  "m": "Versailles",
-  "x": "Thiers est reparti pour Versailles avec M. Jules Favre."
- },
- "1877-08-25|Kars|": {
-  "a": "bpt6k470417q",
-  "p": 1,
-  "j": "1877-08-29",
-  "n": "Le Petit Parisien",
-  "m": "Kars",
-  "x": "La victoire de Mouktar-Pacha, devant Kars, est officiellement confirmée."
- },
- "1878-07-13|Berlin|": {
-  "a": "bpt6k470715w",
-  "p": 2,
-  "j": "1878-07-15",
-  "n": "Le Petit Parisien",
-  "m": "Berlin",
-  "x": "… outre les plénipotentiaires, tous les membres du corps diplomatique présents à Berlin…"
- },
- "1885-03-07|Madrid|": {
-  "a": "bpt6k230597d",
-  "p": 1,
-  "j": "1885-03-09",
-  "n": "Le Temps",
-  "m": "Madrid",
-  "x": "Hier a été signé entre les gouvernements espagnol, allemand et anglais un protocole…"
- },
- "1886-03-03|Bucarest|": {
-  "a": "bpt6k230958n",
-  "p": 1,
-  "j": "1886-03-04",
-  "n": "Le Temps",
-  "m": "Bucarest",
-  "x": "… de la paix de Bucarest, la plus bienfaisante influence sur les déterminations finales de la Grèce."
- },
- "1890-07-01|Berlin|": {
-  "a": "bpt6k515677j",
-  "p": 2,
-  "j": "1890-07-03",
-  "n": "Le Petit Parisien",
-  "m": "Berlin",
-  "x": "Le bruit court que la convention anglo-allemande sera signée aujourd'hui…"
- },
- "1896-03-01|Adoua|": {
-  "a": "bpt6k517747c",
-  "p": 1,
-  "j": "1896-03-04",
-  "n": "Le Petit Parisien",
-  "m": "Adoua",
-  "x": "La défaite d'Adoua n'a été connue qu'à deux heures du matin."
- },
- "1900-01-23|Spion Kop|": {
-  "a": "bpt6k5598620",
-  "p": 1,
-  "j": "1900-01-24",
-  "n": "Le Petit Parisien",
-  "m": "Spion",
-  "x": "… la ligne des hauteurs qui se détachent de Spion Kop pour se diriger vers l'ouest."
- },
- "1900-06-27|Paris|": {
-  "a": "bpt6k5600204",
-  "p": 1,
-  "j": "1900-07-01",
-  "n": "Le Petit Parisien",
-  "m": "Guinée",
-  "x": "Dans le golfe de Guinée, l'Espagne obtient la reconnaissance […] d'une partie des droits qu'elle revendique…"
- },
- "1900-11-06|Bothaville|": {
-  "a": "bpt6k560151v",
-  "p": 2,
-  "j": "1900-11-10",
-  "n": "Le Petit Parisien",
-  "m": "Bothaville",
-  "x": "… dans la nuit du 5 courant, à trois milles au sud de Bothaville."
- },
- "1904-02-09|Chemulpo|": {
-  "a": "bpt6k561329r",
-  "p": 3,
-  "j": "1904-02-10",
-  "n": "Le Petit Parisien",
-  "m": "Chemulpo",
-  "x": "Plusieurs milliers d'hommes de troupes japonaises ont débarqué hier à Chemulpo…"
- },
- "1904-04-30|Yalou|": {
-  "a": "bpt6k5614109",
-  "p": 3,
-  "j": "1904-05-01",
-  "n": "Le Petit Parisien",
-  "m": "Yalou",
-  "x": "Le feu de nos canons détruisait un pont installé au travers du bras oriental du Yalou…"
- },
- "1909-10-24|Racconigi|": {
-  "a": "bpt6k563405d",
-  "p": 1,
-  "j": "1909-10-25",
-  "n": "Le Petit Parisien",
-  "m": "Racconigi",
-  "x": "Après avoir visité ce château, ils sont rentrés à Racconigi."
- },
- "1913-08-10|Bucarest|": {
-  "a": "bpt6k564792k",
-  "p": 1,
-  "j": "1913-08-14",
-  "n": "Le Petit Parisien",
-  "m": "Bucarest",
-  "x": "… ne demandera plus, d'après nos informations, la revision du traité de Bucarest."
- },
- "1914-08-04|Liège|": {
-  "a": "bpt6k565149x",
-  "p": 1,
-  "j": "1914-08-05",
-  "n": "Le Petit Parisien",
-  "m": "Liège",
-  "x": "Autour des forts de Liège…"
- },
- "1914-08-23|Mons|": {
-  "a": "bpt6k2419114",
-  "p": 1,
-  "j": "1914-08-25",
-  "n": "Le Temps",
-  "m": "Mons",
-  "x": "… le front de combat, qui s'étend de Mons à la Moselle."
- },
- "1914-09-13|Aisne|": {
-  "a": "bpt6k5651907",
-  "p": 1,
-  "j": "1914-09-14",
-  "n": "Le Petit Parisien",
-  "m": "Aisne",
-  "x": "À notre aile gauche, nous avons franchi l'Aisne."
- },
- "1914-10-13|Armentières|": {
-  "a": "bpt6k241963m",
-  "p": 1,
-  "j": "1914-10-16",
-  "n": "Le Temps",
-  "m": "Armentières",
-  "x": "Les Allemands ont fait aussi une tentative hardie sur Armentières."
- },
- "1914-10-16|Yser|": {
-  "a": "bpt6k2419674",
-  "p": 2,
-  "j": "1914-10-20",
-  "n": "Le Temps",
-  "m": "Yser",
-  "x": "… plusieurs attaques dirigées par les Allemands sur les points de passage de l'Yser."
- },
- "1915-05-09|Artois|": {
-  "a": "bpt6k565432v",
-  "p": 1,
-  "j": "1915-05-11",
-  "n": "Le Petit Parisien",
-  "m": "Artois",
-  "x": "En Artois. Je reviens sur le fait d'armes d'Arras…"
- },
- "1915-06-23|Isonzo|": {
-  "a": "bpt6k565476r",
-  "p": 1,
-  "j": "1915-06-24",
-  "n": "Le Petit Parisien",
-  "m": "Isonzo",
-  "x": "Sur l'Isonzo inférieur, nous avons consolidé notre occupation."
- },
- "1915-11-10|Isonzo|": {
-  "a": "bpt6k5656169",
-  "p": 3,
-  "j": "1915-11-11",
-  "n": "Le Petit Parisien",
-  "m": "Isonzo",
-  "x": "Le long de l'Isonzo, nous avons repoussé une attaque sur le Mrzli…"
- },
- "1916-02-21|Verdun|": {
-  "a": "bpt6k5657170",
-  "p": 1,
-  "j": "1916-02-22",
-  "n": "Le Petit Parisien",
-  "m": "Verdun",
-  "x": "… sauf au nord de Verdun, où elles ont eu une certaine activité."
- },
- "1916-09-09|Ginchy|": {
-  "a": "bpt6k5659180",
-  "p": 3,
-  "j": "1916-09-10",
-  "n": "Le Petit Parisien",
-  "m": "Ginchy",
-  "x": "En prenant Ginchy, les Anglais ont libéré leur dixième village français."
- },
- "1916-12-01|Bucarest|": {
-  "a": "bpt6k566002v",
-  "p": 1,
-  "j": "1916-12-03",
-  "n": "Le Petit Parisien",
-  "m": "Bucarest",
-  "x": "… qu'ils se présentent trop tard pour le salut de Bucarest."
- },
- "1917-03-26|Gaza|": {
-  "a": "bpt6k5661203",
-  "p": 1,
-  "j": "1917-03-30",
-  "n": "Le Petit Parisien",
-  "m": "Gaza",
-  "x": "… à environ 6 kilomètres au sud de Gaza, pour protéger la construction de la voie ferrée."
- },
- "1917-04-17|Champagne|": {
-  "a": "bpt6k566139v",
-  "p": 1,
-  "j": "1917-04-18",
-  "n": "Le Petit Parisien",
-  "m": "Champagne",
-  "x": "En Champagne, la nuit a été marquée par une recrudescence d'artillerie…"
- },
- "1917-09-28|Ramadi|": {
-  "a": "bpt6k5663069",
-  "p": 1,
-  "j": "1917-10-02",
-  "n": "Le Petit Parisien",
-  "m": "Ramadie",
-  "x": "… le 28 de bon matin nous avons attaqué les positions avancées de l'ennemi…"
- },
- "1917-11-01|Gaza|": {
-  "a": "bpt6k2430832",
-  "p": 2,
-  "j": "1917-11-03",
-  "n": "Le Temps",
-  "m": "Gaza",
-  "x": "… le début d'une grande action contre Gaza pour la possession du plateau de la Judée."
- },
- "1917-11-17|Heligoland|": {
-  "a": "bpt6k5663548",
-  "p": 1,
-  "j": "1917-11-19",
-  "n": "Le Petit Parisien",
-  "m": "Héligoland",
-  "x": "Le combat naval d'Héligoland : deux croiseurs allemands furent grièvement atteints."
- },
- "1917-11-17|Jérusalem|": {
-  "a": "bpt6k566355n",
-  "p": 1,
-  "j": "1917-11-20",
-  "n": "Le Petit Parisien",
-  "m": "Jérusalem",
-  "x": "Il déborde en même temps par le nord-ouest Jérusalem, qui n'est qu'à 65 kilomètres."
- },
- "1918-04-07|Ypres|": {
-  "a": "bpt6k5664973",
-  "p": 1,
-  "j": "1918-04-11",
-  "n": "Le Petit Parisien",
-  "m": "Ypres",
-  "x": "… étendues plus au nord, jusque vers le canal d'Ypres…"
- },
- "1918-08-08|Amiens|": {
-  "a": "bpt6k243367t",
-  "p": 1,
-  "j": "1918-08-10",
-  "n": "Le Temps",
-  "m": "Amiens",
-  "x": "… au nord de Montdidier, en dehors de la possibilité de bombarder Amiens…"
- },
- "1918-08-31|Lioma|": {
-  "a": "bpt6k243392z",
-  "p": 2,
-  "j": "1918-09-04",
-  "n": "Le Temps",
-  "m": "Lioma",
-  "x": "Le 30, ses avant-gardes atteignaient Lioma en même temps que les avant-gardes des colonnes britanniques…"
- },
- "1918-10-08|Cambrai|": {
-  "a": "bpt6k5666813",
-  "p": 1,
-  "j": "1918-10-12",
-  "n": "Le Petit Parisien",
-  "m": "Cambrai",
-  "x": "Au nord de Cambrai, nous avons fait quelques prisonniers, hier soir…"
- },
- "1920-11-12|Rapallo|": {
-  "a": "bpt6k244195r",
-  "p": 1,
-  "j": "1920-11-15",
-  "n": "Le Temps",
-  "m": "Rapallo",
-  "x": "… le traité de Rapallo est une transaction entre le traité secret de Londres et le principe des nationalités."
- },
- "1922-04-16|Rapallo|": {
-  "a": "bpt6k604992z",
-  "p": 1,
-  "j": "1922-04-18",
-  "n": "Le Petit Parisien",
-  "m": "Rapallo",
-  "x": "… a signé, hier, à Rapallo, avec Tchitchérine, un traité…"
- },
- "1923-07-24|Lausanne|": {
-  "a": "bpt6k605455f",
-  "p": 1,
-  "j": "1923-07-25",
-  "n": "Le Petit Parisien",
-  "m": "Lausanne",
-  "x": "La paix d'Orient est signée, et Lausanne fête l'événement par des sonneries de cloches…"
- },
- "1923-10-25|Hambourg|": {
-  "a": "bpt6k245269t",
-  "p": 2,
-  "j": "1923-10-26",
-  "n": "Le Temps",
-  "m": "Hambourg",
-  "x": "La police de Hambourg a constaté en effet que l'organisation centrale communiste de Berlin…"
- },
- "1925-06-17|Genève|": {
-  "a": "bpt6k606150w",
-  "p": 3,
-  "j": "1925-06-18",
-  "n": "Le Petit Parisien",
-  "m": "Genève",
-  "x": "La conférence des armes a terminé ses travaux."
- },
- "1936-02-10|Amba Aradam|": {
-  "a": "bpt6k2627555",
-  "p": 8,
-  "j": "1936-02-12",
-  "n": "Le Temps",
-  "m": "Aradam",
-  "x": "Au sud de Makalé, à 15 kilomètres, s'élève l'amba Aradam…"
- },
- "1936-04-14|Ogaden|": {
-  "a": "bpt6k6638033",
-  "p": 1,
-  "j": "1936-04-16",
-  "n": "Le Petit Parisien",
-  "m": "Ogaden",
-  "x": "Les Italiens attaquent en Ogaden."
- },
- "1936-08-07|Sigüenza|": {
-  "a": "bpt6k6639178",
-  "p": 3,
-  "j": "1936-08-09",
-  "n": "Le Petit Parisien",
-  "m": "Siguenza",
-  "x": "Les loyalistes opérant dans la région de Siguenza […] ont été aux prises avec une colonne rebelle…"
- },
- "1936-08-12|Badajoz|": {
-  "a": "bpt6k663921b",
-  "p": 3,
-  "j": "1936-08-13",
-  "n": "Le Petit Parisien",
-  "m": "Badajoz",
-  "x": "Une colonne, partie de Madrid, pour aller au secours des miliciens de Badajoz…"
- },
- "1936-08-16|Majorque|": {
-  "a": "bpt6k663925v",
-  "p": 1,
-  "j": "1936-08-17",
-  "n": "Le Petit Parisien",
-  "m": "Majorque",
-  "x": "… les troupes gouvernementales opèrent un débarquement à Porto Pi, un des faubourgs de Palma."
- },
- "1936-11-15|Madrid|": {
-  "a": "bpt6k664016c",
-  "p": 3,
-  "j": "1936-11-16",
-  "n": "Le Petit Parisien",
-  "m": "Madrid",
-  "x": "Madrid se hérisse de barricades."
- },
- "1937-03-08|Guadalajara|": {
-  "a": "bpt6k664128s",
-  "p": 3,
-  "j": "1937-03-09",
-  "n": "Le Petit Parisien",
-  "m": "Guadalajara",
-  "x": "Un message de Madrid au Times déclare que sur le front de la Guadalajara…"
- },
- "1937-05-03|Barcelone|": {
-  "a": "bpt6k664184b",
-  "p": 3,
-  "j": "1937-05-05",
-  "n": "Le Petit Parisien",
-  "m": "Barcelone",
-  "x": "La guerre d'Espagne : les troubles de Catalogne."
- },
- "1937-06-13|Bilbao|": {
-  "a": "bpt6k664226b",
-  "p": 3,
-  "j": "1937-06-16",
-  "n": "Le Petit Parisien",
-  "m": "Bilbao",
-  "x": "La lutte pour Bilbao atteint son paroxysme."
- },
- "1937-12-15|Teruel|": {
-  "a": "bpt6k263428m",
-  "p": 2,
-  "j": "1937-12-19",
-  "n": "Le Temps",
-  "m": "Teruel",
-  "x": "La Muela de Teruel, qui se trouve être la position la plus importante défendant la ville…"
- },
- "1938-07-25|Èbre|": {
-  "a": "bpt6k263645s",
-  "p": 6,
-  "j": "1938-07-27",
-  "n": "Le Temps",
-  "m": "Ebre",
-  "x": "Une armée […] qui, en traversant l'Èbre, a réussi une opération…"
- },
- "1939-09-01|Westerplatte|": {
-  "a": "bpt6k6837818",
-  "p": 3,
-  "j": "1939-09-04",
-  "n": "Le Petit Parisien",
-  "m": "Westerplatte",
-  "x": "La belle défense de la Westerplatte."
- },
- "1939-09-07|Sarre|": {
-  "a": "bpt6k683788x",
-  "p": 1,
-  "j": "1939-09-11",
-  "n": "Le Petit Parisien",
-  "m": "Sarre",
-  "x": "… une série d'actions méthodiques a permis des avances entre la Sarre et les Vosges."
- },
- "1939-09-09|Kutno|": {
-  "a": "bpt6k6837907",
-  "p": 2,
-  "j": "1939-09-13",
-  "n": "Le Petit Parisien",
-  "m": "Kutno",
-  "x": "… non loin de Kutno, au sud de la Vistule inférieure."
- },
- "1939-11-30|Petsamo|": {
-  "a": "bpt6k683869x",
-  "p": 1,
-  "j": "1939-12-01",
-  "n": "Le Petit Parisien",
-  "m": "Petsamo",
-  "x": "… Petsamo, unique port de la Finlande sur l'océan Arctique."
- },
- "1940-05-10|La Haye|": {
-  "a": "bpt6k684031n",
-  "p": 1,
-  "j": "1940-05-11",
-  "n": "Le Petit Parisien",
-  "m": "Haye",
-  "x": "Berlin a présenté à La Haye et à Bruxelles un mémorandum accusant les Alliés…"
- },
- "1940-05-10|Maastricht|": {
-  "a": "bpt6k684033d",
-  "p": 1,
-  "j": "1940-05-13",
-  "n": "Le Petit Parisien",
-  "m": "Maestricht",
-  "x": "La pression ennemie continue à l'ouest de Maestricht et dans la région de Tongres."
- },
- "1940-05-13|Sedan|": {
-  "a": "bpt6k684036j",
-  "p": 1,
-  "j": "1940-05-16",
-  "n": "Le Petit Parisien",
-  "m": "Sedan",
-  "x": "Du côté de Sedan […] l'ennemi, ayant franchi également la Meuse…"
- },
- "1940-05-14|Gembloux|": {
-  "a": "bpt6k684036j",
-  "p": 3,
-  "j": "1940-05-16",
-  "n": "Le Petit Parisien",
-  "m": "Gembloux",
-  "x": "… une attaque de chars ennemis a eu lieu dans la région de Gembloux."
- },
- "1940-11-07|Gabon|": {
-  "a": "bpt6k6841856",
-  "p": 3,
-  "j": "1940-11-09",
-  "n": "Le Petit Parisien",
-  "m": "Gabon",
-  "x": "… les points stratégiques du Gabon restent en possession de la France."
- },
- "1940-11-11|Tarente|": {
-  "a": "bpt6k264469n",
-  "p": 1,
-  "j": "1940-11-15",
-  "n": "Le Temps",
-  "m": "Tarente",
-  "x": "L'action de la R.A.F. contre Tarente : plusieurs unités navales italiennes seraient gravement endommagées."
- },
- "1942-04-19|Yenangyaung|": {
-  "a": "bpt6k684662x",
-  "p": 1,
-  "j": "1942-04-23",
-  "n": "Le Petit Parisien",
-  "m": "Yenangyaung",
-  "x": "… que la position de Yenangyaung soit tenue coûte que coûte."
- },
- "1942-05-26|Gazala|": {
-  "a": "bpt6k264677v",
-  "p": 1,
-  "j": "1942-05-29",
-  "n": "Le Temps",
-  "m": "Gazala",
-  "x": "… dans le désert à 60 kilomètres directement au sud d'Aïn-Gazala…"
- },
- "1942-11-16|Buna|": {
-  "a": "bpt6k2648250",
-  "p": 2,
-  "j": "1942-11-19",
-  "n": "Le Temps",
-  "m": "Buna",
-  "x": "Les forces terrestres alliées ont continué leur avance dans la région de Buna."
- },
- "1943-10-30|Moscou|": {
-  "a": "bpt6k685132m",
-  "p": 1,
-  "j": "1943-11-02",
-  "n": "Le Petit Parisien",
-  "m": "Moscou",
-  "x": "La conférence de Moscou se termine par un communiqué des trois puissances."
- },
- "1944-01-22|Anzio|": {
-  "a": "bpt6k5879393",
-  "p": 1,
-  "j": "1944-01-26",
-  "n": "Le Matin",
-  "m": "Anzio",
-  "x": "… la flotte de débarquement ennemie au large d'Anzio."
- },
- "1944-06-10|Carentan|": {
-  "a": "bpt6k685318t",
-  "p": 1,
-  "j": "1944-06-12",
-  "n": "Le Petit Parisien",
-  "m": "Carentan",
-  "x": "… en direction de Carentan (aux mains des Allemands)…"
- },
- "1944-08-06|Saint-Malo|": {
-  "a": "bpt6k6853675",
-  "p": 2,
-  "j": "1944-08-09",
-  "n": "Le Petit Parisien",
-  "m": "Saint-Malo",
-  "x": "En Bretagne, les Américains […] se sont approchés de Saint-Malo, de Brest et de Lorient."
- }
+"1939-04-20|Berlin|Le de Hitler, est l'occasion d'une immense parade militaire ": {
+"a": "bpt6k683650j",
+"p": 1,
+"j": "1939-04-25",
+"n": "Le Petit Parisien",
+"m": "Hitler",
+"x": ""
+},
+"1939-06-06|Londres|Le général Gamelin, nommé chef d’état-major de la Défense na": {
+"a": "bpt6k6836932",
+"p": 1,
+"j": "1939-06-08",
+"n": "Le Petit Parisien",
+"m": "Gamelin",
+"x": "Londres, 7 juin. Le général Gamelin, pendant tous ses déplacements en Angleterre durant cette journée, a été"
+},
+"1939-07-10|Londres|Devant l’aggravation de la tension germano-polonaise, le min": {
+"a": "bpt6k683727g",
+"p": 2,
+"j": "1939-07-12",
+"n": "Le Petit Parisien",
+"m": "Bonnet",
+"x": ""
+},
+"1939-12-17|Montevideo|Le cuirassé de poche allemand Admiral Graf von Spee se réfug": {
+"a": "bpt6k683887v",
+"p": 1,
+"j": "1939-12-19",
+"n": "Le Petit Parisien",
+"m": "Spee",
+"x": "l'agonie volontaire du Graf von Spee"
+},
+"1942-02-09|New York|Incendie du paquebot Normandie dans le port de {X}.": {
+"a": "bpt6k6846003",
+"p": 1,
+"j": "1942-02-11",
+"n": "Le Petit Parisien",
+"m": "Normandie",
+"x": ""
+},
+"1942-03-27|Saint-Nazaire|Un raid britannique, l'Opération Chariot permet de rendre la": {
+"a": "bpt6k684641v",
+"p": 1,
+"j": "1942-03-30",
+"n": "Le Petit Parisien",
+"m": "Saint-Nazaire",
+"x": "La tentative de débarquement à Saint-Nazaire"
+},
+"1942-03-28|Saint-Nazaire|Raid de commandos britanniques sur {X}.": {
+"a": "bpt6k684641v",
+"p": 1,
+"j": "1942-03-30",
+"n": "Le Petit Parisien",
+"m": "Saint-Nazaire",
+"x": "La tentative de débarquement à Saint-Nazaire"
+},
+"1942-10-23|Montgomery|Début de la seconde bataille d'El Alamein. La armée britanni": {
+"a": "bpt6k684820d",
+"p": 2,
+"j": "1942-10-27",
+"n": "Le Petit Parisien",
+"m": "Alamein",
+"x": ""
+},
+"1942-11-19|Volgograd|À Stalingrad (aujourd'hui {X}), les Russes lancent leur cont": {
+"a": "bpt6k684842v",
+"p": 1,
+"j": "1942-11-21",
+"n": "Le Petit Parisien",
+"m": "Stalingrad",
+"x": "A Stalingrad, nos troupes de choc ont enlevé quelques pâtés de maisons"
+},
+"1919-08-28|Pretoria|Mort à {X} du général et homme politique Louis Botha.": {
+"a": "bpt6k5670024",
+"p": 1,
+"j": "1919-08-30",
+"n": "Le Petit Parisien",
+"m": "Botha",
+"x": "Le général Botha, dont une dépêche de Pretoria a annoncé la mort, était né à Greytown, au Natal, en 1864"
+},
+"1919-09-25|Londres|Inauguration de la première ligne régulière commerciale entr": {
+"a": "bpt6k567030d",
+"p": 3,
+"j": "1919-09-27",
+"n": "Le Petit Parisien",
+"m": "Bruxelles",
+"x": ""
+},
+"1920-02-27|Dayton|Le major R.W. Schroeder dépasse les 10000 mètres d'altitude ": {
+"a": "bpt6k604216j",
+"p": 1,
+"j": "1920-02-29",
+"n": "Le Petit Parisien",
+"m": "Schroeder",
+"x": ""
+},
+"1922-09-04|San Diego|Le pilote américain James H. Doolittle relie Pablo Beach (Fl": {
+"a": "bpt6k605134f",
+"p": 3,
+"j": "1922-09-07",
+"n": "Le Petit Parisien",
+"m": "Doolittle",
+"x": "La traversée du continent américain en avion. Le lieutenant Doolittle a parcouru"
+},
+"1925-05-17|Lisieux|Canonisation de Sainte Thérèse de {X}.": {
+"a": "bpt6k606120v",
+"p": 3,
+"j": "1925-05-19",
+"n": "Le Petit Parisien",
+"m": "Lisieux",
+"x": "Le pape a reçu 2.500 pèlerins du diocèse de Bayeux et Lisieux"
+},
+"1928-01-16|Almaty|Léon Trotski est exilé à {X}, alors Alma-Ata par Staline ave": {
+"a": "bpt6k607093c",
+"p": 1,
+"j": "1928-01-19",
+"n": "Le Petit Parisien",
+"m": "Trotski",
+"x": "Le départ de Trotski pour l'exil. De source officielle, on confirme que Trotski a été conduit lundi dernier à la gare"
+},
+"1931-07-20|Londres|Conférence de {X} sur la situation monétaire et financière i": {
+"a": "bpt6k627068q",
+"p": 1,
+"j": "1931-07-22",
+"n": "Le Petit Parisien",
+"m": "Londres",
+"x": "La conférence de Londres. Au cours d'une séance plénière, les délégués ont examiné"
+},
+"1933-08-07|New York|Les aviateurs français Maurice Rossi et Paul Codos battent l": {
+"a": "bpt6k627815b",
+"p": 2,
+"j": "1933-08-09",
+"n": "Le Petit Parisien",
+"m": "Rossi",
+"x": ""
+},
+"1936-07-20|Dardanelles|La convention de Montreux rétablit la souveraineté de la Tur": {
+"a": "bpt6k663899g",
+"p": 1,
+"j": "1936-07-22",
+"n": "Le Petit Parisien",
+"m": "Montreux",
+"x": ""
+},
+"1936-07-26|Burgos|Installation de la junte nationaliste espagnole à {X}.": {
+"a": "bpt6k6639089",
+"p": 3,
+"j": "1936-07-31",
+"n": "Le Petit Parisien",
+"m": "Burgos",
+"x": "L'état-major de Burgos continue d'ordonner tous les mouvements propres à une armée en campagne"
+},
+"1936-09-14|Nuremberg|Congrès de {X}. Hitler annonce la prolongation du service mi": {
+"a": "bpt6k663955w",
+"p": 3,
+"j": "1936-09-16",
+"n": "Le Petit Parisien",
+"m": "Hitler",
+"x": ""
+},
+"1936-09-29|Burgos|La « Junta de Defensa Nacional » nomme le général Franco Che": {
+"a": "bpt6k6639712",
+"p": 3,
+"j": "1936-10-02",
+"n": "Le Petit Parisien",
+"m": "Franco",
+"x": "Le général Franco reçoit à Burgos l'investiture"
+},
+"1936-10-15|Oviedo|Les nationalistes s’emparent d’{X}.": {
+"a": "bpt6k663987p",
+"p": 1,
+"j": "1936-10-18",
+"n": "Le Petit Parisien",
+"m": "Oviedo",
+"x": "Guerre civile en Espagne. Les nationalistes ont délivré Oviedo"
+},
+"1937-02-08|Malaga|Prise de {X} par les nationalistes aidés par le corps expédi": {
+"a": "bpt6k664101f",
+"p": 3,
+"j": "1937-02-10",
+"n": "Le Petit Parisien",
+"m": "Malaga",
+"x": "Les nationalistes qui occupèrent hier Malaga se préparent maintenant à marcher sur Almeria"
+},
+"1914-09-04|Londres|Pacte de {X}. La Triple-Entente s'engage à ne pas conclure d": {
+"a": "bpt6k565182n",
+"p": 4,
+"j": "1914-09-06",
+"n": "Le Petit Parisien",
+"m": "Entente",
+"x": "Par une déclaration signée à Londres, la Triple Entente s'engage"
+},
+"1914-09-28|Anvers|Siège d’{X} par les Allemands.": {
+"a": "bpt6k565206q",
+"p": 1,
+"j": "1914-09-30",
+"n": "Le Petit Parisien",
+"m": "Anvers",
+"x": "La Métropole, d'Anvers, annonce que le besoin d'armes se fait sentir dans l'armée allemande"
+},
+"1916-10-09|Salonique|Elefthérios Venizélos constitue à {X} un gouvernement provis": {
+"a": "bpt6k565949d",
+"p": 3,
+"j": "1916-10-11",
+"n": "Le Petit Parisien",
+"m": "Venizélos",
+"x": ""
+},
+"1916-12-12|Verdun|Fin de la bataille de {X}. Les Allemands sont repoussés par ": {
+"a": "bpt6k566013k",
+"p": 1,
+"j": "1916-12-14",
+"n": "Le Petit Parisien",
+"m": "Verdun",
+"x": ""
+},
+"1917-03-11|Bagdad|Les Britanniques reprennent Kut et occupent {X}.": {
+"a": "bpt6k566103j",
+"p": 1,
+"j": "1917-03-13",
+"n": "Le Petit Parisien",
+"m": "Bagdad",
+"x": "Succès britannique. Ainsi qu'il a été déjà annoncé, Bagdad a"
+},
+"1917-04-09|Arras|Les Britanniques lancent l’offensive en Artois, entre {X} et": {
+"a": "bpt6k5661326",
+"p": 1,
+"j": "1917-04-11",
+"n": "Le Petit Parisien",
+"m": "Arras",
+"x": "La victoire britannique. Arras complètement dégagé"
+},
+"1900-05-28|Pékin|Chine - politique - Les légations étrangères à {X} décident ": {
+"a": "bpt6k559990k",
+"p": 2,
+"j": "1900-06-01",
+"n": "Le Petit Parisien",
+"m": "Boxers",
+"x": ""
+},
+"1900-06-07|Pékin|Des troupes de Boxers commencèrent à arriver en masse à {X}.": {
+"a": "bpt6k560001t",
+"p": 2,
+"j": "1900-06-12",
+"n": "Le Petit Parisien",
+"m": "Boxers",
+"x": ""
+},
+"1903-05-28|Constantinople|En Turquie, un nouveau tremblement de terre à {X} fait 2000 ": {
+"a": "bpt6k561074n",
+"p": 3,
+"j": "1903-05-30",
+"n": "Le Petit Parisien",
+"m": "Constantinople",
+"x": ""
+},
+"1905-12-09|Saint-Pétersbourg|Arrestation du président du soviet de {X}, Nosar-Khroustalev": {
+"a": "bpt6k5619978",
+"p": 2,
+"j": "1905-12-12",
+"n": "Le Petit Parisien",
+"m": "Saint-Pétersbourg",
+"x": "Les arrestations des délégués ouvriers de Saint-Pétersbourg et de Moscou"
+},
+"1908-10-30|Reims|Henri Farman réalise le premier vol de ville à ville entre B": {
+"a": "bpt6k5630479",
+"p": 1,
+"j": "1908-11-01",
+"n": "Le Petit Parisien",
+"m": "Farman",
+"x": ""
+},
+"1909-02-26|Vienne|L’Empire ottoman accepte de reconnaître l’annexion de la Bos": {
+"a": "bpt6k563166x",
+"p": 1,
+"j": "1909-02-28",
+"n": "Le Petit Parisien",
+"m": "Vienne",
+"x": ""
+},
+"1911-09-16|Verdun|Le Français Édouard Nieuport se tue à {X}.": {
+"a": "bpt6k5640979",
+"p": 2,
+"j": "1911-09-18",
+"n": "Le Petit Parisien",
+"m": "Nieuport",
+"x": ""
+},
+"1939-05-22|Berlin|Signature à {X} du Pacte d'Acier italo-allemand.": {
+"a": "bpt6k263947g",
+"p": 1,
+"j": "1939-05-24",
+"n": "Le Temps",
+"m": "pacte",
+"x": "Les sept articles du pacte italo-allemand ont du moins le mérite de faire la pleine lumière sur la position commune des deux"
+},
+"1939-05-25|New York|Première liaison postale aérienne régulière entre Marseille ": {
+"a": "bpt6k263951j",
+"p": 4,
+"j": "1939-05-28",
+"n": "Le Temps",
+"m": "Marseille",
+"x": "a transporté, dans son voyage record entre New-York et Marseille, environ cent mille lettres, et entre Marseille et New-York environ cent cinquante mille lettres"
+},
+"1939-09-04|Kiel|La Royal Air Force attaque la flotte allemande à Wilhelmshav": {
+"a": "bpt6k264055j",
+"p": 1,
+"j": "1939-09-09",
+"n": "Le Temps",
+"m": "Wilhelmshaven",
+"x": "de succès contre les bases navales allemandes de Wilhelmshaven et de Brunsbuttel, à l'entrée du canal de Kiel"
+},
+"1939-09-16|Varsovie|{X} est encerclée par l'armée allemande 20px|.": {
+"a": "bpt6k264069d",
+"p": 1,
+"j": "1939-09-23",
+"n": "Le Temps",
+"m": "Varsovie",
+"x": "où Varsovie encerclée brisait tous les assauts, l'armée rouge, à son tour, entrait en Pologne"
+},
+"1939-09-29|Lublin|La Pologne est partagée entre l'URSS et l'Allemagne 20px|. L": {
+"a": "bpt6k2640770",
+"p": 1,
+"j": "1939-10-01",
+"n": "Le Temps",
+"m": "Pologne",
+"x": "La Pologne repousse l'accord de partage germano-soviétique"
+},
+"1939-10-10|Vilnius|L'URSS signe un traité d'assistance mutuelle avec la Lituani": {
+"a": "bpt6k264092s",
+"p": 1,
+"j": "1939-10-16",
+"n": "Le Temps",
+"m": "Vilnius",
+"x": "Le Parlement lituanien ratifie le pacte avec les Soviets. Le traité consacrant le retour de Vilnius"
+},
+"1940-01-10|Mechelen|La saisie de documents secrets allemands par la Belgique dur": {
+"a": "bpt6k683911g",
+"p": 3,
+"j": "1940-01-12",
+"n": "Le Petit Parisien",
+"m": "Mechelen",
+"x": "à la suite de l'atterrissage d'un avion allemand dans la région de Mechelen-sur-Meuse, le gouvernement a décidé"
+},
+"1942-08-11|Compiègne|Arrivée à {X} du premier convoi de prisonniers libérés au ti": {
+"a": "bpt6k264741v",
+"p": 1,
+"j": "1942-08-13",
+"n": "Le Temps",
+"m": "Compiègne",
+"x": "La relève a commencé. Un premier train de prisonniers rapatriés s'est croisé à Compiègne avec un convoi"
+},
+"1920-05-17|Londres|La compagnie aérienne néerlandaise KLM inaugure sa première ": {
+"a": "bpt6k4893352",
+"p": 4,
+"j": "1920-05-20",
+"n": "Journal des débats",
+"m": "Amsterdam",
+"x": "D'Amsterdam à Londres en avion. Le premier service aérien régulier entre l'Angleterre et la"
+},
+"1922-07-15|Strasbourg|Neuvième édition du Grand Prix de France à {X}. Le pilote it": {
+"a": "bpt6k244802p",
+"p": 3,
+"j": "1922-07-17",
+"n": "Le Temps",
+"m": "Nazzaro",
+"x": "C'est, ainsi que le Temps l'a annoncé hier, le vaillant Felice Nazzaro qui a gagné le Grand Prix. Ce pilote n'est pas un inconnu pour nous"
+},
+"1922-10-11|Constantinople|Les Français parviennent à faire signer l’armistice de Mouda": {
+"a": "bpt6k244891d",
+"p": 2,
+"j": "1922-10-13",
+"n": "Le Temps",
+"m": "Moudania",
+"x": "Le gouvernement grec a également chargé ses représentants à Moudania de s'efforcer d'obtenir"
+},
+"1922-12-17|Touggourt|Une caravane de cinq voitures équipée par André Citroën quit": {
+"a": "bpt6k2449580",
+"p": 5,
+"j": "1922-12-19",
+"n": "Le Temps",
+"m": "Citroën",
+"x": "Dix Français audacieux vont essayer de réussir, au cours de ce raid de Touggourt à Tombouctou"
+},
+"1928-10-30|Lahore|La Commission Simon arrive à {X}. Contestation menée par le ": {
+"a": "bpt6k2472366",
+"p": 1,
+"j": "1928-11-01",
+"n": "Le Temps",
+"m": "Lajpat",
+"x": "ont été blessées, dont l'agitateur nationaliste Lala Lajpat Rai"
+},
+"1933-12-08|Saragosse|La CNT déclenche une insurrection à {X}. Les combats sont me": {
+"a": "bpt6k249436c",
+"p": 1,
+"j": "1933-12-11",
+"n": "Le Temps",
+"m": "Saragosse",
+"x": "la confédération nationale du travail, laquelle groupe, on le sait, les éléments les plus avancés du syndicalisme"
+},
+"1936-06-02|Anvers|Début de la grève des dockers d'{X} qui se généralise en Bel": {
+"a": "bpt6k508431v",
+"p": 2,
+"j": "1936-06-05",
+"n": "Journal des débats",
+"m": "Anvers",
+"x": "La grève au port d'Anvers. On confirme que la grève est quasi générale dans le port"
+},
+"1936-06-06|Londres|Ouverture d'un second aéroport à {X}, l'aéroport de Gatwick.": {
+"a": "bpt6k5084340",
+"p": 4,
+"j": "1936-06-09",
+"n": "Journal des débats",
+"m": "Gatwick",
+"x": "samedi, lors de l'inauguration de l'aérodrome de Gatwick, près de Londres"
+},
+"1936-10-04|Londres|Une manifestation de la British Union of Fascists affronte d": {
+"a": "bpt6k262991n",
+"p": 3,
+"j": "1936-10-07",
+"n": "Le Temps",
+"m": "fasciste",
+"x": "Elle condamne le refus du gouvernement d'interdire le défilé fasciste, malgré les dangers trop évidents"
+},
+"1914-02-12|Le Caire|Le Français Marc Pourpe relie {X} et Suez.": {
+"a": "bpt6k241716d",
+"p": 5,
+"j": "1914-02-19",
+"n": "Le Temps",
+"m": "Pourpe",
+"x": "On câble de Suez que l'aviateur Marc Pourpe, sur son monoplan Morane-Saulnier, à moteur Gnome, est parti pour Port-Saïd par la voie des airs"
+},
+"1914-03-07|Durrës|Guillaume de Wied, prince d'Albanie, débarque à {X} pour pre": {
+"a": "bpt6k241735q",
+"p": 2,
+"j": "1914-03-10",
+"n": "Le Temps",
+"m": "Wied",
+"x": "le navire qui a attendu au large la flottille du prince de Wied pour l'escorter à Durazzo"
+},
+"1914-04-21|Veracruz|Intervention des États-Unis à {X}.": {
+"a": "bpt6k241779m",
+"p": 2,
+"j": "1914-04-23",
+"n": "Le Temps",
+"m": "Vera-Cruz",
+"x": "aurait déjà commencé à détruire le chemin de fer entre la Vera-Cruz et Mexico. Le gouvernement américain prend les mesures nécessaires pour occuper la ligne"
+},
+"1914-05-30|Indianapolis|L'épreuve des 500 miles d'{X} est pour la deuxième année con": {
+"a": "bpt6k241819v",
+"p": 5,
+"j": "1914-06-01",
+"n": "Le Temps",
+"m": "Indianapolis",
+"x": "Le grand-prix d'Indianapolis. Le grand-prix automobile d'Indianapolis a été disputé hier. Ce fut une course extrêmement"
+},
+"1917-04-27|Petrograd|La conférence des organisations bolcheviques de {X} adopte l": {
+"a": "bpt6k242895c",
+"p": 4,
+"j": "1917-04-30",
+"n": "Le Temps",
+"m": "Lénine",
+"x": "des ouvriers et soldats constatant l'agitation faite par Lénine et ses partisans tendant à désorganiser le pays"
+},
+"1875-05-07|Saint-Pétersbourg|Traité de {X}. Accord Japon-Russie sur l'île Sakhaline russe": {
+"a": "bpt6k459354n",
+"p": 1,
+"j": "1875-05-13",
+"n": "Journal des débats",
+"m": "Sakhaline",
+"x": "un traité en vertu duquel le Japon cède à la Russie l'île de Sakhaline, située à l'embouchure du fleuve Amour"
+},
+"1881-02-12|Pretoria|Les Boers défont l'armée britannique à la bataille de Rooihu": {
+"a": "bpt6k2282915",
+"p": 1,
+"j": "1881-02-16",
+"n": "Le Temps",
+"m": "Boers",
+"x": "La situation des Anglais est loin de s'améliorer. Les Boers s'avancent toujours plus loin dans le Natal"
+},
+"1894-07-23|Séoul|Les troupes japonaises investissent le palais royal de {X} e": {
+"a": "bpt6k234172p",
+"p": 1,
+"j": "1894-07-25",
+"n": "Le Temps",
+"m": "Corée",
+"x": "pour exiger l'évacuation immédiate de la Corée par les soldats du mikado"
+},
+"1895-01-29|Tver|En réponse à l’adresse des députés du zemstvo provincial de ": {
+"a": "bpt6k234370j",
+"p": 2,
+"j": "1895-01-31",
+"n": "Le Temps",
+"m": "zemstvos",
+"x": "par les délégués de la noblesse, des zemstvos, des municipalités des villes et par les représentants des populations"
+},
+"1897-08-16|Anvers|Départ depuis {X} (Belgique) de l’expédition antarctique bel": {
+"a": "bpt6k2353326",
+"p": 2,
+"j": "1897-08-18",
+"n": "Le Temps",
+"m": "Belgica",
+"x": "On nous écrit d'Anvers, le 16 août : le départ de la Belgica, le navire de l'expédition antarctique"
+},
+"1900-08-27|Béziers|Création aux Arènes de {X} de \"Prométhée\", tragédie lyrique ": {
+"a": "bpt6k236494m",
+"p": 4,
+"j": "1900-08-29",
+"n": "Le Temps",
+"m": "Prométhée",
+"x": "La première représentation de Prométhée, à Béziers, retardée dimanche par le mauvais temps, a eu lieu hier en présence de douze mille spectateurs"
+},
+"1900-09-19|Saint-Cloud|Démonstration de l'aérostat de Santos-Dumont à l'Aéro-Club d": {
+"a": "bpt6k2365179",
+"p": 2,
+"j": "1900-09-21",
+"n": "Le Temps",
+"m": "Santos-Dumont",
+"x": "afin d'assister aux expériences de M. Santos-Dumont. À quatre heures moins un quart, l'intrépide aéronaute sortait de son hangar"
+},
+"1939-05-31|Berlin|Signature d'un pacte de non-agression entre l'Allemagne et l": {
+"a": "bpt6k263956f",
+"p": 2,
+"j": "1939-06-02",
+"n": "Le Temps",
+"m": "Danemark",
+"x": "… par M. von Ribbentrop, ministre des affaires étrangères, et M. Zahle, ministre du Danemark. M. von Ribbentrop a offert à l'hôtel Adlon un déjeuner auquel assistaient ce dernier et plusieurs diplomates danois…"
+},
+"1906-04-18|San Francisco|Tremblement de terre de {X}.": {
+"a": "bpt6k562125w",
+"p": 2,
+"j": "1906-04-21",
+"n": "Le Petit Parisien",
+"m": "Francisco",
+"x": "La catastrophe de San Francisco. La ville brûle toujours. Les télégrammes officiels. Un désastre national. L'appel du président Roosevelt."
+},
+"1908-05-18|Saint-Malo|Le Pourquoi pas ?, navire d’exploration polaire du commandan": {
+"a": "bpt6k239372p",
+"p": 2,
+"j": "1908-05-19",
+"n": "Le Temps",
+"m": "Charcot",
+"x": "L'expédition Charcot au pôle Sud. Saint-Malo, 18 mai. Un nouvel assaut va être donné aux banquises antarctiques."
+},
+"1822-01-09|Londres|Ordonnance nommant Chateaubriand ambassadeur à {X};": {
+"a": "bpt6k4339339",
+"p": 2,
+"j": "1822-01-11",
+"n": "Journal des débats",
+"m": "Chateaubriand",
+"x": "Le Roi, par ordonnance du 9 janvier, a nommé M. le vicomte de Chateaubriand, pair de France, ministre d'État, à l'ambassade de Londres."
+},
+"1830-07-26|Saint-Cloud|Publication dans Le Moniteur des Ordonnances de {X};": {
+"a": "bpt6k4370204",
+"p": 1,
+"j": "1830-08-03",
+"n": "Journal des débats",
+"m": "Saint-Cloud",
+"x": "Il y a huit jours que le Moniteur a publié les ordonnances despotiques de Saint-Cloud, et voilà déjà le quatrième jour que le Moniteur publie les actes d'un nouveau gouvernement."
+},
+"1832-12-23|Anvers|Capitulation de la citadelle d’{X}, que la France remet aux ": {
+"a": "bpt6k4379088",
+"p": 2,
+"j": "1832-12-26",
+"n": "Journal des débats",
+"m": "Anvers",
+"x": "Lettre du maréchal Gérard au général Chassé : « Je suis arrivé devant la citadelle d'Anvers à la tête de l'armée française, avec mission de mon gouvernement de réclamer l'exécution du traité du 15 novembre 1831… »"
+},
+"1838-10-24|Londres|Louis-Napoléon Bonaparte arrive à {X} accompagné de sept de ": {
+"a": "bpt6k440014m",
+"p": 2,
+"j": "1838-10-27",
+"n": "Journal des débats",
+"m": "Louis-Napoléon",
+"x": "Le prince Louis-Napoléon, qui a obtenu de notre gouvernement l'autorisation de traverser le royaume pour se rendre à Londres, est arrivé le 20 au soir à Rotterdam."
+},
+"1838-12-11|Londres|La Conférence de {X} conclut l’accord définitif sur l’indépe": {
+"a": "bpt6k440059w",
+"p": 1,
+"j": "1838-12-12",
+"n": "Journal des débats",
+"m": "Belgique",
+"x": "Depuis que la question belge a été de nouveau soumise aux délibérations de la conférence de Londres, on a souvent annoncé le prochain dénouement des négociations épineuses dont elle était l'objet…"
+},
+"1838-12-15|Strasbourg|Les cendres de Jean-Baptiste Kléber sont enterrées dans un c": {
+"a": "bpt6k440064b",
+"p": 2,
+"j": "1838-12-17",
+"n": "Journal des débats",
+"m": "Kléber",
+"x": "C'est le 13 décembre qu'a eu lieu à Strasbourg la translation du corps du général Kléber. De bon matin, les environs de la cathédrale étaient encombrés."
+},
+"1841-07-13|Dardanelles|Convention fermant les détroits ({X} et Bosphore) aux bateau": {
+"a": "bpt6k4409979",
+"p": 2,
+"j": "1841-07-17",
+"n": "Journal des débats",
+"m": "Dardanelles",
+"x": "… consacrer pour toutes les puissances le droit du Sultan à fermer les détroits des Dardanelles et du Bosphore aux vaisseaux de guerre de toutes les nations."
+},
+"1844-02-08|Poissy|Remise des prix aux lauréats du premier Concours général d'a": {
+"a": "bpt6k4464660",
+"p": 3,
+"j": "1844-02-09",
+"n": "Journal des débats",
+"m": "concours",
+"x": "Le premier concours de bestiaux institué par arrêté de M. le ministre de l'agriculture et du commerce, en faveur des propriétaires des animaux les plus parfaits de conformation et de graisse…"
+},
+"1846-10-13|Wiesbaden|Honoré de Balzac assiste au mariage de la fille d'Ewelina Ha": {
+"a": "bpt6k4474409",
+"p": 2,
+"j": "1846-10-18",
+"n": "Journal des débats",
+"m": "Wiesbaden",
+"x": "On écrit de Wiesbaden, le 13 octobre : « On a célébré aujourd'hui, dans l'église catholique de cette ville, le mariage d'une des plus riches héritières de l'empire russe, celui de Mlle la comtesse Anna de Hanska… »"
+},
+"1846-11-16|Cracovie|L'Autriche annexe la Ville libre de {X}.": {
+"a": "bpt6k447471q",
+"p": 1,
+"j": "1846-11-19",
+"n": "Journal des débats",
+"m": "Cracovie",
+"x": "… du commun accord des trois puissances protectrices de la république de Cracovie, cette ville était incorporée dans les domaines de l'Autriche. Cette étrange nouvelle nous paraissait pour le moins douteuse."
+},
+"1855-10-12|Saint-Cloud|Réception du duc et de la duchesse de Brabant au château de ": {
+"a": "bpt6k4506891",
+"p": 2,
+"j": "1855-10-15",
+"n": "Journal des débats",
+"m": "Brabant",
+"x": "LL. MM. l'Empereur et l'Impératrice, LL. AA. RR. le duc et la duchesse de Brabant, sont allés hier au Jardin des Plantes, et sont revenus à six heures à Saint-Cloud, en suivant au pas toute la ligne des boulevards."
+},
+"1863-11-14|Londres|{X} cède les îles Ioniennes à la Grèce. Sous protectorat bri": {
+"a": "bpt6k453600p",
+"p": 2,
+"j": "1863-11-16",
+"n": "Journal des débats",
+"m": "ionien",
+"x": "… étendue au territoire de l'archipel ionien, dont les déclarations du cabinet de Londres impliquaient l'abandon."
+},
+"1939-06-07|Berlin|": {
+"a": "bpt6k6836932",
+"p": 3,
+"j": "1939-06-08",
+"n": "Le Petit Parisien",
+"m": "Estonie",
+"x": "Hier à Berlin, signature du pacte avec l'Estonie et la Lettonie. Berlin, 7 juin."
+},
+"1935-05-02|Paris|": {
+"a": "bpt6k663454z",
+"p": 1,
+"j": "1935-05-03",
+"n": "Le Petit Parisien",
+"m": "pacte",
+"x": "LE PACTE FRANCO-RUSSE EST SIGNÉ."
+},
+"1941-01-10|Moscou|": {
+"a": "bpt6k684246h",
+"p": 3,
+"j": "1941-01-11",
+"n": "Le Petit Parisien",
+"m": "Moscou",
+"x": "Un autre accord, signé à Moscou, délimite les frontières germano-russes."
+},
+"1886-09-09|Berne|": {
+"a": "bpt6k231151s",
+"p": 2,
+"j": "1886-09-12",
+"n": "Le Temps",
+"m": "Berne",
+"x": "Jeudi dernier a été signée, à Berne, la convention internationale pour la protection de la propriété littéraire et artistique. Il sera créé à Berne un bureau international…"
+},
+"1916-08-04|New York|": {
+"a": "bpt6k565882t",
+"p": 3,
+"j": "1916-08-05",
+"n": "Le Petit Parisien",
+"m": "New-York",
+"x": "M. Polk, secrétaire d'État adjoint, annonce que le traité entre les États-Unis et le Danemark, au sujet de l'achat des Indes occidentales danoises par les États-Unis, a été signé ce matin à New-York par M. Lansing et le ministre danois."
+},
+"1917-04-09|Vimy|": {
+"a": "bpt6k566131t",
+"p": 1,
+"j": "1917-04-10",
+"n": "Le Petit Parisien",
+"m": "Vimy",
+"x": "La première était jalonnée par Hénin-sur-Cojeul, Neuville-Vitasse, Tilloy-lès-Mofflaines, Athies, Thélus, la crête de Vimy, les vergers de la Folie et les abords sud de Givenchy-en-Gohelle…"
+},
+"1936-08-26|Londres|": {
+"a": "bpt6k6639356",
+"p": 5,
+"j": "1936-08-27",
+"n": "Le Petit Parisien",
+"m": "égyptien",
+"x": "Le traité anglo-égyptien d'alliance et d'amitié a été signé hier matin à Londres."
+},
+"1937-07-08|Téhéran|": {
+"a": "bpt6k2632670",
+"p": 8,
+"j": "1937-07-11",
+"n": "Le Temps",
+"m": "Téhéran",
+"x": "Les ministres des affaires étrangères d'Irak, d'Iran, de Turquie et d'Afghanistan, réunis à Téhéran, ont signé, au nom de leur pays respectif, le pacte oriental de non-agression."
+},
+"1941-04-13|Moscou|": {
+"a": "bpt6k684339m",
+"p": 3,
+"j": "1941-04-15",
+"n": "Le Petit Parisien",
+"m": "Moscou",
+"x": "Les clauses de l'accord nippo-soviétique. Hier après-midi, à 14 h 30 (heure de Moscou), a été signé…"
+},
+"1916-07-14|Longueval|": {
+"a": "bpt6k5658624",
+"p": 1,
+"j": "1916-07-16",
+"n": "Le Petit Parisien",
+"m": "Longueval",
+"x": "… au nord-est de Longueval, où nos alliés se sont emparés du bois de Delville…"
+},
+"1919-01-19|Porto|": {
+"a": "bpt6k5667835",
+"p": 3,
+"j": "1919-01-22",
+"n": "Le Petit Parisien",
+"m": "PORTO",
+"x": "UN GOUVERNEMENT ROYALISTE A ÉTÉ FORMÉ À PORTO. Madrid, 21 janvier."
+},
+"1921-12-06|Londres|": {
+"a": "bpt6k604860v",
+"p": 1,
+"j": "1921-12-07",
+"n": "Le Petit Parisien",
+"m": "Irlande",
+"x": "L'ACCORD ENTRE LA GRANDE-BRETAGNE ET L'IRLANDE, sous réserve d'une ratification des Parlements de Londres et de Dublin. L'Irlande deviendrait, sous le titre d'État libre irlandais, dominion britannique…"
+},
+"1924-01-27|Rome|": {
+"a": "bpt6k605643z",
+"p": 1,
+"j": "1924-01-28",
+"n": "Le Petit Parisien",
+"m": "Fiume",
+"x": "Rome, 27 janvier. Aujourd'hui, à quatorze heures, dans la salle de la Victoire du palais Chigi, ont été signés un pacte d'amitié et une convention relative à Fiume entre le gouvernement italien et le gouvernement des Serbes, Croates et Slovènes."
+},
+"1925-10-16|Locarno|": {
+"a": "bpt6k6062718",
+"p": 1,
+"j": "1925-10-17",
+"n": "Le Petit Parisien",
+"m": "Locarno",
+"x": "Bientôt la petite ville de Locarno fut en effervescence et de joyeux vivats accueillirent les délégués à leur arrivée au Nuovo Pretorio."
+},
+"1928-08-02|Addis-Abeba|": {
+"a": "bpt6k247136w",
+"p": 1,
+"j": "1928-08-06",
+"n": "Le Temps",
+"m": "Addis",
+"x": "Signature du traité italo-éthiopien. Le ras Tafari et M. Cora, ministre d'Italie, ont signé à Addis-Abeba un traité d'amitié et d'arbitrage italo-éthiopien…"
+},
+"1929-07-24|Paris|": {
+"a": "bpt6k607646n",
+"p": 1,
+"j": "1929-07-26",
+"n": "Le Petit Parisien",
+"m": "pacte",
+"x": "LE PACTE KELLOGG-BRIAND PROMULGUÉ."
+},
+"1938-11-02|Vienne|": {
+"a": "bpt6k664728n",
+"p": 3,
+"j": "1938-11-03",
+"n": "Le Petit Parisien",
+"m": "sentence",
+"x": "LE TEXTE DE LA SENTENCE. Dans une dépêche datée de Vienne, le D. N. B. annonce qu'à 18 heures a été rendue la sentence dans le litige hungaro-tchécoslovaque."
+},
+"1939-08-19|Berlin|": {
+"a": "bpt6k683767v",
+"p": 3,
+"j": "1939-08-21",
+"n": "Le Petit Parisien",
+"m": "commercial",
+"x": "L'accord commercial germano-soviétique est réalisé. Berlin, 20 août."
+},
+"1942-11-08|Casablanca|": {
+"a": "bpt6k6848314",
+"p": 1,
+"j": "1942-11-09",
+"n": "Le Petit Parisien",
+"m": "Casablanca",
+"x": "Engagement naval au large de Casablanca."
+},
+"1942-11-27|Toulon|": {
+"a": "bpt6k684850f",
+"p": 1,
+"j": "1942-12-01",
+"n": "Le Petit Parisien",
+"m": "Toulon",
+"x": "… le sabordage de la flotte de Toulon constitue une nouvelle défaite pour notre pays."
+},
+"1899-10-20|Dundee (Afrique du Sud)|": {
+"a": "bpt6k5190662",
+"p": 2,
+"j": "1899-10-22",
+"n": "Le Petit Parisien",
+"m": "Dundee",
+"x": "Le correspondant du Standard à Glencoe dit que c'est de … et non de Dundee-Hill, que les Boërs commencèrent le feu."
+},
+"1916-09-25|Thiepval|": {
+"a": "bpt6k565936x",
+"p": 1,
+"j": "1916-09-28",
+"n": "Le Petit Parisien",
+"m": "Thiepval",
+"x": "La continuation de la bataille au nord de la Somme a donné lieu de nouveau, hier, à une lutte d'artillerie extrêmement violente et à des combats d'infanterie acharnés… nous avons perdu le saillant de Thiepval."
+},
+"1918-02-09|Brest|": {
+"a": "bpt6k2431854",
+"p": 1,
+"j": "1918-02-10",
+"n": "Le Temps",
+"m": "Brest",
+"x": "Voici, d'après une dépêche de Brest-Litovsk, la version austro-allemande de cette séance."
+},
+"1919-08-26|Silésie|": {
+"a": "bpt6k5670024",
+"p": 3,
+"j": "1919-08-30",
+"n": "Le Petit Parisien",
+"m": "Silésie",
+"x": "Les détachements isolés d'insurgés en Haute-Silésie ont réussi à se mettre en contact, et unissent leur action…"
+},
+"1923-12-18|Tanger|": {
+"a": "bpt6k605606q",
+"p": 3,
+"j": "1923-12-22",
+"n": "Le Petit Parisien",
+"m": "Tanger",
+"x": "L'accord de Tanger et l'opinion en Espagne. Madrid, 21 décembre. La nouvelle annonçant la signature de l'accord sur le statut de Tanger a été suivie d'une note du directoire."
+},
+"1927-12-11|Canton|": {
+"a": "bpt6k607055r",
+"p": 3,
+"j": "1927-12-12",
+"n": "Le Petit Parisien",
+"m": "CANTON",
+"x": "EN CHINE, LES COMMUNISTES MAÎTRES DE CANTON. Hong-Kong, 11 décembre."
+},
+"1930-04-22|Londres|": {
+"a": "bpt6k6266142",
+"p": 3,
+"j": "1930-04-23",
+"n": "Le Petit Parisien",
+"m": "naval",
+"x": "Si, a-t-il dit, le traité naval de Londres devait régler la situation pour un trop grand nombre d'années à venir, le peuple japonais pourrait se demander avec inquiétude si sa sécurité nationale n'est pas compromise."
+},
+"1935-06-18|Londres|": {
+"a": "bpt6k663501d",
+"p": 3,
+"j": "1935-06-19",
+"n": "Le Petit Parisien",
+"m": "naval",
+"x": "Londres, 18 juin. L'accord naval anglo-allemand dont la discussion s'ouvrit à Londres…"
+},
+"1938-04-04|Sègre|": {
+"a": "bpt6k263536h",
+"p": 2,
+"j": "1938-04-07",
+"n": "Le Temps",
+"m": "Segre",
+"x": "LA GUERRE CIVILE EN ESPAGNE. L'avance nationaliste en Catalogne. Suivant des informations transmises de Lérida à l'agence Havas, l'activité des gouvernementaux s'est ralentie sur la rive gauche du Sègre."
+},
+"1939-02-20|Madison Square Garden|": {
+"a": "bpt6k263855r",
+"p": 2,
+"j": "1939-02-22",
+"n": "Le Temps",
+"m": "Madison",
+"x": "Madison Square. Sous la protection de plus de 2 000 policiers, M. Fritz Kuhn, « Führer » du…"
+},
+"1940-07-03|Mers el-Kébir|": {
+"a": "bpt6k2643399",
+"p": 2,
+"j": "1940-07-07",
+"n": "Le Temps",
+"m": "Kébir",
+"x": "La sanglante journée de Mers-el-Kébir a mis plus de familles de marins français en deuil que dix mois de guerre navale."
+},
+"1941-01-21|Tobrouk|": {
+"a": "bpt6k264539x",
+"p": 1,
+"j": "1941-01-25",
+"n": "Le Temps",
+"m": "Tobrouk",
+"x": "LA GUERRE EN CYRÉNAÏQUE. La prise de Tobrouk. Les Anglais annoncent la capture de 20 000 hommes, dont quatre généraux et un amiral. Le Caire, 23 janvier."
+},
+"1942-01-07|Bataan|": {
+"a": "bpt6k2645553",
+"p": 4,
+"j": "1942-01-08",
+"n": "Le Temps",
+"m": "Bataan",
+"x": "Dans les Philippines également, la résistance de l'ennemi s'affaiblit et les troupes japonaises maintiennent leur pression sur Corregidor et la péninsule de Bataan."
+},
+"1942-02-19|Darwin|": {
+"a": "bpt6k6846084",
+"p": 1,
+"j": "1942-02-20",
+"n": "Le Petit Parisien",
+"m": "DARWIN",
+"x": "LA BASE AUSTRALIENNE DE PORT-DARWIN A SUBI UN VIOLENT BOMBARDEMENT."
+},
+"1942-05-05|Madagascar|": {
+"a": "bpt6k6846741",
+"p": 1,
+"j": "1942-05-08",
+"n": "Le Petit Parisien",
+"m": "Madagascar",
+"x": "Le gouverneur de Madagascar a rendu compte de l'héroïque défense de Diégo-Suarez…"
+},
+"1942-06-21|Tobrouk|": {
+"a": "bpt6k684713w",
+"p": 3,
+"j": "1942-06-23",
+"n": "Le Petit Parisien",
+"m": "Tobrouk",
+"x": "Selon l'agence Reuter, la chute de Tobrouk a causé une profonde stupeur en Australie…"
+},
+"1942-08-24|Îles Salomon|": {
+"a": "bpt6k264754b",
+"p": 4,
+"j": "1942-08-28",
+"n": "Le Temps",
+"m": "Salomon",
+"x": "La guerre dans le Pacifique. La seconde bataille des îles Salomon. Tokio, 27 août."
+},
+"1942-11-04|Guadalcanal|": {
+"a": "bpt6k2648161",
+"p": 2,
+"j": "1942-11-09",
+"n": "Le Temps",
+"m": "Guadalcanar",
+"x": "Washington, 7 novembre. Le département de la marine communique : dans la nuit du 4 au 5 novembre les troupes japonaises ont lancé plusieurs violentes contre-attaques contre les forces des États-Unis dans la région située à l'ouest de la rivière Matanikau, à Guadalcanal."
+},
+"1943-02-19|Kharkiv|": {
+"a": "bpt6k684920q",
+"p": 1,
+"j": "1943-02-23",
+"n": "Le Petit Parisien",
+"m": "Kharkov",
+"x": "Dans la région à l'ouest et au nord-ouest de Kharkov, l'ennemi a également attaqué hier."
+},
+"1897-05-17|Domokós|": {
+"a": "bpt6k518188j",
+"p": 1,
+"j": "1897-05-21",
+"n": "Le Petit Parisien",
+"m": "Domokos",
+"x": "Edhem-pacha, qui a transféré son quartier général à Domokos, annonce qu'il a pris quatre canons et beaucoup de munitions."
+},
+"1899-11-25|Graspan|": {
+"a": "bpt6k236213v",
+"p": 4,
+"j": "1899-11-29",
+"n": "Le Temps",
+"m": "Graspan",
+"x": "Le War Office publie la liste des pertes anglaises au combat de Graspan, qui est officiellement dénommé combat d'Enslin."
+},
+"1900-03-07|Poplar Grove|": {
+"a": "bpt6k236319f",
+"p": 1,
+"j": "1900-03-11",
+"n": "Le Temps",
+"m": "Poplar",
+"x": "Dans l'État d'Orange. On mande de Poplar Grove à la Morning Post, à la date du 8…"
+},
+"1913-07-09|Bregalnitsa|": {
+"a": "bpt6k5647573",
+"p": 1,
+"j": "1913-07-10",
+"n": "Le Petit Parisien",
+"m": "Bregalnitza",
+"x": "… l'armée bulgare du Sud serait répartie sur un vaste quadrilatère sur la rive gauche de la Bregalnitza."
+},
+"1866-06-29|Jičín|": {
+"a": "bpt6k456195z",
+"p": 1,
+"j": "1866-07-03",
+"n": "Journal des débats",
+"m": "Jicin",
+"x": "… le corps saxon, qui, après les affaires de Munchengraetz, s'est retiré par Jicin pour se réunir au centre et à l'aile droite de Benedek, a livré aux Prussiens tout le nord-ouest de la Bohême et découvert Prague."
+},
+"1866-06-28|Česká Skalice|": {
+"a": "bpt6k4561902",
+"p": 1,
+"j": "1866-06-29",
+"n": "Journal des débats",
+"m": "Skalitz",
+"x": "Entre Nachod et Gross-Skalitz a eu lieu un engagement, principalement de cavalerie."
+},
+"1864-02-02|Missunde|": {
+"a": "bpt6k2219278",
+"p": 1,
+"j": "1864-02-08",
+"n": "Le Temps",
+"m": "Missunde",
+"x": "Le 2, les Prussiens enlevèrent les fortifications élevées près du moulin d'Ornum, en avant de Missunde."
+},
+"1860-03-24|Turin|": {
+"a": "bpt6k452291n",
+"p": 1,
+"j": "1860-03-26",
+"n": "Journal des débats",
+"m": "Turin",
+"x": "On a signé hier 24 mars, à Turin, le traité par lequel le roi de Sardaigne cède la Savoie et l'arrondissement de Nice à la France, sous la réserve de la sanction du Parlement sarde."
+},
+"1859-05-26|Varèse|": {
+"a": "bpt6k451994p",
+"p": 2,
+"j": "1859-05-30",
+"n": "Journal des débats",
+"m": "Varese",
+"x": "On sait ici que Garibaldi est à Varese, gros bourg de la province de Côme."
+},
+"1848-05-06|Santa Lucia|": {
+"a": "bpt6k448011p",
+"p": 2,
+"j": "1848-05-13",
+"n": "Journal des débats",
+"m": "Santa-Lucia",
+"x": "… rebroussant chemin pour chasser une seconde fois de Santa-Lucia les Autrichiens qui venaient d'y rentrer après l'évacuation… il l'a chassé de nouveau du bourg de Santa-Lucia et l'a refoulé sous Vérone."
+},
+"1914-05-17|Corfou|": {
+"a": "bpt6k241804m",
+"p": 2,
+"j": "1914-05-18",
+"n": "Le Temps",
+"m": "Corfou",
+"x": "Les négociations de Corfou. Notre envoyé spécial nous télégraphie de Corfou…"
+},
+"1914-08-21|Charleroi|": {
+"a": "bpt6k2419114",
+"p": 1,
+"j": "1914-08-25",
+"n": "Le Temps",
+"m": "Charleroi",
+"x": "La lutte à Charleroi. Samedi les Allemands bombardèrent et incendièrent la ville haute de Charleroi entre midi et deux heures ; ils étaient arrivés par la rive gauche de la Sambre."
+},
+"1914-08-28|Heligoland|": {
+"a": "bpt6k5651776",
+"p": 1,
+"j": "1914-09-01",
+"n": "Le Petit Parisien",
+"m": "Héligoland",
+"x": "Les marins anglais racontent que dans l'affaire d'Héligoland les mouvements d'approche prirent huit heures."
+},
+"1914-11-09|Przemyśl|": {
+"a": "bpt6k2419886",
+"p": 2,
+"j": "1914-11-10",
+"n": "Le Temps",
+"m": "Przemysl",
+"x": "Au sud de Przemysl, nous avons fait, le 6 novembre, plus de 1 000 prisonniers."
+},
+"1916-07-14|Somme|": {
+"a": "bpt6k5658624",
+"p": 3,
+"j": "1916-07-16",
+"n": "Le Petit Parisien",
+"m": "Bazentin",
+"x": "Au nord de Bazentin-le-Grand, nous sommes entrés et avons pris pied dans la troisième ligne ennemie au bois des Foureaux."
+},
+"1916-08-06|Gorizia|": {
+"a": "bpt6k565886b",
+"p": 1,
+"j": "1916-08-09",
+"n": "Le Petit Parisien",
+"m": "Gorizia",
+"x": "Sur l'Isonzo inférieur, devant Gorizia, la lutte continue, acharnée et incessante."
+},
+"1917-08-15|Lens|": {
+"a": "bpt6k566259v",
+"p": 1,
+"j": "1917-08-16",
+"n": "Le Petit Parisien",
+"m": "Lens",
+"x": "… des pentes ouest de la cote 70, laquelle domine Lens et ses faubourgs ; elle s'étend à l'est de la route de Lens à Lille par La Bassée."
+},
+"1918-03-03|Brest|": {
+"a": "bpt6k243208t",
+"p": 1,
+"j": "1918-03-04",
+"n": "Le Temps",
+"m": "Brest",
+"x": "Plus tard ils ont publié le télégramme suivant reçu de la délégation de la paix à Brest-Litovsk : « À Lénine et Trotzky… »"
+},
+"1918-05-29|Skra|": {
+"a": "bpt6k566549f",
+"p": 3,
+"j": "1918-06-02",
+"n": "Le Petit Parisien",
+"m": "Skra",
+"x": "Une contre-attaque bulgare sur nos nouvelles positions du Skra-di-Legen a été arrêtée par nos tirs de barrage."
+},
+"1918-07-04|Le Hamel|": {
+"a": "bpt6k5665825",
+"p": 1,
+"j": "1918-07-05",
+"n": "Le Petit Parisien",
+"m": "Hamel",
+"x": "Nous nous sommes emparés des bois de Vaire et de Hamel, ainsi que du village de Hamel."
+},
+"1918-09-26|Damas|": {
+"a": "bpt6k5666669",
+"p": 1,
+"j": "1918-09-27",
+"n": "Le Petit Parisien",
+"m": "Damas",
+"x": "Ce qui reste est séparé en deux tronçons dont l'un, qui reflue vers le nord, se voit déjà à peu près coupé de Damas…"
+},
+"1919-11-27|Neuilly-sur-Seine|": {
+"a": "bpt6k243842s",
+"p": 1,
+"j": "1919-11-28",
+"n": "Le Temps",
+"m": "Neuilly",
+"x": "LE TRAITÉ DE PAIX AVEC LA BULGARIE a été signé ce matin sans faste et sans discours. Versailles, Saint-Germain, Neuilly…"
+},
+"1921-03-18|Riga|": {
+"a": "bpt6k6045980",
+"p": 1,
+"j": "1921-03-20",
+"n": "Le Petit Parisien",
+"m": "Riga",
+"x": "LA PAIX EST FAITE entre Polonais et Russes. Varsovie, 19 mars. Le traité de Riga a été signé hier soir."
+},
+"1926-04-24|Berlin|": {
+"a": "bpt6k246219c",
+"p": 1,
+"j": "1926-04-26",
+"n": "Le Temps",
+"m": "Stresemann",
+"x": "M. Stresemann, ministre des affaires étrangères d'Allemagne, et M. Krestinsky, ambassadeur des Soviets à Berlin, ont signé hier le nouveau traité germano-russe…"
+},
+"1936-08-28|Huesca|": {
+"a": "bpt6k663939q",
+"p": 3,
+"j": "1936-08-31",
+"n": "Le Petit Parisien",
+"m": "Huesca",
+"x": "Huesca encerclé."
+},
+"1938-03-16|Caspe|": {
+"a": "bpt6k263516t",
+"p": 2,
+"j": "1938-03-18",
+"n": "Le Temps",
+"m": "Caspe",
+"x": "La première réaction de l'armée républicaine s'est traduite au pont de l'Èbre, situé à deux kilomètres au nord de Caspe…"
+},
+"1938-04-01|Gandesa|": {
+"a": "bpt6k664515j",
+"p": 3,
+"j": "1938-04-03",
+"n": "Le Petit Parisien",
+"m": "GANDESA",
+"x": "FRANCO A PRIS GANDESA. Londres, 2 avril. Les troupes du général Franco se sont emparées dans la journée de Gandesa, ville catalane…"
+},
+"1940-09-23|Dakar|": {
+"a": "bpt6k264419x",
+"p": 1,
+"j": "1940-09-26",
+"n": "Le Temps",
+"m": "Dakar",
+"x": "Sous les ordres de de Gaulle, quatre tentatives de débarquement ont été faites à Rufisque et deux autres, plus loin, dans l'est de Dakar."
+},
+"1941-01-26|Agordat|": {
+"a": "bpt6k264544c",
+"p": 1,
+"j": "1941-01-30",
+"n": "Le Temps",
+"m": "AGORDAT",
+"x": "EN AFRIQUE ORIENTALE. AGORDAT, EN ÉRYTHRÉE, EST ENCERCLÉE PAR LES TROUPES BRITANNIQUES. Le Caire, 28 janvier."
+},
+"1941-07-30|Londres|": {
+"a": "bpt6k684436s",
+"p": 3,
+"j": "1941-08-01",
+"n": "Le Petit Parisien",
+"m": "polonais",
+"x": "LES PRISONNIERS POLONAIS SONT MOBILISÉS DANS LES ARMÉES SOVIÉTIQUES. Lisbonne, 31 juillet. L'accord conclu à Londres entre le gouvernement…"
+},
+"1942-02-13|Manche|": {
+"a": "bpt6k684606c",
+"p": 3,
+"j": "1942-02-18",
+"n": "Le Petit Parisien",
+"m": "Manche",
+"x": "M. Churchill a d'abord indiqué le départ de Brest d'une escadre allemande et son arrivée à travers la Manche et le pas de Calais jusque dans les ports allemands."
+},
+"1942-02-28|Java|": {
+"a": "bpt6k264602j",
+"p": 4,
+"j": "1942-03-04",
+"n": "Le Temps",
+"m": "Java",
+"x": "Des escadrilles de reconnaissance alliées n'ont aperçu au large de Java aucune flotte d'invasion nippone."
+},
+"1942-08-19|Dieppe|": {
+"a": "bpt6k6847640",
+"p": 1,
+"j": "1942-08-22",
+"n": "Le Petit Parisien",
+"m": "Dieppe",
+"x": "… la tentative anglaise contre Dieppe… ce ne fut pas un raid de commando, analogue à celui des environs de Boulogne, ou même à celui de Saint-Nazaire."
+},
+"1942-08-30|El Alamein|": {
+"a": "bpt6k2647597",
+"p": 1,
+"j": "1942-09-03",
+"n": "Le Temps",
+"m": "Alamein",
+"x": "La bataille de l'Afrique du Nord. Attaque allemande au sud d'El-Alamein."
+},
+"1942-11-13|Guadalcanal|": {
+"a": "bpt6k684837d",
+"p": 1,
+"j": "1942-11-16",
+"n": "Le Petit Parisien",
+"m": "Guadalcanar",
+"x": "Les Japonais remportent à Guadalcanal une nouvelle victoire navale."
+},
+"1943-02-19|Tunisie|": {
+"a": "bpt6k684920q",
+"p": 1,
+"j": "1943-02-23",
+"n": "Le Petit Parisien",
+"m": "Kasserine",
+"x": "En Tunisie, les troupes de l'Axe continuent à progresser dans les contreforts avancés de l'Atlas et occupent notamment l'important col de Kasserine, à l'est de Tébessa."
+},
+"1944-04-08|Kohima|": {
+"a": "bpt6k685267v",
+"p": 1,
+"j": "1944-04-11",
+"n": "Le Petit Parisien",
+"m": "KOHIMA",
+"x": "APRÈS LA CHUTE DE KOHIMA. L'avance nippone aux Indes…"
+},
+"1944-06-06|Caen|": {
+"a": "bpt6k685317f",
+"p": 1,
+"j": "1944-06-10",
+"n": "Le Petit Parisien",
+"m": "Caen",
+"x": "La bataille se développe sur la côte normande. Un grand combat de chars se déroule aux abords immédiats de Caen."
+},
+"1873-03-11|Khanat de Khiva|": {
+"a": "bpt6k4585739",
+"p": 1,
+"j": "1873-03-13",
+"n": "Journal des débats",
+"m": "Khiva",
+"x": "… l'intention d'augmenter la force de l'expédition de Khiva. Cette force, quoique peu considérable, est jugée suffisante…"
+},
+"1878-01-17|Vilayet d'Andrinople|": {
+"a": "bpt6k2271639",
+"p": 4,
+"j": "1878-01-19",
+"n": "Le Temps",
+"m": "Andrinople",
+"x": "Les Turcs se replient sur Andrinople… Les plénipotentiaires ottomans ont quitté aujourd'hui Andrinople, se rendant à une station du chemin de fer entre Andrinople et Philippopoli."
+},
+"1881-08-03|Pretoria|": {
+"a": "bpt6k2284624",
+"p": 1,
+"j": "1881-08-06",
+"n": "Le Temps",
+"m": "Pretoria",
+"x": "Les membres de la commission royale ont déjà quitté Pretoria, et, le 8 de ce mois, l'autorité anglaise remettra officiellement aux Boers le gouvernement du Transvaal."
+},
+"1898-06-24|Santiago de Cuba|": {
+"a": "bpt6k2356748",
+"p": 4,
+"j": "1898-06-26",
+"n": "Le Temps",
+"m": "Santiago",
+"x": "Une dépêche d'Aguadores au Sun annonce le premier engagement important sur terre, qui a eu lieu vendredi à Jaragua, à l'est de Santiago."
+},
+"1898-07-01|El Caney|": {
+"a": "bpt6k235681g",
+"p": 1,
+"j": "1898-07-03",
+"n": "Le Temps",
+"m": "Caney",
+"x": "Il a été commencé sur la droite, près d'El Caney, par la division du général Lawton qui va s'avancer vers la partie nord-est de Santiago."
+},
+"1899-11-02|Ladysmith|": {
+"a": "bpt6k519081v",
+"p": 1,
+"j": "1899-11-06",
+"n": "Le Petit Parisien",
+"m": "Ladysmith",
+"x": "Les Boërs sont postés à Groblers-Kloof, entre Colenso et Ladysmith."
+},
+"1899-12-15|Colenso|": {
+"a": "bpt6k236231s",
+"p": 4,
+"j": "1899-12-16",
+"n": "Le Temps",
+"m": "Colenso",
+"x": "Le bombardement de Colenso a commencé ce matin à sept heures quinze."
+},
+"1900-03-10|État libre d'Orange|": {
+"a": "bpt6k559910t",
+"p": 1,
+"j": "1900-03-13",
+"n": "Le Petit Parisien",
+"m": "Orange",
+"x": "DANS L'ÉTAT LIBRE D'ORANGE. Londres, 11 mars. Les Anglais ne s'attendaient pas à cet engagement, car ils supposaient que le pays était libre de Driefontein à Bloemfontein."
+},
+"1903-08-02|Vilayet d'Andrinople|": {
+"a": "bpt6k237584v",
+"p": 2,
+"j": "1903-08-06",
+"n": "Le Temps",
+"m": "Andrinople",
+"x": "Le Comité révolutionnaire de Macédoine et d'Andrinople a l'honneur d'informer l'honorable direction des chemins de fer orientaux qu'il a pris la résolution de commencer ce jour une insurrection au nom de la liberté de la population chrétienne…"
+},
+"1903-11-18|Washington|": {
+"a": "bpt6k5612494",
+"p": 3,
+"j": "1903-11-22",
+"n": "Le Petit Parisien",
+"m": "Panama",
+"x": "LA RÉPUBLIQUE DE PANAMA. Washington, 21 novembre."
+},
+"1904-08-14|Ulsan|": {
+"a": "bpt6k5615178",
+"p": 2,
+"j": "1904-08-16",
+"n": "Le Petit Parisien",
+"m": "Ulsan",
+"x": "C'est à vingt milles d'Ulsan, sur la côte de Corée, que l'amiral Kamimoura a rencontré dimanche, à cinq heures du matin, la flotte de Vladivostok, à laquelle il a aussitôt livré un combat qui a duré cinq heures et demie."
+},
+"1911-12-04|Ain Zara|": {
+"a": "bpt6k240691p",
+"p": 2,
+"j": "1911-12-05",
+"n": "Le Temps",
+"m": "Zara",
+"x": "Le ministère de la guerre ottoman publie aussi une dépêche de Tripoli annonçant que les Italiens ont tenté une attaque contre Aïn-Zara, où s'est fortifié le gros des troupes ottomanes…"
+},
+"1912-05-04|Rhodes|": {
+"a": "bpt6k240847v",
+"p": 1,
+"j": "1912-05-07",
+"n": "Le Temps",
+"m": "Rhodes",
+"x": "LA GUERRE ITALO-TURQUE. Le drapeau italien flotte sur Rhodes."
+},
+"1863-03-16|Puebla|": {
+"a": "bpt6k2214796",
+"p": 1,
+"j": "1863-03-22",
+"n": "Le Temps",
+"m": "Puébla",
+"x": "Une dépêche de la Vera-Cruz, venant par voie de Cadix, annonce que quatre divisions françaises étaient en marche sur Puebla, défendue par 16 000 Mexicains…"
+},
+"1859-11-10|Zurich|": {
+"a": "bpt6k4521577",
+"p": 1,
+"j": "1859-11-12",
+"n": "Journal des débats",
+"m": "Zurich",
+"x": "Les travaux de la conférence de Zurich sont arrivés à leur terme, et les actes qu'elle avait pour mission de conclure ont été signés hier par les plénipotentiaires de France, d'Autriche et de Sardaigne."
+},
+"1859-06-03|Turbigo|": {
+"a": "bpt6k4520029",
+"p": 1,
+"j": "1859-06-07",
+"n": "Journal des débats",
+"m": "Turbigo",
+"x": "… c'est après le passage du Tessin par les alliés à Turbigo."
+},
+"1859-05-31|Palestro|": {
+"a": "bpt6k451996f",
+"p": 1,
+"j": "1859-06-01",
+"n": "Journal des débats",
+"m": "Palestro",
+"x": "Les Autrichiens, retranchés à Palestro, ont défendu vigoureusement leur position. La place de Palestro est située sur la rive gauche de la Sesia, à quelque distance de Verceil…"
+},
+"1859-05-27|San Fermo della Battaglia|": {
+"a": "bpt6k4519939",
+"p": 1,
+"j": "1859-05-29",
+"n": "Journal des débats",
+"m": "Fermo",
+"x": "Garibaldi a occupé la position de San-Fermo."
+},
+"1914-08-23|Kraśnik|": {
+"a": "bpt6k2419114",
+"p": 2,
+"j": "1914-08-25",
+"n": "Le Temps",
+"m": "Krasnik",
+"x": "Sur le front de Galicie, dans les combats de Gorodok et de Krasnik, les Autrichiens qui s'avançaient vers nous ont subi de grosses pertes."
+},
+"1914-10-19|Ypres|": {
+"a": "bpt6k565227s",
+"p": 1,
+"j": "1914-10-20",
+"n": "Le Petit Parisien",
+"m": "Ypres",
+"x": "Des forces franco-anglaises sont rassemblées entre Ypres et la mer, donnant la main droite à celles qui ont avancé jusqu'aux abords immédiats d'Armentières."
+},
+"1915-11-22|Ctésiphon|": {
+"a": "bpt6k5656313",
+"p": 1,
+"j": "1915-11-26",
+"n": "Le Petit Parisien",
+"m": "Ctesiphon",
+"x": "Une division britannique est allée, le 22 novembre, attaquer une division ottomane postée à Ctésiphon, à 18 milles de Bagdad."
+},
+"1916-07-01|Somme|": {
+"a": "bpt6k565848q",
+"p": 1,
+"j": "1916-07-02",
+"n": "Le Petit Parisien",
+"m": "Somme",
+"x": "Sur l'ensemble du front d'attaque, les troupes alliées se sont emparées de la première position allemande. Au nord de la Somme, les troupes françaises se sont établies aux abords du village de Hardecourt…"
+},
+"1916-09-25|Morval|": {
+"a": "bpt6k5659345",
+"p": 1,
+"j": "1916-09-26",
+"n": "Le Petit Parisien",
+"m": "Morval",
+"x": "REPRISE DE L'OFFENSIVE FRANCO-BRITANNIQUE. Combles encerclée. Encore trois villages pris : Lesbœufs et Morval par les Anglais, Rancourt par nous."
+},
+"1917-04-17|Gaza|": {
+"a": "bpt6k242886d",
+"p": 1,
+"j": "1917-04-21",
+"n": "Le Temps",
+"m": "Gaza",
+"x": "EN PALESTINE. Autour de Gaza. Depuis la bataille du 27 mars qui eut lieu sous les murs de Gaza…"
+},
+"1918-04-24|Villers-Bretonneux|": {
+"a": "bpt6k566511c",
+"p": 1,
+"j": "1918-04-25",
+"n": "Le Petit Parisien",
+"m": "VILLERS",
+"x": "Il avait pu, au sud de la Somme, s'avancer jusqu'au sud de Corbie, approcher de Villers-Bretonneux, se fixer devant Hangard…"
+},
+"1918-08-21|Albert|": {
+"a": "bpt6k566631c",
+"p": 1,
+"j": "1918-08-23",
+"n": "Le Petit Parisien",
+"m": "Albert",
+"x": "Cette fois Albert est pris, Albert sur la grande voie Bapaume-Cambrai…"
+},
+"1918-09-12|Saint-Mihiel|": {
+"a": "bpt6k566652f",
+"p": 1,
+"j": "1918-09-13",
+"n": "Le Petit Parisien",
+"m": "Mihiel",
+"x": "L'ARMÉE AMÉRICAINE a pris l'offensive à Saint-Mihiel. Elle a avancé de 8 kilomètres sur certains points et fait 8 000 prisonniers."
+},
+"1918-09-25|Amman|": {
+"a": "bpt6k566665x",
+"p": 1,
+"j": "1918-09-26",
+"n": "Le Petit Parisien",
+"m": "Amman",
+"x": "40 000 prisonniers en Palestine. Nos troupes poursuivent l'ennemi en retraite dans la direction orientale du Jourdain et approchent d'Amman."
+},
+"1920-07-24|Damas|": {
+"a": "bpt6k604361p",
+"p": 1,
+"j": "1920-07-26",
+"n": "Le Petit Parisien",
+"m": "DAMAS",
+"x": "Damas, capitale de la Syrie, est une grande et belle ville de 200 000 habitants, située dans la magnifique oasis que forme la vallée du Barada."
+},
+"1927-07-15|Palais de Justice|": {
+"a": "bpt6k606908p",
+"p": 1,
+"j": "1927-07-16",
+"n": "Le Petit Parisien",
+"m": "Palais",
+"x": "La foule alors se porte en masse vers le Palais de justice, en force les lourdes portes de fer forgé, s'empare des dossiers qui lui tombent sous la main et en fait un autodafé."
+},
+"1937-02-03|Malaga|": {
+"a": "bpt6k6640964",
+"p": 3,
+"j": "1937-02-05",
+"n": "Le Petit Parisien",
+"m": "MALAGA",
+"x": "CONTRE MALAGA. Londres, 4 février. Profitant du temps clair et doux qui prévaut de nouveau dans le sud de l'Espagne, ils ont repris leur offensive dans la région de Malaga."
+},
+"1937-09-14|Nyon|": {
+"a": "bpt6k6643169",
+"p": 3,
+"j": "1937-09-15",
+"n": "Le Petit Parisien",
+"m": "Nyon",
+"x": "Neuf puissances signaient aujourd'hui, à Nyon, leur déclaration de guerre aux sous-marins pirates de la Méditerranée."
+},
+"1938-03-05|Cabo de Palos|": {
+"a": "bpt6k2635053",
+"p": 6,
+"j": "1938-03-07",
+"n": "Le Temps",
+"m": "Palos",
+"x": "… avec les croiseurs rebelles Canarias, Baleares et Almirante-Cervera, à 70 milles du cap Palos."
+},
+"1940-03-12|Moscou|": {
+"a": "bpt6k683972x",
+"p": 1,
+"j": "1940-03-13",
+"n": "Le Petit Parisien",
+"m": "Moscou",
+"x": "Le gouvernement et le Parlement de Finlande ont examiné et discuté, des heures durant, la teneur des conditions de paix débattues à Moscou."
+},
+"1941-04-06|Belgrade|": {
+"a": "bpt6k264547h",
+"p": 1,
+"j": "1941-04-09",
+"n": "Le Temps",
+"m": "Belgrade",
+"x": "Les attaques de la Luftwaffe sur Belgrade et d'autres points du territoire yougoslave. Berlin, 7 avril."
+},
+"1942-01-23|Bornéo|": {
+"a": "bpt6k264569z",
+"p": 1,
+"j": "1942-01-24",
+"n": "Le Temps",
+"m": "Bornéo",
+"x": "Destruction des installations pétrolières de Bornéo. Batavia, 22 janvier."
+},
+"1942-02-13|Palembang|": {
+"a": "bpt6k684604m",
+"p": 1,
+"j": "1942-02-16",
+"n": "Le Petit Parisien",
+"m": "Palembang",
+"x": "Des forces japonaises débarquent à Palembang, dans l'île de Sumatra. Tokio, 15 février."
+},
+"1942-12-11|El Agheila|": {
+"a": "bpt6k587599x",
+"p": 3,
+"j": "1942-12-16",
+"n": "Le Matin",
+"m": "Agheila",
+"x": "La grande bataille décisive annoncée la semaine dernière par Montgomery dans le secteur d'El Agheila…"
+},
+"1943-05-11|Attu|": {
+"a": "bpt6k6849904",
+"p": 3,
+"j": "1943-05-15",
+"n": "Le Petit Parisien",
+"m": "Attu",
+"x": "Des combats acharnés se déroulent actuellement entre les troupes américaines et les troupes d'occupation japonaises. On se rappelle que l'île Attu a été occupée par les Japonais…"
+},
+"1943-07-10|Géla|": {
+"a": "bpt6k685038k",
+"p": 1,
+"j": "1943-07-13",
+"n": "Le Petit Parisien",
+"m": "Gela",
+"x": "Violents combats dans le port de Gela."
+},
+"1943-08-02|Centuripe|": {
+"a": "bpt6k5877938",
+"p": 2,
+"j": "1943-08-05",
+"n": "Le Matin",
+"m": "Centuripe",
+"x": "Les violents combats qui font rage depuis quatre jours sur le front de Sicile ont pris un caractère particulièrement acharné dans le secteur central, entre Regalbuto et Centuripe."
+},
+"1943-11-21|Makin|": {
+"a": "bpt6k587886c",
+"p": 2,
+"j": "1943-11-23",
+"n": "Le Matin",
+"m": "Makin",
+"x": "D'importantes forces navales ennemies, avec porte-avions et croiseurs de bataille, ont attaqué le 19 novembre les îles Makin et Tarawa, du groupe des Gilbert."
+},
+"1944-06-05|Caen|": {
+"a": "bpt6k685315p",
+"p": 1,
+"j": "1944-06-08",
+"n": "Le Petit Parisien",
+"m": "Caen",
+"x": "La tête de pont établie au nord de Caen reste le principal centre de gravité des combats. Sur la rive droite de l'Orne, une formation britannique amenée par 500 planeurs…"
+},
+"1944-06-15|Saïpan|": {
+"a": "bpt6k588058w",
+"p": 1,
+"j": "1944-06-16",
+"n": "Le Matin",
+"m": "Saipan",
+"x": "… au large de l'île Saïpan (Mariannes), vingt navires de transport…"
+},
+"1944-08-01|Radzymin|": {
+"a": "bpt6k685363n",
+"p": 1,
+"j": "1944-08-04",
+"n": "Le Petit Parisien",
+"m": "RADZYMIN",
+"x": "… au nord-est de Varsovie, où la ville de Radzymin a été reprise."
+},
+"1870-08-31|Noisseville|": {
+"a": "bpt6k224404q",
+"p": 1,
+"j": "1870-09-04",
+"n": "Le Temps",
+"m": "Noisseville",
+"x": "Servigny et Noisseville, sur la rive droite de la Moselle, sont situés au nord de la route de Boulay et de Sarrelouis…"
+},
+"1870-08-31|Bazeilles|": {
+"a": "bpt6k224404q",
+"p": 1,
+"j": "1870-09-04",
+"n": "Le Temps",
+"m": "Bazeille",
+"x": "Télégramme du roi Guillaume à la reine Augusta. Devant Sedan, le 2 septembre… Bazeilles est situé à 4 kilomètres au sud-est."
+},
+"1870-09-19|Paris|": {
+"a": "bpt6k2244218",
+"p": 3,
+"j": "1870-09-21",
+"n": "Le Temps",
+"m": "siège",
+"x": "Pour assurer autant que possible, pendant la durée du siège de Paris, l'expédition des affaires, la direction générale de la Caisse des dépôts et consignations a envoyé à Tours une délégation…"
+},
+"1870-10-13|Châtillon|": {
+"a": "bpt6k224445g",
+"p": 1,
+"j": "1870-10-15",
+"n": "Le Temps",
+"m": "Châtillon",
+"x": "Nous avons enlevé vigoureusement le village de Bagneux, sur notre gauche ; au centre, nous nous sommes avancés jusqu'à l'église de Châtillon et à la route qui relie Châtillon et Clamart."
+},
+"1877-07-16|Nikopol|": {
+"a": "bpt6k4703763",
+"p": 1,
+"j": "1877-07-19",
+"n": "Le Petit Parisien",
+"m": "Nikopolis",
+"x": "Il y a un fait positif, c'est que Nikopolis est tombé au pouvoir des Russes et qu'ils ont aujourd'hui deux têtes de pont assurées sur le Danube."
+},
+"1882-09-13|Tel-el-Kebir|": {
+"a": "bpt6k4722435",
+"p": 2,
+"j": "1882-09-16",
+"n": "Le Petit Parisien",
+"m": "Kébir",
+"x": "Wolseley télégraphie que sa cavalerie sera probablement demain en vue du Caire. On a pris 50 canons, tant à Tel-el-Kébir qu'à Zagazig."
+},
+"1885-04-01|Chalchuapa|": {
+"a": "bpt6k2306245",
+"p": 4,
+"j": "1885-04-05",
+"n": "Le Temps",
+"m": "Chalchuapa",
+"x": "Le ministre de Costa-Rica a notifié officiellement au gouvernement américain que les troupes de San Salvador ont remporté, le 2 avril, une grande victoire sur les troupes du général Barrios, à Chalchuapa."
+},
+"1887-11-13|Trafalgar Square|": {
+"a": "bpt6k474128m",
+"p": 3,
+"j": "1887-11-14",
+"n": "Le Petit Parisien",
+"m": "Trafalgar",
+"x": "Sir William Saunders, ancien membre du Parlement, a été arrêté à Trafalgar-Square, à Londres, au moment où il allait prononcer un discours."
+},
+"1895-12-07|Amba Alagi|": {
+"a": "bpt6k2346986",
+"p": 1,
+"j": "1895-12-11",
+"n": "Le Temps",
+"m": "Amba",
+"x": "Amba-Alaghi, plateau élevé de 3 414 mètres, où Toselli campait avec sa colonne, avait été occupé depuis peu par les Italiens."
+},
+"1899-10-30|Ladysmith|": {
+"a": "bpt6k5190751",
+"p": 1,
+"j": "1899-10-31",
+"n": "Le Petit Parisien",
+"m": "Ladysmith",
+"x": "Un détachement de Boërs cherche à contourner la ville au sud, probablement avec l'intention de détruire le chemin de fer de Ladysmith à Colenso."
+},
+"1905-12-20|Moscou|": {
+"a": "bpt6k5620068",
+"p": 2,
+"j": "1905-12-21",
+"n": "Le Petit Parisien",
+"m": "grève",
+"x": "On téléphone de Moscou que la grève des chemins de fer a commencé à midi. Dans une réunion de plusieurs milliers de personnes, le président a dit : « Ce n'est pas seulement la grève générale, c'est la révolution qui commence. »"
+},
+"1912-10-23|Koumanovo|": {
+"a": "bpt6k564498x",
+"p": 1,
+"j": "1912-10-24",
+"n": "Le Petit Parisien",
+"m": "Koumanovo",
+"x": "En Macédoine, l'armée bulgaro-serbe de Kustendil et l'armée serbe de Vrania livrent combat près de Koumanovo."
+},
+"1912-10-24|Kirk Kilissé|": {
+"a": "bpt6k5645003",
+"p": 1,
+"j": "1912-10-26",
+"n": "Le Petit Parisien",
+"m": "Kirk",
+"x": "La prise de Kirk-Kilissé par les Bulgares a produit une impression de profonde émotion dans toutes les capitales européennes."
+},
+"1912-10-28|Lule-Burgas|": {
+"a": "bpt6k5645050",
+"p": 1,
+"j": "1912-10-31",
+"n": "Le Petit Parisien",
+"m": "Lulé",
+"x": "La ligne bulgare s'étendait de Lulé-Bourgas, qui est à trente-cinq kilomètres au nord-ouest de Tchorlou, jusqu'à Visa."
+},
+"1867-11-03|Mentana|": {
+"a": "bpt6k456686j",
+"p": 1,
+"j": "1867-11-09",
+"n": "Journal des débats",
+"m": "Mentana",
+"x": "Le ministre de la guerre n'a reçu jusqu'ici aucun rapport officiel détaillé sur l'affaire de Mentana."
+},
+"1866-07-10|Bad Kissingen|": {
+"a": "bpt6k222816h",
+"p": 1,
+"j": "1866-07-16",
+"n": "Le Temps",
+"m": "Kissingen",
+"x": "Le 10, au matin, les Prussiens ont attaqué la division Zoller, postée à Kissingen, et bien qu'elle ait été soutenue par la division Feder, il a été impossible aux Bavarois de se maintenir dans la ville."
+},
+"1866-06-27|Náchod|": {
+"a": "bpt6k2227993",
+"p": 1,
+"j": "1866-06-29",
+"n": "Le Temps",
+"m": "Nachod",
+"x": "… à Nachod et à Neustadt, au-dessous de Trautenau… entre un corps de l'armée prussienne de Silésie et une partie de l'aile droite de l'armée autrichienne."
+},
+"1866-06-24|Custoza|": {
+"a": "bpt6k222797b",
+"p": 1,
+"j": "1866-06-28",
+"n": "Le Temps",
+"m": "Custozza",
+"x": "Une lettre de Turin nous transmet quelques détails sur la bataille de Custozza. La division Govone, qui avait pris d'assaut les positions de Custozza, s'y maintint jusqu'au soir contre plusieurs attaques de l'ennemi."
+},
+"1865-08-14|Bad Gastein|": {
+"a": "bpt6k222480d",
+"p": 1,
+"j": "1865-08-15",
+"n": "Le Temps",
+"m": "Gastein",
+"x": "Il avait tout d'abord été question de Gastein, puis de Salzbourg, puis encore de Gastein. Le roi de Prusse restera à Gastein jusqu'au 17."
+},
+"1857-12-28|Canton|": {
+"a": "bpt6k4514855",
+"p": 1,
+"j": "1857-12-30",
+"n": "Journal des débats",
+"m": "Canton",
+"x": "… l'on songeait à attaquer Canton après l'arrivée du bateau à vapeur Aden."
+},
+"1855-11-29|Kars|": {
+"a": "bpt6k4507353",
+"p": 1,
+"j": "1855-12-01",
+"n": "Journal des débats",
+"m": "Kars",
+"x": "On est toujours sans nouvelles de Kars, et on craint que la ville…"
+},
+"1916-09-12|Kajmakčalan|": {
+"a": "bpt6k291166g",
+"p": 1,
+"j": "1916-09-15",
+"n": "Le Figaro",
+"m": "Kajmakcalan",
+"x": "… les troupes serbes […] ont progressé sensiblement vers Kajmakcalan."
+},
+"1925-05-30|Indianapolis|": {
+"a": "bpt6k76294314",
+"p": 3,
+"j": "1925-05-31",
+"n": "Le Journal",
+"m": "Indianapolis",
+"x": "De Paolo gagne le Grand Prix d'Indianapolis."
+},
+"1925-09-06|Monza|": {
+"a": "bpt6k294503b",
+"p": 1,
+"j": "1925-09-07",
+"n": "Le Figaro",
+"m": "Monza",
+"x": "Le Grand Prix d'Italie s'est disputé, hier, […] sur le circuit de Monza…"
+},
+"1936-10-13|Londres|": {
+"a": "bpt6k76419649",
+"p": 14,
+"j": "1936-10-14",
+"n": "Paris-soir",
+"m": "Londres",
+"x": "… aller de Paris à Londres sans descendre de leur wagon."
+},
+"1939-08-25|Londres|": {
+"a": "bpt6k410326x",
+"p": 3,
+"j": "1939-08-26",
+"n": "Le Figaro",
+"m": "Londres",
+"x": "Le texte de l'accord anglo-polonais. Londres, 25 août."
+},
+"1944-05-27|Biak|": {
+"a": "bpt6k7643483j",
+"p": 1,
+"j": "1944-05-31",
+"n": "Paris-soir",
+"m": "Biak",
+"x": "… les troupes américaines qui débarquèrent samedi dans l'île de Biak…"
+},
+"1944-07-24|Tinian|": {
+"a": "bpt6k76435293",
+"p": 1,
+"j": "1944-07-25",
+"n": "Paris-soir",
+"m": "Tinian",
+"x": "… tentative américaine de débarquement sur l'île de Tinian."
+},
+"1944-08-19|Paris|": {
+"a": "bd6t5103314s",
+"p": 1,
+"j": "1944-08-23",
+"n": "Le Figaro",
+"m": "Paris",
+"x": "La libération de Paris, qui est dès maintenant en cours…"
+},
+"1944-09-15|Morotai|": {
+"a": "bpt6k407942n",
+"p": 2,
+"j": "1944-09-16",
+"n": "L'Humanité",
+"m": "Morotaï",
+"x": "Deux débarquements importants ont eu lieu […] dans l'île de Morotaï…"
+},
+"1944-10-29|Budapest|": {
+"a": "bpt6k4079821",
+"p": 1,
+"j": "1944-11-02",
+"n": "L'Humanité",
+"m": "Budapest",
+"x": "… Malinovsky a occupé entièrement Kecskemet et poursuit sa marche sur Budapest."
+},
+"1944-12-20|Bastogne|": {
+"a": "bd6t51034219",
+"p": 2,
+"j": "1944-12-22",
+"n": "Le Figaro",
+"m": "Bastogne",
+"x": "… dans les Ardennes […] la grand'route de Liège à Bastogne et à Arlon."
+},
+"1945-01-09|Luçon|": {
+"a": "bd6t5637078",
+"p": 2,
+"j": "1945-01-10",
+"n": "Le Figaro",
+"m": "Luçon",
+"x": "G.Q.G. des Philippines, 9 janvier. — Communiqué spécial du général Mac Arthur."
+},
+"1945-01-17|Varsovie|": {
+"a": "bd6t563714j",
+"p": 1,
+"j": "1945-01-18",
+"n": "Le Figaro",
+"m": "Varsovie",
+"x": "… les détails suivants au sujet de la prise de Varsovie…"
+},
+"1945-02-03|Manille|": {
+"a": "bd6t563729k",
+"p": 2,
+"j": "1945-02-04",
+"n": "Le Figaro",
+"m": "Manille",
+"x": "… vers la capitale des Philippines, dont la chute paraît prochaine…"
+},
+"1945-02-09|Colmar|": {
+"a": "bd6t5637345",
+"p": 1,
+"j": "1945-02-10",
+"n": "Le Figaro",
+"m": "Colmar",
+"x": "… d'avoir rendu à la France et Colmar et cette Alsace…"
+},
+"1945-03-10|Mindanao|": {
+"a": "bpt6k4738466x",
+"p": 2,
+"j": "1945-03-13",
+"n": "L'Humanité",
+"m": "Mindanao",
+"x": "Les unités du général Mac-Arthur ont débarqué à Mindanao, dans les Philippines."
+},
+"1945-04-18|Ruhr|": {
+"a": "bd6t563792b",
+"p": 1,
+"j": "1945-04-19",
+"n": "Le Figaro",
+"m": "Ruhr",
+"x": "Les Allemands encerclés dans la poche de la Ruhr…"
+},
+"1945-05-01|Trieste|": {
+"a": "bd6t563807j",
+"p": 1,
+"j": "1945-05-05",
+"n": "Le Figaro",
+"m": "Trieste",
+"x": "Contestation italo-yougoslave au sujet de Trieste."
+},
+"1945-08-08|Nuremberg|": {
+"a": "bd6t5638918",
+"p": 1,
+"j": "1945-08-10",
+"n": "Le Figaro",
+"m": "Nuremberg",
+"x": "Le premier procès se déroulera toutefois à Nuremberg."
+},
+"1945-08-09|Nagasaki|": {
+"a": "bd6t5638918",
+"p": 1,
+"j": "1945-08-10",
+"n": "Le Figaro",
+"m": "Nagasaki",
+"x": "… l'emploi d'une seconde bombe atomique sur Nagasaki."
+},
+"1814-04-10|Toulouse|": {
+"a": "bpt6k420881w",
+"p": 3,
+"j": "1814-04-21",
+"n": "Journal des débats",
+"m": "Toulouse",
+"x": "Les lettres de Toulouse annoncent que MM. les maréchaux Soult…"
+},
+"1815-06-16|Ligny|": {
+"a": "bpt6k421310t",
+"p": 3,
+"j": "1815-06-20",
+"n": "Journal des débats",
+"m": "Ligny",
+"x": "L'Empereur remonte à cheval […] les succès de la bataille de Ligny."
+},
+"1832-06-06|Paris|": {
+"a": "bpt6k4377078",
+"p": 2,
+"j": "1832-06-08",
+"n": "Journal des débats",
+"m": "Paris",
+"x": "… quoique ces faits soient antérieurs à la mise en état de siège."
+},
+"1839-04-19|Londres|": {
+"a": "bpt6k440191j",
+"p": 1,
+"j": "1839-04-23",
+"n": "Journal des débats",
+"m": "Londres",
+"x": "… traité des Vingt-Quatre Articles à Londres, par les plénipotentiaires des cinq grandes puissances…"
+},
+"1848-04-30|Pastrengo|": {
+"a": "bpt6k448005v",
+"p": 1,
+"j": "1848-05-07",
+"n": "Journal des débats",
+"m": "Pastrengo",
+"x": "Il a forcé le passage de l'Adige au-dessus de Vérone, entre Bussolengo et Pastrengo."
+},
+"1855-02-17|Eupatoria|": {
+"a": "bpt6k450454g",
+"p": 1,
+"j": "1855-02-19",
+"n": "Journal des débats",
+"m": "Eupatoria",
+"x": "On dit aussi qu'Eupatoria, maintenant parfaitement fortifiée, doit être attaquée par 40,000 Russes…"
+},
+"1859-06-04|Magenta|": {
+"a": "bpt6k452003p",
+"p": 2,
+"j": "1859-06-08",
+"n": "Journal des débats",
+"m": "Magenta",
+"x": "La nouvelle de la victoire de Magenta, transmise hier dimanche par le ministre de l'intérieur…"
+},
+"1859-06-24|Solférino|": {
+"a": "bpt6k452024r",
+"p": 2,
+"j": "1859-06-30",
+"n": "Journal des débats",
+"m": "Solferino",
+"x": "La bataille de Solferino a complètement anéanti la force de l'armée autrichienne."
+},
+"1860-07-17|Milazzo|": {
+"a": "bpt6k452408t",
+"p": 1,
+"j": "1860-07-23",
+"n": "Journal des débats",
+"m": "Milazzo",
+"x": "Le général Medici, pressé par la garnison de Milazzo, a demandé des renforts."
+},
+"1860-09-18|Castelfidardo|": {
+"a": "bpt6k4524706",
+"p": 1,
+"j": "1860-09-24",
+"n": "Journal des débats",
+"m": "Castelfidardo",
+"x": "… sur l'affaire de Castelfidardo…"
+},
+"1862-08-29|Aspromonte|": {
+"a": "bpt6k2212752",
+"p": 1,
+"j": "1862-08-31",
+"n": "Le Temps",
+"m": "Aspromonte",
+"x": "Après comme avant Aspromonte, le mal de l'Italie, c'est la question romaine…"
+},
+"1864-07-30|Petersburg|": {
+"a": "bpt6k4555189",
+"p": 1,
+"j": "1864-08-19",
+"n": "Journal des débats",
+"m": "Petersburg",
+"x": "L'attaque des défenses de Petersburg a eu lieu samedi matin…"
+},
+"1864-10-30|Vienne|": {
+"a": "bpt6k455592s",
+"p": 1,
+"j": "1864-11-01",
+"n": "Journal des débats",
+"m": "Vienne",
+"x": "Le Danemark restituera les navires capturés, mais il ne paiera pas les indemnités…"
+},
+"1866-07-04|Dermbach|": {
+"a": "bpt6k4562008",
+"p": 1,
+"j": "1866-07-08",
+"n": "Journal des débats",
+"m": "Dermbach",
+"x": "Un combat entre les Prussiens et les Bavarois a eu lieu aujourd'hui à Dermbach."
+},
+"1866-07-14|Aschaffenbourg|": {
+"a": "bpt6k4562089",
+"p": 1,
+"j": "1866-07-16",
+"n": "Journal des débats",
+"m": "Aschaffenbourg",
+"x": "… la ligne du Mein est forcée près d'Aschaffenbourg…"
+},
+"1866-08-23|Prague|": {
+"a": "bpt6k456251c",
+"p": 1,
+"j": "1866-08-29",
+"n": "Journal des débats",
+"m": "Prague",
+"x": "Les négociations pour le rétablissement de la paix qui se poursuivaient simultanément à Prague et à Berlin…"
+},
+"1870-08-18|Gravelotte|": {
+"a": "bpt6k2243900",
+"p": 2,
+"j": "1870-08-22",
+"n": "Le Temps",
+"m": "Gravelotte",
+"x": "Tandis que nos soldats occupaient, l'arme au pied, les hauteurs de Saint-Privat…"
+},
+"1871-02-26|Versailles|": {
+"a": "bpt6k2245808",
+"p": 1,
+"j": "1871-02-27",
+"n": "Le Temps",
+"m": "Versailles",
+"x": "Thiers est reparti pour Versailles avec M. Jules Favre."
+},
+"1877-08-25|Kars|": {
+"a": "bpt6k470417q",
+"p": 1,
+"j": "1877-08-29",
+"n": "Le Petit Parisien",
+"m": "Kars",
+"x": "La victoire de Mouktar-Pacha, devant Kars, est officiellement confirmée."
+},
+"1878-07-13|Berlin|": {
+"a": "bpt6k470715w",
+"p": 2,
+"j": "1878-07-15",
+"n": "Le Petit Parisien",
+"m": "Berlin",
+"x": "… outre les plénipotentiaires, tous les membres du corps diplomatique présents à Berlin…"
+},
+"1885-03-07|Madrid|": {
+"a": "bpt6k230597d",
+"p": 1,
+"j": "1885-03-09",
+"n": "Le Temps",
+"m": "Madrid",
+"x": "Hier a été signé entre les gouvernements espagnol, allemand et anglais un protocole…"
+},
+"1886-03-03|Bucarest|": {
+"a": "bpt6k230958n",
+"p": 1,
+"j": "1886-03-04",
+"n": "Le Temps",
+"m": "Bucarest",
+"x": "… de la paix de Bucarest, la plus bienfaisante influence sur les déterminations finales de la Grèce."
+},
+"1890-07-01|Berlin|": {
+"a": "bpt6k515677j",
+"p": 2,
+"j": "1890-07-03",
+"n": "Le Petit Parisien",
+"m": "Berlin",
+"x": "Le bruit court que la convention anglo-allemande sera signée aujourd'hui…"
+},
+"1896-03-01|Adoua|": {
+"a": "bpt6k517747c",
+"p": 1,
+"j": "1896-03-04",
+"n": "Le Petit Parisien",
+"m": "Adoua",
+"x": "La défaite d'Adoua n'a été connue qu'à deux heures du matin."
+},
+"1900-01-23|Spion Kop|": {
+"a": "bpt6k5598620",
+"p": 1,
+"j": "1900-01-24",
+"n": "Le Petit Parisien",
+"m": "Spion",
+"x": "… la ligne des hauteurs qui se détachent de Spion Kop pour se diriger vers l'ouest."
+},
+"1900-06-27|Paris|": {
+"a": "bpt6k5600204",
+"p": 1,
+"j": "1900-07-01",
+"n": "Le Petit Parisien",
+"m": "Guinée",
+"x": "Dans le golfe de Guinée, l'Espagne obtient la reconnaissance […] d'une partie des droits qu'elle revendique…"
+},
+"1900-11-06|Bothaville|": {
+"a": "bpt6k560151v",
+"p": 2,
+"j": "1900-11-10",
+"n": "Le Petit Parisien",
+"m": "Bothaville",
+"x": "… dans la nuit du 5 courant, à trois milles au sud de Bothaville."
+},
+"1904-02-09|Chemulpo|": {
+"a": "bpt6k561329r",
+"p": 3,
+"j": "1904-02-10",
+"n": "Le Petit Parisien",
+"m": "Chemulpo",
+"x": "Plusieurs milliers d'hommes de troupes japonaises ont débarqué hier à Chemulpo…"
+},
+"1904-04-30|Yalou|": {
+"a": "bpt6k5614109",
+"p": 3,
+"j": "1904-05-01",
+"n": "Le Petit Parisien",
+"m": "Yalou",
+"x": "Le feu de nos canons détruisait un pont installé au travers du bras oriental du Yalou…"
+},
+"1909-10-24|Racconigi|": {
+"a": "bpt6k563405d",
+"p": 1,
+"j": "1909-10-25",
+"n": "Le Petit Parisien",
+"m": "Racconigi",
+"x": "Après avoir visité ce château, ils sont rentrés à Racconigi."
+},
+"1913-08-10|Bucarest|": {
+"a": "bpt6k564792k",
+"p": 1,
+"j": "1913-08-14",
+"n": "Le Petit Parisien",
+"m": "Bucarest",
+"x": "… ne demandera plus, d'après nos informations, la revision du traité de Bucarest."
+},
+"1914-08-04|Liège|": {
+"a": "bpt6k565149x",
+"p": 1,
+"j": "1914-08-05",
+"n": "Le Petit Parisien",
+"m": "Liège",
+"x": "Autour des forts de Liège…"
+},
+"1914-08-23|Mons|": {
+"a": "bpt6k2419114",
+"p": 1,
+"j": "1914-08-25",
+"n": "Le Temps",
+"m": "Mons",
+"x": "… le front de combat, qui s'étend de Mons à la Moselle."
+},
+"1914-09-13|Aisne|": {
+"a": "bpt6k5651907",
+"p": 1,
+"j": "1914-09-14",
+"n": "Le Petit Parisien",
+"m": "Aisne",
+"x": "À notre aile gauche, nous avons franchi l'Aisne."
+},
+"1914-10-13|Armentières|": {
+"a": "bpt6k241963m",
+"p": 1,
+"j": "1914-10-16",
+"n": "Le Temps",
+"m": "Armentières",
+"x": "Les Allemands ont fait aussi une tentative hardie sur Armentières."
+},
+"1914-10-16|Yser|": {
+"a": "bpt6k2419674",
+"p": 2,
+"j": "1914-10-20",
+"n": "Le Temps",
+"m": "Yser",
+"x": "… plusieurs attaques dirigées par les Allemands sur les points de passage de l'Yser."
+},
+"1915-05-09|Artois|": {
+"a": "bpt6k565432v",
+"p": 1,
+"j": "1915-05-11",
+"n": "Le Petit Parisien",
+"m": "Artois",
+"x": "En Artois. Je reviens sur le fait d'armes d'Arras…"
+},
+"1915-06-23|Isonzo|": {
+"a": "bpt6k565476r",
+"p": 1,
+"j": "1915-06-24",
+"n": "Le Petit Parisien",
+"m": "Isonzo",
+"x": "Sur l'Isonzo inférieur, nous avons consolidé notre occupation."
+},
+"1915-11-10|Isonzo|": {
+"a": "bpt6k5656169",
+"p": 3,
+"j": "1915-11-11",
+"n": "Le Petit Parisien",
+"m": "Isonzo",
+"x": "Le long de l'Isonzo, nous avons repoussé une attaque sur le Mrzli…"
+},
+"1916-02-21|Verdun|": {
+"a": "bpt6k5657170",
+"p": 1,
+"j": "1916-02-22",
+"n": "Le Petit Parisien",
+"m": "Verdun",
+"x": "… sauf au nord de Verdun, où elles ont eu une certaine activité."
+},
+"1916-09-09|Ginchy|": {
+"a": "bpt6k5659180",
+"p": 3,
+"j": "1916-09-10",
+"n": "Le Petit Parisien",
+"m": "Ginchy",
+"x": "En prenant Ginchy, les Anglais ont libéré leur dixième village français."
+},
+"1916-12-01|Bucarest|": {
+"a": "bpt6k566002v",
+"p": 1,
+"j": "1916-12-03",
+"n": "Le Petit Parisien",
+"m": "Bucarest",
+"x": "… qu'ils se présentent trop tard pour le salut de Bucarest."
+},
+"1917-03-26|Gaza|": {
+"a": "bpt6k5661203",
+"p": 1,
+"j": "1917-03-30",
+"n": "Le Petit Parisien",
+"m": "Gaza",
+"x": "… à environ 6 kilomètres au sud de Gaza, pour protéger la construction de la voie ferrée."
+},
+"1917-04-17|Champagne|": {
+"a": "bpt6k566139v",
+"p": 1,
+"j": "1917-04-18",
+"n": "Le Petit Parisien",
+"m": "Champagne",
+"x": "En Champagne, la nuit a été marquée par une recrudescence d'artillerie…"
+},
+"1917-09-28|Ramadi|": {
+"a": "bpt6k5663069",
+"p": 1,
+"j": "1917-10-02",
+"n": "Le Petit Parisien",
+"m": "Ramadie",
+"x": "… le 28 de bon matin nous avons attaqué les positions avancées de l'ennemi…"
+},
+"1917-11-01|Gaza|": {
+"a": "bpt6k2430832",
+"p": 2,
+"j": "1917-11-03",
+"n": "Le Temps",
+"m": "Gaza",
+"x": "… le début d'une grande action contre Gaza pour la possession du plateau de la Judée."
+},
+"1917-11-17|Heligoland|": {
+"a": "bpt6k5663548",
+"p": 1,
+"j": "1917-11-19",
+"n": "Le Petit Parisien",
+"m": "Héligoland",
+"x": "Le combat naval d'Héligoland : deux croiseurs allemands furent grièvement atteints."
+},
+"1917-11-17|Jérusalem|": {
+"a": "bpt6k566355n",
+"p": 1,
+"j": "1917-11-20",
+"n": "Le Petit Parisien",
+"m": "Jérusalem",
+"x": "Il déborde en même temps par le nord-ouest Jérusalem, qui n'est qu'à 65 kilomètres."
+},
+"1918-04-07|Ypres|": {
+"a": "bpt6k5664973",
+"p": 1,
+"j": "1918-04-11",
+"n": "Le Petit Parisien",
+"m": "Ypres",
+"x": "… étendues plus au nord, jusque vers le canal d'Ypres…"
+},
+"1918-08-08|Amiens|": {
+"a": "bpt6k243367t",
+"p": 1,
+"j": "1918-08-10",
+"n": "Le Temps",
+"m": "Amiens",
+"x": "… au nord de Montdidier, en dehors de la possibilité de bombarder Amiens…"
+},
+"1918-08-31|Lioma|": {
+"a": "bpt6k243392z",
+"p": 2,
+"j": "1918-09-04",
+"n": "Le Temps",
+"m": "Lioma",
+"x": "Le 30, ses avant-gardes atteignaient Lioma en même temps que les avant-gardes des colonnes britanniques…"
+},
+"1918-10-08|Cambrai|": {
+"a": "bpt6k5666813",
+"p": 1,
+"j": "1918-10-12",
+"n": "Le Petit Parisien",
+"m": "Cambrai",
+"x": "Au nord de Cambrai, nous avons fait quelques prisonniers, hier soir…"
+},
+"1920-11-12|Rapallo|": {
+"a": "bpt6k244195r",
+"p": 1,
+"j": "1920-11-15",
+"n": "Le Temps",
+"m": "Rapallo",
+"x": "… le traité de Rapallo est une transaction entre le traité secret de Londres et le principe des nationalités."
+},
+"1922-04-16|Rapallo|": {
+"a": "bpt6k604992z",
+"p": 1,
+"j": "1922-04-18",
+"n": "Le Petit Parisien",
+"m": "Rapallo",
+"x": "… a signé, hier, à Rapallo, avec Tchitchérine, un traité…"
+},
+"1923-07-24|Lausanne|": {
+"a": "bpt6k605455f",
+"p": 1,
+"j": "1923-07-25",
+"n": "Le Petit Parisien",
+"m": "Lausanne",
+"x": "La paix d'Orient est signée, et Lausanne fête l'événement par des sonneries de cloches…"
+},
+"1923-10-25|Hambourg|": {
+"a": "bpt6k245269t",
+"p": 2,
+"j": "1923-10-26",
+"n": "Le Temps",
+"m": "Hambourg",
+"x": "La police de Hambourg a constaté en effet que l'organisation centrale communiste de Berlin…"
+},
+"1925-06-17|Genève|": {
+"a": "bpt6k606150w",
+"p": 3,
+"j": "1925-06-18",
+"n": "Le Petit Parisien",
+"m": "Genève",
+"x": "La conférence des armes a terminé ses travaux."
+},
+"1936-02-10|Amba Aradam|": {
+"a": "bpt6k2627555",
+"p": 8,
+"j": "1936-02-12",
+"n": "Le Temps",
+"m": "Aradam",
+"x": "Au sud de Makalé, à 15 kilomètres, s'élève l'amba Aradam…"
+},
+"1936-04-14|Ogaden|": {
+"a": "bpt6k6638033",
+"p": 1,
+"j": "1936-04-16",
+"n": "Le Petit Parisien",
+"m": "Ogaden",
+"x": "Les Italiens attaquent en Ogaden."
+},
+"1936-08-07|Sigüenza|": {
+"a": "bpt6k6639178",
+"p": 3,
+"j": "1936-08-09",
+"n": "Le Petit Parisien",
+"m": "Siguenza",
+"x": "Les loyalistes opérant dans la région de Siguenza […] ont été aux prises avec une colonne rebelle…"
+},
+"1936-08-12|Badajoz|": {
+"a": "bpt6k663921b",
+"p": 3,
+"j": "1936-08-13",
+"n": "Le Petit Parisien",
+"m": "Badajoz",
+"x": "Une colonne, partie de Madrid, pour aller au secours des miliciens de Badajoz…"
+},
+"1936-08-16|Majorque|": {
+"a": "bpt6k663925v",
+"p": 1,
+"j": "1936-08-17",
+"n": "Le Petit Parisien",
+"m": "Majorque",
+"x": "… les troupes gouvernementales opèrent un débarquement à Porto Pi, un des faubourgs de Palma."
+},
+"1936-11-15|Madrid|": {
+"a": "bpt6k664016c",
+"p": 3,
+"j": "1936-11-16",
+"n": "Le Petit Parisien",
+"m": "Madrid",
+"x": "Madrid se hérisse de barricades."
+},
+"1937-03-08|Guadalajara|": {
+"a": "bpt6k664128s",
+"p": 3,
+"j": "1937-03-09",
+"n": "Le Petit Parisien",
+"m": "Guadalajara",
+"x": "Un message de Madrid au Times déclare que sur le front de la Guadalajara…"
+},
+"1937-05-03|Barcelone|": {
+"a": "bpt6k664184b",
+"p": 3,
+"j": "1937-05-05",
+"n": "Le Petit Parisien",
+"m": "Barcelone",
+"x": "La guerre d'Espagne : les troubles de Catalogne."
+},
+"1937-06-13|Bilbao|": {
+"a": "bpt6k664226b",
+"p": 3,
+"j": "1937-06-16",
+"n": "Le Petit Parisien",
+"m": "Bilbao",
+"x": "La lutte pour Bilbao atteint son paroxysme."
+},
+"1937-12-15|Teruel|": {
+"a": "bpt6k263428m",
+"p": 2,
+"j": "1937-12-19",
+"n": "Le Temps",
+"m": "Teruel",
+"x": "La Muela de Teruel, qui se trouve être la position la plus importante défendant la ville…"
+},
+"1938-07-25|Èbre|": {
+"a": "bpt6k263645s",
+"p": 6,
+"j": "1938-07-27",
+"n": "Le Temps",
+"m": "Ebre",
+"x": "Une armée […] qui, en traversant l'Èbre, a réussi une opération…"
+},
+"1939-09-01|Westerplatte|": {
+"a": "bpt6k6837818",
+"p": 3,
+"j": "1939-09-04",
+"n": "Le Petit Parisien",
+"m": "Westerplatte",
+"x": "La belle défense de la Westerplatte."
+},
+"1939-09-07|Sarre|": {
+"a": "bpt6k683788x",
+"p": 1,
+"j": "1939-09-11",
+"n": "Le Petit Parisien",
+"m": "Sarre",
+"x": "… une série d'actions méthodiques a permis des avances entre la Sarre et les Vosges."
+},
+"1939-09-09|Kutno|": {
+"a": "bpt6k6837907",
+"p": 2,
+"j": "1939-09-13",
+"n": "Le Petit Parisien",
+"m": "Kutno",
+"x": "… non loin de Kutno, au sud de la Vistule inférieure."
+},
+"1939-11-30|Petsamo|": {
+"a": "bpt6k683869x",
+"p": 1,
+"j": "1939-12-01",
+"n": "Le Petit Parisien",
+"m": "Petsamo",
+"x": "… Petsamo, unique port de la Finlande sur l'océan Arctique."
+},
+"1940-05-10|La Haye|": {
+"a": "bpt6k684031n",
+"p": 1,
+"j": "1940-05-11",
+"n": "Le Petit Parisien",
+"m": "Haye",
+"x": "Berlin a présenté à La Haye et à Bruxelles un mémorandum accusant les Alliés…"
+},
+"1940-05-10|Maastricht|": {
+"a": "bpt6k684033d",
+"p": 1,
+"j": "1940-05-13",
+"n": "Le Petit Parisien",
+"m": "Maestricht",
+"x": "La pression ennemie continue à l'ouest de Maestricht et dans la région de Tongres."
+},
+"1940-05-13|Sedan|": {
+"a": "bpt6k684036j",
+"p": 1,
+"j": "1940-05-16",
+"n": "Le Petit Parisien",
+"m": "Sedan",
+"x": "Du côté de Sedan […] l'ennemi, ayant franchi également la Meuse…"
+},
+"1940-05-14|Gembloux|": {
+"a": "bpt6k684036j",
+"p": 3,
+"j": "1940-05-16",
+"n": "Le Petit Parisien",
+"m": "Gembloux",
+"x": "… une attaque de chars ennemis a eu lieu dans la région de Gembloux."
+},
+"1940-11-07|Gabon|": {
+"a": "bpt6k6841856",
+"p": 3,
+"j": "1940-11-09",
+"n": "Le Petit Parisien",
+"m": "Gabon",
+"x": "… les points stratégiques du Gabon restent en possession de la France."
+},
+"1940-11-11|Tarente|": {
+"a": "bpt6k264469n",
+"p": 1,
+"j": "1940-11-15",
+"n": "Le Temps",
+"m": "Tarente",
+"x": "L'action de la R.A.F. contre Tarente : plusieurs unités navales italiennes seraient gravement endommagées."
+},
+"1942-04-19|Yenangyaung|": {
+"a": "bpt6k684662x",
+"p": 1,
+"j": "1942-04-23",
+"n": "Le Petit Parisien",
+"m": "Yenangyaung",
+"x": "… que la position de Yenangyaung soit tenue coûte que coûte."
+},
+"1942-05-26|Gazala|": {
+"a": "bpt6k264677v",
+"p": 1,
+"j": "1942-05-29",
+"n": "Le Temps",
+"m": "Gazala",
+"x": "… dans le désert à 60 kilomètres directement au sud d'Aïn-Gazala…"
+},
+"1942-11-16|Buna|": {
+"a": "bpt6k2648250",
+"p": 2,
+"j": "1942-11-19",
+"n": "Le Temps",
+"m": "Buna",
+"x": "Les forces terrestres alliées ont continué leur avance dans la région de Buna."
+},
+"1943-10-30|Moscou|": {
+"a": "bpt6k685132m",
+"p": 1,
+"j": "1943-11-02",
+"n": "Le Petit Parisien",
+"m": "Moscou",
+"x": "La conférence de Moscou se termine par un communiqué des trois puissances."
+},
+"1944-01-22|Anzio|": {
+"a": "bpt6k5879393",
+"p": 1,
+"j": "1944-01-26",
+"n": "Le Matin",
+"m": "Anzio",
+"x": "… la flotte de débarquement ennemie au large d'Anzio."
+},
+"1944-06-10|Carentan|": {
+"a": "bpt6k685318t",
+"p": 1,
+"j": "1944-06-12",
+"n": "Le Petit Parisien",
+"m": "Carentan",
+"x": "… en direction de Carentan (aux mains des Allemands)…"
+},
+"1944-08-06|Saint-Malo|": {
+"a": "bpt6k6853675",
+"p": 2,
+"j": "1944-08-09",
+"n": "Le Petit Parisien",
+"m": "Saint-Malo",
+"x": "En Bretagne, les Américains […] se sont approchés de Saint-Malo, de Brest et de Lorient."
+},
+"1914-08-06|Liège|": {
+"a": "bpt6k290400s",
+"p": 2,
+"j": "1914-08-07",
+"n": "Le Figaro",
+"m": "Liège",
+"x": "de -Liège entre l'Ourthe et la Vesdre, a attaqué presque au même moment sans succès"
+},
+"1915-01-31|Bolimów|": {
+"a": "bpt6k290580v",
+"p": 2,
+"j": "1915-02-04",
+"n": "Le Figaro",
+"m": "Bolimow",
+"x": "… un combat extrêmement vif a été livré le 1er février sur la route de Bolimow avec l'appui d'un"
+},
+"1916-04-23|Katia|": {
+"a": "bpt6k7600923z",
+"p": 3,
+"j": "1916-04-25",
+"n": "Le Journal",
+"m": "Katia",
+"x": "Au môme moment, lç village de Katia, que nous occupions avec de faibles effectifs, fut attaqué par une colonne de trois mille hommes, munis de trois pièces de …"
+},
+"1916-06-04|Galicie|": {
+"a": "bpt6k76009659",
+"p": 1,
+"j": "1916-06-06",
+"n": "Le Journal",
+"m": "Galicie",
+"x": "à l'endroit où les lignes entrent en Galicie"
+},
+"1917-01-06|Brăila|": {
+"a": "bpt6k2912806",
+"p": 1,
+"j": "1917-01-07",
+"n": "Le Figaro",
+"m": "Braïla",
+"x": "La chute, attendue, de Braïla le met au Sereth"
+},
+"1917-09-03|Mărășești|": {
+"a": "bpt6k2915236",
+"p": 2,
+"j": "1917-09-07",
+"n": "Le Figaro",
+"m": "Marasesti",
+"x": "Marasesti, à la suite de violents combats qui ont eu lieu entre Varnitza et Monastiera, l'ennemi a été repoussé et notre ligne avancée jusqu'à la lisière nord-est du …"
+},
+"1918-05-28|Cantigny|": {
+"a": "bpt6k2917895",
+"p": 1,
+"j": "1918-05-31",
+"n": "Le Figaro",
+"m": "Cantigny",
+"x": "9 HEURES SOIR ̃̃:̃ Dans le saillant de Cantigny, nous avons consolidé nos positions malgré la violente riposte de l'artillerie et des mitrailleuses"
+},
+"1936-08-10|Mérida|": {
+"a": "bpt6k7641540h",
+"p": 3,
+"j": "1936-08-13",
+"n": "Paris-soir",
+"m": "Merida",
+"x": "… doigts, a dit tout de suite: — Marchons à la fois sur Badajoz et Merida"
+},
+"1936-09-09|Londres|": {
+"a": "bpt6k409239b",
+"p": 1,
+"j": "1936-09-11",
+"n": "Le Figaro",
+"m": "Londres",
+"x": "Les Trade-Unions 1 se prononcent pour la non-intervention aune écrasante majorité Londres, 10 septembre"
+},
+"1937-01-20|Hanoï|": {
+"a": "bpt6k409373r",
+"p": 1,
+"j": "1937-01-23",
+"n": "Le Figaro",
+"m": "HANOI",
+"x": "VERS HANOI II semble qu'il atteindra T@ki© dans les délais prévus Marcel Doret et Micheletti volent Vers Hanoï"
+},
+"1937-08-24|Belchite Viejo|": {
+"a": "bpt6k7634387w",
+"p": 5,
+"j": "1937-08-25",
+"n": "Le Journal",
+"m": "Belchite",
+"x": "Le secteur attaqué va de Tardienta, au sud-ouest de Huesca, à Belchite, au sud-est de Saragosse"
+},
+"1937-09-06|Llanes|": {
+"a": "bpt6k409606d",
+"p": 3,
+"j": "1937-09-08",
+"n": "Le Figaro",
+"m": "Llanes",
+"x": "Par l'occupation de Llanes, les nationalistes sont maintenant maitres d'une dizaine de routes qui pénètrent dans la province des Asturies"
+},
+"1939-05-24|Londres|": {
+"a": "bpt6k410232f",
+"p": 3,
+"j": "1939-05-25",
+"n": "Le Figaro",
+"m": "Londres",
+"x": "… conduites en France, le texte du projet définitif une fois mis au point par Londres et par Paris agissant de concert sera remis simultanément à Paris par M, …"
+},
+"1939-12-27|Erzincan|": {
+"a": "bpt6k76341468",
+"p": 3,
+"j": "1939-12-28",
+"n": "Le Journal",
+"m": "Erzincan",
+"x": "Les villes de Ordu, Mrasyas, Sivas, Tokat, Erzincan sont partiellement détruites"
+},
+"1940-05-28|Lille|": {
+"a": "bpt6k7644146j",
+"p": 1,
+"j": "1940-05-30",
+"n": "Paris-soir",
+"m": "Lille",
+"x": "Afin de cerner la région de Lille, les Allemands attaquant dans le nord entre Menin et Cambrai"
+},
+"1941-07-10|Smolensk|": {
+"a": "bpt6k76330367",
+"p": 1,
+"j": "1941-07-12",
+"n": "Le Journal",
+"m": "Smolensk",
+"x": "poussée allemande s'accentue vers Smolensk et Kiev Moscou déclare"
+},
+"1942-04-27|Kiel|": {
+"a": "bpt6k7632117x",
+"p": 3,
+"j": "1942-04-30",
+"n": "Le Journal",
+"m": "Kiel",
+"x": "L'attaque c'est dirigée en premier Heu contre la ville de Kiel, La population civile a subi des pertes"
+},
+"1942-05-26|Bir Hakeim|": {
+"a": "bpt6k7632141k",
+"p": 1,
+"j": "1942-05-28",
+"n": "Le Journal",
+"m": "Hakeim",
+"x": "e secteur de Bir-Hakeim et qu'une bataille est en cours. * Les forces blindées britanniques. précisait hier le communiqué du Caire, ont pris contact ce matin de bonne …"
+},
+"1942-07-01|El Alamein|": {
+"a": "bpt6k76424926",
+"p": 1,
+"j": "1942-07-04",
+"n": "Paris-soir",
+"m": "Alamein",
+"x": "En Egypte En Egypte, la poche ouverte dans la forteresse d'El-Alamein a été élargie et plusieurs positions puis- samment fortifiées ont été prises d'assaut"
+},
+"1942-09-12|Guadalcanal|": {
+"a": "bpt6k76319218",
+"p": 3,
+"j": "1942-09-14",
+"n": "Le Journal",
+"m": "Guadalcanal",
+"x": "tentative contre les lies Guadalcanal et Toulagni dans l'archipel des Salomon"
+},
+"1943-04-27|Tunisie|": {
+"a": "bpt6k7632543s",
+"p": 3,
+"j": "1943-04-28",
+"n": "Le Journal",
+"m": "tunisien",
+"x": "Sur le front tunisien, la deuxième phase de l'attaque de grand stylé exécutée par les Anglo-Américains s'est également brisée devant la résistance opiniâtre des troupes germano-italiennes"
+},
+"1943-12-20|Ortona|": {
+"a": "bpt6k7643991t",
+"p": 1,
+"j": "1943-12-24",
+"n": "Paris-soir",
+"m": "ORTONA",
+"x": "… LES TROUPES AllEMANDES ■ ** enlèvent une hauteur importante EN ITALIE, DANS LE SECTEUR D'ORTONA, DE PUISSANTES ATTAQUES ANGLO-AMERICAINES SONT REPOUSSEES GRAND QUARTIER"
+},
+"1944-01-30|Anzio|": {
+"a": "bpt6k7633217k",
+"p": 1,
+"j": "1944-02-01",
+"n": "Le Journal",
+"m": "Anzio",
+"x": "… dirigée d'ouest en est et qui partant de Carrogeta, localité située ur la route d'Anzio à Albano et a envi on 5 kilomètres au nord d'Aprilia, s'allonge sur …"
+},
+"1944-09-17|Arnhem|": {
+"a": "bpt6k407947j",
+"p": 1,
+"j": "1944-09-22",
+"n": "L'Humanité",
+"m": "Arnhem",
+"x": "Autour d'Arnhem se livre une duri iiilailje"
+},
+"1944-09-19|Moscou|": {
+"a": "bd6t51033409",
+"p": 1,
+"j": "1944-09-20",
+"n": "Le Figaro",
+"m": "Moscou",
+"x": "… Tirpitz » n’était protégé par aucun écran de fumée RUSSO-FINLANDAIS A ETE SIGNÉ HIER Moscou, 19 septembre"
+},
+"1944-09-30|Overloon|": {
+"a": "bpt6k407957w",
+"p": 1,
+"j": "1944-10-04",
+"n": "L'Humanité",
+"m": "Overloon",
+"x": "Hollande, ont avancé vers la Meuse et atteint Overloon, situé au nord-est de Sittard. à 80 kilomètres au nord d'Aix-la-Chapelle plus au nord, on se bat en Allemagne, …"
+},
+"1944-10-06|Debrecen|": {
+"a": "bpt6k407963q",
+"p": 2,
+"j": "1944-10-11",
+"n": "L'Humanité",
+"m": "Debreczen",
+"x": "… cette armée, opérant plus au, nord, a fran>olii la voie ferrée et la route Budapèst-Debreczen et attaque sur un large front"
+},
+"1944-10-17|Leyte|": {
+"a": "bpt6k4079719",
+"p": 2,
+"j": "1944-10-20",
+"n": "L'Humanité",
+"m": "Leyté",
+"x": "Tokio parle aussi de bombardements navals dans le golfe de Leyté, dans la partie orientale de l'archipel, ce qui démontre l'envergure des opérations entreprises, envergure que laissait pré- …"
+},
+"1944-10-31|Walcheren|": {
+"a": "bd6t51033770",
+"p": 1,
+"j": "1944-11-02",
+"n": "Le Figaro",
+"m": "Walcheren",
+"x": "LA GUERRE à l’île de Walcheren et repoussent l'ennemi au delà de la basse Meuse Les troupes françaises entrent dans Baccarat LES RUSSES SONT A 50 KM DE …"
+},
+"1944-12-21|Saint-Vith|": {
+"a": "bd6t51034232",
+"p": 1,
+"j": "1944-12-24",
+"n": "Le Figaro",
+"m": "Vith",
+"x": "Quant à Saint-Vith, le communiqué allemand d’avant- hier en avait annoncé la prise, mais le communiqué allié d’hier déclarait que la ville était"
+},
+"1944-12-29|Budapest|": {
+"a": "bd6t5637016",
+"p": 2,
+"j": "1945-01-03",
+"n": "Le Figaro",
+"m": "Budapest",
+"x": "La bataille de Budapest Sur 1e front de l’Est, c’est toujours la bataille pour Budapest qui est de loin l’ôpération principale"
+},
+"1944-12-31|Alsace|": {
+"a": "bd6t5637016",
+"p": 2,
+"j": "1945-01-03",
+"n": "Le Figaro",
+"m": "ALSACE",
+"x": "L’ENNEMI ATTAQUE EN ALSACE SEPTENTRIONALE (SUITE DE LA PREMIERE PAGE) U est trop tôt encore pour se faire une idée nette de l’importance de l’effort ennemi sur 1e …"
+},
+"1945-01-12|Pologne|": {
+"a": "bd6t563712v",
+"p": 2,
+"j": "1945-01-16",
+"n": "Le Figaro",
+"m": "Pologne",
+"x": "… passage de matériel lourd et en Pologne-Orientale beaucoup d’endroits n'étaient ©ncoro qu’une …"
+},
+"1945-01-31|Bataan|": {
+"a": "bpt6k4738433j",
+"p": 2,
+"j": "1945-02-02",
+"n": "L'Humanité",
+"m": "Bataan",
+"x": "Bataan. théâtre de l’héroïque résistance américaine au printemps 42"
+},
+"1945-03-09|Indochine française|": {
+"a": "bd6t5637585",
+"p": 2,
+"j": "1945-03-10",
+"n": "Le Figaro",
+"m": "Indochine",
+"x": "… désarment troupes et police françaises en Indochine Tokio, 9 mars. — L’Agence …"
+},
+"1945-04-19|Berlin|": {
+"a": "bd6t5637941",
+"p": 2,
+"j": "1945-04-21",
+"n": "Le Figaro",
+"m": "Berlin",
+"x": "… les Russes seraient por- « Grand Berlin » et auraient pris trois …"
+},
+"1945-04-25|San Francisco|": {
+"a": "bpt6k47385045",
+"p": 2,
+"j": "1945-04-26",
+"n": "L'Humanité",
+"m": "FRANCISCO",
+"x": "Ouverture DE LA CONFÉRENCE DE SAN-FRANCISCO San-Francisco, 25 avril. — La Conférence …"
+},
+"1945-05-05|Prague|": {
+"a": "bd6t563808w",
+"p": 1,
+"j": "1945-05-06",
+"n": "Le Figaro",
+"m": "Prague",
+"x": "… que l’on croyait devoir être’ la Prague serait aux mains des patriotes …"
+},
+"1945-06-10|Labuan|": {
+"a": "bd6t5638395",
+"p": 1,
+"j": "1945-06-12",
+"n": "Le Figaro",
+"m": "Labuan",
+"x": "… Arthur a débarqué lui-même sur l’île Labuan, où l’aérodrome et la ville …"
+},
+"1945-06-10|Bornéo du Nord britannique|": {
+"a": "bd6t563841q",
+"p": 2,
+"j": "1945-06-14",
+"n": "Le Figaro",
+"m": "Bornéo",
+"x": "A Bornéo, les Australiens ont occupé la totalité de l’ile Maua- ra …"
+},
+"1945-06-23|San Francisco|": {
+"a": "bd6t5638511",
+"p": 1,
+"j": "1945-06-26",
+"n": "Le Figaro",
+"m": "Francisco",
+"x": "… en profitant de la Conférence de San-Francisco mais en dehors de son …"
+},
+"1945-07-26|Potsdam|": {
+"a": "bd6t5638782",
+"p": 1,
+"j": "1945-07-27",
+"n": "Le Figaro",
+"m": "Potsdam",
+"x": "ont sl^né cet ultimatum à Potsdam, le généralissime chinois a donné son …"
+},
+"1945-07-27|Potsdam|": {
+"a": "bd6t563879d",
+"p": 1,
+"j": "1945-07-28",
+"n": "Le Figaro",
+"m": "Potsdam",
+"x": "Attlee retourne à Potsdam mais sans M. Churchill Berlin"
+},
+"1881-01-16|Pretoria|": {
+"a": "bpt6k5237040",
+"p": 3,
+"j": "1881-01-19",
+"n": "Le Gaulois",
+"m": "Pretoria",
+"x": "Le siège de Pretoria (Afrique méridionale) continue"
+},
+"1881-01-28|Laing's Nek|": {
+"a": "bpt6k523714b",
+"p": 3,
+"j": "1881-01-29",
+"n": "Le Gaulois",
+"m": "Laings",
+"x": "L'avant-~arde de la colonne angtaise a attaque les positions des Boers à Laings-Neck"
+},
+"1881-02-27|Majuba|": {
+"a": "bpt6k277758x",
+"p": 4,
+"j": "1881-03-02",
+"n": "Le Figaro",
+"m": "Majuba",
+"x": "… eut lieu, le général Colley, avec un millier d'hommes, avait occupé la montagne de Majuba, qui dominé les positions de l'ennemi les Boers repoussés d'abord, sont revenus plusieurs …"
+},
+"1882-08-05|Kafr el-Dawwar|": {
+"a": "bpt6k278286x",
+"p": 3,
+"j": "1882-08-07",
+"n": "Le Figaro",
+"m": "Kafr",
+"x": "Naggar Nawalich et El Beda, à huit .kilomètres du camp retranché d3 Kafr-Dawar et à une pareille distance de Ramleh"
+},
+"1884-10-08|Tamsui|": {
+"a": "bpt6k2790856",
+"p": 1,
+"j": "1884-10-12",
+"n": "Le Figaro",
+"m": "Tamsui",
+"x": "Kelung et Tamsui, occupés par nos troupes, qui se trouvent à 200 ou 250 kilomètres des points où peuvent débarquer les renforts chinois"
+},
+"1885-01-17|Khartoum|": {
+"a": "bpt6k210735q",
+"p": 2,
+"j": "1885-01-20",
+"n": "La Croix",
+"m": "Khartoum",
+"x": "… arrivé à Métenuch, dès qu'il aura concentré ses troupes, il essaiera de communiquer avec Khartoum"
+},
+"1889-06-14|Berlin|": {
+"a": "bpt6k2807943",
+"p": 2,
+"j": "1889-06-17",
+"n": "Le Figaro",
+"m": "Berlin",
+"x": "On dit que le Czar viendra à Berlin vers le 20 août"
+},
+"1894-07-17|Kassala|": {
+"a": "bpt6k6132243",
+"p": 2,
+"j": "1894-07-21",
+"n": "Le Petit Journal",
+"m": "Kassala",
+"x": "20 Juillet. . ..Voici quelques détailssur la prise de -JKàssala par l'es troupes italiennes"
+},
+"1897-04-08|Vienne|": {
+"a": "bpt6k217241x",
+"p": 1,
+"j": "1897-04-09",
+"n": "La Croix",
+"m": "Vienne",
+"x": "Lueger, chef des catholiques antisémites, a été réélu bourgmestre de Vienne (Autriche"
+},
+"1897-08-14|Trouville-sur-Mer|": {
+"a": "bpt6k284105m",
+"p": 5,
+"j": "1897-08-15",
+"n": "Le Figaro",
+"m": "TROUVILLE",
+"x": "AUTOMOBILISME PARIS-TROUVILLE Le département de Seine-et-Oise pourra revendiquer plus tard l'honneur d'avoir été le berceau de l'automobilisme car, en moins d'un mois, après Versailles, choisi comme centre pour …"
+},
+"1897-12-25|Kassala|": {
+"a": "bpt6k6144787",
+"p": 2,
+"j": "1897-12-27",
+"n": "Le Petit Journal",
+"m": "Kassala",
+"x": "Hier, & midi, Kassala a été remise aux Egyp tiens, 450 Ascaris réguliers et 150 appartenant ,à diverses, bandes ont passâ .au service des"
+},
+"1900-06-05|Pretoria|": {
+"a": "bpt6k285165z",
+"p": 3,
+"j": "1900-06-08",
+"n": "Le Figaro",
+"m": "Pretoria",
+"x": "… vaillamment encore, il y a peu de jours, à quelques milles au sud de Pretoria"
+},
+"1900-06-20|Pékin|": {
+"a": "bpt6k285180r",
+"p": 2,
+"j": "1900-06-23",
+"n": "Le Figaro",
+"m": "Pékin",
+"x": "Pékin à la mer soit occupée par des multitudes de Boxers"
+},
+"1911-11-04|Agadir|": {
+"a": "bpt6k289393z",
+"p": 2,
+"j": "1911-11-06",
+"n": "Le Figaro",
+"m": "Agadir",
+"x": "… de même qu'il va résulter de ce traité, par suite de la « folie d'Agadir », des conflits, une tension de plus en, plus grande et des armements …"
+},
+"1863-11-25|Chattanooga|": {
+"a": "bpt6k479985d",
+"p": 1,
+"j": "1863-11-26",
+"n": "La Presse",
+"m": "Chattanoga",
+"x": "Le bruit court que le général Lee a remplacé le général Bragg\" a Chattanoga: D'après une autre version, Lèe serait au contraire en forcé devant l'armée de Mêade"
+},
+"1860-04-26|Tétouan|": {
+"a": "bpt6k4786767",
+"p": 1,
+"j": "1860-04-28",
+"n": "La Presse",
+"m": "Tétouan",
+"x": "3 été dénnitiveméntconetu ~a\"Tétouan le traité, dé paix entre l'Espagne et le Maroc"
+},
+"1860-02-04|Tétouan|": {
+"a": "bpt6k478593g",
+"p": 1,
+"j": "1860-02-05",
+"n": "La Presse",
+"m": "Tétouan",
+"x": "… qu'il est impossible d'entrer en négociations avant d'avoir obtenu vengeance complète en s'emparant de Tétouan etde Tanger. a Donnell a déclaré ( qu'aujourd'hui l'armée marcherait sur Té- c …"
+},
+"1857-03-04|Paris|": {
+"a": "bpt6k477604s",
+"p": 1,
+"j": "1857-03-05",
+"n": "La Presse",
+"m": "Paris",
+"x": "… et Ferruk-Khan, plénipotentiaire du shah de Perse, a été jiécidément signée avant-hier soir à Paris, et les conférences de Neuchâtel isont au moment de se réunir sous des …"
+},
+"1853-11-04|Oltenița|": {
+"a": "bpt6k4436856k",
+"p": 1,
+"j": "1853-11-10",
+"n": "Le Moniteur universel",
+"m": "Olteniza",
+"x": "… le Danube le 2 et le 3, dans la grande Valachie, de Tourtoukai à Olteniza, or.t été attaqués par 9,000 Russes, sous le commandement du général Pauloff"
+},
+"1852-11-11|Westminster|": {
+"a": "bpt6k4436499z",
+"p": 3,
+"j": "1852-11-15",
+"n": "Le Moniteur universel",
+"m": "Westminster",
+"x": "… du revenu ont fut déposer ces livres dans la bibliothèque du nouveau palais de Westminster. (Mor- ning- Âdverhser.) — Hier, les habitants des deux rives de la Tamise …"
+},
+"1846-02-21|Cracovie|": {
+"a": "bpt6k4302305",
+"p": 2,
+"j": "1846-03-04",
+"n": "La Presse",
+"m": "Cracovie",
+"x": "entrées à Cracovie sur l'invitation du sénat de la ville"
+},
+"1841-07-10|Londres|": {
+"a": "bpt6k4285459",
+"p": 1,
+"j": "1841-07-17",
+"n": "La Presse",
+"m": "Londres",
+"x": "Le protocole final a été signé à Londres"
+},
+"1831-08-08|Hasselt|": {
+"a": "bpt6k44261987",
+"p": 10,
+"j": "1831-08-13",
+"n": "Le Moniteur universel",
+"m": "Hassell",
+"x": "les ennemis se replient sur Hassell nu sur Diest"
+},
+"1831-07-11|Tage|": {
+"a": "bpt6k4426180j",
+"p": 1,
+"j": "1831-07-25",
+"n": "Le Moniteur universel",
+"m": "Tage",
+"x": "L’amiral Roussin attend un veut favorable pour entrer duos le Tage"
+},
+"1830-02-03|Londres|": {
+"a": "bpt6k44256532",
+"p": 1,
+"j": "1830-02-08",
+"n": "Le Moniteur universel",
+"m": "Londres",
+"x": "Londres, à Constantinople"
+},
+"1827-07-06|Londres|": {
+"a": "bpt6k44247214",
+"p": 2,
+"j": "1827-07-08",
+"n": "Le Moniteur universel",
+"m": "Londres",
+"x": "Londres , le 4 juillet"
+},
+"1827-06-05|Athènes|": {
+"a": "bpt6k44246901",
+"p": 4,
+"j": "1827-06-07",
+"n": "Le Moniteur universel",
+"m": "Athènes",
+"x": "La citadelle d’Athènes aurait donc été sauvée d'une ruine imminente , ét les communications libres avec te Pirée rétablies"
+},
+"1824-08-29|Samos|": {
+"a": "bpt6k4423699f",
+"p": 1,
+"j": "1824-09-03",
+"n": "Le Moniteur universel",
+"m": "Samos",
+"x": "Du reste, l’attaque de Samos offre, de l’avis de tous ceux qui sont capables d’en juger , beaucoup plus de difficultés encore que l’expédition d’Ipsara"
+},
+"1815-06-18|Wavre|": {
+"a": "bpt6k44203893",
+"p": 6,
+"j": "1815-06-27",
+"n": "Le Moniteur universel",
+"m": "Wavres",
+"x": "… que je m’empresse de rectifier : je n’ai point été tué à l’attaque de Wavres"
+},
+"1814-02-18|Montereau-Fault-Yonne|": {
+"a": "bpt6k4419896g",
+"p": 2,
+"j": "1814-02-20",
+"n": "Le Moniteur universel",
+"m": "Montereau",
+"x": "bergeois était exposition à Montereau , s’y est portée avec les eotfps du duc de Bellune et du général Gérard , fa garde à pied et à cheval"
+},
+"1814-02-14|Montmirail|": {
+"a": "bpt6k4419892t",
+"p": 2,
+"j": "1814-02-16",
+"n": "Le Moniteur universel",
+"m": "Montmirail",
+"x": "… arriva le 11, à dix heures du matin, à une demi-lieue en avant de Montmirail"
+},
+"1814-02-11|Montmirail|": {
+"a": "bpt6k4419892t",
+"p": 2,
+"j": "1814-02-16",
+"n": "Le Moniteur universel",
+"m": "Montmirail",
+"x": "Montmirail, où il était de sa personne le 14 à ‘sept heures du matin"
+},
+"1814-01-29|Brienne-le-Château|": {
+"a": "bpt6k4419879z",
+"p": 2,
+"j": "1814-02-03",
+"n": "Le Moniteur universel",
+"m": "château",
+"x": "L’ennemi a laissé la grande avenue qui mène au château , les mes , les places et les vergers encombrés de ses morts"
+},
+"1813-09-06|Berlin|": {
+"a": "bpt6k44197430",
+"p": 1,
+"j": "1813-09-20",
+"n": "Le Moniteur universel",
+"m": "Berlin",
+"x": "… 12 e , 7* et 4 e corps, s’est porté le 20 août sur Berlin"
+},
+"1810-04-07|Londres|": {
+"a": "bpt6k4418494z",
+"p": 1,
+"j": "1810-04-21",
+"n": "Le Moniteur universel",
+"m": "Londres",
+"x": "Londres, le 9 avril. ( The Courrier. ) SIR FRANCIS BURDETT"
+},
+"1809-04-22|Munich|": {
+"a": "bpt6k4418145f",
+"p": 3,
+"j": "1809-05-06",
+"n": "Le Moniteur universel",
+"m": "Munich",
+"x": "le moment de fausse prospérité dont leur enttée à Munich lés avait éblouis"
+},
+"1809-03-28|Medellín|": {
+"a": "bpt6k4418120m",
+"p": 1,
+"j": "1809-04-11",
+"n": "Le Moniteur universel",
+"m": "Medellin",
+"x": "… général Cucsta les avait placées en bataille sur un plateau situé entre Donbenito et Medellin . et couvert par la Gua- diana"
+},
+"1809-01-16|La Corogne|": {
+"a": "bpt6k4418049r",
+"p": 2,
+"j": "1809-01-30",
+"n": "Le Moniteur universel",
+"m": "Corogne",
+"x": "Notre droite fut appuyée at» point d'intersection de la route de la Corogne à Lugo , et de la Corogne à Santyago"
+},
+"1808-11-23|Tudela|": {
+"a": "bpt6k4417990q",
+"p": 1,
+"j": "1808-12-02",
+"n": "Le Moniteur universel",
+"m": "Tudela",
+"x": "il dispesa alors son attaque du côté de Tudela , et dirigea son armée vers cet endroit"
+},
+"1808-11-10|Gamonal de Riopico|": {
+"a": "bpt6k4417977v",
+"p": 1,
+"j": "1808-11-19",
+"n": "Le Moniteur universel",
+"m": "Gamonal",
+"x": "Ar- livé à Gamonal , il tut accueilli par une décharge de ttenie pièces de canon"
+},
+"1808-05-02|Madrid|": {
+"a": "bpt6k44177864",
+"p": 1,
+"j": "1808-05-11",
+"n": "Le Moniteur universel",
+"m": "Madrid",
+"x": "On lit dans une lettre écrite de Madrid, le 2 niai à sept heures du soir . les détails suivans : « Le peuple de Madrid a toujours …"
+},
+"1807-09-06|Saint-Cloud|": {
+"a": "bpt6k4417540f",
+"p": 2,
+"j": "1807-09-08",
+"n": "Le Moniteur universel",
+"m": "Cloud",
+"x": "Exc. a été introduite au Palais de Saint-Cloud par les maîtres et aides des cérémonies , qui l'ont été chercher à son hôtel avec tiois voitures de la …"
+},
+"1807-08-16|Copenhague|": {
+"a": "bpt6k44175191",
+"p": 1,
+"j": "1807-08-18",
+"n": "Le Moniteur universel",
+"m": "Copenhague",
+"x": "D A N E M A R C K. Copenhague , le 4 ooût"
+},
+"1807-01-30|Stralsund|": {
+"a": "bpt6k4417333m",
+"p": 1,
+"j": "1807-02-13",
+"n": "Le Moniteur universel",
+"m": "Stralsund",
+"x": "Le maréchal Mortier se trouve actuellement à Brands'nagen, près de Stralsund. — Ic prince d’Auersperg première circonférence dans laquelle tout est détruit , qu’on se figure une bordure …"
+},
+"1806-11-07|Lübeck|": {
+"a": "bpt6k44172494",
+"p": 1,
+"j": "1806-11-21",
+"n": "Le Moniteur universel",
+"m": "Lubeck",
+"x": "1 Lubeck , à l'assemblée de la magistrature , le 1 novembre, i8o5. >» ( L. S. ) — Une lettre de Laite uboorg , du 5 novembre, …"
+},
+"1806-10-22|Magdebourg|": {
+"a": "bpt6k44172249",
+"p": 2,
+"j": "1806-10-27",
+"n": "Le Moniteur universel",
+"m": "Magdebourg",
+"x": "Le roi de Prusse tâche de gagner Magdebourg"
+},
+"1805-10-30|Ried|": {
+"a": "bpt6k4416871q",
+"p": 2,
+"j": "1805-11-08",
+"n": "Le Moniteur universel",
+"m": "Ried",
+"x": "Cette arriere- garde a été disséminée sur les hauteurs de Ried"
+},
+"1799-09-25|Zurich|": {
+"a": "bpt6k4414642p",
+"p": 4,
+"j": "1799-09-30",
+"n": "Le Moniteur universel",
+"m": "Zurich",
+"x": "L ennemi est en pleine déroute , et nous sommes maîtres de Zurich. , LIVRES DIVERS"
+},
+"1799-06-02|Zurich|": {
+"a": "bpt6k4414529g",
+"p": 2,
+"j": "1799-06-07",
+"n": "Le Moniteur universel",
+"m": "Zurich",
+"x": "… le 8, derrière la Toess. petite rivière à deux petites lieues en avant de Zurich"
+},
+"1798-06-21|Wexford|": {
+"a": "bpt6k4414191f",
+"p": 1,
+"j": "1798-07-05",
+"n": "Le Moniteur universel",
+"m": "Wexford",
+"x": "… ( il a deux mille cinq cents livres sterling de ren*e. ) commande à Wexford avec la plus"
+},
+"1796-05-10|Lodi|": {
+"a": "bpt6k4413412j",
+"p": 4,
+"j": "1796-05-19",
+"n": "Le Moniteur universel",
+"m": "Lodi",
+"x": "La ville de Lodi a été enlevée"
+},
+"1796-04-21|Mondovi|": {
+"a": "bpt6k4413398q",
+"p": 1,
+"j": "1796-05-05",
+"n": "Le Moniteur universel",
+"m": "Mondovi",
+"x": "o> fluent du Tanaro jufqves fi r les hauteurs de Mondovi"
+},
+"1793-12-03|Angers|": {
+"a": "bpt6k4412521j",
+"p": 4,
+"j": "1793-12-08",
+"n": "Le Moniteur universel",
+"m": "Angers",
+"x": "… Saumnr , le i3 frimait e : si L’ennemi vient de fc porter fur Angers , qu’il attaque fur tons les points"
+},
+"1793-10-17|Cholet|": {
+"a": "bpt6k44124839",
+"p": 3,
+"j": "1793-10-31",
+"n": "Le Moniteur universel",
+"m": "Cholet",
+"x": "Un des fecrétaires fait lecture d’nne let’re de la municipalité nouvtllerucnt Cholet , après ' l’expullion d-s brigands de la Vendée"
+},
+"1793-10-15|Cholet|": {
+"a": "bpt6k44124765",
+"p": 4,
+"j": "1793-10-24",
+"n": "Le Moniteur universel",
+"m": "Cholet",
+"x": "tirent fans doute que la perte de Cholet et de Mortagne devait entraîner leur dcfLruction totale , et qu’ils «'avaient de rclfoorces qu’en vous reprenant ccs deux poftes …"
+},
+"1793-03-19|Chantonnay|": {
+"a": "bpt6k4412263v",
+"p": 4,
+"j": "1793-03-24",
+"n": "Le Moniteur universel",
+"m": "Chantonay",
+"x": "… 1 cm de nouvelles lorcts , qui fc p ilernu dans le (liütict de Chantonay, vlurs 01 le Crut >!t état d’aller au - deva it dpont G …"
+},
+"1792-11-06|Mons|": {
+"a": "bpt6k4412131j",
+"p": 1,
+"j": "1792-11-11",
+"n": "Le Moniteur universel",
+"m": "Mons",
+"x": "A Mons , le 7 novembre , l'an premier de U République"
+},
+"1789-07-14|Bastille|": {
+"a": "bpt6k44109716",
+"p": 2,
+"j": "1789-07-23",
+"n": "Le Moniteur universel",
+"m": "bastille",
+"x": "marche des -Gardes-Françaises , occupés depuis une heure des moyens d’attaquer la bastille avec sucres"
+},
+"1946-09-05|Paris|": {
+"a": "bpt6k4120415d",
+"p": 2,
+"j": "1946-09-07",
+"n": "La Croix",
+"m": "Paris",
+"x": "… erreur d’affirmer qu’à la Conférence de Paris il n’y a rien à …"
+},
+"1947-03-29|Madagascar|": {
+"a": "bd6t564221p",
+"p": 1,
+"j": "1947-04-03",
+"n": "Le Figaro",
+"m": "MADAGASCAR",
+"x": "MADAGASCAR ET L’ALGERIE M. Marius Moutet, ministre de la France d’outre-mer, a …"
+},
+"1948-03-17|Bruxelles|": {
+"a": "bd6t564362j",
+"p": 1,
+"j": "1948-03-18",
+"n": "Le Figaro",
+"m": "Bruxelles",
+"x": "… viennent de signer le pacte de Bruxelles et à celles qui recherchent …"
+},
+"1948-05-19|Jérusalem|": {
+"a": "bd6t5644159",
+"p": 1,
+"j": "1948-05-20",
+"n": "Le Figaro",
+"m": "Jérusalem",
+"x": "… Naief, s'est lancée à l’assaut de Jérusalem peu avant midi. lyC mont …"
+},
+"1948-06-04|Londres|": {
+"a": "bpt6k4120939j",
+"p": 1,
+"j": "1948-06-08",
+"n": "La Croix",
+"m": "Londres",
+"x": "de Londres relatifs à ,1’Allemagne, a été publié simultanément, lundi, à Washington, …"
+},
+"1948-06-24|Berlin|": {
+"a": "bd6t564447x",
+"p": 1,
+"j": "1948-06-26",
+"n": "Le Figaro",
+"m": "BERLIN",
+"x": "… LE BLOCUS SOVIETIQUE SE RESSERRE A BERLIN (Lire nos"
+},
+"1948-06-26|Berlin|": {
+"a": "bd6t5644488",
+"p": 3,
+"j": "1948-06-27",
+"n": "Le Figaro",
+"m": "Berlin",
+"x": "Un blocus prolongé de Berlin entraînerait, fait-on remarquer, pour la Russie elle-même …"
+},
+"1948-10-19|Suncheon|": {
+"a": "bpt6k41210568",
+"p": 2,
+"j": "1948-10-21",
+"n": "La Croix",
+"m": "Sunchon",
+"x": "… auraient occupé le nœud ferroviaire de Sunchon et la ville de Kuyye, …"
+},
+"1950-01-18|Hô Chi Minh|": {
+"a": "bd6t5695869",
+"p": 8,
+"j": "1950-01-20",
+"n": "Le Figaro",
+"m": "Minh",
+"x": "… gouvernement de Pékin reconnaît Ho Chi Minh... domadaire, J \" 0r le …"
+},
+"1950-03-12|Bruxelles|": {
+"a": "bd6t569630z",
+"p": 1,
+"j": "1950-03-13",
+"n": "Le Figaro",
+"m": "Bruxelles",
+"x": "… 50 O/O (De notre correspondant particulier) Bruxelles, 12 mars"
+},
+"1950-04-16|Castres|": {
+"a": "bd6t569660w",
+"p": 1,
+"j": "1950-04-17",
+"n": "Le Figaro",
+"m": "CASTRES",
+"x": "A TOULOUSE, EN RUGBY CASTRES bat le RACING 118 en finale du …"
+},
+"1950-06-27|Séoul|": {
+"a": "bd6t5691506",
+"p": 1,
+"j": "1950-06-28",
+"n": "Le Figaro",
+"m": "Séoul",
+"x": "séparant Séoul et la Corée du Sud (en noir) des principales bases …"
+},
+"1950-07-31|Bruxelles|": {
+"a": "bd6t5691804",
+"p": 3,
+"j": "1950-08-02",
+"n": "Le Figaro",
+"m": "Bruxelles",
+"x": "Le prince Baudouin Bruxelles, 1 er août. — Le prince Baudouin, qui …"
+},
+"1951-07-10|Kaesong|": {
+"a": "bd6t568011s",
+"p": 1,
+"j": "1951-07-11",
+"n": "Le Figaro",
+"m": "Kaesong",
+"x": "… -qui participe à la conférence de Kaesong est rentrée ce soir en …"
+},
+"1951-09-01|San Francisco|": {
+"a": "bd6t568056r",
+"p": 1,
+"j": "1951-09-03",
+"n": "Le Figaro",
+"m": "FRANCISCO",
+"x": "… LE JAPON LA CONFÉRENCE DE SAN FRANCISCO s’ouvrira demain soir Un pacte …"
+},
+"1951-09-08|San Francisco|": {
+"a": "bd6t568062p",
+"p": 1,
+"j": "1951-09-10",
+"n": "Le Figaro",
+"m": "Francisco",
+"x": "… notre envoyé spécial Raymond ARON.) L San-Francisco, 9 septembre"
+},
+"1951-10-14|San Salvador|": {
+"a": "bd6t568539j",
+"p": 3,
+"j": "1951-10-16",
+"n": "Le Figaro",
+"m": "SALVADOR",
+"x": "SAN-SALVADOR"
+},
+"1951-11-14|Hoa Binh|": {
+"a": "bd6t568566f",
+"p": 1,
+"j": "1951-11-15",
+"n": "Le Figaro",
+"m": "BINH",
+"x": "Nouvelle offensive victorieuse au Tonkin HOA-BINH A ÉTÉ PRIS HIER par les …"
+},
+"1953-02-27|Londres|": {
+"a": "bd6t572912c",
+"p": 3,
+"j": "1953-02-28",
+"n": "Le Figaro",
+"m": "Londres",
+"x": "… de l’O. N. U. Signature à Londres de raccord sur les dettes …"
+},
+"1953-02-28|Ankara|": {
+"a": "bd6t572913q",
+"p": 3,
+"j": "1953-03-02",
+"n": "Le Figaro",
+"m": "Ankara",
+"x": "Ankara LE PACTE BALKANIQUE EST LE PREMIER PAS vers une véritable alliance …"
+},
+"1953-06-16|République démocratique allemande|": {
+"a": "bd6t571990x",
+"p": 6,
+"j": "1953-06-19",
+"n": "Le Figaro",
+"m": "démocratiques",
+"x": "… parmi la classe ouvrière, les autorités démocratiques ont l’intention de parler et …"
+},
+"1954-10-05|Londres|": {
+"a": "bd6t573092m",
+"p": 3,
+"j": "1954-10-07",
+"n": "Le Figaro",
+"m": "Londres",
+"x": "… se prononcer sur les accords de Londres » Bruxelles, 6 octobre (Reuter).— …"
+},
+"1954-10-23|Paris|": {
+"a": "bd6t573107t",
+"p": 3,
+"j": "1954-10-25",
+"n": "Le Figaro",
+"m": "Paris",
+"x": "… des accords de Londres et de Paris"
+},
+"1955-02-23|Bangkok|": {
+"a": "bd6t573083n",
+"p": 3,
+"j": "1955-02-24",
+"n": "Le Figaro",
+"m": "Bangkok",
+"x": "… où sir Anthony Eden entame à Bangkok avec M. Dulles une série …"
+},
+"1955-02-24|Bagdad|": {
+"a": "bd6t5730840",
+"p": 3,
+"j": "1955-02-25",
+"n": "Le Figaro",
+"m": "Bagdad",
+"x": "… pacte turco-irakien signé hier soir à Bagdad Le gouvernement Dritannique en approuve …"
+},
+"1955-05-05|Bonn|": {
+"a": "bd6t5711854",
+"p": 1,
+"j": "1955-05-06",
+"n": "Le Figaro",
+"m": "Bonn",
+"x": "… ratification (De notre envoyé spécial permanent.) Bonn, 5 mai. —* Depuis midi, …"
+},
+"1917-06-30|Saint-Nazaire|": {
+"a": "bpt6k788240j",
+"p": 1,
+"j": "1917-07-03",
+"n": "L'Intransigeant",
+"m": "Nazaire",
+"x": "Aciéries de la Marine, 2.2S0.Chantiers de Saint-Nazaire, 1.847 Compteurs à Gaz"
+},
+"1935-04-15|Washington|": {
+"a": "bpt6k4610568t",
+"p": 4,
+"j": "1935-04-16",
+"n": "Excelsior",
+"m": "Washington",
+"x": "Washington, The Fountain (Ann Harding) LA PROTECTION DES MONUMENTS ET DES ŒUVRES D'ART EN TEMPS DE GUERRE Signature du pacte Roerich à Washington"
+},
+"1941-06-22|Biélorussie|": {
+"a": "bpt6k768094p",
+"p": 2,
+"j": "1941-06-27",
+"n": "L'Action française",
+"m": "Minsk",
+"x": "Enfin, un quatrième groupe attaque en direction de Minsk, à partir de Brest-Litovsk et ayant déjà passé le Boug, s'est emparé de la partie soviétique de cette ville …"
+},
+"1943-09-26|Leros|": {
+"a": "bpt6k768793g",
+"p": 2,
+"j": "1943-09-30",
+"n": "L'Action française",
+"m": "Leros",
+"x": "… . * Dans le Dodécanèse \"Les troupes britanniques ont pris pied dans l'Ile de .Leros, une des lies italiennes les plus, septentrionales du Dodécanèse. ces détachements ont es- …"
+},
+"1944-01-31|Kwajalein|": {
+"a": "bpt6k7688979",
+"p": 1,
+"j": "1944-02-04",
+"n": "L'Action française",
+"m": "Kwajalein",
+"x": "… multiples tèus d& pont dans certaines lies de l'archipel, notamment k Roi et h Kwajalein"
+},
+"1870-08-04|Wissembourg|": {
+"a": "bpt6k7533118d",
+"p": 1,
+"j": "1870-08-07",
+"n": "Le Rappel",
+"m": "Wissembourg",
+"x": "légère ont été attaqués à Wissembourg par des forcer très considérables massées dans les bois qui bordent la Lauter"
+},
+"1870-12-08|Beaugency|": {
+"a": "bpt6k7533217b",
+"p": 1,
+"j": "1870-12-12",
+"n": "Le Rappel",
+"m": "Beaugency",
+"x": "… Coulmiers, Von der Thann a rencontré l'armée française, qui avait passé la Loire à Beaugency, et comme, vu le terrain accidenté et couvert de vignobles, ainsi que l'infériorité …"
+},
+"1874-07-25|Abárzuza-Abartzuza|": {
+"a": "bpt6k75570643",
+"p": 2,
+"j": "1874-07-26",
+"n": "Le XIXe siècle",
+"m": "Abarzuza",
+"x": "Les carlistes navarrais n'avaient fusillé à Abarzuza que vingtdeux soldats républicains, et voici que les carlistes catalans en fusillent du premier coup 160 àOlot"
+},
+"1885-03-26|Saskatchewan|": {
+"a": "bpt6k776428q",
+"p": 1,
+"j": "1885-03-30",
+"n": "L'Intransigeant",
+"m": "métis",
+"x": "… lieu près du tort de Cai’l- ton entre la police à cheval et les métis commandés par Riel"
+}
 }

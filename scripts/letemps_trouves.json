@@ -1,1 +1,1544 @@
-{}
+{
+"1946-09-05|Paris|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1946_09_07/10/article/7421379/Paris%20gasperi%20gruber",
+"n": "Le Journal de Genève",
+"j": "1946-09-07",
+"p": 10
+},
+"1948-05-19|Jérusalem|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1948_05_21/10/article/7606802/J%C3%A9rusalem%20legion%20arabe",
+"n": "Le Journal de Genève",
+"j": "1948-05-21",
+"p": 10
+},
+"1948-06-04|Londres|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1948_06_08/1/article/3021530/Londres%20publication%20assemblee",
+"n": "La Gazette de Lausanne",
+"j": "1948-06-08",
+"p": 1
+},
+"1948-06-24|Berlin|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1948_06_28/8/article/7618796/Berlin%20debut%20sovietiques",
+"n": "Le Journal de Genève",
+"j": "1948-06-28",
+"p": 8
+},
+"1948-06-26|Berlin|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1948_06_29/6/article/3034326/Berlin%20aerien%20debut",
+"n": "La Gazette de Lausanne",
+"j": "1948-06-29",
+"p": 6
+},
+"1950-01-18|Hô Chi Minh|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1950_01_21/14/article/1871870/H%C3%B4%20Chi%20Minh%20populaire%20chine",
+"n": "La Gazette de Lausanne",
+"j": "1950-01-21",
+"p": 14
+},
+"1950-02-14|Moscou|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1950_02_16/1/article/1883515/Moscou%20sino%20sovietique",
+"n": "La Gazette de Lausanne",
+"j": "1950-02-16",
+"p": 1
+},
+"1950-03-12|Bruxelles|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1950_03_15/1/article/6755008/Bruxelles%20consultation%20populaire",
+"n": "Le Journal de Genève",
+"j": "1950-03-15",
+"p": 1
+},
+"1950-04-16|Castres|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1950_04_19/5/article/1913456/Castres%20championnat%20rugby",
+"n": "La Gazette de Lausanne",
+"j": "1950-04-19",
+"p": 5
+},
+"1950-04-24|Jérusalem|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1950_04_28/1/article/1917870/J%C3%A9rusalem%20jordanie",
+"n": "La Gazette de Lausanne",
+"j": "1950-04-28",
+"p": 1
+},
+"1950-07-31|Bruxelles|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1950_08_01/4/article/1966737/Bruxelles%20devant%20leopold",
+"n": "La Gazette de Lausanne",
+"j": "1950-08-01",
+"p": 4
+},
+"1951-09-01|San Francisco|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1951_09_05/1/article/6933301/San%20Francisco%20australie%20zelande",
+"n": "Le Journal de Genève",
+"j": "1951-09-05",
+"p": 1
+},
+"1951-09-08|San Francisco|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1951_09_10/1/article/6934545/San%20Francisco%20securite%20japon",
+"n": "Le Journal de Genève",
+"j": "1951-09-10",
+"p": 1
+},
+"1952-02-18|Paris|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1952_02_19/6/article/2164675/Paris%20organisation%20atlantique",
+"n": "La Gazette de Lausanne",
+"j": "1952-02-19",
+"p": 6
+},
+"1952-04-28|San Francisco War Memorial Opera House|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1952_04_29/6/article/2188956/San%20Francisco%20War%20Memorial%20Opera%20House%20japon%20charte",
+"n": "La Gazette de Lausanne",
+"j": "1952-04-29",
+"p": 6
+},
+"1954-08-15|Paraguay|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1954_08_16/8/article/7305260/Paraguay%20alfredo%20stroessner",
+"n": "Le Journal de Genève",
+"j": "1954-08-16",
+"p": 8
+},
+"1954-10-05|Londres|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1954_10_06/1/article/7322686/Londres%20protocole%20yougoslavie",
+"n": "Le Journal de Genève",
+"j": "1954-10-06",
+"p": 1
+},
+"1954-10-23|Paris|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1954_10_25/1/article/7329206/Paris%20accords%20neuf",
+"n": "Le Journal de Genève",
+"j": "1954-10-25",
+"p": 1
+},
+"1954-12-30|Paris|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1955_01_03/1/article/2582927/Paris%20organisation%20atlantique",
+"n": "La Gazette de Lausanne",
+"j": "1955-01-03",
+"p": 1
+},
+"1955-02-23|Bangkok|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1955_02_24/1/article/2604495/Bangkok%20organisation%20asie",
+"n": "La Gazette de Lausanne",
+"j": "1955-02-24",
+"p": 1
+},
+"1955-02-24|Bagdad|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1955_02_25/10/article/7372064/Bagdad%20irak%20turquie",
+"n": "Le Journal de Genève",
+"j": "1955-02-25",
+"p": 10
+},
+"1957-09-24|Little Rock|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1957_09_25/1/article/3018942/Little%20Rock%20arkansas%20eisenhower",
+"n": "La Gazette de Lausanne",
+"j": "1957-09-25",
+"p": 1
+},
+"1958-01-25|Bruxelles|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1958_01_29/1/article/7754691/Bruxelles%20communaute%20economique",
+"n": "Le Journal de Genève",
+"j": "1958-01-29",
+"p": 1
+},
+"1960-01-19|Washington|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1960_01_21/6/article/2012813/Washington%20cooperation%20mutuelle",
+"n": "La Gazette de Lausanne",
+"j": "1960-01-21",
+"p": 6
+},
+"1960-05-07|Moscou|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1960_05_11/14/article/6804371/Moscou%20francis%20gary",
+"n": "Le Journal de Genève",
+"j": "1960-05-11",
+"p": 14
+},
+"1960-05-11|Saint-Nazaire|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1960_05_14/1/article/6806054/Saint-Nazaire%20loire%20mise",
+"n": "Le Journal de Genève",
+"j": "1960-05-14",
+"p": 1
+},
+"1960-05-14|Paris|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1960_05_18/1/article/2074461/Paris%20david%20eisenhower",
+"n": "La Gazette de Lausanne",
+"j": "1960-05-18",
+"p": 1
+},
+"1960-06-20|New York|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1960_06_22/11/article/6826951/New%20York%20floyd%20patterson",
+"n": "Le Journal de Genève",
+"j": "1960-06-22",
+"p": 11
+},
+"1960-06-25|Melun|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1960_06_28/10/article/6829975/Melun%20entretiens%20debre",
+"n": "Le Journal de Genève",
+"j": "1960-06-28",
+"p": 10
+},
+"1960-07-27|Chicago|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1960_07_29/1/article/2112012/Chicago%20richard%20nixon",
+"n": "La Gazette de Lausanne",
+"j": "1960-07-29",
+"p": 1
+},
+"1960-09-18|New York|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1960_09_22/1/article/2139269/New%20York%20fidel%20castro",
+"n": "La Gazette de Lausanne",
+"j": "1960-09-22",
+"p": 1
+},
+"1960-09-21|Caire|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1960_09_24/13/article/6875031/Caire%20unie%20assemblee",
+"n": "Le Journal de Genève",
+"j": "1960-09-24",
+"p": 13
+},
+"1960-11-10|Moscou|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1960_11_14/1/article/2165897/Moscou%20mondiales%20partis",
+"n": "La Gazette de Lausanne",
+"j": "1960-11-14",
+"p": 1
+},
+"1960-12-11|Alger|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1960_12_13/1/article/2182901/Alger%20manifestation%20manifestations",
+"n": "La Gazette de Lausanne",
+"j": "1960-12-13",
+"p": 1
+},
+"1961-01-22|Santa Maria|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1961_01_24/8/article/2204659/Santa%20Maria%20henrique%20galvao",
+"n": "La Gazette de Lausanne",
+"j": "1961-01-24",
+"p": 8
+},
+"1963-05-24|Addis-Abeba|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1963_05_25/3/article/7417318/Addis-Abeba%20nkrumah",
+"n": "Le Journal de Genève",
+"j": "1963-05-25",
+"p": 3
+},
+"1963-06-11|Saigon|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1963_06_15/1/article/2658463/Saigon%20thich%20quang",
+"n": "La Gazette de Lausanne",
+"j": "1963-06-15",
+"p": 1
+},
+"1963-07-29|Moscou|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1963_08_01/1/article/2683723/Moscou%20interdiction%20partielle",
+"n": "La Gazette de Lausanne",
+"j": "1963-08-01",
+"p": 1
+},
+"1963-07-31|Moscou|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1963_08_01/1/article/2683723/Moscou%20interdiction%20partielle",
+"n": "La Gazette de Lausanne",
+"j": "1963-08-01",
+"p": 1
+},
+"1963-08-05|Moscou|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1963_08_08/1/article/2687350/Moscou%20interdiction%20partielle",
+"n": "La Gazette de Lausanne",
+"j": "1963-08-08",
+"p": 1
+},
+"1965-08-07|Kuala Lumpur|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1965_08_10/1/article/3089990/Kuala%20Lumpur%20independance%20singapour",
+"n": "La Gazette de Lausanne",
+"j": "1965-08-10",
+"p": 1
+},
+"1966-03-07|Paris|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1966_03_08/2/article/3201503/Paris%20roland%20petit",
+"n": "La Gazette de Lausanne",
+"j": "1966-03-08",
+"p": 2
+},
+"1966-03-08|Dublin|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1966_03_09/5/article/7947017/Dublin%20colonne%20nelson",
+"n": "Le Journal de Genève",
+"j": "1966-03-09",
+"p": 5
+},
+"1966-06-06|Bruxelles|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1966_06_10/1/article/3242350/Bruxelles%20organisation%20atlantique",
+"n": "La Gazette de Lausanne",
+"j": "1966-06-10",
+"p": 1
+},
+"1966-06-30|Léopoldville|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1966_07_01/20/article/7970757/L%C3%A9opoldville%20kinshasa",
+"n": "Le Journal de Genève",
+"j": "1966-07-01",
+"p": 20
+},
+"1966-08-25|Djibouti|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1966_08_27/3/article/7980624/Djibouti%20gaulle%20debut",
+"n": "Le Journal de Genève",
+"j": "1966-08-27",
+"p": 3
+},
+"1966-11-18|Paris|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1966_11_19/28/article/7998285/Paris%20andre%20malraux",
+"n": "Le Journal de Genève",
+"j": "1966-11-19",
+"p": 28
+},
+"1966-12-27|Pékin|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1966_12_29/1/article/3310097/P%C3%A9kin%20garde%20rouge",
+"n": "La Gazette de Lausanne",
+"j": "1966-12-29",
+"p": 1
+},
+"1968-07-01|Washington|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1968_07_02/1/article/3391760/Washington%20proliferation%20armes",
+"n": "La Gazette de Lausanne",
+"j": "1968-07-02",
+"p": 1
+},
+"1969-07-05|Nairobi|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1969_07_09/12/article/8188772/Nairobi%20mboya",
+"n": "Le Journal de Genève",
+"j": "1969-07-09",
+"p": 12
+},
+"1969-08-12|Derry|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1969_08_14/5/article/8197044/Derry%20bogside%20ulster",
+"n": "Le Journal de Genève",
+"j": "1969-08-14",
+"p": 5
+},
+"1970-08-12|Moscou|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1970_08_13/1/article/3568812/Moscou%20willy%20brandt",
+"n": "La Gazette de Lausanne",
+"j": "1970-08-13",
+"p": 1
+},
+"1972-02-02|Paris|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1972_02_05/18/article/3779522/Paris%20musee%20arts",
+"n": "La Gazette de Lausanne",
+"j": "1972-02-05",
+"p": 18
+},
+"1972-03-25|Salvador|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1972_03_27/12/article/3796478/Salvador%20napoleon%20duarte",
+"n": "La Gazette de Lausanne",
+"j": "1972-03-27",
+"p": 12
+},
+"1972-04-10|Washington|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1972_04_11/11/article/3800651/Washington%20armes%20biologiques",
+"n": "La Gazette de Lausanne",
+"j": "1972-04-11",
+"p": 11
+},
+"1975-03-06|Alger|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1975_03_08/1/article/8172058/Alger%20accords%20irak",
+"n": "Le Journal de Genève",
+"j": "1975-03-08",
+"p": 1
+},
+"1975-04-30|Hô Chi Minh-Ville|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1975_05_01/1/article/8186117/H%C3%B4%20Chi%20Minh-Ville%20chute%20saigon",
+"n": "Le Journal de Genève",
+"j": "1975-05-01",
+"p": 1
+},
+"1975-11-14|Madrid|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1975_11_15/10/article/8234197/Madrid%20accords%20espagne",
+"n": "Le Journal de Genève",
+"j": "1975-11-15",
+"p": 10
+},
+"1976-05-03|Besançon|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1976_05_04/5/article/8255086/Besan%C3%A7on%20liquidation%20judiciaire",
+"n": "Le Journal de Genève",
+"j": "1976-05-04",
+"p": 5
+},
+"1976-05-11|Bruxelles|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1976_05_13/5/article/8256360/Bruxelles%20economique%20europeenne",
+"n": "Le Journal de Genève",
+"j": "1976-05-13",
+"p": 5
+},
+"1976-05-13|Cannes|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1976_05_15/3/article/4486782/Cannes%20festival%20ouverture",
+"n": "La Gazette de Lausanne",
+"j": "1976-05-15",
+"p": 3
+},
+"1976-05-28|Cannes|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1976_05_29/2/article/8258472/Cannes%20palme%20taxi",
+"n": "Le Journal de Genève",
+"j": "1976-05-29",
+"p": 2
+},
+"1976-06-16|Soweto|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1976_06_19/1/article/8261069/Soweto%20emeutes%20afrique",
+"n": "Le Journal de Genève",
+"j": "1976-06-19",
+"p": 1
+},
+"1976-07-17|Montréal|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1976_07_21/1/article/8264918/Montr%C3%A9al%20jeux%20olympiques",
+"n": "Le Journal de Genève",
+"j": "1976-07-21",
+"p": 1
+},
+"1976-11-15|Québec|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1976_11_18/3/article/8280443/Qu%C3%A9bec%20election%20generale",
+"n": "Le Journal de Genève",
+"j": "1976-11-18",
+"p": 3
+},
+"1976-12-18|Zurich|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1976_12_20/14/article/8284965/Zurich%20vladimir%20boukovsky",
+"n": "Le Journal de Genève",
+"j": "1976-12-20",
+"p": 14
+},
+"1978-09-17|Camp David|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1978_09_20/14/article/4631626/Camp%20David%20accords%20anouar",
+"n": "La Gazette de Lausanne",
+"j": "1978-09-20",
+"p": 14
+},
+"1979-05-31|Paris|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1979_06_01/15/article/8402568/Paris%20centre%20georges",
+"n": "Le Journal de Genève",
+"j": "1979-06-01",
+"p": 15
+},
+"1980-04-30|Amsterdam-Centrum|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1980_05_01/3/article/8466406/Amsterdam-Centrum%20couronnement%20beatrix",
+"n": "Le Journal de Genève",
+"j": "1980-05-01",
+"p": 3
+},
+"1980-12-08|New York|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1980_12_10/3/article/8539526/New%20York%20devant%20john",
+"n": "Le Journal de Genève",
+"j": "1980-12-10",
+"p": 3
+},
+"1983-11-08|Liège|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1983_11_09/20/article/4124586/Li%C3%A8ge%20tremblement%20belgique",
+"n": "La Gazette de Lausanne",
+"j": "1983-11-09",
+"p": 20
+},
+"1984-03-16|Komatipoort|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1984_03_17/12/article/4178347/Komatipoort%20nkomati%20afrique",
+"n": "La Gazette de Lausanne",
+"j": "1984-03-17",
+"p": 12
+},
+"1984-07-31|Los Angeles|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1984_08_01/12/article/8951208/Los%20Angeles%20jeux%20olympiques",
+"n": "Le Journal de Genève",
+"j": "1984-08-01",
+"p": 12
+},
+"1985-06-14|Schengen|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1985_06_15/15/article/4369933/Schengen%20communaute%20benelux",
+"n": "La Gazette de Lausanne",
+"j": "1985-06-15",
+"p": 15
+},
+"1987-05-06|Paris|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1987_05_07/30/article/9276710/Paris%20journal%20depot",
+"n": "Le Journal de Genève",
+"j": "1987-05-07",
+"p": 30
+},
+"1987-05-11|Berlin|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1987_05_12/36/article/4792298/Berlin%20francois%20mitterrand",
+"n": "La Gazette de Lausanne",
+"j": "1987-05-12",
+"p": 36
+},
+"1987-05-17|Turin|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1987_05_18/11/article/9280196/Turin%20michel%20platini",
+"n": "Le Journal de Genève",
+"j": "1987-05-18",
+"p": 11
+},
+"1987-05-19|Cannes|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1987_05_20/1/article/9280724/Cannes%20festival%20maurice",
+"n": "Le Journal de Genève",
+"j": "1987-05-20",
+"p": 1
+},
+"1987-05-24|Ottawa|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1987_05_26/3/article/9282906/Ottawa%20mitterrand%20canada",
+"n": "Le Journal de Genève",
+"j": "1987-05-26",
+"p": 3
+},
+"1987-06-12|Berlin|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1987_06_13/1/article/9288222/Berlin%20ronald%20reagan",
+"n": "Le Journal de Genève",
+"j": "1987-06-13",
+"p": 1
+},
+"1987-09-16|Montréal|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1987_09_17/34/article/9315718/Montr%C3%A9al%20protocole%20vienne",
+"n": "Le Journal de Genève",
+"j": "1987-09-17",
+"p": 34
+},
+"1988-06-13|Luxembourg|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1988_06_17/11/article/9402308/Luxembourg%20communaute%20economique",
+"n": "Le Journal de Genève",
+"j": "1988-06-17",
+"p": 11
+},
+"1988-07-18|Téhéran|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1988_07_19/24/article/9413064/T%C3%A9h%C3%A9ran%20resolution%20conseil",
+"n": "Le Journal de Genève",
+"j": "1988-07-19",
+"p": 24
+},
+"1988-09-17|Séoul|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1988_09_20/17/article/4905126/S%C3%A9oul%20jeux%20olympiques",
+"n": "La Gazette de Lausanne",
+"j": "1988-09-20",
+"p": 17
+},
+"1989-11-09|Berlin-Est|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1989_11_11/3/article/9569031/Berlin-Est%20chute%20berlinois",
+"n": "Le Journal de Genève",
+"j": "1989-11-11",
+"p": 3
+},
+"1990-08-05|Monrovia|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1990_08_09/26/article/8507764/Monrovia%20debarquement%20liberia",
+"n": "Le Journal de Genève",
+"j": "1990-08-09",
+"p": 26
+},
+"1990-08-06|Bagdad|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1990_08_10/2/article/8507998/Bagdad%20british%20airways",
+"n": "Le Journal de Genève",
+"j": "1990-08-10",
+"p": 2
+},
+"1990-11-19|Paris|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1990_11_20/3/article/8544595/Paris%20armees%20conventionnelles",
+"n": "Le Journal de Genève",
+"j": "1990-11-20",
+"p": 3
+},
+"1990-12-22|Paris|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1990_12_24/19/article/8557420/Paris%20marie%20claude",
+"n": "Le Journal de Genève",
+"j": "1990-12-24",
+"p": 19
+},
+"1991-01-11|Vilnius|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1991_01_14/1/article/8562366/Vilnius%20evenements%20estonie",
+"n": "Le Journal de Genève",
+"j": "1991-01-14",
+"p": 1
+},
+"1991-07-31|Moscou|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1991_08_02/1/article/8637347/Moscou%20traites%20start",
+"n": "Le Journal de Genève",
+"j": "1991-08-02",
+"p": 1
+},
+"1991-10-04|Madrid|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1991_10_05/5/article/8663091/Madrid%20protocole%20antarctique",
+"n": "Le Journal de Genève",
+"j": "1991-10-05",
+"p": 5
+},
+"1992-03-24|Helsinki|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1992_03_27/23/article/8737814/Helsinki%20ciel%20ouvert",
+"n": "Le Journal de Genève",
+"j": "1992-03-27",
+"p": 23
+},
+"1992-05-23|Lisbonne|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1992_05_25/5/article/8764636/Lisbonne%20protocole%20bielorussie",
+"n": "Le Journal de Genève",
+"j": "1992-05-25",
+"p": 5
+},
+"1993-10-03|Mogadiscio|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1993_10_04/4/article/8934203/Mogadiscio%20americains%20rangers",
+"n": "Le Journal de Genève",
+"j": "1993-10-04",
+"p": 4
+},
+"1995-06-16|Salt Lake City|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1995_06_17/1/article/9193091/Salt%20Lake%20City%20jeux%20olympiques",
+"n": "Le Journal de Genève",
+"j": "1995-06-17",
+"p": 1
+},
+"1995-12-02|Cotonou|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1995_12_05/5/article/9268429/Cotonou%20appel%20jacques",
+"n": "Le Journal de Genève",
+"j": "1995-12-05",
+"p": 5
+},
+"1995-12-14|Bangkok|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1995_12_16/8/article/9275874/Bangkok%20asean",
+"n": "Le Journal de Genève",
+"j": "1995-12-16",
+"p": 8
+},
+"1997-05-31|Kiev|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1997_06_01/5/article/9543529/Kiev%20ukrainien%20ukraine",
+"n": "Le Journal de Genève",
+"j": "1997-06-01",
+"p": 5
+},
+"1997-12-03|Ottawa|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1997_12_05/4/article/9607369/Ottawa%20interdiction%20mines",
+"n": "Le Journal de Genève",
+"j": "1997-12-05",
+"p": 4
+},
+"1939-05-24|Londres|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1939_05_27/1/article/3074012/Londres%20paris%20pologne",
+"n": "La Gazette de Lausanne",
+"j": "1939-05-27",
+"p": 1
+},
+"1939-09-01|Voïvodie de Pomeranie|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1939_09_03/8/article/6590454/Vo%C3%AFvodie%20de%20Pomeranie%20baie%20dantzig",
+"n": "Le Journal de Genève",
+"j": "1939-09-03",
+"p": 8
+},
+"1939-09-28|Moscou|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1939_09_30/2/article/6595409/Moscou%20assistance%20mutuelle",
+"n": "Le Journal de Genève",
+"j": "1939-09-30",
+"p": 2
+},
+"1939-12-13|Rio de la Plata|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1939_12_15/6/article/3146719/Rio%20de%20la%20Plata%20argentine%20uruguay",
+"n": "La Gazette de Lausanne",
+"j": "1939-12-15",
+"p": 6
+},
+"1940-02-11|Moscou|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1940_02_15/1/article/1875250/Moscou%20commercial%20germano",
+"n": "La Gazette de Lausanne",
+"j": "1940-02-15",
+"p": 1
+},
+"1940-05-21|Arras|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1940_05_25/1/article/1904045/Arras%20wehrmacht%20allies",
+"n": "La Gazette de Lausanne",
+"j": "1940-05-25",
+"p": 1
+},
+"1940-07-09|Calabre|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1940_07_12/1/article/1918689/Calabre%20stilo",
+"n": "La Gazette de Lausanne",
+"j": "1940-07-12",
+"p": 1
+},
+"1940-09-07|Craiova|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1940_09_10/4/article/1938514/Craiova%20accords%20bulgares",
+"n": "La Gazette de Lausanne",
+"j": "1940-09-10",
+"p": 4
+},
+"1940-11-02|Épire|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1940_11_06/1/article/1957099/%C3%89pire%20kalamas%20grece",
+"n": "La Gazette de Lausanne",
+"j": "1940-11-06",
+"p": 1
+},
+"1941-04-10|Tobrouk|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1941_04_12/4/article/1994819/Tobrouk%20allies%20libye",
+"n": "La Gazette de Lausanne",
+"j": "1941-04-12",
+"p": 4
+},
+"1941-08-08|Odesa|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1941_08_10/2/article/6883408/Odesa%20odessa",
+"n": "Le Journal de Genève",
+"j": "1941-08-10",
+"p": 2
+},
+"1941-12-07|Pearl Harbor|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1941_12_10/2/article/6917371/Pearl%20Harbor%20attaque%20oahu",
+"n": "Le Journal de Genève",
+"j": "1941-12-10",
+"p": 2
+},
+"1941-12-08|Wake|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1941_12_10/1/article/2067308/Wake%20atoll%20pearl",
+"n": "La Gazette de Lausanne",
+"j": "1941-12-10",
+"p": 1
+},
+"1942-02-15|Palembang|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1942_02_16/4/article/2091196/Palembang%20yamashita%20singapour",
+"n": "La Gazette de Lausanne",
+"j": "1942-02-16",
+"p": 4
+},
+"1942-02-23|Birmanie|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1942_02_25/8/article/6941060/Birmanie%20pont%20sittang",
+"n": "Le Journal de Genève",
+"j": "1942-02-25",
+"p": 8
+},
+"1942-05-26|Bir Hakeim|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1942_05_29/6/article/2126990/Bir%20Hakeim%20libye%20tobrouk",
+"n": "La Gazette de Lausanne",
+"j": "1942-05-29",
+"p": 6
+},
+"1942-06-29|Marsa Matruh|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1942_07_01/1/article/2140471/Marsa%20Matruh%20matrouh%20desert",
+"n": "La Gazette de Lausanne",
+"j": "1942-07-01",
+"p": 1
+},
+"1942-07-21|Port Moresby|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1942_07_25/8/article/6989932/Port%20Moresby%20guinee%20japonais",
+"n": "Le Journal de Genève",
+"j": "1942-07-25",
+"p": 8
+},
+"1942-10-23|Guadalcanal|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1942_10_24/4/article/2179395/Guadalcanal%20henderson%20field",
+"n": "La Gazette de Lausanne",
+"j": "1942-10-24",
+"p": 4
+},
+"1942-11-28|Saint-Denis|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1942_11_30/2/article/2191331/Saint-Denis%20reunion%20vichy",
+"n": "La Gazette de Lausanne",
+"j": "1942-11-30",
+"p": 2
+},
+"1943-03-23|El Guettar|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1943_03_26/8/article/7065946/El%20Guettar%20afrika%20korps",
+"n": "Le Journal de Genève",
+"j": "1943-03-26",
+"p": 8
+},
+"1943-04-27|Tunisie|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1943_04_30/1/article/2239682/Tunisie%20colline%20djebel",
+"n": "La Gazette de Lausanne",
+"j": "1943-04-30",
+"p": 1
+},
+"1943-09-17|Salerne|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1943_09_21/1/article/7117883/Salerne%20debarquement",
+"n": "Le Journal de Genève",
+"j": "1943-09-21",
+"p": 1
+},
+"1944-01-30|Anzio|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1944_02_02/8/article/7155870/Anzio%20cisterna",
+"n": "Le Journal de Genève",
+"j": "1944-02-02",
+"p": 8
+},
+"1944-03-09|Nouvelle-Bretagne|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1944_03_11/10/article/7166060/Nouvelle-Bretagne%20talasea",
+"n": "Le Journal de Genève",
+"j": "1944-03-11",
+"p": 10
+},
+"1944-04-22|Hollandia|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1944_04_24/9/article/7178676/Hollandia%20pacifique%20guinee",
+"n": "Le Journal de Genève",
+"j": "1944-04-24",
+"p": 9
+},
+"1944-05-11|Liri|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1944_05_15/1/article/7184328/Liri%20garigliano%20monts",
+"n": "Le Journal de Genève",
+"j": "1944-05-15",
+"p": 1
+},
+"1944-05-17|Myitkyina|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1944_05_20/10/article/7185684/Myitkyina%20birmanie%20yunnan",
+"n": "Le Journal de Genève",
+"j": "1944-05-20",
+"p": 10
+},
+"1944-07-02|Nouvelle-Guinée néerlandaise|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1944_07_04/6/article/7198731/Nouvelle-Guin%C3%A9e%20n%C3%A9erlandaise%20noemfoor%20pacifique",
+"n": "Le Journal de Genève",
+"j": "1944-07-04",
+"p": 6
+},
+"1944-07-19|Caen|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1944_07_22/2/article/7203682/Caen%20verrieres%20normandie",
+"n": "Le Journal de Genève",
+"j": "1944-07-22",
+"p": 2
+},
+"1944-07-22|Bretton Woods|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1944_07_25/4/article/7204276/Bretton%20Woods%20accords",
+"n": "Le Journal de Genève",
+"j": "1944-07-25",
+"p": 4
+},
+"1944-08-12|Normandie|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1944_08_15/6/article/7209884/Normandie%20poche%20falaise",
+"n": "Le Journal de Genève",
+"j": "1944-08-15",
+"p": 6
+},
+"1944-08-18|Chambois|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1944_08_21/8/article/7211579/Chambois%20normandie%20americains",
+"n": "Le Journal de Genève",
+"j": "1944-08-21",
+"p": 8
+},
+"1944-09-17|Estonie|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1944_09_21/8/article/2430390/Estonie%20tallinn",
+"n": "La Gazette de Lausanne",
+"j": "1944-09-21",
+"p": 8
+},
+"1944-09-19|Moscou|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1944_09_22/8/article/2431024/Moscou%20finlande%20continuation",
+"n": "La Gazette de Lausanne",
+"j": "1944-09-22",
+"p": 8
+},
+"1944-09-30|Overloon|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1944_10_04/6/article/7224687/Overloon%20allies%20wehrmacht",
+"n": "Le Journal de Genève",
+"j": "1944-10-04",
+"p": 6
+},
+"1944-10-17|Leyte|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1944_10_20/8/article/7229272/Leyte%20pacifique%20philippines",
+"n": "Le Journal de Genève",
+"j": "1944-10-20",
+"p": 8
+},
+"1944-12-16|Belgique|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1944_12_18/2/article/7246433/Belgique%20ardennes%20ardenne",
+"n": "Le Journal de Genève",
+"j": "1944-12-18",
+"p": 2
+},
+"1944-12-31|Alsace|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1945_01_04/4/article/2471990/Alsace%20wehrmacht%20lorraine",
+"n": "La Gazette de Lausanne",
+"j": "1945-01-04",
+"p": 4
+},
+"1945-01-01|Belgique|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1945_01_02/6/article/7250369/Belgique%20luftwaffe%20allies",
+"n": "Le Journal de Genève",
+"j": "1945-01-02",
+"p": 6
+},
+"1945-01-02|Strasbourg|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1945_01_05/4/article/2472385/Strasbourg%20charles%20gaulle",
+"n": "La Gazette de Lausanne",
+"j": "1945-01-05",
+"p": 4
+},
+"1945-01-12|Pologne|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1945_01_16/1/article/2476306/Pologne%20vistule",
+"n": "La Gazette de Lausanne",
+"j": "1945-01-16",
+"p": 1
+},
+"1945-02-10|Poméranie|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1945_02_13/3/article/7261287/Pom%C3%A9ranie%20orientale%20wehrmacht",
+"n": "Le Journal de Genève",
+"j": "1945-02-13",
+"p": 3
+},
+"1945-03-09|Indochine française|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1945_03_13/6/article/2500376/Indochine%20fran%C3%A7aise%20coup%20force",
+"n": "La Gazette de Lausanne",
+"j": "1945-03-13",
+"p": 6
+},
+"1945-03-26|Francfort-sur-le-Main|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1945_03_28/3/article/2506640/Francfort-sur-le-Main%20wehrmacht%20corps",
+"n": "La Gazette de Lausanne",
+"j": "1945-03-28",
+"p": 3
+},
+"1945-04-16|Seelow|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1945_04_19/8/article/7280370/Seelow%20hauteurs%20berlin",
+"n": "Le Journal de Genève",
+"j": "1945-04-19",
+"p": 8
+},
+"1945-04-19|Berlin|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1945_04_21/1/article/2515843/Berlin%20socialistes%20sovietiques",
+"n": "La Gazette de Lausanne",
+"j": "1945-04-21",
+"p": 1
+},
+"1945-05-02|Trieste|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1945_05_05/6/article/2521316/Trieste%20division%20infanterie",
+"n": "La Gazette de Lausanne",
+"j": "1945-05-05",
+"p": 6
+},
+"1945-05-17|Berlin|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1945_05_21/4/article/2525813/Berlin%20arthur%20werner",
+"n": "La Gazette de Lausanne",
+"j": "1945-05-21",
+"p": 4
+},
+"1945-07-03|Berlin|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1945_07_04/2/article/7300045/Berlin%20goebbels%20moscou",
+"n": "Le Journal de Genève",
+"j": "1945-07-04",
+"p": 2
+},
+"1945-07-26|Potsdam|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1945_07_28/6/article/2553006/Potsdam%20declaration",
+"n": "La Gazette de Lausanne",
+"j": "1945-07-28",
+"p": 6
+},
+"1945-08-08|Londres|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1945_08_10/2/article/2556686/Londres%20tribunal%20militaire",
+"n": "La Gazette de Lausanne",
+"j": "1945-08-10",
+"p": 2
+},
+"1919-05-15|Vilayet d'Aidin|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1919_05_19/4/article/1893277/Vilayet%20d'Aidin%20grec%20smyrne",
+"n": "La Gazette de Lausanne",
+"j": "1919-05-19",
+"p": 4
+},
+"1920-02-09|Paris|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1920_02_11/2/article/65649/Paris%20concernant%20spitzberg",
+"n": "La Gazette de Lausanne",
+"j": "1920-02-11",
+"p": 2
+},
+"1920-07-12|Moscou|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1920_07_13/1/article/5531236/Moscou%20sovietique%20lituanie",
+"n": "Le Journal de Genève",
+"j": "1920-07-13",
+"p": 1
+},
+"1923-01-10|Territoire de Memel|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1923_01_13/4/article/1348043/Territoire%20de%20Memel%20societe%20nations",
+"n": "La Gazette de Lausanne",
+"j": "1923-01-13",
+"p": 4
+},
+"1930-11-12|Londres|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1930_11_13/2/article/56959/Londres%20table%20indes",
+"n": "La Gazette de Lausanne",
+"j": "1930-11-13",
+"p": 2
+},
+"1931-05-01|New York|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1931_05_02/4/article/1927007/New%20York%20state%20building",
+"n": "La Gazette de Lausanne",
+"j": "1931-05-02",
+"p": 4
+},
+"1933-05-31|Grande Muraille|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1933_06_01/10/article/5878040/Grande%20Muraille%20japon%20chine",
+"n": "Le Journal de Genève",
+"j": "1933-06-01",
+"p": 10
+},
+"1933-08-13|Pescara|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1933_08_17/5/article/5900243/Pescara%20prix%20automobile",
+"n": "Le Journal de Genève",
+"j": "1933-08-17",
+"p": 5
+},
+"1935-04-15|Washington|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1935_04_17/8/article/6096645/Washington%20roerich",
+"n": "Le Journal de Genève",
+"j": "1935-04-17",
+"p": 8
+},
+"1936-07-28|Badajoz|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1936_08_01/4/article/2646002/Badajoz%20arrivee%20espagne",
+"n": "La Gazette de Lausanne",
+"j": "1936-08-01",
+"p": 4
+},
+"1936-08-19|Basse Bidassoa|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1936_08_20/4/article/2653459/Basse%20Bidassoa%20irun",
+"n": "La Gazette de Lausanne",
+"j": "1936-08-20",
+"p": 4
+},
+"1936-11-25|Berlin|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1936_11_28/1/article/2693384/Berlin%20anti%20komintern",
+"n": "La Gazette de Lausanne",
+"j": "1936-11-28",
+"p": 1
+},
+"1938-09-30|Führerbau|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1938_10_01/2/article/6509372/F%C3%BChrerbau%20accords%20munich",
+"n": "Le Journal de Genève",
+"j": "1938-10-01",
+"p": 2
+},
+"1914-08-06|Liège|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1914_08_10/1/article/1577593/Li%C3%A8ge%20bombardement%20zeppelin",
+"n": "La Gazette de Lausanne",
+"j": "1914-08-10",
+"p": 1
+},
+"1914-08-21|Ardenne|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1914_08_25/1/article/1580251/Ardenne%20ardennes%20longwy",
+"n": "La Gazette de Lausanne",
+"j": "1914-08-25",
+"p": 1
+},
+"1914-08-26|Charmes|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1914_08_29/1/article/6153213/Charmes%20trouee",
+"n": "Le Journal de Genève",
+"j": "1914-08-29",
+"p": 1
+},
+"1914-09-25|Somme|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1914_09_26/1/article/6159286/Somme%20marne%20aisne",
+"n": "Le Journal de Genève",
+"j": "1914-09-26",
+"p": 1
+},
+"1915-02-07|Région des lacs de Mazurie|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1915_02_10/1/article/6191603/R%C3%A9gion%20des%20lacs%20de%20Mazurie%20prusse%20orientale",
+"n": "Le Journal de Genève",
+"j": "1915-02-10",
+"p": 1
+},
+"1915-04-26|Londres|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1915_04_30/1/article/1622696/Londres%20triple%20entente",
+"n": "La Gazette de Lausanne",
+"j": "1915-04-30",
+"p": 1
+},
+"1915-05-02|Tarnów|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1915_05_05/2/article/1623474/Tarn%C3%B3w%20gorlice",
+"n": "La Gazette de Lausanne",
+"j": "1915-05-05",
+"p": 2
+},
+"1916-03-09|Columbus|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1916_03_11/3/article/6307621/Columbus%20villa%20mexique",
+"n": "Le Journal de Genève",
+"j": "1916-03-11",
+"p": 3
+},
+"1916-05-15|Sept-Communes|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1916_05_18/1/article/1696840/Sept-Communes%20trentin",
+"n": "La Gazette de Lausanne",
+"j": "1916-05-18",
+"p": 1
+},
+"1916-07-27|Bucarest|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1916_07_28/4/article/6354486/Bucarest%20roumanie%20allies",
+"n": "Le Journal de Genève",
+"j": "1916-07-28",
+"p": 4
+},
+"1916-09-02|Dobroudja du Sud|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1916_09_06/2/article/1718855/Dobroudja%20du%20Sud%20tutrakan%20roumanie",
+"n": "La Gazette de Lausanne",
+"j": "1916-09-06",
+"p": 2
+},
+"1916-10-01|Ancre|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1916_10_02/1/article/1723813/Ancre%20hauteurs%20somme",
+"n": "La Gazette de Lausanne",
+"j": "1916-10-02",
+"p": 1
+},
+"1916-12-01|Athènes|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1916_12_04/1/article/1736864/Ath%C3%A8nes%20grecques%20grece",
+"n": "La Gazette de Lausanne",
+"j": "1916-12-04",
+"p": 1
+},
+"1916-12-02|Athènes|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1916_12_06/1/article/1737236/Ath%C3%A8nes%20orient%20grecs",
+"n": "La Gazette de Lausanne",
+"j": "1916-12-06",
+"p": 1
+},
+"1917-04-16|Soissons|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1917_04_20/3/article/10479422/Soissons%20chemin%20dames",
+"n": "Le Journal de Genève",
+"j": "1917-04-20",
+"p": 3
+},
+"1917-06-07|Flandre-Occidentale|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1917_06_09/4/article/10487933/Flandre-Occidentale%20messines%20plumer",
+"n": "Le Journal de Genève",
+"j": "1917-06-09",
+"p": 4
+},
+"1917-06-10|Asiago|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1917_06_13/3/article/10488612/Asiago%20mont%20ortigara",
+"n": "Le Journal de Genève",
+"j": "1917-06-13",
+"p": 3
+},
+"1917-07-01|Galicie|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1917_07_04/3/article/10492327/Galicie%20kerenski",
+"n": "Le Journal de Genève",
+"j": "1917-07-04",
+"p": 3
+},
+"1918-04-23|Zeebruges|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1918_04_24/8/article/10537823/Zeebruges%20raid",
+"n": "Le Journal de Genève",
+"j": "1918-04-24",
+"p": 8
+},
+"1918-09-26|Grand Est|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1918_09_28/1/article/10559520/Grand%20Est%20meuse%20argonne",
+"n": "Le Journal de Genève",
+"j": "1918-09-28",
+"p": 1
+},
+"1918-09-28|Belgique|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1918_10_02/2/article/10559932/Belgique%20ypres%20dixmude",
+"n": "Le Journal de Genève",
+"j": "1918-10-02",
+"p": 2
+},
+"1918-09-29|Macédoine|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1918_09_30/2/article/10559796/Mac%C3%A9doine%20vardar%20orient",
+"n": "Le Journal de Genève",
+"j": "1918-09-30",
+"p": 2
+},
+"1918-11-11|Mons|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1918_11_12/2/article/10564697/Mons%20jours%20allies",
+"n": "Le Journal de Genève",
+"j": "1918-11-12",
+"p": 2
+},
+"1918-12-27|Grande-Pologne|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1918_12_30/3/article/10571494/Grande-Pologne%20polonais%20celui",
+"n": "Le Journal de Genève",
+"j": "1918-12-30",
+"p": 3
+},
+"1870-08-04|Wissembourg|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1870_08_09/1/article/10153742/Wissembourg%20geisberg%20alsace",
+"n": "Le Journal de Genève",
+"j": "1870-08-09",
+"p": 1
+},
+"1870-08-14|Metz|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1870_08_17/3/article/10154157/Metz%20borny",
+"n": "Le Journal de Genève",
+"j": "1870-08-17",
+"p": 3
+},
+"1870-10-18|Metz|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1870_10_20/1/article/10156492/Metz%20ladonchamps%20tappes",
+"n": "Le Journal de Genève",
+"j": "1870-10-20",
+"p": 1
+},
+"1870-11-09|Coulmiers|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1870_11_12/3/article/10157257/Coulmiers%20orleans%20loiret",
+"n": "Le Journal de Genève",
+"j": "1870-11-12",
+"p": 3
+},
+"1870-11-27|Amiens|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1870_11_29/1/article/536156/Amiens%20villers%20bretonneux",
+"n": "La Gazette de Lausanne",
+"j": "1870-11-29",
+"p": 1
+},
+"1870-11-29|Villiers-sur-Marne|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1870_12_03/1/article/10157913/Villiers-sur-Marne%20champigny",
+"n": "Le Journal de Genève",
+"j": "1870-12-03",
+"p": 1
+},
+"1870-12-08|Beaugency|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1870_12_11/3/article/10158217/Beaugency%20mecklembourg%20loire",
+"n": "Le Journal de Genève",
+"j": "1870-12-11",
+"p": 3
+},
+"1871-01-09|Villersexel|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1871_01_13/1/article/10159467/Villersexel%20bourbaki%20werder",
+"n": "Le Journal de Genève",
+"j": "1871-01-13",
+"p": 1
+},
+"1871-01-10|Le Mans|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1871_01_12/3/article/10159444/Le%20Mans%20champagne%20change",
+"n": "Le Journal de Genève",
+"j": "1871-01-12",
+"p": 3
+},
+"1871-01-15|Belfort|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1871_01_21/1/article/10159786/Belfort%20hericourt",
+"n": "Le Journal de Genève",
+"j": "1871-01-21",
+"p": 1
+},
+"1881-02-27|Majuba|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1881_03_03/2/article/856155/Majuba%20boers%20transvaal",
+"n": "La Gazette de Lausanne",
+"j": "1881-03-03",
+"p": 2
+},
+"1882-08-05|Kafr el-Dawwar|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1882_08_06/2/article/10333835/Kafr%20el-Dawwar%20egypte%20ahmed",
+"n": "Le Journal de Genève",
+"j": "1882-08-06",
+"p": 2
+},
+"1883-03-20|Paris|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1883_03_21/3/article/929923/Paris%20protection%20propriete",
+"n": "La Gazette de Lausanne",
+"j": "1883-03-21",
+"p": 3
+},
+"1885-01-17|Khartoum|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1885_01_22/3/article/10371292/Khartoum%20mahdistes%20soudan",
+"n": "Le Journal de Genève",
+"j": "1885-01-22",
+"p": 3
+},
+"1885-03-24|Bang Bo|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1885_03_29/2/article/10373926/Bang%20Bo%20corps%20tonkin",
+"n": "Le Journal de Genève",
+"j": "1885-03-29",
+"p": 2
+},
+"1889-06-14|Berlin|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1889_06_16/3/article/10452092/Berlin%20samoa%20affaires",
+"n": "Le Journal de Genève",
+"j": "1889-06-16",
+"p": 3
+},
+"1897-04-08|Vienne|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1897_04_09/2/article/5402173/Vienne%20lueger",
+"n": "Le Journal de Genève",
+"j": "1897-04-09",
+"p": 2
+},
+"1897-12-04|Constantinople|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1897_12_10/1/article/5416819/Constantinople%20grece%20crete",
+"n": "Le Journal de Genève",
+"j": "1897-12-10",
+"p": 1
+},
+"1898-07-01|San Juan|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1898_07_07/2/article/5428833/San%20Juan%20santiago%20cuba",
+"n": "Le Journal de Genève",
+"j": "1898-07-07",
+"p": 2
+},
+"1898-12-10|Paris|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1898_12_15/1/article/5440985/Paris%20espagne%20senat",
+"n": "Le Journal de Genève",
+"j": "1898-12-15",
+"p": 1
+},
+"1899-11-23|État libre d'Orange|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1899_11_27/1/article/1215699/%C3%89tat%20libre%20d'Orange%20belmont%20boers",
+"n": "La Gazette de Lausanne",
+"j": "1899-11-27",
+"p": 1
+},
+"1899-12-11|Magersfontein|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1899_12_15/1/article/1217063/Magersfontein%20boers%20kimberley",
+"n": "La Gazette de Lausanne",
+"j": "1899-12-15",
+"p": 1
+},
+"1900-02-18|Paardeberg|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1900_02_22/3/article/80190/Paardeberg%20boers%20modder",
+"n": "La Gazette de Lausanne",
+"j": "1900-02-22",
+"p": 3
+},
+"1900-06-05|Pretoria|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1900_06_07/1/article/88428/Pretoria%20boers",
+"n": "La Gazette de Lausanne",
+"j": "1900-06-07",
+"p": 1
+},
+"1900-08-14|Pékin|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1900_08_15/2/article/94837/P%C3%A9kin%20occidentaux%20cinquante",
+"n": "La Gazette de Lausanne",
+"j": "1900-08-15",
+"p": 2
+},
+"1900-12-13|République sud-africaine du Transvaal|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1900_12_16/1/article/5630901/R%C3%A9publique%20sud-africaine%20du%20Transvaal%20nooitgedacht%20generaux",
+"n": "Le Journal de Genève",
+"j": "1900-12-16",
+"p": 1
+},
+"1901-09-17|Afrique du Sud|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1901_09_21/3/article/5780016/Afrique%20du%20Sud%20poort",
+"n": "Le Journal de Genève",
+"j": "1901-09-21",
+"p": 3
+},
+"1902-03-07|Tweebosch|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1902_03_11/1/article/208243/Tweebosch%20methuen%20boers",
+"n": "La Gazette de Lausanne",
+"j": "1902-03-11",
+"p": 1
+},
+"1902-05-31|Melrose House|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1902_06_02/3/article/214102/Melrose%20House%20vereeniging%20boers",
+"n": "La Gazette de Lausanne",
+"j": "1902-06-02",
+"p": 3
+},
+"1903-07-30|Londres|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1903_07_31/2/article/247428/Londres%20parti%20ouvrier",
+"n": "La Gazette de Lausanne",
+"j": "1903-07-31",
+"p": 2
+},
+"1903-08-23|Londres|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1903_08_27/2/article/249221/Londres%20parti%20ouvrier",
+"n": "La Gazette de Lausanne",
+"j": "1903-08-27",
+"p": 2
+},
+"1905-12-15|Saint-Pétersbourg|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1905_12_19/3/article/6572855/Saint-P%C3%A9tersbourg%20manifeste%20arrestation",
+"n": "Le Journal de Genève",
+"j": "1905-12-19",
+"p": 3
+},
+"1909-09-08|Rio de Janeiro|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1909_09_11/2/article/6723745/Rio%20de%20Janeiro%20bresil%20perou",
+"n": "Le Journal de Genève",
+"j": "1909-09-11",
+"p": 2
+},
+"1911-01-03|East End|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1911_01_06/2/article/1301735/East%20End%20sidney%20street",
+"n": "La Gazette de Lausanne",
+"j": "1911-01-06",
+"p": 2
+},
+"1911-11-04|Agadir|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1911_11_05/1/article/5749148/Agadir%20congo",
+"n": "Le Journal de Genève",
+"j": "1911-11-05",
+"p": 1
+},
+"1911-11-05|Constantinople|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1911_11_08/3/article/5750306/Constantinople%20ottoman%20italiens",
+"n": "Le Journal de Genève",
+"j": "1911-11-08",
+"p": 3
+},
+"1912-11-16|Vilayet de Monastir|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1912_11_19/5/article/1439604/Vilayet%20de%20Monastir%20macedoine%20balkans",
+"n": "La Gazette de Lausanne",
+"j": "1912-11-19",
+"p": 5
+},
+"1913-05-30|Londres|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1913_06_01/1/article/5973861/Londres%20balkans%20roumelie",
+"n": "Le Journal de Genève",
+"j": "1913-06-01",
+"p": 1
+},
+"1913-07-21|Gorge de Krésna|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1913_07_22/1/article/1494416/Gorge%20de%20Kr%C3%A9sna%20grece%20bulgarie",
+"n": "La Gazette de Lausanne",
+"j": "1913-07-22",
+"p": 1
+},
+"1913-11-14|Athènes|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1913_11_15/1/article/1519323/Ath%C3%A8nes%20londres%20bucarest",
+"n": "La Gazette de Lausanne",
+"j": "1913-11-15",
+"p": 1
+},
+"1799-05-17|Saint-Jean|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1799_05_23/6/article/445611/Saint-Jean%20acre",
+"n": "La Gazette de Lausanne",
+"j": "1799-05-23",
+"p": 6
+},
+"1807-08-16|Copenhague|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1807_08_21/3/article/460969/Copenhague%20james%20gambier",
+"n": "La Gazette de Lausanne",
+"j": "1807-08-21",
+"p": 3
+},
+"1809-04-21|Landshut|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1809_04_25/2/article/454876/Landshut%20baviere%20napoleon",
+"n": "La Gazette de Lausanne",
+"j": "1809-04-25",
+"p": 2
+},
+"1813-06-06|Luckau|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1813_06_08/2/article/456086/Luckau%20charles%20oudinot",
+"n": "La Gazette de Lausanne",
+"j": "1813-06-08",
+"p": 2
+},
+"1813-12-09|Bayonne|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1813_12_10/3/article/460002/Bayonne%20nive",
+"n": "La Gazette de Lausanne",
+"j": "1813-12-10",
+"p": 3
+},
+"1814-02-27|Bayonne|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1814_03_04/3/article/463164/Bayonne%20wellington%20napoleon",
+"n": "La Gazette de Lausanne",
+"j": "1814-03-04",
+"p": 3
+},
+"1814-03-20|Arcis-sur-Aube|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1814_03_25/1/article/463302/Arcis-sur-Aube%20napoleon%20schwarzenberg",
+"n": "La Gazette de Lausanne",
+"j": "1814-03-25",
+"p": 1
+},
+"1814-05-30|Paris|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1814_06_03/1/article/463774/Paris%20cent%20jours",
+"n": "La Gazette de Lausanne",
+"j": "1814-06-03",
+"p": 1
+},
+"1830-02-03|Londres|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1830_02_09/1/article/462926/Londres%20protocole%20grece",
+"n": "La Gazette de Lausanne",
+"j": "1830-02-09",
+"p": 1
+},
+"1830-06-23|Strasbourg|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1830_06_29/3/article/464841/Strasbourg%20benjamin%20constant",
+"n": "La Gazette de Lausanne",
+"j": "1830-06-29",
+"p": 3
+},
+"1832-11-15|Anvers|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1832_11_21/1/article/5096969/Anvers%20citadelle%20jours",
+"n": "Le Journal de Genève",
+"j": "1832-11-21",
+"p": 1
+},
+"1848-07-25|Vérone|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1848_07_28/4/article/628114/V%C3%A9rone%20radetzky%20sardaigne",
+"n": "La Gazette de Lausanne",
+"j": "1848-07-28",
+"p": 4
+},
+"1850-02-27|Vienne|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1850_03_02/1/article/505555/Vienne%20baviere%20alliance",
+"n": "La Gazette de Lausanne",
+"j": "1850-03-02",
+"p": 1
+},
+"1850-07-25|Idstedt|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1850_07_30/3/article/5176272/Idstedt%20schleswig%20holstein",
+"n": "Le Journal de Genève",
+"j": "1850-07-30",
+"p": 3
+},
+"1853-11-30|Sinop|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1853_12_01/1/article/587936/Sinop%20sinope%20turquie",
+"n": "La Gazette de Lausanne",
+"j": "1853-12-01",
+"p": 1
+},
+"1856-03-30|Paris|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1856_03_31/2/article/631686/Paris%20crimee%20noire",
+"n": "La Gazette de Lausanne",
+"j": "1856-03-31",
+"p": 2
+},
+"1857-03-04|Paris|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1857_03_10/3/article/5226326/Paris%20ferouk%20khan",
+"n": "Le Journal de Genève",
+"j": "1857-03-10",
+"p": 3
+},
+"1860-04-26|Tétouan|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1860_04_30/1/article/514009/T%C3%A9touan%20maroc%20espagne",
+"n": "La Gazette de Lausanne",
+"j": "1860-04-30",
+"p": 1
+},
+"1861-04-06|Strasbourg|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1861_04_09/3/article/544645/Strasbourg%20rhin%20inauguration",
+"n": "La Gazette de Lausanne",
+"j": "1861-04-09",
+"p": 3
+},
+"1861-06-01|Fairfax|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1861_06_07/3/article/10061121/Fairfax%20court%20house",
+"n": "Le Journal de Genève",
+"j": "1861-06-07",
+"p": 3
+},
+"1862-06-06|Mississippi|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1862_06_11/3/article/10069786/Mississippi%20memphis",
+"n": "Le Journal de Genève",
+"j": "1862-06-11",
+"p": 3
+},
+"1863-01-20|Virginie|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1863_01_22/1/article/10075917/Virginie%20march%20marche",
+"n": "Le Journal de Genève",
+"j": "1863-01-22",
+"p": 1
+},
+"1863-09-08|Charleston|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1863_09_13/2/article/10082324/Charleston%20fort%20sumter",
+"n": "Le Journal de Genève",
+"j": "1863-09-13",
+"p": 2
+},
+"1864-03-17|Rügen|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1864_03_22/3/article/646768/R%C3%BCgen%20duches%20danemark",
+"n": "La Gazette de Lausanne",
+"j": "1864-03-22",
+"p": 3
+},
+"1864-03-29|Londres|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1864_04_02/4/article/10087420/Londres%20grece%20paris",
+"n": "Le Journal de Genève",
+"j": "1864-04-02",
+"p": 4
+},
+"1866-07-03|Sadová|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1866_07_04/5/article/721574/Sadov%C3%A1%20koniggratz%20elbe",
+"n": "La Gazette de Lausanne",
+"j": "1866-07-04",
+"p": 5
+},
+"1868-10-17|Strasbourg|": {
+"u": "https://www.letempsarchives.ch/page/GDL_1868_10_21/2/article/768484/Strasbourg%20mannheim%20rhin",
+"n": "La Gazette de Lausanne",
+"j": "1868-10-21",
+"p": 2
+},
+"1869-10-11|Colonie de la rivière Rouge|": {
+"u": "https://www.letempsarchives.ch/page/JDG_1869_10_16/3/article/10143386/Colonie%20de%20la%20rivi%C3%A8re%20Rouge%20rebellion",
+"n": "Le Journal de Genève",
+"j": "1869-10-16",
+"p": 3
+}
+}
