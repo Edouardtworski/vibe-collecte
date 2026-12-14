@@ -505,7 +505,7 @@ ATROCES = [" " + x for x in ("massacre", "pogrom", "genocide", "extermination", 
                              "attentat", "execution", "execute", "fusille", "pendu", "supplicie", "torture", "charnier")]
 
 
-NON_LIEUX = {"delta", "kennedy", "commonwealth", "liberation", "carrefour", "lincoln", "omicron", "corona", "edison", "golfe", "toyota", "maison blanche", "la defense", "gilbert"}
+NON_LIEUX = {"delta", "kennedy", "commonwealth", "liberation", "carrefour", "lincoln", "omicron", "corona", "edison", "golfe", "toyota", "maison blanche", "la defense", "gilbert", "croix"}
 PERSONNE = re.compile(r"(?:\b[A-Z]\.\s*|\b[A-Z][a-zé]+\s+[A-Z]\.\s*)\{X\}|variant \{X\}|Compagnon de la \{X\}")
 
 
@@ -613,7 +613,7 @@ def publier(dossier, sortie):
             except (KeyError, ValueError):
                 continue
             n = " " + norm(x["titre"]) + " "
-            if an >= 1946 and any(d in n for d in DRAME_AUTO + DRAME_GEO):
+            if (an >= 1946 or x.get("k") == "une100") and any(d in n for d in DRAME_AUTO + DRAME_GEO):
                 continue
             if an < 1946 and any(d in n for d in ATROCES):
                 continue
@@ -666,7 +666,7 @@ def publier(dossier, sortie):
                 m["g"] = g
             if x.get("k") == "une100":              # 14/12 : une du Petit Parisien d'il y a 100 ans, rangée aussi par jour
                 m["g"] = {"a": x["ark"], "p": 1, "j": x["date"], "n": "Le Petit Parisien", "m": x["lieu"], "x": ""}
-                groupes.setdefault("cent-" + x["date"][5:], []).append(m)
+                groupes.setdefault("cent-" + x["date"], []).append(m)
             groupes.setdefault(cle, []).append(m)
             if an_aussi:
                 groupes.setdefault(an_aussi, []).append(m)
@@ -696,10 +696,15 @@ def publier(dossier, sortie):
     # 14/12 : « il y a 100 ans » — 5 lieux au moins par jour ; un jour trop pauvre est complété par les unes des jours voisins
     cent = {k: v for k, v in groupes.items() if k.startswith("cent-")}
     tous_cent = sorted((m for v in cent.values() for m in v), key=lambda m: m["d"])
+    if tous_cent:                                  # un fichier pour chaque jour, même sans lieu sur sa propre une
+        j, fin = date.fromisoformat(tous_cent[0]["d"]) - timedelta(days=3), date.fromisoformat(tous_cent[-1]["d"]) + timedelta(days=3)
+        while j <= fin:
+            cent.setdefault("cent-" + j.isoformat(), [])
+            j += timedelta(days=1)
     for k in list(cent):
         lst = cent[k]
         if len({m["l"] for m in lst}) < 5 and tous_cent:
-            ref_j = lst[0]["d"]
+            ref_j = k[5:]
             for m in sorted(tous_cent, key=lambda m: abs((date.fromisoformat(m["d"]) - date.fromisoformat(ref_j)).days)):
                 if len({x["l"] for x in lst}) >= 7:
                     break

@@ -269,7 +269,7 @@
     const jl = (n0.getDate() === 1 ? '1er' : n0.getDate()) + ' ' + MOIS[n0.getMonth()];
     const CJ = {id: 'jour-' + mj, nom: 'Ce jour-là · ' + jl, groupe: 'jour'};
     // 14/12 : « il y a 100 ans » = lieux tirés de la une du Petit Parisien de ce jour-là, il y a un siècle (Gallica)
-    const C100 = {id: 'cent-' + mj, nom: 'Il y a 100 ans · ' + jl + ' ' + (n0.getFullYear() - 100), groupe: 'cent'};
+    const C100 = {id: 'cent-' + (n0.getFullYear() - 100) + '-' + mj, nom: 'Il y a 100 ans · ' + jl + ' ' + (n0.getFullYear() - 100), groupe: 'cent'};
     if (!['direct', 'differe'].includes(choix.comment)) choix.comment = 'direct';
     let reserve = null, actu = null, cjl = null, c100 = null, ix = [], ecran = 'accueil', duels = null, fv = null, etapeV = 'debut';
     page(entete('ESSAI') + `<div style="font-size:42px;margin-top:10px">${LOGO}</div><p class="gk-base" style="margin-bottom:10px">L’actu a une adresse.</p><div data-zone></div>`);
@@ -308,7 +308,7 @@
         ${ligne('jour', 'Aujourd’hui', 'les titres du jour')}${ligne('semaine', 'La semaine', '7 derniers jours')}${ligne('mois', 'Le mois', '30 derniers jours')}${ligne('annee', 'L’année', 'depuis un an')}`;
       else if (ecran === 'histoire') { const y = n0.getFullYear() - 100;
         z.innerHTML = `<button class="gk-ret" data-e="accueil">‹ Retour</button><h2 class="gk-t2">🏛️ L’histoire</h2>
-        ${c100 && c100.length >= 3 ? ligne('cent', '🗞️ Il y a 100 ans', 'la une du Petit Parisien du ' + jl + ' ' + y) : ''}
+        ${c100 && c100.length >= 3 ? ligne('cent', '🗞️ Il y a 100 ans', 'la une du Petit Parisien, autour du ' + jl + ' ' + y) : ''}
         ${cjl && cjl.length >= 3 ? ligne('cejour', 'Un ' + esc(jl), 'dans l’histoire') + (y <= 1943 && !(c100 && c100.length >= 3) ? `<a class="gk-une" target="_blank" rel="noopener" href="https://gallica.bnf.fr/ark:/12148/cb34419111x/date${y}${mj.replace('-', '')}">🗞️ Lire la une du Petit Parisien d’il y a 100 ans ↗</a>` : '') : ''}
         ${an.length ? `<p class="gk-k" style="margin-top:18px">UNE ANNÉE</p><div class="gk-rang">${an.map(i => `<button data-v="${esc(i.id)}"><b>${esc(datesEp(i))}</b></button>`).join('')}</div>` : ''}
         ${ep.length ? `<p class="gk-k" style="margin-top:10px">UNE ÉPOQUE</p>${ep.map(i => ligne(i.id, esc(datesEp(i)), i.nom)).join('')}` : ''}`; }
@@ -453,7 +453,7 @@
     else try { l = await (await fetch(`histoire/${i.id}.json`)).json(); } catch (e) { return dire2('Impossible de charger cette partie.'); }
     for (let k = l.length - 1; k > 0; k--) { const r = Math.floor(Math.random() * (k + 1)); [l[k], l[r]] = [l[r], l[k]]; }
     l.sort((a, b) => (b.d.length === 10) - (a.d.length === 10));   // d'abord les événements datés au jour (lien vers la une du lendemain)
-    if (i.groupe === 'cent') { const j = i.id.slice(5); l.sort((a, b) => (b.d.slice(5) === j) - (a.d.slice(5) === j)); }   // la une du jour d'abord, puis les jours voisins
+    if (i.groupe === 'cent') { const j = i.id.slice(5); l.sort((a, b) => (b.d === j) - (a.d === j)); }   // la une du jour d'abord, puis les jours voisins
     const pris = [], vus = new Set();
     for (const m of l) { const c = m.a || m.l; if (vus.has(c)) continue; vus.add(c); pris.push(m); if (pris.length === 5) break; }
     pris.sort((a, b) => a.d < b.d ? -1 : 1);
