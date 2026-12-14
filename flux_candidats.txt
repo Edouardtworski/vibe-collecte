@@ -1,6 +1,6 @@
-# 4/12 : Bing Actualités trié par date (secours de Google Actualités)
-Le Point (Bing date 1) | https://www.bing.com/news/search?q=site%3Alepoint.fr&format=rss&setlang=fr-fr&cc=FR&qft=sortbydate%3d%221%22
-Le Point (Bing date 2) | https://www.bing.com/news/search?q=site%3Alepoint.fr&format=rss&setlang=fr-fr&cc=FR&qft=interval%3d%227%22&sortby=date
-Le Point (Bing date 3) | https://www.bing.com/news/search?q=lepoint.fr&format=rss&mkt=fr-FR&qft=sortbydate%3d%221%22
-Les Échos (Bing date) | https://www.bing.com/news/search?q=site%3Alesechos.fr&format=rss&setlang=fr-fr&cc=FR&qft=sortbydate%3d%221%22
-RTL (Bing date) | https://www.bing.com/news/search?q=site%3Artl.fr+actu&format=rss&setlang=fr-fr&cc=FR&qft=sortbydate%3d%221%22
+# 14/12 : 01net en panne depuis le 13/12
+01net feed | https://www.01net.com/feed/
+01net actualites | https://www.01net.com/actualites/feed/
+01net rss info | https://www.01net.com/rss/info/flux-rss/flux-toutes-les-actualites/
+01net google | https://news.google.com/rss/search?q=site:01net.com+when:2h&hl=fr&gl=FR&ceid=FR:fr
+01net bing | https://www.bing.com/news/search?q=site%3A01net.com&format=rss&setlang=fr-fr&cc=FR&qft=sortbydate%3d%221%22
