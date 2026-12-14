@@ -313,6 +313,7 @@ figure svg{display:block;width:100%;height:auto}
 .moi-av.mq-or{box-shadow:0 0 0 3px #E8B22A!important}.moi-av.mq-argent{box-shadow:0 0 0 3px #A9AFBA!important}.moi-av.mq-bronze{box-shadow:0 0 0 3px #C98A52!important}.moi-av.mq-top10{box-shadow:0 0 0 3px #6D4AFF!important}
 .mq-or .pj{color:#B8860B}.mq-argent .pj{color:#7B8494}.mq-bronze .pj{color:#A8693A}
 .joueur.moi.mq-or .pj{color:#F5D77A}.joueur.moi.mq-argent .pj{color:#D5D9E0}.joueur.moi.mq-bronze .pj{color:#E2A878}
+.ico-p{display:inline-block}.ico-argent{filter:grayscale(1) brightness(1.18)}.ico-bronze{filter:sepia(1) saturate(2.4) hue-rotate(-18deg) brightness(.82)}
 .t-pro{display:inline-block;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:700;margin-top:6px;background:#EFEAFF;color:var(--violet)}
 .t-pro.or{background:linear-gradient(90deg,#E8B22A,#F5D77A);color:#3a2a00}.t-pro.argent{background:#E4E7EC;color:#3d4450}.t-pro.bronze{background:#F1DCC8;color:#6b3f17}
 .eor{display:inline-grid;place-items:center;width:1.45em;height:1.45em;border-radius:.42em;background:radial-gradient(circle at 30% 25%,#FFF3B8,#E8B931 60%,#B8860B);box-shadow:inset 0 0 0 .1em #FFF3B8,0 0 0 1px #8a6a0a;line-height:1;vertical-align:middle}
@@ -1403,7 +1404,7 @@ body.sans-chat .z-chat-c,body.sans-chat .cote-g{display:none!important}
       <h3>4 · LES SAISONS</h3>
       <p style="margin:0;font-size:14px;line-height:1.6"><b>Une saison = un mois.</b> Tous les joueurs y participent automatiquement ; pour être classé, il suffit d'avoir passé <b>au moins un ordre</b> dans le mois. Le 1er du mois, la saison se termine : les positions sont revendues au dernier cours et <b>tout le monde repart à 10 000 Ⓢ</b>. Les strilli de série (+50 Ⓢ par jour joué, sans limite) gagnés pendant le mois comptent.</p>
       <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Saison 0 (décembre 2026)</b> : saison d'essai, classée sur le <b>% de gain depuis le 1er décembre</b>, en gardant son portefeuille ; tout le monde repart à 10 000 Ⓢ le 1er janvier.</p>
-      <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Trophées</b> (gardés à vie) : 🥇 1er, 🥈 2e, 🥉 3e, 🏅 top 10, 🎖️ top 50. Pendant tout le mois suivant : titre sous le pseudo, pseudo et cadre photo dorés, argentés ou bronze pour le podium, cadre violet pour le top 10. Aucun lot de valeur.</p>
+      <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Trophées</b> (gardés à vie) : coupe d'or 🏆 1er, coupe d'argent 2e, coupe de bronze 3e, ⭐ étoile du 4e au 10e, 🍫 médaille en chocolat du 11e au 50e. Pendant tout le mois suivant : titre sous le pseudo, pseudo et cadre photo dorés, argentés ou bronze pour le podium, cadre violet pour le top 10. Aucun lot de valeur.</p>
     </div>
     <div class="bloc" id="r-ligues" hidden>
       <h3>LES LIGUES ENTRE AMIS</h3>
@@ -3836,7 +3837,9 @@ async function courbePosition(t, cle = t, ords = ordres) {
 
 // ───── 04 · Classement : saison du mois, général, palmarès (saisons mensuelles, 2/12, décisions d'Eddy) ─────
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
-const PALIERS = {or: ['🥇', 'Champion'], argent: ['🥈', 'Vice-champion'], bronze: ['🥉', '3e'], top10: ['🏅', 'Top 10'], top50: ['🎖️', 'Top 50']};
+const PALIERS = {or: ['🏆', 'Champion'], argent: ['🏆', 'Vice-champion'], bronze: ['🏆', '3e'], top10: ['⭐', 'Top 10'], top50: ['🍫', 'Top 50']};
+// Symbole affiché (14/12, décision d'Eddy) : coupe or / argent / bronze pour le podium, étoile du 4e au 10e, médaille en chocolat du 11e au 50e
+const icoP = p => PALIERS[p] ? `<span class="ico-p ico-${p}">${PALIERS[p][0]}</span>` : '';
 const moisDe = sid => MOIS[Number(String(sid).slice(5, 7)) - 1] || '';
 const deMois = sid => { const m = moisDe(sid); return (/^[aeiouyéèh]/i.test(m) ? "d'" : 'de ') + m; };
 const titrePalier = (p, sid) => p && PALIERS[p] ? `${PALIERS[p][0]} ${PALIERS[p][1]} ${deMois(sid)}` : '';
@@ -3912,7 +3915,7 @@ async function vSaison() {
     ${podium}
     ${moiDans ? '' : '<div class="bloc" style="text-align:center;font-size:13.5px">Passe au moins un ordre ce mois-ci pour entrer au classement de la saison.</div>'}
     <div class="liste" style="gap:7px">${l.map(x => { const m = x.jid === moi.id;
-      return `<button type="button" data-j="${esc(x.jid)}" style="width:100%;text-align:left;font:inherit" class="joueur${m ? ' moi' : ''}${mq(x.jid)}"><div class="rg">${x.rang}</div><div class="av">${avatar(x.avatar, x.pseudo)}</div><div style="flex:1 1 auto;min-width:0"><div class="nom pj" style="font-size:14.5px">${esc(x.pseudo)}${distinc[x.jid]?.palier === 'or' ? ' 👑' : ''}${m ? ' — toi' : ''}</div><div class="sous">${fmt(x.valeur)} Ⓢ${x.nb_mots != null ? ` · <b style="font-weight:600">${nbMots(Number(x.nb_mots))}</b>` : ''}</div></div><div style="text-align:right"><div class="${cls(Number(x.pct))}" style="font-family:var(--mono);font-weight:600;font-size:14px">${pct(Number(x.pct))}</div><div style="font-family:var(--mono);font-size:10px;color:var(--gris)">${x.rang <= 50 ? PALIERS[palierDe(x.rang)][0] : ''}</div></div></button>`; }).join('')}</div>`
+      return `<button type="button" data-j="${esc(x.jid)}" style="width:100%;text-align:left;font:inherit" class="joueur${m ? ' moi' : ''}${mq(x.jid)}"><div class="rg">${x.rang}</div><div class="av">${avatar(x.avatar, x.pseudo)}</div><div style="flex:1 1 auto;min-width:0"><div class="nom pj" style="font-size:14.5px">${esc(x.pseudo)}${distinc[x.jid]?.palier === 'or' ? ' 👑' : ''}${m ? ' — toi' : ''}</div><div class="sous">${fmt(x.valeur)} Ⓢ${x.nb_mots != null ? ` · <b style="font-weight:600">${nbMots(Number(x.nb_mots))}</b>` : ''}</div></div><div style="text-align:right"><div class="${cls(Number(x.pct))}" style="font-family:var(--mono);font-weight:600;font-size:14px">${pct(Number(x.pct))}</div><div style="font-family:var(--mono);font-size:10px;color:var(--gris)">${x.rang <= 50 ? icoP(palierDe(x.rang)) : ''}</div></div></button>`; }).join('')}</div>`
     + (liguesOk() && !M1040.matches ? `<div class="rub" style="margin-top:18px">● EN DIRECT · LES DERNIERS ORDRES DES JOUEURS</div><div class="fil" id="l-fil" aria-live="polite"><div class="vide">Chargement…</div></div>` : '');
   if ($('l-fil')) fil();   // 4/12 au soir (décision d'Eddy) : avec les ligues, le fil « En direct » est sous le classement Général
 }
@@ -3923,7 +3926,7 @@ async function vPalmares() {
   const l = s.data || [];
   if (!l.length) { z.innerHTML = '<div class="vide">Le premier palmarès sera publié le 1er janvier, à la fin de la saison 0.</div>'; return; }
   z.innerHTML = l.map(x => { const p = x.palmares || {}, pod = p.podium || [];
-    return `<div class="pal-m">${moisDe(x.id).toUpperCase()} ${x.id.slice(0, 4)} · SAISON ${x.numero} · ${p.nb || 0} JOUEURS</div>` + pod.map(y => `<div class="pal-l">${PALIERS[palierDe(y.rang)][0]} <b>${esc(y.pseudo)}</b> <span class="${cls(Number(y.pct))}">${pct(Number(y.pct))}</span>${y.rang === 1 && y.mot ? ` · grâce à <b>${esc(nom(y.mot))}</b>` : ''}</div>`).join(''); }).join('');
+    return `<div class="pal-m">${moisDe(x.id).toUpperCase()} ${x.id.slice(0, 4)} · SAISON ${x.numero} · ${p.nb || 0} JOUEURS</div>` + pod.map(y => `<div class="pal-l">${icoP(palierDe(y.rang))} <b>${esc(y.pseudo)}</b> <span class="${cls(Number(y.pct))}">${pct(Number(y.pct))}</span>${y.rang === 1 && y.mot ? ` · grâce à <b>${esc(nom(y.mot))}</b>` : ''}</div>`).join(''); }).join('');
 }
 // bilan de la saison terminée, à la première ouverture après la clôture
 async function verifierBilan() {
@@ -3937,7 +3940,7 @@ async function verifierBilan() {
   const x = r.data, suivante = nx.data?.[0], champion = (sa.palmares?.podium || [])[0];
   const f = document.createElement('div'); f.className = 'bilan'; f.setAttribute('role', 'dialog'); f.setAttribute('aria-label', 'Bilan de la saison');
   f.innerHTML = `<div class="in"><div class="etiq" style="color:#cfc9dc">SAISON ${sa.numero} · ${moisDe(sa.id).toUpperCase()} · TERMINÉE</div>
-    <div class="tr">${x?.palier ? PALIERS[x.palier][0] : '🏁'}</div>
+    <div class="tr">${x?.palier ? icoP(x.palier) : '🏁'}</div>
     <div style="text-align:center;font-family:var(--titre);font-weight:800;font-size:26px">${x ? `${x.rang}${x.rang === 1 ? 'er' : 'e'} sur ${x.nb} joueur${x.nb > 1 ? 's' : ''}` : 'Saison terminée'}</div>
     <div style="text-align:center;color:#cfc9dc;font-size:14px">${x?.palier ? 'Tu gagnes le titre « ' + esc(titrePalier(x.palier, sa.id).replace(/^\S+\s/, '')) + ' »' : x ? 'Pas de trophée cette fois.' : 'Tu n\'as pas passé d\'ordre pendant la saison.'}${champion ? `<br>Champion : <b>${esc(champion.pseudo)}</b> ${pct(Number(champion.pct))}` : ''}</div>
     ${x ? `<div class="bloc"><div class="kv"><span>Valeur finale</span><b>${fmt(x.valeur)} Ⓢ</b></div><div class="kv"><span>Gain de la saison</span><b class="${cls(Number(x.pct))}">${pct(Number(x.pct))}</b></div>${x.mot ? `<div class="kv"><span>Meilleure position</span><b>${esc(nom(x.mot))} ${pct(Number(x.mot_pct))}</b></div>` : ''}</div>` : ''}
@@ -3979,7 +3982,7 @@ function proposerInsta() {
 const vitrineLg = l => (l || []).map(x => `<div class="tlg"><b>${['', '🏆', '🥈', '🥉'][x.rang]}</b>${x.rang === 1 ? 'Champion' : x.rang + 'e'}<br><span style="font-weight:700">${embL(x.emo)} ${esc(x.nom)}</span><br>${esc(new Date(x.le).toLocaleDateString('fr-FR', {month: 'short', year: 'numeric'}))}</div>`).join('');
 const vitrineTout = (sa, lg) => { const a = vitrineLg(lg), b = (sa || []).some(x => x.palier) ? vitrine(sa) : ''; return a + b || vitrine(sa); };
 const vitrine = l => { const t = (l || []).filter(x => x.palier);
-  return t.length ? t.map(x => `<div><b>${PALIERS[x.palier][0]}</b>${esc(moisDe(x.saison))} ${String(x.saison).slice(0, 4)}<br>${x.rang}${x.rang === 1 ? 'er' : 'e'} / ${x.nb}</div>`).join('')
+  return t.length ? t.map(x => `<div><b>${icoP(x.palier)}</b>${esc(moisDe(x.saison))} ${String(x.saison).slice(0, 4)}<br>${x.rang}${x.rang === 1 ? 'er' : 'e'} / ${x.nb}</div>`).join('')
     : '<div style="grid-column:1/-1;border:0;background:none;color:var(--gris);font-size:13px;text-align:left">Pas encore de trophée : la saison 0 se termine le 31 décembre.</div>'; };
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-j]'); if (!b) return;
