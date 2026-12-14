@@ -1492,7 +1492,7 @@ try { categorie = localStorage.getItem('strillo-cat') || 'tout'; } catch (e) {}
 const CATS = [['tout', 'Tout'], ['politique', 'Politique'], ['monde', 'Monde'], ['société', 'Société'], ['entreprises', 'Économie'], ['tech', 'Tech'], ['sport', 'Sport'], ['culture', 'Culture'], ['actu', 'Autres']];
 try { periode = localStorage.getItem('strillo-periode') || '24h'; } catch (e) {}
 if (periode !== '6h') periode = '24h';
-let sb, moi = null, cotes = [], porte = [], ordres = [], classement = [], sel = null, sens = 'achat', plage = 'h24', histo = {}, mini = {}, ouverte = null, derniere = null, inscription = false, minuteur, montant = 1000;
+let sb, moi = null, cotes = [], porte = [], ordres = [], classement = [], sel = null, sens = 'achat', plage = 'h24', histo = {}, court = {}, mini = {}, ouverte = null, derniere = null, inscription = false, minuteur, montant = 1000;
 try { sel = sessionStorage.getItem('strillo-sel'); } catch (e) {}
 
 // 4/12 au soir (décision d'Eddy) : la monnaie du jeu s'appelle les strilli, symbole Ⓢ ; les textes venus du serveur sont convertis à l'affichage
@@ -1697,7 +1697,7 @@ async function charger() {
   brancherChat(); majOngletFil();
   if (!charger.annonces) { charger.annonces = true; sb.rpc('mes_reponses_non_lues').then(r => { if (!r.error && r.data > 0) majPointCompte(r.data); }); sb.rpc('mes_annonces').then(r => (r.data || []).forEach((a, i) => setTimeout(() => dire((a.type === 'sante' ? '⚠️ ' : /^retire/.test(a.type) ? 'ℹ️ ' : /^support/.test(a.type) ? '💬 Réponse de l\'équipe STRILLO (Mon compte) : ' : '✅ ') + a.texte), 1500 + i * 4200))); }
   moi.valeur = porte.reduce((s, x) => s + Number(x.valeur), 0); moi.total = moi.solde + moi.reserve + moi.valeur;
-  if (majCotes() !== charger.majVue) { histo = {}; mini = {}; pqCache = {}; charger.majVue = majCotes(); }   // 5/12 : seulement à chaque nouvelle mise à jour des cours
+  if (majCotes() !== charger.majVue) { histo = {}; court = {}; mini = {}; pqCache = {}; charger.majVue = majCotes(); }   // 5/12 : seulement à chaque nouvelle mise à jour des cours
   if (ecranCourant() !== 'ordre' || !afficher.dernier) afficher();
   sauverInstantane(); mesurer('perf_maj');       // ne pas effacer un montant en cours de saisie
   majFlash(); verifierGong(); pointerJour();
@@ -1855,6 +1855,30 @@ async function chargerHisto(t) {
   })();
   (chargerHisto.encours ||= {})[t] = p;
   try { return await p; } finally { delete chargerHisto.encours[t]; }
+}
+// 14/12 (remarque d'Eddy : courbes du Portefeuille lentes) : la courbe d'une position ne montre que 7 jours,
+// on ne demande donc que 8 jours (≈ 190 points au lieu d'un an) ; celles du portefeuille sont préparées à l'avance
+async function chargerCourt(t) {
+  if (histo[t]) return histo[t];
+  if (court[t]) return court[t];
+  if (chargerCourt.encours?.[t]) return chargerCourt.encours[t];
+  const p = (async () => {
+    const depuis = new Date(Date.now() - 8 * 86400e3).toISOString(), a = performance.now();
+    const r = await sb.rpc('courbe_json', {t, depuis});
+    if (r.error) return [];
+    mesurer('perf_courbe', '', performance.now() - a);
+    return court[t] = (r.data || []).map(([e, p]) => ({h: new Date(e * 1000), p: Number(p)})).filter(x => !isNaN(x.h) && x.p > 0);
+  })();
+  (chargerCourt.encours ||= {})[t] = p;
+  try { return await p; } finally { delete chargerCourt.encours[t]; }
+}
+let fileCourt = [], courtEnCours = false;
+function prechargerCourt(titres) {
+  if (navigator.connection?.saveData || document.hidden) return;
+  for (const t of titres) if (t && !histo[t] && !court[t] && !fileCourt.includes(t)) fileCourt.push(t);
+  fileCourt = fileCourt.slice(0, 15);
+  if (courtEnCours) return; courtEnCours = true;
+  (async () => { while (fileCourt.length) { await chargerCourt(fileCourt.shift()); await new Promise(r => setTimeout(r, 150)); } courtEnCours = false; })();
 }
 // 5/12 : courbes et articles des mots visibles chargés en arrière-plan (6 au plus, l'un après l'autre)
 let fileAvance = [], avanceEnCours = false;
@@ -3714,6 +3738,7 @@ async function vPorteLigue(id, rapide = false) {
   if ($('pl-inv')) $('pl-inv').onclick = () => investirLigue(); $('pl-lg').onclick = () => ouvrirLigue(Number(id));
   majCourbeLigue(Number(id), tot);
   const ov = ps.find(p => ouverte === 'lg:' + p.t); if (ov) courbePosition(ov.t, 'lg:' + ov.t, ords);
+  prechargerCourt(ps.map(p => p.t));
 }
 function rafraichirLg() { if (ecranCourant() === 'portefeuille') vPorte(); else vLg(); chargerLigues(); }
 function vPorte() {
@@ -3734,6 +3759,7 @@ function vPorte() {
   $('p-liste').querySelectorAll('[data-f]').forEach(b => b.onclick = () => ouvrirTitre(b.dataset.f));
   brancherAuto($('p-liste'), autoGen());
   if (ouverte && porte.some(p => p.titre === ouverte)) courbePosition(ouverte);
+  prechargerCourt(porte.map(p => p.titre));
   $('p-liste').querySelectorAll('[data-a]').forEach(b => b.onclick = () => { ordreLig = null; sel = b.dataset.a; sens = 'achat'; montant = null; aller('ordre'); });
   $('p-liste').querySelectorAll('[data-v]').forEach(b => b.onclick = () => { ordreLig = null; sel = b.dataset.v; sens = 'vente'; montant = null; aller('ordre'); });
 }
@@ -3822,7 +3848,8 @@ function blocAuto(p, X = autoGen()) {
 }
 
 async function courbePosition(t, cle = t, ords = ordres) {
-  const h = await chargerHisto(t); if (ouverte !== cle || !$('p-courbe')) return;
+  if (!histo[t] && !court[t] && $('p-courbe') && !$('p-courbe').innerHTML) $('p-courbe').innerHTML = '<text x="171" y="62" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#6A6477">chargement de la courbe…</text>';
+  const h = await chargerCourt(t); if (ouverte !== cle || !$('p-courbe')) return;
   const s = depuisN(h, 168);
   if (s.length < 2) { $('p-courbe').innerHTML = '<text x="171" y="58" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#6A6477">historique en cours de constitution</text>'; return; }
   const marqueurs = ords.filter(o => o.titre === t && o.sens === 'investir').map(o => ({t: new Date(o.cree_le), p: Number(o.prix)}));
