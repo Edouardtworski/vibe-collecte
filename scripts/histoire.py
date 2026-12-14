@@ -258,6 +258,96 @@ def diplo(a1, a2):
     return out
 
 
+# 14/12 (décision d'Eddy) : « la une d'il y a 100 ans » en vraie partie — texte de la une du Petit Parisien (14/12/1926 →
+# 31/12/1927), lu depuis le navigateur du PC d'Eddy (Gallica, f1.texteBrut), gardé dans etudes/une100-textes.json.gz
+# ({jour: {a: ark du numéro, t: texte}}) ; manches = gros titres en capitales qui citent une seule ville, et dépêches
+# « TITRE Ville, 9 juin (dép. P. Parisien.) Texte… » quand la ville revient dans le titre ou le texte
+ANCIENS = {"tokio": "tokyo", "changhai": "shanghai", "hankeou": "wuhan", "tien tsin": "tianjin", "pekin": "pekin",
+           "canton": "guangzhou", "constantinople": "istanbul", "petrograd": "saint petersbourg", "leningrad": "saint petersbourg",
+           "nankin": "nanjing", "new york": "new york", "bombay": "mumbai", "smyrne": "izmir", "angora": "ankara",
+           "christiania": "oslo", "oslo": "oslo", "batavia": "jakarta", "saigon": "ho chi minh ville", "herlin": "berlin",
+           "londres": "londres", "londrès": "londres", "dantzig": "gdansk", "memel": "klaipeda", "reval": "tallinn"}
+MOIS_U = "janvier|février|fevrier|mars|avril|mai|juin|juillet|août|aout|septembre|octobre|novembre|décembre|decembre"
+CAP = "A-ZÉÈÊÀÂÎÔÛÇËÏ"
+TITRE_U = re.compile(r"(?:(?<=\s)|^)((?:[%s][%s'’\-]*[,:!?]?\s+|(?:A|À|DE|ET|LA|LE|LES|EN|DU|DES|AU|AUX|SUR|UN|UNE|D'\S+|L'\S+)\s+){3,18})" % (CAP, CAP))
+DEPECHE = re.compile(r"([%s][a-zéèêàâîôûçëïü'\.\-]+(?:[ -](?:[%s][a-zéèêàâîôûçëïü'\-]+|de|la|sur|en|du)){0,3})[,.]\s*(?:\d{1,2}|1er|l\S{0,2})"
+                     r"\s*\.?\s*(?:%s)\b\s*[\(\{]?[^)}]{0,45}[)}]?\.?\s+(.{30,320}?[.!?])(?=\s)" % (CAP, CAP, MOIS_U))
+
+
+def _villes_une(texte, index):
+    """Villes d'un morceau de texte (capitales ou non) : [(ville, nom, début, fin)], noms anciens compris."""
+    toks = list(re.finditer(r"[^\W_]+(?:-[^\W_]+)*", texte))
+    out, i = [], 0
+    while i < len(toks):
+        pris = 0
+        for n in (3, 2, 1):
+            if i + n > len(toks):
+                continue
+            cle = norm(" ".join(t.group() for t in toks[i:i + n])).strip()
+            cle = ANCIENS.get(cle, cle)
+            v = index.get(" " + cle + " ") or index.get(cle)
+            if v and len(cle) >= 4:
+                out.append((v, texte[toks[i].start():toks[i + n - 1].end()], toks[i].start(), toks[i + n - 1].end()))
+                pris = n
+                break
+        i += pris or 1
+    return out
+
+
+def une100(chemin):
+    import geokiosk
+    ref = geokiosk.referentiels()
+    index, pays_fr, continent = ref
+    with gzip.open(chemin, "rt", encoding="utf-8") as f:
+        unes = json.load(f)
+    out = []
+    for jour, u in sorted(unes.items()):
+        t = re.sub(r"\s+", " ", u["t"])
+        vus, n = set(), 0
+        cands = []
+        for m in DEPECHE.finditer(t):               # dépêches datées : « TITRE Ville, 9 juin (dép.) Texte »
+            debut = max(0, m.start() - 140)
+            tm = TITRE_U.search(t[debut:m.start()] + " ")
+            titre = tm.group(1).strip() if tm else ""
+            vl = _villes_une(m.group(1), index)
+            if not vl:
+                continue
+            v = vl[0][0]
+            ailleurs = [x for x in _villes_une(titre + " " + m.group(2), index)]
+            if not any(x[0]["id"] == v["id"] for x in ailleurs) or any(x[0]["id"] != v["id"] for x in ailleurs):
+                continue                           # la ville de la dépêche doit être le sujet (pas Londres qui relaie Bucarest)
+            cands.append((v, titre, m.group(2)))
+        for m in TITRE_U.finditer(t):               # gros titres en capitales qui ne citent qu'une ville
+            titre = m.group(1).strip(" ,:")
+            if not (18 <= len(titre) <= 130):
+                continue
+            vl = _villes_une(titre, index)
+            if len({x[0]["id"] for x in vl}) != 1:
+                continue
+            suite = re.match(r"\s*(.{30,260}?[.!?])(?=\s)", t[m.end():])
+            cands.append((vl[0][0], titre, suite.group(1) if suite else ""))
+        for v, titre, texte in cands:
+            if v["id"] in vus or n >= 6:
+                continue
+            complet = (titre + " — " + texte).strip(" —") if texte else titre
+            trouves = [(x, nom, a, b) for (x, nom, a, b) in _villes_une(complet, index) if x["id"] == v["id"]]
+            morceaux = [(a, b) for (_, _, a, b) in trouves]
+            if not morceaux or len(complet) < 25:
+                continue
+            masque = geokiosk.masquer(complet, morceaux)
+            if masque.count("{X}") > 3:
+                continue
+            vus.add(v["id"])
+            n += 1
+            nom = trouves[0][1]
+            nom = nom.title() if nom.isupper() else nom
+            out.append({"date": jour, "lieu": nom, "pays": pays_fr.get(v["cc"], v["cc"]), "cc": v["cc"], "lat": v["lat"],
+                        "lon": v["lon"], "titre": complet, "masque": masque, "source": "Le Petit Parisien",
+                        "url": f"https://gallica.bnf.fr/ark:/12148/{u['a']}/f1.item", "k": "une100", "ark": u["a"]})
+        print(jour, n, flush=True)
+    return out
+
+
 ROMAIN = re.compile(r"^[IVXLC]+$")
 
 
@@ -649,6 +739,8 @@ def main():
         m1, m2 = (int(sys.argv[3]), int(sys.argv[4])) if len(sys.argv) > 4 else (1, 12)
         suffixe = f"-{m1:02d}-{m2:02d}" if (m1, m2) != (1, 12) else ""
         ecrire(f"{mode}-{a}{suffixe}.json.gz", {"gdelt": gdelt, "plans": plans, "wayback": wayback, "huma": huma}[mode](a, m1, m2))
+    elif mode == "une100":
+        ecrire("une100.json.gz", une100(sys.argv[2]))
     elif mode == "diplo":
         ecrire(f"diplo-{sys.argv[2]}-{sys.argv[3]}.json.gz", diplo(int(sys.argv[2]), int(sys.argv[3])))
     elif mode == "wiki":
