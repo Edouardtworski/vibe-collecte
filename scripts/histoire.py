@@ -397,7 +397,7 @@ ATROCES = [" " + x for x in ("massacre", "pogrom", "genocide", "extermination", 
                              "attentat", "execution", "execute", "fusille", "pendu", "supplicie", "torture", "charnier")]
 
 
-NON_LIEUX = {"delta", "kennedy", "commonwealth", "liberation", "carrefour", "lincoln", "omicron", "corona", "edison"}
+NON_LIEUX = {"delta", "kennedy", "commonwealth", "liberation", "carrefour", "lincoln", "omicron", "corona", "edison", "golfe", "toyota", "maison blanche"}
 PERSONNE = re.compile(r"(?:\b[A-Z]\.\s*|\b[A-Z][a-zé]+\s+[A-Z]\.\s*)\{X\}|variant \{X\}|Compagnon de la \{X\}")
 
 
@@ -509,6 +509,16 @@ def publier(dossier, sortie):
                 continue
             if an < 1946 and any(d in n for d in ATROCES):
                 continue
+            # 14/12 : unes archivées, L'Humanité : « TOULOUSE », « Saint- Etienne- du-Rouvray », espaces en trop
+            x["lieu"] = re.sub(r"\s*-\s*", "-", x["lieu"]).strip()
+            if x["lieu"].isupper():
+                x["lieu"] = x["lieu"].title()
+            for c in ("titre", "masque"):
+                x[c] = re.sub(r"\s{2,}", " ", x[c]).strip()
+            if x.get("source") == "monde-diplomatique.fr":
+                x["date"] = x["date"][:7]                  # 14/12 : mensuel, date au mois (jamais dans « Ce jour-là »)
+                if "« {X} »" in x["masque"] or "«{X}»" in x["masque"]:
+                    continue                               # « DALLAS » : une série, un film, pas le lieu
             if (x["date"], x["lieu"]) in RETIREES:
                 continue
             if (norm(x["lieu"]).strip() in NON_LIEUX or PERSONNE.search(x["masque"])
