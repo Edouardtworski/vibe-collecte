@@ -327,8 +327,11 @@ def une100(chemin):
             suite = re.match(r"\s*(.{30,260}?[.!?])(?=\s)", t[m.end():])
             cands.append((vl[0][0], titre, suite.group(1) if suite else ""))
         for v, titre, texte in cands:
-            if v["id"] in vus or n >= 6:
-                continue
+            if v["id"] in vus or n >= 6 or norm(v["nom"]).strip() == "paris":
+                continue                           # Paris dans un journal parisien : trop facile
+            texte = re.split(r"\s[A-Z][a-zé]+[-\s]?[A-Za-z]*, \d{1,2} ", texte)[0]     # pas la dépêche suivante
+            if texte and sum(1 for c in texte if not (c.isalnum() or c in " ',.-:;!?«»’()")) > .04 * len(texte):
+                texte = ""                         # lecture machine trop bruitée : le gros titre seul
             complet = (titre + " — " + texte).strip(" —") if texte else titre
             trouves = [(x, nom, a, b) for (x, nom, a, b) in _villes_une(complet, index) if x["id"] == v["id"]]
             morceaux = [(a, b) for (_, _, a, b) in trouves]
@@ -340,7 +343,8 @@ def une100(chemin):
             vus.add(v["id"])
             n += 1
             nom = trouves[0][1]
-            nom = nom.title() if nom.isupper() else nom
+            if nom.isupper():
+                nom = re.sub(r"\b(De|Du|La|Le|Les|Sur|En|Des)\b", lambda x: x.group().lower(), nom.title())
             out.append({"date": jour, "lieu": nom, "pays": pays_fr.get(v["cc"], v["cc"]), "cc": v["cc"], "lat": v["lat"],
                         "lon": v["lon"], "titre": complet, "masque": masque, "source": "Le Petit Parisien",
                         "url": f"https://gallica.bnf.fr/ark:/12148/{u['a']}/f1.item", "k": "une100", "ark": u["a"]})
@@ -487,7 +491,7 @@ ATROCES = [" " + x for x in ("massacre", "pogrom", "genocide", "extermination", 
                              "attentat", "execution", "execute", "fusille", "pendu", "supplicie", "torture", "charnier")]
 
 
-NON_LIEUX = {"delta", "kennedy", "commonwealth", "liberation", "carrefour", "lincoln", "omicron", "corona", "edison", "golfe", "toyota", "maison blanche"}
+NON_LIEUX = {"delta", "kennedy", "commonwealth", "liberation", "carrefour", "lincoln", "omicron", "corona", "edison", "golfe", "toyota", "maison blanche", "la defense", "gilbert"}
 PERSONNE = re.compile(r"(?:\b[A-Z]\.\s*|\b[A-Z][a-zé]+\s+[A-Z]\.\s*)\{X\}|variant \{X\}|Compagnon de la \{X\}")
 
 
@@ -646,6 +650,9 @@ def publier(dossier, sortie):
                 g = trouves.get(f"{x['date']}|{x['lieu']}|")
             if g:
                 m["g"] = g
+            if x.get("k") == "une100":              # 14/12 : une du Petit Parisien d'il y a 100 ans, rangée aussi par jour
+                m["g"] = {"a": x["ark"], "p": 1, "j": x["date"], "n": "Le Petit Parisien", "m": x["lieu"], "x": ""}
+                groupes.setdefault("cent-" + x["date"][5:], []).append(m)
             groupes.setdefault(cle, []).append(m)
             if an_aussi:
                 groupes.setdefault(an_aussi, []).append(m)
@@ -653,7 +660,7 @@ def publier(dossier, sortie):
     # jour-là : les plus connus d'abord (nombre de langues de Wikipédia), 5 lieux différents, 2 par époque au plus
     par_jour = {}
     for cle, lst in groupes.items():
-        if cle.startswith(("an-", "theme-")):
+        if cle.startswith(("an-", "theme-", "cent-")):
             continue
         for m in lst:
             if len(m["d"]) == 10:
@@ -672,8 +679,26 @@ def publier(dossier, sortie):
         with open(os.path.join(sortie, f"jour-{mj}.json"), "w", encoding="utf-8") as f:
             json.dump(pris, f, ensure_ascii=False, separators=(",", ":"))
     print("ce jour-là :", len(par_jour), "jours,", sum(1 for l in par_jour.values() if len(l) >= 5), "avec 5 événements ou plus", flush=True)
+    # 14/12 : « il y a 100 ans » — 5 lieux au moins par jour ; un jour trop pauvre est complété par les unes des jours voisins
+    cent = {k: v for k, v in groupes.items() if k.startswith("cent-")}
+    tous_cent = sorted((m for v in cent.values() for m in v), key=lambda m: m["d"])
+    for k in list(cent):
+        lst = cent[k]
+        if len({m["l"] for m in lst}) < 5 and tous_cent:
+            ref_j = lst[0]["d"]
+            for m in sorted(tous_cent, key=lambda m: abs((date.fromisoformat(m["d"]) - date.fromisoformat(ref_j)).days)):
+                if len({x["l"] for x in lst}) >= 7:
+                    break
+                if m not in lst and m["l"] not in {x["l"] for x in lst}:
+                    lst.append(m)
+        lst.sort(key=lambda m: m["d"])
+        with open(os.path.join(sortie, k + ".json"), "w", encoding="utf-8") as f:
+            json.dump(lst, f, ensure_ascii=False, separators=(",", ":"))
+    print("il y a 100 ans :", len(cent), "jours", flush=True)
     index = []
     for cle, lst in groupes.items():
+        if cle.startswith("cent-"):
+            continue
         if cle.startswith("theme-"):
             lst.sort(key=lambda m: -(m.get("n") or 0))
             lst[:] = lst[:3000]

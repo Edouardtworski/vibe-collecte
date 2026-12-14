@@ -268,11 +268,13 @@
     const n0 = new Date(), mj = String(n0.getMonth() + 1).padStart(2, '0') + '-' + String(n0.getDate()).padStart(2, '0');
     const jl = (n0.getDate() === 1 ? '1er' : n0.getDate()) + ' ' + MOIS[n0.getMonth()];
     const CJ = {id: 'jour-' + mj, nom: 'Ce jour-là · ' + jl, groupe: 'jour'};
+    // 14/12 : « il y a 100 ans » = lieux tirés de la une du Petit Parisien de ce jour-là, il y a un siècle (Gallica)
+    const C100 = {id: 'cent-' + mj, nom: 'Il y a 100 ans · ' + jl + ' ' + (n0.getFullYear() - 100), groupe: 'cent'};
     if (!['direct', 'differe'].includes(choix.comment)) choix.comment = 'direct';
-    let reserve = null, actu = null, cjl = null, ix = [], ecran = 'accueil', duels = null, fv = null, etapeV = 'debut';
+    let reserve = null, actu = null, cjl = null, c100 = null, ix = [], ecran = 'accueil', duels = null, fv = null, etapeV = 'debut';
     page(entete('ESSAI') + `<div style="font-size:42px;margin-top:10px">${LOGO}</div><p class="gk-base" style="margin-bottom:10px">L’actu a une adresse.</p><div data-zone></div>`);
     const entree = () => ix.find(i => i.id === choix.partie);
-    const nomPartie = () => PERIODES[choix.partie] ? 'L’actu · ' + PERIODES[choix.partie] : choix.partie === 'cejour' ? CJ.nom
+    const nomPartie = () => PERIODES[choix.partie] ? 'L’actu · ' + PERIODES[choix.partie] : choix.partie === 'cejour' ? CJ.nom : choix.partie === 'cent' ? C100.nom
       : (() => { const i = entree(); return i ? (i.groupe === 'histoire' ? datesEp(i) + ' · ' + i.nom : i.nom) : ''; })();
     const perDuel = () => choix.partie === 'cejour' ? 'cejour-' + mj : choix.partie;
     const depuis = k => { const d = new Date(Date.now() - ({jour: 1, semaine: 7, mois: 31, annee: 366}[k]) * 864e5); return d.toISOString().slice(0, 10); };
@@ -282,10 +284,12 @@
       if (p === 'jour') return !!(P && P.etapes && P.etapes.length);
       if (PERIODES[p]) return new Set(listeActu(p).map(m => m.l)).size >= 5;
       if (p === 'cejour') return !!(cjl && cjl.length >= 3);
+      if (p === 'cent') return !!(c100 && c100.length >= 3);
       return !!entree(); };
     const duelOk = () => { if (!reserve) return false; const p = choix.partie;
       if (PERIODES[p]) return (reserve[p] || 0) >= 12;
       if (p === 'cejour') return (reserve.cejour || 0) >= 5;
+      if (p === 'cent') return false;
       return ((reserve.epoques || {})[p] || 0) >= 12; };
     const garder = () => { try { localStorage.setItem('strillo-geo-choix', JSON.stringify(choix)); } catch (e) {} };
     const ligne = (v, t, s) => `<button class="gk-li" data-v="${esc(v)}"><b>${t}</b>${s ? `<span>${esc(s)}</span>` : ''}<i>›</i></button>`;
@@ -304,7 +308,8 @@
         ${ligne('jour', 'Aujourd’hui', 'les titres du jour')}${ligne('semaine', 'La semaine', '7 derniers jours')}${ligne('mois', 'Le mois', '30 derniers jours')}${ligne('annee', 'L’année', 'depuis un an')}`;
       else if (ecran === 'histoire') { const y = n0.getFullYear() - 100;
         z.innerHTML = `<button class="gk-ret" data-e="accueil">‹ Retour</button><h2 class="gk-t2">🏛️ L’histoire</h2>
-        ${cjl && cjl.length >= 3 ? ligne('cejour', 'Un ' + esc(jl), 'dans l’histoire') + (y <= 1943 ? `<a class="gk-une" target="_blank" rel="noopener" href="https://gallica.bnf.fr/ark:/12148/cb34419111x/date${y}${mj.replace('-', '')}">🗞️ Lire la une du Petit Parisien d’il y a 100 ans ↗</a>` : '') : ''}
+        ${c100 && c100.length >= 3 ? ligne('cent', '🗞️ Il y a 100 ans', 'la une du Petit Parisien du ' + jl + ' ' + y) : ''}
+        ${cjl && cjl.length >= 3 ? ligne('cejour', 'Un ' + esc(jl), 'dans l’histoire') + (y <= 1943 && !(c100 && c100.length >= 3) ? `<a class="gk-une" target="_blank" rel="noopener" href="https://gallica.bnf.fr/ark:/12148/cb34419111x/date${y}${mj.replace('-', '')}">🗞️ Lire la une du Petit Parisien d’il y a 100 ans ↗</a>` : '') : ''}
         ${an.length ? `<p class="gk-k" style="margin-top:18px">UNE ANNÉE</p><div class="gk-rang">${an.map(i => `<button data-v="${esc(i.id)}"><b>${esc(datesEp(i))}</b></button>`).join('')}</div>` : ''}
         ${ep.length ? `<p class="gk-k" style="margin-top:10px">UNE ÉPOQUE</p>${ep.map(i => ligne(i.id, esc(datesEp(i)), i.nom)).join('')}` : ''}`; }
       else z.innerHTML = `<button class="gk-ret" data-e="accueil">‹ Retour</button><h2 class="gk-t2">🎯 Par thème</h2>
@@ -321,11 +326,12 @@
           <button class="gk-vb lime" data-solo ${so ? '' : 'disabled'}>👤<span>${p === 'jour' && f && f.fini ? 'Voir mon bilan' : 'Solo'}<small>${p === 'jour' ? 'Les mêmes titres pour tout le monde' : '5 lieux, 60 s chacun, de quoi lire après chaque réponse'}</small></span></button>
           <button class="gk-vb" data-ami ${du ? '' : 'disabled'}>⚔️<span>Défier un ami<small>En direct ou en différé</small></span></button>
           <button class="gk-vb" data-robot ${du ? '' : 'disabled'}>🤖<span>Contre le Robot<small>Tout de suite, pour tester</small></span></button>
-          ${!so ? '<p class="gk-vm">Cette partie se prépare : le solo n’est pas encore prêt.</p>' : ''}${!du ? `<p class="gk-vm">${reserve ? 'Pas encore assez de lieux pour un duel sur cette partie.' : 'Chargement des duels…'}</p>` : ''}`;
+          ${!so ? '<p class="gk-vm">Cette partie se prépare : le solo n’est pas encore prêt.</p>' : ''}${!du ? `<p class="gk-vm">${p === 'cent' ? 'Le duel sur la une d’il y a 100 ans arrive bientôt.' : reserve ? 'Pas encore assez de lieux pour un duel sur cette partie.' : 'Chargement des duels…'}</p>` : ''}`;
         c.querySelector('[data-solo]').onclick = () => { fermer();
           if (p === 'jour') return f && f.fini ? bilan(f.resultats) : solo();
           if (PERIODES[p]) return voyage({id: 'actu-' + p, nom: 'L’actu · ' + PERIODES[p], groupe: 'actu'}, listeActu(p));
           if (p === 'cejour') return voyage(CJ);
+          if (p === 'cent') return voyage(C100, c100);
           const i = entree(); if (i) voyage(i); };
         c.querySelector('[data-ami]').onclick = () => { etapeV = 'ami'; remplir(); };
         c.querySelector('[data-robot]').onclick = async () => { choix.comment = 'direct'; duelPret(); fermer(); try { const r = await rpc('geo_robot', {p_mode: choix.mode, p_periode: choix.periode}); ouvrirDuel(r.id); } catch (e) { dire2(e.message); } };
@@ -348,6 +354,7 @@
     // années, époques et thèmes (fichiers histoire/*.json publiés avec la page)
     fetch('histoire/index.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.json()).then(x => { IX = x || []; ix = IX.filter(i => i.n >= 12); maj(); }).catch(() => {});
     // « Ce jour-là » : 5 événements d'histoire survenus le même jour
+    fetch(`histoire/${C100.id}.json`).then(r => r.ok ? r.json() : []).then(l => { c100 = l || []; maj(); }).catch(() => {});
     fetch(`histoire/${CJ.id}.json`).then(r => r.ok ? r.json() : []).then(l => { cjl = l || []; maj(); }).catch(() => {});
     // l'actu en solo (semaine, mois, année) : titres de la réserve publiés en fichier
     fetch('geo-actu.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : []).then(l => { actu = l || []; maj(); }).catch(() => {});
@@ -446,6 +453,7 @@
     else try { l = await (await fetch(`histoire/${i.id}.json`)).json(); } catch (e) { return dire2('Impossible de charger cette partie.'); }
     for (let k = l.length - 1; k > 0; k--) { const r = Math.floor(Math.random() * (k + 1)); [l[k], l[r]] = [l[r], l[k]]; }
     l.sort((a, b) => (b.d.length === 10) - (a.d.length === 10));   // d'abord les événements datés au jour (lien vers la une du lendemain)
+    if (i.groupe === 'cent') { const j = i.id.slice(5); l.sort((a, b) => (b.d.slice(5) === j) - (a.d.slice(5) === j)); }   // la une du jour d'abord, puis les jours voisins
     const pris = [], vus = new Set();
     for (const m of l) { const c = m.a || m.l; if (vus.has(c)) continue; vus.add(c); pris.push(m); if (pris.length === 5) break; }
     pris.sort((a, b) => a.d < b.d ? -1 : 1);
