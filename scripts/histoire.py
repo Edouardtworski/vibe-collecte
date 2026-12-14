@@ -227,6 +227,37 @@ def huma(annee, m1=1, m2=12):
     return out
 
 
+def diplo(a1, a2):
+    """14/12 (essai, demande d'Eddy) : Le Monde diplomatique, sommaire de chaque numéro mensuel (en ligne depuis 1954) ;
+    titres = textes des liens vers les articles du numéro ; date = le 1er du mois (journal mensuel)."""
+    import html as H
+    import geokiosk
+    ref = geokiosk.referentiels()
+    out = []
+    for a in range(a1, a2 + 1):
+        for mo in range(1, 13):
+            url = f"https://www.monde-diplomatique.fr/{a}/{mo:02d}/"
+            brut, cs = _lire_brut(url, essais=2)
+            time.sleep(PAUSE)
+            if not brut:
+                continue
+            h = _texte(brut, cs)
+            titres, vus = [], set()
+            for m in re.finditer(r"<a\b[^>]*?href=[\"']?([^\"' >]*/%d/%02d/[^\"' >]+)[^>]*>(.*?)</a>" % (a, mo), h, re.S | re.I):
+                txt = re.sub(r"\s+", " ", H.unescape(re.sub(r"<[^>]+>", " ", m.group(2)))).strip()
+                if 12 <= len(txt) <= 200 and txt not in vus:
+                    vus.add(txt)
+                    titres.append(("monde-diplomatique.fr", txt, urllib.parse.urljoin(url, m.group(1))))
+            n = 0
+            for e in geokiosk.analyser(titres, ref):
+                mm = _choisir(e)
+                if mm and n < 10:
+                    out.append(dict(geokiosk.fiche(e, mm, ref), date=f"{a}-{mo:02d}-01"))
+                    n += 1
+            print(a, mo, len(titres), "titres,", n, "manches", flush=True)
+    return out
+
+
 ROMAIN = re.compile(r"^[IVXLC]+$")
 
 
@@ -608,6 +639,8 @@ def main():
         m1, m2 = (int(sys.argv[3]), int(sys.argv[4])) if len(sys.argv) > 4 else (1, 12)
         suffixe = f"-{m1:02d}-{m2:02d}" if (m1, m2) != (1, 12) else ""
         ecrire(f"{mode}-{a}{suffixe}.json.gz", {"gdelt": gdelt, "plans": plans, "wayback": wayback, "huma": huma}[mode](a, m1, m2))
+    elif mode == "diplo":
+        ecrire(f"diplo-{sys.argv[2]}-{sys.argv[3]}.json.gz", diplo(int(sys.argv[2]), int(sys.argv[3])))
     elif mode == "wiki":
         ecrire(f"wiki-{sys.argv[2]}-{sys.argv[3]}.json.gz", wiki(int(sys.argv[2]), int(sys.argv[3])))
     elif mode == "publier":
