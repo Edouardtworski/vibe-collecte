@@ -2770,7 +2770,7 @@ $('o-cta').onclick = async () => {
   await charger();
 };
 function prixMoyen(t) {
-  const a = ordres.filter(o => o.titre === t && o.sens === 'investir');
+  const a = achatsEnCours(ordres, t);
   const m = a.reduce((s, o) => s + Number(o.montant), 0), q = a.reduce((s, o) => s + Number(o.montant) / Number(o.prix), 0);
   return q ? m / q : null;
 }
@@ -3719,7 +3719,7 @@ async function vPorteLigue(id, rapide = false) {
     <div style="display:flex;gap:8px;margin-top:12px">${etatL(l) === 'cours' ? '<button type="button" class="btn violet" id="pl-inv" style="min-height:42px;font-size:14px">＋ Investir</button>' : ''}<button type="button" class="btn contour" id="pl-lg" style="min-height:42px;font-size:14px">Voir la ligue ›</button></div>
     ${(LA.achats || []).length ? `<div class="rub">⏱ ACHATS PROGRAMMÉS</div><div class="liste" style="gap:7px">${LA.achats.map(a => `<div class="pa-l"><span class="i">${a.mode === 'cours' ? '🎯' : '🕐'}</span><span class="t"><b>${fmt(a.montant)} Ⓢ sur ${esc(nom(a.titre))}</b><small>${esc(txtAchat(a))} · strilli réservés · jusqu'au ${new Date(a.expire).toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'})}</small></span><button type="button" class="x" data-lpa="${a.id}">Annuler</button></div>`).join('')}</div>` : ''}
     <div class="rub">MES POSITIONS</div>
-    <div class="liste">${ps.length ? ps.map(p => { const pv = Number(p.investi) ? Number(p.valeur) / Number(p.investi) - 1 : 0, o = ouverte === 'lg:' + p.t, achats = ords.filter(x => x.titre === p.t && x.sens === 'investir'), px = Number(p.q) ? Number(p.valeur) / Number(p.q) : 0;
+    <div class="liste">${ps.length ? ps.map(p => { const pv = Number(p.investi) ? Number(p.valeur) / Number(p.investi) - 1 : 0, o = ouverte === 'lg:' + p.t, achats = achatsEnCours(ords, p.t), px = Number(p.q) ? Number(p.valeur) / Number(p.q) : 0;
       const lots = achats.slice(-6).map(a => { const val = Number(a.montant) * px / Number(a.prix), rr = val / Number(a.montant) - 1;
         return `<div class="lot"><span style="color:var(--gris);min-width:0"><span class="q">${heureMsg(a.cree_le)}</span>investi ${fmt(a.montant)} au cours de ${fmt(a.prix)}</span><span class="${cls(rr)}">${fmt(val)} · ${pct(rr)}</span></div>`; }).join('');
       return `<div class="pos${o ? ' ouverte' : ''}"><button type="button" data-lp="${esc(p.t)}" aria-expanded="${o}"><span style="flex:1 1 auto;min-width:0"><span class="nom">${esc(nom(p.t))}</span><span class="sous">investi ${fmt(p.investi)} Ⓢ · ${achats.length} achat${achats.length > 1 ? 's' : ''}${(a => !a ? '' : a.mode === 'date' ? ' · ⏱ revente ' + esc(quandTxt(a.quand)) : ' · ⏱ revente auto')(XA.autos.find(a => a.titre === p.t))}</span></span><span style="text-align:right"><span style="display:block;font-family:var(--mono);font-weight:600;font-size:14px">${fmt(p.valeur)} Ⓢ</span><span class="${cls(pv)}" style="display:block;font-family:var(--mono);font-size:11px;font-weight:600">${pct(pv)}</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${o ? '#6D4AFF' : '#6A6477'}" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex:0 0 auto;transform:rotate(${o ? 180 : 0}deg)"><polyline points="6,10 12,16 18,10"/></svg></button>${o ? `<div class="lots"><svg id="p-courbe" viewBox="0 0 342 120" style="touch-action:pan-y;display:block;width:100%;height:auto;margin-bottom:2px" role="img" aria-label="Cours sur 7 jours, avec tes achats"></svg><div class="axes" id="p-axes" style="padding:0 2px 6px"></div>${lots}${etatL(l) === 'cours' ? blocAuto({titre: p.t, prix: px, valeur: Number(p.valeur), investi: Number(p.investi)}, XA) : ''}<button type="button" class="btn contour" style="min-height:38px;font-size:13px;margin-top:4px" data-lf="${esc(p.t)}">Voir la fiche du titre</button>${etatL(l) === 'cours' ? `<div style="display:flex;gap:8px"><button type="button" class="btn violet" style="min-height:38px;font-size:13px" data-la="${esc(p.t)}">Renforcer</button><button type="button" class="btn contour" style="min-height:38px;font-size:13px" data-lv2="${esc(p.t)}">Vendre</button></div>` : ''}</div>` : ''}</div>`; }).join('')
@@ -3750,7 +3750,7 @@ function vPorte() {
   vAchatsProg();
   if (!porte.length) { $('p-liste').innerHTML = '<div class="vide">Aucune position pour l\'instant. Cherche un nom dans le Marché et investis.</div>'; return; }
   $('p-liste').innerHTML = porte.map(p => {
-    const pv = p.valeur / p.investi - 1, o = ouverte === p.titre, achats = ordres.filter(x => x.titre === p.titre && x.sens === 'investir');
+    const pv = p.valeur / p.investi - 1, o = ouverte === p.titre, achats = achatsEnCours(ordres, p.titre);
     const lots = achats.slice(-6).map(a => { const val = Number(a.montant) * Number(p.prix) / Number(a.prix), r = val / Number(a.montant) - 1;
       return `<div class="lot"><span style="color:var(--gris);min-width:0"><span class="q">${heureMsg(a.cree_le)}</span>investi ${fmt(a.montant)} au cours de ${fmt(a.prix)}</span><span class="${cls(r)}">${fmt(val)} · ${pct(r)}</span></div>`; }).join('');
     return `<div class="pos${o ? ' ouverte' : ''}"><button type="button" data-p="${esc(p.titre)}" aria-expanded="${o}"><span style="flex:1 1 auto;min-width:0"><span class="nom">${esc(nom(p.titre))}</span><span class="sous">investi ${fmt(p.investi)} Ⓢ · ${achats.length} achat${achats.length > 1 ? 's' : ''}${(a => !a ? '' : a.mode === 'date' ? ' · ⏱ revente ' + esc(quandTxt(a.quand)) : ' · ⏱ revente auto')(autos.find(a => a.titre === p.titre))}</span></span><span style="text-align:right"><span style="display:block;font-family:var(--mono);font-weight:600;font-size:14px">${fmt(p.valeur)} Ⓢ</span><span class="${cls(pv)}" style="display:block;font-family:var(--mono);font-size:11px;font-weight:600">${pct(pv)}</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${o ? '#6D4AFF' : '#6A6477'}" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex:0 0 auto;transform:rotate(${o ? 180 : 0}deg)"><polyline points="6,10 12,16 18,10"/></svg></button>${o ? `<div class="lots"><svg id="p-courbe" viewBox="0 0 342 120" style="touch-action:pan-y" role="img" aria-label="Cours sur 7 jours, avec tes achats" style="display:block;width:100%;height:auto;margin-bottom:2px"></svg><div class="axes" id="p-axes" style="padding:0 2px 6px"></div>${lots}${blocAuto(p)}<button type="button" class="btn contour" style="min-height:38px;font-size:13px;margin-top:4px" data-f="${esc(p.titre)}">Voir la fiche du titre</button><div style="display:flex;gap:8px"><button type="button" class="btn violet" style="min-height:38px;font-size:13px" data-a="${esc(p.titre)}">Renforcer</button><button type="button" class="btn contour" style="min-height:38px;font-size:13px" data-v="${esc(p.titre)}">Vendre</button></div></div>` : ''}</div>`;
@@ -3847,12 +3847,23 @@ function blocAuto(p, X = autoGen()) {
     <p class="auto-n">${note} Vérifié à chaque mise à jour des cours ; toute la position est revendue au cours du moment. Laisse une case vide pour ne régler qu'un seul seuil.</p></div>`;
 }
 
+// 14/12 (remarque d'Eddy : un achat déjà revendu restait affiché) : seulement les achats faits depuis la dernière fois
+// que la position est retombée à zéro (quantité = montant / cours, achats moins ventes, dans l'ordre des dates)
+function achatsEnCours(ords, t) {
+  let q = 0, haut = 0, l = [];
+  for (const o of ords.filter(x => x.titre === t).sort((a, b) => new Date(a.cree_le) - new Date(b.cree_le))) {
+    const n = Number(o.montant) / Number(o.prix || 1);
+    if (o.sens === 'investir') { if (q <= haut * 1e-4) { l = []; haut = 0; } q += n; haut = Math.max(haut, q); l.push(o); }
+    else q -= n;
+  }
+  return q > haut * 1e-4 ? l : [];
+}
 async function courbePosition(t, cle = t, ords = ordres) {
   if (!histo[t] && !court[t] && $('p-courbe') && !$('p-courbe').innerHTML) $('p-courbe').innerHTML = '<text x="171" y="62" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#6A6477">chargement de la courbe…</text>';
   const h = await chargerCourt(t); if (ouverte !== cle || !$('p-courbe')) return;
   const s = depuisN(h, 168);
   if (s.length < 2) { $('p-courbe').innerHTML = '<text x="171" y="58" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#6A6477">historique en cours de constitution</text>'; return; }
-  const marqueurs = ords.filter(o => o.titre === t && o.sens === 'investir').map(o => ({t: new Date(o.cree_le), p: Number(o.prix)}));
+  const marqueurs = achatsEnCours(ords, t).map(o => ({t: new Date(o.cree_le), p: Number(o.prix)}));
   graphe($('p-courbe'), s, {H: 120, marqueurs});
   const et = [0, .5, 1].map(f => s[Math.round(f * (s.length - 1))].h);
   const anciens = marqueurs.some(m => m.t < s[0].h);
