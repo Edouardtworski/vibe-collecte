@@ -274,6 +274,17 @@ DEPECHE = re.compile(r"([%s][a-zéèêàâîôûçëïü'\.\-]+(?:[ -](?:[%s][a-
                      r"\s*\.?\s*(?:%s)\b\s*[\(\{]?[^)}]{0,45}[)}]?\.?\s+(.{30,320}?[.!?])(?=\s)" % (CAP, CAP, MOIS_U))
 
 
+TITRES_PERS = {"general", "lord", "marechal", "president", "roi", "reine", "miss", "sir", "lady", "colonel", "capitaine", "docteur", "m",
+               "mme", "comte", "duc", "prince", "princesse", "imperatrice", "empereur", "cardinal", "amiral", "mgr", "abbe", "pere", "saint"}
+
+
+def _lisible(t):
+    """Lecture machine assez propre : au moins 3 mots sur 4 sont des mots français connus."""
+    from wordfreq import zipf_frequency
+    mots = re.findall(r"[^\W\d_]+", t)
+    return bool(mots) and sum(1 for m in mots if zipf_frequency(m.lower(), "fr") > 1 or m[:1].isupper()) >= .75 * len(mots)
+
+
 def _villes_une(texte, index):
     """Villes d'un morceau de texte (capitales ou non) : [(ville, nom, début, fin)], noms anciens compris."""
     toks = list(re.finditer(r"[^\W_]+(?:-[^\W_]+)*", texte))
@@ -286,7 +297,8 @@ def _villes_une(texte, index):
             cle = norm(" ".join(t.group() for t in toks[i:i + n])).strip()
             cle = ANCIENS.get(cle, cle)
             v = index.get(" " + cle + " ") or index.get(cle)
-            if v and len(cle) >= 4:
+            avant = norm(texte[max(0, toks[i].start() - 14):toks[i].start()]).split()[-1:] if i else []
+            if v and len(cle) >= 4 and (len(cle) >= 5 or v["pop"] >= 250000) and not (avant and avant[0] in TITRES_PERS):
                 out.append((v, texte[toks[i].start():toks[i + n - 1].end()], toks[i].start(), toks[i + n - 1].end()))
                 pris = n
                 break
@@ -330,12 +342,14 @@ def une100(chemin):
             if v["id"] in vus or n >= 6 or norm(v["nom"]).strip() == "paris":
                 continue                           # Paris dans un journal parisien : trop facile
             texte = re.split(r"\s[A-Z][a-zé]+[-\s]?[A-Za-z]*, \d{1,2} ", texte)[0]     # pas la dépêche suivante
-            if texte and sum(1 for c in texte if not (c.isalnum() or c in " ',.-:;!?«»’()")) > .04 * len(texte):
+            if texte and (not _lisible(texte) or sum(1 for c in texte if not (c.isalnum() or c in " ',.-:;!?«»’()")) > .04 * len(texte)):
                 texte = ""                         # lecture machine trop bruitée : le gros titre seul
             complet = (titre + " — " + texte).strip(" —") if texte else titre
             trouves = [(x, nom, a, b) for (x, nom, a, b) in _villes_une(complet, index) if x["id"] == v["id"]]
             morceaux = [(a, b) for (_, _, a, b) in trouves]
             if not morceaux or len(complet) < 25:
+                continue
+            if not _lisible(titre):
                 continue
             masque = geokiosk.masquer(complet, morceaux)
             if masque.count("{X}") > 3:
