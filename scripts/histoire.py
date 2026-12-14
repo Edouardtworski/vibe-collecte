@@ -759,6 +759,9 @@ def charger(sortie):
     for jour, lieu in sorted(RETIREES):                    # 11/12 : hors des tirages, sans casser les duels déjà joués
         sb.appel("PATCH", "/rest/v1/geo_lieux?jour=eq." + jour + "&lieu=eq." + urllib.parse.quote(lieu)
                  + "&epoque=not.is.null", {"epoque": "theme-retire"}, prefer="return=minimal")
+    # 14/12 : unes d'il y a 100 ans — tout est d'abord sorti des tirages, puis seules les manches relues y reviennent ci-dessous
+    sb.appel("PATCH", "/rest/v1/geo_lieux?source=eq." + urllib.parse.quote("Le Petit Parisien") + "&epoque=eq.1919-1938",
+             {"epoque": "theme-retire"}, prefer="return=minimal")
     total = 0
     for i in index:
         with open(os.path.join(sortie, i["id"] + ".json"), encoding="utf-8") as f:
