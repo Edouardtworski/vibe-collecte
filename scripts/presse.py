@@ -32,6 +32,7 @@ import urllib.parse
 import urllib.request
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
+DORMANTS_ACTIF = False   # 15/12 : essai à blanc d'abord (supabase/dormants.sql)
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sources import exclu                         # noqa: E402  (sites écartés des cours, 1/12)
@@ -374,6 +375,20 @@ def main():
         k += 1000
     t0 = time.time()
     noms = [t["titre"] for t in titres]
+    # Mots « endormis » (15/12, décision d'Eddy, supabase/dormants.sql) : pas cités depuis 24 h, cours au plancher, ni détenus,
+    # ni suivis, ni visés par un ordre automatique ou récent → recalculés seulement au passage de l'heure pile (le calcul
+    # rattrape les quarts d'heure manqués). DORMANTS_ACTIF = False : essai « à blanc » (on mesure, on recalcule tout).
+    try:
+        t_d = time.time()
+        r_d = sb.appel("POST", "/rest/v1/rpc/titres_a_avancer", {}, essais=1) or {}
+        liste_d = r_d.get("liste") or []
+        pile = datetime.now(timezone.utc).minute < 15
+        print(f"Mots endormis : {r_d.get('dormants')} sur {len(noms)} (tri en {time.time() - t_d:.1f} s)"
+              + ("" if DORMANTS_ACTIF else " — à blanc, tout est recalculé") + (" — heure pile, tout est recalculé" if pile else ""))
+        if DORMANTS_ACTIF and not pile and liste_d and len(liste_d) <= len(noms):
+            noms = liste_d
+    except Exception as e:
+        print(f"Tri des mots endormis en échec ({e}) : tout est recalculé")
     for i in range(0, len(noms), 20):            # par paquets de 20, sous le délai de Supabase
         paquet = noms[i:i + 20]
         try:
