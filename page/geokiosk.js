@@ -242,7 +242,7 @@
   // ───── ouverture et accueil ─────
   async function ouvrir(el, o) {
     racine = el; opts = o || {};
-    if (!el.dataset.gal) { el.dataset.gal = 1; el.addEventListener('click', async ev => { const b = ev.target.closest('[data-gal]'); if (!b) return;
+    if (!el.dataset.galBranche) { el.dataset.galBranche = 1; el.addEventListener('click', async ev => { const b = ev.target.closest('[data-gal]'); if (!b || b === el || !el.contains(b)) return;
       try { await navigator.clipboard.writeText(b.dataset.gal); b.textContent = 'Copié ✓'; } catch (e) { b.textContent = b.dataset.gal; } }); }
     if (!document.getElementById('gk-css')) { const s = document.createElement('style'); s.id = 'gk-css'; s.textContent = CSS; document.head.appendChild(s); }
     page(entete('GEOKIOSK') + '<p>Chargement…</p>');
