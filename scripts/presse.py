@@ -32,7 +32,7 @@ import urllib.parse
 import urllib.request
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
-DORMANTS_ACTIF = False   # 15/12 : essai à blanc d'abord (supabase/dormants.sql)
+DORMANTS_ACTIF = True   # 15/12 : essai à blanc d'abord (supabase/dormants.sql)
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sources import exclu                         # noqa: E402  (sites écartés des cours, 1/12)
