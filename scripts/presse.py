@@ -397,7 +397,7 @@ def main():
             print(f"paquet {i // 20} : {e} ; reprise titre par titre")
             for t in paquet:
                 sb.appel("POST", "/rest/v1/rpc/avancer_titre", {"t": t})
-    print(f"{len(titres)} titres recalculés en {time.time() - t0:.0f} s.")
+    print(f"{len(noms)} titres recalculés sur {len(titres)} en {time.time() - t0:.0f} s.")
     # ménage (5/12, demande d'Eddy) : la nuit seulement, entre 1 h et 2 h UTC (2 h-3 h à Paris, le moment où l'on joue le
     # moins) : vieux articles effacés, titres de plus de 7 jours vidés, courbes de plus d'un mois tassées. Rien de tout ça ne
     # change les cours ni ce que voient les joueurs. Le jour : seulement le classement des mots par rubrique, chaque heure.
