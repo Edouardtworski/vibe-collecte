@@ -35,6 +35,13 @@ ligne("tout", [m["ms"] for m in maj])
 print("\nSelon le moment dans le quart d'heure (la mise à jour des cours commence à :00, :15, :30, :45 et dure ~3 à 6 min) :")
 for a, b, nom in ((0, 2, "0-2 min après"), (2, 6, "2-6 min après (base occupée)"), (6, 15, "6-15 min après (base calme)")):
     ligne(nom, [m["ms"] for m in maj if a <= m["t"].minute % 15 < b])
+COUPURE = datetime(2026, 12, 15, 16, 0, tzinfo=timezone.utc)   # mots endormis activés (17 h à Paris)
+print("\nAvant / après les mots endormis (15/12 à 17 h ; mesures de plus de 60 s écartées) :")
+for nom, f in (("avant", lambda m: m["t"] < COUPURE), ("après", lambda m: m["t"] >= COUPURE)):
+    l = [m for m in maj if f(m) and m["ms"] <= 60000]
+    ligne(nom + " · tout", [m["ms"] for m in l])
+    ligne(nom + " · 2-6 min après (mise à jour)", [m["ms"] for m in l if 2 <= m["t"].minute % 15 < 6])
+    ligne(nom + " · le reste du temps", [m["ms"] for m in l if not 2 <= m["t"].minute % 15 < 6])
 print("\nSelon la connexion :")
 par = defaultdict(list)
 for m in maj: par[m["net"]].append(m["ms"])
