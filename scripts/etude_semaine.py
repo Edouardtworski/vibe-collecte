@@ -24,7 +24,7 @@ for c in cotes:
     v = [x for x in (cv.get(c["titre"]) or []) if x]
     if len(v) < 24: continue
     a, b = float(v[0]), float(c["base"])
-    L.append(dict(t=c["titre"].lstrip("$"), cat=c["cat"], a=a, b=b, pct=(b / a - 1) * 100, m=c["mentions24h"] or 0, mx=max(map(float, v))))
+    L.append(dict(t=c["titre"].lstrip("$"), cat=c["cat"], a=a, b=b, pct=(b / a - 1) * 100, m=c["mentions24h"] or 0, mx=max(map(float, v)), moy=sum(map(float, v)) / len(v)))
 print("RAPPORT-DEBUT")
 print(f"{len(L)} mots non sensibles avec une courbe sur {J} jours")
 top = sorted([x for x in L if x["b"] >= 300 and x["m"] >= 5], key=lambda x: -x["pct"])[:25]
@@ -33,4 +33,7 @@ for nom, l in (("TOP (cours actuel >= 300, >= 5 mentions 24 h)", top), ("FLOP (c
     print("\n" + nom)
     for x in l:
         print(f"  {x['pct']:+8.0f} %  {x['t']:<32} {x['cat'] or '':<10} {x['a']:>8.0f} -> {x['b']:>8.0f}  pic {x['mx']:>8.0f}  mentions24h {x['m']}")
+print("\nPLUS CHERS (cours moyen sur la periode)")
+for x in sorted(L, key=lambda x: -x["moy"])[:15]:
+    print(f"  moyenne {x['moy']:>8.0f}  {x['t']:<32} {x['cat'] or '':<10} actuel {x['b']:>8.0f}  pic {x['mx']:>8.0f}")
 print("RAPPORT-FIN")
