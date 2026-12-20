@@ -50,7 +50,7 @@ def bulle(im, mot, coul):
     c = calque(); d = ImageDraw.Draw(c)
     d.rounded_rectangle((313, 196, 713, 366), radius=72, fill=coul)
     d.polygon([(352, 340), (412, 356), (362, 412)], fill=coul)
-    texte_centre(d, (513, 276), mot, f(NOIR, 130), (20, 20, 20))
+    texte_centre(d, (513, 276), mot, ajuster(mot, 130, 330), (20, 20, 20))
     poser(im, c, 4)
 
 def lignes(im, items, coul):
