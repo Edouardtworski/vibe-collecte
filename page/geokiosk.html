@@ -54,7 +54,8 @@ button{font:inherit;cursor:pointer}
 <body>
 <section id="e-geo"><div class="porte"><div class="logo" style="font-size:40px"><span class="gk-logo">ge<svg class="gk-lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#D9F24B" stroke-width="2.6"/><ellipse cx="12" cy="12" rx="4.3" ry="10" fill="none" stroke="#D9F24B" stroke-width="1.9"/><line x1="2" y1="12" x2="22" y2="12" stroke="#D9F24B" stroke-width="1.9"/></svg>K<span class="gk-lo">ı<svg viewBox="0 0 24 34" aria-hidden="true"><path d="M12 1C6 1 1 6 1 12c0 9 11 21 11 21s11-12 11-21C23 6 18 1 12 1z" fill="#CE2F4C"/><circle cx="12" cy="12" r="4.5" fill="#0B1220"/></svg></span>osk</span></div><p class="gk-base">L’actu a une adresse.</p><p>Chargement…</p></div></section>
 <div id="toast" hidden></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" crossorigin="anonymous"></script>
+<script>/* 20/12 : si jsDelivr ne répond pas, même fichier sur unpkg */ if (!window.supabase) document.write('<script src="https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" crossorigin="anonymous"><\/script>');</script>
 <script src="config.js"></script>
 <script src="visite.js" defer></script>
 <script>

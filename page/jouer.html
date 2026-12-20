@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800;12..96,900&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&display=swap">
+<link rel="stylesheet" crossorigin="anonymous" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800;12..96,900&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&display=swap">
 <style>
 :root{--papier:#FAF8F3;--encre:#191523;--encre2:#241E33;--trait:#E2DED2;--trait2:#37304A;--gris:#6A6477;--gris2:#A49DB5;--violet:#6D4AFF;--lime:#D9F24B;--up:#0C8F57;--up2:#3FD68F;--down:#CE2F4C;--down2:#FF6D85;--blanc:#FFFFFF;--soft:#F1EEE6;
 --titre:'Bricolage Grotesque',system-ui,sans-serif;--texte:'Instrument Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;color-scheme:light}
@@ -1431,7 +1431,7 @@ body.sans-chat .z-chat-c,body.sans-chat .cote-g{display:none!important}
   </section>
 
   <section class="ecran pad" id="e-config" hidden>
-    <div class="onb"><h1>Le jeu n'est pas encore branché.</h1><p>La <a href="./" style="text-decoration:underline">cote en direct</a> est déjà consultable.</p></div>
+    <div class="onb"><h1>Connexion impossible.</h1><p>Le jeu n'a pas pu se charger. Vérifie ta connexion, puis réessaie.</p><button type="button" class="btn violet" id="cfg-re" style="margin-top:18px" onclick="(async()=>{try{for(const k of await caches.keys())if(k.startsWith('strillo-'))await caches.delete(k)}catch(e){}location.reload()})()">Réessayer</button></div>
   </section>
 </div>
 
@@ -1472,7 +1472,8 @@ body.sans-chat .z-chat-c,body.sans-chat .cote-g{display:none!important}
 </div>
 <div id="gong" role="dialog" aria-label="Résultat de la mise à jour" hidden></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" crossorigin="anonymous"></script>
+<script>/* 20/12 : si jsDelivr ne répond pas, même fichier sur unpkg */ if (!window.supabase) document.write('<script src="https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" crossorigin="anonymous"><\/script>');</script>
 <script src="config.js"></script>
 <script src="visite.js" defer></script>
 <script>

@@ -6,7 +6,7 @@ self.addEventListener('install', () => self.skipWaiting());
 //   et recharge quand une nouvelle version est publiée) ; sans réseau, la copie suffit ;
 // · icônes, config.js, bibliothèque Supabase, polices : gardées dans le téléphone ;
 // · tout le reste (cours, base, revue, radio…) passe directement par le réseau.
-const PAGE = 'strillo-page', LIB = 'strillo-lib-1';
+const PAGE = 'strillo-page', LIB = 'strillo-lib-2';
 const clePage = u => new Request(u.origin + u.pathname);   // ?ligue=… et #… ignorés : une seule copie
 async function servirPage(e, req) {
   const c = await caches.open(PAGE), cle = clePage(new URL(req.url));
@@ -17,7 +17,7 @@ async function servirPage(e, req) {
 }
 async function servirLib(e, req) {
   const c = await caches.open(LIB), garde = await c.match(req);
-  const frais = fetch(req).then(r => { if (r.ok || r.type === 'opaque') c.put(req, r.clone()); return r; });
+  const frais = fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); return r; });   // 20/12 : jamais une réponse opaque (une erreur pouvait être gardée)
   if (garde) { e.waitUntil(frais.catch(() => {})); return garde; }
   return frais;
 }
