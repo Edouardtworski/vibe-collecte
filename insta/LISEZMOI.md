@@ -19,8 +19,8 @@
   `etude-joueurs-semaine.yml` pour le top des joueurs), prépare une réponse en brouillon et prévient Eddy (« ok » = envoi).
 - 20/12, décision d'Eddy : les trois tâches envoient DIRECTEMENT à Alice (toujours sur son Gmail, jamais sur son adresse pro, où un
   envoi du 20/12 n'est pas arrivé) et préviennent Eddy après ; elles n'écrivent à personne d'autre.
-- Tâches « STRILLO · Commentaires Instagram » (9 h 37, 13 h 37, 18 h 37 : 2 ou 3 commentaires) et « … (soir) » (22 h 07, 0 h 07 : 1
-  commentaire), PC d'Eddy : mots en hausse de `cotes.json` (sans drame ni justice), posts de moins de 12 h des médias sur Instagram
+- Tâche « STRILLO · Commentaires Instagram » (9 h 37, 12 h 37, 17 h 37, 19 h 37, 21 h 37 : 2 commentaires par passage), PC
+  d'Eddy : mots en hausse de `cotes.json` (sans drame ni justice), posts de moins de 12 h des médias sur Instagram
   (navigateur intégré de l'appli Claude, compte @strillo_fr), commentaire au ton humain proposé à Eddy, publié seulement après son
   « ok » ; 10 par jour au plus, jamais deux fois le même média dans la journée, arrêt au moindre avertissement d'Instagram.
   Test du 20/12 : sous les posts du Monde (Vance) et de France tv sport (Bleues championnes d'Europe de handball).
