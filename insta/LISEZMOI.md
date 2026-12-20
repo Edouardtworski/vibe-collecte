@@ -17,3 +17,5 @@
 - Tâche « STRILLO · Demandes d'Alice » (7 h 23, 9 h 23, 12 h 23, 15 h 23, 18 h 23, 21 h 23, 23 h 23, PC d'Eddy) : lit les nouveaux mails d'Alice
   (ses deux adresses ; mails traités marqués du libellé Gmail « STRILLO traité »), fait les visuels demandés (Gemini, `top_flop.py`,
   `etude-joueurs-semaine.yml` pour le top des joueurs), prépare une réponse en brouillon et prévient Eddy (« ok » = envoi).
+- 20/12, décision d'Eddy : les trois tâches envoient DIRECTEMENT à Alice (toujours sur son Gmail, jamais sur son adresse pro, où un
+  envoi du 20/12 n'est pas arrivé) et préviennent Eddy après ; elles n'écrivent à personne d'autre.
