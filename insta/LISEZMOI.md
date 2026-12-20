@@ -4,5 +4,7 @@
   À coller après chaque vidéo Gemini (même format) avec ffmpeg concat.
 - Tâche du matin « STRILLO · Vidéos Insta du jour » (7 h 52, PC d'Eddy) : 1 à 2 vidéos + 2 photos dans Gemini
   (profil Chrome « STRILLO », extension Claude, téléchargements dans `Téléchargements\STRILLO insta` sans question),
-  carton ajouté, brouillon Gmail pour Alice ; Eddy appuie sur Envoyer (ou répond « ok »). Les réponses d'Alice guident la création.
-- Tâche du dimanche « STRILLO · Top, flop et plus chers de la semaine » (8 h 47) : `etude-semaine.yml`, brouillon Gmail pour Alice.
+  carton ajouté, brouillons Gmail pour Alice (un par vidéo, un pour les photos : le connecteur Gmail refuse plus d'environ 7 Mo
+  par envoi) ; Eddy appuie sur Envoyer (ou répond « ok »). Les réponses d'Alice guident la création : réponse à un mail de vidéo =
+  vidéos, à un mail de photos = photos ; elle peut aussi proposer les thèmes du lendemain, traités en priorité.
+- Tâche du dimanche « STRILLO · Top, flop et plus chers de la semaine » (8 h 47) : `etude-semaine.yml`, brouillon Gmail pour Alice ; ses réponses à ce mail règlent le contenu et la forme des listes.
