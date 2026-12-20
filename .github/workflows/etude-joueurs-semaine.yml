@@ -1,0 +1,17 @@
+name: STRILLO · Top des joueurs de la semaine (outil)
+on:
+  workflow_dispatch:
+    inputs:
+      jours: {description: "Nombre de jours", default: "7"}
+permissions:
+  contents: read
+jobs:
+  e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/etude_joueurs_semaine.py
+        env:
+          JOURS: ${{ inputs.jours }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
