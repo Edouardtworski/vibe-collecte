@@ -14,6 +14,6 @@
   son modèle du 20/12 (polices libres Archivo, Archivo Black, IBM Plex Mono, téléchargées au premier lancement ; logo découpé
   dans son visuel « top », que la tâche reprend dans Gmail). Fonds : photos faites dans Gemini (sans vraie personne) liées au
   n° 1 du top et du flop, floutées par le script. Usage : `python3 top_flop.py donnees.json dossier` (voir l'en-tête du fichier).
-- Tâche « STRILLO · Demandes d'Alice » (9 h 23, 12 h 23, 15 h 23, 18 h 23, 21 h 23, PC d'Eddy) : lit les nouveaux mails d'Alice
+- Tâche « STRILLO · Demandes d'Alice » (7 h 23, 9 h 23, 12 h 23, 15 h 23, 18 h 23, 21 h 23, 23 h 23, PC d'Eddy) : lit les nouveaux mails d'Alice
   (ses deux adresses ; mails traités marqués du libellé Gmail « STRILLO traité »), fait les visuels demandés (Gemini, `top_flop.py`,
   `etude-joueurs-semaine.yml` pour le top des joueurs), prépare une réponse en brouillon et prévient Eddy (« ok » = envoi).
