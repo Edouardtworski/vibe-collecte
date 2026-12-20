@@ -10,3 +10,7 @@
 - Tâche du dimanche « STRILLO · Top, flop et plus chers de la semaine » (8 h 47) : `etude-semaine.yml`, brouillon Gmail pour Alice ; ses réponses à ce mail règlent le contenu et la forme des listes ;
   si elle joint un modèle graphique (PNG, JPG, PDF ou SVG, pas Canva / Figma / .psd), le plus récent est rempli chaque dimanche
   avec les vrais mots et chiffres (une image par liste, jointe au brouillon).
+- `top_flop.py` : refait les 3 visuels « Top & flop » d'Alice (1080 × 1350 : couverture « RÉCAP <MOIS> », top, flop) d'après
+  son modèle du 20/12 (polices libres Archivo, Archivo Black, IBM Plex Mono, téléchargées au premier lancement ; logo découpé
+  dans son visuel « top », que la tâche reprend dans Gmail). Fonds : photos faites dans Gemini (sans vraie personne) liées au
+  n° 1 du top et du flop, floutées par le script. Usage : `python3 top_flop.py donnees.json dossier` (voir l'en-tête du fichier).
