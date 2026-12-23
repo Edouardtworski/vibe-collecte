@@ -13,6 +13,9 @@
                               et moins de 25 % de titres de drame ou de justice → ouvert au jeu (les joueurs qui
                               l'avaient cherché sont prévenus, comme pour une validation). Sinon il reste en attente,
                               avec le résultat dans le motif. Ça ne compte pas dans le cours : ça sert à l'admission.
+                              Même passage : règle « décès » (23/12) — une personnalité publique déjà connue
+                              (personnalites.py) en attente pour drame seulement parce que ses titres disent
+                              « mort » ou « décès » est ouverte au jeu (verifier_deces).
 
 Garde-fou technique (pas une limite de jeu) : 60 mots par passage au plus, les plus cités d'abord.
 Secrets requis : SUPABASE_URL, SUPABASE_SERVICE_KEY.
@@ -225,12 +228,19 @@ def automatique(sb):
         nc = norm(c)
         ts = {norm(t) for _, _, t in titres if t and nc in norm(t)}
         part = sum(1 for x in ts if any(d in " " + x + " " for d in DRAME_AUTO)) / len(ts) if ts else 0
+        # 23/12 (règle « décès ») : personnalité connue dont les titres ne parlent que de sa mort → pas un fait divers
+        deces = part >= 0.25 and personne(c) and part_drame(ts, HORS_DECES_AUTO) < 0.25 and personnalite(c) is True
         motif = f"Ajout automatique : {round(part * 100)} % des titres des 24 h parlent de drame, de justice ou de terrorisme" \
-            if part >= 0.25 and personne(c) else None
+            if part >= 0.25 and personne(c) and not deces else None
         etat, t = coter(sb, c, attente=motif)
+        if deces and t and etat in ("actif", "attente"):
+            try:
+                etat = "actif" if ouvrir_deces(sb, t) else etat
+            except Exception as e:
+                print(f"  {t} : règle « décès » impossible ({str(e)[:80]})")
         if etat in ("actif", "attente"):
             faits += 1
-            ajoutes.append(f"{t} ({etat}, {n} sites)")
+            ajoutes.append(f"{t} ({etat}, {n} sites{', règle décès' if deces else ''})")
     print(f"Mots ajoutés automatiquement : {len(ajoutes)}" + ("\n  " + "\n  ".join(ajoutes) if ajoutes else ""))
 
 
@@ -257,6 +267,106 @@ DRAME_AUTO = DRAME_JUSTICE + [" " + x + " " for x in (
     "terroriste terroristes terrorisme djihadiste djihadistes jihadiste jihadistes attentats tueur tueurs perpetuite "
     "tribunal juge juges jugement condamnation condamnes peine detention prisonnier evasion braquage "
     "trafic trafiquant narcotrafiquant gang fusillade").split()] + [" mis en examen ", " mise en examen "]
+
+# 23/12 (décision d'Eddy « A », cas Clint Eastwood) — règle « décès » : pour une personnalité publique déjà connue
+# (personnalites.py : page Wikipédia de plus de 30 jours, vraie personne), « mort » ou « décès » dans les titres n'est pas
+# un fait divers. Les mots de mort naturelle ci-dessous ne comptent plus dans sa part de drame ; tous les autres (meurtre,
+# attentat, victime, suicide, procès…) comptent toujours. Pour un nom qui n'est pas une personnalité connue, rien ne change.
+DECES = {" mort ", " morte ", " deces ", " decede ", " decedee ", " disparu ", " disparue ", " disparition ", " obseques "}
+HORS_DECES_AUTO = [d for d in DRAME_AUTO if d not in DECES]
+
+
+def part_drame(textes, lexique):
+    """Part des titres (normalisés, un même titre compté une fois) qui contiennent un mot du lexique."""
+    ts = set(textes)
+    return sum(1 for x in ts if any(d in " " + x + " " for d in lexique)) / len(ts) if ts else 0
+
+
+def personnalite(nom):
+    """True : personnalité publique déjà connue ; False : non ; None : Wikipédia ne répond pas (on ne sait pas)."""
+    from personnalites import Panne, fiche, raison
+    try:
+        return raison(fiche(nom)) is None
+    except Panne as e:
+        print(f"  Wikipédia injoignable pour « {nom} » ({e}) : règle « décès » non appliquée")
+        return None
+
+
+def textes_presse(sb, expr, pages=3):
+    """Titres normalisés des articles (31 jours) qui citent l'expression — lecture par « id suivant », jamais d'offset."""
+    motif = urllib.parse.quote("* " + expr.strip() + " *")
+    out, dernier = [], 0
+    for _ in range(pages):
+        page = sb.appel("GET", f"/rest/v1/presse?select=id,texte&texte=like.{motif}&id=gt.{dernier}&order=id&limit=1000",
+                        essais=2) or []
+        out += [r["texte"] for r in page]
+        if len(page) < 1000:
+            break
+        dernier = page[-1]["id"]
+    return out
+
+
+def lexique_hors_deces(sb, justice):
+    """Mots de drame de l'admission (table mots_drame), plus justice et terrorisme pour un mot ajouté automatiquement,
+    sans les mots de mort naturelle. Si la table ne se lit pas : la liste large du script (prudence)."""
+    try:
+        base = [x["mot"] for x in sb.appel("GET", "/rest/v1/mots_drame?select=mot") or []]
+    except Exception:
+        base = []
+    lex = base + DRAME_AUTO if (justice or not base) else base
+    return [d for d in dict.fromkeys(lex) if d not in DECES]
+
+
+def ouvrir_deces(sb, t, justice=True, annoncer=False):
+    """Règle « décès » appliquée au mot `t` (à n'appeler que pour une personnalité connue) : s'il est en attente pour drame,
+    ou coté « sensible », seulement à cause des mots de mort naturelle — moins de 25 % de ses titres de presse parlent d'un
+    autre drame —, il devient jouable et n'est plus « sensible ». Renvoie True si le mot est jouable à la sortie."""
+    filtre = "/rest/v1/titres?titre=eq." + urllib.parse.quote(t)
+    m = (sb.appel("GET", filtre + "&select=statut,motif,sensible,expressions") or [None])[0]
+    if not m:
+        return False
+    pour_drame = "drame" in (m.get("motif") or "")
+    if not ((m["statut"] == "attente" and pour_drame) or (m["statut"] == "actif" and m.get("sensible"))):
+        return m["statut"] == "actif"
+    ex = [e.strip() for e in (m.get("expressions") or []) if e.strip()]
+    textes = textes_presse(sb, ex[0]) if ex else []
+    p = part_drame(textes, lexique_hors_deces(sb, justice))
+    if p >= 0.25:
+        print(f"  {t} : règle « décès » non appliquée ({round(p * 100)} % des titres parlent d'un autre drame)")
+        return m["statut"] == "actif"
+    corps = {"statut": "actif", "motif": None, "sensible": False}
+    if annoncer:
+        corps["valide_le"] = datetime.now(timezone.utc).isoformat()
+    sb.appel("PATCH", filtre, corps, prefer="return=minimal")
+    sb.appel("POST", "/rest/v1/rpc/avancer_titre", {"t": t})
+    print(f"  {t} : règle « décès » (personnalité connue, {round(p * 100)} % d'autre drame sur {len(set(textes))} titres) → jouable")
+    return True
+
+
+def verifier_deces(sb):
+    """Règle « décès » pour les mots déjà en attente depuis moins de 7 jours (tapés par un joueur ou ajoutés
+    automatiquement) : en attente pour drame alors que c'est une personnalité connue dont on annonce la mort → ouverts ;
+    les joueurs qui l'avaient cherché sont prévenus, comme pour une validation. 10 mots au plus par passage, chacun revu
+    au plus une fois par 24 h (colonne verif_google) ; Wikipédia est lu par la machine GitHub, pas par la base."""
+    from personnalites import Panne, fiche, raison
+    maintenant = datetime.now(timezone.utc)
+    depuis, vieux = iso(maintenant - timedelta(days=7)), iso(maintenant - timedelta(hours=24))
+    mots = sb.appel("GET", "/rest/v1/titres?select=titre,motif,cree_par&statut=eq.attente"
+                           f"&cree_le=gt.{depuis}&and=(or(motif.like.Sujet*,motif.like.Ajout*,motif.like.Tendance*),"
+                           f"or(verif_google.is.null,verif_google.lt.{vieux}))&limit=10") or []
+    for m in mots:
+        nom = m["titre"].lstrip("$")
+        try:
+            connue = "drame" in (m.get("motif") or "") and raison(fiche(nom)) is None
+        except Panne as e:
+            print(f"  {m['titre']} : Wikipédia injoignable ({e}), revu au prochain passage"); continue
+        sb.appel("PATCH", "/rest/v1/titres?titre=eq." + urllib.parse.quote(m["titre"]),
+                 {"verif_google": maintenant.isoformat()}, prefer="return=minimal")
+        if connue:
+            try:
+                ouvrir_deces(sb, m["titre"], justice=not m.get("cree_par"), annoncer=True)
+            except Exception as e:
+                print(f"  {m['titre']} : règle « décès » impossible ({str(e)[:80]})")
 
 
 def verifier(sb):
@@ -304,6 +414,10 @@ def verifier(sb):
                      + (f", {round(drame * 100)} % drame ou justice" if bons else ""))
             sb.appel("PATCH", filtre, {"motif": motif, "verif_google": maintenant}, prefer="return=minimal")
             print(f"  {m['titre']} : reste en attente ({motif})")
+    try:                                              # 23/12 : règle « décès » (personnalité connue en attente pour drame)
+        verifier_deces(sb)
+    except Exception as e:
+        print(f"  règle « décès » : vérification impossible ({str(e)[:100]})")
 
 
 PAGE_ATTENTE = "https://edouardtworski.github.io/vibe-collecte/google-attente.json"
@@ -450,10 +564,15 @@ def tendances(sb, sortie):
             continue
         ts = set(textes)
         part = sum(1 for x in ts if any(d in " " + x + " " for d in DRAME_AUTO)) / len(ts) if ts else 0
+        # 23/12 (règle « décès ») : personnalité connue dont les titres ne parlent que de sa mort → pas un fait divers
+        deces = (part >= 0.25 and personne(c["nom"]) and part_drame(ts, HORS_DECES_AUTO) < 0.25
+                 and personnalite(c["nom"]) is True)
         motif_a = f"Tendance {'/'.join(sorted(c['sources']))} : {round(part * 100)} % des titres parlent de drame, de justice ou de terrorisme" \
-            if part >= 0.25 and personne(c["nom"]) else None
+            if part >= 0.25 and personne(c["nom"]) and not deces else None
         try:
             etat, t = coter(sb, c["nom"], attente=motif_a)
+            if deces and t and etat in ("actif", "attente") and ouvrir_deces(sb, t):
+                etat = "actif"
         except Exception as e:
             print(f"  {c['nom']} : {str(e)[:80]}"); continue
         vus[cle]["etat"] = etat

@@ -1327,6 +1327,8 @@ body.sans-chat .z-chat-c,body.sans-chat .cote-g{display:none!important}
     <div id="ad-attente"></div>
     <div class="rub">MOTS AJOUTÉS AUTOMATIQUEMENT · 7 JOURS</div>
     <div id="ad-auto"></div>
+    <div class="rub" id="ad-monde-t">VEILLE INTERNATIONALE</div>
+    <div id="ad-monde"></div>
     <div class="rub">SYNONYMES D'UN MOT</div>
     <div class="bloc" id="ad-syn">
       <form id="ad-syn-f" style="display:flex;gap:8px"><input id="ad-syn-q" placeholder="Un mot coté (ex. RSA-256)" style="flex:1;min-width:0;border:1px solid var(--trait);border-radius:12px;padding:10px 12px;font:inherit"><button type="submit" class="btn violet petit">Ouvrir</button></form>
@@ -1380,6 +1382,7 @@ body.sans-chat .z-chat-c,body.sans-chat .cote-g{display:none!important}
       <p style="margin:0;font-size:14px;line-height:1.6"><b>Un mot et sa famille :</b> un titre compte s'il contient le mot ou une variante proche (pluriel, « cryptographie » et « cryptographique »…), sans tenir compte des accents ni des majuscules. Certains mots ont aussi des synonymes ajoutés par l'équipe.</p>
       <p style="margin:0;font-size:14px;line-height:1.6"><b>De nouveaux mots chaque heure :</b> en plus des mots que vous cherchez, le jeu cote tout seul les noms et sujets qui montent dans la presse (cités par au moins 6 sites en 24 h, deux fois plus que d'habitude). Ils suivent les mêmes règles : pas de victimes, de drames ni de personnes privées. Un mot qui ne respecte pas ces règles peut être retiré du jeu ; si vous le détenez, votre position est revendue au cours du moment et un message vous prévient.</p>
       <p style="margin:0;font-size:14px;line-height:1.6"><b>Un mot encore inconnu de nos sources :</b> s'il est mis en attente faute d'articles (qu'un joueur l'ait demandé ou que le jeu l'ait repéré tout seul), le jeu le cherche aussi sur Google Actualités. S'il y trouve de vrais articles récents (au moins 5, de 3 sites différents, hors drames), le mot s'ouvre tout seul et tu es prévenu. Google ne sert qu'à cette vérification, pas au calcul du cours.</p>
+      <p style="margin:0;font-size:14px;line-height:1.6"><b>Une personnalité qui disparaît :</b> quand une personnalité publique déjà connue meurt, son nom reste jouable. Les mots « mort » ou « décès » dans les titres ne suffisent pas à la mettre en attente. Les meurtres, les attentats et les victimes de faits divers restent écartés, comme avant.</p>
       <p style="margin:0;font-size:14px;line-height:1.6"><b>Les lieux se jouent toujours :</b> un pays, une région ou une ville est un sujet, pas une personne. Même lié à un drame, il reste jouable, mais il n'est jamais mis en avant (ni FLASH, ni « Ça monte », ni bandeau, ni notification).</p>
       <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>La presse a de la mémoire :</b> un article compte à 100 % quand il sort, à 50 % au bout de 2 jours et demi, à 25 % au bout de 5 jours… Un buzz monte vite et retombe en pente douce, sans faux pics la nuit ni le week-end.</p>
     </div>
@@ -4279,6 +4282,31 @@ async function vAuto() {
     const q = await sb.rpc('admin_retirer_auto', {t: b.dataset.retire}); dire(q.error ? q.error.message : 'Mot retiré du jeu.'); vAuto(); if (!q.error) charger();
   });
 }
+// 23/12 (décision d'Eddy « A », cas Clint Eastwood) : veille internationale, la « sonnette ». Les grands médias du monde sont
+// lus toutes les 5 min par nos machines (scripts/sonnette.py) ; son journal est publié avec la page (sonnette.json).
+// Essai à blanc : les noms listés ne sont pas ajoutés au jeu. Ces articles ne comptent jamais dans les cours.
+async function vMonde() {
+  const z = $('ad-monde'); if (!z) return;
+  let d = null;
+  try { const r = await fetch('sonnette.json?' + Date.now()); if (r.ok) d = await r.json(); } catch (e) {}
+  if (!d || !d.maj) { z.innerHTML = '<div class="vide">Pas encore de relevé : il arrive à la prochaine mise à jour des cours.</div>'; return; }
+  $('ad-monde-t').textContent = 'VEILLE INTERNATIONALE · ' + (d.actif ? 'EN MARCHE' : 'ESSAI À BLANC');
+  const retard = (Date.now() - new Date(d.maj)) / 60000;
+  const quoi = s => s.etat === 'essai' ? 'AURAIT ÉTÉ AJOUTÉ' : s.etat === 'actif' ? 'AJOUTÉ' : s.etat === 'attente' ? 'EN ATTENTE' : s.etat === 'existe' ? 'DÉJÀ DANS LE JEU' : 'NON AJOUTÉ';
+  const med = s => (s.medias || []).map(m => esc(m[0]) + ' ' + new Date(m[1]).toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'}) + (m[2] ? ' (alerte)' : '')).join(', ');
+  const l = d.sonneries || [], e = d.ecartes || [], b = d.bilan7 || {};
+  z.innerHTML = `<div class="bloc">
+    <div style="font-size:12.5px;color:var(--gris);margin-bottom:6px">${d.actif ? 'Une personnalité connue, absente du jeu, qui fait les titres des grands médias étrangers entre dans le jeu tout de suite.' : 'Essai à blanc : la veille note les personnalités qu’elle aurait fait entrer dans le jeu. Rien n’est ajouté.'} Ces articles ne comptent jamais dans les cours.</div>
+    <div style="font-family:var(--mono);font-size:10.5px;color:${retard > 45 ? 'var(--down)' : 'var(--gris)'}">${fmt(d.medias)} médias lus · dernier relevé ${ilya(d.maj)}${(d.ko || []).length ? ' · en panne : ' + d.ko.map(esc).join(', ') : ''}</div>
+    ${l.length ? l.map(s => `<div style="padding:8px 0 0;border-top:1px solid var(--trait);margin-top:8px">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><b>${esc(s.nom)}</b><span style="font-family:var(--mono);font-size:10px;color:${s.etat === 'actif' ? 'var(--up)' : 'var(--gris)'}">${quoi(s)}</span></div>
+      <div style="font-family:var(--mono);font-size:10.5px;color:var(--gris)">${heureMsg(s.quand)} · ${med(s)}</div>
+      <div style="font-size:12px;color:var(--gris)">Page Wikipédia française : ${fmt(s.vues)} lectures par jour</div></div>`).join('')
+      : '<div class="vide" style="margin-top:8px">Aucune personnalité repérée pour l’instant.</div>'}
+    ${e.length ? `<details style="margin-top:10px"><summary style="font-size:12.5px;color:var(--gris);cursor:pointer">Écartées car peu connues en France (${e.length})</summary><div style="font-size:12.5px;margin-top:6px;line-height:1.7">${e.map(x => `${esc(x.nom)} <span style="color:var(--gris)">(${fmt(x.vues)} lectures par jour)</span>`).join(' · ')}</div></details>` : ''}
+    <div style="font-family:var(--mono);font-size:10px;color:var(--gris);margin-top:10px">7 JOURS : ${b.sonne || 0} repérée(s) · ${b.existe || 0} déjà dans le jeu · ${b.peu_connu || 0} peu connue(s) · ${b.drame || 0} fait(s) divers ou justice · ${(b.inconnu || 0) + (b.pas_personne || 0)} autre(s) nom(s)</div>
+  </div>`;
+}
 // 6/12 (remarque d'Eddy : « la liste des mots à valider se recharge constamment ») : l'écran Admin n'est plus redessiné à
 // chaque mise à jour des cours (toutes les 2 min), seulement quand on y arrive ; une décision sur un mot en attente retire
 // sa carte sur place (sans tout recharger ni remonter en haut) ; la liste se complète quand elle est vide.
@@ -4302,7 +4330,7 @@ document.querySelectorAll('#ad-ong [data-adt]').forEach(b => b.onclick = () => o
 async function vAdmin(force) {
   if (!moi.admin) return aller('compte');
   if (!force && !afficher.entree && $('ad-attente').childElementCount) return;
-  vAdminPlus(); vAuto(); vAttente(true);
+  vAdminPlus(); vAuto(); vMonde(); vAttente(true);
   $('ad-chiffres').innerHTML = '<div class="vide">Chargement…</div>';
   const t = await sb.rpc('tableau_bord');
   const d = t.data; if (!d) { $('ad-chiffres').innerHTML = `<div class="vide">${esc(t.error?.message || '')}</div>`; return; }

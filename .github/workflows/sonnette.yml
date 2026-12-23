@@ -1,0 +1,57 @@
+name: STRILLO · Veille internationale (sonnette, toutes les 5 min)
+
+# 23/12/2026 (décision d'Eddy « A », cas Clint Eastwood) : comptes officiels des grands médias du monde lus toutes les
+# 5 minutes. Un nom de personnalité connue, absent du jeu, est noté (essai à blanc) ou ajouté (sonnette allumée).
+# Ces articles ne comptent jamais dans les cours. Voir scripts/sonnette.py et CLAUDE.md § 6 ter.
+# Tourne près de 6 h d'affilée puis se relance ; le planning horaire le relance aussi s'il s'est arrêté
+# (un seul passage à la fois, un seul en attente).
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "veille (normal) ou simuler (rejouer les dernières heures, sans rien écrire)"
+        default: veille
+      heures:
+        description: "simuler : nombre d'heures à rejouer"
+        default: "48"
+      suivre:
+        description: "simuler : un nom à suivre en détail (ex. Clint Eastwood)"
+        default: ""
+  schedule:
+    - cron: '43 * * * *'
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: sonnette-${{ inputs.mode || 'veille' }}
+  cancel-in-progress: false
+
+jobs:
+  veille:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rejouer les dernières heures (simulation, rien n'est écrit)
+        if: inputs.mode == 'simuler'
+        timeout-minutes: 120
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          HEURES: ${{ inputs.heures }}
+          SUIVRE: ${{ inputs.suivre }}
+        run: python3 scripts/sonnette.py simuler "$HEURES" $SUIVRE
+      - name: Relever les grands médias du monde toutes les 5 minutes
+        if: inputs.mode != 'simuler'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python3 scripts/sonnette.py 340
+      - name: Se relancer
+        if: always() && inputs.mode != 'simuler'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run sonnette.yml --ref main

@@ -151,6 +151,13 @@ jobs:
         run: |
           mkdir -p /tmp/histoire
           gh release download histoire -D /tmp/histoire -p '*.json.gz' --clobber && python3 scripts/histoire.py publier /tmp/histoire site/histoire
+      # 23/12 : journal de la veille internationale (scripts/sonnette.py), affiché dans Admin › Mots
+      - name: Veille internationale, journal pour l'écran Admin (release « sonnette »)
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download sonnette -p sonnette.json -D site --clobber || echo "Pas encore de journal de la veille internationale"
       - name: Courbes d'un an des nouveaux titres (archive)
         continue-on-error: true
         timeout-minutes: 10
