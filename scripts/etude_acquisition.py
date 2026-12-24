@@ -62,7 +62,13 @@ def main():
     depuis = urllib.parse.quote((maintenant - timedelta(days=jours)).isoformat())
 
     visites = tout(sb, "visites", "id,le,visiteur,source,page,connecte")
-    visiteurs = tout(sb, "visiteurs", "id,vu_le,ecran,inscrit,inscrit_le")
+    # 24/12 (compteurs réparés, compteurs.sql) : « a touché l'écran », appareil, appli, étapes de l'inscription ;
+    # une ligne à l'écran 0 = arrivée sans présentation (elle n'est pas une ouverture de présentation)
+    try:
+        tous_visiteurs = tout(sb, "visiteurs", "id,vu_le,ecran,inscrit,inscrit_le,touche,appareil,appli,etapes")
+    except Exception:
+        tous_visiteurs = tout(sb, "visiteurs", "id,vu_le,ecran,inscrit,inscrit_le")
+    visiteurs = [v for v in tous_visiteurs if (v.get("ecran") or 0) >= 1]
     joueurs = sb.appel("GET", "/rest/v1/joueurs?select=id,pseudo,cree_le,admin&order=cree_le&limit=1000") or []
     ordres = tout(sb, "ordres", "id,joueur,cree_le,sens,montant")
     presences = sb.appel("GET", f"/rest/v1/presences?select=joueur,jour&jour=gte.{(maintenant - timedelta(days=jours)).date()}&limit=5000") or []
@@ -293,6 +299,28 @@ def main():
         print(f"  illisible : {str(e)[:160]}")
 
     # ───── G. l'inscription marche-t-elle ? (réglages et comptes, sans aucun e-mail) ─────
+    # ───── L. depuis la réparation des compteurs : vraies personnes, appareils, étapes de l'inscription ─────
+    mesures = [v for v in tous_visiteurs if "touche" in v]
+    debut = min((v["vu_le"] for v in mesures if v.get("touche")), default=None)
+    if debut:
+        l = [v for v in mesures if v["vu_le"] >= debut and not (v.get("etapes") or {}).get("joueur")]
+        vrais = [v for v in l if v.get("touche") or v.get("inscrit")]
+        et = lambda k: sum(1 for v in vrais if (v.get("etapes") or {}).get(k))
+        print(f"\nL. COMPTEURS RÉPARÉS (depuis le {d(debut):%d/%m %H:%M}) — {len(l)} téléphones sans compte : {len(vrais)} vraies personnes "
+              f"(ont touché l'écran), {len(l) - len(vrais)} passages sans toucher (robots probables)")
+        print("  appareils : " + (", ".join(f"{a or 'inconnu'} {n}" for a, n in Counter(v.get("appareil") for v in vrais).most_common()) or "—")
+              + " · dans une appli : " + (", ".join(f"{a} {n}" for a, n in Counter(v.get("appli") for v in vrais if v.get("appli")).most_common()) or "aucune"))
+        print(f"  présentation ouverte {sum(1 for v in vrais if v['ecran'] >= 1)} · au-delà du 1er écran {sum(1 for v in vrais if v['ecran'] >= 2)} · "
+              f"dernier écran {sum(1 for v in vrais if v['ecran'] >= 4)} · formulaire vu {et('form')} · bouton Google {et('google')} · "
+              f"formulaire envoyé {et('envoi')} · refus {et('erreur')} · comptes créés {sum(1 for v in vrais if v.get('inscrit'))}")
+        refus = Counter((v.get("etapes") or {}).get("erreur") for v in vrais if (v.get("etapes") or {}).get("erreur") and not v.get("inscrit"))
+        if refus:
+            print("  refus : " + ", ".join(f"{k} {n}" for k, n in refus.most_common()))
+        srcs = Counter(premier[v["id"]]["source"] if v["id"] in premier else "inconnue" for v in vrais)
+        print("  source de la 1re visite : " + (", ".join(f"{k} {n}" for k, n in srcs.most_common()) or "—"))
+    else:
+        print("\nL. COMPTEURS RÉPARÉS : aucune vraie personne notée pour l'instant (ou compteurs.sql pas encore installé)")
+
     print("\nG. INSCRIPTION — réglages de la connexion et comptes")
     try:
         r = lire_auth("/auth/v1/settings")

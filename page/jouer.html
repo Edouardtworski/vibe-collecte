@@ -48,6 +48,21 @@ body.sans-nav .app{padding-bottom:env(safe-area-inset-bottom,0px)}
 #g-btn{display:flex;justify-content:center;min-height:44px;color-scheme:light}
 .ou-sep{display:flex;align-items:center;gap:10px;margin:14px 0 4px;font-size:12px;color:var(--gris2)}.ou-sep::before,.ou-sep::after{content:"";flex:1;height:1px;background:var(--trait)}
 .legal-lien{font-size:12px;line-height:1.5;color:var(--gris2);text-align:center;margin:10px 0 0}.legal-lien a{color:inherit;text-decoration:underline}
+/* 24/12 (formulaire plus court) : en inscription, en-tête réduit et champs sans étiquette : le bouton « Créer mon compte » se voit sans défiler sur iPhone */
+#g-note{font-size:12px;line-height:1.45;color:var(--gris2);text-align:center;margin:8px auto 0;max-width:none}
+#e-connexion.insc .onb{justify-content:flex-start;padding-top:14px}
+#e-connexion.insc .onb h1{font-size:25px;margin-top:12px}
+#e-connexion.insc #onb-p{margin-top:6px;font-size:14px;line-height:1.45}
+#e-connexion.insc .formu{margin-top:14px;gap:8px}
+#e-connexion.insc .formu label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#e-connexion.insc .formu input{padding:12px 16px}
+#e-connexion.insc #bloc-pseudo{gap:0!important}
+#e-connexion.insc .ou-sep{margin:10px 0 2px}
+#e-connexion.insc #onb-logo .logo{font-size:27px!important}
+#e-connexion.insc #onb-logo .logo-page{width:31px!important;height:31px!important}
+#e-connexion.insc #onb-logo .logo-cri{width:12px!important;height:16px!important;margin:-16px 0 0 -5px!important}
+#e-connexion.insc #b-oubli{display:none}
+#e-connexion.insc .legal-lien{font-size:11.5px;line-height:1.45;margin-top:2px;max-width:none}
 .m-maj{font-family:var(--mono);font-size:10.5px;color:var(--gris2);white-space:nowrap}
 .m-maj b{font-weight:600;color:var(--gris);font-variant-numeric:tabular-nums}
 .carte-noire.m-compact{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 18px}
@@ -917,11 +932,11 @@ body.sans-chat .z-chat-c,body.sans-chat .cote-g{display:none!important}
   <!-- 08 · Connexion façon onboarding -->
   <section class="ecran pad" id="e-connexion" hidden>
     <div class="onb">
-      <div><span class="logo" style="font-size:40px;font-weight:900"><svg class="logo-page" style="width:46px;height:46px" viewBox="0 0 120 120" aria-hidden="true"><path d="M22 0 H80 L120 40 V98 a22 22 0 0 1 -22 22 H22 a22 22 0 0 1 -22 -22 V22 a22 22 0 0 1 22 -22 Z" fill="#FAF8F3"/><path d="M80 0 L120 40 H88 a8 8 0 0 1 -8 -8 Z" fill="#D9F24B"/><path d="M73 40 C66 31 44 30 39 42 C33 56 75 56 75 75 C75 93 45 97 35 85" fill="none" stroke="#191523" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></svg><span>STRILLO</span><svg class="logo-cri" style="width:18px;height:24px;margin:-24px 0 0 -8px" viewBox="0 0 54 70" aria-hidden="true"><path d="M6 40 L30 22 M10 58 L46 50 M4 22 L20 4" fill="none" stroke="#D9F24B" stroke-width="10" stroke-linecap="round"/></svg></span></div>
-      <h1>Ne suivez plus l'actualité. <span>Jouez-la.</span></h1>
-      <p>Repère les sujets dont la presse va parler et place tes strilli dessus. Plus les médias en parlent, plus tu gagnes. Une nouvelle façon de suivre l'actu.</p>
+      <div id="onb-logo"><span class="logo" style="font-size:40px;font-weight:900"><svg class="logo-page" style="width:46px;height:46px" viewBox="0 0 120 120" aria-hidden="true"><path d="M22 0 H80 L120 40 V98 a22 22 0 0 1 -22 22 H22 a22 22 0 0 1 -22 -22 V22 a22 22 0 0 1 22 -22 Z" fill="#FAF8F3"/><path d="M80 0 L120 40 H88 a8 8 0 0 1 -8 -8 Z" fill="#D9F24B"/><path d="M73 40 C66 31 44 30 39 42 C33 56 75 56 75 75 C75 93 45 97 35 85" fill="none" stroke="#191523" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></svg><span>STRILLO</span><svg class="logo-cri" style="width:18px;height:24px;margin:-24px 0 0 -8px" viewBox="0 0 54 70" aria-hidden="true"><path d="M6 40 L30 22 M10 58 L46 50 M4 22 L20 4" fill="none" stroke="#D9F24B" stroke-width="10" stroke-linecap="round"/></svg></span></div>
+      <h1 id="onb-t">Ne suivez plus l'actualité. <span>Jouez-la.</span></h1>
+      <p id="onb-p">Repère les sujets dont la presse va parler et place tes strilli dessus. Plus les médias en parlent, plus tu gagnes. Une nouvelle façon de suivre l'actu.</p>
       <form class="formu" id="f-auth" novalidate>
-        <div id="g-zone" hidden><div id="g-btn"></div><div class="ou-sep"><span>ou avec ton e-mail</span></div></div>
+        <div id="g-zone" hidden><div id="g-btn"></div><p id="g-note" hidden></p><div class="ou-sep"><span>ou avec ton e-mail</span></div></div>
         <div id="bloc-pseudo" hidden style="display:flex;flex-direction:column;gap:10px">
           <label for="pseudo">TON PSEUDO (VISIBLE AU CLASSEMENT)</label>
           <input id="pseudo" autocomplete="nickname" maxlength="24" placeholder="Choisis ton pseudo">
@@ -1558,27 +1573,68 @@ function afficher() {
   ({marche: vMarche, revue: vRevue, chat: chargerChat, recherche: vRecherche, titre: vTitre, ordre: vOrdre, confirm: vConfirm, portefeuille: vPorte, ligue: vLigue, lg: vLg, compte: vCompte, joueur: vJoueur, admin: vAdmin, geo: vGeo}[e] || (() => {}))();
 }
 
+// ───── Compteurs d'un visiteur sans compte (24/12, compteurs.sql) ─────
+// visite.js (chargé en différé) dit si ce visiteur se compte : jamais un robot, un appareil de l'équipe ni une arrivée par
+// notification. On l'attend avant de noter quoi que ce soit ; s'il n'arrive pas, on compte comme avant.
+const quandVisite = new Promise(r => { if (window.STRILLO_VISITE) return r(); document.addEventListener('DOMContentLoaded', () => r(), {once: true}); setTimeout(r, 5000); });
+const visiteMuette = () => navigator.webdriver || (window.STRILLO_VISITE ? window.STRILLO_VISITE.muet : false);
+const PAR_NOTIF = /[?&]src=notif/.test(location.search);   // une notification ne va qu'à un joueur : jamais un nouveau visiteur
+const APPLI_INT = (u => /Instagram/i.test(u) ? 'Instagram' : /FBAN|FBAV|FB_IAB|FBIOS/.test(u) ? 'Facebook' : /musical_ly|BytedanceWebview|TikTok/i.test(u) ? 'TikTok'
+  : /LinkedInApp/i.test(u) ? 'LinkedIn' : /Snapchat/i.test(u) ? 'Snapchat' : '')(navigator.userAgent || '');   // navigateur intégré d'une appli
+// étapes de l'inscription : form (formulaire affiché), google (bouton Google touché), envoi (formulaire envoyé), erreur (code court)
+function etape(e, detail) {
+  if (moi || !sb || navigator.webdriver) return;
+  if (e !== 'erreur') { etape.vu = etape.vu || {}; if (etape.vu[e]) return; etape.vu[e] = 1; }
+  quandVisite.then(() => { if (!visiteMuette() && idVisiteur()) sb.rpc('noter_etape', {p_id: idVisiteur(), p_etape: e, p_detail: detail || null}).then(() => {}, () => {}); });
+}
+// un joueur déjà inscrit se connecte sur ce téléphone : il sort du compte des visiteurs (ne crée jamais de ligne)
+function etapeJoueur() {
+  try { const v = localStorage.getItem('strillo-visiteur'); if (v && sb) sb.rpc('noter_etape', {p_id: v, p_etape: 'joueur'}).then(() => {}, () => {}); } catch (e) {}
+}
+const codeErreur = m => /already registered/i.test(m) ? 'deja' : /rate limit/i.test(m) ? 'limite' : /password/i.test(m) ? 'mdp' : /e-?mail/i.test(m) ? 'email'
+  : /fetch|network|load failed/i.test(m) ? 'reseau' : /timeout/i.test(m) ? 'lent' : 'autre';
+// ce téléphone a-t-il déjà eu un compte ? (sinon, à son retour, on lui propose d'office de créer son compte)
+const CLE_DEJA = 'strillo-deja-joueur';
+function dejaJoueur() {
+  try {
+    if (localStorage.getItem(CLE_DEJA)) return true;
+    for (let i = 0; i < localStorage.length; i++)
+      if (/^strillo-(pas|photo)-|^strillo-(bilan|gpseudo|insta|revue-lue|lvue|pvue|aussi|notif-plus-tard|lg-carte)$/.test(localStorage.key(i))) return true;
+  } catch (e) {}
+  return false;
+}
+
 // ───── Connexion ─────
 function modeAuth(insc) {
   inscription = insc; $('bloc-pseudo').hidden = !insc; $('m-auth').hidden = true;
-  $('b-auth').textContent = insc ? 'Créer mon compte · 10 000 Ⓢ' : 'Se connecter';
+  // 24/12 (formulaire plus court) : en inscription, en-tête réduit et champs sans étiquette (le bouton se voit sans défiler sur iPhone)
+  $('e-connexion').classList.toggle('insc', insc);
+  $('onb-t').innerHTML = insc ? 'Crée ton compte <span>gratuit</span>' : 'Ne suivez plus l\'actualité. <span>Jouez-la.</span>';
+  $('onb-p').textContent = insc ? 'Sans argent réel. Tu joues juste après.'
+    : 'Repère les sujets dont la presse va parler et place tes strilli dessus. Plus les médias en parlent, plus tu gagnes. Une nouvelle façon de suivre l\'actu.';
+  $('pseudo').placeholder = 'Ton pseudo (visible au classement)'; $('email').placeholder = insc ? 'Ton e-mail' : ''; $('mdp').placeholder = insc ? 'Mot de passe (6 caractères minimum)' : '';
+  $('b-auth').textContent = insc ? 'Créer mon compte gratuit' : 'Se connecter';
   $('b-bascule-auth').textContent = insc ? "J'ai déjà un compte : me connecter" : 'Pas encore de compte ? Créer le mien';
   $('mdp').autocomplete = insc ? 'new-password' : 'current-password';
+  if (insc && !moi && $('accueil').hidden) etape('form');
   brancherGoogle();
 }
 $('b-bascule-auth').onclick = () => modeAuth(!inscription);
 $('f-auth').onsubmit = async e => {
   e.preventDefault();
   const email = $('email').value.trim(), password = $('mdp').value, pseudo = $('pseudo').value.trim().replace(/^@/, '');
-  const err = t => { $('m-auth').textContent = t; $('m-auth').hidden = false; };
-  if (!email || password.length < 6) return err('E-mail et mot de passe (6 caractères minimum) requis.');
-  if (inscription && pseudo.length < 2) return err('Choisis un pseudo (2 caractères minimum).');
+  const insc = inscription;
+  const err = (t, code) => { $('m-auth').textContent = t; $('m-auth').hidden = false; if (insc && code) etape('erreur', code); };
+  if (!email || password.length < 6) return err('E-mail et mot de passe (6 caractères minimum) requis.', 'saisie');
+  if (insc && pseudo.length < 2) return err('Choisis un pseudo (2 caractères minimum).', 'saisie');
   $('b-auth').disabled = true;
-  const r = inscription ? await sb.auth.signUp({email, password, options: {data: {pseudo}}}) : await sb.auth.signInWithPassword({email, password});
+  if (insc) etape('envoi');
+  const r = insc ? await sb.auth.signUp({email, password, options: {data: {pseudo}}}) : await sb.auth.signInWithPassword({email, password});
   $('b-auth').disabled = false;
-  if (r.error) return err(traduire(r.error.message));
-  if (inscription && r.data.session && idVisiteur()) sb.rpc('noter_inscription', {p_id: idVisiteur()}).then(() => {}, () => {});
-  if (inscription && !r.data.session) err('Compte créé : ouvre le lien reçu par e-mail pour l\'activer, puis connecte-toi.');
+  if (r.error) return err(traduire(r.error.message), codeErreur(r.error.message));
+  if (insc && r.data.session && idVisiteur()) sb.rpc('noter_inscription', {p_id: idVisiteur()}).then(() => {}, () => {});
+  if (!insc && r.data.session) etapeJoueur();
+  if (insc && !r.data.session) err('Compte créé : ouvre le lien reçu par e-mail pour l\'activer, puis connecte-toi.');
 };
 function traduire(m) {
   if (/Invalid login/i.test(m)) return 'E-mail ou mot de passe incorrect.';
@@ -1604,9 +1660,11 @@ function brancherGoogle() {
     try {
       const brut = [...crypto.getRandomValues(new Uint8Array(24))].map(x => x.toString(16).padStart(2, '0')).join('');
       google.accounts.id.initialize({client_id: GOOGLE_ID, nonce: await empreinte(brut), callback: r => connexionGoogle(r.credential, brut),
-        ux_mode: 'popup', context: 'signin', itp_support: true, use_fedcm_for_prompt: true, cancel_on_tap_outside: true});
+        ux_mode: 'popup', context: 'signin', itp_support: false, use_fedcm_for_prompt: true, cancel_on_tap_outside: true});   // 24/12 : plus de proposition du bas d'écran sur iPhone (elle recouvrait le champ e-mail) ; le bouton reste
       const l = Math.min(340, Math.max(220, ($('f-auth').clientWidth || 320)));
-      google.accounts.id.renderButton($('g-btn'), {theme: 'outline', size: 'large', shape: 'pill', text: 'continue_with', locale: 'fr', width: l});
+      google.accounts.id.renderButton($('g-btn'), {theme: 'outline', size: 'large', shape: 'pill', text: 'continue_with', locale: 'fr', width: l, click_listener: () => etape('google')});
+      // 24/12 : Google refuse souvent ses connexions dans le navigateur intégré d'une appli (Instagram…) : on le dit sous le bouton
+      if (APPLI_INT) { $('g-note').textContent = `Dans l'appli ${APPLI_INT}, Google refuse parfois la connexion. Si ça bloque : utilise ton e-mail ci-dessous, ou ouvre strillo.fr dans Safari ou Chrome.`; $('g-note').hidden = false; }
       $('g-zone').hidden = false; brancherGoogle.pret = true;
       if ($('accueil').hidden && !moi) google.accounts.id.prompt();
     } catch (e) { brancherGoogle.enCours = false; }
@@ -1615,9 +1673,11 @@ function brancherGoogle() {
 }
 async function connexionGoogle(jeton, brut) {
   const err = t => { $('m-auth').textContent = t; $('m-auth').hidden = false; };
+  etape('google');
   const r = await sb.auth.signInWithIdToken({provider: 'google', token: jeton, nonce: brut});
-  if (r.error) return err(traduire(r.error.message));
+  if (r.error) { etape('erreur', 'google'); return err(traduire(r.error.message)); }
   const u = r.data.user, neuf = u && Date.now() - new Date(u.created_at).getTime() < 3 * 60 * 1000;
+  if (!neuf) etapeJoueur();
   if (neuf) {
     if (idVisiteur()) sb.rpc('noter_inscription', {p_id: idVisiteur()}).then(() => {}, () => {});
     try { localStorage.setItem(CLE_GPSEUDO, (u.user_metadata?.given_name || u.user_metadata?.name || '').slice(0, 24) || '1'); } catch (e) {}
@@ -1697,6 +1757,7 @@ async function charger() {
   cotes = c.data; porte = p.data; ordres = o.data || []; classement = l.data || []; autos = au?.data || [];
   moi.pseudo = j.data?.pseudo; moi.reserve = achatsProg.reduce((a, x) => a + Number(x.montant), 0); moi.solde = Number(j.data?.solde ?? 0) - moi.reserve;   // disponible = solde − strilli réservés (achats programmés)
   moi.solde = Math.max(0, moi.solde); moi.avatar = j.data?.avatar; moi.cree_le = j.data?.cree_le; moi.masque = !!j.data?.masque; moi.admin = !!j.data?.admin;
+  if (moi.admin) try { localStorage.setItem('strillo-equipe', '1'); } catch (e) {}   // 24/12 : les appareils de l'admin ne sont plus comptés comme visiteurs
   $('n-av').innerHTML = avatar(moi.avatar, moi.pseudo);
   brancherChat(); majOngletFil();
   if (!charger.annonces) { charger.annonces = true; sb.rpc('mes_reponses_non_lues').then(r => { if (!r.error && r.data > 0) majPointCompte(r.data); }); sb.rpc('mes_annonces').then(r => (r.data || []).forEach((a, i) => setTimeout(() => dire((a.type === 'sante' ? '⚠️ ' : /^retire/.test(a.type) ? 'ℹ️ ' : /^support/.test(a.type) ? '💬 Réponse de l\'équipe STRILLO (Mon compte) : ' : '✅ ') + a.texte), 1500 + i * 4200))); }
@@ -4229,15 +4290,36 @@ async function vAdminGrosMots(r) {
 // 13/12 (demande d'Eddy) : arrivées sur le site par source (visites.sql, page/visite.js)
 const NOMS_SRC = {insta: '📸 Instagram', x: '𝕏 X', whatsapp: '💬 WhatsApp', facebook: 'Facebook', linkedin: 'LinkedIn', bluesky: '🦋 Bluesky', threads: 'Threads',
   tiktok: 'TikTok', snapchat: 'Snapchat', google: '🔎 Google', bing: 'Bing', moteur: 'Autre moteur', direct: '🔗 Lien direct ou tapé', appli: '📱 Appli installée',
-  notif: '🔔 Notification', invitation: '✉️ Invitation (ligue, duel)', partage: '↗️ Partage (copier, autres)', autre: 'Autre site', inconnue: 'Inconnue'};
+  notif: '🔔 Notification', ligue: '🤝 Invitation de ligue', invitation: '✉️ Défi GeoKiosk', partage: '↗️ Partage (copier, autres)', autre: 'Autre site', inconnue: 'Inconnue'};
 async function vAdminVisites(jours) {
   const z = $('ad-visites'); jours = jours || vAdminVisites.j || 7; vAdminVisites.j = jours;
-  const r = await sb.rpc('admin_visites', {p_jours: jours});
+  const [r, pa] = await Promise.all([sb.rpc('admin_visites', {p_jours: jours}), sb.rpc('admin_parcours', {p_jours: jours})]);
   if (r.error) { z.innerHTML = `<div class="vide">${/admin_visites/.test(r.error.message) ? 'Compteur pas encore installé dans la base.' : esc(r.error.message)}</div>`; return; }
   const d = r.data, t = d.total || {}, so = d.sources || [], ins = d.inscrits || [], jr = d.jours || [];
   const nom = k => NOMS_SRC[k] || k, max = Math.max(1, ...so.map(x => x.clics)), mj = Math.max(1, ...jr.map(x => x.clics));
   const insta = so.find(x => x.s === 'insta') || {clics: 0, uniques: 0}, ii = ins.find(x => x.s === 'insta');
+  // 24/12 (compteurs réparés, compteurs.sql) : de la visite à l'inscription, pour les vraies personnes (écran touché)
+  const P = pa.error ? null : pa.data, pl = (n, a, b) => `${fmt(n)} ${n > 1 ? b : a}`;
+  const APP = {iphone: 'iPhone', android: 'Android', tablette: 'Tablette', ordi: 'Ordinateur', autre: 'Autre', inconnu: 'Inconnu'};
+  const ERR = {deja: 'e-mail déjà inscrit', limite: 'trop d\'essais', mdp: 'mot de passe refusé', email: 'e-mail refusé', google: 'refus de Google', reseau: 'pas de réseau', lent: 'base trop lente', saisie: 'champ mal rempli', autre: 'autre raison'};
+  const ligneP = (t, n, tot, gras) => `<div style="margin:7px 0"><div style="display:flex;justify-content:space-between;font-size:13.5px"><span>${t}</span><b>${fmt(n)}</b></div>
+      <div style="height:6px;border-radius:3px;background:var(--trait);margin-top:3px"><div style="height:6px;border-radius:3px;background:${gras ? 'var(--up)' : 'var(--violet)'};width:${tot ? Math.round(100 * n / tot) : 0}%"></div></div></div>`;
+  const depuisP = P?.mesure_depuis ? new Date(P.mesure_depuis) : null;
+  const blocP = !P ? '' : `<div class="rub">DE LA VISITE À L'INSCRIPTION · VISITEURS SANS COMPTE</div>
+    <div class="bloc"><div style="display:flex;gap:10px;text-align:center;margin-bottom:6px">
+      <div style="flex:1"><div style="font-size:24px;font-weight:800">${fmt(P.personnes)}</div><div style="font-size:11.5px;color:var(--gris)">vraies personnes<br>(ont touché l'écran)</div></div>
+      <div style="flex:1"><div style="font-size:24px;font-weight:800;color:var(--up)">${fmt(P.inscrits)}</div><div style="font-size:11.5px;color:var(--gris)">ont créé<br>leur compte</div></div>
+      <div style="flex:1"><div style="font-size:24px;font-weight:800;color:var(--gris)">${fmt(P.sans_toucher)}</div><div style="font-size:11.5px;color:var(--gris)">passages sans toucher<br>(robots probables)</div></div></div>
+      ${P.personnes ? ligneP('Ont ouvert la présentation', P.presentation, P.personnes) + ligneP('Sont allées plus loin que le 1er écran', P.ecran2, P.personnes) + ligneP('Sont allées jusqu\'au dernier écran', P.fin, P.personnes)
+        + ligneP('Ont vu le formulaire d\'inscription', P.form, P.personnes) + ligneP('Ont touché « Continuer avec Google »', P.google, P.personnes) + ligneP('Ont envoyé le formulaire e-mail', P.envoi, P.personnes)
+        + ligneP('Ont créé leur compte', P.inscrits, P.personnes, true) : '<div style="font-size:13px;color:var(--gris)">Aucune vraie personne sans compte sur la période.</div>'}
+      ${P.erreurs ? `<div style="font-size:13px;margin-top:8px;color:var(--down)">⚠️ ${pl(P.erreurs, 'inscription refusée', 'inscriptions refusées')} : ${(P.liste_erreurs || []).map(x => `${esc(ERR[x.e] || x.e)} (${x.n})`).join(', ')}</div>` : ''}
+      ${(P.appareils || []).length ? `<div style="font-size:13px;margin-top:10px;padding-top:10px;border-top:1px solid var(--trait)">📱 ${(P.appareils).map(x => `${esc(APP[x.a] || x.a)} <b>${x.n}</b>${x.i ? ` (${pl(x.i, 'inscrit', 'inscrits')})` : ''}`).join(' · ')}</div>` : ''}
+      ${(P.sources || []).length ? `<div style="font-size:13px;margin-top:6px">D'où elles viennent : ${(P.sources).map(x => `${esc(nom(x.s))} <b>${x.n}</b>${x.i ? ` (${pl(x.i, 'inscrit', 'inscrits')})` : ''}`).join(' · ')}</div>` : ''}
+      ${(P.applis || []).length ? `<div style="font-size:13px;margin-top:6px">Dans le navigateur d'une appli : ${(P.applis).map(x => `${esc(nom(x.a))} <b>${x.n}</b>`).join(' · ')}</div>` : ''}
+      <div style="font-size:11.5px;color:var(--gris);margin-top:10px">Téléphones sans compte vus pour la première fois sur la période. Jamais comptés : toi et tes appareils, les robots, une arrivée par notification.${depuisP ? ` Personnes et robots sont séparés depuis le ${depuisP.toLocaleDateString('fr-FR', {day: 'numeric', month: 'long'})} : avant, tout est rangé dans « passages ».` : ' La séparation personnes / robots commence avec le prochain visiteur.'}</div></div>`;
   z.innerHTML = `<div style="display:flex;gap:6px;margin-bottom:10px">${[1, 7, 30].map(n => `<button type="button" class="bulle${n === jours ? ' on' : ''}" data-vj="${n}" style="border:1px solid var(--trait);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;${n === jours ? 'background:var(--encre);color:#fff' : 'background:var(--blanc)'}">${n === 1 ? "Aujourd'hui" : n + ' jours'}</button>`).join('')}</div>
+    ${blocP}<div class="rub">TOUTES LES ARRIVÉES · JOUEURS COMPRIS</div>
     <div class="bloc"><div style="display:flex;gap:10px;text-align:center">
       <div style="flex:1"><div style="font-size:24px;font-weight:800">${fmt(t.clics || 0)}</div><div style="font-size:11.5px;color:var(--gris)">arrivées (clics)</div></div>
       <div style="flex:1"><div style="font-size:24px;font-weight:800">${fmt(t.uniques || 0)}</div><div style="font-size:11.5px;color:var(--gris)">téléphones différents</div></div>
@@ -4748,7 +4830,13 @@ async function accDonnees() {
     const l = await revueEditions(); const d = l.length ? await revueLire(l[0]) : null; if (!d) return;
     const [an, mo, jo] = d.jour.split('-');
     $('acc-rv-ed').textContent = (d.edition === 'soir' ? 'ÉDITION DU SOIR · ' : 'ÉDITION DU MATIN · ') + new Date(+an, mo - 1, +jo).toLocaleDateString('fr-FR', {weekday: 'short', day: 'numeric', month: 'short'}).toUpperCase();
-    const suj = (d.essentiel || []).concat((d.rubriques || []).flatMap(r => r.sujets)).filter(x => x.articles?.length).slice(0, 2);
+    // 24/12 (cas du fait divers de Pantin en tête de la revue du soir) : jamais de drame, de justice ni de violence sur cet écran ;
+    // les sujets légers d'abord (sport, culture, tech, économie) ; s'il n'en reste pas deux, l'exemple fixe reste affiché
+    const DUR = /proc[eè]s|condamn|terror|apologie|prison|tribunal|justice|enqu[eê]te|garde à vue|polic|gendarm|meurtr|homicide|infanticide|f[ée]minicide|assassin|cadavre|mortel|viol|p[ée]do|inceste|attentat|guerre|bombard|missile|accident|d[ée]c[eè]s|d[ée]c[ée]d|agress|victime|drame|trag[ée]die|incendie|fusillade|bless|otage|crash|suicide|disparu|disparition|enl[eè]vement|s[ée]questr|poignard|couteau|explosion|s[ée]isme|inondation|naufrage|noyade|cancer|maladie|hospitalis|deuil|obs[eè]ques|plainte|mis en examen|accus|soup[cç]on|interpell|d[ée]tenu|r[ée]clusion|verdict|harc[eè]lement|maltrait|escroqu|fraude|braquage|cambriol|trafic|drogue|cong[ée]lateur|nourrisson|(?:^|[^a-zà-ÿ])(?:morte?s?|tu[ée]e?s?|armes?|arm[ée]e?s?|corps|b[ée]b[ée]s?|enfants?|frappes?|arr[eê]t[ée]e?s?)(?![a-zà-ÿ])/i;
+    const LEGERS = ['sport', 'culture', 'tech', 'entreprises'];
+    const calmes = (d.essentiel || []).concat((d.rubriques || []).flatMap(r => r.sujets)).filter(x => x.articles?.length)
+      .filter(x => !x.articles.slice(0, 4).some(a => DUR.test(a.t || '')) && !DUR.test(nom(x.titre)));
+    const suj = calmes.filter(x => LEGERS.includes(x.cat)).concat(calmes.filter(x => !LEGERS.includes(x.cat))).slice(0, 2);
     suj.forEach((x, i) => { const h = x.articles[0];
       $('acc-rv-' + (i + 1)).innerHTML = `<div class="js">${esc(nom(x.titre))}</div><div class="jh">${esc(h.t)}</div><div class="jj">${esc(nomJ(h.s))}</div>`; });
   } catch (e) {}
@@ -4759,13 +4847,24 @@ function idVisiteur() {
     if (!v) { v = Date.now().toString(36) + Math.random().toString(36).slice(2, 12); localStorage.setItem('strillo-visiteur', v); }
     return v; } catch (e) { return null; }
 }
+// 24/12 (compteurs réparés) : la présentation n'est notée qu'après un premier vrai geste du visiteur (toucher, clic, clavier,
+// molette, souris) — un robot ouvre la page sans y toucher, il ne déclenche donc plus l'alerte « Présentation ouverte » ;
+// jamais notés non plus : l'équipe, une arrivée par notification, un robot déclaré (visite.js).
+let gesteVu = false;
+['pointerdown', 'touchstart', 'keydown', 'wheel', 'mousemove'].forEach(g => window.addEventListener(g, e => {
+  if (gesteVu || e.isTrusted === false) return; gesteVu = true; if (noterVisite.max) envoyerEcran(); }, {capture: true, passive: true}));
 function noterVisite(ecran) {
   if (moi || navigator.webdriver || !idVisiteur() || ecran <= (noterVisite.max || 0)) return;   // robots (dont le robot du matin) jamais comptés
   noterVisite.max = ecran;
-  sb.rpc('noter_visiteur', {p_id: idVisiteur(), p_ecran: ecran}).then(() => {}, () => {});
+  if (gesteVu) envoyerEcran();
+}
+function envoyerEcran() {
+  const n = noterVisite.max || 0;
+  quandVisite.then(() => { if (moi || visiteMuette() || n <= (envoyerEcran.fait || 0)) return;
+    envoyerEcran.fait = n; sb.rpc('noter_visiteur', {p_id: idVisiteur(), p_ecran: n}).then(() => {}, () => {}); });
 }
 function montrerAccueil() {
-  noterVisite.max = 0;
+  noterVisite.max = 0; envoyerEcran.fait = 0;
   $('accueil').hidden = false; document.body.style.overflow = 'hidden';
   $('acc-piste').scrollLeft = 0; accMaj(); accDonnees();
 }
@@ -4833,10 +4932,15 @@ else {
       if (moi?.id === session.user.id) return;
       if (retourGeo()) { try { localStorage.removeItem('strillo-retour'); } catch (e) {} return location.replace('geokiosk.html'); }   // connexion demandée par GeoKiosk
       clearInterval(minuteur); moi = {id: session.user.id}; if (!debutSession) debutSession = performance.now();
+      try { localStorage.setItem(CLE_DEJA, '1'); } catch (e) {}   // ce téléphone a un compte : à la déconnexion, « Se connecter » d'office
       try { restaurerInstantane(); } catch (e) {}
       setTimeout(montrerPseudoGoogle, 400);
       charger(); minuteur = setInterval(() => { if (!document.hidden) charger(); }, 120000);   // 1/12 : 2 min (au lieu de 1), rien si l'appli est en arrière-plan
-    } else { clearInterval(minuteur); if (moi?.id) try { localStorage.removeItem(CLE_PHOTO(moi.id)); } catch (e) {} moi = null; cotes = []; modeAuth(false); afficher(); if (!accVu() && !retourGeo()) montrerAccueil(); }
+    } else { clearInterval(minuteur); if (moi?.id) try { localStorage.removeItem(CLE_PHOTO(moi.id)); } catch (e) {} moi = null; cotes = [];
+      // 24/12 : première visite → présentation ; visiteur qui revient sans avoir jamais eu de compte ici → formulaire d'inscription d'office ;
+      // joueur déconnecté, arrivée par une notification ou retour de GeoKiosk → « Se connecter »
+      const pres = !accVu() && !retourGeo() && !PAR_NOTIF;
+      modeAuth(!pres && !retourGeo() && !PAR_NOTIF && !dejaJoueur()); afficher(); if (pres) montrerAccueil(); }
   });
 }
 </script>

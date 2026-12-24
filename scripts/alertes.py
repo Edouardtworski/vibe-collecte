@@ -122,6 +122,29 @@ def revue_du_jour(sb):
     return out
 
 
+# 24/12 (compteurs réparés, supabase/compteurs.sql) : l'alerte ne part que pour une vraie personne (écran touché)
+# et dit d'où elle vient, sur quel appareil et jusqu'où elle est allée.
+APPAREILS = {"iphone": "iPhone", "android": "Android", "tablette": "tablette", "ordi": "ordinateur"}
+VENU = {"insta": "venu d'Instagram", "facebook": "venu de Facebook", "tiktok": "venu de TikTok", "x": "venu de X",
+        "whatsapp": "venu de WhatsApp", "linkedin": "venu de LinkedIn", "bluesky": "venu de Bluesky", "threads": "venu de Threads",
+        "snapchat": "venu de Snapchat", "google": "venu de Google", "bing": "venu de Bing", "moteur": "venu d'un moteur de recherche",
+        "ligue": "venu par une invitation de ligue", "invitation": "venu par un défi GeoKiosk", "partage": "venu par un lien partagé", "autre": "venu d'un autre site"}
+
+
+def decrire_visiteur(x):
+    """« iPhone, venu d'Instagram, écran 3 sur 4, a vu le formulaire d'inscription » (ce qui est connu seulement)."""
+    m = [APPAREILS.get(x.get("appareil") or ""), VENU.get(x.get("source") or "")]
+    if x.get("envoi"):
+        m.append("a envoyé le formulaire d'inscription" + (" (refusé)" if x.get("erreur") else ""))
+    elif x.get("google"):
+        m.append("a touché « Continuer avec Google »")
+    elif x.get("form"):
+        m.append("a vu le formulaire d'inscription")
+    else:
+        m.append(f"écran {max(1, min(x.get('ecran') or 1, 4))} sur 4")
+    return ", ".join(t for t in m if t)
+
+
 def arrivees(sb):
     """Prévient les admins : un visiteur sans compte a ouvert la présentation ; un nouveau joueur s'est inscrit."""
     r = sb.appel("POST", "/rest/v1/rpc/arrivees_a_signaler", {}) or {}
@@ -131,12 +154,12 @@ def arrivees(sb):
     v = r.get("visites") or []
     if v:
         if len(v) == 1:
-            texte = f"Un visiteur a ouvert la présentation à {heure(v[0]['vu_le'])} (écran {min(v[0]['ecran'], 4)} sur 4), sans s'inscrire pour l'instant."
+            texte = f"Un visiteur a ouvert la présentation à {heure(v[0]['vu_le'])} : {decrire_visiteur(v[0])}. Pas inscrit pour l'instant."
         else:
-            texte = (f"{len(v)} visiteurs ont ouvert la présentation, sans s'inscrire pour l'instant. Écrans atteints : "
-                     + ", ".join(f"{min(x['ecran'], 4)}/4" for x in v) + ".")
+            texte = (f"{len(v)} visiteurs ont ouvert la présentation, sans s'inscrire pour l'instant : "
+                     + " ; ".join(decrire_visiteur(x) for x in v[:6]) + ".")
         for a in admins:
-            sortie.append((a, None, "👀 Présentation ouverte", texte, "visite-" + v[-1]["vu_le"], "admin", "_deja"))
+            sortie.append((a, None, "👀 Présentation ouverte", texte[:300], "visite-" + v[-1]["vu_le"], "admin", "_deja"))
     for j in r.get("inscrits") or []:
         if j.get("vu_le"):
             m = max(0, round((datetime.fromisoformat(j["cree_le"].replace("Z", "+00:00"))
