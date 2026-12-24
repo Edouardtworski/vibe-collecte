@@ -254,6 +254,27 @@ def main():
     except Exception as e:
         print(f"  illisible : {str(e)[:120]}")
 
+    # ───── J. arrivées par une notification : quelle notification venait de partir, et à qui ? ─────
+    print("\nJ. ARRIVÉES PAR UNE NOTIFICATION — heure · connecté ou non · notifications parties dans l'heure d'avant (joueur · titre)")
+    try:
+        debut_n = urllib.parse.quote(min(v["le"] for v in visites)) if visites else depuis
+        notifs = tout(sb, "notifications", "id,joueur,titre,cree_le", f"&cree_le=gt.{debut_n}")
+        noms = {j["id"]: j["pseudo"][:2] + "…" for j in joueurs}
+        cumul = Counter()
+        for v in sorted((v for v in visites if v["source"] == "notif"), key=lambda v: v["le"]):
+            q = d(v["le"])
+            pres = [n for n in notifs if 0 <= (q - d(n["cree_le"])).total_seconds() <= 3600 and n["joueur"] in abonnes]
+            qui = sorted({noms.get(n["joueur"], "?") for n in pres})
+            if not v["connecte"]:
+                for x in qui:
+                    cumul[x] += 1
+            print(f"  {q:%a %d/%m %H:%M} · {'connecté    ' if v['connecte'] else 'NON connecté'} · "
+                  + (" ; ".join(f"{noms.get(n['joueur'], '?')} {(n['titre'] or '')[:34]}" for n in pres[-4:]) or "aucune (alerte de l'admin, non gardée en base ?)"))
+        print("  joueurs abonnés ayant reçu une notification dans l'heure avant une arrivée NON connectée : "
+              + ", ".join(f"{k} {n}" for k, n in cumul.most_common()))
+    except Exception as e:
+        print(f"  illisible : {str(e)[:160]}")
+
     # ───── G. l'inscription marche-t-elle ? (réglages et comptes, sans aucun e-mail) ─────
     print("\nG. INSCRIPTION — réglages de la connexion et comptes")
     try:
