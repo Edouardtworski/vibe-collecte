@@ -216,6 +216,44 @@ def main():
     print("  toutes les arrivées non connectées par source : " + ", ".join(f"{s} {n}" for s, n in src_tot.most_common()))
     print(f"  abonnés aux notifications : {len(abonnes)} joueurs sur {len(joueurs)}")
 
+    # ───── H. détail : qui sont les visiteurs jamais connectés ? (aucun identifiant écrit) ─────
+    print("\nH. CHRONOLOGIE DES VISITEURS JAMAIS CONNECTÉS — 1re arrivée (Paris) · source · page · arrivées · jours · écran atteint · "
+          "délai depuis l'ouverture de présentation précédente (d'un autre visiteur)")
+    ouvertures = sorted((d(v["vu_le"]), v["id"]) for v in visiteurs)
+    for t in sorted(prospects, key=lambda t: premier[t]["le"]):
+        v0 = premier[t]
+        quand = d(v0["le"])
+        avant = [o for o in ouvertures if o[0] < quand and o[1] != t]
+        ecart = (quand - avant[-1][0]).total_seconds() / 60 if avant else None
+        ecart = "—" if ecart is None else (f"{ecart:.0f} min" if ecart < 180 else f"{ecart / 60:.0f} h")
+        e = vis[t]["ecran"] if t in vis else "pas de présentation"
+        print(f"  {quand:%a %d/%m %H:%M} · {v0['source']:10s} · {v0['page']:4s} · {nb_arr[t]:2d} · {len(jours_vus[t])} j · {e} · {ecart}")
+    for nom, f in (("direct", lambda s: s == "direct"), ("notif", lambda s: s == "notif"), ("insta", lambda s: s == "insta")):
+        h = Counter(d(premier[t]["le"]).hour for t in prospects if f(premier[t]["source"]))
+        print(f"  heures des 1res arrivées « {nom} » : " + " ".join(f"{k}h:{h[k]}" for k in sorted(h)))
+    croise = Counter((v["source"], "connecté" if v["connecte"] else "non connecté") for v in visites)
+    print("  toutes les arrivées, source × connecté : " + ", ".join(f"{s} {c} {n}" for (s, c), n in sorted(croise.items(), key=lambda kv: -kv[1])))
+    tel_joueurs = Counter()
+    for t in connus | inscrits_tel:
+        tel_joueurs[len(jours_vus[t])] += 1
+    print(f"  téléphones de joueurs (déjà connectés au moins une fois) : {len(connus | inscrits_tel)} pour {len(joueurs)} joueurs")
+
+    # ───── I. notifications : sur quels appareils ? ─────
+    print("\nI. ABONNEMENTS AUX NOTIFICATIONS — par joueur : service de chaque appareil abonné (date)")
+    try:
+        abos = sb.appel("GET", "/rest/v1/abonnements_push?select=joueur,endpoint,cree_le&order=cree_le&limit=500") or []
+        noms = {j["id"]: j["pseudo"][:2] + "…" + (" (admin)" if j["id"] in admins else "") for j in joueurs}
+        par = defaultdict(list)
+        for a in abos:
+            hote = urllib.parse.urlparse(a["endpoint"]).hostname or "?"
+            service = ("Apple (iPhone, iPad ou Mac Safari)" if "apple" in hote else "Google (Chrome ou Android)" if "google" in hote
+                       else "Mozilla (Firefox)" if "mozilla" in hote else "Microsoft (Edge)" if "windows" in hote else hote)
+            par[a["joueur"]].append(f"{service} depuis le {d(a['cree_le']):%d/%m}")
+        for j, l in par.items():
+            print(f"  {noms.get(j, '?')} : " + " ; ".join(l))
+    except Exception as e:
+        print(f"  illisible : {str(e)[:120]}")
+
     # ───── G. l'inscription marche-t-elle ? (réglages et comptes, sans aucun e-mail) ─────
     print("\nG. INSCRIPTION — réglages de la connexion et comptes")
     try:
