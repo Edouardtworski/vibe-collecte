@@ -65,6 +65,9 @@ def parcours(p, sortie, nom, moteur, appareil, ua, lent, google):
     page.on("pageerror", lambda e: erreurs.append(str(e)[:160]))
     page.on("console", lambda m: erreurs.append("console : " + m.text[:140]) if m.type == "error" else None)
     page.on("requestfailed", lambda r: echecs.append(urlparse(r.url).hostname or r.url[:60]))
+    # 24/12 : quelle adresse répond en erreur (une erreur 500 vue deux fois sans savoir d'où elle venait) ; sans les paramètres
+    refus = []
+    page.on("response", lambda r: refus.append(f"{r.status} {(urlparse(r.url).hostname or '')}{urlparse(r.url).path[-70:]}") if r.status >= 400 else None)
 
     def fini(r):
         try:
@@ -157,6 +160,7 @@ def parcours(p, sortie, nom, moteur, appareil, ua, lent, google):
             pass
     res["erreurs_page"] = erreurs[:6]
     res["fichiers_en_echec"] = dict(Counter(echecs).most_common(6))
+    res["reponses_en_erreur"] = dict(Counter(refus).most_common(8))
     res["poids_total_ko"] = round(sum(poids.values()) / 1024)
     nav.close()
     return res
