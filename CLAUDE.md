@@ -955,6 +955,7 @@ expliqué dans les règles « En pratique » ; « Ça retombe » inchangé) (Tou
   (`gh api repos/Edouardtworski/vibe-collecte/...`). Télécharger un fichier de release :
   `gh api repos/.../releases/assets/<id> -H "Accept: application/octet-stream"`.
   `gh release download` / `gh release view` ne marchent pas ici (GraphQL), mais marchent dans les workflows.
+- **Essai de la page avant mise en ligne** (24/12) : `python3 scripts/essai_page.py` ouvre `page/jouer.html` du dépôt dans le Chrome de l'espace de travail de Claude, **tout le réseau simulé** (base, Google, polices : rien n'est écrit dans le jeu), et vérifie cas par cas ce que la page affiche et ce qu'elle envoie aux compteurs (première visite sur iPhone, retour sans compte, joueur déconnecté, arrivée par notification, appareil de l'équipe, invitation de ligue, navigateur d'Instagram, robot, ordinateur, écran Admin › Visites avec des chiffres d'essai) ; captures dans `/tmp/essai`, code de sortie 1 si une vérification échoue. À lancer avant tout push qui touche la présentation, l'inscription, la connexion ou `visite.js`, et à compléter quand on y change quelque chose. Il ne teste pas un joueur connecté (pas de compte de test) : pour cela, `etude-parcours.yml` après la mise en ligne, et le robot du matin.
 - **Réseau** : le shell de Claude ne joint pas GDELT ni les médias (proxy). Passer par un workflow
   GitHub, ou par le navigateur intégré de l'appli Claude de bureau d'Eddy.
 - **Base Supabase (DDL, fonctions, corrections)** : pas de clé secrète pour Claude. On passe par
