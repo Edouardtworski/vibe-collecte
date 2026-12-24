@@ -1,0 +1,24 @@
+name: STRILLO · Parcours d'un nouveau visiteur (captures d'écran ; n'écrit rien dans le jeu)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write            # dépôt des captures dans la release « etudes »
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installer les navigateurs (Playwright, Chromium et WebKit)
+        run: |
+          pip install --quiet playwright
+          python3 -m playwright install --with-deps chromium webkit
+      - name: Parcourir la présentation et l'inscription sur plusieurs téléphones
+        run: python3 scripts/etude_parcours.py parcours
+      - name: Déposer les captures
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd parcours && zip -q -r ../parcours.zip . && cd ..
+          gh release upload etudes parcours.zip --clobber

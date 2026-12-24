@@ -1,0 +1,20 @@
+name: STRILLO · Étude d'acquisition (visites, présentation, inscriptions ; lecture seule)
+on:
+  workflow_dispatch:
+    inputs:
+      jours:
+        description: "Nombre de jours pour l'activité des joueurs"
+        required: false
+        default: "30"
+permissions:
+  contents: read
+jobs:
+  e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/etude_acquisition.py "${{ github.event.inputs.jours || '30' }}"
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
