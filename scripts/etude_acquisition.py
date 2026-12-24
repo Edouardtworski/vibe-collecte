@@ -275,6 +275,23 @@ def main():
     except Exception as e:
         print(f"  illisible : {str(e)[:160]}")
 
+    # ───── K. arrivée NON connectée par une notification : quel joueur ouvre le jeu au même moment ? ─────
+    print("\nK. ARRIVÉES NON CONNECTÉES PAR UNE NOTIFICATION — joueurs qui ouvrent le jeu entre 2 min avant et 6 min après")
+    try:
+        ev = tout(sb, "evenements", "id,joueur,type,cree_le", f"&type=in.(ouverture,notif)&cree_le=gt.{debut_n}")
+        noms = {j["id"]: j["pseudo"][:2] + "…" for j in joueurs}
+        total = Counter()
+        for v in sorted((v for v in visites if v["source"] == "notif" and not v["connecte"]), key=lambda v: v["le"]):
+            q = d(v["le"])
+            pres = [(round((d(e["cree_le"]) - q).total_seconds()), noms.get(e["joueur"], "?"), e["type"]) for e in ev
+                    if -120 <= (d(e["cree_le"]) - q).total_seconds() <= 360]
+            for x in {p[1] for p in pres}:
+                total[x] += 1
+            print(f"  {q:%a %d/%m %H:%M:%S} · " + (" ; ".join(f"{n} {t} {s:+d} s" for s, n, t in sorted(pres)[:6]) or "personne"))
+        print("  total par joueur : " + (", ".join(f"{k} {n}" for k, n in total.most_common()) or "—"))
+    except Exception as e:
+        print(f"  illisible : {str(e)[:160]}")
+
     # ───── G. l'inscription marche-t-elle ? (réglages et comptes, sans aucun e-mail) ─────
     print("\nG. INSCRIPTION — réglages de la connexion et comptes")
     try:
