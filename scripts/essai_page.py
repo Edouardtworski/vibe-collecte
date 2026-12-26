@@ -66,14 +66,18 @@ def cote(t, cat, prix, var, m24, sensible=False):
     return {"titre": t, "cat": cat, "base": prix, "prix": prix, "var24h": var, "mentions24h": m24, "maj": MAJ, "var1h": 0.01, "joueurs": 0, "sensible": sensible, "var6h": 0.05}
 
 
-# huit mots en hausse : trois sujets légers sans drame (attendus), un sport blessé, un fait divers, un procès, de la politique
+# dix mots en hausse : trois sujets légers sans drame (attendus), un sport blessé, un fait divers, un procès, de la politique,
+# un mot court et courant cité en minuscules (« sur le fil »), et un mot qui monte plus fort que BIATHLON avec le même article
+# (même histoire : c'est le plus cité des deux, BIATHLON, qui doit rester)
 COTES = [cote("$BIATHLON", "sport", 210, 0.38, 22), cote("$SOLDES D'HIVER", "entreprises", 164, 0.21, 15), cote("$GALETTE DES ROIS", "culture", 132, 0.17, 9),
          cote("$PROCÈS X", "société", 400, 0.9, 40), cote("$PANTIN", "société", 300, 0.6, 30), cote("$PSG", "sport", 500, 0.1, 50),
-         cote("$BUDGET", "politique", 250, 0.12, 35), cote("$AVATAR", "culture", 140, 0.08, 7)]
+         cote("$BUDGET", "politique", 250, 0.12, 35), cote("$AVATAR", "culture", 140, 0.08, 7),
+         cote("$FIL", "tech", 1324, 0.15, 14), cote("$GRAND-BORNAND", "sport", 180, 3.0, 10)]
 ARTICLES = {"$BIATHLON": ("Les Bleues remportent le relais au Grand-Bornand", "lequipe.fr"), "$SOLDES D'HIVER": ("Les soldes démarrent le 6 janvier, les commerçants se préparent", "lefigaro.fr"),
             "$GALETTE DES ROIS": ("Les boulangers attendent une Épiphanie record", "ouest-france.fr"), "$PROCÈS X": ("Au tribunal, la défense plaide la relaxe", "lemonde.fr"),
             "$PANTIN": ("Infanticide de Pantin : ce que l'on sait", "nouvelobs.com"), "$PSG": ("PSG : un joueur blessé, six semaines d'absence", "lequipe.fr"),
-            "$BUDGET": ("Budget 2027 : le Sénat adopte le texte", "lemonde.fr"), "$AVATAR": ("Avatar 3 dépasse les cinq millions d'entrées", "telerama.fr")}
+            "$BUDGET": ("Budget 2027 : le Sénat adopte le texte", "lemonde.fr"), "$AVATAR": ("Avatar 3 dépasse les cinq millions d'entrées", "telerama.fr"),
+            "$FIL": ("Présidentielle 2027 : les risques d'une stratégie sur le fil", "la-croix.com"), "$GRAND-BORNAND": ("Les Bleues remportent le relais au Grand-Bornand", "lequipe.fr")}
 COURBE = [100 + i * 1.5 + (8 if i % 7 == 0 else 0) for i in range(49)]
 LIGUE = {"id": 7, "nom": "Famille", "emo": "🏠", "theme": None, "porte": "ligue", "code": "ABCD12", "debut": "2026-12-20T17:00:00+00:00", "fin": "2027-01-31T21:00:00+00:00",
          "duree": "mois", "terminee": False}
@@ -266,7 +270,7 @@ def main():
             ctx, page, M, er = cas(nav, IPHONE, 664)
             g = page.evaluate(GEO); e = page.evaluate(PE); print("   à l'arrivée :", resume(M.appels)); print("   ", e)
             verif(g["premier"] and not g["presentation"], "premier écran affiché (plus la présentation)")
-            verif(e["mots"] == ["BIATHLON", "SOLDES D'HIVER", "GALETTE DES ROIS"], f"trois mots légers, trois catégories, sans drame ni blessé : {e['mots']}")
+            verif(e["mots"] == ["BIATHLON", "SOLDES D'HIVER", "GALETTE DES ROIS"], f"trois mots légers, trois catégories ; écartés : drame, blessé, « sur le fil », même article que BIATHLON : {e['mots']}")
             verif(e["courbes"] == 3 and "L'Équipe" in g["peTexte"] and "relais" in g["peTexte"], "courbe et titre de presse (avec le nom du journal) sous chaque mot")
             verif(e["actif"] is False and "Touche un mot" in e["cta"], "bouton grisé « Touche un mot pour le choisir »")
             verif(e["deborde"] == 0, "rien ne dépasse de l'écran en largeur")

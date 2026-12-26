@@ -5124,9 +5124,23 @@ const peCourbe = (v, h, coul, style = '') => { const d = peTrace(v);
 const peCat = c => String((CATS.find(x => x[0] === c && c !== 'tout') || [0, 'Actu'])[1]).toUpperCase();
 const peIni = p => esc(String(p || '?').trim().slice(0, 1).toUpperCase() || '?');
 const peDateL = d => { const x = new Date(d), h = x.getHours(), m = x.getMinutes(); return x.toLocaleDateString('fr-FR', {day: 'numeric', month: 'long'}) + ' à ' + h + ' h' + (m ? ' ' + String(m).padStart(2, '0') : ''); };
-// trois mots qui montent : en hausse d'au moins 5 % sur 24 h, au moins 5 mentions, jamais sensibles, sujets légers d'abord
-// (sport, culture, tech, économie), trois catégories différentes si possible, aucun titre de drame, de justice ni de violence ;
-// la ligne sous le mot = son meilleur article (« pourquoi »). Gardés 15 min pour la visite : pas de nouvelle lecture à chaque retour.
+// trois mots qui montent : jamais sensibles, au moins 5 mentions, aucun titre de drame, de justice ni de violence (SUJET_DUR) ;
+// la ligne sous le mot = son meilleur article (« pourquoi »). Ordre de préférence (26/12, après le premier essai en ligne :
+// FIL, mot courant à +15 %, sortait en 3e pour faire une 3e catégorie) :
+//   1. sujets légers (sport, culture, tech, économie) qui montent fort (≥ 20 % en 24 h), trois catégories différentes si possible ;
+//   2. les autres sujets légers qui montent fort ; 3. les autres sujets qui montent fort ; 4. le reste (hausse ≥ 5 %).
+// Dans chaque groupe : les plus cités d'abord (mentions × racine de la hausse, bornée à 300 %). Un même article pour deux mots
+// = la même histoire : gardée une fois, sous le mot le plus cité (WEMBANYAMA plutôt que KNICKS). Un mot seul de moins de
+// 7 lettres écrit en minuscules dans son article (« une stratégie sur le fil ») n'est pas proposé (peNet).
+// Gardés 15 min pour la visite : pas de nouvelle lecture à chaque retour.
+const peSansAcc = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+function peNet(n, titre) {
+  if (/\s/.test(n) || n.length >= 7) return true;
+  const t = peSansAcc(titre), i = t.toLowerCase().search(new RegExp('(^|[^a-z0-9])' + peSansAcc(n).toLowerCase().replace(/[^a-z0-9]/g, '.') + '([^a-z0-9]|$)'));
+  if (i < 0) return true;                                // cité sous une autre forme (synonyme) : on ne juge pas
+  const k = /[a-z0-9]/i.test(t[i]) ? i : i + 1;
+  return /[0-9]/.test(t[k]) || t[k] !== t[k].toLowerCase();
+}
 async function peProps(theme) {
   const cle = CLE_PROPS + (theme ? '-' + theme : '');
   try { const g = JSON.parse(sessionStorage.getItem(cle) || 'null'); if (g && g.l?.length && Date.now() - g.le < 15 * 60e3) return g.l; } catch (e) {}
@@ -5138,18 +5152,22 @@ async function peProps(theme) {
     if (r.error) throw new Error(r.error.message);
     cand = r.data || [];
   }
-  const score = c => Number(c.mentions24h) * (1 + Math.min(3, Number(c.var24h)));
-  cand = cand.filter(c => !SUJET_DUR.test(nom(c.titre))).sort((a, b) => (LEGERS.includes(b.cat) - LEGERS.includes(a.cat)) || score(b) - score(a)).slice(0, 18);
+  const rang = c => (Number(c.var24h) >= 0.2 ? 0 : 2) + (LEGERS.includes(c.cat) ? 0 : 1);   // 0 léger qui monte fort · 1 autre qui monte fort · 2 léger · 3 autre
+  const score = c => Math.sqrt(Math.min(3, Number(c.var24h))) * Number(c.mentions24h);
+  cand = cand.filter(c => !SUJET_DUR.test(nom(c.titre))).sort((a, b) => rang(a) - rang(b) || score(b) - score(a)).slice(0, 18);
   const bons = [];
   for (let i = 0; i < cand.length; i += 6) {            // les articles de 6 mots à la fois, 18 mots au plus
     const lot = await Promise.all(cand.slice(i, i + 6).map(c => sb.rpc('pourquoi', {t: c.titre}).then(r => { const a = r.data || [];
-      return a.length && !a.some(x => SUJET_DUR.test(x.titre || '')) ? {t: c.titre, cat: c.cat, prix: Number(c.prix), v: Number(c.var24h), media: nomJ(a[0].source || ''), art: a[0].titre || ''} : null; }, () => null)));
-    bons.push(...lot.filter(Boolean));
-    if (bons.length >= 3 && (theme || new Set(bons.map(x => x.cat)).size >= 3)) break;
+      return a.length && !a.some(x => SUJET_DUR.test(x.titre || '')) && peNet(nom(c.titre), a[0].titre || '')
+        ? {t: c.titre, cat: c.cat, prix: Number(c.prix), v: Number(c.var24h), n: Number(c.mentions24h), rg: rang(c), media: nomJ(a[0].source || ''), art: a[0].titre || ''} : null; }, () => null)));
+    for (const x of lot) if (x) { const d = bons.findIndex(y => y.art === x.art);
+      if (d < 0) bons.push(x); else if (x.rg === bons[d].rg && x.n > bons[d].n) bons[d] = x; }
+    const b0 = bons.filter(x => x.rg === 0);            // assez de sujets légers qui montent fort : on s'arrête là
+    if (b0.length >= 3 && (theme || new Set(b0.map(x => x.cat)).size >= 3 || cand.slice(i + 6).every(c => rang(c) !== 0))) break;
   }
   const l = [], cats = new Set();
-  for (const x of bons) if (l.length < 3 && !cats.has(x.cat)) { l.push(x); cats.add(x.cat); }
-  for (const x of bons) if (l.length < 3 && !l.includes(x)) l.push(x);
+  const prendre = (f, distinct) => { for (const x of bons) if (l.length < 3 && !l.includes(x) && f(x) && !(distinct && cats.has(x.cat))) { l.push(x); cats.add(x.cat); } };
+  prendre(x => x.rg === 0, true); prendre(x => x.rg === 0, false); prendre(x => x.rg === 1, true); prendre(x => x.rg === 2, true); prendre(() => true, false);
   if (!l.length) throw new Error('aucun mot à proposer');
   try { const c = await sb.rpc('courbes_mini_json', {ts: l.map(x => x.t), depuis: new Date(Date.now() - 49 * 3600e3).toISOString()});
     l.forEach(x => { x.c = (c.data?.[x.t] || []).map(Number).filter(y => y > 0); }); } catch (e) {}
