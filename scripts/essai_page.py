@@ -424,6 +424,11 @@ def main():
             ctx, page, M, er = cas(nav, IPHONE, 664, requete="?ligue=ZZZZ99", attente=2500)
             g = page.evaluate(GEO); e = page.evaluate(PE); toast = page.evaluate("document.getElementById('toast').hidden ? '' : document.getElementById('toast').textContent")
             verif(g["premier"] and len(e["mots"]) == 3 and g["inv"] is None and "ne marche plus" in toast, "lien mort : message, invitation oubliée, premier écran habituel")
+            # le premier écran couvre toute la page : le message doit passer au-dessus de lui (26/12 : il restait caché derrière)
+            dessus = page.evaluate("""() => { const m = document.getElementById('toast'), r = m.getBoundingClientRect(), x = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+                return {vu: x === m || m.contains(x), haut: Math.round(r.top), bas: Math.round(r.bottom), ecran: innerHeight}; }""")
+            verif(dessus["vu"] and 0 <= dessus["haut"] and dessus["bas"] <= dessus["ecran"], f"le message est lisible par-dessus le premier écran : {dessus}")
+            photo(page, "G1-lien-mort")
             verif(not er, "aucune erreur de script"); ctx.close()
             ctx, page, M, er = cas(nav, IPHONE, 664, requete="?ligue=ABCD12&de=a1b2c3d4", monde=Monde(pannes=("invitation_ligue",)), attente=2500)
             g = page.evaluate(GEO); e = page.evaluate(PE)

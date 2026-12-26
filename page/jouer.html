@@ -1620,7 +1620,9 @@ try { sel = sessionStorage.getItem('strillo-sel'); } catch (e) {}
   if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
 })();
 const monnaie = t => String(t ?? '').replace(/(\d) pts\b/g, '$1 Ⓢ').replace(/\bpoints\b/g, 'strilli').replace(/\bPoints\b/g, 'Strilli');
-function dire(t) { t = monnaie(t); const m = $('toast'); m.textContent = t; m.hidden = false; clearTimeout(dire.t); dire.t = setTimeout(() => m.hidden = true, 4000); }
+function dire(t) { t = monnaie(t); const m = $('toast'), ouvert = id => { const e = $(id); return !!e && !e.hidden; };
+  m.style.zIndex = ouvert('pe') || ouvert('accueil') ? 210 : '';   // le premier écran et la présentation couvrent tout : le message passe au-dessus (26/12, lien d'invitation mort)
+  m.textContent = t; m.hidden = false; clearTimeout(dire.t); dire.t = setTimeout(() => m.hidden = true, 4000); }
 
 // ───── Navigation (une page, plusieurs écrans) ─────
 let ordreOrigine = null;

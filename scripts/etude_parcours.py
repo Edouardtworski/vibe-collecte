@@ -133,10 +133,18 @@ def parcours(p, sortie, nom, moteur, appareil, ua, lent, google, suite=None):
                                   page_ko: Math.round((n.transferSize || 0) / 1024)}, p); }""")
         photo("1-premier-ecran-a-l-arrivee")
         if suite:                                     # lien d'invitation de ligue : l'aperçu de la ligue, ou le premier écran si le lien est mort
-            page.wait_for_timeout(6000)
+            msg = {"texte": "", "lisible": None}      # le message (4 s à l'écran) est lu dès qu'il apparaît ; « lisible » = rien ne le recouvre
+            try:
+                page.wait_for_selector("#toast:not([hidden])", timeout=6000)
+                msg = page.evaluate("""() => { const m = document.getElementById('toast'), r = m.getBoundingClientRect(), x = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+                    return {texte: m.textContent, lisible: x === m || m.contains(x)}; }""")
+                photo("1-invitation-message")
+            except Exception:
+                pass
+            page.wait_for_timeout(2500)
             photo("1-invitation")
-            res["invitation"] = page.evaluate("""() => { const z = document.getElementById('pe'); return {affichee: !z.hidden, texte: z.innerText.replace(/\\s+/g, ' ').trim().slice(0, 300),
-                message: document.getElementById('toast').hidden ? '' : document.getElementById('toast').textContent}; }""")
+            res["invitation"] = page.evaluate("""() => { const z = document.getElementById('pe'); return {affichee: !z.hidden, texte: z.innerText.replace(/\\s+/g, ' ').trim().slice(0, 300)}; }""")
+            res["invitation"].update(message=msg["texte"], message_lisible=msg["lisible"])
         else:
             try:                                      # 26/12 : trois mots qui montent, lus dans la base
                 page.wait_for_selector("#pe .pe-mot:not(.vide)", timeout=20000)
