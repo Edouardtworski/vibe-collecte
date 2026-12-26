@@ -131,8 +131,13 @@ VENU = {"insta": "venu d'Instagram", "facebook": "venu de Facebook", "tiktok": "
         "ligue": "venu par une invitation de ligue", "invitation": "venu par un défi GeoKiosk", "partage": "venu par un lien partagé", "autre": "venu d'un autre site"}
 
 
+# 26/12 (premier écran jouable) : l'écran le plus loin atteint n'est plus un écran de la présentation mais une étape du choix
+ETAPES_VISITE = {1: "a vu les trois mots", 2: "a choisi un mot", 3: "a regardé combien investir", 4: "a validé son montant"}
+ETAPES_LIGUE = {1: "a vu l'invitation de ligue", 4: "a touché « Rejoindre la ligue »"}
+
+
 def decrire_visiteur(x):
-    """« iPhone, venu d'Instagram, écran 3 sur 4, a vu le formulaire d'inscription » (ce qui est connu seulement)."""
+    """« iPhone, venu d'Instagram, a choisi un mot » ou « …, a vu le formulaire d'inscription » (ce qui est connu seulement)."""
     m = [APPAREILS.get(x.get("appareil") or ""), VENU.get(x.get("source") or "")]
     if x.get("envoi"):
         m.append("a envoyé le formulaire d'inscription" + (" (refusé)" if x.get("erreur") else ""))
@@ -141,12 +146,13 @@ def decrire_visiteur(x):
     elif x.get("form"):
         m.append("a vu le formulaire d'inscription")
     else:
-        m.append(f"écran {max(1, min(x.get('ecran') or 1, 4))} sur 4")
+        e = max(1, min(x.get("ecran") or 1, 4))
+        m.append((ETAPES_LIGUE if x.get("source") == "ligue" else {}).get(e) or ETAPES_VISITE[e])
     return ", ".join(t for t in m if t)
 
 
 def arrivees(sb):
-    """Prévient les admins : un visiteur sans compte a ouvert la présentation ; un nouveau joueur s'est inscrit."""
+    """Prévient les admins : un visiteur sans compte est arrivé sur le premier écran ; un nouveau joueur s'est inscrit."""
     r = sb.appel("POST", "/rest/v1/rpc/arrivees_a_signaler", {}) or {}
     admins, sortie = r.get("admins") or [], []
     def heure(t):
@@ -154,19 +160,19 @@ def arrivees(sb):
     v = r.get("visites") or []
     if v:
         if len(v) == 1:
-            texte = f"Un visiteur a ouvert la présentation à {heure(v[0]['vu_le'])} : {decrire_visiteur(v[0])}. Pas inscrit pour l'instant."
+            texte = f"Un visiteur est arrivé à {heure(v[0]['vu_le'])} : {decrire_visiteur(v[0])}. Pas inscrit pour l'instant."
         else:
-            texte = (f"{len(v)} visiteurs ont ouvert la présentation, sans s'inscrire pour l'instant : "
+            texte = (f"{len(v)} visiteurs sont arrivés, sans s'inscrire pour l'instant : "
                      + " ; ".join(decrire_visiteur(x) for x in v[:6]) + ".")
         for a in admins:
-            sortie.append((a, None, "👀 Présentation ouverte", texte[:300], "visite-" + v[-1]["vu_le"], "admin", "_deja"))
+            sortie.append((a, None, "👀 Nouveau visiteur", texte[:300], "visite-" + v[-1]["vu_le"], "admin", "_deja"))
     for j in r.get("inscrits") or []:
         if j.get("vu_le"):
             m = max(0, round((datetime.fromisoformat(j["cree_le"].replace("Z", "+00:00"))
                               - datetime.fromisoformat(j["vu_le"].replace("Z", "+00:00"))).total_seconds() / 60))
-            quand = f"inscrit {m} min après avoir ouvert la présentation" if m < 120 else "revenu s'inscrire après la présentation"
+            quand = f"inscrit {m} min après son arrivée" if m < 120 else "revenu s'inscrire après une première visite"
         else:
-            quand = "inscrit sans passer par la présentation (lien d'ami ou déjà vue)"
+            quand = "inscrit sans passer par le premier écran (formulaire direct)"
         for a in admins:
             sortie.append((a, None, "🎉 Nouveau joueur : " + j["pseudo"], quand.capitalize() + ".", "inscrit-" + j["pseudo"], "admin", "_deja"))
     return sortie

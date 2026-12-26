@@ -4,10 +4,11 @@
 Ouvre strillo.fr/jouer.html?src=insta comme quelqu'un qui arrive d'Instagram, sur plusieurs téléphones :
   - Android (Chrome), iPhone (Safari), navigateur intégré d'Instagram sur Android et sur iPhone (même page, en se
     présentant comme l'appli Instagram), Android avec un réseau mobile lent, et un ordinateur ;
-  - mesure : temps avant de voir la présentation, avant les vrais chiffres, poids et nombre de fichiers chargés ;
-  - capture chaque écran de la présentation, puis le formulaire d'inscription ; note si le bouton d'inscription est
-    visible sans faire défiler, combien de champs il y a, et ce que donne le bouton « Continuer avec Google » ;
-  - capture ce que voit un visiteur qui revient après avoir fermé la présentation.
+  - mesure : temps avant de voir le premier écran, avant les trois mots qui montent, poids et nombre de fichiers chargés ;
+  - 26/12 (premier écran jouable) : capture le premier écran, choisit le premier mot, valide un montant, capture le
+    formulaire d'inscription (rappel du choix gardé, bouton visible sans défiler, champs, bouton « Continuer avec Google ») ;
+  - capture ce que voit un visiteur qui revient (son choix est gardé), puis la présentation ouverte par « Comment ça marche ? » ;
+  - un dernier cas ouvre un lien d'invitation de ligue au code inconnu (l'aperçu de ligue répond-il aux visiteurs ?).
 Rien n'est écrit dans le jeu : les appels qui comptent les visites sont bloqués, aucun compte n'est créé, aucun
 identifiant n'est tapé. 26/12 : le rapport liste ces appels bloqués (champ `compteurs` : nom, étape, écran, source ; jamais
 l'identifiant du téléphone), pour vérifier ce que le site en ligne envoie aux compteurs. Résultat : dossier `parcours/` (captures JPEG + mesures.json) et rapport dans le journal.
@@ -29,25 +30,36 @@ UA_INSTA_ANDROID = ("Mozilla/5.0 (Linux; Android 14; SM-S911B Build/UP1A.231005.
                     "(34/14; 480dpi; 1080x2340; samsung; SM-S911B; dm1q; qcom; fr_FR; 674675155)")
 UA_INSTA_IOS = ("Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/22B83 "
                 "Instagram 361.0.0.35.82 (iPhone15,2; iOS 18_1; fr_FR; fr; scale=3.00; 1179x2556; 674117118)")
-# (nom, moteur, appareil Playwright, user-agent, réseau lent, essai du bouton Google)
+# (nom, moteur, appareil Playwright, user-agent, réseau lent, essai du bouton Google, suite de l'adresse)
 CAS = [
-    ("android", "chromium", "Pixel 7", None, False, True),
-    ("android-instagram", "chromium", "Pixel 7", UA_INSTA_ANDROID, False, True),
-    ("iphone", "webkit", "iPhone 14", None, False, False),
-    ("iphone-instagram", "webkit", "iPhone 14", UA_INSTA_IOS, False, True),
-    ("android-reseau-lent", "chromium", "Pixel 7", None, True, False),
-    ("ordinateur", "chromium", None, None, False, False),
+    ("android", "chromium", "Pixel 7", None, False, True, None),
+    ("android-instagram", "chromium", "Pixel 7", UA_INSTA_ANDROID, False, True, None),
+    ("iphone", "webkit", "iPhone 14", None, False, False, None),
+    ("iphone-instagram", "webkit", "iPhone 14", UA_INSTA_IOS, False, True, None),
+    ("android-reseau-lent", "chromium", "Pixel 7", None, True, False, None),
+    ("ordinateur", "chromium", None, None, False, False, None),
+    # 26/12 : un lien d'invitation de ligue dont le code n'existe pas — la base répond « inconnu » (preuve que l'aperçu est
+    # installé et ouvert aux visiteurs), la page le dit et montre le premier écran habituel
+    ("iphone-invitation-morte", "webkit", "iPhone 14", None, False, False, "&ligue=ZZZZZZ"),
 ]
+# le premier écran (26/12) : les mots proposés, le bouton principal, ce qui dépasse
+ECRAN = """() => { const z = document.getElementById('pe'), b = z.querySelector('.pe-cta'), r = b && b.getBoundingClientRect();
+  return {hauteur: innerHeight, mots: [...z.querySelectorAll('.pe-mot:not(.vide)')].map(e => e.innerText.replace(/\\s+/g, ' ').trim().slice(0, 150)),
+          bouton: b ? b.textContent.replace(/\\s+/g, ' ').trim() : '', bouton_bas: r ? Math.round(r.bottom) : null, bouton_visible: !!r && r.bottom <= innerHeight + 1,
+          defile: z.scrollHeight > z.clientHeight + 2,
+          deborde: [...z.querySelectorAll('.pe-in *')].filter(e => { const x = e.getBoundingClientRect(); return x.width > 0 && (x.right > innerWidth + 1 || x.left < -1); }).length};
+}"""
 FORMULAIRE = """() => {
   const r = e => { if (!e) return null; const b = e.getBoundingClientRect(); return [Math.round(b.top), Math.round(b.bottom)]; };
   return {hauteur: innerHeight, bouton: r(document.getElementById('b-auth')), texte_bouton: document.getElementById('b-auth').textContent.trim(),
           google_affiche: !document.getElementById('g-zone').hidden, google: r(document.getElementById('g-btn')),
           champs: [...document.querySelectorAll('#f-auth input')].filter(i => i.offsetParent !== null).map(i => i.id),
+          rappel: document.getElementById('onb-ctx').hidden ? '' : document.getElementById('onb-ctx').innerText.replace(/\\s+/g, ' ').trim(),
           defile: document.documentElement.scrollHeight > innerHeight + 4};
 }"""
 
 
-def parcours(p, sortie, nom, moteur, appareil, ua, lent, google):
+def parcours(p, sortie, nom, moteur, appareil, ua, lent, google, suite=None):
     res = {"cas": nom}
     nav = getattr(p, moteur).launch()
     opts = dict(p.devices[appareil]) if appareil else {"viewport": {"width": 1366, "height": 768}}
@@ -102,11 +114,11 @@ def parcours(p, sortie, nom, moteur, appareil, ua, lent, google):
                                                          "downloadThroughput": 1.6 * 1024 * 1024 / 8, "uploadThroughput": 750 * 1024 / 8})
             cdp.send("Emulation.setCPUThrottlingRate", {"rate": 4})
         t0 = time.time()
-        page.goto(SITE, wait_until="commit", timeout=120000)
+        page.goto(SITE + (suite or ""), wait_until="commit", timeout=120000)
         attente = 0
-        while True:                                   # ce que le visiteur voit en attendant la présentation
+        while True:                                   # ce que le visiteur voit en attendant le premier écran
             try:
-                page.wait_for_selector("#accueil:not([hidden])", timeout=1000)
+                page.wait_for_selector("#pe:not([hidden])", timeout=1000)
                 break
             except Exception:
                 attente += 1
@@ -114,57 +126,70 @@ def parcours(p, sortie, nom, moteur, appareil, ua, lent, google):
                     photo(f"0-attente-{attente}s")
                 if attente > 90:
                     raise
-        res["presentation_s"] = round(time.time() - t0, 1)
+        res["premier_ecran_s"] = round(time.time() - t0, 1)
         res["chargement_ms"] = page.evaluate("""() => { const n = performance.getEntriesByType('navigation')[0] || {};
             const p = Object.fromEntries(performance.getEntriesByType('paint').map(e => [e.name, Math.round(e.startTime)]));
             return Object.assign({premier_octet: Math.round(n.responseStart || 0), page_lue: Math.round(n.domContentLoadedEventEnd || 0),
                                   page_ko: Math.round((n.transferSize || 0) / 1024)}, p); }""")
-        photo("1-ecran1-a-l-arrivee")
-        try:
-            page.wait_for_function("document.getElementById('acc-mot').textContent !== 'SAINTELYON'", timeout=20000)
-            res["vrais_chiffres_s"] = round(time.time() - t0, 1)
-        except Exception:
-            res["vrais_chiffres_s"] = None
-        page.wait_for_timeout(1500)
-        photo("1-ecran1")
-        res["mot_du_jour"] = page.inner_text("#acc-mot")
-        res["bas_ecran1"] = page.evaluate("""() => { const b = e => { const x = document.getElementById(e); if (!x) return null; const r = x.getBoundingClientRect();
-            return {haut: Math.round(r.top), bas: Math.round(r.bottom), visible: !x.hidden && r.bottom <= innerHeight && r.height > 0, texte: x.textContent.trim().slice(0, 40)}; };
-            return {hauteur: innerHeight, suivant: b('acc-suivant'), direct: b('acc-direct'), passer: b('acc-passer')}; }""")
-        res["poids_ko_ecran1"] = round(sum(poids.values()) / 1024)
-        res["fichiers_ecran1"] = nb[0]
-        res["poids_par_site_ko"] = {h: round(v / 1024) for h, v in poids.most_common(8)}
-        n = 1
-        while n < 8 and page.inner_text("#acc-suivant").strip() == "Suivant":
-            page.click("#acc-suivant")
-            page.wait_for_timeout(1800)
-            n += 1
-            photo(f"{n}-ecran{n}")
-        res["ecrans"] = n
-        res["dernier_bouton"] = page.inner_text("#acc-suivant").strip()
-        page.click("#acc-suivant")
-        page.wait_for_selector("#f-auth", state="visible", timeout=15000)
-        page.wait_for_timeout(4500)                   # le bouton Google met un moment à s'afficher
-        photo(f"{n + 1}-inscription")
-        res["inscription"] = page.evaluate(FORMULAIRE)
-        if google and res["inscription"]["google_affiche"]:
-            try:                                      # que donne « Continuer avec Google » ? (on ne tape rien : on regarde seulement la fenêtre)
-                with page.expect_popup(timeout=15000) as pop:
-                    page.frame_locator("#g-btn iframe").locator("div[role=button]").first.click(timeout=8000)
-                f = pop.value
-                f.wait_for_load_state("domcontentloaded", timeout=20000)
-                f.wait_for_timeout(3500)
-                f.screenshot(path=os.path.join(sortie, f"{nom}_{n + 2}-google.jpg"), type="jpeg", quality=68)
-                res["google"] = {"adresse": f.url[:110], "texte": " ".join(f.inner_text("body").split())[:300]}
-                f.close()
-            except Exception as e:
-                res["google"] = {"erreur": str(e)[:200]}
-                photo(f"{n + 2}-google-rien")
-        page.reload(wait_until="domcontentloaded")    # le visiteur revient plus tard, présentation déjà fermée
-        page.wait_for_timeout(5000)
-        photo(f"{n + 3}-retour")
-        res["retour"] = page.evaluate("""() => ({presentation: !document.getElementById('accueil').hidden,
-            bouton: (document.getElementById('b-auth') || {}).textContent, pseudo_demande: !document.getElementById('bloc-pseudo').hidden})""")
+        photo("1-premier-ecran-a-l-arrivee")
+        if suite:                                     # lien d'invitation de ligue : l'aperçu de la ligue, ou le premier écran si le lien est mort
+            page.wait_for_timeout(6000)
+            photo("1-invitation")
+            res["invitation"] = page.evaluate("""() => { const z = document.getElementById('pe'); return {affichee: !z.hidden, texte: z.innerText.replace(/\\s+/g, ' ').trim().slice(0, 300),
+                message: document.getElementById('toast').hidden ? '' : document.getElementById('toast').textContent}; }""")
+        else:
+            try:                                      # 26/12 : trois mots qui montent, lus dans la base
+                page.wait_for_selector("#pe .pe-mot:not(.vide)", timeout=20000)
+                res["trois_mots_s"] = round(time.time() - t0, 1)
+            except Exception:
+                res["trois_mots_s"] = None
+            page.wait_for_timeout(1200)
+            photo("1-premier-ecran")
+            res["premier_ecran"] = page.evaluate(ECRAN)
+            res["poids_ko_ecran1"] = round(sum(poids.values()) / 1024)
+            res["fichiers_ecran1"] = nb[0]
+            res["poids_par_site_ko"] = {h: round(v / 1024) for h, v in poids.most_common(8)}
+            if res["premier_ecran"]["mots"]:
+                page.click("#pe .pe-mot:not(.vide)")
+                page.wait_for_timeout(500)
+                photo("2-mot-choisi")
+                res["mot_choisi"] = page.evaluate(ECRAN)
+                page.click("#pe-go")
+                page.wait_for_selector("#pe-inv", timeout=8000)
+                page.wait_for_timeout(500)
+                photo("3-montant")
+                res["montant"] = page.evaluate(ECRAN)
+                page.click("#pe-inv")
+            page.wait_for_selector("#f-auth", state="visible", timeout=15000)
+            page.wait_for_timeout(4500)               # le bouton Google met un moment à s'afficher
+            photo("4-inscription")
+            res["inscription"] = page.evaluate(FORMULAIRE)
+            if google and res["inscription"]["google_affiche"]:
+                try:                                  # que donne « Continuer avec Google » ? (on ne tape rien : on regarde seulement la fenêtre)
+                    with page.expect_popup(timeout=15000) as pop:
+                        page.frame_locator("#g-btn iframe").locator("div[role=button]").first.click(timeout=8000)
+                    f = pop.value
+                    f.wait_for_load_state("domcontentloaded", timeout=20000)
+                    f.wait_for_timeout(3500)
+                    f.screenshot(path=os.path.join(sortie, f"{nom}_5-google.jpg"), type="jpeg", quality=68)
+                    res["google"] = {"adresse": f.url[:110], "texte": " ".join(f.inner_text("body").split())[:300]}
+                    f.close()
+                except Exception as e:
+                    res["google"] = {"erreur": str(e)[:200]}
+                    photo("5-google-rien")
+            page.reload(wait_until="domcontentloaded")    # le visiteur revient plus tard : son choix est gardé
+            page.wait_for_timeout(5000)
+            photo("6-retour")
+            res["retour"] = page.evaluate("""() => ({premier_ecran: !document.getElementById('pe').hidden, bouton: (document.getElementById('b-auth') || {}).textContent,
+                rappel: document.getElementById('onb-ctx').hidden ? '' : document.getElementById('onb-ctx').innerText.replace(/\\s+/g, ' ').trim()})""")
+            page.click("#onb-ret") if res["retour"]["rappel"] else None      # « ‹ Retour » puis « Comment ça marche ? » : la présentation s'ouvre toujours
+            page.wait_for_timeout(600)
+            if page.is_visible("#pe-ret"):
+                page.click("#pe-ret"); page.wait_for_timeout(400)
+            if page.is_visible("#pe-regles"):
+                page.click("#pe-regles"); page.wait_for_timeout(2500)
+                photo("7-presentation")
+                res["presentation"] = page.evaluate("({ouverte: !document.getElementById('accueil').hidden, mot: document.getElementById('acc-mot').textContent, bouton: document.getElementById('acc-suivant').textContent})")
     except Exception as e:
         res["erreur"] = str(e)[:300]
         try:

@@ -3,7 +3,8 @@
 
 Chaque matin (robot.yml), dans un vrai navigateur (Chromium, Playwright) :
   - la page strillo.fr/jouer.html se charge sans erreur de script ;
-  - la présentation s'ouvre, ses écrans défilent, le formulaire d'inscription apparaît ;
+  - le premier écran s'ouvre avec ses trois mots qui montent, un mot et un montant se choisissent, le formulaire
+    d'inscription apparaît avec le rappel du choix ; la présentation s'ouvre encore par « Comment ça marche ? » ;
   - les fichiers publiés avec la page sont frais : cours (< 40 min, > 1 000 mots), journaux radio, vidéos ;
   - la revue de presse du jour existe ; le bandeau d'actualité et une courbe se lisent (clé publique, comme un joueur).
 Rien n'est écrit dans le jeu (le visiteur robot n'est pas compté : navigator.webdriver). En cas de problème :
@@ -87,15 +88,28 @@ def main():
             erreurs = []
             page.on("pageerror", lambda e: erreurs.append(str(e)[:200]))
             page.goto(SITE + "jouer.html", wait_until="domcontentloaded", timeout=45000)
-            page.wait_for_selector("#accueil:not([hidden])", timeout=20000)
-            ok.append("présentation ouverte")
-            page.wait_for_timeout(4000)              # vrais chiffres du moment
-            # 13/12 : la présentation passe de 5 à 4 écrans ; on avance tant que le bouton est là (8 fois au plus)
-            n = 0
-            while n < 8 and page.is_visible("#acc-suivant"):
-                page.click("#acc-suivant"); page.wait_for_timeout(900); n += 1
-            page.wait_for_selector("#f-auth", state="visible", timeout=10000)
-            ok.append(f"formulaire d'inscription affiché après les {n} écrans")
+            # 26/12 (premier écran jouable) : un nouveau visiteur voit d'abord trois mots qui montent, lus dans la base ;
+            # sans mot à proposer la page retombe sur le formulaire : c'est un problème à signaler
+            page.wait_for_selector("#pe:not([hidden])", timeout=20000)
+            try:
+                page.wait_for_selector("#pe .pe-mot:not(.vide)", timeout=20000)
+                mots = page.locator("#pe .pe-mot:not(.vide) .pe-nom").all_inner_texts()
+                (ok if len(mots) == 3 else pb).append(f"premier écran : {len(mots)} mot(s) proposé(s) ({', '.join(mots)})")
+                page.click("#pe .pe-mot:not(.vide)"); page.wait_for_timeout(400)
+                page.click("#pe-go"); page.wait_for_selector("#pe-inv", timeout=8000)
+                page.click("#pe-inv")
+                page.wait_for_selector("#f-auth", state="visible", timeout=10000)
+                (ok if page.is_visible("#onb-ctx") else pb).append("mot choisi, montant validé, formulaire d'inscription avec le rappel du choix")
+                # la présentation s'ouvre toujours, par « Comment ça marche ? » ; on avance tant que le bouton est là (8 fois au plus)
+                page.click("#onb-ret"); page.wait_for_selector("#pe-ret", timeout=8000); page.click("#pe-ret")
+                page.click("#pe-regles"); page.wait_for_selector("#accueil:not([hidden])", timeout=8000)
+                page.wait_for_timeout(2500)          # vrais chiffres du moment
+                n = 0
+                while n < 8 and page.is_visible("#acc-suivant"):
+                    page.click("#acc-suivant"); page.wait_for_timeout(900); n += 1
+                (ok if page.is_visible("#pe") and not page.is_visible("#accueil") else pb).append(f"présentation ouverte et refermée après {n} écrans")
+            except Exception as e:
+                pb.append(f"premier écran sans mot à proposer ou parcours interrompu ({str(e)[:120]})")
             if erreurs:
                 pb.append("erreurs de script dans la page : " + " | ".join(erreurs[:3]))
             nav.close()

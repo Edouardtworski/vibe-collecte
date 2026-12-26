@@ -731,6 +731,89 @@ body.sombre .majb b{color:var(--lime)}
 .acc-trois span.on{background:#191523;color:#fff}
 .acc-btn{width:100%;border:0;border-radius:999px;padding:16px;font-weight:700;font-size:16px;background:var(--encre);color:var(--papier)}
 .acc-btn.go{background:var(--violet);color:#fff}
+/* 26/12 : premier écran jouable (#pe : trois mots qui montent, montant, « C'est investi ! ») et invitation de ligue */
+#pe{position:fixed;inset:0;z-index:199;background:var(--papier);color:var(--encre);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-top:env(safe-area-inset-top,0px)}
+#pe.nuit{background:var(--encre);color:#F1EEF8}
+.pe-in{width:100%;max-width:480px;min-height:100%;margin:0 auto;display:flex;flex-direction:column;padding:18px max(20px,env(safe-area-inset-right,0px)) 8px max(20px,env(safe-area-inset-left,0px))}
+.pe-haut{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pe-logo{display:flex;align-items:center;gap:8px;font:900 21px var(--titre);letter-spacing:-.01em}
+.pe-pil{font:600 11px var(--mono);background:var(--blanc);color:var(--encre);border:1px solid var(--trait);border-radius:999px;padding:6px 10px;white-space:nowrap}
+.pe-badge{margin-top:22px;align-self:flex-start;font:600 11px var(--mono);background:var(--lime);color:#191523;border-radius:6px;padding:3px 8px}
+.pe-in h1{margin:10px 0 0;font:800 31px/1.08 var(--titre);letter-spacing:-.01em;text-wrap:balance}
+.pe-p{margin:8px 0 0;font-size:15px;line-height:1.45;color:var(--gris)}
+#pe.nuit .pe-p{color:var(--gris2)}
+.pe-mots{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+.pe-mot{display:block;width:100%;text-align:left;background:var(--blanc);border:2px solid var(--trait);border-radius:20px;padding:13px 15px 14px;color:var(--encre);font:inherit}
+.pe-mot[aria-pressed=true]{border-color:var(--violet);box-shadow:0 0 0 3px rgba(109,74,255,.16)}
+.pe-mot.vide{min-height:112px;background:linear-gradient(100deg,#fff 30%,#F4F1E9 50%,#fff 70%);background-size:300% 100%;animation:pe-att 1.4s linear infinite}
+@keyframes pe-att{from{background-position:100% 0}to{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.pe-mot.vide{animation:none}}
+.pe-l1{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.pe-cat{display:block;font:600 10px var(--mono);letter-spacing:.08em;color:var(--gris)}
+#pe.nuit .pe-cat{color:var(--gris2)}
+.pe-nom{display:block;margin-top:2px;font:800 19px/1.1 var(--titre);overflow-wrap:anywhere}
+.pe-cours{display:block;font:800 19px/1.1 var(--titre);text-align:right;white-space:nowrap}
+.pe-var{display:block;margin-top:2px;font-size:12.5px;font-weight:700;color:#0A7A4A;text-align:right;white-space:nowrap}
+.pe-l2{display:flex;align-items:center;gap:12px;margin-top:11px}
+.pe-l2 svg{flex:0 0 auto}
+.pe-art{font-size:13px;line-height:1.35;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pe-note{margin:14px 0 0;text-align:center;font:500 11px/1.5 var(--mono);color:var(--gris)}
+.pe-bas{margin-top:auto;padding:16px 0 calc(12px + env(safe-area-inset-bottom,0px));position:sticky;bottom:0;z-index:1;background:linear-gradient(to bottom,rgba(250,248,243,0),var(--papier) 14px);display:flex;flex-direction:column;gap:10px}
+#pe.nuit .pe-bas{background:linear-gradient(to bottom,rgba(25,21,35,0),var(--encre) 14px)}
+.pe-apres{display:flex;flex-direction:column;gap:10px;padding-bottom:12px}
+.pe-apres:empty{display:none}
+.pe-cta{width:100%;min-height:54px;border:0;border-radius:999px;font-weight:700;font-size:16px;background:var(--violet);color:#fff;padding:0 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pe-cta[disabled]{background:var(--trait);color:#4A4458}
+.pe-cta.lime{background:var(--lime);color:#191523}
+.pe-cta.fil{background:none;border:1.5px solid var(--trait2);color:#F1EEF8;min-height:50px;font-weight:600;font-size:15px}
+.pe-liens{display:flex;justify-content:center;gap:22px}
+.pe-liens button{background:none;border:0;padding:8px 0;color:var(--gris);text-decoration:underline;font-size:13.5px}
+.pe-ret{align-self:flex-start;background:none;border:0;padding:10px 0;font-size:14px;font-weight:600;color:var(--gris)}
+.pe-carte{margin-top:6px;background:var(--blanc);border:1px solid var(--trait);border-radius:22px;padding:16px}
+#pe.nuit .pe-carte{background:var(--encre2);border-color:var(--trait2)}
+.pe-ech{display:flex;justify-content:space-between;font:500 10px var(--mono);color:var(--gris)}
+.pe-src{margin-top:10px;padding-top:10px;border-top:1px solid var(--trait);font-size:13px;line-height:1.4}
+.pe-mts{margin-top:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pe-mts button{min-height:52px;border-radius:16px;border:2px solid var(--trait);background:var(--blanc);color:var(--encre);font:800 17px var(--titre)}
+.pe-mts button[aria-pressed=true]{border-color:var(--violet);background:var(--violet);color:#fff}
+.pe-info{margin-top:14px;background:var(--soft);border-radius:16px;padding:12px 14px;font-size:13.5px;line-height:1.45}
+#pe.nuit .pe-info{background:var(--encre2);border:1px solid var(--trait2);border-radius:18px;padding:13px 14px;font-size:14px;margin-top:12px}
+.pe-petit{margin:0;text-align:center;font-size:12.5px;line-height:1.4;color:var(--gris)}
+#pe.nuit .pe-petit{color:var(--gris2)}
+.pe-rond{width:60px;height:60px;border-radius:50%;background:var(--lime);display:grid;place-items:center;align-self:center;margin-top:16px}
+.pe-kv{margin-top:10px;padding-top:10px;border-top:1px solid var(--trait2);display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--gris2)}
+.pe-kv b{color:#F1EEF8;font-weight:700}
+.pe-av{border-radius:50%;color:#fff;display:grid;place-items:center;font-family:var(--titre);font-weight:800;flex:0 0 auto;overflow:hidden}
+.pe-av img{width:100%;height:100%;object-fit:cover}
+.pe-emb{flex:0 0 auto;width:54px;height:54px;border-radius:16px;background:var(--lime);display:grid;place-items:center;font-size:28px}
+.pe-rg{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--trait2)}
+.pe-rg:last-child{border-bottom:0}
+.pe-rg .r{width:18px;font:600 13px var(--mono);color:var(--gris2)}
+.pe-rg .p{flex:1;min-width:0;font-weight:600;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pe-rg .v{font:800 16px var(--titre)}
+.pe-rg.toi{margin:6px -8px;padding:11px 10px;border-radius:14px;background:var(--lime);color:#191523;border-bottom:0}
+.pe-rg.toi .r{color:#191523;width:16px}
+.pe-rg.toi .v{font:600 13px var(--texte)}
+/* formulaire d'inscription : rappel du choix gardé ou de la ligue rejointe, au-dessus du titre */
+#onb-ctx{text-align:left}
+#onb-ret{background:none;border:0;padding:6px 0 10px;font-size:14px;font-weight:600;color:var(--gris2)}
+.onb-garde{display:flex;align-items:center;gap:12px;background:var(--encre2);border:1px solid var(--trait2);border-radius:18px;padding:12px 14px}
+.onb-garde .ic{flex:0 0 auto;width:38px;height:38px;border-radius:12px;background:var(--lime);color:#191523;font-weight:800;display:grid;place-items:center;font-size:20px}
+.onb-garde .e{font:600 10px var(--mono);letter-spacing:.08em;color:var(--gris2)}
+.onb-garde .t{margin-top:2px;font:800 16px/1.2 var(--titre);color:#F1EEF8;overflow-wrap:anywhere}
+#e-connexion.ctx #onb-logo{display:none}
+#e-connexion.ctx .onb{padding-top:8px}
+#e-connexion.ctx .onb h1{margin-top:16px}
+/* rappels « Inviter un ami » et « Partager sur les réseaux » (après un gain, au bilan de saison) */
+.rap-inv{background:var(--lime);color:#191523;border-radius:22px;padding:18px;text-align:left}
+.rap-inv .t{font:800 20px/1.15 var(--titre)}
+.rap-inv p{margin:8px 0 0;font-size:14.5px;line-height:1.45;color:#191523}
+.rap-inv .sx{background:#191523;color:var(--lime);box-shadow:none}
+.rap-inv button{margin-top:14px;width:100%;min-height:52px;border:0;border-radius:999px;font-weight:700;font-size:16px;background:#191523;color:#FAF8F3}
+.rap-part{background:var(--encre2);border:1px solid var(--trait2);border-radius:18px;padding:13px 14px 14px;text-align:left;color:#F1EEF8}
+.rap-part .t{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.rap-part .g{margin-top:10px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.6fr) minmax(0,1.2fr) minmax(0,.9fr);gap:6px}
+.rap-part .g button,.rap-part .g a{min-height:44px;padding:0 4px;border:1.5px solid #4A4262;border-radius:999px;background:none;color:#F1EEF8;font-weight:600;font-size:13px;white-space:nowrap;display:flex;align-items:center;justify-content:center;text-decoration:none}
 .acc-grand{display:flex;flex-direction:column;align-items:center;gap:clamp(12px,3vh,22px);width:100%}
 .acc-grand>svg{width:clamp(56px,16vh,96px);height:clamp(56px,16vh,96px)}
 .acc-bande{width:calc(100% + 48px);overflow:hidden;border-block:1px solid var(--trait);padding:10px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
@@ -923,6 +1006,8 @@ body.sans-chat .z-chat-c,body.sans-chat .cote-g{display:none!important}
   <div class="acc-bas"><div class="acc-pts" id="acc-pts"><i class="on"></i><i></i><i></i><i></i></div><button type="button" class="acc-btn" id="acc-suivant">Suivant</button><button type="button" class="acc-direct" id="acc-direct">Je crée mon compte tout de suite</button></div>
  </div>
 </div>
+<!-- 26/12 : premier écran jouable (visiteur sans compte), invitation de ligue, « C'est investi ! », « Bienvenue dans la ligue » -->
+<div id="pe" hidden role="dialog" aria-label="Bienvenue sur STRILLO"></div>
 <div class="app">
 
   <div class="bande" id="bande" aria-label="À la une de la presse" hidden><div class="bande-piste" id="bande-piste"></div></div>
@@ -932,6 +1017,7 @@ body.sans-chat .z-chat-c,body.sans-chat .cote-g{display:none!important}
   <!-- 08 · Connexion façon onboarding -->
   <section class="ecran pad" id="e-connexion" hidden>
     <div class="onb">
+      <div id="onb-ctx" hidden><button type="button" id="onb-ret">‹ Retour</button><div class="onb-garde"><div class="ic" id="onb-ctx-ic" aria-hidden="true"></div><div style="min-width:0"><div class="e" id="onb-ctx-e"></div><div class="t" id="onb-ctx-t"></div></div></div></div>
       <div id="onb-logo"><span class="logo" style="font-size:40px;font-weight:900"><svg class="logo-page" style="width:46px;height:46px" viewBox="0 0 120 120" aria-hidden="true"><path d="M22 0 H80 L120 40 V98 a22 22 0 0 1 -22 22 H22 a22 22 0 0 1 -22 -22 V22 a22 22 0 0 1 22 -22 Z" fill="#FAF8F3"/><path d="M80 0 L120 40 H88 a8 8 0 0 1 -8 -8 Z" fill="#D9F24B"/><path d="M73 40 C66 31 44 30 39 42 C33 56 75 56 75 75 C75 93 45 97 35 85" fill="none" stroke="#191523" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></svg><span>STRILLO</span><svg class="logo-cri" style="width:18px;height:24px;margin:-24px 0 0 -8px" viewBox="0 0 54 70" aria-hidden="true"><path d="M6 40 L30 22 M10 58 L46 50 M4 22 L20 4" fill="none" stroke="#D9F24B" stroke-width="10" stroke-linecap="round"/></svg></span></div>
       <h1 id="onb-t">Ne suivez plus l'actualité. <span>Jouez-la.</span></h1>
       <p id="onb-p">Repère les sujets dont la presse va parler et place tes strilli dessus. Plus les médias en parlent, plus tu gagnes. Une nouvelle façon de suivre l'actu.</p>
@@ -1434,6 +1520,7 @@ body.sans-chat .z-chat-c,body.sans-chat .cote-g{display:none!important}
       <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Les bonus</b> : 5 pour toute la durée de la ligue, <b>un de chaque</b> (un type déjà joué ne se rejoue pas, sauf avec le bonus de champion). ⚡ <b>Double</b> (un de tes mots compte double 24 h, en gain comme en perte), 🌫️ <b>Brouillard</b> (ton portefeuille caché 7 jours), 🛡️ <b>Bouclier</b> (arrête le prochain Gel ou Espion), 🕵️ <b>Espion</b> (le portefeuille d'un ami en direct 24 h), 🧊 <b>Gel</b> (un ami ne peut plus acheter un mot 24 h dans la ligue). Elles ne changent <b>que le score de la ligue</b>, jamais tes vrais strilli, le classement général ni les cours.</p>
       <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Les récompenses</b> : dans une ligue d'<b>au moins 4 joueurs classés</b> et d'<b>au moins un week-end</b>, le 1er gagne un <b>🏆 trophée de champion</b> gardé à vie sur son profil (🥈 et 🥉 pour le 2e et le 3e), <b>un bonus en plus</b> à jouer une fois dans la ligue de son choix (6 au lieu de 5), et des <b>emblèmes dorés</b> réservés aux champions pour ses prochaines ligues : 👑 dès 1 victoire, 🦅 à 2, 💎 à 3, 🐉 à 5. Le podium se partage en image. Ces récompenses ne changent jamais le classement général, tes vrais strilli ni les cours.</p>
       <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Le récap du lundi</b> (vers 8 h) : qui mène, le coup et le flop de la semaine, les bonus joués, et les petits titres : <b>Le Flair</b> (plus forte progression de la semaine), <b>Le Kamikaze</b> (plus gros ordre), <b>Le Prudent</b> (plus petite variation parmi ceux qui ont joué), <b>La Girouette</b> (le plus d'ordres). Notifications : bonus joué contre toi, ami qui rejoint ta ligue, résultat du mois.</p>
+      <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Le lien d'invitation</b> : la personne qui l'ouvre voit, avant même d'avoir un compte, le nom de la ligue, son thème, ses dates, le nombre de joueurs, <b>qui l'invite</b> (ton pseudo, si c'est toi qui partages le lien) et jusqu'à <b>trois pseudos</b> de joueurs de la ligue ; jamais vos mots ni vos gains. Un ami qui crée son compte par ce lien <b>entre tout de suite dans la ligue</b>, et son premier mot est investi du même montant au général et dans la ligue.</p>
       <p style="margin:10px 0 0;font-size:14px;line-height:1.6"><b>Le chat de la ligue</b> : seuls les membres le lisent. Tape <b>@</b> puis le pseudo d'un ami pour le prévenir : il reçoit une notification. Un nouveau message prévient aussi les autres membres, une fois toutes les 30 minutes au plus par ligue. Les notifications partent à la mise à jour des cours suivante (15 minutes au plus). Le bouton « ⋯ » d'un message permet de <b>supprimer</b> les tiens (l'organisateur peut supprimer tous ceux de sa ligue) et de <b>signaler</b> celui d'un autre : un message signalé par plusieurs membres est masqué. Les gros mots sont masqués automatiquement. L'équipe STRILLO ne lit pas les chats de ligue : elle ne voit que les messages signalés.</p>
     </div>
     <div class="bloc">
@@ -1610,16 +1697,28 @@ function modeAuth(insc) {
   // 24/12 (formulaire plus court) : en inscription, en-tête réduit et champs sans étiquette (le bouton se voit sans défiler sur iPhone)
   $('e-connexion').classList.toggle('insc', insc);
   $('onb-t').innerHTML = insc ? 'Crée ton compte <span>gratuit</span>' : 'Ne suivez plus l\'actualité. <span>Jouez-la.</span>';
-  $('onb-p').textContent = insc ? 'Sans argent réel. Tu joues juste après.'
+  // 26/12 : au-dessus du titre, ce que le visiteur a fait avant d'arriver ici (un mot choisi, une ligue à rejoindre)
+  const cx = ctxAuth(insc);
+  $('onb-ctx').hidden = !cx; $('e-connexion').classList.toggle('ctx', !!cx);
+  if (cx) { $('onb-ctx-ic').textContent = cx.ic; $('onb-ctx-e').textContent = cx.e; $('onb-ctx-t').textContent = cx.t; }
+  $('onb-p').textContent = cx?.type === 'ligue' ? (insc ? 'Ton pseudo s\'affiche au classement de la ligue.' : 'Connecte-toi : tu entres dans la ligue juste après.')
+    : insc ? (cx ? 'Il sert à retrouver ton mot et ton classement.' : 'Sans argent réel. Tu joues juste après.')
     : 'Repère les sujets dont la presse va parler et place tes strilli dessus. Plus les médias en parlent, plus tu gagnes. Une nouvelle façon de suivre l\'actu.';
   $('pseudo').placeholder = 'Ton pseudo (visible au classement)'; $('email').placeholder = insc ? 'Ton e-mail' : ''; $('mdp').placeholder = insc ? 'Mot de passe (6 caractères minimum)' : '';
-  $('b-auth').textContent = insc ? 'Créer mon compte gratuit' : 'Se connecter';
+  $('b-auth').textContent = insc ? (cx?.type === 'ligue' ? 'Créer mon compte et rejoindre' : 'Créer mon compte gratuit') : 'Se connecter';
   $('b-bascule-auth').textContent = insc ? "J'ai déjà un compte : me connecter" : 'Pas encore de compte ? Créer le mien';
   $('mdp').autocomplete = insc ? 'new-password' : 'current-password';
-  if (insc && !moi && $('accueil').hidden) etape('form');
+  if (insc && !moi && !voileOuvert()) etape('form');
   brancherGoogle();
 }
 $('b-bascule-auth').onclick = () => modeAuth(!inscription);
+// « ‹ Retour » du rappel : on revient à l'invitation, ou au choix du montant
+$('onb-ret').onclick = () => { const inv = invGardee();
+  if (inv && inv.rej) { delete inv.rej; invEcrire(inv); return peInvitation(inv); }
+  const ch = choixGarde(); choixOublier(); pe.joueur = false; pe.ligue = null;
+  if (ch) { pe.mot = ch.t; pe.montant = ch.m; }
+  if (!pe.props) try { pe.props = (JSON.parse(sessionStorage.getItem(CLE_PROPS) || 'null') || {}).l || null; } catch (e) {}
+  if (ch && (pe.props || []).some(x => x.t === ch.t)) peMontant(); else { pe.mot = null; peChoix(true); } };
 $('f-auth').onsubmit = async e => {
   e.preventDefault();
   const email = $('email').value.trim(), password = $('mdp').value, pseudo = $('pseudo').value.trim().replace(/^@/, '');
@@ -1652,7 +1751,7 @@ const CLE_GPSEUDO = 'strillo-gpseudo';
 async function empreinte(t) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
 function brancherGoogle() {
   if (moi || navigator.webdriver || !window.crypto?.subtle) return;
-  if (brancherGoogle.pret) { if ($('accueil').hidden) try { google.accounts.id.prompt(); } catch (e) {} return; }
+  if (brancherGoogle.pret) { if (!voileOuvert()) try { google.accounts.id.prompt(); } catch (e) {} return; }
   if (brancherGoogle.enCours) return; brancherGoogle.enCours = true;
   const sc = document.createElement('script'); sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true;
   sc.onerror = () => { brancherGoogle.enCours = false; };
@@ -1666,7 +1765,7 @@ function brancherGoogle() {
       // 24/12 : Google refuse souvent ses connexions dans le navigateur intégré d'une appli (Instagram…) : on le dit sous le bouton
       if (APPLI_INT) { $('g-note').textContent = `Dans l'appli ${APPLI_INT}, Google refuse parfois la connexion. Si ça bloque : utilise ton e-mail ci-dessous, ou ouvre strillo.fr dans Safari ou Chrome.`; $('g-note').hidden = false; }
       $('g-zone').hidden = false; brancherGoogle.pret = true;
-      if ($('accueil').hidden && !moi) google.accounts.id.prompt();
+      if (!voileOuvert() && !moi) google.accounts.id.prompt();
     } catch (e) { brancherGoogle.enCours = false; }
   };
   document.head.appendChild(sc);
@@ -1767,7 +1866,7 @@ async function charger() {
   sauverInstantane(); mesurer('perf_maj');       // ne pas effacer un montant en cours de saisie
   majFlash(); verifierGong(); pointerJour();
   chargerDistinctions().then(() => { if (ecranCourant() === 'ligue') vLigue(); });
-  verifierBilan(); chargerLigues(); proposerInsta();
+  verifierBilan(); chargerLigues(); proposerInsta(); suiteEntree();
 }
 
 // ───── 5/12 (demande d'Eddy : rapidité) : photo du jeu gardée dans le téléphone, montrée tout de suite à l'ouverture ─────
@@ -1857,6 +1956,7 @@ function gong(a, n, visite) {
   const marche = Object.keys(n.base).filter(t => a.base[t] > 120).map(t => [t, n.base[t] / a.base[t] - 1]).sort((x, y) => y[1] - x[1]);
   if (Math.abs(d) < 1 && !(marche[0]?.[1] > 0.001)) return;      // rien de neuf à raconter
   const heure = new Date(n.maj).toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'});
+  if (rappelGain(n, d, coups, visite, heure)) return;   // 26/12 : une fois par semaine au plus, le résultat d'un gain propose d'inviter et de partager
   const ligne = (k, v) => `<div class="g-l"><span>${k}</span>${v}</div>`;
   const signe = x => `<b class="${x >= 0 ? 'g-up' : 'g-down'}">${pct(x)}</b>`;
   const g = $('gong');
@@ -1879,6 +1979,53 @@ function gong(a, n, visite) {
       e.style.setProperty('--r', (Math.random() * 540) + 'deg'); g.appendChild(e);
     }
   }
+}
+
+// ───── Rappel d'inviter et de partager après un gain (26/12, maquette validée par Eddy) ─────
+// Une fois par semaine au plus : quand un mot du joueur a pris au moins 5 % depuis la dernière mise à jour (ou la dernière visite)
+// et que son portefeuille a monté, le résultat s'affiche en plein écran avec « Inviter un ami » puis « Partager mon coup sur les réseaux ».
+const CLE_RAPPEL = 'strillo-rappel';
+function rappelGain(n, d, coups, visite, heure) {
+  if (!(d > 0) || !coups.length || coups[0][1] < 0.05 || !ordres.length || etapePas() || navigator.webdriver) return false;
+  let dernier = 0; try { dernier = +localStorage.getItem(CLE_RAPPEL) || 0; } catch (e) { return false; }
+  if (Date.now() - dernier < 7 * 864e5 || voileOuvert() || document.querySelector('.bilan, .insta-p, .feuille-v')) return false;
+  try { localStorage.setItem(CLE_RAPPEL, String(Date.now())); } catch (e) {}
+  const [t, v] = coups[0], c = cotes.find(x => x.titre === t), ligueDuJour = () => ligues.find(l => etatL(l) === 'cours') || ligues.find(l => etatL(l) === 'avant');
+  const hausse = '+' + Math.abs(v * 100).toLocaleString('fr-FR', {maximumFractionDigits: v < 0.1 ? 1 : 0}) + ' %';
+  const f = document.createElement('div'); f.className = 'bilan rappel'; f.setAttribute('role', 'dialog'); f.setAttribute('aria-label', 'Résultat de la mise à jour');
+  f.innerHTML = `<div class="in">
+    <div class="etiq" style="color:var(--lime)">${visite ? 'DEPUIS TA DERNIÈRE VISITE' : 'MISE À JOUR DES COURS · ' + esc(heure.replace(':', ' H '))}</div>
+    <div style="font:800 28px/1.1 var(--titre)">${coups.length > 1 ? 'Ton meilleur mot a encore monté' : 'Ton mot a encore monté'}</div>
+    <div class="bloc" style="border-radius:22px;padding:18px;margin-top:6px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px"><div style="min-width:0"><div class="etiq" style="color:var(--gris2)">${esc(peCat(c?.cat))}</div><div style="margin-top:3px;font:800 22px/1.1 var(--titre);overflow-wrap:anywhere">${esc(nom(t))}</div></div><div style="font:900 46px/.95 var(--titre);color:var(--up2);white-space:nowrap">${hausse}</div></div>
+      <div id="rap-c"></div>
+      <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--trait2);display:flex;justify-content:space-between;gap:10px;font-size:14px"><span style="color:var(--gris2)">Ton portefeuille</span><b style="font-weight:700;white-space:nowrap">${fmt(n.total)} Ⓢ · +${fmt(d)}</b></div></div>
+    <div id="rap-lg" hidden></div>
+    <div class="rap-inv"><div class="t">Tu as eu du flair.</div>
+      <p id="rap-qui"></p>
+      <button type="button" data-inv>Inviter un ami</button></div>
+    <div id="rap-p"></div>
+    <button type="button" class="btn contour" data-ok style="color:#F1EEF8;border:1.5px solid var(--trait2);font-weight:600;font-size:15px">Continuer</button>
+    <p style="margin:0;text-align:center;font-size:12.5px;line-height:1.4;color:var(--gris2)">Proposé après un gain, une fois par semaine au plus.</p></div>`;
+  document.body.appendChild(f);
+  // la ligue du joueur (rang, invitation dans la ligue) : écrite tout de suite, puis de nouveau quand ses ligues sont relues
+  const peindreLigue = () => { const lg = ligueDuJour(), zl = f.querySelector('#rap-lg'); if (!zl) return;
+    zl.hidden = !(lg && lg.rang);
+    if (lg && lg.rang) zl.innerHTML = `<div class="bloc" style="border-radius:18px;padding:13px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px"><span style="color:var(--gris2);min-width:0;overflow-wrap:anywhere">Ta ligue ${esc(lg.nom)}</span><b style="font-weight:700;white-space:nowrap">${lg.rang}${lg.rang === 1 ? 'er' : 'e'} sur ${lg.membres}</b></div>`;
+    f.querySelector('#rap-qui').textContent = lg ? `Invite un ami dans ta ligue ${lg.nom}. Il démarre avec 10 000 strilli, comme toi : à lui de faire mieux.` : 'Invite un ami à jouer. Il démarre avec 10 000 strilli, comme toi : à lui de faire mieux.'; };
+  peindreLigue(); document.addEventListener('strillo-ligues', peindreLigue, {once: true});
+  f.querySelector('[data-ok]').onclick = () => f.remove();
+  f.querySelector('[data-inv]').onclick = () => inviterAmi(ligueDuJour());
+  const cb = () => (mini[t] || []).slice(-25);
+  encartPartage(f.querySelector('#rap-p'), 'Partager mon coup sur les réseaux', `${nom(t)} : ${hausse} pour mon mot sur STRILLO 📈 Je l'avais vu venir. #STRILLO`, location.origin + location.pathname,
+    {etiq: 'MON COUP · @' + moi.pseudo, lignes: ['Mon mot', nom(t)], gros: hausse, sous: visite ? 'depuis ma dernière visite' : 'à la dernière mise à jour des cours', courbe: cb, pied: "Je l'avais vu venir."}, 'Partager mon coup');
+  chargerMini([t]).then(() => { const zc = f.querySelector('#rap-c'), s = peCourbe(cb(), 56, '#3FD68F', 'display:block;margin-top:12px'); if (zc && s) zc.innerHTML = s; }).catch(() => {});
+  return true;
+}
+// « Inviter un ami » des rappels : dans sa ligue en cours s'il en a une (le lien dit qui invite), sinon dans le jeu
+function inviterAmi(lg) {
+  if (lg && lg.code) { const f = inviterLigue(lg); if (f) f.classList.add('haut'); return; }
+  partager("Viens jouer avec moi sur STRILLO : ne suivez plus l'actualité, jouez-la.", location.origin + location.pathname, 'Inviter des amis');
 }
 
 // ───── Badges ─────
@@ -2942,7 +3089,12 @@ const THEMES_L = [[null, '🌍 Toute l’actu'], ['politique', '🏛️ Politiqu
 const themeNom = th => (THEMES_L.find(x => x[0] === th) || [null, ''])[1];
 const themeMot = th => themeNom(th).split(' ').slice(1).join(' ');
 const liguesOk = () => !!moi;   // 5/12 (décision d'Eddy) : ligues ouvertes à tous
-try { const q = new URLSearchParams(location.search).get('ligue'); if (q) { sessionStorage.setItem('strillo-ligue-code', q); history.replaceState(null, '', location.pathname + location.hash); } } catch (e) {}
+// 26/12 : le lien porte aussi l'ami qui invite (&de = début de son identifiant) ; l'invitation est gardée 7 jours dans le téléphone
+// (strillo-inv), plus seulement le temps de la visite ; « strillo-ligue-code » reste écrit pour visite.js (source « ligue »)
+try { const qs = new URLSearchParams(location.search), q = qs.get('ligue');
+  if (q) { sessionStorage.setItem('strillo-ligue-code', q);
+    try { localStorage.setItem('strillo-inv', JSON.stringify({code: q.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12), de: (qs.get('de') || '').toLowerCase().replace(/[^0-9a-f]/g, '').slice(0, 32), le: Date.now()})); } catch (e) {}
+    history.replaceState(null, '', location.pathname + location.hash); } } catch (e) {}
 async function chargerLigues() {
   const [r, ac] = await Promise.all([sb.rpc('mes_ligues'), sb.rpc('ligues_acces')]);
   ligues = r.error ? [] : (r.data || []); moi.ligAcces = !ac.error && ac.data === true;
@@ -2958,8 +3110,10 @@ async function chargerLigues() {
   $('r-ligues').hidden = !ok;
   majCarteLigues();
   if (ecranCourant() === 'ligue') { if (lVue === 'ligues') vMesLigues(); else if (liguesOk() && (lVue === 'general' || lVue === 'direct')) vLigue(); }
-  let code = null; try { code = sessionStorage.getItem('strillo-ligue-code'); } catch (e) {}
-  if (code) { try { sessionStorage.removeItem('strillo-ligue-code'); } catch (e) {} rejoindreLigue(code); }
+  document.dispatchEvent(new Event('strillo-ligues'));   // 26/12 : le rappel après un gain attend les ligues pour dire le rang et inviter dans la ligue
+  // 26/12 : « Rejoindre » déjà touché avant le compte → entrée directe (suiteEntree) ; sinon le volet habituel
+  const inv = invGardee();
+  if (inv && !inv.rej) { invOublier(); rejoindreLigue(inv.code, inv.de); }
   try { if (sessionStorage.getItem('strillo-geo-code') && ecranCourant() !== 'geo') aller('geo'); } catch (e) {}   // défi GeoKiosk reçu par lien (6/12)
 }
 function majCarteLigues() {
@@ -3061,19 +3215,44 @@ function montrerStory(blob) {
   const u = URL.createObjectURL(blob);
   feuille(`<h4>📸 Ton image</h4><div class="s">Appuie longuement sur l'image pour l'enregistrer, puis publie-la en story.</div><img src="${u}" alt="Image à partager en story" style="width:100%;border-radius:14px;margin:8px 0">`).classList.add('haut');
 }
-function partager(texte, lien, titre, story) {
-  sb.rpc('noter', {p_type: 'partage', p_titre: null}).then(() => {}, () => {});
-  const tout = texte + ' ' + lien, e = encodeURIComponent;
-  // 13/12 : chaque lien partagé porte le nom du réseau (?src=…), pour l'écran Admin › Visites
-  const L = n => lien + (lien.includes('?') ? '&' : '?') + 'src=' + n;
+// liens de partage de chaque réseau pour un texte et un lien (13/12 : le lien porte le nom du réseau, ?src=…, pour Admin › Visites)
+function liensPartage(texte, lien) {
+  const e = encodeURIComponent, L = n => lien + (lien.includes('?') ? '&' : '?') + 'src=' + n;
   const premiere = texte.split('\n')[0];
   const pourX = n => (premiere.length > 250 ? premiere.slice(0, 247) + '…' : premiere) + ' ' + L(n);
-  const R = [['X', '𝕏', '#000', `https://x.com/intent/post?text=${e(pourX('x'))}`],
+  return {L, R: [['X', '𝕏', '#000', `https://x.com/intent/post?text=${e(pourX('x'))}`],
              ['WhatsApp', 'W', '#25D366', `https://wa.me/?text=${e(texte + ' ' + L('whatsapp'))}`],
              ['Facebook', 'f', '#1877F2', `https://www.facebook.com/sharer/sharer.php?u=${e(L('facebook'))}&quote=${e(texte)}`],
              ['Bluesky', '🦋', '#1185FE', `https://bsky.app/intent/compose?text=${e(pourX('bluesky'))}`],
              ['Threads', '@', '#000', `https://www.threads.net/intent/post?text=${e(pourX('threads'))}`],
-             ['LinkedIn', 'in', '#0A66C2', `https://www.linkedin.com/sharing/share-offsite/?url=${e(L('linkedin'))}`]];
+             ['LinkedIn', 'in', '#0A66C2', `https://www.linkedin.com/sharing/share-offsite/?url=${e(L('linkedin'))}`]]};
+}
+// image de story préparée à l'avance : le partage du téléphone doit partir dans l'appui ; renvoie la fonction à appeler au toucher
+function storyPrete(modele) {
+  let img = null; const pret = imageStory(modele).then(b => (img = b), () => null);
+  return async () => {
+    sb.rpc('noter', {p_type: 'partage_reseau', p_titre: 'Instagram'}).then(() => {}, () => {});
+    if (!img) { await pret; if (!img) return dire("L'image n'a pas pu être créée."); return montrerStory(img); }   // pas encore prête : on la montre, à enregistrer
+    const fic = new File([img], 'strillo.png', {type: 'image/png'});
+    if (navigator.canShare && navigator.canShare({files: [fic]})) { try { await navigator.share({files: [fic]}); return; } catch (x) { if (x.name === 'AbortError') return; } }
+    montrerStory(img);
+  };
+}
+const modeleStory = (texte, story) => story || {lignes: [texte.split('\n')[0].replace(/#\S+/g, '').replace(/[👉:\s]+$/u, '').trim()]};   // sans modèle : la 1re ligne du texte, sans mots-dièse
+// 26/12 (maquettes validées par Eddy) : encart « Partager … sur les réseaux » des rappels (après un gain, bilan de saison) —
+// Instagram (image de story), X, WhatsApp, et « Autres » = le volet de partage complet
+function encartPartage(z, titre, texte, lien, story, titreVolet) {
+  const P = liensPartage(texte, lien), u = n => P.R.find(x => x[0] === n)[3];
+  z.innerHTML = `<div class="rap-part"><div class="t"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D9F24B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.7l7.4-4.4"/><path d="M8.3 13.3l7.4 4.4"/></svg>${esc(titre)}</div>
+    <div class="g"><button type="button" data-rp="Instagram">Instagram</button><a href="${u('X')}" target="_blank" rel="noopener" data-rp="X">X</a><a href="${u('WhatsApp')}" target="_blank" rel="noopener" data-rp="WhatsApp">WhatsApp</a><button type="button" data-rp="Autres">Autres</button></div></div>`;
+  const insta = storyPrete(modeleStory(texte, story));
+  z.querySelector('[data-rp=Instagram]').onclick = () => insta();
+  z.querySelectorAll('a[data-rp]').forEach(a => a.addEventListener('click', () => { sb.rpc('noter', {p_type: 'partage_reseau', p_titre: a.dataset.rp}).then(() => {}, () => {}); }));
+  z.querySelector('[data-rp=Autres]').onclick = () => partager(texte, lien, titreVolet, story);
+}
+function partager(texte, lien, titre, story) {
+  sb.rpc('noter', {p_type: 'partage', p_titre: null}).then(() => {}, () => {});
+  const tout = texte + ' ' + lien, {L, R} = liensPartage(texte, lien);
   const f = feuille(`<h4>${esc(titre || 'Partager')}</h4><div class="s" style="white-space:pre-line">${esc(tout)}</div>
     <div class="rs-g">${R.map(([n, i, c, u]) => `<a href="${u}" target="_blank" rel="noopener" data-rs="${n}"><span class="ic" style="background:${c}">${i}</span>${n}</a>`).join('')}
       <button type="button" data-rs-insta><span class="ic" style="background:linear-gradient(45deg,#F9CE34,#EE2A7B 55%,#6228D7)">◎</span>Instagram</button>
@@ -3081,16 +3260,9 @@ function partager(texte, lien, titre, story) {
       ${navigator.share ? `<button type="button" data-rs-plus><span class="ic" style="background:#191523">⋯</span>Autres applis</button>` : ''}</div>
     <div style="font-size:12px;color:var(--gris);text-align:center">Instagram : une image de story est créée ; choisis ensuite Instagram (ou TikTok, Snapchat) dans le partage du téléphone.</div>`);
   f.classList.add('haut');
-  // image prête avant l'appui (le partage du téléphone doit partir tout de suite) ; sans modèle : la 1re ligne du texte, sans mots-dièse
-  const modele = story || {lignes: [texte.split('\n')[0].replace(/#\S+/g, '').replace(/[👉:\s]+$/u, '').trim()]};
-  let img = null; const pret = imageStory(modele).then(b => (img = b), () => null);
-  f.querySelector('[data-rs-insta]').onclick = async () => {
-    sb.rpc('noter', {p_type: 'partage_reseau', p_titre: 'Instagram'}).then(() => {}, () => {});
-    if (!img) { await pret; if (!img) { f.remove(); return dire("L'image n'a pas pu être créée."); } f.remove(); return montrerStory(img); }   // pas encore prête : on la montre, à enregistrer
-    const fic = new File([img], 'strillo.png', {type: 'image/png'}); f.remove();
-    if (navigator.canShare && navigator.canShare({files: [fic]})) { try { await navigator.share({files: [fic]}); return; } catch (x) { if (x.name === 'AbortError') return; } }
-    montrerStory(img);
-  };
+  // image prête avant l'appui (le partage du téléphone doit partir tout de suite)
+  const insta = storyPrete(modeleStory(texte, story));
+  f.querySelector('[data-rs-insta]').onclick = () => { f.remove(); insta(); };
   f.querySelectorAll('[data-rs]').forEach(a => a.addEventListener('click', () => { sb.rpc('noter', {p_type: 'partage_reseau', p_titre: a.dataset.rs}).then(() => {}, () => {}); setTimeout(() => f.remove(), 300); }));
   f.querySelector('[data-rs-cop]').onclick = async () => { const tout = texte + ' ' + L('partage'); try { await navigator.clipboard.writeText(tout); dire('Texte copié.'); } catch (x) { dire(tout); } f.remove(); };
   const plus = f.querySelector('[data-rs-plus]');
@@ -3185,10 +3357,16 @@ function creerLigue() {
   };
   peindre();
 }
-const lienLigue = code => `https://strillo.fr/jouer.html?ligue=${code}`;
+const lienLigue = code => `https://strillo.fr/jouer.html?ligue=${code}${moi?.id ? '&de=' + String(moi.id).slice(0, 8) : ''}`;   // 26/12 : &de = l'ami qui invite
 const codeLisible = code => String(code).slice(0, 3) + '-' + String(code).slice(3);
+// 26/12 : le message d'invitation dit la ligue et sa durée ; la page ouverte par le lien dit qui invite (« X t'invite »)
+function texteInvitation(l) {
+  const x = ligues.find(y => String(y.id) === String(l.id)) || l;
+  const duree = etatL(x) === 'fin' ? '' : {weekend: 'un week-end', semaine: 'une semaine', mois: 'un mois'}[x.duree] || (x.fin ? 'jusqu\'au ' + new Date(x.fin).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long'}) : '');
+  return `Viens dans ma ligue « ${l.nom} » sur STRILLO ! On a tous 10 000 strilli${duree ? ' et ' + duree : ''} pour faire mieux que les autres. Je t'attends 👉`;
+}
 function inviterLigue(l) {
-  const texte = `Rejoins ma ligue « ${l.nom} » sur STRILLO ! On joue l'actu entre nous 👉 ${lienLigue(l.code)}`;
+  const texte = texteInvitation(l) + ' ' + lienLigue(l.code);
   const f = feuille(`<h4>${esc(l.emo)} Invite tes amis</h4><div class="s">Ils touchent le lien, créent leur compte s'il le faut, et arrivent dans « ${esc(l.nom)} ».</div>
     <div class="lg-code">${codeLisible(l.code)}</div>
     <a class="btn" style="background:#25D366;color:#fff;text-decoration:none" href="https://wa.me/?text=${encodeURIComponent(texte)}" target="_blank" rel="noopener">Envoyer le lien sur WhatsApp</a>
@@ -3196,10 +3374,11 @@ function inviterLigue(l) {
     <button type="button" class="btn contour" id="lgi-rs" style="margin-top:8px">Autres réseaux (X, Facebook…)</button>
     <button type="button" class="lien" id="lgi-ok" style="display:block;margin:6px auto 0">Voir la ligue</button>`);
   f.querySelector('#lgi-cop').onclick = async () => { try { await navigator.clipboard.writeText(texte); dire('Lien copié : colle-le dans un message.'); } catch (e) { dire(lienLigue(l.code)); } };
-  f.querySelector('#lgi-ok').onclick = () => { f.remove(); ouvrirLigue(l.id); };
-  f.querySelector('#lgi-rs').onclick = () => { f.remove(); partager(`Rejoins ma ligue « ${l.nom} » sur STRILLO ! On joue l'actu entre nous 👉`, lienLigue(l.code), 'Inviter dans ma ligue'); };
+  f.querySelector('#lgi-ok').onclick = () => { f.remove(); document.querySelector('.bilan.rappel')?.remove(); ouvrirLigue(l.id); };
+  f.querySelector('#lgi-rs').onclick = () => { f.remove(); partager(texteInvitation(l), lienLigue(l.code), 'Inviter dans ma ligue'); };
+  return f;
 }
-async function rejoindreLigue(code) {
+async function rejoindreLigue(code, de) {
   const f = feuille('');
   let ap = null;   // 4/12 au soir (décision d'Eddy) : plus de copie du portefeuille général, on part toujours de 10 000 Ⓢ
   const peindre = (err) => {
@@ -3207,7 +3386,7 @@ async function rejoindreLigue(code) {
       ? `<h4>Rejoindre une ligue</h4><div class="s">Tape le code reçu (le plus souvent, il suffit de toucher le lien reçu sur WhatsApp).</div>
          <input id="lgr-code" value="${esc(code)}" placeholder="ex. K7Q-42X" style="width:100%;box-sizing:border-box;text-align:center;letter-spacing:.2em;font-family:var(--mono);text-transform:uppercase">
          <p class="s" style="color:var(--down)">${esc(err || '')}</p><button type="button" class="btn violet" id="lgr-ok">Continuer</button>`
-      : `<div style="text-align:center"><div style="font-size:44px">${esc(ap.emo)}</div><div class="s" style="margin:0">${esc(ap.organisateur || '')} t'invite dans</div><h4>${esc(ap.nom)}</h4>
+      : `<div style="text-align:center"><div style="font-size:44px">${esc(ap.emo)}</div><div class="s" style="margin:0">${esc(ap.invite_par || ap.organisateur || '')} t'invite dans</div><h4>${esc(ap.nom)}</h4>
          <div class="s">${ap.membres} joueur${ap.membres > 1 ? 's' : ''}${ap.theme ? ' · thème ' + esc(themeMot(ap.theme)) : ''} · ${ap.duree ? esc(dureeNom(ap.duree)) : 'portefeuille propre à la ligue'}</div>${ap.fin ? `<div class="s" style="margin-top:4px">${ap.terminee ? '🏁 Terminée : elle repartira si l\'organisateur la relance.' : etatL(ap) === 'avant' ? '⏳ Départ ' + esc(quandL(ap.debut)) + ' · fin ' + esc(quandL(ap.fin)) : '🟢 En cours · fin ' + esc(quandL(ap.fin))}</div>` : ''}</div>
          ${ap.porte === 'ligue' && !ap.deja ? `<div class="bloc" style="margin-top:10px;font-size:13px">🆕 Tu commences avec <b>10 000 Ⓢ</b> rien que pour cette ligue, à placer comme tu veux.</div>` : ''}
          <p class="s" style="color:var(--down)">${esc(err || '')}</p>
@@ -3215,7 +3394,7 @@ async function rejoindreLigue(code) {
     f.querySelector('#lgr-ok').onclick = async () => {
       if (!ap) {
         code = f.querySelector('#lgr-code').value;
-        const r = await sb.rpc('apercu_ligue', {p_code: code});
+        const r = await apercuLigue(code, de);
         if (r.error || !r.data) return peindre('Code inconnu : vérifie-le auprès de ton ami.');
         ap = r.data; return peindre();
       }
@@ -3225,9 +3404,11 @@ async function rejoindreLigue(code) {
       f.remove(); await chargerLigues(); dire(`👋 Bienvenue dans ${ap.nom} !`); ouvrirLigue(r.data);
     };
   };
-  if (code) { const r = await sb.rpc('apercu_ligue', {p_code: code}); if (!r.error && r.data) ap = r.data; }
+  if (code) { const r = await apercuLigue(code, de); if (!r.error && r.data) ap = r.data; }
   peindre(code && !ap ? 'Ce lien d\'invitation ne marche plus : demande un nouveau code.' : '');
 }
+// aperçu d'une ligue avant d'y entrer : avec l'ami qui invite (invitation.sql, 26/12), sinon l'ancien aperçu
+async function apercuLigue(code, de) { let r = await sb.rpc('invitation_ligue', {p_code: code, p_de: de || null}); if (r.error) r = await sb.rpc('apercu_ligue', {p_code: code}); return r; }
 function ouvrirLigue(id) { ligueSel = id; lgVue = 'classement'; lgDet = null; aller('lg'); }
 document.querySelectorAll('[data-lgv]').forEach(b => b.onclick = () => { lgVue = b.dataset.lgv; vLg(); });
 async function vLg() {
@@ -4048,15 +4229,21 @@ async function verifierBilan() {
     <div style="text-align:center;color:#cfc9dc;font-size:14px">${x?.palier ? 'Tu gagnes le titre « ' + esc(titrePalier(x.palier, sa.id).replace(/^\S+\s/, '')) + ' »' : x ? 'Pas de trophée cette fois.' : 'Tu n\'as pas passé d\'ordre pendant la saison.'}${champion ? `<br>Champion : <b>${esc(champion.pseudo)}</b> ${pct(Number(champion.pct))}` : ''}</div>
     ${x ? `<div class="bloc"><div class="kv"><span>Valeur finale</span><b>${fmt(x.valeur)} Ⓢ</b></div><div class="kv"><span>Gain de la saison</span><b class="${cls(Number(x.pct))}">${pct(Number(x.pct))}</b></div>${x.mot ? `<div class="kv"><span>Meilleure position</span><b>${esc(nom(x.mot))} ${pct(Number(x.mot_pct))}</b></div>` : ''}</div>` : ''}
     ${x?.palier && x.palier !== 'top50' ? `<div class="bloc" style="background:#2E3A12;font-size:13.5px;line-height:1.45">🎁 <b>Avantage débloqué</b> pour tout le mois : ${x.palier === 'top10' ? 'cadre photo violet' : 'pseudo et cadre photo ' + {or: 'dorés, couronne 👑 au classement', argent: 'argentés', bronze: 'couleur bronze'}[x.palier]} et ton titre sous ton pseudo.</div>` : ''}
-    <button type="button" class="btn" data-ok style="background:var(--lime);color:#191523;font-weight:800">${suivante?.mode === 'remise' ? 'Démarrer ' + moisDe(suivante.id) + ' avec 10 000 Ⓢ' : 'Continuer'}</button>
-    <button type="button" class="btn contour" data-part style="color:#fff;border-color:#4a4458">Partager mon résultat</button></div>`;
+    <div class="rap-inv"><div style="font:600 10px var(--mono);letter-spacing:.08em">${suivante ? esc(moisDe(suivante.id).toUpperCase()) + ' DÉMARRE' : 'NOUVELLE SAISON'}</div>
+      <div class="t" style="margin-top:6px;font-size:21px">${suivante?.mode === 'remise' ? 'On repart tous à 10 000 Ⓢ' : 'Une nouvelle saison commence'}</div>
+      <p>Un ami invité maintenant démarre ${suivante?.mode === 'remise' ? 'à égalité avec toi' : 'avec 10 000 strilli'}. C'est le meilleur moment pour le défier.</p>
+      <button type="button" data-inv>Inviter un ami${suivante ? ' pour ' + esc(moisDe(suivante.id)) : ''}</button></div>
+    <div data-rp-zone></div>
+    <button type="button" class="btn violet" data-ok>${suivante?.mode === 'remise' ? 'Démarrer ' + esc(moisDe(suivante.id)) : 'Continuer'}</button></div>`;
   document.body.appendChild(f);
   const fermer = () => { try { localStorage.setItem('strillo-bilan', sa.id); } catch (e) {} f.remove(); };
   f.querySelector('[data-ok]').onclick = fermer;
-  f.querySelector('[data-part]').onclick = async () => {
-    const t = x ? `STRILLO · saison de ${moisDe(sa.id)} : ${x.rang}${x.rang === 1 ? 'er' : 'e'} sur ${x.nb}, ${pct(Number(x.pct))} ${x.palier ? PALIERS[x.palier][0] : ''} #STRILLO` : 'Je joue l\'actu sur STRILLO #STRILLO';
-    partager(t, location.origin + location.pathname, 'Partager mon résultat', x ? {etiq: 'SAISON DE ' + moisDe(sa.id).toUpperCase() + ' · @' + moi.pseudo, lignes: [`${x.rang}${x.rang === 1 ? 'er' : 'e'} sur ${x.nb} joueur${x.nb > 1 ? 's' : ''}`], gros: pct(Number(x.pct)), grosCol: Number(x.pct) < 0 ? '#FF7A93' : '#D9F24B', sous: 'de gain sur le mois'} : null);
-  };
+  // 26/12 (maquette validée par Eddy) : « Inviter un ami pour <mois> » (dans sa ligue en cours s'il en a une), puis l'encart
+  // « Partager mon bilan sur les réseaux » (Instagram, X, WhatsApp, Autres) à la place du bouton « Partager mon résultat »
+  f.querySelector('[data-inv]').onclick = () => inviterAmi(ligues.find(l => etatL(l) === 'cours') || ligues.find(l => etatL(l) === 'avant'));
+  const tp = x ? `STRILLO · saison de ${moisDe(sa.id)} : ${x.rang}${x.rang === 1 ? 'er' : 'e'} sur ${x.nb}, ${pct(Number(x.pct))} ${x.palier ? PALIERS[x.palier][0] : ''} #STRILLO` : 'Je joue l\'actu sur STRILLO #STRILLO';
+  encartPartage(f.querySelector('[data-rp-zone]'), 'Partager mon bilan sur les réseaux', tp, location.origin + location.pathname,
+    x ? {etiq: 'SAISON DE ' + moisDe(sa.id).toUpperCase() + ' · @' + moi.pseudo, lignes: [`${x.rang}${x.rang === 1 ? 'er' : 'e'} sur ${x.nb} joueur${x.nb > 1 ? 's' : ''}`], gros: pct(Number(x.pct)), grosCol: Number(x.pct) < 0 ? '#FF7A93' : '#D9F24B', sous: 'de gain sur le mois'} : null, 'Partager mon résultat');
 }
 // 13/12 (demande d'Eddy) : invitation à suivre le compte Instagram, une seule fois par téléphone (« Plus tard » = dans 3 jours)
 const INSTA = 'https://www.instagram.com/strillo_fr/';
@@ -4310,7 +4497,7 @@ async function vAdminVisites(jours) {
       <div style="flex:1"><div style="font-size:24px;font-weight:800">${fmt(P.personnes)}</div><div style="font-size:11.5px;color:var(--gris)">vraies personnes<br>(ont touché l'écran)</div></div>
       <div style="flex:1"><div style="font-size:24px;font-weight:800;color:var(--up)">${fmt(P.inscrits)}</div><div style="font-size:11.5px;color:var(--gris)">ont créé<br>leur compte</div></div>
       <div style="flex:1"><div style="font-size:24px;font-weight:800;color:var(--gris)">${fmt(P.sans_toucher)}</div><div style="font-size:11.5px;color:var(--gris)">passages sans toucher<br>(robots probables)</div></div></div>
-      ${P.personnes ? ligneP('Ont ouvert la présentation', P.presentation, P.personnes) + ligneP('Sont allées plus loin que le 1er écran', P.ecran2, P.personnes) + ligneP('Sont allées jusqu\'au dernier écran', P.fin, P.personnes)
+      ${P.personnes ? ligneP('Ont vu le premier écran (trois mots, ou invitation)', P.presentation, P.personnes) + ligneP('Ont choisi un mot', P.ecran2, P.personnes) + ligneP('Ont validé un montant, ou touché « Rejoindre »', P.fin, P.personnes)
         + ligneP('Ont vu le formulaire d\'inscription', P.form, P.personnes) + ligneP('Ont touché « Continuer avec Google »', P.google, P.personnes) + ligneP('Ont envoyé le formulaire e-mail', P.envoi, P.personnes)
         + ligneP('Ont créé leur compte', P.inscrits, P.personnes, true) : '<div style="font-size:13px;color:var(--gris)">Aucune vraie personne sans compte sur la période.</div>'}
       ${P.erreurs ? `<div style="font-size:13px;margin-top:8px;color:var(--down)">⚠️ ${pl(P.erreurs, 'inscription refusée', 'inscriptions refusées')} : ${(P.liste_erreurs || []).map(x => `${esc(ERR[x.e] || x.e)} (${x.n})`).join(', ')}</div>` : ''}
@@ -4762,20 +4949,26 @@ async function rechargerNeuf() {
 // ───── Accueil : 4 écrans (13/12 : le mot qui monte dès le 1er écran, plus de strilli) à la première ouverture ─────
 // Vu une fois (mémorisé sur le téléphone) ; « Revoir la présentation » dans Mon compte.
 const ACC_CLE = 'strillo-accueil-vu';
+// titres à ne jamais montrer à un nouveau visiteur : drame, justice, violence (écran de la revue, trois mots du premier écran)
+const SUJET_DUR = /proc[eè]s|condamn|terror|apologie|prison|tribunal|justice|enqu[eê]te|garde à vue|polic|gendarm|meurtr|homicide|infanticide|f[ée]minicide|assassin|cadavre|mortel|viol|p[ée]do|inceste|attentat|guerre|bombard|missile|accident|d[ée]c[eè]s|d[ée]c[ée]d|agress|victime|drame|trag[ée]die|incendie|fusillade|bless|otage|crash|suicide|disparu|disparition|enl[eè]vement|s[ée]questr|poignard|couteau|explosion|s[ée]isme|inondation|naufrage|noyade|cancer|maladie|hospitalis|deuil|obs[eè]ques|plainte|mis en examen|accus|soup[cç]on|interpell|d[ée]tenu|r[ée]clusion|verdict|harc[eè]lement|maltrait|escroqu|fraude|braquage|cambriol|trafic|drogue|cong[ée]lateur|nourrisson|(?:^|[^a-zà-ÿ])(?:morte?s?|tu[ée]e?s?|armes?|arm[ée]e?s?|corps|b[ée]b[ée]s?|enfants?|frappes?|arr[eê]t[ée]e?s?)(?![a-zà-ÿ])/i;
 let accCour = 0, accTape = null;
 function accVu() { try { return localStorage.getItem(ACC_CLE) === '1'; } catch (e) { return false; } }
-function accFermer() {
+function accFermer(versForm) {
   try { localStorage.setItem(ACC_CLE, '1'); } catch (e) {}
-  $('accueil').hidden = true; document.body.style.overflow = '';
-  if (!moi) { modeAuth(true); afficher(); }
+  $('accueil').hidden = true;
+  // 26/12 : ouverte depuis le premier écran ou l'invitation (« Comment ça marche ? »), elle y ramène ;
+  // « Je crée mon compte tout de suite » mène toujours au formulaire
+  const dessous = !$('pe').hidden && versForm !== true;
+  if (!dessous && !$('pe').hidden) peFermer();
+  document.body.style.overflow = dessous ? 'hidden' : '';
+  if (!moi && !dessous) { modeAuth(true); afficher(); }
 }
 function accMaj() {
   const piste = $('acc-piste'), ecr = [...piste.children], i = Math.round(piste.scrollLeft / piste.clientWidth);
   accCour = i; ecr[i]?.classList.add('vu');
-  noterVisite(i + 1);
   [...$('acc-pts').children].forEach((p, k) => p.classList.toggle('on', k === i));
   const fin = i === ecr.length - 1;
-  $('acc-suivant').textContent = fin ? (moi ? "C'est parti" : 'Je crée mon compte') : 'Suivant';
+  $('acc-suivant').textContent = fin ? (moi ? "C'est parti" : !$('pe').hidden ? (pe.ecran === 'invite' ? "Revenir à l'invitation" : 'Choisir mon premier mot') : 'Je crée mon compte') : 'Suivant';
   $('acc-suivant').classList.toggle('go', fin);
   $('acc-passer').style.visibility = fin ? 'hidden' : 'visible';
   $('acc-direct').hidden = fin || !!moi;
@@ -4832,7 +5025,7 @@ async function accDonnees() {
     $('acc-rv-ed').textContent = (d.edition === 'soir' ? 'ÉDITION DU SOIR · ' : 'ÉDITION DU MATIN · ') + new Date(+an, mo - 1, +jo).toLocaleDateString('fr-FR', {weekday: 'short', day: 'numeric', month: 'short'}).toUpperCase();
     // 24/12 (cas du fait divers de Pantin en tête de la revue du soir) : jamais de drame, de justice ni de violence sur cet écran ;
     // les sujets légers d'abord (sport, culture, tech, économie) ; s'il n'en reste pas deux, l'exemple fixe reste affiché
-    const DUR = /proc[eè]s|condamn|terror|apologie|prison|tribunal|justice|enqu[eê]te|garde à vue|polic|gendarm|meurtr|homicide|infanticide|f[ée]minicide|assassin|cadavre|mortel|viol|p[ée]do|inceste|attentat|guerre|bombard|missile|accident|d[ée]c[eè]s|d[ée]c[ée]d|agress|victime|drame|trag[ée]die|incendie|fusillade|bless|otage|crash|suicide|disparu|disparition|enl[eè]vement|s[ée]questr|poignard|couteau|explosion|s[ée]isme|inondation|naufrage|noyade|cancer|maladie|hospitalis|deuil|obs[eè]ques|plainte|mis en examen|accus|soup[cç]on|interpell|d[ée]tenu|r[ée]clusion|verdict|harc[eè]lement|maltrait|escroqu|fraude|braquage|cambriol|trafic|drogue|cong[ée]lateur|nourrisson|(?:^|[^a-zà-ÿ])(?:morte?s?|tu[ée]e?s?|armes?|arm[ée]e?s?|corps|b[ée]b[ée]s?|enfants?|frappes?|arr[eê]t[ée]e?s?)(?![a-zà-ÿ])/i;
+    const DUR = SUJET_DUR;
     const LEGERS = ['sport', 'culture', 'tech', 'entreprises'];
     const calmes = (d.essentiel || []).concat((d.rubriques || []).flatMap(r => r.sujets)).filter(x => x.articles?.length)
       .filter(x => !x.articles.slice(0, 4).some(a => DUR.test(a.t || '')) && !DUR.test(nom(x.titre)));
@@ -4864,13 +5057,12 @@ function envoyerEcran() {
     envoyerEcran.fait = n; sb.rpc('noter_visiteur', {p_id: idVisiteur(), p_ecran: n}).then(() => {}, () => {}); });
 }
 function montrerAccueil() {
-  noterVisite.max = 0; envoyerEcran.fait = 0;
   $('accueil').hidden = false; document.body.style.overflow = 'hidden';
   $('acc-piste').scrollLeft = 0; accMaj(); accDonnees();
 }
 $('acc-piste').addEventListener('scroll', () => { clearTimeout(accMaj.t); accMaj.t = setTimeout(accMaj, 60); });
 $('acc-suivant').onclick = () => { const p = $('acc-piste'); if (accCour < p.children.length - 1) p.scrollTo({left: (accCour + 1) * p.clientWidth, behavior: 'smooth'}); else accFermer(); };
-$('acc-direct').onclick = () => accFermer();   // 13/12 : s'inscrire dès le 1er écran
+$('acc-direct').onclick = () => accFermer(true);   // 13/12 : s'inscrire dès le 1er écran
 $('acc-passer').onclick = () => { const p = $('acc-piste'); p.scrollTo({left: (p.children.length - 1) * p.clientWidth, behavior: 'smooth'}); };
 $('k-revoir').onclick = e => { e.preventDefault(); montrerAccueil(); };
 // admin : revoir tout le parcours d'un nouvel inscrit sur ce téléphone, sans rien toucher au compte (portefeuille, ligues, classements)
@@ -4885,9 +5077,306 @@ $('k-demo').onclick = e => {
   location.hash = 'marche'; montrerAccueil();
 };
 
+// ───── Premier écran jouable et invitation de ligue (26/12, décision d'Eddy « A » après les maquettes) ─────
+// Visiteur sans compte : il choisit d'abord un mot qui monte, puis un montant ; son choix est gardé dans le téléphone (24 h),
+// le compte vient ensuite et l'ordre part tout seul juste après l'inscription (jamais deux fois : le choix est effacé avant l'envoi).
+// Lien d'invitation de ligue (?ligue=CODE&de=…) : « X t'invite », la ligue, ses joueurs, sa fin (invitation gardée 7 jours) ;
+// après l'inscription le joueur entre tout seul dans la ligue, puis choisit son premier mot (général + ligue).
+// Compteurs (noter_visiteur, écran le plus loin atteint) : 1 = premier écran vu · 2 = un mot choisi · 3 = écran du montant ·
+// 4 = montant validé ou « Rejoindre » touché (le formulaire s'affiche ensuite). La présentation n'est plus comptée.
+const CLE_CHOIX = 'strillo-choix', CLE_INV = 'strillo-inv', CLE_PROPS = 'strillo-pe-props';
+const PE_COUL = ['#6D4AFF', '#0A7A4A', '#1F6FB5', '#E08A1E', '#CE2F4C', '#2B8FD6'];
+const PE_LOGO = '<svg width="28" height="28" viewBox="0 0 120 120" aria-hidden="true"><path d="M22 0 H80 L120 40 V98 a22 22 0 0 1 -22 22 H22 a22 22 0 0 1 -22 -22 V22 a22 22 0 0 1 22 -22 Z" fill="#191523"/><path d="M80 0 L120 40 H88 a8 8 0 0 1 -8 -8 Z" fill="#D9F24B"/><path d="M73 40 C66 31 44 30 39 42 C33 56 75 56 75 75 C75 93 45 97 35 85" fill="none" stroke="#FAF8F3" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const peCoche = (t, c = '#191523') => `<svg width="${t}" height="${t}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+let pe = {ecran: null, props: null, mot: null, montant: 1000, joueur: false, ligue: null, fait: null, badges: null, min: null, ap: null};
+function voileOuvert() { return !$('accueil').hidden || !$('pe').hidden; }   // présentation ou premier écran affichés par-dessus le formulaire
+function choixGarde() { try { const c = JSON.parse(localStorage.getItem(CLE_CHOIX) || 'null'); return c && c.t && c.m >= 10 && Date.now() - c.le < 864e5 ? c : null; } catch (e) { return null; } }
+function choixOublier() { try { localStorage.removeItem(CLE_CHOIX); } catch (e) {} }
+function invGardee() { try { const c = JSON.parse(localStorage.getItem(CLE_INV) || 'null'); return c && c.code && Date.now() - c.le < 7 * 864e5 ? c : null; } catch (e) { return null; } }
+function invEcrire(c) { try { localStorage.setItem(CLE_INV, JSON.stringify(c)); } catch (e) {} }
+function invOublier() { try { localStorage.removeItem(CLE_INV); sessionStorage.removeItem('strillo-ligue-code'); } catch (e) {} }
+// ce que le visiteur a fait avant le formulaire : une ligue à rejoindre, ou un mot choisi (rappelé au-dessus du titre)
+function ctxAuth(insc) {
+  const inv = invGardee();
+  if (inv && inv.rej && inv.nom) return {type: 'ligue', ic: inv.emo || '👥', e: 'TU REJOINS', t: inv.nom + (inv.par ? ' · invité par ' + inv.par : '')};
+  const ch = insc ? choixGarde() : null;
+  return ch ? {type: 'choix', ic: '✓', e: 'TON CHOIX EST GARDÉ', t: nom(ch.t) + ' · ' + fmt(ch.m) + ' Ⓢ'} : null;
+}
+function peOuvrir(nuit, ecran) {
+  const z = $('pe'), change = pe.ecran !== ecran; pe.ecran = ecran;
+  z.classList.toggle('nuit', !!nuit); z.hidden = false; document.body.style.overflow = 'hidden';
+  document.querySelector('meta[name=theme-color]').content = nuit ? '#191523' : '#FAF8F3';
+  if (change) z.scrollTop = 0;
+  return z;
+}
+function peFermer() {
+  const z = $('pe'); clearInterval(pe.min); z.hidden = true; z.innerHTML = ''; pe.ecran = null;
+  if ($('accueil').hidden) document.body.style.overflow = '';
+  const b = pe.badges; pe.badges = null; if (b) annoncerBadges(b);
+}
+function peTrace(v) {
+  v = (v || []).map(Number).filter(y => y > 0); if (v.length < 3) return '';
+  const mn = Math.min(...v), mx = Math.max(...v), e = mx - mn || 1;
+  return 'M' + v.map((y, i) => (2 + i / (v.length - 1) * 180).toFixed(1) + ' ' + (36 - (y - mn) / e * 31).toFixed(1)).join(' L');
+}
+const peCourbe = (v, h, coul, style = '') => { const d = peTrace(v);
+  return d ? `<svg width="${h === 40 ? 92 : '100%'}" height="${h}" viewBox="0 0 184 40" preserveAspectRatio="none" aria-hidden="true" style="${style}"><path d="${d}" fill="none" stroke="${coul}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>` : ''; };
+const peCat = c => String((CATS.find(x => x[0] === c && c !== 'tout') || [0, 'Actu'])[1]).toUpperCase();
+const peIni = p => esc(String(p || '?').trim().slice(0, 1).toUpperCase() || '?');
+const peDateL = d => { const x = new Date(d), h = x.getHours(), m = x.getMinutes(); return x.toLocaleDateString('fr-FR', {day: 'numeric', month: 'long'}) + ' à ' + h + ' h' + (m ? ' ' + String(m).padStart(2, '0') : ''); };
+// trois mots qui montent : en hausse d'au moins 5 % sur 24 h, au moins 5 mentions, jamais sensibles, sujets légers d'abord
+// (sport, culture, tech, économie), trois catégories différentes si possible, aucun titre de drame, de justice ni de violence ;
+// la ligne sous le mot = son meilleur article (« pourquoi »). Gardés 15 min pour la visite : pas de nouvelle lecture à chaque retour.
+async function peProps(theme) {
+  const cle = CLE_PROPS + (theme ? '-' + theme : '');
+  try { const g = JSON.parse(sessionStorage.getItem(cle) || 'null'); if (g && g.l?.length && Date.now() - g.le < 15 * 60e3) return g.l; } catch (e) {}
+  const LEGERS = ['sport', 'culture', 'tech', 'entreprises'];
+  let cand;
+  if (moi && cotes.length) cand = cotes.filter(c => !c.sensible && c.prix != null && Number(c.var24h) >= 0.05 && (c.mentions24h ?? 0) >= 5 && (!theme || c.cat === theme));
+  else {
+    const r = await sb.from('cotes').select('titre,cat,prix,var24h,mentions24h').eq('sensible', false).gte('var24h', 0.05).gte('mentions24h', 5).order('mentions24h', {ascending: false}).limit(60);
+    if (r.error) throw new Error(r.error.message);
+    cand = r.data || [];
+  }
+  const score = c => Number(c.mentions24h) * (1 + Math.min(3, Number(c.var24h)));
+  cand = cand.filter(c => !SUJET_DUR.test(nom(c.titre))).sort((a, b) => (LEGERS.includes(b.cat) - LEGERS.includes(a.cat)) || score(b) - score(a)).slice(0, 18);
+  const bons = [];
+  for (let i = 0; i < cand.length; i += 6) {            // les articles de 6 mots à la fois, 18 mots au plus
+    const lot = await Promise.all(cand.slice(i, i + 6).map(c => sb.rpc('pourquoi', {t: c.titre}).then(r => { const a = r.data || [];
+      return a.length && !a.some(x => SUJET_DUR.test(x.titre || '')) ? {t: c.titre, cat: c.cat, prix: Number(c.prix), v: Number(c.var24h), media: nomJ(a[0].source || ''), art: a[0].titre || ''} : null; }, () => null)));
+    bons.push(...lot.filter(Boolean));
+    if (bons.length >= 3 && (theme || new Set(bons.map(x => x.cat)).size >= 3)) break;
+  }
+  const l = [], cats = new Set();
+  for (const x of bons) if (l.length < 3 && !cats.has(x.cat)) { l.push(x); cats.add(x.cat); }
+  for (const x of bons) if (l.length < 3 && !l.includes(x)) l.push(x);
+  if (!l.length) throw new Error('aucun mot à proposer');
+  try { const c = await sb.rpc('courbes_mini_json', {ts: l.map(x => x.t), depuis: new Date(Date.now() - 49 * 3600e3).toISOString()});
+    l.forEach(x => { x.c = (c.data?.[x.t] || []).map(Number).filter(y => y > 0); }); } catch (e) {}
+  try { sessionStorage.setItem(cle, JSON.stringify({le: Date.now(), l})); } catch (e) {}
+  return l;
+}
+const peCarteMot = x => `<button type="button" class="pe-mot" data-pm="${esc(x.t)}" aria-pressed="${x.t === pe.mot}">
+  <span class="pe-l1"><span style="min-width:0"><span class="pe-cat">${esc(peCat(x.cat))}</span><span class="pe-nom">${esc(nom(x.t))}</span></span>
+    <span style="flex:0 0 auto"><span class="pe-cours">${fmt(x.prix)}</span><span class="pe-var">${pct(x.v)} en 24 h</span></span></span>
+  <span class="pe-l2">${peCourbe(x.c, 40, '#0C8F57')}<span class="pe-art"><b>${esc(x.media)}</b> · ${esc(x.art)}</span></span></button>`;
+// visiteur sans compte : premier écran (sauf si un choix est déjà gardé : le formulaire s'affiche avec son rappel)
+function peDemarrer() { if (choixGarde()) return; pe.joueur = false; pe.ligue = null; pe.mot = null; pe.montant = 1000; peChoix(true); }
+// joueur connecté qui n'a pas encore de mot (ami qui vient d'entrer dans une ligue) : même écran, l'ordre part tout de suite
+function peJoueur(ligue) { pe.joueur = true; pe.ligue = ligue || null; pe.props = null; pe.mot = null; pe.montant = 1000; peChoix(true); }
+function peChoix(lire) {
+  const z = peOuvrir(false, 'choix'), l = pe.props;
+  z.innerHTML = `<div class="pe-in">
+    <div class="pe-haut"><div class="pe-logo">${PE_LOGO}STRILLO</div>${pe.joueur ? '<button type="button" class="pe-pil" id="pe-tard">Plus tard ✕</button>' : '<div class="pe-pil">Gratuit · sans argent réel</div>'}</div>
+    <div class="pe-badge">NE SUIVEZ PLUS L'ACTUALITÉ. JOUEZ-LA.</div>
+    <h1>${pe.joueur ? 'Choisis ton premier mot.' : 'Choisis un mot de l\'actu.'}</h1>
+    <p class="pe-p">Plus la presse en parle, plus il monte. Voici trois mots qui montent en ce moment.</p>
+    <div class="pe-mots">${l ? l.map(peCarteMot).join('') : '<div class="pe-mot vide" aria-hidden="true"></div>'.repeat(3)}</div>
+    <p class="pe-note">+ de 5 000 mots · cours mis à jour toutes les 15 min</p>
+    <div class="pe-bas"><button type="button" class="pe-cta" id="pe-go" disabled>Touche un mot pour le choisir</button></div>
+    <div class="pe-apres">${pe.joueur ? '' : '<div class="pe-liens"><button type="button" id="pe-regles">Comment ça marche ?</button><button type="button" id="pe-deja">J\'ai déjà un compte</button></div>'}</div></div>`;
+  const go = $('pe-go'), maj = () => { const x = (pe.props || []).find(y => y.t === pe.mot);
+    z.querySelectorAll('[data-pm]').forEach(b => b.setAttribute('aria-pressed', b.dataset.pm === pe.mot));
+    go.disabled = !x; go.textContent = x ? 'Investir sur ' + nom(x.t) : 'Touche un mot pour le choisir'; };
+  z.querySelectorAll('[data-pm]').forEach(b => b.onclick = () => { pe.mot = b.dataset.pm; noterVisite(2); maj(); });
+  maj();
+  go.onclick = () => { if (pe.mot) { noterVisite(3); peMontant(); } };
+  if ($('pe-regles')) $('pe-regles').onclick = () => montrerAccueil();
+  if ($('pe-deja')) $('pe-deja').onclick = () => { peFermer(); modeAuth(false); afficher(); };
+  if ($('pe-tard')) $('pe-tard').onclick = () => { peFermer(); afficher(); };
+  if (!pe.joueur) noterVisite(1);
+  if (lire && !l) peLire();
+}
+async function peLire() {
+  // rien à proposer (base lente ou muette) : on repart sur l'ancien chemin — formulaire d'inscription, ou le Marché pour un joueur
+  const echec = () => { if (pe.ecran !== 'choix' || pe.props) return; peFermer(); if (!moi) modeAuth(true); afficher(); };
+  const delai = setTimeout(echec, 9000);
+  try { const l = await peProps(pe.ligue?.theme || null); clearTimeout(delai); pe.props = pe.props || l; if (pe.ecran === 'choix') peChoix(); }
+  catch (e) { clearTimeout(delai); echec(); }
+}
+function peLigueOk(cat) {   // la ligue du joueur accepte-t-elle un achat de ce mot maintenant ?
+  const l = pe.ligue && ligues.find(y => String(y.id) === String(pe.ligue.id));
+  return l && etatL(l) === 'cours' && (!l.theme || l.theme === cat) && Number(l.solde || 0) >= 10 ? l : null;
+}
+function peMontant() {
+  const x = (pe.props || []).find(y => y.t === pe.mot); if (!x) return peChoix(true);
+  const z = peOuvrir(false, 'montant');
+  const dispo = pe.joueur ? Math.floor(Number(moi.solde || 0)) : DEPART;
+  const choix = [500, 1000, 2000].filter(v => v <= dispo); if (!choix.length) choix.push(Math.max(10, dispo));
+  if (!choix.includes(pe.montant)) pe.montant = choix.includes(1000) ? 1000 : choix[choix.length - 1];
+  const lg = pe.joueur ? peLigueOk(x.cat) : null;
+  z.innerHTML = `<div class="pe-in">
+    <button type="button" class="pe-ret" id="pe-ret">‹ Changer de mot</button>
+    <div class="pe-carte"><div class="pe-l1"><div style="min-width:0"><span class="pe-cat">${esc(peCat(x.cat))}</span><span class="pe-nom" style="font-size:24px">${esc(nom(x.t))}</span></div>
+        <div style="flex:0 0 auto"><span class="pe-cours" style="font-size:24px">${fmt(x.prix)}</span><span class="pe-var" style="font-size:13px">${pct(x.v)} en 24 h</span></div></div>
+      ${peTrace(x.c) ? peCourbe(x.c, 76, '#0C8F57', 'display:block;margin-top:10px') + '<div class="pe-ech"><span>il y a 48 h</span><span>maintenant</span></div>' : ''}
+      <div class="pe-src"><b>${esc(x.media)}</b> · ${esc(x.art)}</div></div>
+    <h1 style="margin-top:22px;font-size:25px;line-height:1.12">Combien investis‑tu sur ce mot ?</h1>
+    <p class="pe-p" style="font-size:14.5px">${pe.joueur ? `Tu as ${fmt(dispo)} Ⓢ à répartir, les strilli : la monnaie du jeu.` : 'Tu démarres avec 10 000 Ⓢ, les strilli : la monnaie du jeu.'}</p>
+    <div class="pe-mts">${choix.map(v => `<button type="button" data-m="${v}" aria-pressed="${v === pe.montant}">${fmt(v)} Ⓢ</button>`).join('')}</div>
+    <div class="pe-info" id="pe-si"></div>
+    <div class="pe-bas"><button type="button" class="pe-cta" id="pe-inv"></button></div>
+    <div class="pe-apres"><p class="pe-petit">Les strilli ne s'achètent pas et ne se revendent pas. C'est un jeu.</p></div></div>`;
+  const maj = () => { const m = pe.montant;
+    z.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.m) === m));
+    $('pe-si').textContent = `Si le mot prend 10 % dans la presse, tes ${fmt(m)} Ⓢ en valent ${fmt(m * 1.1)}. Tu revends quand tu veux.` + (lg ? ` Le même montant part aussi dans ta ligue ${lg.nom}.` : '');
+    $('pe-inv').textContent = `Investir ${fmt(m)} Ⓢ`; };
+  z.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { pe.montant = Number(b.dataset.m); maj(); });
+  maj();
+  $('pe-ret').onclick = () => peChoix();
+  $('pe-inv').onclick = () => {
+    if (pe.joueur) return peInvestir(x.t, pe.montant);
+    try { localStorage.setItem(CLE_CHOIX, JSON.stringify({t: x.t, m: pe.montant, le: Date.now()})); } catch (e) {}
+    noterVisite(4); peFermer(); modeAuth(true); afficher(); window.scrollTo(0, 0);
+  };
+}
+// écran d'attente : « session » = ouvert à la connexion, en attendant le chargement du jeu (fermé par suiteEntree s'il n'y a rien à faire)
+function peAttente(titre, sous, session) {
+  const z = peOuvrir(true, session ? 'attente0' : 'attente');
+  z.innerHTML = `<div class="pe-in" style="justify-content:center;text-align:center"><div class="pe-rond" style="margin-top:0">${peCoche(30)}</div><h1 style="font-size:24px;line-height:1.15;margin-top:16px">${esc(titre || 'Un instant…')}</h1><p class="pe-p">${esc(sous || 'On prépare ton jeu.')}</p></div>`;
+}
+// l'ordre du premier mot : au général, et le même montant dans la ligue qu'on vient de rejoindre si elle l'accepte
+async function peInvestir(t, m) {
+  if (peInvestir.enCours) return false; peInvestir.enCours = true;
+  try {
+    const avant = Math.floor(Number(moi.solde || 0)), x = (pe.props || []).find(y => y.t === t), c = cotes.find(y => y.titre === t);
+    const lg = peLigueOk(x?.cat || c?.cat), neuf = !ordresPas().length;
+    peAttente('On enregistre ton choix…', nom(t) + ' · ' + fmt(m) + ' Ⓢ');
+    const r = await sb.rpc('investir', {t, montant: m});
+    if (r.error) { peFermer(); afficher(); dire(monnaie(r.error.message)); if (c) ouvrirTitre(t); return false; }
+    pe.badges = r.data?.badges || null;
+    let lig = null;
+    if (lg) { const ml = Math.min(m, Math.floor(Number(lg.solde || 0)));
+      const rl = await sb.rpc('ordres_ligues', {t, p_sens: 'investir', montants: {[lg.id]: ml}});
+      if (!rl.error && (rl.data || []).some(y => y.ok)) lig = {nom: lg.nom, m: ml}; }
+    if (neuf) pasEcrire('bravo');                       // le « premier pas » du Marché est fait : cet écran le remplace
+    pe.fait = {t, m: Number(r.data?.montant ?? m), prix: Number(r.data?.prix ?? x?.prix ?? c?.prix), reste: Math.max(0, avant - m), c: x?.c || mini[t] || null, lig};
+    peBravo(); charger();
+    return true;
+  } finally { peInvestir.enCours = false; }
+}
+function peBravo() {
+  const f = pe.fait; if (!f) return peFermer();
+  const z = peOuvrir(true, 'bravo'), min = () => Math.max(1, Math.ceil((prochaineMaj() - Date.now()) / 60e3));
+  z.innerHTML = `<div class="pe-in" style="padding-top:34px">
+    <div class="pe-rond" style="margin-top:0">${peCoche(30)}</div>
+    <h1 style="text-align:center;font-size:30px;line-height:1.1;margin-top:16px">C'est investi !</h1>
+    <p class="pe-p" style="text-align:center">Tu sais jouer. Ton mot bouge à chaque mise à jour des cours, tous les quarts d'heure.</p>
+    <div class="pe-carte" style="margin-top:20px"><div class="pe-l1"><div style="min-width:0"><span class="pe-cat">TA PREMIÈRE POSITION</span><span class="pe-nom" style="font-size:21px;margin-top:3px">${esc(nom(f.t))}</span></div>
+        <div style="flex:0 0 auto;text-align:right"><span class="pe-cours" style="font-size:21px">${fmt(f.m)} Ⓢ</span><span style="display:block;margin-top:3px;font-size:12.5px;color:var(--gris2)">investis à ${fmt(f.prix)}</span></div></div>
+      ${peCourbe(f.c, 64, '#3FD68F', 'display:block;margin-top:12px')}
+      <div class="pe-kv"><span>Prochaine mise à jour des cours</span><b id="pe-min">dans ${min()} min</b></div></div>
+    ${f.lig ? `<div class="pe-info">Aussi investi dans ta ligue <b>${esc(f.lig.nom)}</b> : ${fmt(f.lig.m)} Ⓢ.</div>` : ''}
+    <div class="pe-info">${f.reste >= 10 ? `Il te reste <b>${fmt(f.reste)} Ⓢ</b> : ajoute d'autres mots, tu répartis comme tu veux.` : 'Tu as tout investi : tu revends quand tu veux.'}</div>
+    <div class="pe-bas"><button type="button" class="pe-cta lime" id="pe-suite">Ajouter d'autres mots</button></div>
+    <div class="pe-apres" id="pe-notif"></div></div>`;
+  clearInterval(pe.min); pe.min = setInterval(() => { const e = $('pe-min'); if (!e) return clearInterval(pe.min); e.textContent = 'dans ' + min() + ' min'; }, 20e3);
+  $('pe-suite').onclick = () => { peFermer(); if (ecranCourant() !== 'marche') aller('marche'); else afficher(); };
+  const zn = $('pe-notif'), dit = '<p class="pe-petit">🔔 On te prévient dès que ton mot bouge.</p>';
+  if (!pushOk()) { if (ios) zn.innerHTML = '<p class="pe-petit">Sur iPhone, pour être prévenu quand ton mot bouge : ajoute STRILLO à l’écran d’accueil (Partager → « Sur l’écran d’accueil »).</p>'; }
+  else abonnement().catch(() => null).then(sub => {
+    if (!$('pe-notif')) return;
+    if (sub) zn.innerHTML = dit;
+    else if (Notification.permission !== 'denied') { zn.innerHTML = '<button type="button" class="pe-cta fil" id="pe-nb">Me prévenir quand mon mot bouge</button>';
+      $('pe-nb').onclick = async () => { const ok = await activerNotifs(); if (ok && $('pe-notif')) zn.innerHTML = dit; }; }
+  });
+}
+// après l'inscription : le mot choisi avant le compte est investi tout seul (compte sans aucun ordre seulement)
+async function peInvestirGarde(ch) {
+  choixOublier();                                       // effacé AVANT l'envoi : jamais deux ordres pour un même choix
+  const c = cotes.find(x => x.titre === ch.t), m = Math.min(Number(ch.m) || 0, Math.floor(Number(moi.solde || 0)));
+  if (ordres.length || !c || c.prix == null || m < 10) return;   // joueur qui a déjà joué, ou mot disparu : on n'investit pas à sa place
+  pe.joueur = true; pe.ligue = null;
+  if (!pe.props) try { pe.props = (JSON.parse(sessionStorage.getItem(CLE_PROPS) || 'null') || {}).l || null; } catch (e) {}
+  await peInvestir(ch.t, m);
+}
+// ── invitation de ligue : ce que l'ami voit avant de créer son compte ──
+function peListe(js, n) {      // « Camille, Papa et Mamie y jouent déjà. »
+  const a = js.slice(0, 3).map(String), reste = n - a.length; if (!a.length) return '';
+  const noms = reste > 0 ? a.join(', ') + ` et ${reste} autre${reste > 1 ? 's' : ''}` : a.length === 1 ? a[0] : a.slice(0, -1).join(', ') + ' et ' + a[a.length - 1];
+  return noms + (n > 1 ? ' y jouent déjà.' : ' y joue déjà.');
+}
+async function peInvitation(inv) {
+  const z = peOuvrir(false, 'invite'), tete = `<div class="pe-haut"><div class="pe-logo">${PE_LOGO}STRILLO</div><div class="pe-pil">Gratuit · sans argent réel</div></div>`;
+  z.innerHTML = `<div class="pe-in">${tete}<div class="pe-mots" style="margin-top:40px"><div class="pe-mot vide" style="min-height:230px" aria-hidden="true"></div></div></div>`;
+  noterVisite(1);
+  let ap = pe.ap && pe.ap.code === inv.code && Date.now() - pe.ap.le < 10 * 60e3 ? pe.ap.ap : null, panne = false;
+  if (!ap) { let r = {error: true}; try { r = await sb.rpc('invitation_ligue', {p_code: inv.code, p_de: inv.de || null}); } catch (e) {}
+    if (r.error) panne = true; else ap = r.data; }
+  if (pe.ecran !== 'invite') return;
+  if (!ap) {   // lien qui ne marche plus : on l'oublie ; aperçu indisponible : l'invitation reste gardée pour après la connexion
+    if (!panne) invOublier();
+    peFermer(); const connu = dejaJoueur(); if (!connu) peDemarrer(); modeAuth(!connu); afficher();
+    if (!panne) dire('Ce lien d\'invitation ne marche plus : demande un nouveau lien à ton ami.');
+    return;
+  }
+  pe.ap = {code: inv.code, ap, le: Date.now()};
+  const par = ap.invite_par || ap.organisateur || 'Un ami', n = Number(ap.membres) || 0, js = ap.joueurs || [], e = etatL(ap);
+  const quoi = [`${n} joueur${n > 1 ? 's' : ''}`, ap.theme ? themeMot(ap.theme) : 'toute l\'actu', {weekend: 'un week-end', semaine: '1 semaine', mois: '1 mois'}[ap.duree] || ''].filter(Boolean).join(' · ');
+  const kv = (k, v) => `<div style="margin-top:11px;display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--gris)"><span>${k}</span><b style="color:var(--encre);font-weight:700;text-align:right">${v}</b></div>`;
+  z.innerHTML = `<div class="pe-in">${tete}
+    <div style="margin-top:26px;display:flex;flex-direction:column;align-items:center;text-align:center">
+      <div class="pe-av" style="width:68px;height:68px;font-size:30px;background:var(--violet);border:4px solid #fff;box-shadow:0 0 0 1px var(--trait)" aria-hidden="true">${peIni(par)}</div>
+      <h1 style="margin-top:14px;font-size:32px;line-height:1.06;overflow-wrap:anywhere">${esc(par)} t'invite</h1>
+      <p class="pe-p" style="margin-top:6px;font-size:15.5px">à jouer l'actu dans sa ligue</p></div>
+    <div class="pe-carte" style="margin-top:20px">
+      <div style="display:flex;align-items:center;gap:13px"><div class="pe-emb" aria-hidden="true">${esc(ap.emo || '🏆')}</div><div style="min-width:0"><div style="font:800 23px/1.1 var(--titre);overflow-wrap:anywhere">${esc(ap.nom)}</div><div style="margin-top:3px;font-size:13.5px;color:var(--gris)">${esc(quoi)}</div></div></div>
+      ${js.length ? `<div style="margin-top:13px;padding-top:13px;border-top:1px solid var(--trait);display:flex;align-items:center;gap:10px"><div style="display:flex;flex:0 0 auto" aria-hidden="true">${js.slice(0, 3).map((p, i) => `<span class="pe-av" style="width:30px;height:30px;font-size:13px;background:${PE_COUL[i]};border:2px solid #fff${i ? ';margin-left:-8px' : ''}">${peIni(p)}</span>`).join('')}</div><div style="font-size:13.5px;line-height:1.35;min-width:0;overflow-wrap:anywhere">${esc(peListe(js, n))}</div></div>` : ''}
+      ${ap.terminee ? kv('Ligue terminée', 'elle repart si elle est relancée') : (e === 'avant' ? kv('Départ', esc(peDateL(ap.debut))) : '') + (ap.fin ? kv('Fin de la ligue', esc(peDateL(ap.fin))) : '')}
+    </div>
+    <p style="margin:16px 2px 0;font-size:14.5px;line-height:1.5">Chacun reçoit 10 000 Ⓢ et les investit sur les mots de l'actu. Plus la presse parle d'un mot, plus il monte. Le mieux informé gagne.</p>
+    <div class="pe-bas"><button type="button" class="pe-cta" id="pe-rej">Rejoindre la ligue ${esc(ap.nom)}</button></div>
+    <div class="pe-apres"><div class="pe-liens"><button type="button" id="pe-regles">Voir comment ça marche</button><button type="button" id="pe-deja">J'ai déjà un compte</button></div></div></div>`;
+  $('pe-rej').onclick = () => {
+    invEcrire({code: inv.code, de: inv.de || '', le: inv.le || Date.now(), rej: true, nom: ap.nom, emo: ap.emo || '', par});
+    noterVisite(4); peFermer(); modeAuth(!dejaJoueur()); afficher(); window.scrollTo(0, 0);
+  };
+  $('pe-regles').onclick = () => montrerAccueil();
+  $('pe-deja').onclick = () => { peFermer(); modeAuth(false); afficher(); };
+}
+// après l'inscription (ou la connexion) : « Rejoindre » avait été touché → on entre dans la ligue sans autre question
+async function peEntrerLigue(inv) {
+  invOublier(); choixOublier();                         // effacées avant l'appel : on n'entre jamais deux fois
+  peAttente('On t\'ouvre la ligue…', inv.nom || '');
+  const r = await sb.rpc('rejoindre_ligue', {p_code: inv.code, p_copie: false});
+  if (r.error) { peFermer(); afficher(); return dire(monnaie(r.error.message)); }
+  await chargerLigues();
+  const d = await sb.rpc('ligue_detail', {lid: r.data});
+  if (d.error || !d.data?.ligue || (d.data.moi?.positions || []).length) {   // détail illisible, ou joueur qui y avait déjà des mots : la ligue s'ouvre
+    peFermer(); afficher(); dire(`👋 Bienvenue dans ${inv.nom || 'la ligue'} !`); return ouvrirLigue(r.data); }
+  peDedans(d.data);
+}
+function peDedans(d) {
+  const l = d.ligue, e = etatL(l), autres = (d.membres || []).filter(x => x.jid !== moi.id), montres = autres.slice(0, 6), z = peOuvrir(true, 'dedans');
+  const neuf = !ordresPas().length;                     // pas encore d'ordre : on propose de choisir un premier mot
+  z.innerHTML = `<div class="pe-in" style="padding-top:30px">
+    <div style="font:600 11px var(--mono);letter-spacing:.08em;color:var(--lime)">TU ES DANS LA LIGUE</div>
+    <h1 style="margin-top:8px;font-size:32px;line-height:1.06;overflow-wrap:anywhere">Bienvenue dans ${esc(l.nom)}</h1>
+    <p class="pe-p">${e === 'fin' ? 'Cette ligue est terminée : elle repart si elle est relancée.' : e === 'avant' ? `La ligue commence ${esc(quandL(l.debut))} : chacun aura 10 000 Ⓢ.` : 'Tu as 10 000 Ⓢ pour cette ligue.'}${autres.length ? ' Tes amis sont prévenus de ton arrivée.' : ''}</p>
+    <div class="pe-carte" style="margin-top:20px;padding:6px 14px">
+      ${montres.map((x, i) => `<div class="pe-rg"><span class="r">${x.rang || i + 1}</span><span class="pe-av" style="width:34px;height:34px;font-size:14px;background:${PE_COUL[i % 6]}" aria-hidden="true">${x.avatar ? `<img src="${esc(x.avatar)}" alt="">` : peIni(x.pseudo)}</span><span class="p">${esc(x.pseudo)}</span><span class="v" style="color:${!x.classe ? 'var(--gris2)' : Number(x.pct) >= 0 ? 'var(--up2)' : 'var(--down2)'}">${x.classe ? pct(Number(x.pct)).replace(/^[▲▼]\s*/, '') : '—'}</span></div>`).join('')}
+      ${autres.length > montres.length ? `<div class="pe-rg"><span class="r"></span><span class="p" style="color:var(--gris2);font-weight:500">et ${autres.length - montres.length} autre${autres.length - montres.length > 1 ? 's' : ''}</span></div>` : ''}
+      <div class="pe-rg toi"><span class="r">${autres.length + 1}</span><span class="pe-av" style="width:34px;height:34px;font-size:14px;background:#191523;color:var(--lime)" aria-hidden="true">${peIni(moi.pseudo)}</span><span class="p" style="font-weight:700">Toi</span><span class="v">pas encore de mot</span></div></div>
+    <div class="pe-info">${l.fin && e !== 'fin' ? `Fin de la ligue le <b>${esc(peDateL(l.fin))}</b>. ` : ''}Tes amis voient tes mots avec 24 h de retard.</div>
+    <div class="pe-bas"><button type="button" class="pe-cta lime" id="pe-mot1">${neuf ? 'Choisir mon premier mot' : 'Voir ma ligue'}</button></div></div>`;
+  $('pe-mot1').onclick = () => { if (neuf) return peJoueur({id: l.id, nom: l.nom, theme: l.theme}); peFermer(); afficher(); ouvrirLigue(l.id); };
+}
+// à la fin de chaque chargement : ce qui attendait la création du compte (une ligue à rejoindre, ou un mot choisi)
+async function suiteEntree() {
+  if (suiteEntree.enCours || !moi || !cotes.length) return;
+  let gp = null; try { gp = localStorage.getItem(CLE_GPSEUDO); } catch (e) {}
+  if (gp) return;                                       // compte Google tout neuf : on attend que le pseudo soit choisi
+  const inv = invGardee(), ch = choixGarde();
+  if (!(inv && inv.rej) && !ch) { if (pe.ecran === 'attente0') { peFermer(); afficher(); } return; }   // rien n'attendait
+  suiteEntree.enCours = true;
+  try { if (inv && inv.rej) await peEntrerLigue(inv); else await peInvestirGarde(ch); } catch (e) {}
+  suiteEntree.enCours = false;
+  if (pe.ecran === 'attente0' || pe.ecran === 'attente') { peFermer(); afficher(); }   // rien n'a été fait (joueur qui avait déjà joué…)
+}
+
 // ───── 5/12 (demande d'Eddy : fiabilité) : lectures réessayées, bandeau « Hors connexion » ─────
 // Seules les lectures sont réessayées (jamais un ordre : il pourrait être passé deux fois).
-const LECTURES = /\/rpc\/(courbe_json|courbes_mini_json|pourquoi|bandeau|mon_portefeuille|mes_ligues|ligue_detail|ligue_fil|ligue_mes_ordres|ma_courbe|ma_courbe_ligue|classement_saison|distinctions|trophees|mes_annonces|ma_conversation|mes_reponses_non_lues|admin_conversations|ligues_acces|messages_ligue|admin_(?:joueurs|remarques|moderation|sante|ligues|auto|perf)|mots_en_attente|tableau_bord)\b/;
+const LECTURES = /\/rpc\/(courbe_json|courbes_mini_json|pourquoi|bandeau|mon_portefeuille|mes_ligues|ligue_detail|ligue_fil|ligue_mes_ordres|ma_courbe|ma_courbe_ligue|classement_saison|distinctions|trophees|mes_annonces|ma_conversation|mes_reponses_non_lues|admin_conversations|ligues_acces|messages_ligue|invitation_ligue|apercu_ligue|admin_(?:joueurs|remarques|moderation|sante|ligues|auto|perf)|mots_en_attente|tableau_bord)\b/;
 function horsLigne(oui) {
   let b = $('hors'); if (!oui) { if (b) b.hidden = true; return; }
   if (!b) { b = document.createElement('div'); b.id = 'hors'; b.className = 'hors'; b.textContent = '📡 Pas de connexion · l\'appli réessaie toute seule'; document.body.appendChild(b); }
@@ -4922,12 +5411,12 @@ else {
       history.replaceState(null, '', location.pathname);
       sb.auth.verifyOtp({token_hash: th, type: 'recovery'}).then(r => {
         if (r.error) setTimeout(() => dire('Ce lien a déjà servi ou a expiré : redemande « Mot de passe oublié ? ».'), 600);
-        else { $('nmdp').hidden = false; $('accueil').hidden = true; setTimeout(() => $('nmdp-1').focus(), 300); }
+        else { $('nmdp').hidden = false; $('accueil').hidden = true; peFermer(); setTimeout(() => $('nmdp-1').focus(), 300); }
       });
     } }
   bande();
   sb.auth.onAuthStateChange((evt, session) => {
-    if (evt === 'PASSWORD_RECOVERY') { $('nmdp').hidden = false; $('accueil').hidden = true; setTimeout(() => $('nmdp-1').focus(), 300); }
+    if (evt === 'PASSWORD_RECOVERY') { $('nmdp').hidden = false; $('accueil').hidden = true; peFermer(); setTimeout(() => $('nmdp-1').focus(), 300); }
     if (session) {
       if (moi?.id === session.user.id) return;
       if (retourGeo()) { try { localStorage.removeItem('strillo-retour'); } catch (e) {} return location.replace('geokiosk.html'); }   // connexion demandée par GeoKiosk
@@ -4935,12 +5424,19 @@ else {
       try { localStorage.setItem(CLE_DEJA, '1'); } catch (e) {}   // ce téléphone a un compte : à la déconnexion, « Se connecter » d'office
       try { restaurerInstantane(); } catch (e) {}
       setTimeout(montrerPseudoGoogle, 400);
+      // 26/12 : un mot choisi ou une ligue à rejoindre attendaient le compte → écran d'attente, puis suiteEntree() après le chargement
+      if (!$('pe').hidden) peFermer();
+      if (choixGarde() || (invGardee() || {}).rej) { peAttente('Un instant…', 'On prépare ton jeu.', true); setTimeout(() => { if (pe.ecran === 'attente0') { peFermer(); afficher(); } }, 15000); }
       charger(); minuteur = setInterval(() => { if (!document.hidden) charger(); }, 120000);   // 1/12 : 2 min (au lieu de 1), rien si l'appli est en arrière-plan
     } else { clearInterval(minuteur); if (moi?.id) try { localStorage.removeItem(CLE_PHOTO(moi.id)); } catch (e) {} moi = null; cotes = [];
       // 24/12 : première visite → présentation ; visiteur qui revient sans avoir jamais eu de compte ici → formulaire d'inscription d'office ;
       // joueur déconnecté, arrivée par une notification ou retour de GeoKiosk → « Se connecter »
-      const pres = !accVu() && !retourGeo() && !PAR_NOTIF;
-      modeAuth(!pres && !retourGeo() && !PAR_NOTIF && !dejaJoueur()); afficher(); if (pres) montrerAccueil(); }
+      // 26/12 (premier écran jouable) : un visiteur sans compte voit d'abord trois mots qui montent (ou l'invitation de ligue reçue) ;
+      // la présentation s'ouvre par « Comment ça marche ? ». Un visiteur dont le choix est déjà gardé retrouve le formulaire.
+      const calme = retourGeo() || PAR_NOTIF, connu = dejaJoueur(), inv = calme ? null : invGardee();
+      if (!$('pe').hidden) peFermer();
+      if (inv) peInvitation(inv); else if (!calme && !connu) peDemarrer();
+      modeAuth(!calme && !connu); afficher(); }
   });
 }
 </script>
