@@ -73,14 +73,16 @@ def cote(t, cat, prix, var, m24, sensible=False):
 COTES = [cote("$BIATHLON", "sport", 210, 0.38, 22), cote("$SOLDES D'HIVER", "entreprises", 164, 0.21, 15), cote("$GALETTE DES ROIS", "culture", 132, 0.17, 9),
          cote("$PROCÈS X", "société", 400, 0.9, 40), cote("$PANTIN", "société", 300, 0.6, 30), cote("$PSG", "sport", 500, 0.1, 50),
          cote("$BUDGET", "politique", 250, 0.12, 35), cote("$AVATAR", "culture", 140, 0.08, 7),
-         cote("$FIL", "tech", 1324, 0.15, 14), cote("$GRAND-BORNAND", "sport", 180, 3.0, 10), cote("$FOURCADE", "sport", 150, 0.5, 8), cote("$JUDOKA", "sport", 300, 1.1, 32)]
+         cote("$FIL", "tech", 1324, 0.15, 14), cote("$GRAND-BORNAND", "sport", 180, 3.0, 10), cote("$FOURCADE", "sport", 150, 0.5, 8), cote("$JUDOKA", "sport", 300, 1.1, 32), cote("$QUIZ", "culture", 1338, 0.53, 23)]
 ARTICLES = {"$BIATHLON": ("Les Bleues remportent le relais au Grand-Bornand", "lequipe.fr"), "$SOLDES D'HIVER": ("Les soldes démarrent le 6 janvier, les commerçants se préparent", "lefigaro.fr"),
             "$GALETTE DES ROIS": ("Les boulangers attendent une Épiphanie record", "ouest-france.fr"), "$PROCÈS X": ("Au tribunal, la défense plaide la relaxe", "lemonde.fr"),
             "$PANTIN": ("Infanticide de Pantin : ce que l'on sait", "nouvelobs.com"), "$PSG": ("PSG : un joueur blessé, six semaines d'absence", "lequipe.fr"),
             "$BUDGET": ("Budget 2027 : le Sénat adopte le texte", "lemonde.fr"), "$AVATAR": ("Avatar 3 dépasse les cinq millions d'entrées", "telerama.fr"),
             "$FIL": ("Présidentielle 2027 : les risques d'une stratégie sur le fil", "la-croix.com"), "$GRAND-BORNAND": ("Les Bleues remportent le relais au Grand-Bornand", "lequipe.fr"),
             "$FOURCADE": ("Biathlon : Fourcade salue le relais des Bleues", "france24.com"),
-            "$JUDOKA": ("Un judoka s'interpose en pleine rue pour stopper une bagarre", "lefigaro.fr")}
+            "$JUDOKA": ("Un judoka s'interpose en pleine rue pour stopper une bagarre", "lefigaro.fr"),
+            # deux articles : le premier écrit « Quiz » en tête de titre, le second « les quiz » en minuscules → mot courant, pas proposé
+            "$QUIZ": [("Quiz. COP31 : 12 questions sur le climat", "nouvelobs.com"), ("Les quiz du « Nouvel Obs »", "nouvelobs.com")]}
 COURBE = [100 + i * 1.5 + (8 if i % 7 == 0 else 0) for i in range(49)]
 LIGUE = {"id": 7, "nom": "Famille", "emo": "🏠", "theme": None, "porte": "ligue", "code": "ABCD12", "debut": "2026-12-20T17:00:00+00:00", "fin": "2027-01-31T21:00:00+00:00",
          "duree": "mois", "terminee": False}
@@ -108,10 +110,18 @@ def session():
 
 class Monde:
     """L'état de la base simulée pour un cas."""
-    def __init__(self, inscription="refus", solde=10000, ordres=None, positions=None, ligues=None, invitation="ok", saison=None, pannes=()):
+    def __init__(self, inscription="refus", solde=10000, ordres=None, positions=None, ligues=None, invitation="ok", saison=None, pannes=(), muets=()):
         self.inscription, self.solde, self.invitation, self.saison, self.pannes = inscription, solde, invitation, saison, set(pannes)
+        self.muets, self.suspendus = set(muets), []                     # fonctions qui ne répondent jamais (base lente) : la page doit s'en passer
         self.ordres, self.positions, self.ligues = list(ordres or []), list(positions or []), list(ligues or [])
         self.appels, self.rpc, self.ordres_ligues = [], [], []          # compteurs notés, appels à la base, ordres passés dans une ligue
+
+    def liberer(self):
+        """Abandonne les demandes restées sans réponse (à appeler avant de fermer le navigateur du cas)."""
+        for r in self.suspendus:
+            try: r.abort()
+            except Exception: pass
+        self.suspendus = []
 
     def ligue(self, rang=None):
         return {**LIGUE, "orga": False, "solde": 10000 - sum(m for _, m in self.ordres_ligues), "final": None, "mots": [t for t, _ in self.ordres_ligues],
@@ -159,6 +169,7 @@ def cas(nav, ua, haut, stock=None, requete="", monde=None, larg=390, connecte=Fa
             M.appels.append((f, c)); return route.fulfill(status=204, body="")
         if f: M.rpc.append((f, c))
         if f in M.pannes: return J(route, {"code": "PGRST202", "message": f"Could not find the function public.{f}"}, 404)
+        if f in M.muets: M.suspendus.append(route); return              # la demande reste sans réponse
         if "/auth/v1/signup" in u:
             if M.inscription == "refus": return J(route, {"code": 422, "error_code": "user_already_exists", "msg": "User already registered"}, 422)
             return J(route, session())
@@ -182,7 +193,8 @@ def cas(nav, ua, haut, stock=None, requete="", monde=None, larg=390, connecte=Fa
         if "/rest/v1/resultats" in u: return J(route, [M.saison] if M.saison else [])
         if f == "pourquoi":
             a = ARTICLES.get(c.get("t"))
-            return J(route, [{"titre": a[0], "source": a[1], "url": "https://x/9", "lot": MAJ}] if a else [])
+            a = a if isinstance(a, list) else [a] if a else []
+            return J(route, [{"titre": x[0], "source": x[1], "url": "https://x/9", "lot": MAJ} for x in a])
         if f == "courbes_mini_json": return J(route, {t: COURBE for t in c.get("ts", [])})
         if f == "invitation_ligue":
             ok = M.invitation == "ok" and str(c.get("p_code", "")).upper() == "ABCD12"
@@ -273,7 +285,7 @@ def main():
             ctx, page, M, er = cas(nav, IPHONE, 664)
             g = page.evaluate(GEO); e = page.evaluate(PE); print("   à l'arrivée :", resume(M.appels)); print("   ", e)
             verif(g["premier"] and not g["presentation"], "premier écran affiché (plus la présentation)")
-            verif(e["mots"] == ["BIATHLON", "SOLDES D'HIVER", "GALETTE DES ROIS"], f"trois mots légers, trois catégories ; écartés : drame, blessé, bagarre, « sur le fil », même histoire que BIATHLON : {e['mots']}")
+            verif(e["mots"] == ["BIATHLON", "SOLDES D'HIVER", "GALETTE DES ROIS"], f"trois mots légers, trois catégories ; écartés : drame, blessé, bagarre, « sur le fil », « les quiz », même histoire que BIATHLON : {e['mots']}")
             verif(e["courbes"] == 3 and "L'Équipe" in g["peTexte"] and "relais" in g["peTexte"], "courbe et titre de presse (avec le nom du journal) sous chaque mot")
             verif(e["actif"] is False and "Touche un mot" in e["cta"], "bouton grisé « Touche un mot pour le choisir »")
             verif(e["deborde"] == 0, "rien ne dépasse de l'écran en largeur")
@@ -380,6 +392,17 @@ def main():
             g = page.evaluate(GEO); print("   ", resume(M.appels), "|", {k: g[k] for k in ("premier", "mode", "bouton")})
             verif(not g["premier"] and g["mode"] == "inscription" and g["bouton"] == "Créer mon compte gratuit", "aucun mot à proposer : formulaire d'inscription, comme avant")
             verif(not er, "aucune erreur de script"); ctx.close()
+            # base lente (pendant une mise à jour des cours) : les courbes ne répondent pas → les trois mots s'affichent sans courbe au bout de 3 s
+            ctx, page, M, er = cas(nav, IPHONE, 664, monde=Monde(muets=("courbes_mini_json",)), attente=1500)
+            e = page.evaluate(PE); verif(len(e["mots"]) == 0 and e["vides"] > 0, f"courbes muettes, après 1,5 s : encore les cartes d'attente ({e['vides']})")
+            page.wait_for_timeout(2600); e = page.evaluate(PE); g = page.evaluate(GEO)
+            verif(g["premier"] and e["mots"] == ["BIATHLON", "SOLDES D'HIVER", "GALETTE DES ROIS"] and e["courbes"] == 0, f"courbes muettes : les trois mots s'affichent sans courbe au bout de 3 s ({e['mots']}, {e['courbes']} courbe)")
+            photo(page, "D2-sans-courbes"); verif(not er, "aucune erreur de script"); M.liberer(); page.wait_for_timeout(200); ctx.close()
+            # les articles ne répondent pas : chaque lecture est abandonnée au bout de 4 s → formulaire d'inscription, sans attendre les 9 s
+            ctx, page, M, er = cas(nav, IPHONE, 664, monde=Monde(muets=("pourquoi",)), attente=5200)
+            g = page.evaluate(GEO)
+            verif(not g["premier"] and g["mode"] == "inscription", "articles muets : formulaire d'inscription au bout de 4 s")
+            verif(not er, "aucune erreur de script"); M.liberer(); page.wait_for_timeout(200); ctx.close()
 
         if veut("F"):
             print("F. Lien d'invitation de ligue, iPhone 390 × 664 : « Camille t'invite », compte créé, entrée directe, premier mot")

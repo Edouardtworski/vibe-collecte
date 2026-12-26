@@ -5127,22 +5127,26 @@ const peCat = c => String((CATS.find(x => x[0] === c && c !== 'tout') || [0, 'Ac
 const peIni = p => esc(String(p || '?').trim().slice(0, 1).toUpperCase() || '?');
 const peDateL = d => { const x = new Date(d), h = x.getHours(), m = x.getMinutes(); return x.toLocaleDateString('fr-FR', {day: 'numeric', month: 'long'}) + ' à ' + h + ' h' + (m ? ' ' + String(m).padStart(2, '0') : ''); };
 // trois mots qui montent : jamais sensibles, au moins 5 mentions, aucun titre de drame, de justice ni de violence (SUJET_DUR) ;
-// la ligne sous le mot = son meilleur article (« pourquoi »). Ordre de préférence (26/12, après le premier essai en ligne :
-// FIL, mot courant à +15 %, sortait en 3e pour faire une 3e catégorie) :
-//   1. sujets légers (sport, culture, tech, économie) qui montent fort (≥ 20 % en 24 h), trois catégories différentes si possible ;
-//   2. les autres sujets légers qui montent fort ; 3. les autres sujets qui montent fort ; 4. le reste (hausse ≥ 5 %).
+// la ligne sous le mot = son meilleur article (« pourquoi »). Ordre de préférence (26/12, après les premiers essais en ligne :
+// FIL, mot courant à +15 %, sortait en 3e pour faire une 3e catégorie ; puis WEMBANYAMA et KNICKS ensemble, pour le même match) :
+//   trois catégories différentes d'abord, en prenant dans l'ordre : 1. les sujets légers (sport, culture, tech, économie) qui
+//   montent fort (≥ 20 % en 24 h) ; 2. les autres sujets légers (hausse ≥ 5 %) ; 3. les autres sujets qui montent fort ;
+//   puis, s'il manque encore un mot, un 2e sujet léger d'une catégorie déjà prise, puis n'importe quel mot retenu.
+//   (Un jour creux, sans cette règle, deux mots sur trois parlaient de la famille royale : CHARLES III et SANDRINGHAM.)
 // Dans chaque groupe : les plus cités d'abord (mentions × racine de la hausse, bornée à 300 %). Une même histoire n'est
 // proposée qu'une fois, sous le mot le plus cité (peMeme : même article, ou le nom d'un des deux mots est dans le titre de
 // l'article de l'autre — KNICKS ← « … les Spurs prennent leur revanche sur les Knicks avec 41 points de Wembanyama »).
-// Un mot seul de moins de 7 lettres écrit en minuscules dans son article (« une stratégie sur le fil ») n'est pas proposé (peNet).
-// Gardés 15 min pour la visite : pas de nouvelle lecture à chaque retour.
+// Un mot seul de moins de 7 lettres écrit tout en minuscules dans un de ses articles (« une stratégie sur le fil »,
+// « les quiz du Nouvel Obs », « le pape ») est un mot courant : il n'est pas proposé (peNet ; il reste jouable, bien sûr).
+// Lectures : 12 articles d'un coup, puis les 6 derniers seulement s'il manque un mot ou une 3e catégorie (deux allers-retours
+// au plus : trois vagues de 6 à la suite faisaient attendre les trois mots 4 à 5 s). Quand la base est lente (pendant une
+// mise à jour des cours) : une lecture d'article abandonnée au bout de 4 s, pas de 2e aller-retour si le premier a déjà pris
+// 2,5 s et donné trois mots, courbes abandonnées au bout de 3 s (cartes sans courbe). Gardés 15 min pour la visite.
 const peSansAcc = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 function peNet(n, titre) {
   if (/\s/.test(n) || n.length >= 7) return true;
-  const t = peSansAcc(titre), i = t.toLowerCase().search(new RegExp('(^|[^a-z0-9])' + peSansAcc(n).toLowerCase().replace(/[^a-z0-9]/g, '.') + '([^a-z0-9]|$)'));
-  if (i < 0) return true;                                // cité sous une autre forme (synonyme) : on ne juge pas
-  const k = /[a-z0-9]/i.test(t[i]) ? i : i + 1;
-  return /[0-9]/.test(t[k]) || t[k] !== t[k].toLowerCase();
+  const m = new RegExp('(?:^|[^a-z0-9])(' + peSansAcc(n).toLowerCase().replace(/[^a-z0-9]/g, '.') + ')(?=[^a-z0-9]|$)', 'i').exec(peSansAcc(titre));
+  return !m || /[A-Z0-9]/.test(m[1]);                    // absent du titre (synonyme) : on ne juge pas ; « Quiz », « iPhone », « 49.3 » : gardés
 }
 const peDans = (n, titre) => new RegExp('(^|[^a-z0-9])' + peSansAcc(n).toLowerCase().replace(/[^a-z0-9]+/g, '.') + '([^a-z0-9]|$)').test(peSansAcc(titre).toLowerCase());
 const peMeme = (x, y) => x.art === y.art || peDans(nom(x.t), y.art) || peDans(nom(y.t), x.art);
@@ -5157,25 +5161,25 @@ async function peProps(theme) {
     if (r.error) throw new Error(r.error.message);
     cand = r.data || [];
   }
-  const rang = c => (Number(c.var24h) >= 0.2 ? 0 : 2) + (LEGERS.includes(c.cat) ? 0 : 1);   // 0 léger qui monte fort · 1 autre qui monte fort · 2 léger · 3 autre
+  const rang = c => (LEGERS.includes(c.cat) ? 0 : 2) + (Number(c.var24h) >= 0.2 ? 0 : 1);   // 0 léger qui monte fort · 1 léger · 2 autre qui monte fort · 3 autre
   const score = c => Math.sqrt(Math.min(3, Number(c.var24h))) * Number(c.mentions24h);
   cand = cand.filter(c => !SUJET_DUR.test(nom(c.titre))).sort((a, b) => rang(a) - rang(b) || score(b) - score(a)).slice(0, 18);
-  const bons = [];
-  for (let i = 0; i < cand.length; i += 6) {            // les articles de 6 mots à la fois, 18 mots au plus
-    const lot = await Promise.all(cand.slice(i, i + 6).map(c => sb.rpc('pourquoi', {t: c.titre}).then(r => { const a = r.data || [];
-      return a.length && !a.some(x => SUJET_DUR.test(x.titre || '')) && peNet(nom(c.titre), a[0].titre || '')
-        ? {t: c.titre, cat: c.cat, prix: Number(c.prix), v: Number(c.var24h), n: Number(c.mentions24h), rg: rang(c), media: nomJ(a[0].source || ''), art: a[0].titre || ''} : null; }, () => null)));
+  const bons = [], t0 = Date.now(), auPlus = (p, ms) => Promise.race([p, new Promise(r => setTimeout(() => r(null), ms))]);
+  for (const groupe of [cand.slice(0, 12), cand.slice(12)]) {   // 12 lectures d'un coup ; les 6 dernières s'il manque un mot ou une 3e catégorie
+    if (!groupe.length || (bons.length >= 3 && (theme || new Set(bons.map(x => x.cat)).size >= 3 || Date.now() - t0 > 2500))) break;
+    const lot = await Promise.all(groupe.map(c => auPlus(sb.rpc('pourquoi', {t: c.titre}).then(r => { const a = r.data || [], n = nom(c.titre);
+      return a.length && !a.some(x => SUJET_DUR.test(x.titre || '')) && a.every(x => peNet(n, x.titre || ''))
+        ? {t: c.titre, cat: c.cat, prix: Number(c.prix), v: Number(c.var24h), n: Number(c.mentions24h), rg: rang(c), media: nomJ(a[0].source || ''), art: a[0].titre || ''} : null; }, () => null), 4000)));
     for (const x of lot) if (x) { const d = bons.findIndex(y => peMeme(x, y));
       if (d < 0) bons.push(x); else if (x.rg === bons[d].rg && x.n > bons[d].n) bons[d] = x; }
-    const b0 = bons.filter(x => x.rg === 0);            // assez de sujets légers qui montent fort : on s'arrête là
-    if (b0.length >= 3 && (theme || new Set(b0.map(x => x.cat)).size >= 3 || cand.slice(i + 6).every(c => rang(c) !== 0))) break;
   }
   const l = [], cats = new Set();
   const prendre = (f, distinct) => { for (const x of bons) if (l.length < 3 && !l.includes(x) && f(x) && !(distinct && cats.has(x.cat))) { l.push(x); cats.add(x.cat); } };
-  prendre(x => x.rg === 0, true); prendre(x => x.rg === 0, false); prendre(x => x.rg === 1, true); prendre(x => x.rg === 2, true); prendre(() => true, false);
+  prendre(x => x.rg === 0, true); prendre(x => x.rg === 1, true); prendre(x => x.rg === 2, true);
+  prendre(x => x.rg === 0, false); prendre(x => x.rg === 1, false); prendre(() => true, false);
   if (!l.length) throw new Error('aucun mot à proposer');
-  try { const c = await sb.rpc('courbes_mini_json', {ts: l.map(x => x.t), depuis: new Date(Date.now() - 49 * 3600e3).toISOString()});
-    l.forEach(x => { x.c = (c.data?.[x.t] || []).map(Number).filter(y => y > 0); }); } catch (e) {}
+  try { const c = await auPlus(sb.rpc('courbes_mini_json', {ts: l.map(x => x.t), depuis: new Date(Date.now() - 49 * 3600e3).toISOString()}), 3000);
+    l.forEach(x => { x.c = (c?.data?.[x.t] || []).map(Number).filter(y => y > 0); }); } catch (e) {}
   try { sessionStorage.setItem(cle, JSON.stringify({le: Date.now(), l})); } catch (e) {}
   return l;
 }
