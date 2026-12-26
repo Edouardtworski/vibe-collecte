@@ -401,6 +401,18 @@ def ajouter_au_jeu(sb, nom):
     return etat_mot or "erreur"
 
 
+def completer_medias(connus, nouveaux, maxi=12):
+    """Liste des médias d'une sonnerie, complétée aux relevés suivants. 26/12 : la liste était REMPLACÉE par les médias
+    de la fenêtre en cours, donc le journal ne montrait plus ceux qui avaient déclenché la sonnerie (LÉON XIV sonné par
+    NPR et Associated Press, affiché « New York Times, Washington Post »). On garde chaque média avec sa première
+    publication (et « alerte » s'il en a publié une), les plus anciens d'abord, `maxi` au plus."""
+    tous = {m[0]: list(m) for m in connus}
+    for nom, quand, alerte in nouveaux:
+        a = tous.get(nom)
+        tous[nom] = [nom, min(a[1], quand), bool(a[2] or alerte)] if a else [nom, quand, bool(alerte)]
+    return sorted(tous.values(), key=lambda m: m[1])[:maxi]
+
+
 def evaluer(pubs, maintenant, etat, jeu, sb, ajouter=False, suivre=None):
     """Publications de la fenêtre → noms qui déclenchent → jugement → journal. Renvoie le nombre de sonneries."""
     debut = maintenant - FENETRE
@@ -428,7 +440,7 @@ def evaluer(pubs, maintenant, etat, jeu, sb, ajouter=False, suivre=None):
             if j["v"] == "sonne":                     # une sonnerie récente : on complète la liste de ses médias
                 for s in etat["journal"]:
                     if s.get("h") == h:
-                        s["medias"] = medias
+                        s["medias"] = completer_medias(s["medias"], medias)
             continue
         verdict, info = juger(cle, c, maintenant, etat, jeu, sb)
         if verdict == "panne":
