@@ -2529,7 +2529,7 @@ let pasProps = null;
 async function propsPas() {
   if (pasProps && Date.now() - pasProps.le < 30 * 60e3) return pasProps.l;
   const LEGERS = ['sport', 'culture', 'tech', 'entreprises'];
-  const DRAME = /proc[eè]s|condamn|terror|apologie|prison|tribunal|justice|enqu[eê]te|garde à vue|police|mort|tu[ée]|meurtr|viol|attentat|guerre|bombard|accident|d[ée]c[eè]s|agress|victime|drame|incendie|fusillade|bless|otage|crash|suicide/i;
+  const DRAME = /proc[eè]s|condamn|terror|apologie|prison|tribunal|justice|enqu[eê]te|garde à vue|police|mort|tu[ée]|meurtr|viol|attentat|guerre|bombard|accident|d[ée]c[eè]s|agress|bagarre|rixe|victime|drame|incendie|fusillade|bless|otage|crash|suicide/i;
   const cand = cotes.filter(c => !c.sensible && c.prix != null && Number(c.var24h) > 0 && (c.mentions24h ?? 0) >= 5)
     .sort((a, b) => (LEGERS.includes(b.cat) - LEGERS.includes(a.cat)) || (b.mentions24h * (1 + Math.min(3, b.var24h))) - (a.mentions24h * (1 + Math.min(3, a.var24h))));
   const l = [], cats = new Set(); let essais = 0;
@@ -4950,7 +4950,7 @@ async function rechargerNeuf() {
 // Vu une fois (mémorisé sur le téléphone) ; « Revoir la présentation » dans Mon compte.
 const ACC_CLE = 'strillo-accueil-vu';
 // titres à ne jamais montrer à un nouveau visiteur : drame, justice, violence (écran de la revue, trois mots du premier écran)
-const SUJET_DUR = /proc[eè]s|condamn|terror|apologie|prison|tribunal|justice|enqu[eê]te|garde à vue|polic|gendarm|meurtr|homicide|infanticide|f[ée]minicide|assassin|cadavre|mortel|viol|p[ée]do|inceste|attentat|guerre|bombard|missile|accident|d[ée]c[eè]s|d[ée]c[ée]d|agress|victime|drame|trag[ée]die|incendie|fusillade|bless|otage|crash|suicide|disparu|disparition|enl[eè]vement|s[ée]questr|poignard|couteau|explosion|s[ée]isme|inondation|naufrage|noyade|cancer|maladie|hospitalis|deuil|obs[eè]ques|plainte|mis en examen|accus|soup[cç]on|interpell|d[ée]tenu|r[ée]clusion|verdict|harc[eè]lement|maltrait|escroqu|fraude|braquage|cambriol|trafic|drogue|cong[ée]lateur|nourrisson|(?:^|[^a-zà-ÿ])(?:morte?s?|tu[ée]e?s?|armes?|arm[ée]e?s?|corps|b[ée]b[ée]s?|enfants?|frappes?|arr[eê]t[ée]e?s?)(?![a-zà-ÿ])/i;
+const SUJET_DUR = /proc[eè]s|condamn|terror|apologie|prison|tribunal|justice|enqu[eê]te|garde à vue|polic|gendarm|meurtr|homicide|infanticide|f[ée]minicide|assassin|cadavre|mortel|viol|p[ée]do|inceste|attentat|guerre|bombard|missile|accident|d[ée]c[eè]s|d[ée]c[ée]d|agress|bagarre|rixe|victime|drame|trag[ée]die|incendie|fusillade|bless|otage|crash|suicide|disparu|disparition|enl[eè]vement|s[ée]questr|poignard|couteau|explosion|s[ée]isme|inondation|naufrage|noyade|cancer|maladie|hospitalis|deuil|obs[eè]ques|plainte|mis en examen|accus|soup[cç]on|interpell|d[ée]tenu|r[ée]clusion|verdict|harc[eè]lement|maltrait|escroqu|fraude|braquage|cambriol|trafic|drogue|cong[ée]lateur|nourrisson|(?:^|[^a-zà-ÿ])(?:morte?s?|tu[ée]e?s?|armes?|arm[ée]e?s?|corps|b[ée]b[ée]s?|enfants?|frappes?|arr[eê]t[ée]e?s?)(?![a-zà-ÿ])/i;
 let accCour = 0, accTape = null;
 function accVu() { try { return localStorage.getItem(ACC_CLE) === '1'; } catch (e) { return false; } }
 function accFermer(versForm) {
@@ -4993,7 +4993,7 @@ async function accDonnees() {
     // mot du jour : la plus forte hausse parmi les sujets légers (sport, culture, tech, économie),
     // dont aucun article récent ne parle de procès, de drame ou de violence ; sinon on garde l'exemple fixe
     const LEGERS = ['sport', 'culture', 'tech', 'entreprises'];
-    const DRAME = /proc[eè]s|condamn|terror|apologie|prison|tribunal|justice|enqu[eê]te|garde à vue|police|mort|tu[ée]|meurtr|viol|attentat|guerre|bombard|accident|d[ée]c[eè]s|agress|victime|drame|incendie|fusillade|bless|otage|crash|suicide/i;
+    const DRAME = /proc[eè]s|condamn|terror|apologie|prison|tribunal|justice|enqu[eê]te|garde à vue|police|mort|tu[ée]|meurtr|viol|attentat|guerre|bombard|accident|d[ée]c[eè]s|agress|bagarre|rixe|victime|drame|incendie|fusillade|bless|otage|crash|suicide/i;
     let m = null, arts = null;
     for (const c of l.filter(c => c.var24h > 0 && LEGERS.includes(c.cat)).slice(0, 6)) {
       const r2 = await sb.rpc('pourquoi', {t: c.titre});
@@ -5129,9 +5129,10 @@ const peDateL = d => { const x = new Date(d), h = x.getHours(), m = x.getMinutes
 // FIL, mot courant à +15 %, sortait en 3e pour faire une 3e catégorie) :
 //   1. sujets légers (sport, culture, tech, économie) qui montent fort (≥ 20 % en 24 h), trois catégories différentes si possible ;
 //   2. les autres sujets légers qui montent fort ; 3. les autres sujets qui montent fort ; 4. le reste (hausse ≥ 5 %).
-// Dans chaque groupe : les plus cités d'abord (mentions × racine de la hausse, bornée à 300 %). Un même article pour deux mots
-// = la même histoire : gardée une fois, sous le mot le plus cité (WEMBANYAMA plutôt que KNICKS). Un mot seul de moins de
-// 7 lettres écrit en minuscules dans son article (« une stratégie sur le fil ») n'est pas proposé (peNet).
+// Dans chaque groupe : les plus cités d'abord (mentions × racine de la hausse, bornée à 300 %). Une même histoire n'est
+// proposée qu'une fois, sous le mot le plus cité (peMeme : même article, ou le nom d'un des deux mots est dans le titre de
+// l'article de l'autre — KNICKS ← « … les Spurs prennent leur revanche sur les Knicks avec 41 points de Wembanyama »).
+// Un mot seul de moins de 7 lettres écrit en minuscules dans son article (« une stratégie sur le fil ») n'est pas proposé (peNet).
 // Gardés 15 min pour la visite : pas de nouvelle lecture à chaque retour.
 const peSansAcc = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 function peNet(n, titre) {
@@ -5141,6 +5142,8 @@ function peNet(n, titre) {
   const k = /[a-z0-9]/i.test(t[i]) ? i : i + 1;
   return /[0-9]/.test(t[k]) || t[k] !== t[k].toLowerCase();
 }
+const peDans = (n, titre) => new RegExp('(^|[^a-z0-9])' + peSansAcc(n).toLowerCase().replace(/[^a-z0-9]+/g, '.') + '([^a-z0-9]|$)').test(peSansAcc(titre).toLowerCase());
+const peMeme = (x, y) => x.art === y.art || peDans(nom(x.t), y.art) || peDans(nom(y.t), x.art);
 async function peProps(theme) {
   const cle = CLE_PROPS + (theme ? '-' + theme : '');
   try { const g = JSON.parse(sessionStorage.getItem(cle) || 'null'); if (g && g.l?.length && Date.now() - g.le < 15 * 60e3) return g.l; } catch (e) {}
@@ -5160,7 +5163,7 @@ async function peProps(theme) {
     const lot = await Promise.all(cand.slice(i, i + 6).map(c => sb.rpc('pourquoi', {t: c.titre}).then(r => { const a = r.data || [];
       return a.length && !a.some(x => SUJET_DUR.test(x.titre || '')) && peNet(nom(c.titre), a[0].titre || '')
         ? {t: c.titre, cat: c.cat, prix: Number(c.prix), v: Number(c.var24h), n: Number(c.mentions24h), rg: rang(c), media: nomJ(a[0].source || ''), art: a[0].titre || ''} : null; }, () => null)));
-    for (const x of lot) if (x) { const d = bons.findIndex(y => y.art === x.art);
+    for (const x of lot) if (x) { const d = bons.findIndex(y => peMeme(x, y));
       if (d < 0) bons.push(x); else if (x.rg === bons[d].rg && x.n > bons[d].n) bons[d] = x; }
     const b0 = bons.filter(x => x.rg === 0);            // assez de sujets légers qui montent fort : on s'arrête là
     if (b0.length >= 3 && (theme || new Set(b0.map(x => x.cat)).size >= 3 || cand.slice(i + 6).every(c => rang(c) !== 0))) break;
