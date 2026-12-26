@@ -9,7 +9,8 @@ Ouvre strillo.fr/jouer.html?src=insta comme quelqu'un qui arrive d'Instagram, su
     visible sans faire défiler, combien de champs il y a, et ce que donne le bouton « Continuer avec Google » ;
   - capture ce que voit un visiteur qui revient après avoir fermé la présentation.
 Rien n'est écrit dans le jeu : les appels qui comptent les visites sont bloqués, aucun compte n'est créé, aucun
-identifiant n'est tapé. Résultat : dossier `parcours/` (captures JPEG + mesures.json) et rapport dans le journal.
+identifiant n'est tapé. 26/12 : le rapport liste ces appels bloqués (champ `compteurs` : nom, étape, écran, source ; jamais
+l'identifiant du téléphone), pour vérifier ce que le site en ligne envoie aux compteurs. Résultat : dossier `parcours/` (captures JPEG + mesures.json) et rapport dans le journal.
 
   etude_parcours.py [dossier]
 """
@@ -59,7 +60,19 @@ def parcours(p, sortie, nom, moteur, appareil, ua, lent, google):
     # les pages de Google, elles, voient bien un robot : on ne cherche pas à passer leurs contrôles.
     ctx.add_init_script("if (/(^|\\.)strillo\\.fr$/.test(location.hostname)) Object.defineProperty(navigator, 'webdriver', {get: () => false});")
     # Rien n'est compté dans le jeu : ni la visite, ni l'ouverture de la présentation (sinon Eddy recevrait une alerte), ni rien d'autre
-    ctx.route("**/rest/v1/rpc/noter*", lambda r: r.fulfill(status=204, body=""))
+    # 26/12 : on note au passage ce que la page voulait envoyer aux compteurs (nom de l'appel, étape, écran, source),
+    # jamais l'identifiant du téléphone : c'est la preuve, sur le site en ligne, que les compteurs reçoivent bien un visiteur.
+    appels = []
+
+    def compteur(route):
+        try:
+            d = route.request.post_data_json or {}
+        except Exception:
+            d = {}
+        det = [str(d[k]) for k in ("p_etape", "p_detail", "p_ecran", "p_source", "p_page", "p_type") if d.get(k) not in (None, "")]
+        appels.append(urlparse(route.request.url).path.rsplit("/", 1)[-1] + ("(" + ", ".join(det) + ")" if det else ""))
+        route.fulfill(status=204, body="")
+    ctx.route("**/rest/v1/rpc/noter*", compteur)
     page = ctx.new_page()
     erreurs, echecs, poids, nb = [], [], Counter(), [0]
     page.on("pageerror", lambda e: erreurs.append(str(e)[:160]))
@@ -161,6 +174,7 @@ def parcours(p, sortie, nom, moteur, appareil, ua, lent, google):
     res["erreurs_page"] = erreurs[:6]
     res["fichiers_en_echec"] = dict(Counter(echecs).most_common(6))
     res["reponses_en_erreur"] = dict(Counter(refus).most_common(8))
+    res["compteurs"] = appels[:60]
     res["poids_total_ko"] = round(sum(poids.values()) / 1024)
     nav.close()
     return res
