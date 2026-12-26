@@ -9,6 +9,7 @@ Chaque matin (robot.yml), dans un vrai navigateur (Chromium, Playwright) :
   - la revue de presse du jour existe ; le bandeau d'actualité et une courbe se lisent (clé publique, comme un joueur).
 Rien n'est écrit dans le jeu (le visiteur robot n'est pas compté : navigator.webdriver). En cas de problème :
 alerte à l'admin (notification + bandeau + écran Admin, comme les alertes de santé) et échec du workflow.
+Lancé à la main avec « alerte = non » (ROBOT_ALERTE) : simple essai, l'admin n'est pas prévenu.
 """
 import json
 import time
@@ -122,7 +123,9 @@ def main():
         print("  ❌ " + x)
     if pb:
         url, cle = os.environ.get("SUPABASE_URL", ""), os.environ.get("SUPABASE_SERVICE_KEY", "")
-        if url and cle:
+        if os.environ.get("ROBOT_ALERTE", "oui").strip().lower() == "non":
+            print("Simple essai (alerte = non) : l'admin n'est pas prévenu.")   # lancement à la main après une modification
+        elif url and cle:
             try:
                 from presse import Supabase
                 from sante import envoyer_alertes

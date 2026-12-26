@@ -4,6 +4,10 @@ on:
   schedule:
     - cron: "41 6 * * *"          # 7 h 41 à Paris (heure d'hiver), après la revue du matin
   workflow_dispatch:
+    inputs:
+      alerte:
+        description: "Prévenir l'admin en cas de problème ? (non = simple essai, après une modification du robot ou de la page)"
+        default: "oui"
 
 permissions:
   contents: read
@@ -26,4 +30,5 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          ROBOT_ALERTE: ${{ github.event.inputs.alerte || 'oui' }}
         run: python3 scripts/robot_matin.py
