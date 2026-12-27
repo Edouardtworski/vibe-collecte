@@ -1159,7 +1159,7 @@ Documents de référence (Claude Docs, compte d'Eddy) :
   fichiers `titres-*.tsv.gz` (release `donnees`) après `sources.exclu` / `sources.etranger`, classés par nombre d'articles ;
   rang = `rang()` de `revue.py`. À regénérer (même adresse) après un ajout ou un retrait de média, et de temps en temps pour GDELT.
 - **Plan Instagram** (27/12, demande d'Eddy : « bcp plus de vues et d'abonnés, que les gens puissent voir le jeu et s'inscrire ») : https://claude.ai/artifact/6jXLYqbVy62STHixgg7iRp —
-  **proposé, 10 décisions d'Eddy en attente (6 le matin, 4 ajoutées à 10 h), rien n'est changé dans le jeu ni dans les tâches programmées**. Relevé du 27/12 (statistiques du compte lues dans le
+  **les 10 décisions sont prises (voir plus bas) et les tâches programmées réglées le 27/12 après-midi ; rien n'est changé dans le jeu**. Relevé du 27/12 (statistiques du compte lues dans le
   navigateur intégré, `etude-acquisition.yml` pour le jeu) : 12 abonnés, 19 publications, 2 792 vues sur 30 jours dont ~2 100 sur les deux publications du 13/12
   (« Le top du jour » et « SHANA MENDES +2 464 % », le week-end de son élection à Miss France, son compte identifié) ; les 16 autres : 17 à 106 vues (scènes de vie
   faites avec l'IA : 18 à 52 ; même visuel « à froid » : François Bayrou sur 7 jours 20, Clint Eastwood après coup 17) ; Reels = 7 % des vues ; 114 visites du profil
@@ -1182,14 +1182,15 @@ Documents de référence (Claude Docs, compte d'Eddy) :
   1 commentaire sur 4 au plus, 2 réponses à des commentaires de lecteurs par passage, posts de moins de 30 min ou comptes moyens, réponse dans l'heure sous nos
   publications ; étape 1 = 25 par jour pendant une semaine ; étape 2 = 35 par jour en 7 passages, 7 h 37 et 14 h 37 en plus ; plafond 40 ; arrêt au premier
   avertissement d'Instagram). Décisions ajoutées : 7 répondre aux lecteurs, 8 volume, 9 nom du jeu dans les commentaires, 10 stories (deux par jour).
-  **La tâche des commentaires n'est pas modifiée** ; son réglage réel est décrit dans `insta/LISEZMOI.md` (corrigé le 27/12 : 15 par jour depuis le 22/12, et non 10).
+  Réglage de la tâche des commentaires (25 par jour depuis le 27/12 au soir) : `insta/LISEZMOI.md`.
   Vu le même jour dans la liste des tâches : « Vidéos Insta du jour » et « Top, flop et plus chers de la semaine » sont **en pause depuis le 27/12 à 9 h 28** (pas
-  par cette conversation) : à confirmer avec Eddy avant de compter sur elles.
+  par cette conversation) ; la première est réactivée le 27/12 après-midi (décision 2), la seconde attend la réponse d'Eddy.
 - **Décisions d'Eddy sur le plan Instagram (27/12, juste après 10 h ; les dix)** : 1 le mot du soir et les alertes, **et** les scènes de vie comme avant ;
   2 la tâche du matin (scènes IA, étiquette « Contenu IA » obligatoire) **et** le kit du mot du soir ; 3 le crieur devient un personnage dessiné ; 4 rétrospective 2026
   calculée tout de suite ; 5 TikTok / YouTube Shorts plus tard ; 6 aucun budget publicitaire (à revoir fin janvier) ; 7 deux réponses à des lecteurs par
   passage, validées par Eddy ; 8 25 commentaires et réponses par jour pendant une semaine, puis 35 si le compte n'est pas limité ; 9 nom du jeu dans un commentaire
   sur quatre au plus ; 10 deux stories par jour (duel du matin, résultat du soir).
+  **Tâches programmées** : « STRILLO · Duel du matin » (7 h 19) et « STRILLO · Mot du soir » (18 h 34), créées le 27/12, premier envoi à Alice le 28/12.
   **Kit quotidien** : `insta.yml` (à la main ou par les tâches programmées, `mode` = `duel` ou `soir`, `mot` pour imposer un mot) lance `insta/soir.py` (dessins
   dans `insta/dessin.py`, le crieur compris) et dépose images, vidéo et chiffres dans la release publique `insta`. Lecture seule avec la clé publique de la page ;
   l'écran du jeu filmé à la fin est ouvert avec `?equipe=1` et sans aucun appel `noter…` : jamais compté comme visite. Deux mots par rubrique au plus parmi les propositions, jamais deux mots de la même histoire. Détail : `insta/LISEZMOI.md`.

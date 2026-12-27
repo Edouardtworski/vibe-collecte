@@ -19,14 +19,19 @@
   `etude-joueurs-semaine.yml` pour le top des joueurs), prépare une réponse en brouillon et prévient Eddy (« ok » = envoi).
 - 20/12, décision d'Eddy : les trois tâches envoient DIRECTEMENT à Alice (toujours sur son Gmail, jamais sur son adresse pro, où un
   envoi du 20/12 n'est pas arrivé) et préviennent Eddy après ; elles n'écrivent à personne d'autre.
-- Tâche « STRILLO · Commentaires Instagram » (9 h 37, 12 h 37, 17 h 37, 19 h 37, 21 h 37), PC d'Eddy. Réglage au 27/12 (lu dans la
-  tâche, modifiée du 21 au 24/12) : 3 commentaires par passage, **15 par jour au plus** (décision d'Eddy du 22/12 ; 10 avant) ;
-  mots en hausse sur 24 h ou sur 6 h, ou très cités, de `cotes.json` (sans drame ni justice ; hommage sobre possible après le décès
-  naturel d'une personnalité, sans jamais citer le jeu) ; posts de moins d'1 h d'abord, jamais plus de 18 h, sous des comptes
-  OFFICIELS vérifiés seulement (médias français pour au moins la moitié ; clubs, fédérations, événements, cinéma, jeux vidéo,
-  marques ; jamais de compte personnel, politique ou de fans) ; navigateur intégré de l'appli Claude, compte @strillo_fr ; ton
-  humain, nom du jeu dans 2 commentaires sur 3 sous un média et 1 sur 2 ailleurs ; au début de chaque passage, réponses aux
-  personnes qui ont répondu à nos commentaires (5 par jour au plus, 2 par personne et par fil) ; tout est proposé à Eddy et publié
-  seulement après son « ok » ; jamais deux fois le même compte dans la journée, arrêt au moindre avertissement d'Instagram.
-  Test du 20/12 : sous les posts du Monde (Vance) et de France tv sport (Bleues championnes d'Europe de handball).
-  Bilan du 27/12 (79 commentaires en 7 jours) et suite proposée à Eddy : « Plan Instagram », `CLAUDE.md` § 9.
+- Tâche « STRILLO · Commentaires Instagram » (9 h 37, 12 h 37, 17 h 37, 19 h 37, 21 h 37), PC d'Eddy. Réglage du 27/12 après-midi (décisions
+  d'Eddy, plan Instagram, `CLAUDE.md` § 9) : à chaque passage 3 commentaires et 2 réponses à des lecteurs, **25 par jour au plus tout compris**
+  (35 seulement après le bilan du 3/1, avec son accord) ; réponses à ceux qui nous écrivent d'abord ; nom du jeu dans un commentaire sur quatre
+  au plus, jamais la même phrase, jamais dans une réponse à un lecteur ; posts de moins de 30 min d'abord, jamais plus de 18 h ; comptes OFFICIELS
+  vérifiés seulement (médias pour au moins la moitié ; jamais de compte personnel, politique ou de fans), jamais deux commentaires sous le même
+  compte dans la journée ; au premier passage, page « Statut du compte » regardée ; tout est proposé à Eddy et publié seulement après son « ok » ;
+  arrêt au moindre avertissement. Le jeu y est ouvert avec `?equipe=1`.
+- **Kit quotidien (27/12)** : `soir.py` + `dessin.py`, lancés par `.github/workflows/insta.yml` (release `insta`). Aucun besoin du PC d'Eddy.
+  - `duel` : deux mots légers de la revue du matin, de deux rubriques différentes → `duel_story.png` (place libre sous la question pour
+    l'autocollant Sondage) et `duel.json` (cours de départ). Tâche « STRILLO · Duel du matin », 7 h 19, envoi direct à Alice.
+  - `soir` : le mot qui monte → `soir_image.png` (1080 × 1350), `soir_video.mp4` (1080 × 1920, 9 s, sans son : le crieur, la courbe et le titre de
+    presse, le vrai écran du jeu), `resultat_story.png` (duel du matin). Tâche « STRILLO · Mot du soir », 18 h 34, envoi direct à Alice ; premier envoi le 28/12.
+  - Mot imposé : `gh workflow run insta.yml -f mode=soir -f mot="LE MOT"` (duel : `mot` et `mot2`). La tâche relit le choix et le change s'il est mauvais.
+  - Le crieur est un personnage dessiné (`dessin.py`, fonction `crieur`) : pas d'étiquette « Contenu IA ». Elle reste obligatoire sur les scènes du matin.
+- `retro_2026.py` : les trois publications de fin d'année (29, 30, 31/12). Entrée : cours rejoués sur la release `archive` (voir l'en-tête).
+- La tâche du matin (scènes IA) est réactivée le 27/12 après-midi (décision d'Eddy « les deux »). Celle du dimanche (top / flop) reste en pause, à voir avec lui.
