@@ -1185,6 +1185,19 @@ Documents de référence (Claude Docs, compte d'Eddy) :
   **La tâche des commentaires n'est pas modifiée** ; son réglage réel est décrit dans `insta/LISEZMOI.md` (corrigé le 27/12 : 15 par jour depuis le 22/12, et non 10).
   Vu le même jour dans la liste des tâches : « Vidéos Insta du jour » et « Top, flop et plus chers de la semaine » sont **en pause depuis le 27/12 à 9 h 28** (pas
   par cette conversation) : à confirmer avec Eddy avant de compter sur elles.
+- **Décisions d'Eddy sur le plan Instagram (27/12, juste après 10 h ; les dix)** : 1 le mot du soir et les alertes, **et** les scènes de vie comme avant ;
+  2 la tâche du matin (scènes IA, étiquette « Contenu IA » obligatoire) **et** le kit du mot du soir ; 3 le crieur devient un personnage dessiné ; 4 rétrospective 2026
+  calculée tout de suite ; 5 TikTok / YouTube Shorts plus tard ; 6 aucun budget publicitaire (à revoir fin janvier) ; 7 deux réponses à des lecteurs par
+  passage, validées par Eddy ; 8 25 commentaires et réponses par jour pendant une semaine, puis 35 si le compte n'est pas limité ; 9 nom du jeu dans un commentaire
+  sur quatre au plus ; 10 deux stories par jour (duel du matin, résultat du soir).
+  **Kit quotidien** : `insta.yml` (à la main ou par les tâches programmées, `mode` = `duel` ou `soir`, `mot` pour imposer un mot) lance `insta/soir.py` (dessins
+  dans `insta/dessin.py`, le crieur compris) et dépose images, vidéo et chiffres dans la release publique `insta`. Lecture seule avec la clé publique de la page ;
+  l'écran du jeu filmé à la fin est ouvert avec `?equipe=1` et sans aucun appel `noter…` : jamais compté comme visite. Détail : `insta/LISEZMOI.md`.
+  **Rétrospective** : `insta/retro_2026.py`, cours rejoués hors de la base (formule F6 sur les releases `archive` et `rss`, 1 475 noms). Douze mots : CAN, JO, OSCARS,
+  LUNE, CANNES, COUPE DU MONDE, TOUR DE FRANCE, ÉCLIPSE, CÉLINE DION, NOBEL, GTA VI, MISS FRANCE ; envolées en deux jours (chiffres lus dans les courbes du jeu) :
+  SHANA MENDES ×32, ROBERT PATTINSON ×31, TIM COOK ×31, OUTLOOK ×30, LÉON MARCHAND ×21 ; mot de l'année : ÉCLIPSE (sommet ~35 000, 13 août). Repéré au passage :
+  ÉCLIPSE et JO ne sont pas des mots du jeu ; du 29/10 au 5/11 les courbes d'un an montrent de fausses pointes (MISS FRANCE, DAKAR, BALLON D'OR : début de
+  l'historique RSS de novembre), à ne pas citer.
 - Versions pro (3/12, pistes, rien de construit) : fiche « STRILLO pour les rédactions » https://claude.ai/artifact/L3bAUqT9hn1Lj6bVcTaEzJ
   (test gratuit 2 mois avec une rédaction pilote, ex. Le Progrès) ; fiche « Ligue entreprise » https://claude.ai/artifact/MLpcewGzY84vYCcwUHt81B
   (ligue privée payante pour les salariés, après les ligues entre amis ; prix indicatifs 290 € / 690 € par mois).

@@ -1,0 +1,29 @@
+name: STRILLO · Kit Instagram (duel du matin, mot du soir ; n'écrit rien dans le jeu)
+on:
+  workflow_dispatch:
+    inputs:
+      mode: {description: "duel (matin) ou soir", required: true, default: "soir"}
+      mot: {description: "Mot imposé (soir), ou premier mot du duel ; vide = choix automatique", default: ""}
+      mot2: {description: "Second mot du duel", default: ""}
+permissions:
+  contents: write            # dépôt des visuels dans la release « insta »
+concurrency: {group: insta, cancel-in-progress: false}
+jobs:
+  k:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env: {GH_TOKEN: "${{ github.token }}", MODE: "${{ inputs.mode }}", MOT: "${{ inputs.mot }}", MOT2: "${{ inputs.mot2 }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installer les outils de dessin
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 fontconfig >/dev/null
+          pip install --quiet cairocffi playwright
+          if [ "$MODE" = soir ]; then python3 -m playwright install --with-deps chromium; fi
+      - name: Fabriquer
+        run: |
+          mkdir -p kit && gh release view insta >/dev/null 2>&1 || gh release create insta --title "Kit Instagram" --notes "Visuels du jour (insta/soir.py)"
+          gh release download insta -D kit -p duel.json -p historique.json --clobber || true
+          python3 insta/soir.py "$MODE" kit "$MOT" "$MOT2"
+          if [ "$MODE" = duel ]; then gh release upload insta kit/duel_story.png kit/duel.json --clobber
+          else rm -f kit/duel.json; [ -f kit/resultat_story.png ] || gh release delete-asset insta resultat_story.png -y || true; gh release upload insta kit/* --clobber; fi
