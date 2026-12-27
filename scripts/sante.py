@@ -79,6 +79,17 @@ def main():
             l = sorted(durables)
             alertes.append(("rss-pannes", "attention", f"Veille RSS : {len(l)} média(s) en panne depuis plus d'une heure ({', '.join(l[:6])}{'…' if len(l) > 6 else ''})."))
 
+    try:                                    # 27/12 : veille internationale allumée → prévenir si elle se tait
+        import urllib.request
+        with urllib.request.urlopen("https://github.com/Edouardtworski/vibe-collecte/releases/download/sonnette/sonnette.json", timeout=20) as f:
+            s = json.load(f)
+        m = age_min_val(s["maj"])
+        print(f"Veille internationale : dernier relevé il y a {round(m)} min")
+        if s.get("actif") and m > 90:
+            alertes.append(("sonnette-muette", "attention", f"Veille internationale arrêtée depuis {m / 60:.1f} h (les cours ne sont pas touchés)."))
+    except Exception as e:
+        print("veille internationale illisible :", str(e)[:100])
+
     try:                                    # offre gratuite Supabase : 500 Mo (alerte à 400 Mo, décision du 1/12)
         taille = sb.appel("POST", "/rest/v1/rpc/taille_base", {})
         if taille and int(taille) > 400 * 1024 * 1024:

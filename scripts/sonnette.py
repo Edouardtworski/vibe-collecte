@@ -10,8 +10,10 @@ et le flux de la BBC sont lus toutes les 5 minutes. Un nom de personnalité conn
 CES ARTICLES NE COMPTENT JAMAIS DANS LES COURS : rien n'est écrit dans `presse` ni dans la release `rss`. Seul le nom
 passe ; le cours ne bouge que quand la presse française en parle.
 
-ESSAI À BLANC tant que ACTIVE = False : la sonnette note ce qu'elle aurait ajouté (fichier sonnette.json, affiché dans
-Admin › Mots), sans rien ajouter. Pour l'allumer : ACTIVE = True (décision d'Eddy).
+ALLUMÉE le 27/12/2026 avec des règles plus strictes (décision d'Eddy) : page française lue au moins VUES_MIN = 300 fois
+par jour, et 2 médias de groupes différents (GROUPES). ÉTUDE en parallèle, une semaine : un nom que seules les anciennes
+règles auraient pris (VUES_ETUDE = 100 lectures, 2 médias quelconques) est noté dans « etude », jamais ajouté.
+ACTIVE = False : retour à l'essai à blanc, rien n'est ajouté.
 
 Garde-fous : seulement des personnalités déjà connues (personnalites.py : page Wikipédia de plus de 30 jours, vraie
 personne) et connues en France (page Wikipédia française lue au moins VUES_MIN fois par jour) ; jamais un nom cité avec
@@ -41,11 +43,13 @@ sys.path.insert(0, os.path.dirname(__file__))
 from presse import Supabase, norm                 # noqa: E402
 import personnalites as P                         # noqa: E402
 
-ACTIVE = False                  # False = essai à blanc : rien n'est ajouté au jeu
+ACTIVE = True                   # False = essai à blanc : rien n'est ajouté au jeu
 PAS = 300                       # un relevé toutes les 5 minutes
 FENETRE = timedelta(hours=3)    # publications prises en compte
 MEDIAS_MIN = 2                  # même nom chez au moins 2 médias dans la fenêtre (ou une « alerte » d'un seul)
-VUES_MIN = 100                  # page Wikipédia française : vues par jour (médiane sur 30 jours) = « connue en France »
+VUES_MIN = 300                  # page Wikipédia française : vues par jour (médiane sur 30 jours) = « connue en France »
+VUES_ETUDE = 100                # ancien seuil : entre les deux, le nom est noté pour l'étude, pas ajouté
+GROUPES = {"Deadline": "Penske", "Hollywood Reporter": "Penske"}   # presse de cinéma, même groupe : un seul média
 DRAME_MAX = 0.25                # part des publications avec des mots de fait divers ou de justice
 PAR_JOUR = 10                   # noms par jour au plus
 RELEASE, DOSSIER = "sonnette", "sonnette_dl"
@@ -329,7 +333,7 @@ def dans_la_base(sb, nom):
 
 # ───── jugement d'un nom ─────
 DUREE_H = {"existe": 48, "inconnu": 168, "pas_personne": 168, "peu_connu": 168, "drame": 24, "liste_noire": 168,
-           "plafond": 6, "sonne": 720}
+           "plafond": 6, "sonne": 720, "etude": 24}
 
 
 def empreinte(cle):
@@ -367,7 +371,7 @@ def juger(cle, c, maintenant, etat, jeu, sb):
     except P.Panne as e:
         print(f"  Wikipédia injoignable ({e}) : nom revu au prochain relevé", flush=True)
         return "panne", {}
-    if info["vues"] < VUES_MIN:
+    if info["vues"] < VUES_ETUDE:
         return "peu_connu", info
     if c["n"] and c["d"] / c["n"] >= DRAME_MAX:
         return "drame", {}
@@ -434,9 +438,12 @@ def evaluer(pubs, maintenant, etat, jeu, sb, ajouter=False, suivre=None):
         medias = [[m, iso(q), a] for m, (q, a) in sorted(c["m"].items(), key=lambda kv: kv[1][0])]
         if suivre and cle == suivre and "suivi" not in etat:
             etat["suivi"] = {"quand": iso(maintenant), "regle": "alerte" if alerte else f"{len(c['m'])} médias", "medias": medias}
+        assez = alerte or len({GROUPES.get(m, m) for m in c["m"]}) >= MEDIAS_MIN     # règle stricte sur les médias
         h = empreinte(cle)
         j = etat["juges"].get(h)
-        if j and j["jusqu"] > iso(maintenant):
+        # un nom à l'étude faute d'un 2e média vraiment différent est rejugé dès que ce média arrive
+        rejuger = j and j["v"] == "etude" and j.get("motifs") == ["medias"] and assez
+        if j and j["jusqu"] > iso(maintenant) and not rejuger:
             if j["v"] == "sonne":                     # une sonnerie récente : on complète la liste de ses médias
                 for s in etat["journal"]:
                     if s.get("h") == h:
@@ -445,12 +452,31 @@ def evaluer(pubs, maintenant, etat, jeu, sb, ajouter=False, suivre=None):
         verdict, info = juger(cle, c, maintenant, etat, jeu, sb)
         if verdict == "panne":
             continue
+        rate = next((s for s in etat["journal"] if s.get("h") == h and s["etat"] == "erreur"), None)
+        motifs = []
+        if verdict == "sonne":
+            motifs = (["vues"] if info["vues"] < VUES_MIN else []) + ([] if assez else ["medias"])
+            if motifs:
+                verdict = "etude"
         etat["juges"][h] = {"v": verdict, "jusqu": iso(maintenant + timedelta(hours=DUREE_H[verdict]))}
+        if motifs:
+            etat["juges"][h]["motifs"] = motifs
+        if rate and verdict == "existe":              # l'ajout avait abouti malgré l'erreur (réponse trop lente)
+            rate["etat"] = "existe"
         etat["bilan"].setdefault(jour, {})
         etat["bilan"][jour][verdict] = etat["bilan"][jour].get(verdict, 0) + 1
         if verdict in ("peu_connu", "plafond"):
             etat["ecartes"].append({"nom": info["nom"], "vues": info["vues"], "langues": info["langues"], "quand": iso(maintenant),
                                     "medias": [m[0] for m in medias], "raison": verdict})
+        elif verdict == "etude":
+            vu = next((s for s in etat["etude"] if s["wiki"] == info["wiki"]), None)
+            if vu:
+                vu["medias"], vu["motifs"] = completer_medias(vu["medias"], medias), motifs
+            else:
+                etat["etude"].append({"nom": info["nom"], "quand": iso(maintenant), "regle": "alerte" if alerte else f"{len(c['m'])} médias",
+                                      "medias": medias, "vues": info["vues"], "langues": info["langues"], "wiki": info["wiki"],
+                                      "motifs": motifs})
+                print(f"  étude : {info['nom']} ({', '.join(m[0] for m in medias)}, {info['vues']} vues, {'+'.join(motifs)})", flush=True)
         elif verdict == "sonne":
             entree = {"nom": info["nom"], "quand": iso(maintenant), "regle": "alerte" if alerte else f"{len(c['m'])} médias",
                       "medias": medias, "vues": info["vues"], "langues": info["langues"], "wiki": info["wiki"], "h": h,
@@ -461,8 +487,14 @@ def evaluer(pubs, maintenant, etat, jeu, sb, ajouter=False, suivre=None):
                 except Exception as e:
                     entree["etat"] = "erreur"
                     print(f"  {info['nom']} : ajout impossible ({str(e)[:100]})", flush=True)
+            if rate:
+                etat["journal"].remove(rate)
             etat["journal"].append(entree)
-            etat["qids"].append(info["qid"])
+            etat["etude"] = [s for s in etat["etude"] if s["wiki"] != info["wiki"]]
+            if entree["etat"] == "erreur":            # base trop lente… : nouvel essai au prochain relevé
+                etat["juges"].pop(h, None)
+            else:
+                etat["qids"].append(info["qid"])
             sonnees += 1
             print(f"  🔔 {info['nom']} ({entree['regle']} : {', '.join(m[0] for m in medias)}) → {entree['etat']}", flush=True)
     return sonnees
@@ -474,7 +506,7 @@ def gh(*a):
 
 
 def etat_vide():
-    return {"juges": {}, "journal": [], "ecartes": [], "bilan": {}, "qids": []}
+    return {"juges": {}, "journal": [], "ecartes": [], "etude": [], "bilan": {}, "qids": []}
 
 
 def charger_etat():
@@ -495,7 +527,7 @@ def menage(etat, maintenant):
     m = iso(maintenant)
     etat["juges"] = {h: j for h, j in etat["juges"].items() if j["jusqu"] > m}
     etat["journal"] = [s for s in etat["journal"] if s["quand"] > iso(maintenant - timedelta(days=30))]
-    etat["ecartes"] = etat["ecartes"][-60:]
+    etat["ecartes"], etat["etude"] = etat["ecartes"][-60:], etat["etude"][-100:]
     etat["qids"] = etat["qids"][-400:]
     etat["bilan"] = {j: c for j, c in etat["bilan"].items() if j >= iso(maintenant - timedelta(days=7))[:10]}
 
@@ -506,8 +538,9 @@ def fiche_publique(etat, maintenant, ko):
     for c in etat["bilan"].values():
         bilan.update(c)
     return {"maj": iso(maintenant), "actif": ACTIVE, "medias": len(COMPTES) + len(FLUX), "ko": [k.split(" : ")[0] for k in ko],
-            "regles": {"medias_min": MEDIAS_MIN, "vues_min": VUES_MIN, "par_jour": PAR_JOUR},
+            "regles": {"medias_min": MEDIAS_MIN, "vues_min": VUES_MIN, "vues_etude": VUES_ETUDE, "par_jour": PAR_JOUR},
             "sonneries": [{k: v for k, v in s.items() if k != "h"} for s in etat["journal"][-40:][::-1]],
+            "etude": etat["etude"][-40:][::-1],
             "ecartes": etat["ecartes"][-40:][::-1], "bilan7": dict(bilan)}
 
 
@@ -586,6 +619,9 @@ def simuler(heures, suivre=None):
     for s in etat["journal"]:
         print(f"  {h(s['quand'])} · {s['nom']} · {s['regle']} · {s['vues']} vues/jour · {s['langues']} langues")
         print("      " + ", ".join(f"{m} {h(q)[-5:]}{' (alerte)' if a else ''}" for m, q, a in s["medias"]))
+    print(f"\nÀ L'ÉTUDE, PAS AJOUTÉS ({len(etat['etude'])})")
+    for s in etat["etude"]:
+        print(f"  {h(s['quand'])} · {s['nom']} · {s['regle']} · {s['vues']} vues/jour · {'+'.join(s['motifs'])} · " + ", ".join(m[0] for m in s["medias"]))
     peu = sorted(etat["ecartes"], key=lambda e: -e["vues"])
     print(f"\nÉCARTÉS, PEU CONNUS EN FRANCE ({len(peu)}) : " + " · ".join(f"{e['nom']} ({e['vues']})" for e in peu[:80]))
     bilan = Counter()
