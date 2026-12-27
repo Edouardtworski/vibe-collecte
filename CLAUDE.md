@@ -1158,6 +1158,19 @@ Documents de référence (Claude Docs, compte d'Eddy) :
   onglet RSS = `FLUX` de `scripts/rss.py` (nom, domaine, « via Google » pour `gn:`) ; onglet GDELT = sites français des 7 derniers
   fichiers `titres-*.tsv.gz` (release `donnees`) après `sources.exclu` / `sources.etranger`, classés par nombre d'articles ;
   rang = `rang()` de `revue.py`. À regénérer (même adresse) après un ajout ou un retrait de média, et de temps en temps pour GDELT.
+- **Plan Instagram** (27/12, demande d'Eddy : « bcp plus de vues et d'abonnés, que les gens puissent voir le jeu et s'inscrire ») : https://claude.ai/artifact/6jXLYqbVy62STHixgg7iRp —
+  **proposé, 6 décisions d'Eddy en attente, rien n'est changé dans le jeu ni dans les tâches programmées**. Relevé du 27/12 (statistiques du compte lues dans le
+  navigateur intégré, `etude-acquisition.yml` pour le jeu) : 12 abonnés, 19 publications, 2 792 vues sur 30 jours dont ~2 100 sur les deux publications du 13/12
+  (« Le top du jour » et « SHANA MENDES +2 464 % », le week-end de son élection à Miss France, son compte identifié) ; les 16 autres : 17 à 106 vues (scènes de vie
+  faites avec l'IA : 18 à 52 ; même visuel « à froid » : François Bayrou sur 7 jours 20, Clint Eastwood après coup 17) ; Reels = 7 % des vues ; 114 visites du profil
+  (65 le 24/12), 3 appuis sur le lien, aucune arrivée Instagram comptée par le jeu depuis le 14/12, aucune inscription ; compte non limité (« Statut de profil ») ;
+  les scènes faites avec l'IA sont publiées sans l'étiquette « Contenu IA », obligatoire depuis le 2/12/2026 pour un contenu IA réaliste (sans elle : plus de
+  recommandation aux non-abonnés ; un compte qui répète peut perdre toutes ses recommandations). Plan : « le mot du soir » chaque soir vers 19 h, « l'alerte » le jour
+  où un nom nouveau fait l'actualité (compte identifié), le vrai écran du jeu à la fin de chaque publication, rétro 2026 du 29 au 31/12 puis « saison 1 » le 1/1,
+  profil refait (bio, nom, stories à la une, épinglées), collaborations, point chiffres chaque dimanche ; objectifs au 31/1 : 25 000 vues, 200 abonnés, 100 appuis
+  sur le lien, 15 inscriptions. Décisions posées : 1 ligne du compte, 2 la tâche du matin devient le kit « mot du soir » de 18 h 45, 3 le crieur (dessiné / réaliste
+  avec étiquette / arrêté), 4 rétro 2026 (calcul depuis la release `archive`, sans toucher la base), 5 TikTok et YouTube Shorts, 6 budget publicitaire.
+  Le lien du jeu sur Instagram garde `?src=insta` partout (bio, stories) : Admin › Visites ne compte « Instagram » que sur ce mot exact.
 - Versions pro (3/12, pistes, rien de construit) : fiche « STRILLO pour les rédactions » https://claude.ai/artifact/L3bAUqT9hn1Lj6bVcTaEzJ
   (test gratuit 2 mois avec une rédaction pilote, ex. Le Progrès) ; fiche « Ligue entreprise » https://claude.ai/artifact/MLpcewGzY84vYCcwUHt81B
   (ligue privée payante pour les salariés, après les ligues entre amis ; prix indicatifs 290 € / 690 € par mois).
