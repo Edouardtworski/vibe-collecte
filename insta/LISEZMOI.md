@@ -19,8 +19,14 @@
   `etude-joueurs-semaine.yml` pour le top des joueurs), prépare une réponse en brouillon et prévient Eddy (« ok » = envoi).
 - 20/12, décision d'Eddy : les trois tâches envoient DIRECTEMENT à Alice (toujours sur son Gmail, jamais sur son adresse pro, où un
   envoi du 20/12 n'est pas arrivé) et préviennent Eddy après ; elles n'écrivent à personne d'autre.
-- Tâche « STRILLO · Commentaires Instagram » (9 h 37, 12 h 37, 17 h 37, 19 h 37, 21 h 37 : 2 commentaires par passage), PC
-  d'Eddy : mots en hausse de `cotes.json` (sans drame ni justice), posts de moins de 12 h des médias sur Instagram
-  (navigateur intégré de l'appli Claude, compte @strillo_fr), commentaire au ton humain proposé à Eddy, publié seulement après son
-  « ok » ; 10 par jour au plus, jamais deux fois le même média dans la journée, arrêt au moindre avertissement d'Instagram.
+- Tâche « STRILLO · Commentaires Instagram » (9 h 37, 12 h 37, 17 h 37, 19 h 37, 21 h 37), PC d'Eddy. Réglage au 27/12 (lu dans la
+  tâche, modifiée du 21 au 24/12) : 3 commentaires par passage, **15 par jour au plus** (décision d'Eddy du 22/12 ; 10 avant) ;
+  mots en hausse sur 24 h ou sur 6 h, ou très cités, de `cotes.json` (sans drame ni justice ; hommage sobre possible après le décès
+  naturel d'une personnalité, sans jamais citer le jeu) ; posts de moins d'1 h d'abord, jamais plus de 18 h, sous des comptes
+  OFFICIELS vérifiés seulement (médias français pour au moins la moitié ; clubs, fédérations, événements, cinéma, jeux vidéo,
+  marques ; jamais de compte personnel, politique ou de fans) ; navigateur intégré de l'appli Claude, compte @strillo_fr ; ton
+  humain, nom du jeu dans 2 commentaires sur 3 sous un média et 1 sur 2 ailleurs ; au début de chaque passage, réponses aux
+  personnes qui ont répondu à nos commentaires (5 par jour au plus, 2 par personne et par fil) ; tout est proposé à Eddy et publié
+  seulement après son « ok » ; jamais deux fois le même compte dans la journée, arrêt au moindre avertissement d'Instagram.
   Test du 20/12 : sous les posts du Monde (Vance) et de France tv sport (Bleues championnes d'Europe de handball).
+  Bilan du 27/12 (79 commentaires en 7 jours) et suite proposée à Eddy : « Plan Instagram », `CLAUDE.md` § 9.

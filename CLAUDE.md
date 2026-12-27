@@ -1159,7 +1159,7 @@ Documents de référence (Claude Docs, compte d'Eddy) :
   fichiers `titres-*.tsv.gz` (release `donnees`) après `sources.exclu` / `sources.etranger`, classés par nombre d'articles ;
   rang = `rang()` de `revue.py`. À regénérer (même adresse) après un ajout ou un retrait de média, et de temps en temps pour GDELT.
 - **Plan Instagram** (27/12, demande d'Eddy : « bcp plus de vues et d'abonnés, que les gens puissent voir le jeu et s'inscrire ») : https://claude.ai/artifact/6jXLYqbVy62STHixgg7iRp —
-  **proposé, 6 décisions d'Eddy en attente, rien n'est changé dans le jeu ni dans les tâches programmées**. Relevé du 27/12 (statistiques du compte lues dans le
+  **proposé, 10 décisions d'Eddy en attente (6 le matin, 4 ajoutées à 10 h), rien n'est changé dans le jeu ni dans les tâches programmées**. Relevé du 27/12 (statistiques du compte lues dans le
   navigateur intégré, `etude-acquisition.yml` pour le jeu) : 12 abonnés, 19 publications, 2 792 vues sur 30 jours dont ~2 100 sur les deux publications du 13/12
   (« Le top du jour » et « SHANA MENDES +2 464 % », le week-end de son élection à Miss France, son compte identifié) ; les 16 autres : 17 à 106 vues (scènes de vie
   faites avec l'IA : 18 à 52 ; même visuel « à froid » : François Bayrou sur 7 jours 20, Clint Eastwood après coup 17) ; Reels = 7 % des vues ; 114 visites du profil
@@ -1171,6 +1171,20 @@ Documents de référence (Claude Docs, compte d'Eddy) :
   sur le lien, 15 inscriptions. Décisions posées : 1 ligne du compte, 2 la tâche du matin devient le kit « mot du soir » de 18 h 45, 3 le crieur (dessiné / réaliste
   avec étiquette / arrêté), 4 rétro 2026 (calcul depuis la release `archive`, sans toucher la base), 5 TikTok et YouTube Shorts, 6 budget publicitaire.
   Le lien du jeu sur Instagram garde `?src=insta` partout (bio, stories) : Admin › Visites ne compte « Instagram » que sur ce mot exact.
+  **Complété le 27/12 à 10 h** (remarque d'Eddy : « le plan ne va pas assez loin, il faut plus de vie, répondre à plus d'articles mais surtout peut-être également
+  à des commentaires pour avoir des interactions » ; il répondra plus tard aux décisions). Relevé des commentaires (Votre activité › Commentaires, notifications,
+  statistiques sur 7 jours, lecture seule) : 79 commentaires de la routine du 20 au 27/12 (11 à 12 par jour) ; 68 visites du profil sur 7 jours (46 sur les 23 jours
+  d'avant, alors que les publications de la semaine n'ont fait que 390 vues) ; 28 mentions J'aime sur 16 commentaires en 5 jours ; 3 réponses de 2 lecteurs ; aucun
+  abonné, aucun appui sur le lien ; 45 commentaires sur 79 citent STRILLO, presque toujours par la même fin de phrase (« … grimpe sur STRILLO depuis hier »), et
+  reçoivent 3 fois moins de mentions J'aime par commentaire (8 pour 43, contre 20 pour 32) ; commentaires partis le plus souvent 2 à 3 h après le post. Ajouts au
+  document : « Ce que les commentaires ont rapporté » ; « Une journée du compte » (story « Le duel du jour » à 7 h 45 = sondage entre deux mots, publication à 19 h,
+  story du résultat à 19 h 15 avec le lien, stories les soirs d'événement, story à questions le dimanche) ; « La conversation » (réactions de lecteur, nom du jeu dans
+  1 commentaire sur 4 au plus, 2 réponses à des commentaires de lecteurs par passage, posts de moins de 30 min ou comptes moyens, réponse dans l'heure sous nos
+  publications ; étape 1 = 25 par jour pendant une semaine ; étape 2 = 35 par jour en 7 passages, 7 h 37 et 14 h 37 en plus ; plafond 40 ; arrêt au premier
+  avertissement d'Instagram). Décisions ajoutées : 7 répondre aux lecteurs, 8 volume, 9 nom du jeu dans les commentaires, 10 stories (deux par jour).
+  **La tâche des commentaires n'est pas modifiée** ; son réglage réel est décrit dans `insta/LISEZMOI.md` (corrigé le 27/12 : 15 par jour depuis le 22/12, et non 10).
+  Vu le même jour dans la liste des tâches : « Vidéos Insta du jour » et « Top, flop et plus chers de la semaine » sont **en pause depuis le 27/12 à 9 h 28** (pas
+  par cette conversation) : à confirmer avec Eddy avant de compter sur elles.
 - Versions pro (3/12, pistes, rien de construit) : fiche « STRILLO pour les rédactions » https://claude.ai/artifact/L3bAUqT9hn1Lj6bVcTaEzJ
   (test gratuit 2 mois avec une rédaction pilote, ex. Le Progrès) ; fiche « Ligue entreprise » https://claude.ai/artifact/MLpcewGzY84vYCcwUHt81B
   (ligue privée payante pour les salariés, après les ligues entre amis ; prix indicatifs 290 € / 690 € par mois).
