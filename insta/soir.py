@@ -26,7 +26,7 @@ LEGERS = ("sport", "culture", "tech", "entreprises")
 PARIS = datetime.now(ZoneInfo("Europe/Paris"))
 JOURS = "lundi mardi mercredi jeudi vendredi samedi dimanche".split(); MOIS = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
 DATE = f"{JOURS[PARIS.weekday()]} {PARIS.day}{'er' if PARIS.day == 1 else ''} {MOIS[PARIS.month - 1]}"
-CALENDRIER = re.compile(r"^(\d+ .*|NO[ËE]L|P[ÈE]RE NO[ËE]L|NOUVEL AN|HALLOWEEN|TOUSSAINT|P[ÂA]QUES|" + "|".join(JOURS + MOIS) + ")$", re.I)
+CALENDRIER = re.compile(r"^(\d+ .*|NO[ËE]L|P[ÈE]RE NO[ËE]L|NOUVEL AN|BOXING DAY|SAINT-SYLVESTRE|R[ÉE]VEILLON|HALLOWEEN|TOUSSAINT|P[ÂA]QUES|" + "|".join(JOURS + MOIS) + ")$", re.I)
 W = 1080
 nom = lambda t: t.lstrip("$")
 mil = lambda n: f"{round(n):,}".replace(",", " ")
@@ -37,12 +37,12 @@ plat = lambda s: unicodedata.normalize("NFD", s).encode("ascii", "ignore").decod
 def lire(url, corps=None, base=False):
     h = {"User-Agent": "strillo-insta", "Content-Type": "application/json"}
     if base: h["apikey"] = K; url = U + url
-    for essai in range(3):
+    for essai in range(6):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, json.dumps(corps).encode() if corps is not None else None, h), timeout=25) as r: return json.load(r)
         except Exception as e:
-            if essai == 2: raise
-            import time; time.sleep(4 + 6 * essai)
+            if essai == 5: raise
+            import time; time.sleep(5 + 10 * essai)   # le site répond parfois 503 une minute
 
 
 def journal(s):
@@ -83,13 +83,17 @@ def cotes():
     return L
 
 
+def meme(a, b):   # une même histoire (règle peMeme de la page)
+    return a["titre"] == b["titre"] or any(plat(x["mot"]) in plat(" ".join(y["articles"])) for x, y in ((a, b), (b, a)))
+
+
 def candidats(L, deja=(), n=6):
     X = [c for c in L if c["var24h"] >= .15 and (c.get("mentions24h") or 0) >= 6 and c["prix"] >= 250 and (c["g"] is None or c["g"] >= 2) and nom(c["titre"]) not in deja]
     X.sort(key=lambda c: (c.get("cat") not in LEGERS, -(c.get("mentions24h") or 0) * math.sqrt(min(c["var24h"], 6))))
     R = []
-    for c in X[:30]:
+    for c in X[:45]:
         b = bon(c)
-        if b and not any(b["titre"] == r["titre"] or plat(b["mot"]) in plat(r["titre"]) or plat(r["mot"]) in plat(b["titre"]) for r in R): R.append(b)
+        if b and not any(meme(b, r) for r in R) and sum(r["cat"] == b["cat"] for r in R) < 2: R.append(b)   # deux par rubrique au plus
         if len(R) >= n: break
     return R
 
@@ -234,7 +238,7 @@ def main():
         else:
             ok = {c["titre"]: c for c in L}; R = [b for b in (bon(ok[s["titre"]]) for s in revue("matin") if s["titre"] in ok and (ok[s["titre"]].get("cat") in LEGERS)) if b]
             R += [c for c in candidats(L) if c["mot"] not in [r["mot"] for r in R]]
-        A = R[0]; B = next((r for r in R[1:] if r["cat"] != A["cat"] and r["titre"] != A["titre"]), R[1])
+        A = R[0]; X = [r for r in R[1:] if not meme(r, A)]; B = next((r for r in X if r["cat"] != A["cat"]), X[0])
         story_duel(A, B, S + "/duel_story.png"); json.dump({"jour": cle, "a": A, "b": B, "autres": [[r["mot"], r["cat"], r["titre"]] for r in R if r not in (A, B)]}, open(S + "/duel.json", "w"), ensure_ascii=False, indent=1)
         print("RAPPORT-DEBUT"); print(open(S + "/duel.json").read()); print("RAPPORT-FIN"); return
     R = candidats(L, recents); d = choisir(L, mots[:1])[0] if mots else R[0]; autres = [r for r in R if r["mot"] != d["mot"]]

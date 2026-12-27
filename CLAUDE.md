@@ -1192,7 +1192,7 @@ Documents de référence (Claude Docs, compte d'Eddy) :
   sur quatre au plus ; 10 deux stories par jour (duel du matin, résultat du soir).
   **Kit quotidien** : `insta.yml` (à la main ou par les tâches programmées, `mode` = `duel` ou `soir`, `mot` pour imposer un mot) lance `insta/soir.py` (dessins
   dans `insta/dessin.py`, le crieur compris) et dépose images, vidéo et chiffres dans la release publique `insta`. Lecture seule avec la clé publique de la page ;
-  l'écran du jeu filmé à la fin est ouvert avec `?equipe=1` et sans aucun appel `noter…` : jamais compté comme visite. Détail : `insta/LISEZMOI.md`.
+  l'écran du jeu filmé à la fin est ouvert avec `?equipe=1` et sans aucun appel `noter…` : jamais compté comme visite. Deux mots par rubrique au plus parmi les propositions, jamais deux mots de la même histoire. Détail : `insta/LISEZMOI.md`.
   **Rétrospective** : `insta/retro_2026.py`, cours rejoués hors de la base (formule F6 sur les releases `archive` et `rss`, 1 475 noms). Douze mots : CAN, JO, OSCARS,
   LUNE, CANNES, COUPE DU MONDE, TOUR DE FRANCE, ÉCLIPSE, CÉLINE DION, NOBEL, GTA VI, MISS FRANCE ; envolées en deux jours (chiffres lus dans les courbes du jeu) :
   SHANA MENDES ×32, ROBERT PATTINSON ×31, TIM COOK ×31, OUTLOOK ×30, LÉON MARCHAND ×21 ; mot de l'année : ÉCLIPSE (sommet ~35 000, 13 août). Repéré au passage :
