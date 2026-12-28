@@ -1233,6 +1233,9 @@ Documents de référence (Claude Docs, compte d'Eddy) :
   regardées chaque heure de 8 h 37 à 22 h 37 (avant : 5 fois par jour) ; muette s'il n'y a rien, « ok » d'Eddy avant chaque réponse, comprise dans les 25 par jour.
   **Commentaires les plus aimés** (essai demandé par Eddy le 28/12 à 12 h 34) : sur les 3 réponses à de vraies personnes de chaque passage, 2 vont sous les commentaires qui ont le plus de
   réactions (post de moins de 6 h, de préférence moins d'une dizaine de réponses pour ne pas être noyé), 1 sous un commentaire tout frais. À comparer au bilan du 3/1.
+  **Contenu qui donne envie de s'abonner** (question d'Eddy le 28/12 à 12 h 36 ; **proposition, rien de décidé ni de publié**) : quatre rendez-vous en images — « Pourquoi tout le monde en parle » (le mot du jour
+  avec son explication), « Devine le mot », « Il y a 100 ans dans le journal » (texte redessiné, jamais l'image de Gallica), « On n'en parle plus » ; le jeu seulement sur la dernière image. Exemples du 28/12 :
+  `insta/rendez_vous.py` (dessin) et `insta/rendez_vous_exemples.json` (textes vérifiés et courbes : ISS, LA GRANDE VADROUILLE, Versailles gelé le 26/12/1926, ROBERT PATTINSON).
 - Versions pro (3/12, pistes, rien de construit) : fiche « STRILLO pour les rédactions » https://claude.ai/artifact/L3bAUqT9hn1Lj6bVcTaEzJ
   (test gratuit 2 mois avec une rédaction pilote, ex. Le Progrès) ; fiche « Ligue entreprise » https://claude.ai/artifact/MLpcewGzY84vYCcwUHt81B
   (ligue privée payante pour les salariés, après les ligues entre amis ; prix indicatifs 290 € / 690 € par mois).
