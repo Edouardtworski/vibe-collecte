@@ -1231,6 +1231,8 @@ Documents de référence (Claude Docs, compte d'Eddy) :
   1er janvier, tous à égalité. », 143 caractères sur 150 ; 3e ligne à changer après le 1/1). **Réponses plus rapides** (demande d'Eddy : « je veux qu'on réponde plus vite aux gens qui commentent
   nos commentaires ») : tâche « STRILLO · Réponses rapides Instagram », PC d'Eddy, à la minute 37 de 8, 10, 11, 13, 14, 15, 16, 18, 20 et 22 h ; avec la tâche des commentaires, les réponses reçues sont
   regardées chaque heure de 8 h 37 à 22 h 37 (avant : 5 fois par jour) ; muette s'il n'y a rien, « ok » d'Eddy avant chaque réponse, comprise dans les 25 par jour.
+  **Commentaires les plus aimés** (essai demandé par Eddy le 28/12 à 12 h 34) : sur les 3 réponses à de vraies personnes de chaque passage, 2 vont sous les commentaires qui ont le plus de
+  réactions (post de moins de 6 h, de préférence moins d'une dizaine de réponses pour ne pas être noyé), 1 sous un commentaire tout frais. À comparer au bilan du 3/1.
 - Versions pro (3/12, pistes, rien de construit) : fiche « STRILLO pour les rédactions » https://claude.ai/artifact/L3bAUqT9hn1Lj6bVcTaEzJ
   (test gratuit 2 mois avec une rédaction pilote, ex. Le Progrès) ; fiche « Ligue entreprise » https://claude.ai/artifact/MLpcewGzY84vYCcwUHt81B
   (ligue privée payante pour les salariés, après les ligues entre amis ; prix indicatifs 290 € / 690 € par mois).
