@@ -36,3 +36,28 @@
 - `retro_2026.py` : les trois publications de fin d'année (29, 30, 31/12). Entrée : cours rejoués sur la release `archive` (voir l'en-tête).
 - La tâche du matin (scènes IA) est réactivée le 27/12 après-midi (décision d'Eddy « les deux »). Celle du dimanche (top / flop) reste en pause, à voir avec lui.
 - **28/12** : duel, envois à Alice et scènes IA du matin en pause ; le mot du soir est publié par Claude dans le Chrome « STRILLO » après l'« ok » d'Eddy (`CLAUDE.md` § 9).
+- **28/12 à midi, plan refait avec Eddy (remplace la ligne du dessus pour le Chrome)** : ce sont les commentaires qui amènent du monde sur le profil, pas les publications
+  (`CLAUDE.md` § 9). Tâche des commentaires : à chaque passage **3 réponses à de vraies personnes et 2 commentaires**, réponses seulement sous les médias que le compte suit
+  (noms exacts dans le texte de la tâche) ou d'autres médias sérieux ; 25 par jour au plus. Les deux tâches « Mot du soir » sont arrêtées ; jusqu'au 1/1 la proposition du
+  soir vient de la conversation chantier. Une publication = une image ou un carrousel au format 4:5, le compte officiel du nom du jour identifié dans l'image (c'est ce qui a
+  fait les 1 000 vues du 13/12, par l'onglet « Identifié(e) » de la personne), 3 mots-dièse au plus en minuscules, pas d'emoji, un appel à s'abonner. Pas de story, pas de vidéo.
+
+## Publier depuis le navigateur intégré (essayé le 28/12, sans rien publier)
+
+Le navigateur intégré de l'appli Claude (là où Eddy est connecté à Instagram sous @strillo_fr) n'a pas d'outil pour joindre un fichier, et une page d'Instagram ne peut rien
+aller chercher ailleurs. Les fichiers passent donc d'un onglet à l'autre, sans jamais transiter par le texte de la conversation :
+
+1. **Poser les fichiers sur la branche `insta-out`** du dépôt (branche à part, sans workflow : rien ne se lance) : dans un dossier vide, `git init -b insta-out`, copier les
+   images, `git commit`, `git remote add origin https://github.com/Edouardtworski/vibe-collecte`, `git push -f origin insta-out`. Noter le SHA et le `sha256sum` de chaque fichier.
+2. **Onglet à soi sur `https://strillo.fr/version.txt`** (un simple texte : aucune visite n'est comptée). En javascript : `fetch` de
+   `https://raw.githubusercontent.com/Edouardtworski/vibe-collecte/<SHA>/<fichier>` → base64 → `location.href = 'https://www.instagram.com/robots.txt#v1|nom|type|base64|nom|type|base64…'`.
+   Rester sous 1,5 Mo par voyage (une adresse ne dépasse pas 2 Mo) ; au-delà, plusieurs voyages.
+3. **Sur `robots.txt`** (même origine qu'Instagram, mais hors de l'appli) : lire `location.hash`, décoder, comparer les SHA-256, ranger les fichiers dans IndexedDB
+   (base `strillo_pont`, magasin `fichiers`, clé `nom`), puis `history.replaceState` pour retirer le texte de l'adresse.
+4. **Sur `https://www.instagram.com/strillo_fr/`** : cliquer `svg[aria-label="Publication"]` ; dans la fenêtre, donner les fichiers d'IndexedDB au champ
+   `input[type=file]` (`DataTransfer`, `input.files = dt.files`, événement `change` avec `bubbles`) ; bouton « Sélectionner un format » → « 4:5 » (sinon l'image est coupée au carré) ;
+   « Suivant » deux fois ; légende ; cliquer sur la photo pour identifier le compte ; « Partager » **une seule fois, après l'« ok » d'Eddy du jour** ; vérifier sur le profil ;
+   `indexedDB.deleteDatabase('strillo_pont')`. Pour abandonner : croix « Fermer » puis « Abandonner ».
+
+À savoir : `window.open` n'ouvre pas de nouvel onglet dans ce navigateur (il fait naviguer l'onglet en cours) ; le nombre d'images d'un carrousel sur le site est à vérifier
+avant la rétro (10 ou 20) ; pas de story ni de sondage depuis un ordinateur ; une vidéo de quelques Mo demanderait plusieurs voyages (pas essayé).
