@@ -1230,7 +1230,8 @@ Documents de référence (Claude Docs, compte d'Eddy) :
   **28/12, 12 h 30** : nouvelle bio validée par Eddy et mise en ligne (« Ne suivez plus l'actualité, jouez-la. / Jeu gratuit : on investit sur les mots qui font la une. / Saison 1 : départ le
   1er janvier, tous à égalité. », 143 caractères sur 150 ; 3e ligne à changer après le 1/1). **Réponses plus rapides** (demande d'Eddy : « je veux qu'on réponde plus vite aux gens qui commentent
   nos commentaires ») : tâche « STRILLO · Réponses rapides Instagram », PC d'Eddy, à la minute 37 de 8, 10, 11, 13, 14, 15, 16, 18, 20 et 22 h ; avec la tâche des commentaires, les réponses reçues sont
-  regardées chaque heure de 8 h 37 à 22 h 37 (avant : 5 fois par jour) ; muette s'il n'y a rien, « ok » d'Eddy avant chaque réponse, comprise dans les 25 par jour.
+  regardées chaque heure de 8 h 37 à 22 h 37 (avant : 5 fois par jour) ; muette s'il n'y a rien, « ok » d'Eddy avant chaque réponse, comprise dans les 25 par jour. **28/12, 19 h 42, choix « B » d'Eddy** : cette tâche passe chaque heure à la minute 22 (8 h 22 → 22 h 22) et répond seule aux
+  messages simples et aimables (6 par jour au plus, compte rendu après) ; « ok » pour le reste. Commentaires et réponses à des inconnus : toujours l'« ok ».
   **Commentaires les plus aimés** (essai demandé par Eddy le 28/12 à 12 h 34) : sur les 3 réponses à de vraies personnes de chaque passage, 2 vont sous les commentaires qui ont le plus de
   réactions (post de moins de 6 h, de préférence moins d'une dizaine de réponses pour ne pas être noyé), 1 sous un commentaire tout frais. À comparer au bilan du 3/1.
   **Trois rendez-vous en images** (question d'Eddy le 28/12 à 12 h 36, « ok pour 1, 2, 3 » à 12 h 52 après exemples ; à partir du 2/1, à la place de l'image simple « mot du jour ») : 1 « Pourquoi tout le monde

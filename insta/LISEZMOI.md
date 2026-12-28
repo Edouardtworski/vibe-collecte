@@ -43,6 +43,9 @@
   fait les 1 000 vues du 13/12, par l'onglet « Identifié(e) » de la personne), 3 mots-dièse au plus en minuscules, pas d'emoji, un appel à s'abonner. Pas de story, pas de vidéo.
 - **Tâche « STRILLO · Réponses rapides Instagram »** (28/12, demande d'Eddy), PC d'Eddy, 8, 10, 11, 13, 14, 15, 16, 18, 20 et 22 h 37 : seulement les réponses à ceux qui nous écrivent ;
   aux autres heures, la tâche des commentaires s'en charge. Rien à répondre = aucun message. « ok » d'Eddy avant de publier ; comprise dans les 25 par jour.
+  **Depuis le 28/12 au soir (choix « B » d'Eddy)** : chaque heure à la minute 22, de 8 h 22 à 22 h 22 ; répond SEULE aux messages simples et aimables (sujet léger, première réponse à la personne,
+  6 par jour au plus, compte rendu à Eddy après) ; « ok » d'Eddy pour le reste (question ou critique sur le jeu, ironie, désaccord, média ou marque, au moindre doute). À 9, 12, 17, 19 et 21 h, ce
+  reste est laissé à la tâche des commentaires, qui passe un quart d'heure après et garde l'« ok » pour tout.
 - **Trois rendez-vous (28/12, choix d'Eddy, à partir du 2/1)** : `python3 insta/rendez_vous.py contenu.json dossier` dessine les carrousels ; clés du json : `pourquoi` (4 images ; lundi, mardi, mercredi,
   vendredi, dimanche), `devine` (3 images ; samedi), `siecle` (3 images ; jeudi, textes dans `etudes/une100-textes.json.gz` et `scripts/une100_relu.json`). Modèle : `rendez_vous_exemples.json`. Vérifier chaque
   fait et reprendre la courbe le jour même. Regarder toutes les images avant de les proposer : un texte trop long passe sous le bas de page. La clé `oubli` (« On n'en parle plus ») n'est pas utilisée.
