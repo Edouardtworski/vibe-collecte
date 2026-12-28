@@ -43,6 +43,9 @@
   fait les 1 000 vues du 13/12, par l'onglet « Identifié(e) » de la personne), 3 mots-dièse au plus en minuscules, pas d'emoji, un appel à s'abonner. Pas de story, pas de vidéo.
 - **Tâche « STRILLO · Réponses rapides Instagram »** (28/12, demande d'Eddy), PC d'Eddy, 8, 10, 11, 13, 14, 15, 16, 18, 20 et 22 h 37 : seulement les réponses à ceux qui nous écrivent ;
   aux autres heures, la tâche des commentaires s'en charge. Rien à répondre = aucun message. « ok » d'Eddy avant de publier ; comprise dans les 25 par jour.
+- **Trois rendez-vous (28/12, choix d'Eddy, à partir du 2/1)** : `python3 insta/rendez_vous.py contenu.json dossier` dessine les carrousels ; clés du json : `pourquoi` (4 images ; lundi, mardi, mercredi,
+  vendredi, dimanche), `devine` (3 images ; samedi), `siecle` (3 images ; jeudi, textes dans `etudes/une100-textes.json.gz` et `scripts/une100_relu.json`). Modèle : `rendez_vous_exemples.json`. Vérifier chaque
+  fait et reprendre la courbe le jour même. Regarder toutes les images avant de les proposer : un texte trop long passe sous le bas de page. La clé `oubli` (« On n'en parle plus ») n'est pas utilisée.
 
 ## Publier depuis le navigateur intégré (essayé le 28/12, sans rien publier)
 
