@@ -1226,7 +1226,11 @@ Documents de référence (Claude Docs, compte d'Eddy) :
   **Publier depuis le navigateur intégré, sans Chrome** (essayé le 28/12 avec deux vrais visuels de la rétro, en carrousel, jusqu'au dernier écran avant « Partager », puis
   abandonné : rien n'est publié) : les images sont posées sur la branche `insta-out` du dépôt (branche à part, sans workflow, écrasée à chaque envoi), puis passées à Instagram
   d'un onglet à l'autre ; marche à suivre dans `insta/LISEZMOI.md`. Le Chrome « STRILLO » n'est donc plus nécessaire pour publier une image.
-  Objectif de fin janvier inchangé : 100 appuis sur le lien, 15 inscriptions venues d'Instagram ; premier bilan le 3/1. Reste à valider par Eddy : la bio ; ÉCLIPSE et JO à ajouter ou non au jeu.
+  Objectif de fin janvier inchangé : 100 appuis sur le lien, 15 inscriptions venues d'Instagram ; premier bilan le 3/1. Reste à valider par Eddy : ÉCLIPSE et JO à ajouter ou non au jeu.
+  **28/12, 12 h 30** : nouvelle bio validée par Eddy et mise en ligne (« Ne suivez plus l'actualité, jouez-la. / Jeu gratuit : on investit sur les mots qui font la une. / Saison 1 : départ le
+  1er janvier, tous à égalité. », 143 caractères sur 150 ; 3e ligne à changer après le 1/1). **Réponses plus rapides** (demande d'Eddy : « je veux qu'on réponde plus vite aux gens qui commentent
+  nos commentaires ») : tâche « STRILLO · Réponses rapides Instagram », PC d'Eddy, à la minute 37 de 8, 10, 11, 13, 14, 15, 16, 18, 20 et 22 h ; avec la tâche des commentaires, les réponses reçues sont
+  regardées chaque heure de 8 h 37 à 22 h 37 (avant : 5 fois par jour) ; muette s'il n'y a rien, « ok » d'Eddy avant chaque réponse, comprise dans les 25 par jour.
 - Versions pro (3/12, pistes, rien de construit) : fiche « STRILLO pour les rédactions » https://claude.ai/artifact/L3bAUqT9hn1Lj6bVcTaEzJ
   (test gratuit 2 mois avec une rédaction pilote, ex. Le Progrès) ; fiche « Ligue entreprise » https://claude.ai/artifact/MLpcewGzY84vYCcwUHt81B
   (ligue privée payante pour les salariés, après les ligues entre amis ; prix indicatifs 290 € / 690 € par mois).

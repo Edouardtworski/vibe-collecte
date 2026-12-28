@@ -41,6 +41,8 @@
   (noms exacts dans le texte de la tâche) ou d'autres médias sérieux ; 25 par jour au plus. Les deux tâches « Mot du soir » sont arrêtées ; jusqu'au 1/1 la proposition du
   soir vient de la conversation chantier. Une publication = une image ou un carrousel au format 4:5, le compte officiel du nom du jour identifié dans l'image (c'est ce qui a
   fait les 1 000 vues du 13/12, par l'onglet « Identifié(e) » de la personne), 3 mots-dièse au plus en minuscules, pas d'emoji, un appel à s'abonner. Pas de story, pas de vidéo.
+- **Tâche « STRILLO · Réponses rapides Instagram »** (28/12, demande d'Eddy), PC d'Eddy, 8, 10, 11, 13, 14, 15, 16, 18, 20 et 22 h 37 : seulement les réponses à ceux qui nous écrivent ;
+  aux autres heures, la tâche des commentaires s'en charge. Rien à répondre = aucun message. « ok » d'Eddy avant de publier ; comprise dans les 25 par jour.
 
 ## Publier depuis le navigateur intégré (essayé le 28/12, sans rien publier)
 
