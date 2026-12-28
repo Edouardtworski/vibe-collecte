@@ -1237,7 +1237,7 @@ Documents de référence (Claude Docs, compte d'Eddy) :
   en parle » (le mot du jour avec son explication, 4 images ; lundi, mardi, mercredi, vendredi, dimanche), 2 « Devine le mot » (courbe, trois indices, réponse ; samedi, donc le premier le 2/1), 3 « Il y a 100 ans
   dans le journal » (Le Petit Parisien, texte redessiné, jamais l'image de Gallica ; jeudi). Répartition des jours proposée par Claude. Le jeu seulement sur la dernière image. « On n'en parle plus » (4) écarté.
   Dessin : `insta/rendez_vous.py`, contenu en json (`insta/rendez_vous_exemples.json` : ISS, LA GRANDE VADROUILLE, Versailles gelé le 26/12/1926) ; chaque fait est vérifié dans la presse du jour même. Bilan vers
-  le 16/1 : enregistrements, partages, abonnés par rendez-vous. Le 28/12 au soir : l'ISS en version « Pourquoi tout le monde en parle » est proposée à Eddy, rien de publié sans son « ok ».
+  le 16/1 : enregistrements, partages, abonnés par rendez-vous. **Première publiée le 28/12 à 19 h 40**, avec l'« ok » d'Eddy, depuis le navigateur intégré : ISS, « Pourquoi tout le monde en parle » (4 images, @iss identifié, `instagram.com/p/DhgKvUbEfti/`, 21e publication).
 - Versions pro (3/12, pistes, rien de construit) : fiche « STRILLO pour les rédactions » https://claude.ai/artifact/L3bAUqT9hn1Lj6bVcTaEzJ
   (test gratuit 2 mois avec une rédaction pilote, ex. Le Progrès) ; fiche « Ligue entreprise » https://claude.ai/artifact/MLpcewGzY84vYCcwUHt81B
   (ligue privée payante pour les salariés, après les ligues entre amis ; prix indicatifs 290 € / 690 € par mois).

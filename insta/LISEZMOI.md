@@ -47,7 +47,7 @@
   vendredi, dimanche), `devine` (3 images ; samedi), `siecle` (3 images ; jeudi, textes dans `etudes/une100-textes.json.gz` et `scripts/une100_relu.json`). Modèle : `rendez_vous_exemples.json`. Vérifier chaque
   fait et reprendre la courbe le jour même. Regarder toutes les images avant de les proposer : un texte trop long passe sous le bas de page. La clé `oubli` (« On n'en parle plus ») n'est pas utilisée.
 
-## Publier depuis le navigateur intégré (essayé le 28/12, sans rien publier)
+## Publier depuis le navigateur intégré (première vraie publication le 28/12 à 19 h 40 : ISS, 4 images)
 
 Le navigateur intégré de l'appli Claude (là où Eddy est connecté à Instagram sous @strillo_fr) n'a pas d'outil pour joindre un fichier, et une page d'Instagram ne peut rien
 aller chercher ailleurs. Les fichiers passent donc d'un onglet à l'autre, sans jamais transiter par le texte de la conversation :
@@ -66,3 +66,8 @@ aller chercher ailleurs. Les fichiers passent donc d'un onglet à l'autre, sans 
 
 À savoir : `window.open` n'ouvre pas de nouvel onglet dans ce navigateur (il fait naviguer l'onglet en cours) ; le nombre d'images d'un carrousel sur le site est à vérifier
 avant la rétro (10 ou 20) ; pas de story ni de sondage depuis un ordinateur ; une vidéo de quelques Mo demanderait plusieurs voyages (pas essayé).
+
+**Première vraie publication (28/12, `instagram.com/p/DhgKvUbEfti/`, 4 images, @iss identifié)** : la marche à suivre a marché du premier coup. À retenir : identifier le compte **avant** d'écrire la
+légende (la liste des mots-dièse recouvre ensuite le bas de la fenêtre) ; la légende se colle d'un coup (événement `paste` avec un `DataTransfer` sur le champ `contenteditable`, les retours à la ligne sont
+gardés) ; juste après l'arrivée sur `robots.txt`, le premier appel javascript peut être refusé car l'onglet a changé de site : refaire le même appel une fois ; « mention IA » laissée coupée (images dessinées,
+pas réalistes) ; fin = « Votre publication a été partagée », puis compter les publications sur le profil.
