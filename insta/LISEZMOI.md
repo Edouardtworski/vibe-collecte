@@ -35,3 +35,4 @@
   - Le crieur est un personnage dessiné (`dessin.py`, fonction `crieur`) : pas d'étiquette « Contenu IA ». Elle reste obligatoire sur les scènes du matin.
 - `retro_2026.py` : les trois publications de fin d'année (29, 30, 31/12). Entrée : cours rejoués sur la release `archive` (voir l'en-tête).
 - La tâche du matin (scènes IA) est réactivée le 27/12 après-midi (décision d'Eddy « les deux »). Celle du dimanche (top / flop) reste en pause, à voir avec lui.
+- **28/12** : duel, envois à Alice et scènes IA du matin en pause ; le mot du soir est publié par Claude dans le Chrome « STRILLO » après l'« ok » d'Eddy (`CLAUDE.md` § 9).
