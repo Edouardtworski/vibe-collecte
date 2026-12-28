@@ -1193,7 +1193,8 @@ Documents de référence (Claude Docs, compte d'Eddy) :
   **Tâches programmées** : « STRILLO · Duel du matin » (7 h 19) et « STRILLO · Mot du soir » (18 h 34), créées le 27/12, premier envoi à Alice le 28/12.
   **28/12 (décisions d'Eddy, remplacent ce qui précède sur Alice, les stories et les tâches)** : Alice a demandé le 27/12 une pause des visuels, elle réécrira ; on ne passe plus
   par elle pour le duel et le mot du soir ; **Claude fait tout, Eddy valide seulement ; ce que Claude ne peut pas faire, on ne le fait pas** (rien à la main, ni téléphone ni PC).
-  En pause : « Duel du matin » (l'autocollant Sondage n'existe que sur téléphone), l'ancien « Mot du soir » (mail à Alice), « Vidéos Insta du jour », « Top, flop ». Active :
+  En pause : « Duel du matin » (sondage en story impossible sur ordinateur ; Eddy doit choisir entre vote en commentaire et abandon), « Vidéos Insta du jour », « Top, flop ».
+  L'ancien « Mot du soir » (envoie les visuels à Eddy, ne publie pas) **reste actif** : Eddy a refusé sa pause le 28/12 ; ne garder qu'une tâche du soir quand la publication aura été testée. Active aussi :
   « STRILLO · Mot du soir (publication) », 18 h 34 : prépare, demande l'« ok », publie dans le **Chrome « STRILLO »** du PC (le navigateur intégré ne sait pas joindre un fichier ;
   Instagram n'y était pas connecté le 28/12 à 9 h : à faire une fois par Eddy). Le duel ISS / PSG du 28/12 n'a pas été publié : ne pas publier son résultat.
   **Kit quotidien** : `insta.yml` (à la main ou par les tâches programmées, `mode` = `duel` ou `soir`, `mot` pour imposer un mot) lance `insta/soir.py` (dessins
