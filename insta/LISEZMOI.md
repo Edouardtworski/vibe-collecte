@@ -74,3 +74,9 @@ avant la rétro (10 ou 20) ; pas de story ni de sondage depuis un ordinateur ; u
 légende (la liste des mots-dièse recouvre ensuite le bas de la fenêtre) ; la légende se colle d'un coup (événement `paste` avec un `DataTransfer` sur le champ `contenteditable`, les retours à la ligne sont
 gardés) ; juste après l'arrivée sur `robots.txt`, le premier appel javascript peut être refusé car l'onglet a changé de site : refaire le même appel une fois ; « mention IA » laissée coupée (images dessinées,
 pas réalistes) ; fin = « Votre publication a été partagée », puis compter les publications sur le profil.
+
+## Vidéo « Pourquoi tout le monde en parle » (essai du 29/12/2026, demande d'Eddy)
+`python3 insta/film.py insta/film_iss.json dossier` : 1080 × 1920, 29 s, en 20 s de calcul ; deux fichiers, `iss_sans_son.mp4` et
+`iss_avec_son.mp4` (musique et bruitages fabriqués par le script, donc libres de droits). Ajouter `0,5,12` à la fin : seulement des images
+de contrôle à ces secondes. Le dessin sous chaque date (`panne`) et la première scène (`station`) sont propres à l'ISS : à redessiner pour
+chaque sujet. Rien n'est publié ; la publication d'une vidéo depuis le navigateur intégré n'a pas encore été essayée.
