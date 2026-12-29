@@ -80,3 +80,7 @@ pas réalistes) ; fin = « Votre publication a été partagée », puis compter 
 `iss_avec_son.mp4` (musique et bruitages fabriqués par le script, donc libres de droits). Ajouter `0,5,12` à la fin : seulement des images
 de contrôle à ces secondes. Le dessin sous chaque date (`panne`) et la première scène (`station`) sont propres à l'ISS : à redessiner pour
 chaque sujet. Rien n'est publié ; la publication d'une vidéo depuis le navigateur intégré n'a pas encore été essayée.
+**Avec une voix** (29/12) : `python3 insta/film.py contenu.json dossier calage.json` ; calage = `{"fichier": enregistrement, "T": débuts des 6 scènes
+puis fin, "F": débuts des 4 faits, "morceaux": [[début, fin, instant dans la vidéo], …]}` ; la musique baisse sous la voix. **Les enregistrements
+d'Eddy et toute copie de sa voix ne vont jamais dans ce dépôt ni dans une release (publics)** : ils restent dans l'espace de travail de Claude.
+Choix d'Eddy : voix copiée (étiquette « Contenu IA » à cocher à la publication), relue par transcription et écoutée par lui avant son « ok ».

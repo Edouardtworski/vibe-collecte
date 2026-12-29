@@ -1,5 +1,5 @@
 """STRILLO · « Pourquoi tout le monde en parle » en vidéo verticale 1080 × 1920, 29 s (essai du 29/12/2026, rien n'est publié).
-Usage : python3 insta/film.py contenu.json dossier [arrets]. Deux fichiers : <mot>_sans_son.mp4 et <mot>_avec_son.mp4.
+Usage : python3 insta/film.py contenu.json dossier [arrets | calage_voix.json]. Deux fichiers : <mot>_sans_son.mp4 et <mot>_avec_son.mp4.
 Dessins inventés (aucune photo, aucun logo) ; musique et bruitages fabriqués ici, donc libres de droits.
 Zone utile : y de 230 à 1500 (Instagram pose ses boutons en dessous et à droite)."""
 import json, random, subprocess, sys, wave
@@ -9,8 +9,9 @@ from dessin import _forme, _rond, _membre
 W, H, FPS = 1080, 1920, 30
 D, S = json.load(open(sys.argv[1])), sys.argv[2]
 ROUGE = "#FF5A4F"
-T = [0, 3.6, 7.6, 18.6, 22.9, 26.4, 29.2]      # début de chaque scène, puis fin
-PAS = (T[3] - T[2]) / len(D["faits"])
+VOIX = json.load(open(sys.argv[3])) if len(sys.argv) > 3 and sys.argv[3].endswith(".json") else None   # calage sur une voix
+T = VOIX["T"] if VOIX else [0, 3.6, 7.6, 18.6, 22.9, 26.4, 29.2]      # début de chaque scène, puis fin
+NF = len(D["faits"]); F = [f - T[2] for f in VOIX["F"]] if VOIX else [i * (T[3] - T[2]) / NF for i in range(NF)]; F.append(T[3] - T[2])   # début de chaque fait
 doux = lambda x: (lambda q: q * q * (3 - 2 * q))(max(0., min(1., x)))
 def rebond(x): x = max(0., min(1., x)); return 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2
 random.seed(4); ETOILES = [(random.random() * W, random.random() * H, random.random() * 2.4 + .8, random.random() * 6) for _ in range(110)]
@@ -108,7 +109,7 @@ def scene(t, n, s, L):
         if q > 0: c = t.c; c.save(); c.translate(W - 64, 560); c.scale(q, q); t.texte(0, 0, D["fois"], TITRE, 210, NEON, anc="d"); c.restore(); t.texte(64, 1370, D["duree"], TEXTE, 50, gras=True, a=doux((s - 2) / .3), maxi=W - 128)
         t.texte(64, 1440, "Courbe du mot sur STRILLO, au 28 décembre", MONO, 28, GRIS)
     elif n == 2:
-        i = min(len(D["faits"]) - 1, int(s / PAS)); u = s - i * PAS; j, x = D["faits"][i]; t.texte(64, 330, "CE QUI S’EST PASSÉ", MONO, 40, NEON, gras=True)
+        i = max(k for k in range(NF) if s >= F[k]); u, PAS = s - F[i], F[i + 1] - F[i]; j, x = D["faits"][i]; t.texte(64, 330, "CE QUI S’EST PASSÉ", MONO, 40, NEON, gras=True)
         for k in range(len(D["faits"])):
             w = (W - 128 - 36) / 4; t.boite(64 + k * (w + 12), 366, w, 12, 6, "#4a4368"); p = 1 if k < i else u / PAS if k == i else 0
             if p > .04: t.boite(64 + k * (w + 12), 366, w * p, 12, 6, NEON)
@@ -160,12 +161,12 @@ def son(chemin):
     q = np.arange(int(2.0 * R)) / R; pose(T[1] + .25, np.sin(2 * np.pi * (180 * q + 130 * q ** 2)) * np.minimum(1, q * 3) * np.minimum(1, (2.0 - q) * 12), .06)
     for m in (69, 76, 81): pose(T[1] + 2.0, note(m, 1.4, 3), .13)
     for i in range(len(D["faits"])):
-        d = T[2] + i * PAS; pose(d, note(84, .25, 18), .10)
+        d = T[2] + F[i]; pose(d, note(84, .25, 18), .10)
         if i: pose(d - .12, souffle(.3), .05)
     q = np.arange(int(.9 * R)) / R; pose(T[2] + .5, np.sin(2 * np.pi * (240 * q - 105 * q ** 2)) * (1 - q / .9), .09)      # la pompe s'arrête
     for h in (1.3, 1.6): pose(T[2] + h, note(63, .22, 6, (1, 0, .5, 0, .3)), .12)
-    for h in range(5): pose(T[2] + PAS + .8 + h * .16, note(50, .09, 30, (1, .8, .7, .6)), .12)                                      # l'attache coincée
-    for h in range(7): pose(T[2] + 2 * PAS + 1.15 + h * .16, note(88 + h, .06, 55, (1, .6, .5)), .08)                              # la clé tourne
+    for h in range(5): pose(T[2] + F[1] + .8 + h * .16, note(50, .09, 30, (1, .8, .7, .6)), .12)                                      # l'attache coincée
+    for h in range(7): pose(T[2] + F[2] + 1.15 + h * .16, note(88 + h, .06, 55, (1, .6, .5)), .08)                              # la clé tourne
     for k in range(len(D["lire"])): pose(T[4] + .2 + k * .25, souffle(.3), .06); pose(T[4] + .5 + k * .25, note(76 + 5 * k, .5, 8), .08)
     for k, m in enumerate((69, 72, 76, 81)): pose(T[5] + .5 + k * .07, note(m, 1.8, 2.2), .11)
     o *= np.minimum(1, (T[-1] - x) / .7)[:, None]; o = np.tanh(o * 1.5); o *= .84 / np.abs(o).max()
@@ -174,11 +175,16 @@ def son(chemin):
 
 if __name__ == "__main__":
     fond = Toile(W, H).surf; nom = D["mot"].lower()
-    if len(sys.argv) > 3:
+    if len(sys.argv) > 3 and not VOIX:
         for a in sys.argv[3].split(","): image(float(a), fond).png(f"{S}/a_{float(a):05.2f}.png")
         sys.exit()
     n = int(T[-1] * FPS); muet, avec = f"{S}/{nom}_sans_son.mp4", f"{S}/{nom}_avec_son.mp4"
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-movflags", "+faststart", muet + ".tmp.mp4"], stdin=subprocess.PIPE)
     for i in range(n): ff.stdin.write(bytes(image(i / FPS, fond).surf.get_data()))
     ff.stdin.close(); assert ff.wait() == 0; os.replace(muet + ".tmp.mp4", muet); son(f"{S}/son.wav")
+    if VOIX:   # voix (hors du dépôt, jamais publiée seule) : morceaux [début, fin, instant dans la vidéo], musique baissée dessous
+        M = VOIX["morceaux"]; fc = "".join(f"[2:a]atrim={a}:{b},asetpts=PTS-STARTPTS,afade=t=in:d=0.03,areverse,afade=t=in:d=0.06,areverse,adelay={int(d * 1000)}:all=1[v{i}];" for i, (a, b, d) in enumerate(M))
+        fc += "".join(f"[v{i}]" for i in range(len(M))) + f"amix={len(M)}:normalize=0,highpass=f=75,afftdn=nr=8:nf=-60,equalizer=f=3200:t=q:w=1:g=2,acompressor=threshold=-24dB:ratio=3:attack=8:release=120:makeup=6dB,loudnorm=I=-15:TP=-2:LRA=6,aresample=44100,apad=whole_dur={T[-1]},asplit[va][vb];"
+        fc += "[1:a]volume=0.42[m];[m][va]sidechaincompress=threshold=0.03:ratio=5:attack=30:release=350[md];[vb]aformat=channel_layouts=stereo[vs];[md][vs]amix=2:normalize=0,alimiter=limit=0.89[o]"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", muet, "-i", f"{S}/son.wav", "-i", VOIX["fichier"], "-filter_complex", fc, "-map", "0:v", "-map", "[o]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", str(T[-1]), "-movflags", "+faststart", f"{S}/{nom}_voix.mp4"], check=True); sys.exit()
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", muet, "-i", f"{S}/son.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", avec], check=True)
