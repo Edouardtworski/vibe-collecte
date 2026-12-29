@@ -1,0 +1,96 @@
+{
+ "mot": "ISS",
+ "sujet": "station",
+ "accroche": [
+  "La Station",
+  "spatiale a",
+  "retrouvé",
+  "sa clim !"
+ ],
+ "v": [
+  100,
+  100,
+  100,
+  100,
+  100,
+  99,
+  99,
+  99,
+  100,
+  100,
+  100,
+  100,
+  100,
+  100,
+  132,
+  123,
+  119,
+  118,
+  114,
+  108,
+  152,
+  455,
+  576,
+  597,
+  611,
+  639,
+  669,
+  669,
+  656,
+  649,
+  624,
+  687,
+  751,
+  779,
+  761,
+  786,
+  767,
+  738,
+  812,
+  1035,
+  1142,
+  1161,
+  1170,
+  1131,
+  1150,
+  1137
+ ],
+ "fois": "×11",
+ "duree": "en une semaine, dans la presse",
+ "faits": [
+  [
+   "21 décembre",
+   "La pompe du froid s’arrête d’un coup."
+  ],
+  [
+   "24 décembre",
+   "Deux astronautes sortent réparer. Une attache reste coincée."
+  ],
+  [
+   "27 décembre",
+   "Une clé Allen la débloque. La pompe neuve est vissée."
+  ],
+  [
+   "29 décembre",
+   "Quatre tuyaux branchés. La pompe redémarre !"
+  ]
+ ],
+ "enjeu": [
+  "Pourquoi c’est",
+  "important"
+ ],
+ "enjeu2": "Pendant huit jours, un seul circuit de froid sur deux marchait.",
+ "enjeu3": "Depuis mardi soir, les deux tournent à nouveau.",
+ "lire": [
+  [
+   "Clubic",
+   "La pompe en panne de l’ISS a été remplacée grâce à une clé Allen…"
+  ],
+  [
+   "France 24",
+   "Les astronautes de l’ISS à nouveau dans l’espace pour réparer le système de refroidissement"
+  ]
+ ],
+ "src": "Sources : Nasa, AFP, CBS News, Clubic, France 24",
+ "repare": true
+}

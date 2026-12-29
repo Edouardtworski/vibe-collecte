@@ -46,7 +46,10 @@ def station(t, x, y, k, s):
     for q in (-130, 82): t.boite(q, 22, 48, 118, 5, CREME)
     t.boite(-52, -128, 104, 268, 46, "#efedf6"); t.boite(-150, -48, 300, 84, 40, "#dcd8ea"); t.boite(-34, -186, 68, 76, 26, "#c9c6d8")
     for q in (-78, -30, 18): _rond(t, 0, q, 15, 15, "#3a53c9")
-    b = .5 + .5 * math.sin(s * 9); t.coul(ROUGE, .35 * b); c.arc(150, 0, 50 + 22 * b, 0, 7); c.fill(); t.boite(124, -26, 52, 52, 12, ROUGE); t.texte(150, 17, "!", TITRE, 46, BLANC, anc="m"); c.restore()
+    b, ok = .5 + .5 * math.sin(s * 9), D.get("repare"); t.coul(NEON if ok else ROUGE, .35 * b); c.arc(150, 0, 50 + 22 * b, 0, 7); c.fill(); t.boite(124, -26, 52, 52, 12, NEON if ok else ROUGE)
+    if ok: _membre(t, [(136, 1), (146, 12), (165, -11)], 9, ENCRE)
+    else: t.texte(150, 17, "!", TITRE, 46, BLANC, anc="m")
+    c.restore()
 def astronaute(t, x, y, k, s, corde=None):
     c = t.c
     if corde: t.coul(CREME, .7); c.set_line_width(5); c.move_to(*corde); c.curve_to(corde[0] + 60, corde[1] + 130, x - 160, y - 40, x, y); c.stroke()
@@ -84,13 +87,13 @@ def panne(t, i, s):
     else:
         P = [(-1, -70), (-1, 70), (1, -70), (1, 70)]
         for j, (v, b) in enumerate(P):
-            g = 60 + 26 * math.sin(s * 3 + j * 1.5); _membre(t, [(x + v * 560, y + b * 1.5), (x + v * 380, y + b * 1.5), (x + v * (160 + g), y + b)], 40, CREME); _membre(t, [(x + v * (178 + g), y + b), (x + v * (156 + g), y + b)], 58, VIOLET); t.boite(x + v * 156 - 14, y + b - 25, 28, 50, 8, "#c9c6d8")
-        pompe(t, x, y, NEON, .4)
+            g = (86 * (1 - rebond((s - .25 - j * .3) / .3)) if s > .25 + j * .3 else 86) if D.get("repare") else 60 + 26 * math.sin(s * 3 + j * 1.5); _membre(t, [(x + v * 560, y + b * 1.5), (x + v * 380, y + b * 1.5), (x + v * (160 + g), y + b)], 40, CREME); _membre(t, [(x + v * (178 + g), y + b), (x + v * (156 + g), y + b)], 58, VIOLET); t.boite(x + v * 156 - 14, y + b - 25, 28, 50, 8, "#c9c6d8")
+        pompe(t, x, y, NEON, .4 + (5 * max(0, s - 1.5) ** 1.6 if D.get("repare") else 0))
 
 
 def circuits(t, s):
     c = t.c
-    for i, (n, ok) in enumerate((("A", True), ("B", False))):
+    for i, (n, ok) in enumerate((("A", True), ("B", bool(D.get("repare")) and s > 3.4))):
         x, y = 290 + i * 500, 1010; q = rebond((s - .25 - i * .2) / .4) if s > .25 + i * .2 else 0
         if q <= 0: continue
         c.save(); c.translate(x, y); c.scale(q, q); co = NEON if ok else "#5b5573"; t.coul(co, .28 if ok else .6); c.set_line_width(44); c.arc(0, 0, 150, 0, 7); c.stroke()
@@ -117,7 +120,7 @@ def scene(t, n, s, L):
         t.c.save(); t.c.translate((1 - rebond(u / .3)) * 120 if u < .3 else 0, 0); groupe(t, doux(u / .18) * (1 - doux((u - PAS + .14) / .14) if i < 3 else 1), corps); t.c.restore()
     elif n == 3:
         mots(t, D["enjeu"], 290, s, 116); t.bloc(64, 640, D["enjeu2"], TEXTE, 56, W - 128, 2, gras=True, a=doux((s - .4) / .3)); circuits(t, s)
-        q = doux((s - 1.7) / .3); t.bloc(64, 1390 + 30 * (1 - q), D["enjeu3"], TEXTE, 56, W - 128, 2, gras=True, coul=NEON, a=q)
+        q = doux((s - (3.4 if D.get("repare") else 1.7)) / .3); t.bloc(64, 1390 + 30 * (1 - q), D["enjeu3"], TEXTE, 56, W - 128, 2, gras=True, coul=NEON, a=q)
     elif n == 4:
         mots(t, ["À lire"], 290, s, 150); y = 560
         for k, (j, x) in enumerate(D["lire"]):
