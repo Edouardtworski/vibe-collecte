@@ -22,7 +22,7 @@ def png(t, n): t.png(f"{S}/{n}.png")
 
 
 def pourquoi(d):
-    r, n = "POURQUOI TOUT LE MONDE EN PARLE", 5 if d.get("lire") else 4  # « lire » : [[journal, titre exact, 15 mots au plus]], un par journal
+    r, n = "POURQUOI TOUT LE MONDE EN PARLE", (5 if d.get("lire") else 4) + bool(d.get("jeu"))  # « jeu » : dernière image des sujets graves ; « lire » : [[journal, titre exact, 15 mots au plus]], un par journal
     t = page(r, 1, n); y = titre(t, 240, d["mot"], 300); y = t.bloc(64, y + 90, d["accroche"], TEXTE, 54, W - 128, 3, gras=True)
     t.courbe(d["v"], 64, 850, 590, 300, ep=10); t.texte(W - 64, 1010, d["fois"], TITRE, 150, NEON, anc="d"); t.texte(W - 64, 1070, d["duree"], TEXTE, 36, anc="d")
     source(t, d["note"]); suite(t); png(t, "1_pourquoi_1")
@@ -36,16 +36,29 @@ def pourquoi(d):
     source(t, d["src"]); suite(t); png(t, "1_pourquoi_3")
     t = page(r, 4, n); y = titre(t, 250, ["Et maintenant ?"], 110) + 100; t.bloc(64, y, d["suite"], TEXTE, 50, W - 128, 7, 1.28, gras=True)
     def fin(t):
-        if d.get("sobre"):  # sujet grave : aucune invitation à jouer
+        if d.get("jeu"): suite(t, "Sur STRILLO →")
+        elif d.get("sobre"):  # sujet grave : aucune invitation à jouer
             t.texte(64, H - 120, "Comprendre l’actu, chaque jour.", TITRE, 46, NEON, maxi=W - 128)
         else: jeu(t, 1060)
-    if not d.get("lire"): fin(t); png(t, "1_pourquoi_4"); return
+    if not d.get("lire"): fin(t); png(t, "1_pourquoi_4"); courbe_jeu(d, n); return
     suite(t, "À lire →"); png(t, "1_pourquoi_4")
     t = page(r, 5, n); y = titre(t, 240, ["À lire"], 110) + 70
     for j, x in d["lire"]:
         L = t.couper(f"« {x} »", TEXTE, 40, W - 210, True); h = 96 + len(L) * 50; t.boite(64, y, W - 128, h, 30, CREME)
         t.texte(104, y + 56, j, TITRE, 32, VIOLET); t.bloc(104, y + 108, f"« {x} »", TEXTE, 40, W - 210, 4, 1.25, coul=ENCRE, gras=True); y += h + 26
-    fin(t); png(t, "1_pourquoi_5")
+    fin(t); png(t, "1_pourquoi_5"); courbe_jeu(d, n)
+
+
+def courbe_jeu(d, n):
+    """Dernière image des sujets graves (choix d'Eddy, 29/12) : la courbe du mot, jamais d'invitation à investir dessus.
+    d["jeu"] = {"i": rang du point repère dans v, "avant": "5 400", "quand": "avant les frappes", "apres": "28 300"}."""
+    j = d.get("jeu")
+    if not j: return
+    v, x0, w = d["v"], 64, W - 170; t = page(f"{' '.join(d['mot'])} SUR STRILLO", n, n); titre(t, 265, ["Quand la presse", "s’emballe, ça se voit."], 96)
+    t.courbe(v, x0, 600, w, 300, ep=11); x = x0 + j["i"] / (len(v) - 1) * w; t.point(x, 900 - 300 * (v[j["i"]] - min(v)) / (max(v) - min(v)), 10, VIOLET)
+    t.texte(x - 30, 780, j["avant"], TITRE, 50, anc="d"); t.texte(x - 30, 820, j["quand"], MONO, 28, anc="d"); t.texte(W - 190, 650, j["apres"], TITRE, 64, NEON, anc="d")
+    t.bloc(64, 1000, "Sur STRILLO, chaque mot de l’actu a sa courbe : elle suit la place qu’il prend dans la presse.", TEXTE, 36, W - 128, 2, 1.3, gras=True)
+    t.boite(64, 1110, W - 128, 170, 36, CREME); t.texte(104, 1182, "Suis les mots de l’actu", TITRE, 42, ENCRE); t.texte(104, 1240, "strillo.fr · gratuit · lien dans la bio", TEXTE, 34, ENCRE, gras=True); png(t, f"1_pourquoi_{n}")
 
 
 def devine(d):
