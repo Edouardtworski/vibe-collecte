@@ -84,3 +84,8 @@ chaque sujet. Rien n'est publié ; la publication d'une vidéo depuis le navigat
 puis fin, "F": débuts des 4 faits, "morceaux": [[début, fin, instant dans la vidéo], …]}` ; la musique baisse sous la voix. **Les enregistrements
 d'Eddy et toute copie de sa voix ne vont jamais dans ce dépôt ni dans une release (publics)** : ils restent dans l'espace de travail de Claude.
 Choix d'Eddy : voix copiée (étiquette « Contenu IA » à cocher à la publication), relue par transcription et écoutée par lui avant son « ok ».
+**Voix copiée, logiciel retenu (29/12, 20 h 35)** : Chatterbox Multilingual V3 (licence MIT, français), installé dans l'espace de travail
+(`/home/claude/kit/voix` : `cb.py`, `serie.py`, `monter3.py` ; modèles repris de huggingface.co, autorisé par Eddy dans ses réglages). Le ton
+vient des 10 premières secondes de l'extrait de référence (Eddy y parle avec l'énergie voulue). ~40 s de calcul par phrase, trois prises par
+phrase, la meilleure choisie par retranscription et ressemblance ; phrases courtes plus fragiles : les reformuler. Mots difficiles écrits comme
+ils se disent (« clé Allène », nombres en lettres).
