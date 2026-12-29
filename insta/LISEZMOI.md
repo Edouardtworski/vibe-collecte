@@ -89,3 +89,6 @@ Choix d'Eddy : voix copiée (étiquette « Contenu IA » à cocher à la publica
 vient des 10 premières secondes de l'extrait de référence (Eddy y parle avec l'énergie voulue). ~40 s de calcul par phrase, trois prises par
 phrase, la meilleure choisie par retranscription et ressemblance ; phrases courtes plus fragiles : les reformuler. Mots difficiles écrits comme
 ils se disent (« clé Allène », nombres en lettres).
+**Prononciation** (remarque d'Eddy, 20 h 38 : « vingt et un » se dit « vinte et un ») : `insta/prononciation.json`, à appliquer aux textes avant
+la voix (20 seul et 80 à 99 : ne pas toucher, le t ne s'y entend pas) et à compléter à chaque remarque. La retranscription ne voit pas ces fautes : comparer
+aussi à un vrai enregistrement d'Eddy quand il existe (`compare.py`).
