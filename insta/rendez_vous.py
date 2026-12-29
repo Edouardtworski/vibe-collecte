@@ -22,7 +22,7 @@ def png(t, n): t.png(f"{S}/{n}.png")
 
 
 def pourquoi(d):
-    r, n = "POURQUOI TOUT LE MONDE EN PARLE", 4
+    r, n = "POURQUOI TOUT LE MONDE EN PARLE", 5 if d.get("lire") else 4  # « lire » : [[journal, titre exact, 15 mots au plus]], un par journal
     t = page(r, 1, n); y = titre(t, 240, d["mot"], 300); y = t.bloc(64, y + 90, d["accroche"], TEXTE, 54, W - 128, 3, gras=True)
     t.courbe(d["v"], 64, 850, 590, 300, ep=10); t.texte(W - 64, 1010, d["fois"], TITRE, 150, NEON, anc="d"); t.texte(W - 64, 1070, d["duree"], TEXTE, 36, anc="d")
     source(t, d["note"]); suite(t); png(t, "1_pourquoi_1")
@@ -35,7 +35,17 @@ def pourquoi(d):
         t.texte(64, y + 50, a, TITRE, 84, NEON, maxi=W - 128); y = t.bloc(64, y + 112, x, TEXTE, 40, W - 128, 4, 1.25, gras=True) + 34
     source(t, d["src"]); suite(t); png(t, "1_pourquoi_3")
     t = page(r, 4, n); y = titre(t, 250, ["Et maintenant ?"], 110) + 100; t.bloc(64, y, d["suite"], TEXTE, 50, W - 128, 7, 1.28, gras=True)
-    jeu(t, 1060); png(t, "1_pourquoi_4")
+    def fin(t):
+        if d.get("sobre"):  # sujet grave : aucune invitation à jouer
+            t.texte(64, H - 120, "Comprendre l’actu, chaque jour.", TITRE, 46, NEON, maxi=W - 128)
+        else: jeu(t, 1060)
+    if not d.get("lire"): fin(t); png(t, "1_pourquoi_4"); return
+    suite(t, "À lire →"); png(t, "1_pourquoi_4")
+    t = page(r, 5, n); y = titre(t, 240, ["À lire"], 110) + 70
+    for j, x in d["lire"]:
+        L = t.couper(f"« {x} »", TEXTE, 40, W - 210, True); h = 96 + len(L) * 50; t.boite(64, y, W - 128, h, 30, CREME)
+        t.texte(104, y + 56, j, TITRE, 32, VIOLET); t.bloc(104, y + 108, f"« {x} »", TEXTE, 40, W - 210, 4, 1.25, coul=ENCRE, gras=True); y += h + 26
+    fin(t); png(t, "1_pourquoi_5")
 
 
 def devine(d):
