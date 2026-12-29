@@ -92,3 +92,8 @@ ils se disent (« clé Allène », nombres en lettres).
 **Prononciation** (remarque d'Eddy, 20 h 38 : « vingt et un » se dit « vinte et un ») : `insta/prononciation.json`, à appliquer aux textes avant
 la voix (20 seul et 80 à 99 : ne pas toucher, le t ne s'y entend pas) et à compléter à chaque remarque. La retranscription ne voit pas ces fautes : comparer
 aussi à un vrai enregistrement d'Eddy quand il existe (`compare.py`).
+
+**Publier une vidéo (première fois le 29/12 à 21 h 13, `reel/Dhi6IduyCtF`)** : même chemin que les images, avec trois différences. 1. La voix d'Eddy ne va jamais en clair dans le
+dépôt public : fichier chiffré (AES-GCM, clé gardée dans l'espace de travail et donnée seulement à l'onglet), déposé sur `insta-out`, branche vidée juste après. 2. 4 Mo = quatre voyages d'1 Mo
+(`v2|numéro|base64`), rangés `part0…3` dans IndexedDB, recollés, SHA-256 vérifié. 3. Dans Instagram : « OK » à l'annonce des reels, format « 9:16 », « Suivant » (couverture = première image), « Suivant », légende,
+cliquer à côté pour fermer la liste des mots-dièse, **activer « Ajouter une mention IA »**, « Partager », attendre « Votre reel a été partagé » (~30 s). Pas la peine de réencoder : 4 Mo passent.
