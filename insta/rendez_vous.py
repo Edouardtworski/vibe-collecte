@@ -30,7 +30,7 @@ def pourquoi(d):
     for j, x in d["faits"]:
         t.pastille(64, y - 10, j, 30, VIOLET, BLANC); y = t.bloc(64, y + 100, x, TEXTE, 43, W - 128, 4, 1.25, gras=True) + 34
     source(t, d["src"]); suite(t); png(t, "1_pourquoi_2")
-    t = page(r, 3, n); y = titre(t, 240, ["Pourquoi c’est", "important"], 100) + 90
+    t = page(r, 3, n); y = titre(t, 240, d.get("t3", ["Pourquoi c’est", "important"]), 100) + 90   # « t3 » : autre titre (« Qui dit quoi »)
     for a, x in d["enjeu"]:
         t.texte(64, y + 50, a, TITRE, 84, NEON, maxi=W - 128); y = t.bloc(64, y + 112, x, TEXTE, 40, W - 128, 4, 1.25, gras=True) + 34
     source(t, d["src"]); suite(t); png(t, "1_pourquoi_3")
