@@ -9,6 +9,7 @@ Usage : python3 scripts/videos.py site/videos.json
 """
 import json
 import sys
+import time
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
@@ -21,20 +22,34 @@ CHAINES = [  # (média, identifiant de chaîne YouTube) — choix d'Eddy du 2/12
     ("France Culture", "UCd5DKToXYTKAQ6khzewww2g"), ("franceinfo", "UCO6K_kkdP-lnSCiO3tPx7WA"),
     ("France Télévisions", "UCh4o9ioiqbUveUrCLP8Wv6A"), ("France 3 Régions", "UC_GxHrDkwwADSaAjmXxqtXA"),
 ]
+DEBUT = time.time()
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36",
       "Accept-Language": "fr-FR,fr;q=0.9"}
 A, YT = "{http://www.w3.org/2005/Atom}", "{http://www.youtube.com/xml/schemas/2015}"
 
 
+PUBLIE = "https://edouardtworski.github.io/vibe-collecte/videos.json"      # la liste du passage d'avant (redirige vers strillo.fr)
+
+
+def lire(url, essais=3):
+    """YouTube répond parfois « 503 » par vagues (30/12) : trois essais, avec une pause."""
+    for k in range(essais):
+        try:
+            return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=15).read()
+        except Exception:
+            if k == essais - 1 or time.time() - DEBUT > 60:      # une minute au plus en tout : ne pas retarder la collecte
+                raise
+            time.sleep(2 * (k + 1))
+
+
 def main():
     lim = datetime.now(timezone.utc) - timedelta(hours=24)
-    out, pannes = [], []
+    out, pannes, muets = [], [], set()
     for media, cid in CHAINES:
         try:
-            x = ET.fromstring(urllib.request.urlopen(urllib.request.Request(
-                f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}", headers=UA), timeout=20).read())
+            x = ET.fromstring(lire(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}"))
         except Exception as e:
-            pannes.append(f"{media} ({e})"); continue
+            pannes.append(f"{media} ({e})"); muets.add(media); continue
         n = 0
         for e in x.findall(A + "entry"):
             lien = e.find(A + "link").get("href")
@@ -45,6 +60,11 @@ def main():
             n += 1
             if n >= 3:
                 break
+    if muets:                              # média muet : on garde ses vidéos déjà publiées, tant qu'elles ont moins de 24 h
+        try:
+            out += [v for v in json.loads(lire(PUBLIE, 1))["videos"] if v["media"] in muets and datetime.fromisoformat(v["le"]) >= lim]
+        except Exception as e:
+            print(f"Liste précédente illisible : {e}")
     out.sort(key=lambda v: v["le"], reverse=True)
     json.dump({"maj": datetime.now(timezone.utc).isoformat(), "videos": out}, open(sys.argv[1], "w"), ensure_ascii=False)
     print(f"Vidéos courtes : {len(out)}" + (f" ; en panne : {', '.join(pannes)}" if pannes else ""))

@@ -1,2 +1,16 @@
-{"_note":"Écriture à donner au logiciel de voix pour qu'un mot soit bien dit. Compléter à chaque remarque d'Eddy.",
-"vingt et un":"vinte et un","vingt-deux":"vinte-deux","vingt-trois":"vinte-trois","vingt-quatre":"vinte-quatre","vingt-cinq":"vinte-cinq","vingt-six":"vinte-six","vingt-sept":"vinte-sept","vingt-huit":"vinte-huit","vingt-neuf":"vinte-neuf","Allen":"Allène","ISS":"i-esse-esse"}
+{
+"_note": "Écriture à donner au logiciel de voix pour qu'un mot soit bien dit. Compléter à chaque remarque d'Eddy.",
+"vingt et un": "vinte et un",
+"vingt-deux": "vinte-deux",
+"vingt-trois": "vinte-trois",
+"vingt-quatre": "vinte-quatre",
+"vingt-cinq": "vinte-cinq",
+"vingt-six": "vinte-six",
+"vingt-sept": "vinte-sept",
+"vingt-huit": "vinte-huit",
+"vingt-neuf": "vinte-neuf",
+"Allen": "Allène",
+"ISS": "i-esse-esse",
+"soixante et un": "soissantéhun",
+"suite (en fin de phrase)": "suitte"
+}

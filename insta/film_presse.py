@@ -68,12 +68,16 @@ def scene(t, n, s, L):
             y += 190
     elif n == 7:
         mots(t, ["Matin et soir,", "ta revue."], 240, s + .1, 112, ENCRE); c = t.c; t.boite(40, 520, W - 80, 940, 20, "#fffdf6"); t.texte(W / 2, 630, "La Revue de presse", TITRE, 74, ENCRE, anc="m", maxi=W - 180); t.coul(ENCRE); [(c.rectangle(90, y, W - 180, h), c.fill()) for y, h in ((660, 6), (672, 2))]; t.texte(W / 2, 718, D["edition"], TEXTE, 34, "#5b5573", anc="m")
-        z = doux((s - 2.0) / .35); t.boite(200, 752, 680, 84, 42, "#ece7da"); t.boite(204 + 336 * z, 756, 336, 76, 38, ENCRE); t.texte(372, 806, "Lire", TITRE, 38, BLANC if z < .5 else ENCRE, anc="m"); t.texte(708, 806, "Écouter", TITRE, 38, BLANC if z >= .5 else ENCRE, anc="m")
+        e1, e2 = D["onglets"]; z = doux((s - e1) / .3) + doux((s - e2) / .3); t.boite(90, 752, W - 180, 84, 42, "#ece7da"); t.boite(94 + 297 * z, 756, 298, 76, 38, ENCRE)
+        for k, n_ in enumerate(("Lire", "Écouter", "Regarder")): t.texte(243 + 297 * k, 806, n_, TITRE, 38, BLANC if abs(z - k) < .5 else ENCRE, anc="m")
         if z < 1:
             m, x, j = D["une"][0]; a = 1 - z; t.texte(90, 930, m, MONO, 40, ROUGE, a, gras=True); t.bloc(90, 1010, x, TITRE, 68, W - 180, 5, 1.16, ENCRE, a); t.texte(90, 1370, j, TEXTE, 44, "#5b5573", a, gras=True)
         for k, r in enumerate(D["radios"]):
-            q = rebond((s - 2.2 - k * .14) / .35) if s > 2.2 + k * .14 else 0; y = 868 + k * 142
-            if q > 0: t.boite(80, y, W - 160, 122, 26, "#ece7da", min(1, q)); t.coul(VIOLET); c.arc(150, y + 61, 38, 0, 7); c.fill(); t.coul(BLANC); c.move_to(139, y + 42); c.line_to(139, y + 80); c.line_to(170, y + 61); c.close_path(); c.fill(); t.texte(216, y + 78, r, TITRE, 48, ENCRE); [t.boite(780 + i * 22, y + 61 - h, 12, 2 * h, 6, VIOLET) for i, h in enumerate(12 + 20 * abs(math.sin(s * 7 + k + i * 1.1)) for i in range(8))]
+            q = min(1, rebond((s - e1 - .05 - k * .08) / .3)) * (1 - doux((s - e2) / .2)) if s > e1 + .05 + k * .08 else 0; y = 868 + k * 142
+            if q > 0: t.boite(80, y, W - 160, 122, 26, "#ece7da", q); t.coul(VIOLET, q); c.arc(150, y + 61, 38, 0, 7); c.fill(); t.coul(BLANC, q); c.move_to(139, y + 42); c.line_to(139, y + 80); c.line_to(170, y + 61); c.close_path(); c.fill(); t.texte(216, y + 78, r, TITRE, 48, ENCRE, q); [t.boite(780 + i * 22, y + 61 - h, 12, 2 * h, 6, VIOLET, q) for i, h in enumerate(12 + 20 * abs(math.sin(s * 7 + k + i * 1.1)) for i in range(8))]
+        for k, r in enumerate(D["videos"]):                 # trois vidéos verticales, dessinées, sans image réelle
+            q = rebond((s - e2 - .1 - k * .1) / .35) if s > e2 + .1 + k * .1 else 0; x = 84 + k * 310; y = 880 + 60 * (1 - q)
+            if q > 0: a = min(1, q); t.boite(x, y, 292, 540, 34, (VIOLET, NUIT, ROUGE)[k], a); t.coul(BLANC, a); c.arc(x + 146, y + 230, 62, 0, 7); c.fill(); t.coul(ENCRE, a); c.move_to(x + 126, y + 196); c.line_to(x + 126, y + 264); c.line_to(x + 184, y + 230); c.close_path(); c.fill(); t.texte(x + 146, y + 450, r, TITRE, 40, BLANC, a, "m", maxi=256); t.boite(x + 28, y + 490, 236, 10, 5, "#ffffff", a * .35); t.boite(x + 28, y + 490, 236 * min(1, .1 + (s - e2) / 3), 10, 5, NEON, a)
     else:
         k = doux(s / .9); t.texte(W / 2, 640, nb(D["medias"] * k), TITRE, 340, ENCRE, anc="m"); t.texte(W / 2, 750, "médias suivis", TITRE, 92, ENCRE, anc="m"); q = rebond((s - 1.5) / .45) if s > 1.5 else 0
         if q > 0: c = t.c; c.save(); c.translate(W / 2, 1080); u = q * (1 + .012 * math.sin(s * 6)); c.scale(u, u); t.boite(-476, -150, 952, 300, 48, NUIT); t.texte(0, -20, "L’actu à sa source.", TITRE, 78, NEON, anc="m"); t.texte(0, 74, "Gratuit, sans argent · strillo.fr", TEXTE, 48, BLANC, anc="m", gras=True); c.restore()

@@ -1,12 +1,98 @@
-{"nom": "polymarket_presse",
+{
+ "nom": "polymarket_presse",
  "src": "Sources : NPR, Wall Street Journal, BetInt, ANJ",
- "accroche": ["Ils ont parié", "sur la guerre.", "Savaient-ils ?"],
- "comptes": 61, "place": 17000, "gain": 143000,
- "reserve": ["Des soupçons,", "pas des", "preuves."], "bloque": "Site bloqué en France", "bloque2": "par le régulateur des jeux, en juillet 2026",
- "mot": "POLYMARKET", "note": "Cours du mot sur STRILLO, 30 décembre, 8 h",
- "v": [97.9, 97.9, 97.8, 97.8, 97.8, 97.7, 97.7, 97.6, 97.6, 97.5, 97.5, 97.5, 97.4, 97.4, 97.3, 100, 100, 155.4, 184.1, 243.4, 238.7, 234.8, 232.6, 230.8, 229.7, 228.9, 228.2, 227.2, 226.9, 226.2, 224.9, 221.1, 217.8],
- "articles": [["Le Parisien", "Polymarket et Cuba : une soixantaine de comptes créés avant l’annonce de Trump…"], ["L’Opinion", "Frappe contre Cuba : des paris suspects sur Polymarket…"], ["TF1 Info", "… comment des comptes nouvellement créés sur Polymarket ont touché le pactole"], ["Le HuffPost", "Ces paris sur Polymarket […] sont (encore) très suspects"]],
+ "accroche": [
+  "Ils ont parié",
+  "sur la guerre.",
+  "Savaient-ils ?"
+ ],
+ "comptes": 61,
+ "place": 17000,
+ "gain": 143000,
+ "reserve": [
+  "Des soupçons,",
+  "pas des",
+  "preuves."
+ ],
+ "bloque": "Site bloqué en France",
+ "bloque2": "par le régulateur des jeux, en juillet 2026",
+ "mot": "POLYMARKET",
+ "note": "Cours du mot sur STRILLO, 30 décembre, 8 h",
+ "v": [
+  97.9,
+  97.9,
+  97.8,
+  97.8,
+  97.8,
+  97.7,
+  97.7,
+  97.6,
+  97.6,
+  97.5,
+  97.5,
+  97.5,
+  97.4,
+  97.4,
+  97.3,
+  100,
+  100,
+  155.4,
+  184.1,
+  243.4,
+  238.7,
+  234.8,
+  232.6,
+  230.8,
+  229.7,
+  228.9,
+  228.2,
+  227.2,
+  226.9,
+  226.2,
+  224.9,
+  221.1,
+  217.8
+ ],
+ "articles": [
+  [
+   "Le Parisien",
+   "Polymarket et Cuba : une soixantaine de comptes créés avant l’annonce de Trump…"
+  ],
+  [
+   "L’Opinion",
+   "Frappe contre Cuba : des paris suspects sur Polymarket…"
+  ],
+  [
+   "TF1 Info",
+   "… comment des comptes nouvellement créés sur Polymarket ont touché le pactole"
+  ],
+  [
+   "Le HuffPost",
+   "Ces paris sur Polymarket […] sont (encore) très suspects"
+  ]
+ ],
  "edition": "Mercredi 30 décembre · édition du matin",
- "une": [["CUBA", "Les États-Unis isolés à l’ONU après leur attaque contre Cuba", "Courrier international"]],
- "radios": ["franceinfo", "RTL", "RFI", "France Culture"],
- "medias": 124}
+ "une": [
+  [
+   "CUBA",
+   "Les États-Unis isolés à l’ONU après leur attaque contre Cuba",
+   "Courrier international"
+  ]
+ ],
+ "radios": [
+  "franceinfo",
+  "RTL",
+  "RFI",
+  "France Culture"
+ ],
+ "medias": 124,
+ "videos": [
+  "Le Parisien",
+  "Brut",
+  "Le Monde"
+ ],
+ "onglets": [
+  3.5,
+  4.75
+ ]
+}
