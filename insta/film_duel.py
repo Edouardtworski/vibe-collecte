@@ -33,8 +33,12 @@ def pingpong(s, fond):
                 y = pp_texte(t, k, u - .15, 64, 440, 124, "#ffffff")
                 if k == 1: [t.texte(90 + i * 240, 960 + 26 * math.sin(s * 5 + i), "$", TITRE, 230, F.ROUGE, doux((u - .5 - i * .12) / .2)) for i in range(4)]
                 if k == 3: [t.boite(90 + i * 118, 1120 - h, 84, h, 14, F.ROUGE, doux((u - .4) / .3)) for i, h in enumerate(60 + 340 * abs(math.sin(u * 2.2 + i * .9)) for i in range(8))]
-                if k == 5: t.bloc(64, 860, D["src5"], TEXTE, 46, W - 128, 4, 1.24, CREME, doux((u - .5) / .3), gras=True)
-                if k == 7 and u > .4: cadenas(t, W / 2, 960, 1.5 * rebond((u - .4) / .4))
+                if k == 5:
+                    for i, (l, co) in enumerate((("Gagner", CREME), ("Perdre", F.ROUGE))):
+                        g = rebond((u - .5 - i * .35) / .35) if u > .5 + i * .35 else 0
+                        if g > 0: t.boite(64, 760 + i * 170 + 60 * (1 - g), W - 128, 146, 40, co, min(1, g)); t.texte(110, 860 + i * 170 + 60 * (1 - g), l, TITRE, 76, FONCE, min(1, g)); t.texte(W - 110, 866 + i * 170 + 60 * (1 - g), ("+", "−")[i] + " $", TITRE, 92, FONCE, min(1, g), "d")
+                if k == 7: t.bloc(64, 860, D["src5"], TEXTE, 46, W - 128, 4, 1.24, CREME, doux((u - .5) / .3), gras=True)
+                if k == 9 and u > .4: cadenas(t, W / 2, 960, 1.5 * rebond((u - .4) / .4))
             else: t.bloc(64, 370, " ".join(D["textes"][k]), TITRE, 60, W - 128, 3, 1.14, CREME, .55)
     c.restore(); c.save(); c.rectangle(0, max(0, m), W, H); c.clip()
     if n < NS - 1:
@@ -44,11 +48,19 @@ def pingpong(s, fond):
             pp_texte(t, n, u - .15, 64, b + 150, 112, ENCRE); y = b + 410; e = doux((u - .5) / .3)
             if n == 2: t.boite(64, y, W - 128, 300, 48, NUIT, e); t.texte(W / 2, y + 205, "0\u00a0€", TITRE, 210, NEON, e, "m")
             if n == 4: t.boite(64, y, W - 128, 360, 48, NUIT, e); t.texte(108, y + 78, "POLYMARKET", TITRE, 48, BLANC, e); t.texte(W - 108, y + 90, "×2", TITRE, 84, NEON, e, "d"); (u > .6 and t.courbe(P["v"], 108, y + 120, W - 260, 200, doux((u - .6) / 1.3), 11))
-            if n == 6:
+            if n == 6:                                 # classement général, puis ligue entre amis
+                for i, (titre, noms) in enumerate(D["classements"]):
+                    v0 = D["cartes"][i]; g = rebond((u - v0) / .4) if u > v0 else 0
+                    if g <= 0: continue
+                    c.save(); c.translate(64 + 233 + i * 486, y + 220); c.scale(g, g); t.boite(-233, -220, 466, 440, 44, NUIT); t.texte(-195, -146, titre, TITRE, 44, NEON, maxi=390)
+                    for j, x in enumerate(noms):
+                        h = doux((u - v0 - .3 - j * .15) / .2); b = -112 + j * 104; moi = x == "Toi"; t.boite(-205, b, 410, 90, 26, NEON if moi else "#2a2440", h); t.texte(-176, b + 62, str(j + 1), TITRE, 46, ENCRE if moi else GRIS, h); t.texte(-112, b + 62, x, TITRE, 46, ENCRE if moi else BLANC, h)
+                    c.restore()
+            if n == 8:
                 ta = D["tape"]; k = doux((u - ta - .08) / .35); j, x = P["articles"][0]; t.boite(64, y, W - 128, 190, 30, NUIT, e); t.texte(104, y + 62, j, TITRE, 42, NEON, e); t.bloc(104, y + 116, "«\u00a0" + x + "\u00a0»", TEXTE, 40, W - 210, 2, 1.2, BLANC, e, gras=True)
                 if k > 0: c.save(); page_article(t, 64, y, W - 128, 190 + 260 * k, j, x, k); c.restore()
                 doigt(t, 800, y + 100, u - ta)
-            if n == 8:
+            if n == 10:
                 for i, l in enumerate(("Lire", "Écouter", "Regarder")):
                     g = rebond((u - .6 - i * .28) / .35) if u > .6 + i * .28 else 0
                     if g > 0: t.boite(64, y + i * 124 + 60 * (1 - g), W - 128, 106, 53, NUIT, min(1, g)); t.texte(W / 2, y + i * 124 + 71 + 60 * (1 - g), l, TITRE, 58, NEON if i != 1 else BLANC, min(1, g), "m")
