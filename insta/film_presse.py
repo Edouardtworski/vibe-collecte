@@ -7,7 +7,7 @@ from dessin import *
 W, H, FPS, ROUGE = 1080, 1920, 30, "#FF5A4F"
 D, S = json.load(open(sys.argv[1])), sys.argv[2]
 VOIX = json.load(open(sys.argv[3])) if len(sys.argv) > 3 and sys.argv[3].endswith(".json") else None
-T = VOIX["T"] if VOIX else [0, 4, 9, 12.5, 18, 21, 26, 30.5, 35, 39.5]; NS = len(T) - 1
+T = VOIX["T"] if VOIX else D.get("T") or [0, 4, 9, 12.5, 18, 21, 26, 30.5, 35, 39.5]; NS = len(T) - 1; B = D.get("bascule", 4)          # scène où la lumière s'allume
 doux = lambda x: (lambda q: q * q * (3 - 2 * q))(max(0., min(1., x)))
 def rebond(x): x = max(0., min(1., x)); return 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2
 random.seed(4); ETOILES = [(random.random() * W, random.random() * H, random.random() * 2.4 + .8, random.random() * 6) for _ in range(90)]
@@ -28,6 +28,19 @@ def journal(t, x, y, k, rot=0., a=1.):
     for i in range(3): t.boite(6, -34 + i * 17, 40, 8, 3, "#b9b3c9", a)
     for i in range(3): t.boite(-46, 24 + i * 16, 92, 8, 3, "#b9b3c9", a)
     c.restore()
+
+
+def doigt(t, x, y, u):
+    """Un appui : rond qui arrive, s'écrase, onde. u = secondes depuis l'appui (négatif avant)."""
+    if not -.5 < u < .6: return
+    c = t.c; a = doux((u + .5) / .25) * (1 - doux((u - .35) / .25)); k = 1 - .25 * math.exp(-(u / .09) ** 2)
+    if u > 0: t.coul(VIOLET, .6 * (1 - u / .6)); c.set_line_width(10); c.new_path(); c.arc(x, y, 40 + 150 * u, 0, 7); c.stroke()
+    t.coul(ENCRE, .3 * a); c.arc(x, y + 8, 48 * k, 0, 7); c.fill(); t.coul(BLANC, a); c.arc(x, y, 44 * k, 0, 7); c.fill(); t.coul(VIOLET, a); c.set_line_width(8); c.new_path(); c.arc(x, y, 44 * k, 0, 7); c.stroke()
+def page_article(t, x, y, w, h, j, titre, a=1., r=30):
+    """La page du journal, ouverte : son nom et le vrai titre ; le texte n'est que des lignes grises."""
+    t.boite(x, y, w, h, r, "#ffffff", a); t.texte(x + 46, y + 92, j, TITRE, 62, ENCRE, a, maxi=w - 92); t.boite(x + 46, y + 124, w - 92, 5, 2, ENCRE, a); z = t.bloc(x + 46, y + 212, titre, TITRE, 58 if w > 800 else 46, w - 92, 6, 1.18, ENCRE, a)
+    b = y + 212 + 58 * 1.18 * 5
+    while b < y + h - 60: t.boite(x + 46, b, (w - 92) * (.94 if int(b) % 3 else .7), 16, 8, "#d9d5e3", a); b += 44
 
 
 def scene(t, n, s, L):
@@ -61,11 +74,13 @@ def scene(t, n, s, L):
             u = (s - 1.2 - i * .24) / .7
             if 0 < u < 1: journal(t, -80 + (X + 80) * doux(u), 700 + 90 * i + (Y - 700 - 90 * i) * doux(u), .9 * (1 - .5 * u), .5 - u, 1 - doux((u - .8) / .2))
     elif n == 6:
-        mots(t, ["Les articles,", "et leur source."], 240, s + .1, 104, ENCRE); t.boite(40, 520, W - 80, 960, 48, NUIT); t.texte(90, 610, D["mot"], TITRE, 60, BLANC); t.texte(90, 668, "DANS LA PRESSE", MONO, 32, NEON, gras=True); y = 700
+        ta = D["tape"]; z = doux((s - ta - .1) / .4); mots(t, ["Un clic,", "et tu lis."], 240, s + .1, 112, ENCRE); t.boite(40, 520, W - 80, 960, 48, NUIT); t.texte(90, 610, D["mot"], TITRE, 60, BLANC); t.texte(90, 668, "DANS LA PRESSE", MONO, 32, NEON, gras=True); y = 700
         for k, (j, x) in enumerate(D["articles"]):
             q = rebond((s - .35 - k * .3) / .4) if s > .35 + k * .3 else 0
             if q > 0: t.boite(80, y + (1 - q) * 300, W - 160, 176, 26, CREME, min(1, q)); t.texte(116, y + (1 - q) * 300 + 52, j, TITRE, 38, VIOLET); t.bloc(116, y + (1 - q) * 300 + 104, "«\u00a0" + x + "\u00a0»", TEXTE, 38, W - 240, 2, 1.2, ENCRE, gras=True)
             y += 190
+        if z > 0: page_article(t, 80 - 40 * z, 700 - 180 * z, W - 160 + 80 * z, 176 + 784 * z, *D["articles"][0][:1], "Polymarket et Cuba : une soixantaine de comptes créés avant l’annonce de Trump…", z)
+        doigt(t, 760, 800, s - ta)
     elif n == 7:
         mots(t, ["Matin et soir,", "ta revue."], 240, s + .1, 112, ENCRE); c = t.c; t.boite(40, 520, W - 80, 940, 20, "#fffdf6"); t.texte(W / 2, 630, "La Revue de presse", TITRE, 74, ENCRE, anc="m", maxi=W - 180); t.coul(ENCRE); [(c.rectangle(90, y, W - 180, h), c.fill()) for y, h in ((660, 6), (672, 2))]; t.texte(W / 2, 718, D["edition"], TEXTE, 34, "#5b5573", anc="m")
         e1, e2 = D["onglets"]; z = doux((s - e1) / .3) + doux((s - e2) / .3); t.boite(90, 752, W - 180, 84, 42, "#ece7da"); t.boite(94 + 297 * z, 756, 298, 76, 38, ENCRE)
@@ -86,13 +101,18 @@ def scene(t, n, s, L):
 
 def image(s, fond):
     t = Toile(W, H, True); c = t.c; c.set_source_surface(fond); c.paint(); n = max(i for i in range(NS) if s >= T[i]); L = T[n + 1] - T[n]; u = s - T[n]
-    for x, y, r, p in ETOILES: t.coul(BLANC, .12 + .1 * math.sin(s * 2 + p)); c.arc((x - s * 9 * r) % W, y, r, 0, 7); c.fill()
-    if n >= 4: k = doux((s - T[4] + .05) / .55); t.coul(NEON); c.arc(W / 2, H * .62, 1500 * k, 0, 7); c.fill()     # la lumière s'allume
-    a = (doux(u / .16) if n else 1) * (1 - doux((u - L + .14) / .14) if n < NS - 1 else 1)
+    a = (doux(u / .16) if n else 1) * (1 - doux((u - L + .14) / .14) if n < NS - 1 else 1); decor(t, s, n)
     if a > .01: c.push_group(); scene(t, n, u, L); c.pop_group_to_source(); c.paint_with_alpha(min(1, a))
-    if n < 4: t.logo(64, 232, 54)
+    logo(t, s, n); return t
+
+
+def decor(t, s, n):
+    c = t.c
+    for x, y, r, p in ETOILES: t.coul(BLANC, .12 + .1 * math.sin(s * 2 + p)); c.arc((x - s * 9 * r) % W, y, r, 0, 7); c.fill()
+    if n >= B: k = doux((s - T[B] + .05) / .55); t.coul(NEON); c.arc(W / 2, H * .62, 1500 * k, 0, 7); c.fill()     # la lumière s'allume
+def logo(t, s, n):
+    if n < B: t.logo(64, 232, 54)
     else: t.boite(64, 205, 54, 54, 15, ENCRE); t.texte(91, 248, "S", TITRE, 43, NEON, anc="m"); t.texte(133, 246, "STRILLO", TITRE, 39, ENCRE)
-    return t
 
 
 def son(chemin):
@@ -103,21 +123,21 @@ def son(chemin):
     def nappe(d, M, L, v): q = np.arange(int(L * R)) / R; e = np.minimum(1, q / .8) * np.minimum(1, (q[-1] - q) / .8); [pose(d, (np.sin(2 * np.pi * f(m) * q) + np.sin(2 * np.pi * f(m) * 1.004 * q)) * e, v) for m in M]
     def coup(): q = np.arange(int(.5 * R)) / R; return np.sin(2 * np.pi * (45 * q + 9 * (1 - np.exp(-q * 22)))) * np.exp(-q * 9)
     d = 0; k = 0
-    while d < T[4] - .5: L = min(4.4, T[4] - d); nappe(d, ((45, 52, 57), (41, 48, 57))[k % 2], L, .07); d += 4; k += 1
+    while d < T[B] - .5: L = min(4.4, T[B] - d); nappe(d, ((45, 52, 57), (41, 48, 57))[k % 2], L, .07); d += 4; k += 1
     b = 60 / 100; A = [(48, 60, 64, 67), (43, 59, 62, 67), (45, 60, 64, 69), (41, 60, 65, 69)]
-    for k in range(int((T[-1] - T[4]) / b)):
-        d = T[4] + k * b; a = A[k // 4 % 4]
+    for k in range(int((T[-1] - T[B]) / b)):
+        d = T[B] + k * b; a = A[k // 4 % 4]
         if d > T[-1] - .8: break
         if k % 4 == 0: nappe(d, a[1:], 4.2 * b, .03)
         pose(d, note(a[0], b * .95, 3.2, (1, .5, .25)), .18); pose(d, coup(), .22); [pose(d + h * b / 2, note(a[1 + (h + k) % 3] + 12, .5, 8), .05, .4 if h else -.4) for h in range(2)]
     for i in range(1, NS): pose(T[i], coup(), .4)
-    for h in range(4): pose(T[6] + .4 + h * .3, note(76 + 3 * h, .4, 9), .07)
-    for m in (72, 76, 79, 84): pose(T[4], note(m, 1.8, 2.2), .1); pose(T[8] + 1.5, note(m, 1.8, 2.2), .1)
+    for h in range(4): pose(T[min(B + 2, NS - 1)] + .4 + h * .3, note(76 + 3 * h, .4, 9), .07)
+    for m in (72, 76, 79, 84): pose(T[B], note(m, 1.8, 2.2), .1); pose(T[NS - 1] + 1.5, note(m, 1.8, 2.2), .1)
     o *= np.minimum(1, (T[-1] - x) / .7)[:, None]; o = np.tanh(o * 1.5); o *= .8 / np.abs(o).max()
     with wave.open(chemin, "wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(R); w.writeframes((o * 32767).astype("<i2").tobytes())
 
 
-if __name__ == "__main__":
+def principal():
     polices(); fond = Toile(W, H).surf; nom = D["nom"]
     if len(sys.argv) > 3 and not VOIX:
         for a in sys.argv[3].split(","): image(float(a), fond).png(f"{S}/{nom}_{float(a):05.2f}.png")
@@ -129,3 +149,6 @@ if __name__ == "__main__":
     fc += "".join(f"[v{i}]" for i in range(len(M))) + f"amix={len(M)}:normalize=0,highpass=f=75,afftdn=nr=8:nf=-60,equalizer=f=3200:t=q:w=1:g=2,acompressor=threshold=-24dB:ratio=3:attack=8:release=120:makeup=6dB,loudnorm=I=-15:TP=-2:LRA=6,aresample=44100,apad=whole_dur={T[-1]},asplit[va][vb];"
     fc += "[1:a]volume=0.42[m];[m][va]sidechaincompress=threshold=0.03:ratio=5:attack=30:release=350[md];[vb]aformat=channel_layouts=stereo[vs];[md][vs]amix=2:normalize=0,alimiter=limit=0.89[o]"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", v, "-i", f"{S}/{nom}.wav", "-i", VOIX["fichier"], "-filter_complex", fc, "-map", "0:v", "-map", "[o]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", str(T[-1]), "-movflags", "+faststart", sortie], check=True)
+
+
+if __name__ == "__main__": principal()

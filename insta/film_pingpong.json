@@ -1,0 +1,66 @@
+{
+ "nom": "polymarket_pingpong",
+ "modele": "pingpong",
+ "bascule": 1,
+ "T": [
+  0,
+  4.6,
+  7.2,
+  10.4,
+  13.2,
+  16.4,
+  18.8,
+  23,
+  25.4,
+  28.8,
+  33
+ ],
+ "textes": [
+  [
+   "Tous deux",
+   "parlent",
+   "d’actu."
+  ],
+  [
+   "On parie",
+   "de l’argent."
+  ],
+  [
+   "Zéro argent.",
+   "Un jeu, gratuit."
+  ],
+  [
+   "Tout bouge avec",
+   "l’argent des",
+   "parieurs."
+  ],
+  [
+   "Un mot monte quand",
+   "la presse en parle."
+  ],
+  [
+   "On parie",
+   "sur la guerre."
+  ],
+  [
+   "Un seul clic,",
+   "l’article est ouvert."
+  ],
+  [
+   "Bloqué",
+   "en France."
+  ],
+  [
+   "Ta revue de presse,",
+   "matin et soir."
+  ],
+  [
+   "Ne parie pas",
+   "sur l’actu.",
+   "Lis-la."
+  ]
+ ],
+ "src5": "Des comptes tout neufs auraient gagné 143 000 $ sur les frappes à Cuba. (NPR, Wall Street Journal, BetInt)",
+ "repos": "L’actu, dans la presse.",
+ "tape": 1.4
+}

@@ -1,0 +1,58 @@
+{
+ "nom": "polymarket_troisclics",
+ "modele": "troisclics",
+ "bascule": 5,
+ "T": [
+  0,
+  5.4,
+  10.4,
+  14.4,
+  19.6,
+  23.4,
+  27
+ ],
+ "accroche": [
+  "Cuba.",
+  "Des paris",
+  "suspects.",
+  "Tu veux",
+  "comprendre ?"
+ ],
+ "titres": [
+  "Tu ouvres le mot.",
+  "Tu lis l’article, chez le journal.",
+  "Tu passes à la revue de presse."
+ ],
+ "tapes": [
+  0.9,
+  1.2,
+  0
+ ],
+ "onglets": [
+  2.75,
+  3.6
+ ],
+ "pas": 0.95,
+ "liste": [
+  [
+   "POLYMARKET",
+   "+124 %"
+  ],
+  [
+   "CUBA",
+   ""
+  ],
+  [
+   "TGV",
+   ""
+  ],
+  [
+   "PAPE",
+   ""
+  ],
+  [
+   "CHIOT",
+   ""
+  ]
+ ]
+}
