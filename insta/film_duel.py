@@ -1,4 +1,4 @@
-"""STRILLO · vidéos construites sur film_presse.py (30/12/2026, demande d'Eddy) : « pingpong » (Polymarket / STRILLO, la balle passe à celui dont on parle) et « troisclics ».
+"""STRILLO · vidéos construites sur film_presse.py (30/12/2026, demande d'Eddy) : « pingpong » (Polymarket / STRILLO, l'écran s'ouvre du côté de celui dont on parle ; pas de balle dessinée, remarque d'Eddy) et « troisclics ».
 Usage : python3 insta/film_duel.py contenu.json dossier [arrets | calage_voix.json] ; le contenu porte « modele »."""
 import film_presse as F
 from film_presse import *
@@ -69,11 +69,6 @@ def pingpong(s, fond):
         t.boite(64, 205, 54, 54, 15, ENCRE); t.texte(91, 248, "S", TITRE, 43, NEON, anc="m"); t.texte(133, 246, "STRILLO", TITRE, 39, ENCRE); pp_texte(t, n, u - .3, 64, 520, 150, ENCRE); e = rebond((u - 1.5) / .4) if u > 1.5 else 0
         if e > 0: c.save(); c.translate(W / 2, 1230); c.scale(e, e); t.boite(-476, -140, 952, 280, 48, NUIT); t.texte(0, -10, "L’actu à sa source.", TITRE, 78, NEON, anc="m"); t.texte(0, 80, "Gratuit, sans argent · strillo.fr", TEXTE, 48, BLANC, anc="m", gras=True); c.restore()
     c.restore()
-    if n < NS - 1:                                     # la balle frappe au début de chaque phrase
-        g = min(1, u / (T[n + 1] - T[n])); xa, xb = (930, 150) if n % 2 else (150, 930); r = 34; y = m - (110 if q == 1 else 64) * abs(math.sin(math.pi * g * 2)) if n else m
-        x = xa + (xb - xa) * g if n else W / 2
-        for i in range(5): t.coul("#ffffff", .1 * (5 - i)); c.arc(x - i * 14 * (1 if xb > xa else -1) * (n > 0), y, r - i * 4, 0, 7); c.fill()
-        t.coul("#ffffff"); c.arc(x, y, r, 0, 7); c.fill(); t.coul(ENCRE, .15); c.set_line_width(4); c.arc(x, y, r, 0, 7); c.stroke()
     return t
 
 # ───── en trois clics
