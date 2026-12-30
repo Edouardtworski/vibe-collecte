@@ -61,7 +61,7 @@ def devine(t, n, s, L):
     vrai = D["monte"]; i0 = D["coupe"] / (len(D["v"]) - 1)
     t.texte(64, 330, "ÇA MONTE OU ÇA RETOMBE ?", MONO, 44, NEON, gras=True)
     if n < 3:
-        mots(t, [D["mot"]], 340, s + (0 if n == 0 else 9), 220); t.texte(64, 660, D["sous"], TEXTE, 46, GRIS, doux((s - .4) / .3) if n == 0 else 1, gras=True, maxi=W - 128)
+        mots(t, [D["mot"]], 340, s + (0 if n == 0 else 9), 220); t.texte(64, 660, D["sous"] if n < 2 else D.get("sous2", D["sous"]), TEXTE, 46, GRIS, doux((s - .4) / .3) if n == 0 else 1, gras=True, maxi=W - 128)
     if n < 2:
         x, y = courbe_devine(t, i0 * (doux(s / 1.6) if n == 0 else 1)); k = 1 if n else rebond((s - 1.9) / .4) if s > 1.9 else 0
         if k > 0:
@@ -76,7 +76,7 @@ def devine(t, n, s, L):
     if n == 2:
         courbe_devine(t, i0 + (1 - i0) * doux(s / 1.5), NEON if vrai else ROUGE)
         for j, h in enumerate((True, False)): bouton(t, 298 + j * 484, h, (h == vrai) if s > .1 else None, s, 1)
-        q = rebond((s - 1.3) / .4) if s > 1.3 else 0; grossi(t, 340, 900, q, lambda: t.texte(0, 0, D["fois"], TITRE, 250, NEON if vrai else ROUGE, anc="m"))
+        q = rebond((s - 1.3) / .4) if s > 1.3 else 0; grossi(t, 340 if vrai else 640, 900 if vrai else 1135, q, lambda: t.texte(0, 0, D["fois"], TITRE, 250 if vrai else 170, NEON if vrai else BLANC, anc="m"))   # retombe : sous la courbe
     if n == 3:
         y = mots(t, ["Pourquoi ?"], 340, s, 130); y = t.bloc(64, y + 130, D["raison"], TITRE, 74, W - 128, 6, 1.18, a=doux((s - .2) / .3)); q = rebond((s - .5) / .5) if s > .5 else 0; Y = 1080 + (1 - q) * 700
         j, x = D["lire"]; M = t.couper(f"«\u00a0{x}\u00a0»", TEXTE, 48, W - 220, True); h = 140 + len(M) * 60; t.boite(64, Y, W - 128, h, 36, CREME); t.texte(110, Y + 74, j, TITRE, 42, VIOLET); t.bloc(110, Y + 142, f"«\u00a0{x}\u00a0»", TEXTE, 48, W - 220, 4, 1.23, ENCRE, gras=True)
