@@ -208,6 +208,25 @@ def premiers_pas(sb):
     return out
 
 
+def remise_a_zero(sb):
+    """Dernier soir d'une saison (31/12, décision d'Eddy « B ») : de 6 h à 2 h avant la fin (18 h - 22 h), une notification
+    par joueur abonné (type « remise »), si la saison suivante repart à 10 000."""
+    from datetime import timedelta, timezone
+    now = datetime.now(timezone.utc)
+    s = sb.appel("GET", "/rest/v1/saisons?select=id,fin,mode&cloturee=is.false&order=debut&limit=2") or []
+    if len(s) < 2 or s[1]["mode"] != "remise":
+        return []
+    reste = datetime.fromisoformat(s[0]["fin"].replace("Z", "+00:00")) - now
+    if not timedelta(hours=2) <= reste <= timedelta(hours=6):
+        return []
+    depuis = urllib.parse.quote((now - timedelta(days=2)).isoformat())
+    deja = {n["joueur"] for n in sb.appel("GET", f"/rest/v1/notifications?select=joueur&type=eq.remise&cree_le=gte.{depuis}") or []}
+    joueurs = sorted({a["joueur"] for a in toutes(sb, "/rest/v1/abonnements_push?select=joueur&order=joueur")} - deja)
+    return [(j, None, "🏁 Nouvelle saison ce soir à minuit",
+             "Tout le monde repart à 10 000 Ⓢ. Il te reste quelques heures pour finir le mois au mieux.",
+             "remise", "ligue", "remise") for j in joueurs]
+
+
 def main():
     url, cle = os.environ.get("SUPABASE_URL", ""), os.environ.get("SUPABASE_SERVICE_KEY", "")
     if not url or not cle:
@@ -332,6 +351,10 @@ def main():
         messages += revue_du_jour(sb)
     except Exception as e:                 # la revue ne doit jamais empêcher les autres notifications
         print("Revue de presse en échec :", e)
+    try:
+        messages += remise_a_zero(sb)
+    except Exception as e:
+        print("Annonce de la remise à zéro en échec :", e)
     if not messages:
         print("Aucune notification à envoyer."); return
 

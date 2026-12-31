@@ -110,8 +110,9 @@ def session():
 
 class Monde:
     """L'état de la base simulée pour un cas."""
-    def __init__(self, inscription="refus", solde=10000, ordres=None, positions=None, ligues=None, invitation="ok", saison=None, pannes=(), muets=()):
+    def __init__(self, inscription="refus", solde=10000, ordres=None, positions=None, ligues=None, invitation="ok", saison=None, pannes=(), muets=(), fin_dans=None):
         self.inscription, self.solde, self.invitation, self.saison, self.pannes = inscription, solde, invitation, saison, set(pannes)
+        self.fin_dans = fin_dans                                        # heures avant la fin de la saison en cours (fenêtre de remise à zéro)
         self.muets, self.suspendus = set(muets), []                     # fonctions qui ne répondent jamais (base lente) : la page doit s'en passer
         self.ordres, self.positions, self.ligues = list(ordres or []), list(positions or []), list(ligues or [])
         self.appels, self.rpc, self.ordres_ligues = [], [], []          # compteurs notés, appels à la base, ordres passés dans une ligue
@@ -186,6 +187,9 @@ def cas(nav, ua, haut, stock=None, requete="", monde=None, larg=390, connecte=Fa
         if "/rest/v1/ordres" in u: return J(route, M.ordres)
         if "/rest/v1/classement" in u: return J(route, [{"pseudo": "Essai", "total": M.solde + sum(p["valeur"] for p in M.positions), "avatar": None, "jid": MOI}])
         if "/rest/v1/saisons" in u:
+            if M.fin_dans is not None and "cloturee=eq.false" in u:
+                iso = lambda h: time.strftime("%Y-%m-%dT%H:%M:%S+00:00", time.gmtime(time.time() + h * 3600))
+                return J(route, [{"id": "2026-12", "numero": 0, "debut": iso(M.fin_dans - 744), "fin": iso(M.fin_dans), "mode": "gain"}, {"id": "2027-01", "numero": 1, "debut": iso(M.fin_dans), "fin": iso(M.fin_dans + 744), "mode": "remise"}])
             if not M.saison: return J(route, [])
             if "cloturee=eq.true" in u: return J(route, [{"id": "2026-12", "numero": 0, "palmares": {"podium": [{"pseudo": "Camille", "pct": 0.098}]}}])
             if "cloturee=eq.false" in u: return J(route, [{"id": "2027-01", "mode": "remise"}])
@@ -558,6 +562,25 @@ def main():
                 page.tap(".bilan:not(.rappel) [data-ok]"); page.wait_for_timeout(300)
                 verif(page.evaluate("!document.querySelector('.bilan') && localStorage.getItem('strillo-bilan') === '2026-12'"), "« Démarrer janvier » ferme le bilan, vu une fois")
             verif(not er, "aucune erreur de script" + (" : " + " | ".join(er) if er else "")); ctx.close()
+
+        if veut("M"):
+            print("M. Fin de saison : fenêtre « on repart tous à 10 000 » (31/12)")
+            o = [{"titre": "$PSG", "sens": "achat", "montant": 500, "prix": 480, "cree_le": "2026-12-20T10:00:00Z"}]
+            txt = "(() => { const f = document.querySelector('.insta-p'); return f ? f.innerText.replace(/\\s+/g, ' ') : ''; })()"
+            for heures, deja, attendu in ((10, None, "Ce soir à minuit, on repart tous à 10 000"), (30, None, "Demain soir à minuit"), (72, None, ""), (10, "2027-01", "")):
+                st = {"strillo-pas-" + MOI: "fini", "strillo-insta": "fait"}
+                if deja: st["strillo-remise"] = deja
+                ctx, page, M, er = cas(nav, IPHONE, 664, monde=Monde(solde=9500, ordres=o, fin_dans=heures), connecte=True, stock=st, attente=5000)
+                t = page.evaluate(txt)
+                verif((attendu in t) if attendu else not t, f"fin dans {heures} h, déjà vue : {bool(deja)} → « {t[:400]} »")
+                if heures == 10 and not deja:
+                    photo(page, "M1-remise")
+                    verif(page.evaluate("(() => { const b = document.querySelector('.insta-p .in').getBoundingClientRect(); return b.top >= 0 && b.bottom <= innerHeight; })()"), "la fenêtre tient dans l'écran")
+                    page.tap(".insta-p [data-ok]"); page.wait_for_timeout(600)
+                    verif(page.evaluate("!document.querySelector('.insta-p') && location.hash === '#ligue' && localStorage.getItem('strillo-remise') === '2027-01'"), "« Voir le classement » ferme la fenêtre et ouvre le Classement, vue une fois")
+                verif(not er, "aucune erreur de script" + (" : " + " | ".join(er) if er else "")); ctx.close()
+            ctx, page, M, er = cas(nav, IPHONE, 664, monde=Monde(solde=10000, fin_dans=10), connecte=True, stock={"strillo-insta": "fait"}, attente=5000)
+            verif(not page.evaluate(txt), "joueur sans aucun ordre : pas de fenêtre"); ctx.close()
         nav.close()
     srv.shutdown()
     print("\n" + ("TOUT EST BON" if not pb else f"{len(pb)} PROBLÈME(S) : " + " ; ".join(pb)))

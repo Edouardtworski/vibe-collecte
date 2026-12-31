@@ -1869,7 +1869,7 @@ async function charger() {
   sauverInstantane(); mesurer('perf_maj');       // ne pas effacer un montant en cours de saisie
   majFlash(); verifierGong(); pointerJour();
   chargerDistinctions().then(() => { if (ecranCourant() === 'ligue') vLigue(); });
-  verifierBilan(); chargerLigues(); proposerInsta(); suiteEntree();
+  verifierBilan(); chargerLigues(); annoncerRemise().then(vue => { if (!vue) proposerInsta(); }); suiteEntree();
 }
 
 // ───── 5/12 (demande d'Eddy : rapidité) : photo du jeu gardée dans le téléphone, montrée tout de suite à l'ouverture ─────
@@ -4247,6 +4247,35 @@ async function verifierBilan() {
   const tp = x ? `STRILLO · saison de ${moisDe(sa.id)} : ${x.rang}${x.rang === 1 ? 'er' : 'e'} sur ${x.nb}, ${pct(Number(x.pct))} ${x.palier ? PALIERS[x.palier][0] : ''} #STRILLO` : 'Je joue l\'actu sur STRILLO #STRILLO';
   encartPartage(f.querySelector('[data-rp-zone]'), 'Partager mon bilan sur les réseaux', tp, location.origin + location.pathname,
     x ? {etiq: 'SAISON DE ' + moisDe(sa.id).toUpperCase() + ' · @' + moi.pseudo, lignes: [`${x.rang}${x.rang === 1 ? 'er' : 'e'} sur ${x.nb} joueur${x.nb > 1 ? 's' : ''}`], gros: pct(Number(x.pct)), grosCol: Number(x.pct) < 0 ? '#FF7A93' : '#D9F24B', sous: 'de gain sur le mois'} : null, 'Partager mon résultat');
+}
+// 31/12 (demande d'Eddy) : les 2 derniers jours d'une saison, fenêtre « on repart tous à 10 000 Ⓢ » (une fois par téléphone et par saison)
+async function annoncerRemise() {
+  if (annoncerRemise.fait || !moi || navigator.webdriver) return false;
+  if (!ordresPas().length) return false;                 // pas pendant le premier pas
+  annoncerRemise.fait = true;
+  const s = await sb.from('saisons').select('id, numero, debut, fin, mode').eq('cloturee', false).order('debut').limit(2);
+  const [sa, nx] = s.data || [], now = Date.now(); if (!sa || !nx || nx.mode !== 'remise') return false;
+  const fin = new Date(sa.fin).getTime(); if (now < new Date(sa.debut).getTime() || now >= fin || fin - now > 2 * 864e5) return false;
+  try { if (localStorage.getItem('strillo-remise') === nx.id) return false; } catch (e) { return false; }
+  await new Promise(r => setTimeout(r, 1200));
+  if (!moi || voileOuvert() || document.querySelector('.bilan, .insta-p, .feuille-v')) { annoncerRemise.fait = false; return false; }
+  const m0 = moisDe(sa.id), m1 = moisDe(nx.id), de = m => (/^[aeiouyhâéè]/i.test(m) ? "d'" : 'de ') + m;
+  const f = document.createElement('div'); f.className = 'insta-p'; f.setAttribute('role', 'dialog'); f.setAttribute('aria-label', 'Nouvelle saison');
+  const li = (e, t) => `<div style="display:flex;gap:10px;align-items:flex-start"><span style="flex:none;width:22px;text-align:center">${e}</span><span>${t}</span></div>`;
+  f.innerHTML = `<div class="in"><div style="font:600 11px var(--mono);letter-spacing:.08em;color:#D9F24B">SAISON ${nx.numero} · DÉPART LE 1ER ${esc(m1.toUpperCase())}</div>
+    <div style="font-family:var(--titre);font-weight:800;font-size:25px;line-height:1.15">${fin - now <= 864e5 ? 'Ce soir à minuit' : 'Demain soir à minuit'}, on repart tous à 10 000 Ⓢ</div>
+    <div style="color:#E3DEEE;font-size:14.5px;line-height:1.4;text-align:left;display:flex;flex-direction:column;gap:9px">
+      ${li('🏆', `Le classement ${esc(de(m0))} est figé à minuit, et les trophées se gardent à vie.`)}
+      ${li('🔄', 'Tous les mots sont revendus, les achats et reventes programmés s\'arrêtent.')}
+      ${li('👥', 'Tes ligues entre amis ne changent pas : elles ont leur propre date de fin.')}</div>
+    <button type="button" class="btn" data-ok style="background:var(--lime);color:#191523;font-weight:800">Voir le classement ${esc(de(m0))}</button>
+    <button type="button" class="lien" data-non style="color:#A49DB5;font-size:13.5px">J'ai compris</button></div>`;
+  document.body.appendChild(f);
+  const fermer = () => { try { localStorage.setItem('strillo-remise', nx.id); } catch (e) {} f.remove(); };
+  f.querySelector('[data-ok]').onclick = () => { fermer(); lVue = 'saison'; aller('ligue'); };
+  f.querySelector('[data-non]').onclick = fermer;
+  f.onclick = e => { if (e.target === f) fermer(); };
+  return true;
 }
 // 13/12 (demande d'Eddy) : invitation à suivre le compte Instagram, une seule fois par téléphone (« Plus tard » = dans 3 jours)
 const INSTA = 'https://www.instagram.com/strillo_fr/';
