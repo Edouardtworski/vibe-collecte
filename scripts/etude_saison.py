@@ -13,6 +13,9 @@ D = urllib.parse.quote(sa["debut"])
 c = sb.appel("POST", "/rest/v1/rpc/_calcul_saison", {"s": s}) or []
 gen = {x.get("jid") or x.get("joueur") or x.get("id"): x for x in (sb.appel("GET", "/rest/v1/classement?select=*") or [])}
 print("RAPPORT-DEBUT")
+tous = sb.appel("GET", "/rest/v1/joueurs?select=solde") or []
+print("SOLDES", sorted(round(float(x["solde"])) for x in tous), "| positions", len(sb.appel("GET", "/rest/v1/positions?quantite=gt.0&select=titre") or []),
+      "| reventes auto", len(sb.appel("GET", "/rest/v1/ordres_auto?select=titre") or []), "| resultats 2026-12", len(sb.appel("GET", "/rest/v1/resultats?saison=eq.2026-12&select=rang") or []))
 for r in sorted(c, key=lambda x: x["rang"]):
     j = r["jid"]
     jo = sb.appel("GET", f"/rest/v1/joueurs?id=eq.{j}&select=solde,cree_le")[0]
