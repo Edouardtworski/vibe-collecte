@@ -1,0 +1,92 @@
+{
+ "mot": "TAXE LAPIN",
+ "sujet": "lapin",
+ "accroche": [
+  "La taxe lapin ?",
+  "Encore non !"
+ ],
+ "v": [
+  129.4,
+  128.8,
+  128.4,
+  128,
+  127.4,
+  127.2,
+  126.8,
+  126.1,
+  124,
+  121.7,
+  119.9,
+  118.7,
+  117,
+  147.7,
+  145.3,
+  143.6,
+  138.9,
+  135.5,
+  132.1,
+  129.3,
+  126.4,
+  244.1,
+  629.5,
+  683.3,
+  709.6,
+  736.2,
+  732.2,
+  753,
+  750.1,
+  749.1,
+  747,
+  742.5,
+  732.5,
+  813.5,
+  892.7,
+  886.5
+ ],
+ "fois": "×7",
+ "duree": "en un jour, dans la presse",
+ "note": "Courbe du mot sur STRILLO, 31 décembre, 9 h",
+ "faits": [
+  [
+   "L’idée",
+   "Une pénalité, quand on rate un rendez-vous médical sans prévenir."
+  ],
+  [
+   "Février 2025",
+   "Le Conseil constitutionnel dit déjà non."
+  ],
+  [
+   "18 décembre",
+   "Elle revient, dans le budget de la Sécu."
+  ],
+  [
+   "30 décembre",
+   "Deuxième refus !"
+  ]
+ ],
+ "enjeu": [
+  "Pourquoi non ?"
+ ],
+ "enjeu2": "La loi n’était pas assez claire sur :",
+ "points": [
+  "Qui touche l’argent",
+  "Comment le patient est informé"
+ ],
+ "lire": [
+  [
+   "Libération",
+   "… le Conseil constitutionnel valide l’essentiel du texte mais retoque la « taxe lapin »"
+  ],
+  [
+   "France Inter",
+   "Taxe lapin, contrats d’énergie solaire […] : le budget 2027 promulgué"
+  ]
+ ],
+ "src": "Sources : Conseil constitutionnel, LCP, Ouest-France, Libération, France Inter",
+ "enjeu3": "L’idée peut revenir, avec un texte plus précis.",
+ "minutes": [
+  2.5,
+  3.6,
+  5.61
+ ]
+}

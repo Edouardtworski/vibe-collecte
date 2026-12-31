@@ -9,6 +9,7 @@ from dessin import _forme, _rond, _membre
 W, H, FPS = 1080, 1920, 30
 D, S = json.load(open(sys.argv[1])), sys.argv[2]
 ROUGE = "#FF5A4F"
+SUJET = __import__("sujet_" + D["sujet"]) if D.get("sujet", "station") != "station" else None   # dessins d'un autre sujet : sujet_<nom>.py (ouverture, fait, enjeu)
 VOIX = json.load(open(sys.argv[3])) if len(sys.argv) > 3 and sys.argv[3].endswith(".json") else None   # calage sur une voix
 T = VOIX["T"] if VOIX else [0, 3.6, 7.6, 18.6, 22.9, 26.4, 29.2]      # début de chaque scène, puis fin
 NF = len(D["faits"]); F = [f - T[2] for f in VOIX["F"]] if VOIX else [i * (T[3] - T[2]) / NF for i in range(NF)]; F.append(T[3] - T[2])   # début de chaque fait
@@ -104,20 +105,23 @@ def circuits(t, s):
 
 def scene(t, n, s, L):
     """n : scène ; s : temps dans la scène ; L : sa durée."""
-    if n == 0:
+    if n == 0 and SUJET: SUJET.ouverture(t, s); mots(t, D["accroche"], 270, s + 1.2, 138)
+    elif n == 0:
         terre(t, s); a = 1 + .05 * s; station(t, W / 2 + 20, 1175, .94 * a, s); astronaute(t, 800 - 14 * s, 1445 - 12 * s, .62, s, (680, 1205)); mots(t, D["accroche"], 270, s + 1.2, 138)
     elif n == 1:
         t.texte(64, 330, "TOUT LE MONDE EN PARLE", MONO, 40, NEON, gras=True); mots(t, [D["mot"]], 330, s, 230); m = doux((s - .25) / 2.1); t.courbe(D["v"], 64, 780, W - 170, 480, m, 13)
         q = rebond((s - 2.0) / .4) if s > 2.0 else 0
-        if q > 0: c = t.c; c.save(); c.translate(W - 64, 560); c.scale(q, q); t.texte(0, 0, D["fois"], TITRE, 210, NEON, anc="d"); c.restore(); t.texte(64, 1370, D["duree"], TEXTE, 50, gras=True, a=doux((s - 2) / .3), maxi=W - 128)
-        t.texte(64, 1440, "Courbe du mot sur STRILLO, au 28 décembre", MONO, 28, GRIS)
+        if q > 0: c = t.c; c.save(); c.translate(*((64, 800) if len(D["mot"]) > 6 else (W - 64, 560))); c.scale(q, q); t.texte(0, 0, D["fois"], TITRE, 210, NEON, anc="g" if len(D["mot"]) > 6 else "d"); c.restore(); t.texte(64, 1370, D["duree"], TEXTE, 50, gras=True, a=doux((s - 2) / .3), maxi=W - 128)
+        t.texte(64, 1440, D.get("note", "Courbe du mot sur STRILLO, au 28 décembre"), MONO, 28, GRIS)
     elif n == 2:
         i = max(k for k in range(NF) if s >= F[k]); u, PAS = s - F[i], F[i + 1] - F[i]; j, x = D["faits"][i]; t.texte(64, 330, "CE QUI S’EST PASSÉ", MONO, 40, NEON, gras=True)
         for k in range(len(D["faits"])):
             w = (W - 128 - 36) / 4; t.boite(64 + k * (w + 12), 366, w, 12, 6, "#4a4368"); p = 1 if k < i else u / PAS if k == i else 0
             if p > .04: t.boite(64 + k * (w + 12), 366, w * p, 12, 6, NEON)
-        def corps(): t.pastille(64, 420, j, 42, VIOLET, BLANC); t.bloc(64, 610, x, TITRE, 70, W - 128, 5, 1.16); t.c.save(); t.c.translate(W / 2, 1225); t.c.scale(*[1.08 if i == 1 else 1.28] * 2); t.c.translate(-W / 2, -1225); panne(t, i, u); t.c.restore()
+        def corps(): t.pastille(64, 420, j, 42, VIOLET, BLANC); t.bloc(64, 610, x, TITRE, 70, W - 128, 5, 1.16); t.c.save(); t.c.translate(W / 2, 1225); t.c.scale(*[1.08 if i == 1 and not SUJET else 1.28 if not SUJET else 1.12] * 2); t.c.translate(-W / 2, -1225); (SUJET.fait if SUJET else panne)(t, i, u); t.c.restore()
         t.c.save(); t.c.translate((1 - rebond(u / .3)) * 120 if u < .3 else 0, 0); groupe(t, doux(u / .18) * (1 - doux((u - PAS + .14) / .14) if i < 3 else 1), corps); t.c.restore()
+    elif n == 3 and SUJET:
+        y = mots(t, D["enjeu"], 290, s, 116); t.bloc(64, y + 100, D["enjeu2"], TEXTE, 54, W - 128, 2, gras=True, a=doux((s - .3) / .3)); SUJET.enjeu(t, D, s)
     elif n == 3:
         mots(t, D["enjeu"], 290, s, 116); t.bloc(64, 640, D["enjeu2"], TEXTE, 56, W - 128, 2, gras=True, a=doux((s - .4) / .3)); circuits(t, s)
         q = doux((s - (3.4 if D.get("repare") else 1.7)) / .3); t.bloc(64, 1390 + 30 * (1 - q), D["enjeu3"], TEXTE, 56, W - 128, 2, gras=True, coul=NEON, a=q)
@@ -166,10 +170,10 @@ def son(chemin):
     for i in range(len(D["faits"])):
         d = T[2] + F[i]; pose(d, note(84, .25, 18), .10)
         if i: pose(d - .12, souffle(.3), .05)
-    q = np.arange(int(.9 * R)) / R; pose(T[2] + .5, np.sin(2 * np.pi * (240 * q - 105 * q ** 2)) * (1 - q / .9), .09)      # la pompe s'arrête
-    for h in (1.3, 1.6): pose(T[2] + h, note(63, .22, 6, (1, 0, .5, 0, .3)), .12)
-    for h in range(5): pose(T[2] + F[1] + .8 + h * .16, note(50, .09, 30, (1, .8, .7, .6)), .12)                                      # l'attache coincée
-    for h in range(7): pose(T[2] + F[2] + 1.15 + h * .16, note(88 + h, .06, 55, (1, .6, .5)), .08)                              # la clé tourne
+    if not SUJET: q = np.arange(int(.9 * R)) / R; pose(T[2] + .5, np.sin(2 * np.pi * (240 * q - 105 * q ** 2)) * (1 - q / .9), .09)      # la pompe s'arrête
+    for h in (1.3, 1.6) if not SUJET else (): pose(T[2] + h, note(63, .22, 6, (1, 0, .5, 0, .3)), .12)
+    for h in range(0 if SUJET else 5): pose(T[2] + F[1] + .8 + h * .16, note(50, .09, 30, (1, .8, .7, .6)), .12)                                      # l'attache coincée
+    for h in range(0 if SUJET else 7): pose(T[2] + F[2] + 1.15 + h * .16, note(88 + h, .06, 55, (1, .6, .5)), .08)                              # la clé tourne
     for k in range(len(D["lire"])): pose(T[4] + .2 + k * .25, souffle(.3), .06); pose(T[4] + .5 + k * .25, note(76 + 5 * k, .5, 8), .08)
     for k, m in enumerate((69, 72, 76, 81)): pose(T[5] + .5 + k * .07, note(m, 1.8, 2.2), .11)
     o *= np.minimum(1, (T[-1] - x) / .7)[:, None]; o = np.tanh(o * 1.5); o *= .84 / np.abs(o).max()
@@ -177,7 +181,7 @@ def son(chemin):
 
 
 if __name__ == "__main__":
-    fond = Toile(W, H).surf; nom = D["mot"].lower()
+    fond = Toile(W, H).surf; nom = D["mot"].lower().replace(" ", "_")
     if len(sys.argv) > 3 and not VOIX:
         for a in sys.argv[3].split(","): image(float(a), fond).png(f"{S}/a_{float(a):05.2f}.png")
         sys.exit()
