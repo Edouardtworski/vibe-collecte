@@ -152,9 +152,10 @@ begin
     returning * into nx;
   end if;
   if nx.mode = 'remise' then
-    delete from ordres_auto;
-    delete from positions;
-    update joueurs set solde = 10000;
+    -- « where true » obligatoire (31/12) : l'API de Supabase (extension safeupdate) refuse un delete / update sans condition
+    delete from ordres_auto where true;
+    delete from positions where true;
+    update joueurs set solde = 10000 where true;
   end if;
   -- toujours une saison d'avance
   d := (nx.fin at time zone 'Europe/Paris')::date;
