@@ -111,10 +111,10 @@ def scene(t, n, s, L):
     elif n == 1:
         t.texte(64, 330, "TOUT LE MONDE EN PARLE", MONO, 40, NEON, gras=True); mots(t, [D["mot"]], 330, s, 230); m = doux((s - .25) / 2.1); t.courbe(D["v"], 64, 780, W - 170, 480, m, 13)
         q = rebond((s - 2.0) / .4) if s > 2.0 else 0
-        if q > 0: c = t.c; c.save(); c.translate(*((64, 800) if len(D["mot"]) > 6 else (W - 64, 560))); c.scale(q, q); t.texte(0, 0, D["fois"], TITRE, 210, NEON, anc="g" if len(D["mot"]) > 6 else "d"); c.restore(); t.texte(64, 1370, D["duree"], TEXTE, 50, gras=True, a=doux((s - 2) / .3), maxi=W - 128)
+        if q > 0: c = t.c; c.save(); c.translate(*((64, 800) if len(D["mot"]) > 6 or D.get("bas") else (W - 64, 560))); c.scale(q, q); t.texte(0, 0, D["fois"], TITRE, 210, NEON, anc="g" if len(D["mot"]) > 6 or D.get("bas") else "d"); c.restore(); t.texte(64, 1370, D["duree"], TEXTE, 50, gras=True, a=doux((s - 2) / .3), maxi=W - 128)
         t.texte(64, 1440, D.get("note", "Courbe du mot sur STRILLO, au 28 décembre"), MONO, 28, GRIS)
     elif n == 2:
-        i = max(k for k in range(NF) if s >= F[k]); u, PAS = s - F[i], F[i + 1] - F[i]; j, x = D["faits"][i]; t.texte(64, 330, "CE QUI S’EST PASSÉ", MONO, 40, NEON, gras=True)
+        i = max(k for k in range(NF) if s >= F[k]); u, PAS = s - F[i], F[i + 1] - F[i]; j, x = D["faits"][i]; t.texte(64, 330, "CE QUE L’ON SAIT" if D.get("sobre") else "CE QUI S’EST PASSÉ", MONO, 40, NEON, gras=True)
         for k in range(len(D["faits"])):
             w = (W - 128 - 36) / 4; t.boite(64 + k * (w + 12), 366, w, 12, 6, "#4a4368"); p = 1 if k < i else u / PAS if k == i else 0
             if p > .04: t.boite(64 + k * (w + 12), 366, w * p, 12, 6, NEON)
@@ -132,6 +132,9 @@ def scene(t, n, s, L):
             if q > 0: Y = y + (1 - q) * 500; t.boite(64, Y, W - 128, h, 36, CREME); t.texte(110, Y + 78, j, TITRE, 44, VIOLET); t.bloc(110, Y + 152, f"«\u00a0{x}\u00a0»", TEXTE, 52, W - 220, 5, 1.23, ENCRE, gras=True)
             y += h + 36
         t.texte(64, 1440, D["src"], MONO, 28, GRIS, maxi=W - 128)
+    elif D.get("sobre"):   # sujet grave : jamais d'invitation à jouer, la courbe du mot seulement
+        mots(t, ["Quand la presse", "s’emballe,", "ça se voit."], 270, s, 120); t.courbe(D["v"], 64, 760, W - 170, 380, doux((s - .2) / 1.6), 12); q = doux((s - .9) / .3)
+        t.boite(64, 1230, W - 128, 176, 36, CREME, q); t.texte(104, 1306, "Suis les mots de l’actu", TITRE, 52, ENCRE, q, maxi=W - 210); t.texte(104, 1368, "strillo.fr · lien dans la bio", TEXTE, 40, ENCRE, q, gras=True); t.texte(64, 1460, "@strillo_fr", MONO, 36, GRIS, q)
     else:
         mots(t, ["Tu l’avais", "vu venir ?"], 420, s, 150); q = rebond((s - .5) / .45) if s > .5 else 0
         if q > 0:
@@ -176,6 +179,10 @@ def son(chemin):
     for h in range(0 if SUJET else 7): pose(T[2] + F[2] + 1.15 + h * .16, note(88 + h, .06, 55, (1, .6, .5)), .08)                              # la clé tourne
     for k in range(len(D["lire"])): pose(T[4] + .2 + k * .25, souffle(.3), .06); pose(T[4] + .5 + k * .25, note(76 + 5 * k, .5, 8), .08)
     for k, m in enumerate((69, 72, 76, 81)): pose(T[5] + .5 + k * .07, note(m, 1.8, 2.2), .11)
+    if D.get("sobre"):   # sujet grave : ni batterie ni mélodie, seulement la nappe (lente) et un souffle de vent
+        o[:] = 0; e = np.minimum(1, x / 1.2)
+        for k, m in enumerate((45, 52, 57, 60)): pose(0, np.sin(2 * np.pi * f(m) * x + .6 * np.sin(2 * np.pi * .11 * x + k)) * e * (.75 + .25 * np.sin(2 * np.pi * .07 * x + k)), .10)
+        z = g.normal(size=N); c = np.cumsum(z); c = (c - np.concatenate([np.zeros(60), c[:-60]])) / 8; pose(0, c * e * (.5 + .5 * np.sin(2 * np.pi * .16 * x) ** 2), .05)
     o *= np.minimum(1, (T[-1] - x) / .7)[:, None]; o = np.tanh(o * 1.5); o *= .84 / np.abs(o).max()
     with wave.open(chemin, "wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(R); w.writeframes((o * 32767).astype("<i2").tobytes())
 
