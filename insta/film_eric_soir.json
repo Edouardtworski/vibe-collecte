@@ -1,0 +1,129 @@
+{
+ "mot": "ÉRIC",
+ "sujet": "eric_soir",
+ "sobre": true,
+ "bas": true,
+ "accroche": [
+  "Tempête Éric :",
+  "une « bombe »",
+  "météo ?"
+ ],
+ "v": [
+  1268.9,
+  1244.3,
+  1316.4,
+  1330.8,
+  1405.7,
+  1380.4,
+  1352.7,
+  1356.8,
+  1424,
+  1396.5,
+  1436.2,
+  1423.2,
+  1412,
+  1405,
+  1400.6,
+  1396.1,
+  1390,
+  1387.8,
+  1383.7,
+  1376.1,
+  1385.6,
+  1457.5,
+  1436.3,
+  1421.3,
+  1466.9,
+  1574.1,
+  1678,
+  1754.6,
+  1981.7,
+  2213.8,
+  2527.6,
+  3356.9,
+  3913.4,
+  4086.2,
+  4092.6,
+  4233.7,
+  4270.4,
+  4248.6,
+  4226.1,
+  4201.2,
+  4185,
+  4210.4,
+  4198.5,
+  4267.7,
+  4617.8,
+  4943.8,
+  5293.1,
+  5835.3,
+  6421.7,
+  7041.3,
+  7537,
+  7925.1,
+  8638.2,
+  9265.9,
+  9747,
+  10443.9,
+  11103.9,
+  11467.1,
+  11508.5,
+  11628.9,
+  11667.9,
+  11820.3,
+  11843.4,
+  11837.5,
+  11836.6,
+  11817.4,
+  11828.6,
+  11869.5,
+  12199.6,
+  12586.8,
+  12881.6,
+  13057.5
+ ],
+ "fois": "×10",
+ "duree": "en trois jours, dans la presse",
+ "note": "Courbe du mot ÉRIC sur STRILLO, 1er janvier, 9 h",
+ "faits": [
+  [
+   "Ce soir",
+   "Gironde et Landes en vigilance rouge, pluie et inondations."
+  ],
+  [
+   "15 h",
+   "400 000 foyers sans électricité, selon Enedis."
+  ],
+  [
+   "Les trains",
+   "Trafic interrompu en Bretagne et en Normandie."
+  ],
+  [
+   "La consigne",
+   "Limiter ses déplacements dans les départements concernés."
+  ]
+ ],
+ "enjeu": [
+  "« Bombe »,",
+  "ça veut dire quoi ?"
+ ],
+ "enjeu2": "Une dépression qui se creuse vite.",
+ "chute": "−24 hPa en moins de 24 h",
+ "enjeu3": "Pour la suite, suivez les consignes de Météo-France.",
+ "lire": [
+  [
+   "Ouest-France",
+   "Tempête Éric : 400 000 foyers privés d’électricité"
+  ],
+  [
+   "24 heures",
+   "La tempête Éric balaie la France et place deux départements en alerte rouge"
+  ]
+ ],
+ "src": "Sources : Météo-France, Enedis, Ouest-France, franceinfo, ICI, Futura",
+ "minutes": [
+  0,
+  0,
+  5.1
+ ]
+}
