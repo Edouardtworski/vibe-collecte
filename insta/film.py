@@ -179,11 +179,11 @@ def son(chemin):
     for h in range(0 if SUJET else 7): pose(T[2] + F[2] + 1.15 + h * .16, note(88 + h, .06, 55, (1, .6, .5)), .08)                              # la clé tourne
     for k in range(len(D["lire"])): pose(T[4] + .2 + k * .25, souffle(.3), .06); pose(T[4] + .5 + k * .25, note(76 + 5 * k, .5, 8), .08)
     for k, m in enumerate((69, 72, 76, 81)): pose(T[5] + .5 + k * .07, note(m, 1.8, 2.2), .11)
-    if D.get("sobre"):   # sujet grave : ni batterie ni mélodie, seulement la nappe (lente) et un souffle de vent
-        o[:] = 0; e = np.minimum(1, x / 1.2)
-        for k, m in enumerate((45, 52, 57, 60)): pose(0, np.sin(2 * np.pi * f(m) * x + .6 * np.sin(2 * np.pi * .11 * x + k)) * e * (.75 + .25 * np.sin(2 * np.pi * .07 * x + k)), .10)
-        z = g.normal(size=N); c = np.cumsum(z); c = (c - np.concatenate([np.zeros(60), c[:-60]])) / 8; pose(0, c * e * (.5 + .5 * np.sin(2 * np.pi * .16 * x) ** 2), .05)
-    o *= np.minimum(1, (T[-1] - x) / .7)[:, None]; o = np.tanh(o * 1.5); o *= .84 / np.abs(o).max()
+    sobre = bool(D.get("sobre"))
+    if sobre:   # sujet grave : aucun fond continu (la nappe s'entendait comme un bourdonnement, 2/1), une note douce au changement de scène
+        o[:] = 0
+        for d in [0, *T[1:3], *T[3:6]]: pose(d + .02, note(69, 2.2, 2.6, (1, .18, .05)), .2); pose(d + .02, note(76, 2.2, 2.9, (1, .12)), .1)
+    o *= np.minimum(1, (T[-1] - x) / .7)[:, None]; o = np.tanh(o * 1.5); o *= (.26 if sobre else .84) / np.abs(o).max()
     with wave.open(chemin, "wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(R); w.writeframes((o * 32767).astype("<i2").tobytes())
 
 
