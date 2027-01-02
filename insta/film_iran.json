@@ -1,0 +1,118 @@
+{
+ "mot": "IRAN",
+ "sujet": "iran",
+ "sobre": true,
+ "accroche": [
+  "Iran :",
+  "la guerre",
+  "a repris"
+ ],
+ "v": [
+  2560.7,
+  2674.7,
+  2841,
+  2856.2,
+  2910,
+  2921.5,
+  2939.2,
+  2931,
+  2977.9,
+  2936.1,
+  2935.5,
+  2915.2,
+  2899.7,
+  2917.3,
+  2909.2,
+  2899.6,
+  2890.5,
+  2882.5,
+  2909.8,
+  2904.6,
+  2955.8,
+  2965.2,
+  2932.7,
+  2927.9,
+  2959.9,
+  2988.2,
+  2995.1,
+  3007.5,
+  2975.4,
+  2975.9,
+  2933.5,
+  2954.8,
+  2912,
+  2908.3,
+  2911.5,
+  2915.6,
+  2990.8,
+  3000.9,
+  3150.5,
+  3430.2,
+  3610.5,
+  3827.9,
+  3918.1,
+  4008.5,
+  4055.8,
+  4315.7,
+  4823.5,
+  5592.6,
+  6335.3
+ ],
+ "fois": "×2",
+ "duree": "en un jour, dans la presse",
+ "note": "Courbe du mot sur STRILLO, 2 janvier, 10 h",
+ "faits": [
+  [
+   "28 février 2026",
+   "Les États-Unis et Israël attaquent l’Iran."
+  ],
+  [
+   "Avril 2026",
+   "Une trêve. Les combats reprennent dès juillet."
+  ],
+  [
+   "Cette nuit",
+   "Nouvelle attaque massive. Le guide suprême visé, selon Donald Trump."
+  ],
+  [
+   "La riposte",
+   "L’Iran riposte par des tirs de missiles."
+  ]
+ ],
+ "enjeu": [
+  "Qui dit quoi"
+ ],
+ "enjeu2": "Les déclarations de chaque camp.",
+ "points": [
+  [
+   "Washington et Israël",
+   "Disent viser le programme nucléaire iranien."
+  ],
+  [
+   "Téhéran",
+   "Promet une riposte « écrasante »."
+  ]
+ ],
+ "quand": [
+  0.4,
+  3.2
+ ],
+ "enjeu3": "La situation change d’heure en heure. Pour la suivre, lisez la presse.",
+ "lire": [
+  [
+   "La Croix",
+   "… nouvelle attaque massive des États-Unis et Israël contre l’Iran ; Téhéran riposte"
+  ],
+  [
+   "Libération",
+   "A Téhéran, sous les bombes […]"
+  ]
+ ],
+ "src": "Sources : La Croix, Libération, AFP, Al Jazeera",
+ "minutes": [
+  0,
+  0,
+  2.97
+ ],
+ "suite": 3.5
+}
