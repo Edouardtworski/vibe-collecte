@@ -1,0 +1,55 @@
+{
+ "devine": {
+  "mot": [
+   "LES SOLDES"
+  ],
+  "v": [
+   579.9,
+   578.9,
+   577.9,
+   575.1,
+   570.6,
+   597,
+   621.9,
+   614.9,
+   672.1,
+   691.2,
+   743.2,
+   735.3,
+   727.5,
+   749.1,
+   770.1,
+   758.9,
+   749.7,
+   774,
+   798.4,
+   857,
+   850.7,
+   847,
+   843.1,
+   839.1,
+   835.8,
+   826.5,
+   824.4,
+   820.3,
+   811.6,
+   799.8,
+   788.6,
+   811.9,
+   833.5,
+   823.4,
+   845.9,
+   903.6,
+   961
+  ],
+  "note": "Courbe STRILLO, 2 janvier, 15 h",
+  "indices": [
+   "Je reviens deux fois par an : une fois l’hiver, une fois l’été.",
+   "C’est l’État qui fixe mes dates.",
+   "Cette fois, je reste une semaine de plus que d’habitude."
+  ],
+  "reponse": "Départ mercredi 6 janvier, à 8 heures, dans la plupart des départements. Et pour cinq semaines au lieu de quatre, jusqu’au 9 février. En Lorraine, c’est parti dès aujourd’hui.",
+  "pct": "+32 %",
+  "src": "Sources : economie.gouv.fr, TF1 Info"
+ }
+}

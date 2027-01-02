@@ -63,7 +63,7 @@ def courbe_jeu(d, n):
 
 def devine(d):
     r, n = "DEVINE LE MOT", 3
-    t = page(r, 1, n); titre(t, 250, ["De quoi", "parle la presse", "aujourd’hui ?"], 130)
+    t = page(r, 1, n); titre(t, 250, ["Quel mot", "monte dans", "la presse ?"], 130)
     t.courbe(d["v"], 64, 800, W - 170, 330, ep=11); t.boite(64, 720, 300, 96, 26, VIOLET); t.texte(214, 790, "? ? ?", TITRE, 60, BLANC, anc="m")
     source(t, d["note"]); suite(t, "3 indices →"); png(t, "2_devine_1")
     t = page(r, 2, n); y = 300
